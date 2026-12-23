@@ -1,0 +1,338 @@
+[
+  {
+    "id": "weapon_axe_blackstone",
+    "label": "Machado de pedra negra",
+    "family": "axe",
+    "frames": 25,
+    "distinct": 22
+  },
+  {
+    "id": "weapon_axe_iron",
+    "label": "Machado de ferro",
+    "family": "axe",
+    "frames": 25,
+    "distinct": 22
+  },
+  {
+    "id": "weapon_axe_steel",
+    "label": "Machado de aço",
+    "family": "axe",
+    "frames": 25,
+    "distinct": 22
+  },
+  {
+    "id": "weapon_bow_basic",
+    "label": "Arco básico",
+    "family": "bow",
+    "frames": 32,
+    "distinct": 29
+  },
+  {
+    "id": "weapon_bow_meteoric",
+    "label": "Arco de ferro meteórico",
+    "family": "bow",
+    "frames": 32,
+    "distinct": 29
+  },
+  {
+    "id": "weapon_bow_steel",
+    "label": "Arco de aço",
+    "family": "bow",
+    "frames": 32,
+    "distinct": 29
+  },
+  {
+    "id": "weapon_bow_wood",
+    "label": "Arco de madeira",
+    "family": "bow",
+    "frames": 32,
+    "distinct": 29
+  },
+  {
+    "id": "weapon_dagger_copper",
+    "label": "Adaga de cobre",
+    "family": "dagger",
+    "frames": 16,
+    "distinct": 13
+  },
+  {
+    "id": "weapon_dagger_mithril",
+    "label": "Adaga de mithril",
+    "family": "dagger",
+    "frames": 16,
+    "distinct": 13
+  },
+  {
+    "id": "weapon_dagger_steel",
+    "label": "Adaga de aço",
+    "family": "dagger",
+    "frames": 16,
+    "distinct": 13
+  },
+  {
+    "id": "weapon_hammer_bromecian",
+    "label": "Martelo de liga bromeciana",
+    "family": "hammer",
+    "frames": 27,
+    "distinct": 24
+  },
+  {
+    "id": "weapon_hammer_iron",
+    "label": "Martelo de ferro",
+    "family": "hammer",
+    "frames": 27,
+    "distinct": 24
+  },
+  {
+    "id": "weapon_hammer_steel",
+    "label": "Martelo de aço",
+    "family": "hammer",
+    "frames": 27,
+    "distinct": 24
+  },
+  {
+    "id": "weapon_spear_bromecian",
+    "label": "Lança de liga bromeciana",
+    "family": "spear",
+    "frames": 22,
+    "distinct": 19
+  },
+  {
+    "id": "weapon_spear_iron",
+    "label": "Lança de ferro",
+    "family": "spear",
+    "frames": 22,
+    "distinct": 19
+  },
+  {
+    "id": "weapon_spear_steel",
+    "label": "Lança de aço",
+    "family": "spear",
+    "frames": 22,
+    "distinct": 19
+  },
+  {
+    "id": "weapon_spear_wood",
+    "label": "Lança de madeira",
+    "family": "spear",
+    "frames": 22,
+    "distinct": 19
+  },
+  {
+    "id": "weapon_staff_apprentice",
+    "label": "Cajado de aprendiz",
+    "family": "staff",
+    "frames": 25,
+    "distinct": 22
+  },
+  {
+    "id": "weapon_staff_meteoric",
+    "label": "Cajado de ferro meteórico",
+    "family": "staff",
+    "frames": 25,
+    "distinct": 22
+  },
+  {
+    "id": "weapon_staff_oak",
+    "label": "Cajado de carvalho",
+    "family": "staff",
+    "frames": 25,
+    "distinct": 22
+  },
+  {
+    "id": "weapon_sword_blackstone",
+    "label": "Espada de pedra negra",
+    "family": "sword",
+    "frames": 21,
+    "distinct": 18
+  },
+  {
+    "id": "weapon_sword_iron",
+    "label": "Espada de ferro",
+    "family": "sword",
+    "frames": 21,
+    "distinct": 18
+  },
+  {
+    "id": "weapon_sword_meteoric",
+    "label": "Espada de ferro meteórico",
+    "family": "sword",
+    "frames": 21,
+    "distinct": 18
+  },
+  {
+    "id": "weapon_sword_mithril",
+    "label": "Espada de mithril",
+    "family": "sword",
+    "frames": 21,
+    "distinct": 18
+  },
+  {
+    "id": "weapon_sword_silver",
+    "label": "Espada de prata",
+    "family": "sword",
+    "frames": 21,
+    "distinct": 18
+  },
+  {
+    "id": "weapon_sword_steel",
+    "label": "Espada de aço",
+    "family": "sword",
+    "frames": 21,
+    "distinct": 18
+  },
+  {
+    "id": "weapon_tool_shovel",
+    "label": "Pá",
+    "family": "shovel",
+    "frames": 23,
+    "distinct": 20
+  },
+  {
+    "id": "weapon_wand_fire",
+    "label": "Varinha de fogo",
+    "family": "wand",
+    "frames": 20,
+    "distinct": 17
+  },
+  {
+    "id": "weapon_wand_frost",
+    "label": "Varinha de gelo",
+    "family": "wand",
+    "frames": 20,
+    "distinct": 17
+  },
+  {
+    "id": "weapon_wand_simple",
+    "label": "Varinha simples",
+    "family": "wand",
+    "frames": 20,
+    "distinct": 17
+  },
+  {
+    "id": "anya_echo",
+    "label": "Eco de Anya",
+    "family": "magic",
+    "frames": 31,
+    "distinct": 28
+  },
+  {
+    "id": "arcane_projectile",
+    "label": "Projétil Arcano",
+    "family": "magic",
+    "frames": 24,
+    "distinct": 21
+  },
+  {
+    "id": "senya_rupture",
+    "label": "Ruptura de Senya",
+    "family": "magic",
+    "frames": 29,
+    "distinct": 26
+  },
+  {
+    "id": "spell_arcane_barrier",
+    "label": "Barreira Arcana",
+    "family": "magic",
+    "frames": 27,
+    "distinct": 24
+  },
+  {
+    "id": "spell_fireball",
+    "label": "Bola de Fogo",
+    "family": "magic",
+    "frames": 27,
+    "distinct": 24
+  },
+  {
+    "id": "spell_flame_cone",
+    "label": "Cone de Chamas",
+    "family": "magic",
+    "frames": 25,
+    "distinct": 22
+  },
+  {
+    "id": "spell_heal",
+    "label": "Cura",
+    "family": "magic",
+    "frames": 29,
+    "distinct": 26
+  },
+  {
+    "id": "spell_ice_nova",
+    "label": "Nova de Gelo",
+    "family": "magic",
+    "frames": 29,
+    "distinct": 26
+  },
+  {
+    "id": "spell_ice_spike",
+    "label": "Espinho de Gelo",
+    "family": "magic",
+    "frames": 24,
+    "distinct": 21
+  },
+  {
+    "id": "spell_minor_heal",
+    "label": "Cura Menor",
+    "family": "magic",
+    "frames": 22,
+    "distinct": 19
+  },
+  {
+    "id": "skill_magic_chama_breve",
+    "label": "Chama Breve",
+    "family": "magic",
+    "frames": 19,
+    "distinct": 16
+  },
+  {
+    "id": "skill_magic_elemental_ward",
+    "label": "Guarda Elemental",
+    "family": "magic",
+    "frames": 28,
+    "distinct": 25
+  },
+  {
+    "id": "skill_magic_fire_spark",
+    "label": "Fagulha Ígnea",
+    "family": "magic",
+    "frames": 19,
+    "distinct": 16
+  },
+  {
+    "id": "skill_magic_ice_bind",
+    "label": "Laço de Gelo",
+    "family": "magic",
+    "frames": 28,
+    "distinct": 25
+  },
+  {
+    "id": "skill_magic_lightning_chain",
+    "label": "Corrente Relâmpago",
+    "family": "magic",
+    "frames": 25,
+    "distinct": 22
+  },
+  {
+    "id": "skill_magic_rajada_gelida",
+    "label": "Rajada Gélida",
+    "family": "magic",
+    "frames": 26,
+    "distinct": 23
+  },
+  {
+    "id": "skill_magic_slowing_sigils",
+    "label": "Sigilos Lentificantes",
+    "family": "magic",
+    "frames": 29,
+    "distinct": 26
+  },
+  {
+    "id": "skill_magic_toxic_cloud",
+    "label": "Nuvem Tóxica",
+    "family": "magic",
+    "frames": 31,
+    "distinct": 28
+  }
+]

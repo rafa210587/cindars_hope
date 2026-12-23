@@ -1,0 +1,40 @@
+{
+  "depth": 30,
+  "weapon": "Machado",
+  "seed": 713,
+  "level": 20,
+  "attacks": 10,
+  "signals": [
+    [
+      0,
+      "enemy_rimelock_colossus",
+      "action_rimelock_colossus_special"
+    ],
+    [
+      35,
+      "enemy_frost_wisp",
+      "action_frost_wisp_melee"
+    ],
+    [
+      67,
+      "enemy_frost_wisp",
+      "action_frost_wisp_melee"
+    ],
+    [
+      70,
+      "enemy_frost_wisp",
+      "action_frost_wisp_ranged"
+    ]
+  ],
+  "heroStart": 125,
+  "opponents": [
+    [
+      "enemy_rimelock_colossus",
+      223
+    ]
+  ],
+  "frames": 128,
+  "heroEnd": 98,
+  "enemyEnd": 0,
+  "remaining": 0
+}

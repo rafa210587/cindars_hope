@@ -1,0 +1,1 @@
+Alternar a guarda e resposta de espada quando cercado com vigor e PV altos. Incluir Acólito do Vazio pela reabertura.

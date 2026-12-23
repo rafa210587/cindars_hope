@@ -1,0 +1,68 @@
+[
+  {
+    "spell": "senya_rupture",
+    "distances": [
+      22,
+      30,
+      40,
+      48,
+      56,
+      63,
+      75,
+      95,
+      110,
+      150,
+      175
+    ],
+    "damage": [
+      55,
+      0,
+      0,
+      0,
+      39,
+      0,
+      0,
+      0,
+      39,
+      0,
+      0
+    ],
+    "release": true,
+    "reach": 179.20000000000002,
+    "radius": 166.4,
+    "feedback": "Ruptura de Senya · conjurando"
+  },
+  {
+    "spell": "spell_ice_nova",
+    "distances": [
+      22,
+      30,
+      40,
+      48,
+      56,
+      63,
+      75,
+      95,
+      110,
+      150,
+      175
+    ],
+    "damage": [
+      14,
+      10,
+      0,
+      0,
+      10,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "release": true,
+    "reach": 96,
+    "radius": 96,
+    "feedback": "Nova de Gelo · conjurando"
+  }
+]

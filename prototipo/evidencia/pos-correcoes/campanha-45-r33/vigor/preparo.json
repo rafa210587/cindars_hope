@@ -1,0 +1,51 @@
+{
+  "rows": [
+    {
+      "action": "Inicial",
+      "wall": 0.002,
+      "t": 73055.92390005513,
+      "scene": "cave",
+      "floor": 80,
+      "hp": 146,
+      "mana": 76,
+      "v": 116,
+      "hud": "116",
+      "boss": 550,
+      "hero": 0.42407101358645066,
+      "y": 0.5527731870463428,
+      "dead": false,
+      "guard": false,
+      "max": 116,
+      "rate": 2,
+      "cost": 6,
+      "potions": 12,
+      "gold": 143898,
+      "quick": 0,
+      "panel": ""
+    },
+    {
+      "action": "Após manter e soltar a guarda",
+      "wall": 4.037,
+      "t": 73059.94060005512,
+      "scene": "cave",
+      "floor": 80,
+      "hp": 115,
+      "mana": 85,
+      "v": 0,
+      "hud": "0",
+      "boss": 515,
+      "hero": 0.42407101358645066,
+      "y": 0.5527731870463428,
+      "dead": false,
+      "guard": false,
+      "max": 116,
+      "rate": 2,
+      "cost": 6,
+      "blocked": "Vigor insuficiente",
+      "potions": 12,
+      "gold": 143898,
+      "quick": 0,
+      "panel": ""
+    }
+  ]
+}

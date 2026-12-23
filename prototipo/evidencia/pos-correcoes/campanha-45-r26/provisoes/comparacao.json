@@ -1,0 +1,570 @@
+{
+  "sourceHash": "2b71476e6e2d2eaa96a3016fb51b6bbade0509cd0091dd619904d8696336ac6e",
+  "duration": 40,
+  "rows": [
+    {
+      "limit": 0,
+      "first": {
+        "t": 73055.3836000551,
+        "hp": 146,
+        "mana": 101,
+        "stock": 12,
+        "boss": 594,
+        "dead": false,
+        "casting": false
+      },
+      "last": {
+        "t": 73063.76910005508,
+        "hp": 0,
+        "mana": 5,
+        "stock": 0,
+        "boss": 467,
+        "dead": true,
+        "casting": false
+      },
+      "uses": [],
+      "casts": [
+        {
+          "cmd": "av:magic",
+          "time": 73055.3836000551,
+          "mana": 25
+        },
+        {
+          "cmd": "av:slot:3",
+          "time": 73055.81900005518,
+          "mana": 11
+        },
+        {
+          "cmd": "av:magic",
+          "time": 73058.5120000552,
+          "mana": 25
+        },
+        {
+          "cmd": "av:slot:3",
+          "time": 73058.96320005502,
+          "mana": 11
+        },
+        {
+          "cmd": "av:magic",
+          "time": 73062.72140005504,
+          "mana": 25
+        },
+        {
+          "cmd": "av:slot:0",
+          "time": 73062.8686000551,
+          "mana": 22
+        },
+        {
+          "cmd": "av:slot:1",
+          "time": 73063.01930005514,
+          "mana": 20
+        }
+      ]
+    },
+    {
+      "limit": 2,
+      "first": {
+        "t": 73055.35790005504,
+        "hp": 146,
+        "mana": 101,
+        "stock": 12,
+        "boss": 594,
+        "dead": false,
+        "casting": false
+      },
+      "last": {
+        "t": 73074.11390005512,
+        "hp": 0,
+        "mana": 9,
+        "stock": 0,
+        "boss": 402,
+        "dead": true,
+        "casting": false
+      },
+      "uses": [
+        {
+          "t": 73062.11340005505,
+          "before": 68,
+          "after": 121,
+          "spent": 1
+        },
+        {
+          "t": 73064.05860005511,
+          "before": 73,
+          "after": 126,
+          "spent": 1
+        }
+      ],
+      "casts": [
+        {
+          "cmd": "av:magic",
+          "time": 73055.35790005504,
+          "mana": 25
+        },
+        {
+          "cmd": "av:slot:3",
+          "time": 73055.81450005519,
+          "mana": 11
+        },
+        {
+          "cmd": "av:magic",
+          "time": 73058.36310005511,
+          "mana": 25
+        },
+        {
+          "cmd": "av:slot:3",
+          "time": 73058.8146000551,
+          "mana": 11
+        },
+        {
+          "cmd": "av:magic",
+          "time": 73061.51440005505,
+          "mana": 25
+        },
+        {
+          "cmd": "av:magic",
+          "time": 73064.81690005506,
+          "mana": 25
+        },
+        {
+          "cmd": "av:slot:0",
+          "time": 73064.9631000551,
+          "mana": 22
+        },
+        {
+          "cmd": "av:slot:1",
+          "time": 73065.11450005519,
+          "mana": 20
+        },
+        {
+          "cmd": "av:slot:3",
+          "time": 73066.01340005505,
+          "mana": 11
+        },
+        {
+          "cmd": "av:slot:3",
+          "time": 73070.0653000552,
+          "mana": 11
+        }
+      ]
+    },
+    {
+      "limit": 12,
+      "first": {
+        "t": 73055.37350005518,
+        "hp": 146,
+        "mana": 101,
+        "stock": 12,
+        "boss": 594,
+        "dead": false,
+        "casting": false
+      },
+      "last": {
+        "t": 73095.4205000553,
+        "hp": 112,
+        "mana": 3,
+        "stock": 3,
+        "boss": 380,
+        "dead": false,
+        "casting": false
+      },
+      "uses": [
+        {
+          "t": 73061.3731000551,
+          "before": 75,
+          "after": 128,
+          "spent": 1
+        },
+        {
+          "t": 73062.72310005511,
+          "before": 82,
+          "after": 135,
+          "spent": 1
+        },
+        {
+          "t": 73064.5270000552,
+          "before": 68,
+          "after": 121,
+          "spent": 1
+        },
+        {
+          "t": 73066.77230005518,
+          "before": 74,
+          "after": 127,
+          "spent": 1
+        },
+        {
+          "t": 73071.27270005502,
+          "before": 78,
+          "after": 131,
+          "spent": 1
+        },
+        {
+          "t": 73074.42170005506,
+          "before": 83,
+          "after": 136,
+          "spent": 1
+        },
+        {
+          "t": 73079.07240005514,
+          "before": 84,
+          "after": 137,
+          "spent": 1
+        },
+        {
+          "t": 73085.82470005509,
+          "before": 60,
+          "after": 113,
+          "spent": 1
+        },
+        {
+          "t": 73093.1720000553,
+          "before": 59,
+          "after": 112,
+          "spent": 1
+        }
+      ],
+      "casts": [
+        {
+          "cmd": "av:magic",
+          "time": 73055.37350005518,
+          "mana": 25
+        },
+        {
+          "cmd": "av:slot:3",
+          "time": 73055.37350005518,
+          "mana": 11
+        },
+        {
+          "cmd": "av:magic",
+          "time": 73058.37350005521,
+          "mana": 25
+        },
+        {
+          "cmd": "av:slot:3",
+          "time": 73058.82370005503,
+          "mana": 11
+        },
+        {
+          "cmd": "av:magic",
+          "time": 73061.52390005506,
+          "mana": 25
+        },
+        {
+          "cmd": "av:magic",
+          "time": 73065.72510005512,
+          "mana": 25
+        },
+        {
+          "cmd": "av:slot:0",
+          "time": 73065.72510005512,
+          "mana": 22
+        },
+        {
+          "cmd": "av:slot:1",
+          "time": 73065.87670005503,
+          "mana": 20
+        },
+        {
+          "cmd": "av:slot:3",
+          "time": 73066.05300005522,
+          "mana": 11
+        },
+        {
+          "cmd": "av:slot:3",
+          "time": 73070.07250005522,
+          "mana": 11
+        },
+        {
+          "cmd": "av:slot:3",
+          "time": 73075.02200005525,
+          "mana": 11
+        },
+        {
+          "cmd": "av:slot:3",
+          "time": 73080.13830005523,
+          "mana": 11
+        },
+        {
+          "cmd": "av:slot:3",
+          "time": 73085.07200005527,
+          "mana": 11
+        },
+        {
+          "cmd": "av:slot:3",
+          "time": 73089.12160005522,
+          "mana": 11
+        },
+        {
+          "cmd": "av:slot:3",
+          "time": 73094.07540005515,
+          "mana": 11
+        }
+      ]
+    },
+    {
+      "limit": 12,
+      "first": {
+        "t": 73055.36980005514,
+        "hp": 146,
+        "mana": 101,
+        "stock": 12,
+        "boss": 594,
+        "dead": false,
+        "casting": false
+      },
+      "last": {
+        "t": 73095.41410005506,
+        "hp": 105,
+        "mana": 9,
+        "stock": 4,
+        "boss": 397,
+        "dead": false,
+        "casting": false
+      },
+      "uses": [
+        {
+          "t": 73060.62730005513,
+          "before": 82,
+          "after": 135,
+          "spent": 1
+        },
+        {
+          "t": 73062.57750005517,
+          "before": 84,
+          "after": 137,
+          "spent": 1
+        },
+        {
+          "t": 73065.27690005502,
+          "before": 66,
+          "after": 119,
+          "spent": 1
+        },
+        {
+          "t": 73070.07650005513,
+          "before": 80,
+          "after": 133,
+          "spent": 1
+        },
+        {
+          "t": 73079.5178000551,
+          "before": 65,
+          "after": 118,
+          "spent": 1
+        },
+        {
+          "t": 73086.71430005512,
+          "before": 78,
+          "after": 131,
+          "spent": 1
+        },
+        {
+          "t": 73089.87020005519,
+          "before": 83,
+          "after": 136,
+          "spent": 1
+        },
+        {
+          "t": 73093.91800005514,
+          "before": 79,
+          "after": 132,
+          "spent": 1
+        }
+      ],
+      "casts": [
+        {
+          "cmd": "av:magic",
+          "time": 73055.36980005514,
+          "mana": 25
+        },
+        {
+          "cmd": "av:slot:3",
+          "time": 73055.82790005504,
+          "mana": 11
+        },
+        {
+          "cmd": "av:magic",
+          "time": 73058.52720005525,
+          "mana": 25
+        },
+        {
+          "cmd": "av:slot:3",
+          "time": 73058.96980005516,
+          "mana": 11
+        },
+        {
+          "cmd": "av:magic",
+          "time": 73063.61400005517,
+          "mana": 25
+        },
+        {
+          "cmd": "av:slot:0",
+          "time": 73064.07730005511,
+          "mana": 22
+        },
+        {
+          "cmd": "av:slot:3",
+          "time": 73068.1262000552,
+          "mana": 11
+        },
+        {
+          "cmd": "av:slot:3",
+          "time": 73073.07600005514,
+          "mana": 11
+        },
+        {
+          "cmd": "av:slot:3",
+          "time": 73077.11400005514,
+          "mana": 11
+        },
+        {
+          "cmd": "av:slot:3",
+          "time": 73082.07610005507,
+          "mana": 11
+        },
+        {
+          "cmd": "av:slot:3",
+          "time": 73087.02580005511,
+          "mana": 11
+        },
+        {
+          "cmd": "av:slot:3",
+          "time": 73092.12030005507,
+          "mana": 11
+        }
+      ]
+    },
+    {
+      "limit": 2,
+      "first": {
+        "t": 73055.36890005504,
+        "hp": 146,
+        "mana": 101,
+        "stock": 12,
+        "boss": 594,
+        "dead": false,
+        "casting": false
+      },
+      "last": {
+        "t": 73072.16890005517,
+        "hp": 0,
+        "mana": 10,
+        "stock": 0,
+        "boss": 409,
+        "dead": true,
+        "casting": false
+      },
+      "uses": [
+        {
+          "t": 73059.71950005525,
+          "before": 83,
+          "after": 136,
+          "spent": 1
+        },
+        {
+          "t": 73061.66960005516,
+          "before": 82,
+          "after": 135,
+          "spent": 1
+        }
+      ],
+      "casts": [
+        {
+          "cmd": "av:magic",
+          "time": 73055.36890005504,
+          "mana": 25
+        },
+        {
+          "cmd": "av:slot:3",
+          "time": 73055.82010005509,
+          "mana": 11
+        },
+        {
+          "cmd": "av:magic",
+          "time": 73058.52000005523,
+          "mana": 25
+        },
+        {
+          "cmd": "av:slot:3",
+          "time": 73058.97010005514,
+          "mana": 11
+        },
+        {
+          "cmd": "av:magic",
+          "time": 73063.76930005522,
+          "mana": 25
+        },
+        {
+          "cmd": "av:slot:0",
+          "time": 73064.21940005512,
+          "mana": 22
+        },
+        {
+          "cmd": "av:slot:3",
+          "time": 73068.11960005519,
+          "mana": 11
+        }
+      ]
+    },
+    {
+      "limit": 0,
+      "first": {
+        "t": 73055.36160005508,
+        "hp": 146,
+        "mana": 101,
+        "stock": 12,
+        "boss": 594,
+        "dead": false,
+        "casting": false
+      },
+      "last": {
+        "t": 73065.56110005507,
+        "hp": 0,
+        "mana": 5,
+        "stock": 0,
+        "boss": 394,
+        "dead": true,
+        "casting": false
+      },
+      "uses": [],
+      "casts": [
+        {
+          "cmd": "av:magic",
+          "time": 73055.36160005508,
+          "mana": 25
+        },
+        {
+          "cmd": "av:slot:3",
+          "time": 73055.50960005508,
+          "mana": 11
+        },
+        {
+          "cmd": "av:magic",
+          "time": 73058.36590005503,
+          "mana": 25
+        },
+        {
+          "cmd": "av:slot:3",
+          "time": 73058.81720005521,
+          "mana": 11
+        },
+        {
+          "cmd": "av:magic",
+          "time": 73061.37590005503,
+          "mana": 25
+        },
+        {
+          "cmd": "av:slot:3",
+          "time": 73061.95960005508,
+          "mana": 11
+        },
+        {
+          "cmd": "av:slot:3",
+          "time": 73064.96270005521,
+          "mana": 11
+        }
+      ]
+    }
+  ]
+}

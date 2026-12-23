@@ -1,0 +1,35 @@
+{
+  "depth": 60,
+  "weapon": "Besta",
+  "seed": 713,
+  "level": 39,
+  "attacks": 5,
+  "signals": [
+    [
+      0,
+      "enemy_gravedelver_artificer_lord",
+      "action_gravedelver_artificer_lord_special"
+    ],
+    [
+      60,
+      "enemy_construct_sentry",
+      "action_construct_sentry_special"
+    ],
+    [
+      108,
+      "enemy_gravedelver_artificer_lord",
+      "action_gravedelver_artificer_lord_melee"
+    ]
+  ],
+  "heroStart": 150,
+  "opponents": [
+    [
+      "enemy_gravedelver_artificer_lord",
+      483
+    ]
+  ],
+  "frames": 128,
+  "heroEnd": 79,
+  "enemyEnd": 307,
+  "remaining": 3
+}

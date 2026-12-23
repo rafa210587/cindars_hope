@@ -1,0 +1,114 @@
+[
+  {
+    "id": "spell_counterspell",
+    "castTime": 0,
+    "cost": 12,
+    "atInput": true,
+    "before": true,
+    "after": true
+  },
+  {
+    "id": "spell_mirror_image",
+    "castTime": 0.3,
+    "cost": 32,
+    "atInput": false,
+    "before": false,
+    "after": true
+  },
+  {
+    "id": "spell_haste",
+    "castTime": 0.2,
+    "cost": 18,
+    "atInput": false,
+    "before": false,
+    "after": true
+  },
+  {
+    "id": "spell_drain_life",
+    "castTime": 0.4,
+    "cost": 24,
+    "atInput": false,
+    "before": false,
+    "after": true
+  },
+  {
+    "id": "anya_echo",
+    "castTime": 0.9,
+    "cost": 44,
+    "atInput": false,
+    "before": false,
+    "after": true
+  },
+  {
+    "id": "arcane_projectile",
+    "castTime": 0.2,
+    "cost": 8,
+    "atInput": false,
+    "before": false,
+    "after": true
+  },
+  {
+    "id": "senya_rupture",
+    "castTime": 1,
+    "cost": 46,
+    "atInput": false,
+    "before": false,
+    "after": true
+  },
+  {
+    "id": "spell_arcane_barrier",
+    "castTime": 0.5,
+    "cost": 20,
+    "atInput": false,
+    "before": false,
+    "after": true
+  },
+  {
+    "id": "spell_fireball",
+    "castTime": 0,
+    "cost": 25,
+    "atInput": true,
+    "before": true,
+    "after": true
+  },
+  {
+    "id": "spell_flame_cone",
+    "castTime": 0.5,
+    "cost": 24,
+    "atInput": false,
+    "before": false,
+    "after": true
+  },
+  {
+    "id": "spell_heal",
+    "castTime": 0,
+    "cost": 30,
+    "atInput": true,
+    "before": true,
+    "after": true
+  },
+  {
+    "id": "spell_ice_nova",
+    "castTime": 0.4,
+    "cost": 22,
+    "atInput": false,
+    "before": false,
+    "after": true
+  },
+  {
+    "id": "spell_ice_spike",
+    "castTime": 0,
+    "cost": 20,
+    "atInput": true,
+    "before": true,
+    "after": true
+  },
+  {
+    "id": "spell_minor_heal",
+    "castTime": 1.2,
+    "cost": 18,
+    "atInput": false,
+    "before": false,
+    "after": true
+  }
+]

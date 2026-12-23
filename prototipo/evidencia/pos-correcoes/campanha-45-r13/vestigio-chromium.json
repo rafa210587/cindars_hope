@@ -1,0 +1,15 @@
+{
+  "source": "Cópia pós-Proteger, andar 85, campanha R12",
+  "observed": {
+    "day": 589,
+    "floor": 85,
+    "closed": false
+  },
+  "line": "Drenagem da alma · andar 85 · contida",
+  "restored": {
+    "day": 589,
+    "floor": 85,
+    "closed": true,
+    "result": "contained"
+  }
+}

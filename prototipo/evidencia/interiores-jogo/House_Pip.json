@@ -1,0 +1,15 @@
+{
+  "id": "House_Pip",
+  "interactions": [
+    {
+      "route": "interior",
+      "panel": "interior",
+      "title": "Interior"
+    }
+  ],
+  "failures": [],
+  "entered": true,
+  "walkPx": 52,
+  "returnPx": 0,
+  "exited": true
+}

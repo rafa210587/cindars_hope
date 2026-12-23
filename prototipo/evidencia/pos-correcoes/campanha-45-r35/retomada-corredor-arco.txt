@@ -1,0 +1,1 @@
+Rota do arco travada com quatro retornos no 81: abater quatro inimigos adicionais antes de correr à escada; repetir o critério nos próximos corredores.

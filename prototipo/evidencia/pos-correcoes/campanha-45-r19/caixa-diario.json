@@ -1,0 +1,1920 @@
+{
+  "firstDay": 906,
+  "lastDay": 1009,
+  "daysObserved": 104,
+  "daysWithActivity": 96,
+  "opening": 45340,
+  "closing": 35947,
+  "income": 700807,
+  "outgo": 710200,
+  "net": -9393,
+  "perObservedDay": {
+    "income": 6738.528846153846,
+    "outgo": 6828.846153846154,
+    "net": -90.3173076923077
+  },
+  "days": [
+    {
+      "day": 906,
+      "income": 45310,
+      "outgo": 45340,
+      "transactions": 2,
+      "groups": {
+        "Derrota · ouro nos pertences": {
+          "income": 0,
+          "outgo": 45340,
+          "transactions": 1
+        },
+        "Pedir recuperação a Anya": {
+          "income": 45310,
+          "outgo": 0,
+          "transactions": 1
+        }
+      },
+      "opening": 45340,
+      "closing": 45310
+    },
+    {
+      "day": 907,
+      "income": 0,
+      "outgo": 233,
+      "transactions": 6,
+      "groups": {
+        "Reparar Espada de aço": {
+          "income": 0,
+          "outgo": 33,
+          "transactions": 1
+        },
+        "Comprar · Poção de vida": {
+          "income": 0,
+          "outgo": 200,
+          "transactions": 5
+        }
+      },
+      "opening": 45310,
+      "closing": 45077
+    },
+    {
+      "day": 908,
+      "income": 0,
+      "outgo": 200,
+      "transactions": 5,
+      "groups": {
+        "Comprar · Poção de vida": {
+          "income": 0,
+          "outgo": 200,
+          "transactions": 5
+        }
+      },
+      "opening": 45077,
+      "closing": 44877
+    },
+    {
+      "day": 909,
+      "income": 0,
+      "outgo": 200,
+      "transactions": 5,
+      "groups": {
+        "Comprar · Poção de vida": {
+          "income": 0,
+          "outgo": 200,
+          "transactions": 5
+        }
+      },
+      "opening": 44877,
+      "closing": 44677
+    },
+    {
+      "day": 910,
+      "income": 0,
+      "outgo": 200,
+      "transactions": 5,
+      "groups": {
+        "Comprar · Poção de vida": {
+          "income": 0,
+          "outgo": 200,
+          "transactions": 5
+        }
+      },
+      "opening": 44677,
+      "closing": 44477
+    },
+    {
+      "day": 911,
+      "income": 0,
+      "outgo": 160,
+      "transactions": 4,
+      "groups": {
+        "Comprar · Poção de vida": {
+          "income": 0,
+          "outgo": 160,
+          "transactions": 4
+        }
+      },
+      "opening": 44477,
+      "closing": 44317
+    },
+    {
+      "day": 912,
+      "income": 44287,
+      "outgo": 44539,
+      "transactions": 8,
+      "groups": {
+        "Derrota · ouro nos pertences": {
+          "income": 0,
+          "outgo": 44317,
+          "transactions": 1
+        },
+        "Pedir recuperação a Anya": {
+          "income": 44287,
+          "outgo": 0,
+          "transactions": 1
+        },
+        "Reparar Espada de aço": {
+          "income": 0,
+          "outgo": 22,
+          "transactions": 1
+        },
+        "Comprar · Poção de vida": {
+          "income": 0,
+          "outgo": 200,
+          "transactions": 5
+        }
+      },
+      "opening": 44317,
+      "closing": 44065
+    },
+    {
+      "day": 913,
+      "income": 0,
+      "outgo": 200,
+      "transactions": 5,
+      "groups": {
+        "Comprar · Poção de vida": {
+          "income": 0,
+          "outgo": 200,
+          "transactions": 5
+        }
+      },
+      "opening": 44065,
+      "closing": 43865
+    },
+    {
+      "day": 914,
+      "income": 0,
+      "outgo": 200,
+      "transactions": 5,
+      "groups": {
+        "Comprar · Poção de vida": {
+          "income": 0,
+          "outgo": 200,
+          "transactions": 5
+        }
+      },
+      "opening": 43865,
+      "closing": 43665
+    },
+    {
+      "day": 915,
+      "income": 0,
+      "outgo": 200,
+      "transactions": 5,
+      "groups": {
+        "Comprar · Poção de vida": {
+          "income": 0,
+          "outgo": 200,
+          "transactions": 5
+        }
+      },
+      "opening": 43665,
+      "closing": 43465
+    },
+    {
+      "day": 916,
+      "income": 0,
+      "outgo": 160,
+      "transactions": 4,
+      "groups": {
+        "Comprar · Poção de vida": {
+          "income": 0,
+          "outgo": 160,
+          "transactions": 4
+        }
+      },
+      "opening": 43465,
+      "closing": 43305
+    },
+    {
+      "day": 917,
+      "income": 43275,
+      "outgo": 43505,
+      "transactions": 7,
+      "groups": {
+        "Derrota · ouro nos pertences": {
+          "income": 0,
+          "outgo": 43305,
+          "transactions": 1
+        },
+        "Pedir recuperação a Anya": {
+          "income": 43275,
+          "outgo": 0,
+          "transactions": 1
+        },
+        "Comprar · Poção de vida": {
+          "income": 0,
+          "outgo": 200,
+          "transactions": 5
+        }
+      },
+      "opening": 43305,
+      "closing": 43075
+    },
+    {
+      "day": 918,
+      "income": 0,
+      "outgo": 200,
+      "transactions": 5,
+      "groups": {
+        "Comprar · Poção de vida": {
+          "income": 0,
+          "outgo": 200,
+          "transactions": 5
+        }
+      },
+      "opening": 43075,
+      "closing": 42875
+    },
+    {
+      "day": 919,
+      "income": 0,
+      "outgo": 200,
+      "transactions": 5,
+      "groups": {
+        "Comprar · Poção de vida": {
+          "income": 0,
+          "outgo": 200,
+          "transactions": 5
+        }
+      },
+      "opening": 42875,
+      "closing": 42675
+    },
+    {
+      "day": 920,
+      "income": 0,
+      "outgo": 200,
+      "transactions": 5,
+      "groups": {
+        "Comprar · Poção de vida": {
+          "income": 0,
+          "outgo": 200,
+          "transactions": 5
+        }
+      },
+      "opening": 42675,
+      "closing": 42475
+    },
+    {
+      "day": 921,
+      "income": 0,
+      "outgo": 160,
+      "transactions": 4,
+      "groups": {
+        "Comprar · Poção de vida": {
+          "income": 0,
+          "outgo": 160,
+          "transactions": 4
+        }
+      },
+      "opening": 42475,
+      "closing": 42315
+    },
+    {
+      "day": 922,
+      "income": 0,
+      "outgo": 0,
+      "transactions": 0,
+      "groups": {},
+      "opening": 42315,
+      "closing": 42315
+    },
+    {
+      "day": 923,
+      "income": 340,
+      "outgo": 0,
+      "transactions": 1,
+      "groups": {
+        "Aguardar 1 hora": {
+          "income": 340,
+          "outgo": 0,
+          "transactions": 1
+        }
+      },
+      "opening": 42315,
+      "closing": 42655
+    },
+    {
+      "day": 924,
+      "income": 0,
+      "outgo": 0,
+      "transactions": 0,
+      "groups": {},
+      "opening": 42655,
+      "closing": 42655
+    },
+    {
+      "day": 925,
+      "income": 0,
+      "outgo": 0,
+      "transactions": 0,
+      "groups": {},
+      "opening": 42655,
+      "closing": 42655
+    },
+    {
+      "day": 926,
+      "income": 0,
+      "outgo": 0,
+      "transactions": 0,
+      "groups": {},
+      "opening": 42655,
+      "closing": 42655
+    },
+    {
+      "day": 927,
+      "income": 0,
+      "outgo": 100,
+      "transactions": 5,
+      "groups": {
+        "Comprar · Pão": {
+          "income": 0,
+          "outgo": 100,
+          "transactions": 5
+        }
+      },
+      "opening": 42655,
+      "closing": 42555
+    },
+    {
+      "day": 928,
+      "income": 42505,
+      "outgo": 42555,
+      "transactions": 3,
+      "groups": {
+        "Comprar · Pão": {
+          "income": 0,
+          "outgo": 20,
+          "transactions": 1
+        },
+        "Derrota · ouro nos pertences": {
+          "income": 0,
+          "outgo": 42535,
+          "transactions": 1
+        },
+        "Pedir recuperação a Anya": {
+          "income": 42505,
+          "outgo": 0,
+          "transactions": 1
+        }
+      },
+      "opening": 42555,
+      "closing": 42505
+    },
+    {
+      "day": 929,
+      "income": 0,
+      "outgo": 0,
+      "transactions": 0,
+      "groups": {},
+      "opening": 42505,
+      "closing": 42505
+    },
+    {
+      "day": 930,
+      "income": 0,
+      "outgo": 20,
+      "transactions": 1,
+      "groups": {
+        "Comprar · Pão": {
+          "income": 0,
+          "outgo": 20,
+          "transactions": 1
+        }
+      },
+      "opening": 42505,
+      "closing": 42485
+    },
+    {
+      "day": 931,
+      "income": 0,
+      "outgo": 20,
+      "transactions": 1,
+      "groups": {
+        "Comprar · Pão": {
+          "income": 0,
+          "outgo": 20,
+          "transactions": 1
+        }
+      },
+      "opening": 42485,
+      "closing": 42465
+    },
+    {
+      "day": 932,
+      "income": 0,
+      "outgo": 0,
+      "transactions": 0,
+      "groups": {},
+      "opening": 42465,
+      "closing": 42465
+    },
+    {
+      "day": 933,
+      "income": 0,
+      "outgo": 20,
+      "transactions": 1,
+      "groups": {
+        "Comprar · Pão": {
+          "income": 0,
+          "outgo": 20,
+          "transactions": 1
+        }
+      },
+      "opening": 42465,
+      "closing": 42445
+    },
+    {
+      "day": 934,
+      "income": 0,
+      "outgo": 0,
+      "transactions": 0,
+      "groups": {},
+      "opening": 42445,
+      "closing": 42445
+    },
+    {
+      "day": 935,
+      "income": 0,
+      "outgo": 20,
+      "transactions": 1,
+      "groups": {
+        "Comprar · Pão": {
+          "income": 0,
+          "outgo": 20,
+          "transactions": 1
+        }
+      },
+      "opening": 42445,
+      "closing": 42425
+    },
+    {
+      "day": 936,
+      "income": 0,
+      "outgo": 220,
+      "transactions": 6,
+      "groups": {
+        "Comprar · Poção pequena de vida": {
+          "income": 0,
+          "outgo": 200,
+          "transactions": 5
+        },
+        "Comprar · Pão": {
+          "income": 0,
+          "outgo": 20,
+          "transactions": 1
+        }
+      },
+      "opening": 42425,
+      "closing": 42205
+    },
+    {
+      "day": 937,
+      "income": 0,
+      "outgo": 200,
+      "transactions": 5,
+      "groups": {
+        "Comprar · Poção pequena de vida": {
+          "income": 0,
+          "outgo": 200,
+          "transactions": 5
+        }
+      },
+      "opening": 42205,
+      "closing": 42005
+    },
+    {
+      "day": 938,
+      "income": 0,
+      "outgo": 220,
+      "transactions": 6,
+      "groups": {
+        "Comprar · Poção pequena de vida": {
+          "income": 0,
+          "outgo": 200,
+          "transactions": 5
+        },
+        "Comprar · Pão": {
+          "income": 0,
+          "outgo": 20,
+          "transactions": 1
+        }
+      },
+      "opening": 42005,
+      "closing": 41785
+    },
+    {
+      "day": 939,
+      "income": 0,
+      "outgo": 200,
+      "transactions": 5,
+      "groups": {
+        "Comprar · Poção pequena de vida": {
+          "income": 0,
+          "outgo": 200,
+          "transactions": 5
+        }
+      },
+      "opening": 41785,
+      "closing": 41585
+    },
+    {
+      "day": 940,
+      "income": 0,
+      "outgo": 220,
+      "transactions": 6,
+      "groups": {
+        "Comprar · Poção pequena de vida": {
+          "income": 0,
+          "outgo": 200,
+          "transactions": 5
+        },
+        "Comprar · Pão": {
+          "income": 0,
+          "outgo": 20,
+          "transactions": 1
+        }
+      },
+      "opening": 41585,
+      "closing": 41365
+    },
+    {
+      "day": 941,
+      "income": 0,
+      "outgo": 200,
+      "transactions": 5,
+      "groups": {
+        "Comprar · Poção pequena de vida": {
+          "income": 0,
+          "outgo": 200,
+          "transactions": 5
+        }
+      },
+      "opening": 41365,
+      "closing": 41165
+    },
+    {
+      "day": 942,
+      "income": 0,
+      "outgo": 220,
+      "transactions": 6,
+      "groups": {
+        "Comprar · Poção pequena de vida": {
+          "income": 0,
+          "outgo": 200,
+          "transactions": 5
+        },
+        "Comprar · Pão": {
+          "income": 0,
+          "outgo": 20,
+          "transactions": 1
+        }
+      },
+      "opening": 41165,
+      "closing": 40945
+    },
+    {
+      "day": 943,
+      "income": 0,
+      "outgo": 40,
+      "transactions": 1,
+      "groups": {
+        "Comprar · Poção pequena de vida": {
+          "income": 0,
+          "outgo": 40,
+          "transactions": 1
+        }
+      },
+      "opening": 40945,
+      "closing": 40905
+    },
+    {
+      "day": 944,
+      "income": 40875,
+      "outgo": 41125,
+      "transactions": 8,
+      "groups": {
+        "Derrota · ouro nos pertences": {
+          "income": 0,
+          "outgo": 40905,
+          "transactions": 1
+        },
+        "Pedir recuperação a Anya": {
+          "income": 40875,
+          "outgo": 0,
+          "transactions": 1
+        },
+        "Comprar · Poção pequena de vida": {
+          "income": 0,
+          "outgo": 200,
+          "transactions": 5
+        },
+        "Comprar · Pão": {
+          "income": 0,
+          "outgo": 20,
+          "transactions": 1
+        }
+      },
+      "opening": 40905,
+      "closing": 40655
+    },
+    {
+      "day": 945,
+      "income": 0,
+      "outgo": 200,
+      "transactions": 5,
+      "groups": {
+        "Comprar · Poção pequena de vida": {
+          "income": 0,
+          "outgo": 200,
+          "transactions": 5
+        }
+      },
+      "opening": 40655,
+      "closing": 40455
+    },
+    {
+      "day": 946,
+      "income": 0,
+      "outgo": 220,
+      "transactions": 6,
+      "groups": {
+        "Comprar · Poção pequena de vida": {
+          "income": 0,
+          "outgo": 200,
+          "transactions": 5
+        },
+        "Comprar · Pão": {
+          "income": 0,
+          "outgo": 20,
+          "transactions": 1
+        }
+      },
+      "opening": 40455,
+      "closing": 40235
+    },
+    {
+      "day": 947,
+      "income": 0,
+      "outgo": 200,
+      "transactions": 5,
+      "groups": {
+        "Comprar · Poção pequena de vida": {
+          "income": 0,
+          "outgo": 200,
+          "transactions": 5
+        }
+      },
+      "opening": 40235,
+      "closing": 40035
+    },
+    {
+      "day": 948,
+      "income": 0,
+      "outgo": 220,
+      "transactions": 6,
+      "groups": {
+        "Comprar · Poção pequena de vida": {
+          "income": 0,
+          "outgo": 200,
+          "transactions": 5
+        },
+        "Comprar · Pão": {
+          "income": 0,
+          "outgo": 20,
+          "transactions": 1
+        }
+      },
+      "opening": 40035,
+      "closing": 39815
+    },
+    {
+      "day": 949,
+      "income": 0,
+      "outgo": 200,
+      "transactions": 5,
+      "groups": {
+        "Comprar · Poção pequena de vida": {
+          "income": 0,
+          "outgo": 200,
+          "transactions": 5
+        }
+      },
+      "opening": 39815,
+      "closing": 39615
+    },
+    {
+      "day": 950,
+      "income": 0,
+      "outgo": 220,
+      "transactions": 6,
+      "groups": {
+        "Comprar · Poção pequena de vida": {
+          "income": 0,
+          "outgo": 200,
+          "transactions": 5
+        },
+        "Comprar · Pão": {
+          "income": 0,
+          "outgo": 20,
+          "transactions": 1
+        }
+      },
+      "opening": 39615,
+      "closing": 39395
+    },
+    {
+      "day": 951,
+      "income": 0,
+      "outgo": 40,
+      "transactions": 1,
+      "groups": {
+        "Comprar · Poção pequena de vida": {
+          "income": 0,
+          "outgo": 40,
+          "transactions": 1
+        }
+      },
+      "opening": 39395,
+      "closing": 39355
+    },
+    {
+      "day": 952,
+      "income": 39325,
+      "outgo": 39827,
+      "transactions": 13,
+      "groups": {
+        "Derrota · ouro nos pertences": {
+          "income": 0,
+          "outgo": 39355,
+          "transactions": 1
+        },
+        "Pedir recuperação a Anya": {
+          "income": 39325,
+          "outgo": 0,
+          "transactions": 1
+        },
+        "Reparar Arco de ferro meteórico": {
+          "income": 0,
+          "outgo": 172,
+          "transactions": 1
+        },
+        "Comprar · Flecha de madeira ×10": {
+          "income": 0,
+          "outgo": 80,
+          "transactions": 4
+        },
+        "Comprar · Poção pequena de vida": {
+          "income": 0,
+          "outgo": 200,
+          "transactions": 5
+        },
+        "Comprar · Pão": {
+          "income": 0,
+          "outgo": 20,
+          "transactions": 1
+        }
+      },
+      "opening": 39355,
+      "closing": 38853
+    },
+    {
+      "day": 953,
+      "income": 0,
+      "outgo": 200,
+      "transactions": 5,
+      "groups": {
+        "Comprar · Poção pequena de vida": {
+          "income": 0,
+          "outgo": 200,
+          "transactions": 5
+        }
+      },
+      "opening": 38853,
+      "closing": 38653
+    },
+    {
+      "day": 954,
+      "income": 0,
+      "outgo": 220,
+      "transactions": 6,
+      "groups": {
+        "Comprar · Poção pequena de vida": {
+          "income": 0,
+          "outgo": 200,
+          "transactions": 5
+        },
+        "Comprar · Pão": {
+          "income": 0,
+          "outgo": 20,
+          "transactions": 1
+        }
+      },
+      "opening": 38653,
+      "closing": 38433
+    },
+    {
+      "day": 955,
+      "income": 0,
+      "outgo": 200,
+      "transactions": 5,
+      "groups": {
+        "Comprar · Poção pequena de vida": {
+          "income": 0,
+          "outgo": 200,
+          "transactions": 5
+        }
+      },
+      "opening": 38433,
+      "closing": 38233
+    },
+    {
+      "day": 956,
+      "income": 0,
+      "outgo": 220,
+      "transactions": 6,
+      "groups": {
+        "Comprar · Poção pequena de vida": {
+          "income": 0,
+          "outgo": 200,
+          "transactions": 5
+        },
+        "Comprar · Pão": {
+          "income": 0,
+          "outgo": 20,
+          "transactions": 1
+        }
+      },
+      "opening": 38233,
+      "closing": 38013
+    },
+    {
+      "day": 957,
+      "income": 0,
+      "outgo": 220,
+      "transactions": 6,
+      "groups": {
+        "Comprar · Poção pequena de vida": {
+          "income": 0,
+          "outgo": 200,
+          "transactions": 5
+        },
+        "Comprar · Pão": {
+          "income": 0,
+          "outgo": 20,
+          "transactions": 1
+        }
+      },
+      "opening": 38013,
+      "closing": 37793
+    },
+    {
+      "day": 958,
+      "income": 0,
+      "outgo": 200,
+      "transactions": 5,
+      "groups": {
+        "Comprar · Poção pequena de vida": {
+          "income": 0,
+          "outgo": 200,
+          "transactions": 5
+        }
+      },
+      "opening": 37793,
+      "closing": 37593
+    },
+    {
+      "day": 959,
+      "income": 0,
+      "outgo": 60,
+      "transactions": 2,
+      "groups": {
+        "Comprar · Poção pequena de vida": {
+          "income": 0,
+          "outgo": 40,
+          "transactions": 1
+        },
+        "Comprar · Pão": {
+          "income": 0,
+          "outgo": 20,
+          "transactions": 1
+        }
+      },
+      "opening": 37593,
+      "closing": 37533
+    },
+    {
+      "day": 960,
+      "income": 37503,
+      "outgo": 37973,
+      "transactions": 12,
+      "groups": {
+        "Derrota · ouro nos pertences": {
+          "income": 0,
+          "outgo": 37533,
+          "transactions": 1
+        },
+        "Pedir recuperação a Anya": {
+          "income": 37503,
+          "outgo": 0,
+          "transactions": 1
+        },
+        "Reparar Arco de ferro meteórico": {
+          "income": 0,
+          "outgo": 160,
+          "transactions": 1
+        },
+        "Comprar · Flecha de madeira ×10": {
+          "income": 0,
+          "outgo": 80,
+          "transactions": 4
+        },
+        "Comprar · Poção pequena de vida": {
+          "income": 0,
+          "outgo": 200,
+          "transactions": 5
+        }
+      },
+      "opening": 37533,
+      "closing": 37063
+    },
+    {
+      "day": 961,
+      "income": 0,
+      "outgo": 200,
+      "transactions": 5,
+      "groups": {
+        "Comprar · Poção pequena de vida": {
+          "income": 0,
+          "outgo": 200,
+          "transactions": 5
+        }
+      },
+      "opening": 37063,
+      "closing": 36863
+    },
+    {
+      "day": 962,
+      "income": 0,
+      "outgo": 220,
+      "transactions": 6,
+      "groups": {
+        "Comprar · Poção pequena de vida": {
+          "income": 0,
+          "outgo": 200,
+          "transactions": 5
+        },
+        "Comprar · Pão": {
+          "income": 0,
+          "outgo": 20,
+          "transactions": 1
+        }
+      },
+      "opening": 36863,
+      "closing": 36643
+    },
+    {
+      "day": 963,
+      "income": 0,
+      "outgo": 200,
+      "transactions": 5,
+      "groups": {
+        "Comprar · Poção pequena de vida": {
+          "income": 0,
+          "outgo": 200,
+          "transactions": 5
+        }
+      },
+      "opening": 36643,
+      "closing": 36443
+    },
+    {
+      "day": 964,
+      "income": 0,
+      "outgo": 220,
+      "transactions": 6,
+      "groups": {
+        "Comprar · Poção pequena de vida": {
+          "income": 0,
+          "outgo": 200,
+          "transactions": 5
+        },
+        "Comprar · Pão": {
+          "income": 0,
+          "outgo": 20,
+          "transactions": 1
+        }
+      },
+      "opening": 36443,
+      "closing": 36223
+    },
+    {
+      "day": 965,
+      "income": 0,
+      "outgo": 220,
+      "transactions": 6,
+      "groups": {
+        "Comprar · Poção pequena de vida": {
+          "income": 0,
+          "outgo": 200,
+          "transactions": 5
+        },
+        "Comprar · Pão": {
+          "income": 0,
+          "outgo": 20,
+          "transactions": 1
+        }
+      },
+      "opening": 36223,
+      "closing": 36003
+    },
+    {
+      "day": 966,
+      "income": 0,
+      "outgo": 200,
+      "transactions": 5,
+      "groups": {
+        "Comprar · Poção pequena de vida": {
+          "income": 0,
+          "outgo": 200,
+          "transactions": 5
+        }
+      },
+      "opening": 36003,
+      "closing": 35803
+    },
+    {
+      "day": 967,
+      "income": 0,
+      "outgo": 60,
+      "transactions": 2,
+      "groups": {
+        "Comprar · Poção pequena de vida": {
+          "income": 0,
+          "outgo": 40,
+          "transactions": 1
+        },
+        "Comprar · Pão": {
+          "income": 0,
+          "outgo": 20,
+          "transactions": 1
+        }
+      },
+      "opening": 35803,
+      "closing": 35743
+    },
+    {
+      "day": 968,
+      "income": 0,
+      "outgo": 0,
+      "transactions": 0,
+      "groups": {},
+      "opening": 35743,
+      "closing": 35743
+    },
+    {
+      "day": 969,
+      "income": 0,
+      "outgo": 564,
+      "transactions": 12,
+      "groups": {
+        "Reparar Arco de ferro meteórico": {
+          "income": 0,
+          "outgo": 244,
+          "transactions": 1
+        },
+        "Comprar · Flecha de madeira ×10": {
+          "income": 0,
+          "outgo": 120,
+          "transactions": 6
+        },
+        "Comprar · Poção pequena de vida": {
+          "income": 0,
+          "outgo": 200,
+          "transactions": 5
+        }
+      },
+      "opening": 35743,
+      "closing": 35179
+    },
+    {
+      "day": 970,
+      "income": 9600,
+      "outgo": 220,
+      "transactions": 7,
+      "groups": {
+        "Aguardar 1 hora": {
+          "income": 9600,
+          "outgo": 0,
+          "transactions": 1
+        },
+        "Comprar · Poção pequena de vida": {
+          "income": 0,
+          "outgo": 200,
+          "transactions": 5
+        },
+        "Comprar · Pão": {
+          "income": 0,
+          "outgo": 20,
+          "transactions": 1
+        }
+      },
+      "opening": 35179,
+      "closing": 44559
+    },
+    {
+      "day": 971,
+      "income": 0,
+      "outgo": 200,
+      "transactions": 5,
+      "groups": {
+        "Comprar · Poção pequena de vida": {
+          "income": 0,
+          "outgo": 200,
+          "transactions": 5
+        }
+      },
+      "opening": 44559,
+      "closing": 44359
+    },
+    {
+      "day": 972,
+      "income": 0,
+      "outgo": 220,
+      "transactions": 6,
+      "groups": {
+        "Comprar · Poção pequena de vida": {
+          "income": 0,
+          "outgo": 200,
+          "transactions": 5
+        },
+        "Comprar · Pão": {
+          "income": 0,
+          "outgo": 20,
+          "transactions": 1
+        }
+      },
+      "opening": 44359,
+      "closing": 44139
+    },
+    {
+      "day": 973,
+      "income": 0,
+      "outgo": 200,
+      "transactions": 5,
+      "groups": {
+        "Comprar · Poção pequena de vida": {
+          "income": 0,
+          "outgo": 200,
+          "transactions": 5
+        }
+      },
+      "opening": 44139,
+      "closing": 43939
+    },
+    {
+      "day": 974,
+      "income": 0,
+      "outgo": 220,
+      "transactions": 6,
+      "groups": {
+        "Comprar · Poção pequena de vida": {
+          "income": 0,
+          "outgo": 200,
+          "transactions": 5
+        },
+        "Comprar · Pão": {
+          "income": 0,
+          "outgo": 20,
+          "transactions": 1
+        }
+      },
+      "opening": 43939,
+      "closing": 43719
+    },
+    {
+      "day": 975,
+      "income": 0,
+      "outgo": 200,
+      "transactions": 5,
+      "groups": {
+        "Comprar · Poção pequena de vida": {
+          "income": 0,
+          "outgo": 200,
+          "transactions": 5
+        }
+      },
+      "opening": 43719,
+      "closing": 43519
+    },
+    {
+      "day": 976,
+      "income": 0,
+      "outgo": 60,
+      "transactions": 2,
+      "groups": {
+        "Comprar · Poção pequena de vida": {
+          "income": 0,
+          "outgo": 40,
+          "transactions": 1
+        },
+        "Comprar · Pão": {
+          "income": 0,
+          "outgo": 20,
+          "transactions": 1
+        }
+      },
+      "opening": 43519,
+      "closing": 43459
+    },
+    {
+      "day": 977,
+      "income": 86612,
+      "outgo": 87088,
+      "transactions": 10,
+      "groups": {
+        "Derrota · ouro nos pertences": {
+          "income": 0,
+          "outgo": 86672,
+          "transactions": 2
+        },
+        "Pedir recuperação a Anya": {
+          "income": 86612,
+          "outgo": 0,
+          "transactions": 2
+        },
+        "Reparar Cajado de ferro meteórico": {
+          "income": 0,
+          "outgo": 216,
+          "transactions": 1
+        },
+        "Comprar · Poção pequena de vida": {
+          "income": 0,
+          "outgo": 200,
+          "transactions": 5
+        }
+      },
+      "opening": 43459,
+      "closing": 42983
+    },
+    {
+      "day": 978,
+      "income": 0,
+      "outgo": 220,
+      "transactions": 6,
+      "groups": {
+        "Comprar · Poção pequena de vida": {
+          "income": 0,
+          "outgo": 200,
+          "transactions": 5
+        },
+        "Comprar · Pão": {
+          "income": 0,
+          "outgo": 20,
+          "transactions": 1
+        }
+      },
+      "opening": 42983,
+      "closing": 42763
+    },
+    {
+      "day": 979,
+      "income": 0,
+      "outgo": 200,
+      "transactions": 5,
+      "groups": {
+        "Comprar · Poção pequena de vida": {
+          "income": 0,
+          "outgo": 200,
+          "transactions": 5
+        }
+      },
+      "opening": 42763,
+      "closing": 42563
+    },
+    {
+      "day": 980,
+      "income": 0,
+      "outgo": 220,
+      "transactions": 6,
+      "groups": {
+        "Comprar · Poção pequena de vida": {
+          "income": 0,
+          "outgo": 200,
+          "transactions": 5
+        },
+        "Comprar · Pão": {
+          "income": 0,
+          "outgo": 20,
+          "transactions": 1
+        }
+      },
+      "opening": 42563,
+      "closing": 42343
+    },
+    {
+      "day": 981,
+      "income": 0,
+      "outgo": 200,
+      "transactions": 5,
+      "groups": {
+        "Comprar · Poção pequena de vida": {
+          "income": 0,
+          "outgo": 200,
+          "transactions": 5
+        }
+      },
+      "opening": 42343,
+      "closing": 42143
+    },
+    {
+      "day": 982,
+      "income": 0,
+      "outgo": 220,
+      "transactions": 6,
+      "groups": {
+        "Comprar · Poção pequena de vida": {
+          "income": 0,
+          "outgo": 200,
+          "transactions": 5
+        },
+        "Comprar · Pão": {
+          "income": 0,
+          "outgo": 20,
+          "transactions": 1
+        }
+      },
+      "opening": 42143,
+      "closing": 41923
+    },
+    {
+      "day": 983,
+      "income": 41893,
+      "outgo": 42252,
+      "transactions": 8,
+      "groups": {
+        "Derrota · ouro nos pertences": {
+          "income": 0,
+          "outgo": 41923,
+          "transactions": 1
+        },
+        "Pedir recuperação a Anya": {
+          "income": 41893,
+          "outgo": 0,
+          "transactions": 1
+        },
+        "Reparar Cajado de ferro meteórico": {
+          "income": 0,
+          "outgo": 129,
+          "transactions": 1
+        },
+        "Comprar · Poção pequena de vida": {
+          "income": 0,
+          "outgo": 200,
+          "transactions": 5
+        }
+      },
+      "opening": 41923,
+      "closing": 41564
+    },
+    {
+      "day": 984,
+      "income": 0,
+      "outgo": 120,
+      "transactions": 3,
+      "groups": {
+        "Comprar · Poção pequena de vida": {
+          "income": 0,
+          "outgo": 120,
+          "transactions": 3
+        }
+      },
+      "opening": 41564,
+      "closing": 41444
+    },
+    {
+      "day": 985,
+      "income": 41414,
+      "outgo": 41664,
+      "transactions": 8,
+      "groups": {
+        "Derrota · ouro nos pertences": {
+          "income": 0,
+          "outgo": 41444,
+          "transactions": 1
+        },
+        "Pedir recuperação a Anya": {
+          "income": 41414,
+          "outgo": 0,
+          "transactions": 1
+        },
+        "Comprar · Poção pequena de vida": {
+          "income": 0,
+          "outgo": 200,
+          "transactions": 5
+        },
+        "Comprar · Pão": {
+          "income": 0,
+          "outgo": 20,
+          "transactions": 1
+        }
+      },
+      "opening": 41444,
+      "closing": 41194
+    },
+    {
+      "day": 986,
+      "income": 0,
+      "outgo": 200,
+      "transactions": 5,
+      "groups": {
+        "Comprar · Poção pequena de vida": {
+          "income": 0,
+          "outgo": 200,
+          "transactions": 5
+        }
+      },
+      "opening": 41194,
+      "closing": 40994
+    },
+    {
+      "day": 987,
+      "income": 0,
+      "outgo": 220,
+      "transactions": 6,
+      "groups": {
+        "Comprar · Poção pequena de vida": {
+          "income": 0,
+          "outgo": 200,
+          "transactions": 5
+        },
+        "Comprar · Pão": {
+          "income": 0,
+          "outgo": 20,
+          "transactions": 1
+        }
+      },
+      "opening": 40994,
+      "closing": 40774
+    },
+    {
+      "day": 988,
+      "income": 0,
+      "outgo": 200,
+      "transactions": 5,
+      "groups": {
+        "Comprar · Poção pequena de vida": {
+          "income": 0,
+          "outgo": 200,
+          "transactions": 5
+        }
+      },
+      "opening": 40774,
+      "closing": 40574
+    },
+    {
+      "day": 989,
+      "income": 0,
+      "outgo": 220,
+      "transactions": 6,
+      "groups": {
+        "Comprar · Poção pequena de vida": {
+          "income": 0,
+          "outgo": 200,
+          "transactions": 5
+        },
+        "Comprar · Pão": {
+          "income": 0,
+          "outgo": 20,
+          "transactions": 1
+        }
+      },
+      "opening": 40574,
+      "closing": 40354
+    },
+    {
+      "day": 990,
+      "income": 0,
+      "outgo": 200,
+      "transactions": 5,
+      "groups": {
+        "Comprar · Poção pequena de vida": {
+          "income": 0,
+          "outgo": 200,
+          "transactions": 5
+        }
+      },
+      "opening": 40354,
+      "closing": 40154
+    },
+    {
+      "day": 991,
+      "income": 40124,
+      "outgo": 40374,
+      "transactions": 8,
+      "groups": {
+        "Derrota · ouro nos pertences": {
+          "income": 0,
+          "outgo": 40154,
+          "transactions": 1
+        },
+        "Pedir recuperação a Anya": {
+          "income": 40124,
+          "outgo": 0,
+          "transactions": 1
+        },
+        "Comprar · Poção pequena de vida": {
+          "income": 0,
+          "outgo": 200,
+          "transactions": 5
+        },
+        "Comprar · Pão": {
+          "income": 0,
+          "outgo": 20,
+          "transactions": 1
+        }
+      },
+      "opening": 40154,
+      "closing": 39904
+    },
+    {
+      "day": 992,
+      "income": 0,
+      "outgo": 200,
+      "transactions": 5,
+      "groups": {
+        "Comprar · Poção pequena de vida": {
+          "income": 0,
+          "outgo": 200,
+          "transactions": 5
+        }
+      },
+      "opening": 39904,
+      "closing": 39704
+    },
+    {
+      "day": 993,
+      "income": 0,
+      "outgo": 220,
+      "transactions": 6,
+      "groups": {
+        "Comprar · Poção pequena de vida": {
+          "income": 0,
+          "outgo": 200,
+          "transactions": 5
+        },
+        "Comprar · Pão": {
+          "income": 0,
+          "outgo": 20,
+          "transactions": 1
+        }
+      },
+      "opening": 39704,
+      "closing": 39484
+    },
+    {
+      "day": 994,
+      "income": 39454,
+      "outgo": 39684,
+      "transactions": 7,
+      "groups": {
+        "Derrota · ouro nos pertences": {
+          "income": 0,
+          "outgo": 39484,
+          "transactions": 1
+        },
+        "Pedir recuperação a Anya": {
+          "income": 39454,
+          "outgo": 0,
+          "transactions": 1
+        },
+        "Comprar · Poção pequena de vida": {
+          "income": 0,
+          "outgo": 200,
+          "transactions": 5
+        }
+      },
+      "opening": 39484,
+      "closing": 39254
+    },
+    {
+      "day": 995,
+      "income": 0,
+      "outgo": 200,
+      "transactions": 5,
+      "groups": {
+        "Comprar · Poção pequena de vida": {
+          "income": 0,
+          "outgo": 200,
+          "transactions": 5
+        }
+      },
+      "opening": 39254,
+      "closing": 39054
+    },
+    {
+      "day": 996,
+      "income": 0,
+      "outgo": 220,
+      "transactions": 6,
+      "groups": {
+        "Comprar · Poção pequena de vida": {
+          "income": 0,
+          "outgo": 200,
+          "transactions": 5
+        },
+        "Comprar · Pão": {
+          "income": 0,
+          "outgo": 20,
+          "transactions": 1
+        }
+      },
+      "opening": 39054,
+      "closing": 38834
+    },
+    {
+      "day": 997,
+      "income": 0,
+      "outgo": 200,
+      "transactions": 5,
+      "groups": {
+        "Comprar · Poção pequena de vida": {
+          "income": 0,
+          "outgo": 200,
+          "transactions": 5
+        }
+      },
+      "opening": 38834,
+      "closing": 38634
+    },
+    {
+      "day": 998,
+      "income": 0,
+      "outgo": 220,
+      "transactions": 6,
+      "groups": {
+        "Comprar · Poção pequena de vida": {
+          "income": 0,
+          "outgo": 200,
+          "transactions": 5
+        },
+        "Comprar · Pão": {
+          "income": 0,
+          "outgo": 20,
+          "transactions": 1
+        }
+      },
+      "opening": 38634,
+      "closing": 38414
+    },
+    {
+      "day": 999,
+      "income": 0,
+      "outgo": 200,
+      "transactions": 5,
+      "groups": {
+        "Comprar · Poção pequena de vida": {
+          "income": 0,
+          "outgo": 200,
+          "transactions": 5
+        }
+      },
+      "opening": 38414,
+      "closing": 38214
+    },
+    {
+      "day": 1000,
+      "income": 38184,
+      "outgo": 38536,
+      "transactions": 9,
+      "groups": {
+        "Derrota · ouro nos pertences": {
+          "income": 0,
+          "outgo": 38214,
+          "transactions": 1
+        },
+        "Pedir recuperação a Anya": {
+          "income": 38184,
+          "outgo": 0,
+          "transactions": 1
+        },
+        "Reparar Cajado de ferro meteórico": {
+          "income": 0,
+          "outgo": 102,
+          "transactions": 1
+        },
+        "Comprar · Poção pequena de vida": {
+          "income": 0,
+          "outgo": 200,
+          "transactions": 5
+        },
+        "Comprar · Pão": {
+          "income": 0,
+          "outgo": 20,
+          "transactions": 1
+        }
+      },
+      "opening": 38214,
+      "closing": 37862
+    },
+    {
+      "day": 1001,
+      "income": 0,
+      "outgo": 200,
+      "transactions": 5,
+      "groups": {
+        "Comprar · Poção pequena de vida": {
+          "income": 0,
+          "outgo": 200,
+          "transactions": 5
+        }
+      },
+      "opening": 37862,
+      "closing": 37662
+    },
+    {
+      "day": 1002,
+      "income": 0,
+      "outgo": 220,
+      "transactions": 6,
+      "groups": {
+        "Comprar · Poção pequena de vida": {
+          "income": 0,
+          "outgo": 200,
+          "transactions": 5
+        },
+        "Comprar · Pão": {
+          "income": 0,
+          "outgo": 20,
+          "transactions": 1
+        }
+      },
+      "opening": 37662,
+      "closing": 37442
+    },
+    {
+      "day": 1003,
+      "income": 0,
+      "outgo": 120,
+      "transactions": 3,
+      "groups": {
+        "Comprar · Poção pequena de vida": {
+          "income": 0,
+          "outgo": 120,
+          "transactions": 3
+        }
+      },
+      "opening": 37442,
+      "closing": 37322
+    },
+    {
+      "day": 1004,
+      "income": 37292,
+      "outgo": 37522,
+      "transactions": 7,
+      "groups": {
+        "Derrota · ouro nos pertences": {
+          "income": 0,
+          "outgo": 37322,
+          "transactions": 1
+        },
+        "Pedir recuperação a Anya": {
+          "income": 37292,
+          "outgo": 0,
+          "transactions": 1
+        },
+        "Comprar · Poção pequena de vida": {
+          "income": 0,
+          "outgo": 200,
+          "transactions": 5
+        }
+      },
+      "opening": 37322,
+      "closing": 37092
+    },
+    {
+      "day": 1005,
+      "income": 0,
+      "outgo": 220,
+      "transactions": 6,
+      "groups": {
+        "Comprar · Poção pequena de vida": {
+          "income": 0,
+          "outgo": 200,
+          "transactions": 5
+        },
+        "Comprar · Pão": {
+          "income": 0,
+          "outgo": 20,
+          "transactions": 1
+        }
+      },
+      "opening": 37092,
+      "closing": 36872
+    },
+    {
+      "day": 1006,
+      "income": 0,
+      "outgo": 220,
+      "transactions": 6,
+      "groups": {
+        "Comprar · Poção pequena de vida": {
+          "income": 0,
+          "outgo": 200,
+          "transactions": 5
+        },
+        "Comprar · Pão": {
+          "income": 0,
+          "outgo": 20,
+          "transactions": 1
+        }
+      },
+      "opening": 36872,
+      "closing": 36652
+    },
+    {
+      "day": 1007,
+      "income": 0,
+      "outgo": 120,
+      "transactions": 3,
+      "groups": {
+        "Comprar · Poção pequena de vida": {
+          "income": 0,
+          "outgo": 120,
+          "transactions": 3
+        }
+      },
+      "opening": 36652,
+      "closing": 36532
+    },
+    {
+      "day": 1008,
+      "income": 72814,
+      "outgo": 73179,
+      "transactions": 10,
+      "groups": {
+        "Derrota · ouro nos pertences": {
+          "income": 0,
+          "outgo": 72874,
+          "transactions": 2
+        },
+        "Pedir recuperação a Anya": {
+          "income": 72814,
+          "outgo": 0,
+          "transactions": 2
+        },
+        "Comprar · Poção pequena de vida": {
+          "income": 0,
+          "outgo": 200,
+          "transactions": 5
+        },
+        "Reparar Cajado de ferro meteórico": {
+          "income": 0,
+          "outgo": 105,
+          "transactions": 1
+        }
+      },
+      "opening": 36532,
+      "closing": 36167
+    },
+    {
+      "day": 1009,
+      "income": 0,
+      "outgo": 220,
+      "transactions": 6,
+      "groups": {
+        "Comprar · Poção pequena de vida": {
+          "income": 0,
+          "outgo": 200,
+          "transactions": 5
+        },
+        "Comprar · Pão": {
+          "income": 0,
+          "outgo": 20,
+          "transactions": 1
+        }
+      },
+      "opening": 36167,
+      "closing": 35947
+    }
+  ]
+}

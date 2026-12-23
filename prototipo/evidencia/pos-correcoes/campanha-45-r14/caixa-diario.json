@@ -1,0 +1,894 @@
+{
+  "firstDay": 585,
+  "lastDay": 666,
+  "daysObserved": 82,
+  "daysWithActivity": 18,
+  "opening": 425,
+  "closing": 5670,
+  "income": 6804,
+  "outgo": 1559,
+  "net": 5245,
+  "perObservedDay": {
+    "income": 82.97560975609755,
+    "outgo": 19.01219512195122,
+    "net": 63.96341463414634
+  },
+  "days": [
+    {
+      "day": 585,
+      "income": 0,
+      "outgo": 0,
+      "transactions": 0,
+      "groups": {},
+      "opening": 425,
+      "closing": 425
+    },
+    {
+      "day": 586,
+      "income": 375,
+      "outgo": 425,
+      "transactions": 2,
+      "groups": {
+        "Derrota · ouro nos pertences": {
+          "income": 0,
+          "outgo": 425,
+          "transactions": 1
+        },
+        "Pedir recuperação a Anya": {
+          "income": 375,
+          "outgo": 0,
+          "transactions": 1
+        }
+      },
+      "opening": 425,
+      "closing": 375
+    },
+    {
+      "day": 587,
+      "income": 44,
+      "outgo": 210,
+      "transactions": 8,
+      "groups": {
+        "Comprar · Poção de vida": {
+          "income": 0,
+          "outgo": 200,
+          "transactions": 5
+        },
+        "Comprar · Semente de trigo": {
+          "income": 0,
+          "outgo": 10,
+          "transactions": 2
+        },
+        "Concluir pedido 1/3": {
+          "income": 44,
+          "outgo": 0,
+          "transactions": 1
+        }
+      },
+      "opening": 375,
+      "closing": 209
+    },
+    {
+      "day": 588,
+      "income": 0,
+      "outgo": 0,
+      "transactions": 0,
+      "groups": {},
+      "opening": 209,
+      "closing": 209
+    },
+    {
+      "day": 589,
+      "income": 0,
+      "outgo": 0,
+      "transactions": 0,
+      "groups": {},
+      "opening": 209,
+      "closing": 209
+    },
+    {
+      "day": 590,
+      "income": 220,
+      "outgo": 0,
+      "transactions": 1,
+      "groups": {
+        "Concluir pedido 2/3": {
+          "income": 220,
+          "outgo": 0,
+          "transactions": 1
+        }
+      },
+      "opening": 209,
+      "closing": 429
+    },
+    {
+      "day": 591,
+      "income": 0,
+      "outgo": 0,
+      "transactions": 0,
+      "groups": {},
+      "opening": 429,
+      "closing": 429
+    },
+    {
+      "day": 592,
+      "income": 0,
+      "outgo": 0,
+      "transactions": 0,
+      "groups": {},
+      "opening": 429,
+      "closing": 429
+    },
+    {
+      "day": 593,
+      "income": 484,
+      "outgo": 0,
+      "transactions": 1,
+      "groups": {
+        "Concluir pedido 3/3": {
+          "income": 484,
+          "outgo": 0,
+          "transactions": 1
+        }
+      },
+      "opening": 429,
+      "closing": 913
+    },
+    {
+      "day": 594,
+      "income": 0,
+      "outgo": 0,
+      "transactions": 0,
+      "groups": {},
+      "opening": 913,
+      "closing": 913
+    },
+    {
+      "day": 595,
+      "income": 0,
+      "outgo": 0,
+      "transactions": 0,
+      "groups": {},
+      "opening": 913,
+      "closing": 913
+    },
+    {
+      "day": 596,
+      "income": 0,
+      "outgo": 0,
+      "transactions": 0,
+      "groups": {},
+      "opening": 913,
+      "closing": 913
+    },
+    {
+      "day": 597,
+      "income": 0,
+      "outgo": 0,
+      "transactions": 0,
+      "groups": {},
+      "opening": 913,
+      "closing": 913
+    },
+    {
+      "day": 598,
+      "income": 0,
+      "outgo": 0,
+      "transactions": 0,
+      "groups": {},
+      "opening": 913,
+      "closing": 913
+    },
+    {
+      "day": 599,
+      "income": 0,
+      "outgo": 0,
+      "transactions": 0,
+      "groups": {},
+      "opening": 913,
+      "closing": 913
+    },
+    {
+      "day": 600,
+      "income": 0,
+      "outgo": 0,
+      "transactions": 0,
+      "groups": {},
+      "opening": 913,
+      "closing": 913
+    },
+    {
+      "day": 601,
+      "income": 0,
+      "outgo": 0,
+      "transactions": 0,
+      "groups": {},
+      "opening": 913,
+      "closing": 913
+    },
+    {
+      "day": 602,
+      "income": 0,
+      "outgo": 0,
+      "transactions": 0,
+      "groups": {},
+      "opening": 913,
+      "closing": 913
+    },
+    {
+      "day": 603,
+      "income": 0,
+      "outgo": 0,
+      "transactions": 0,
+      "groups": {},
+      "opening": 913,
+      "closing": 913
+    },
+    {
+      "day": 604,
+      "income": 0,
+      "outgo": 0,
+      "transactions": 0,
+      "groups": {},
+      "opening": 913,
+      "closing": 913
+    },
+    {
+      "day": 605,
+      "income": 0,
+      "outgo": 0,
+      "transactions": 0,
+      "groups": {},
+      "opening": 913,
+      "closing": 913
+    },
+    {
+      "day": 606,
+      "income": 0,
+      "outgo": 0,
+      "transactions": 0,
+      "groups": {},
+      "opening": 913,
+      "closing": 913
+    },
+    {
+      "day": 607,
+      "income": 0,
+      "outgo": 0,
+      "transactions": 0,
+      "groups": {},
+      "opening": 913,
+      "closing": 913
+    },
+    {
+      "day": 608,
+      "income": 0,
+      "outgo": 0,
+      "transactions": 0,
+      "groups": {},
+      "opening": 913,
+      "closing": 913
+    },
+    {
+      "day": 609,
+      "income": 0,
+      "outgo": 0,
+      "transactions": 0,
+      "groups": {},
+      "opening": 913,
+      "closing": 913
+    },
+    {
+      "day": 610,
+      "income": 0,
+      "outgo": 0,
+      "transactions": 0,
+      "groups": {},
+      "opening": 913,
+      "closing": 913
+    },
+    {
+      "day": 611,
+      "income": 0,
+      "outgo": 0,
+      "transactions": 0,
+      "groups": {},
+      "opening": 913,
+      "closing": 913
+    },
+    {
+      "day": 612,
+      "income": 0,
+      "outgo": 0,
+      "transactions": 0,
+      "groups": {},
+      "opening": 913,
+      "closing": 913
+    },
+    {
+      "day": 613,
+      "income": 0,
+      "outgo": 0,
+      "transactions": 0,
+      "groups": {},
+      "opening": 913,
+      "closing": 913
+    },
+    {
+      "day": 614,
+      "income": 0,
+      "outgo": 0,
+      "transactions": 0,
+      "groups": {},
+      "opening": 913,
+      "closing": 913
+    },
+    {
+      "day": 615,
+      "income": 0,
+      "outgo": 0,
+      "transactions": 0,
+      "groups": {},
+      "opening": 913,
+      "closing": 913
+    },
+    {
+      "day": 616,
+      "income": 0,
+      "outgo": 100,
+      "transactions": 5,
+      "groups": {
+        "Comprar · Flecha de madeira ×10": {
+          "income": 0,
+          "outgo": 100,
+          "transactions": 5
+        }
+      },
+      "opening": 913,
+      "closing": 813
+    },
+    {
+      "day": 617,
+      "income": 0,
+      "outgo": 0,
+      "transactions": 0,
+      "groups": {},
+      "opening": 813,
+      "closing": 813
+    },
+    {
+      "day": 618,
+      "income": 0,
+      "outgo": 0,
+      "transactions": 0,
+      "groups": {},
+      "opening": 813,
+      "closing": 813
+    },
+    {
+      "day": 619,
+      "income": 0,
+      "outgo": 0,
+      "transactions": 0,
+      "groups": {},
+      "opening": 813,
+      "closing": 813
+    },
+    {
+      "day": 620,
+      "income": 0,
+      "outgo": 100,
+      "transactions": 5,
+      "groups": {
+        "Comprar · Flecha de madeira ×10": {
+          "income": 0,
+          "outgo": 100,
+          "transactions": 5
+        }
+      },
+      "opening": 813,
+      "closing": 713
+    },
+    {
+      "day": 621,
+      "income": 0,
+      "outgo": 0,
+      "transactions": 0,
+      "groups": {},
+      "opening": 713,
+      "closing": 713
+    },
+    {
+      "day": 622,
+      "income": 0,
+      "outgo": 100,
+      "transactions": 1,
+      "groups": {
+        "Construir · Estufa": {
+          "income": 0,
+          "outgo": 100,
+          "transactions": 1
+        }
+      },
+      "opening": 713,
+      "closing": 613
+    },
+    {
+      "day": 623,
+      "income": 0,
+      "outgo": 25,
+      "transactions": 1,
+      "groups": {
+        "Ampliar oficina · nível 2": {
+          "income": 0,
+          "outgo": 25,
+          "transactions": 1
+        }
+      },
+      "opening": 613,
+      "closing": 588
+    },
+    {
+      "day": 624,
+      "income": 48,
+      "outgo": 0,
+      "transactions": 1,
+      "groups": {
+        "Remessa liquidada ao amanhecer": {
+          "income": 48,
+          "outgo": 0,
+          "transactions": 1
+        }
+      },
+      "opening": 588,
+      "closing": 636
+    },
+    {
+      "day": 625,
+      "income": 0,
+      "outgo": 0,
+      "transactions": 0,
+      "groups": {},
+      "opening": 636,
+      "closing": 636
+    },
+    {
+      "day": 626,
+      "income": 0,
+      "outgo": 0,
+      "transactions": 0,
+      "groups": {},
+      "opening": 636,
+      "closing": 636
+    },
+    {
+      "day": 627,
+      "income": 96,
+      "outgo": 40,
+      "transactions": 3,
+      "groups": {
+        "Remessa liquidada ao amanhecer": {
+          "income": 96,
+          "outgo": 0,
+          "transactions": 1
+        },
+        "Semente especial · Semente de Uva Brigandini": {
+          "income": 0,
+          "outgo": 40,
+          "transactions": 2
+        }
+      },
+      "opening": 636,
+      "closing": 692
+    },
+    {
+      "day": 628,
+      "income": 0,
+      "outgo": 0,
+      "transactions": 0,
+      "groups": {},
+      "opening": 692,
+      "closing": 692
+    },
+    {
+      "day": 629,
+      "income": 0,
+      "outgo": 0,
+      "transactions": 0,
+      "groups": {},
+      "opening": 692,
+      "closing": 692
+    },
+    {
+      "day": 630,
+      "income": 0,
+      "outgo": 0,
+      "transactions": 0,
+      "groups": {},
+      "opening": 692,
+      "closing": 692
+    },
+    {
+      "day": 631,
+      "income": 0,
+      "outgo": 0,
+      "transactions": 0,
+      "groups": {},
+      "opening": 692,
+      "closing": 692
+    },
+    {
+      "day": 632,
+      "income": 0,
+      "outgo": 0,
+      "transactions": 0,
+      "groups": {},
+      "opening": 692,
+      "closing": 692
+    },
+    {
+      "day": 633,
+      "income": 0,
+      "outgo": 0,
+      "transactions": 0,
+      "groups": {},
+      "opening": 692,
+      "closing": 692
+    },
+    {
+      "day": 634,
+      "income": 0,
+      "outgo": 0,
+      "transactions": 0,
+      "groups": {},
+      "opening": 692,
+      "closing": 692
+    },
+    {
+      "day": 635,
+      "income": 0,
+      "outgo": 0,
+      "transactions": 0,
+      "groups": {},
+      "opening": 692,
+      "closing": 692
+    },
+    {
+      "day": 636,
+      "income": 0,
+      "outgo": 0,
+      "transactions": 0,
+      "groups": {},
+      "opening": 692,
+      "closing": 692
+    },
+    {
+      "day": 637,
+      "income": 60,
+      "outgo": 15,
+      "transactions": 2,
+      "groups": {
+        "Adquirir o véu dos ausentes": {
+          "income": 0,
+          "outgo": 15,
+          "transactions": 1
+        },
+        "Entregar · Festival dos Véus": {
+          "income": 60,
+          "outgo": 0,
+          "transactions": 1
+        }
+      },
+      "opening": 692,
+      "closing": 737
+    },
+    {
+      "day": 638,
+      "income": 2800,
+      "outgo": 0,
+      "transactions": 1,
+      "groups": {
+        "Remessa liquidada ao amanhecer": {
+          "income": 2800,
+          "outgo": 0,
+          "transactions": 1
+        }
+      },
+      "opening": 737,
+      "closing": 3537
+    },
+    {
+      "day": 639,
+      "income": 2252,
+      "outgo": 0,
+      "transactions": 1,
+      "groups": {
+        "Remessa liquidada ao amanhecer": {
+          "income": 2252,
+          "outgo": 0,
+          "transactions": 1
+        }
+      },
+      "opening": 3537,
+      "closing": 5789
+    },
+    {
+      "day": 640,
+      "income": 360,
+      "outgo": 0,
+      "transactions": 1,
+      "groups": {
+        "Remessa liquidada ao amanhecer": {
+          "income": 360,
+          "outgo": 0,
+          "transactions": 1
+        }
+      },
+      "opening": 5789,
+      "closing": 6149
+    },
+    {
+      "day": 641,
+      "income": 0,
+      "outgo": 0,
+      "transactions": 0,
+      "groups": {},
+      "opening": 6149,
+      "closing": 6149
+    },
+    {
+      "day": 642,
+      "income": 0,
+      "outgo": 0,
+      "transactions": 0,
+      "groups": {},
+      "opening": 6149,
+      "closing": 6149
+    },
+    {
+      "day": 643,
+      "income": 0,
+      "outgo": 0,
+      "transactions": 0,
+      "groups": {},
+      "opening": 6149,
+      "closing": 6149
+    },
+    {
+      "day": 644,
+      "income": 0,
+      "outgo": 0,
+      "transactions": 0,
+      "groups": {},
+      "opening": 6149,
+      "closing": 6149
+    },
+    {
+      "day": 645,
+      "income": 0,
+      "outgo": 0,
+      "transactions": 0,
+      "groups": {},
+      "opening": 6149,
+      "closing": 6149
+    },
+    {
+      "day": 646,
+      "income": 0,
+      "outgo": 0,
+      "transactions": 0,
+      "groups": {},
+      "opening": 6149,
+      "closing": 6149
+    },
+    {
+      "day": 647,
+      "income": 0,
+      "outgo": 0,
+      "transactions": 0,
+      "groups": {},
+      "opening": 6149,
+      "closing": 6149
+    },
+    {
+      "day": 648,
+      "income": 65,
+      "outgo": 0,
+      "transactions": 1,
+      "groups": {
+        "Concluir pedido 1/3": {
+          "income": 65,
+          "outgo": 0,
+          "transactions": 1
+        }
+      },
+      "opening": 6149,
+      "closing": 6214
+    },
+    {
+      "day": 649,
+      "income": 0,
+      "outgo": 100,
+      "transactions": 5,
+      "groups": {
+        "Comprar · Flecha de madeira ×10": {
+          "income": 0,
+          "outgo": 100,
+          "transactions": 5
+        }
+      },
+      "opening": 6214,
+      "closing": 6114
+    },
+    {
+      "day": 650,
+      "income": 0,
+      "outgo": 344,
+      "transactions": 3,
+      "groups": {
+        "Reparar Arco de ferro meteórico": {
+          "income": 0,
+          "outgo": 304,
+          "transactions": 1
+        },
+        "Comprar · Flecha de madeira ×10": {
+          "income": 0,
+          "outgo": 40,
+          "transactions": 2
+        }
+      },
+      "opening": 6114,
+      "closing": 5770
+    },
+    {
+      "day": 651,
+      "income": 0,
+      "outgo": 0,
+      "transactions": 0,
+      "groups": {},
+      "opening": 5770,
+      "closing": 5770
+    },
+    {
+      "day": 652,
+      "income": 0,
+      "outgo": 0,
+      "transactions": 0,
+      "groups": {},
+      "opening": 5770,
+      "closing": 5770
+    },
+    {
+      "day": 653,
+      "income": 0,
+      "outgo": 100,
+      "transactions": 5,
+      "groups": {
+        "Comprar · Flecha de madeira ×10": {
+          "income": 0,
+          "outgo": 100,
+          "transactions": 5
+        }
+      },
+      "opening": 5770,
+      "closing": 5670
+    },
+    {
+      "day": 654,
+      "income": 0,
+      "outgo": 0,
+      "transactions": 0,
+      "groups": {},
+      "opening": 5670,
+      "closing": 5670
+    },
+    {
+      "day": 655,
+      "income": 0,
+      "outgo": 0,
+      "transactions": 0,
+      "groups": {},
+      "opening": 5670,
+      "closing": 5670
+    },
+    {
+      "day": 656,
+      "income": 0,
+      "outgo": 0,
+      "transactions": 0,
+      "groups": {},
+      "opening": 5670,
+      "closing": 5670
+    },
+    {
+      "day": 657,
+      "income": 0,
+      "outgo": 0,
+      "transactions": 0,
+      "groups": {},
+      "opening": 5670,
+      "closing": 5670
+    },
+    {
+      "day": 658,
+      "income": 0,
+      "outgo": 0,
+      "transactions": 0,
+      "groups": {},
+      "opening": 5670,
+      "closing": 5670
+    },
+    {
+      "day": 659,
+      "income": 0,
+      "outgo": 0,
+      "transactions": 0,
+      "groups": {},
+      "opening": 5670,
+      "closing": 5670
+    },
+    {
+      "day": 660,
+      "income": 0,
+      "outgo": 0,
+      "transactions": 0,
+      "groups": {},
+      "opening": 5670,
+      "closing": 5670
+    },
+    {
+      "day": 661,
+      "income": 0,
+      "outgo": 0,
+      "transactions": 0,
+      "groups": {},
+      "opening": 5670,
+      "closing": 5670
+    },
+    {
+      "day": 662,
+      "income": 0,
+      "outgo": 0,
+      "transactions": 0,
+      "groups": {},
+      "opening": 5670,
+      "closing": 5670
+    },
+    {
+      "day": 663,
+      "income": 0,
+      "outgo": 0,
+      "transactions": 0,
+      "groups": {},
+      "opening": 5670,
+      "closing": 5670
+    },
+    {
+      "day": 664,
+      "income": 0,
+      "outgo": 0,
+      "transactions": 0,
+      "groups": {},
+      "opening": 5670,
+      "closing": 5670
+    },
+    {
+      "day": 665,
+      "income": 0,
+      "outgo": 0,
+      "transactions": 0,
+      "groups": {},
+      "opening": 5670,
+      "closing": 5670
+    },
+    {
+      "day": 666,
+      "income": 0,
+      "outgo": 0,
+      "transactions": 0,
+      "groups": {},
+      "opening": 5670,
+      "closing": 5670
+    }
+  ]
+}

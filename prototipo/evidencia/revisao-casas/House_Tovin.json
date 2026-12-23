@@ -1,0 +1,33 @@
+{
+  "id": "House_Tovin",
+  "interactions": [
+    {
+      "route": "interior",
+      "panel": "interior",
+      "title": "Interior"
+    },
+    {
+      "route": "furniture:counter_npc_tovin",
+      "panel": "market",
+      "title": "Mercado",
+      "use": {
+        "name": "counter_npc_tovin",
+        "px": 4
+      }
+    },
+    {
+      "route": "furniture:market_license",
+      "panel": "services",
+      "title": "Licença de barraca",
+      "use": {
+        "name": "market_license",
+        "px": 7
+      }
+    }
+  ],
+  "failures": [],
+  "entered": true,
+  "walkPx": 52,
+  "returnPx": 0,
+  "exited": true
+}

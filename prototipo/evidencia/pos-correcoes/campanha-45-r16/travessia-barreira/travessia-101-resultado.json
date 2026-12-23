@@ -1,0 +1,116 @@
+{
+  "source": "prototipo/evidencia/pos-correcoes/campanha-45-r11/partida-final.json",
+  "sourceSha": "7e3ffd7bb5b5b12a65e40fc0f22f095f0edac8f543c0004acd3db7cc33b929b5",
+  "sourcePreserved": true,
+  "seconds": 60.69,
+  "endReason": "KO",
+  "initial": {
+    "scene": "cave",
+    "floor": 98,
+    "run": 18,
+    "clock": 33682.43,
+    "hp": 91,
+    "mana": 57.4,
+    "energy": 9.2,
+    "weapon": "weapon_axe_blackstone",
+    "integrity": 74,
+    "spell": "spell_ice_nova",
+    "clockSpell": 33684.42210000468,
+    "guard": 0,
+    "barrier": 0,
+    "potions": 1,
+    "kills": 4521,
+    "dead": false,
+    "level": 56,
+    "x": 0.5415,
+    "y": 0.4977,
+    "panel": "",
+    "foes": 57,
+    "near": 27,
+    "threat": {
+      "id": "enemy_dread_choir",
+      "remaining": 0.4988000001903856,
+      "d": 82.78356721032634
+    },
+    "visibleBoss": null,
+    "bosses": [],
+    "message": "Nova de Gelo · conjurando"
+  },
+  "final": {
+    "scene": "cave",
+    "floor": 98,
+    "run": 18,
+    "clock": 33742.04,
+    "hp": 0,
+    "mana": 63.4,
+    "energy": 13.5,
+    "weapon": null,
+    "spell": "spell_ice_nova",
+    "clockSpell": 33738.89270000464,
+    "guard": 33742.6941000045,
+    "barrier": 0,
+    "potions": 0,
+    "kills": 4527,
+    "dead": true,
+    "level": 56,
+    "x": 0.5793,
+    "y": 0.3781,
+    "panel": "corpse",
+    "foes": 54,
+    "near": 90,
+    "threat": {
+      "id": "enemy_draconic_void_wyrm",
+      "remaining": -0.16170000004785834,
+      "d": 148.47923302642027
+    },
+    "visibleBoss": null,
+    "bosses": [],
+    "message": "Guarda erguida."
+  },
+  "counts": {
+    "attacks": 28,
+    "casts": 9,
+    "guards": 13,
+    "sleeps": 1,
+    "potions": 1
+  },
+  "resourceDebits": {
+    "av:magic spell_arcane_barrier": {
+      "inputs": 2,
+      "withManaDebit": 2,
+      "withEnergyDebit": 0,
+      "manaSpent": 40,
+      "energySpent": 0,
+      "insufficient": 0,
+      "onCooldown": 0
+    },
+    "av:block": {
+      "inputs": 13,
+      "withManaDebit": 0,
+      "withEnergyDebit": 13,
+      "manaSpent": 0,
+      "energySpent": 39,
+      "insufficient": 0,
+      "onCooldown": 0
+    },
+    "av:magic spell_ice_nova": {
+      "inputs": 7,
+      "withManaDebit": 6,
+      "withEnergyDebit": 0,
+      "manaSpent": 132,
+      "energySpent": 0,
+      "insufficient": 0,
+      "onCooldown": 1
+    },
+    "av:light": {
+      "inputs": 28,
+      "withManaDebit": 0,
+      "withEnergyDebit": 10,
+      "manaSpent": 0,
+      "energySpent": 110,
+      "insufficient": 13,
+      "onCooldown": 5
+    }
+  },
+  "pageErrors": []
+}

@@ -1,0 +1,282 @@
+{
+  "hash": "baf31a3fbb7a2e6a661c0e5c5700a20153e74099d9419b16477223be25ca05b0",
+  "inputs": [
+    {
+      "t": 0,
+      "k": "a",
+      "on": true
+    },
+    {
+      "t": 0,
+      "k": "Space"
+    },
+    {
+      "t": 1.5917000000627013,
+      "k": "Space"
+    },
+    {
+      "t": null,
+      "k": "a",
+      "on": false
+    }
+  ],
+  "first": {
+    "t": 0,
+    "x": 0.6052421173048433,
+    "y": 0.5193783617880406,
+    "hp": 61,
+    "energy": 15.818329999637431,
+    "clock": 62868.37850003984,
+    "distance": 92.56329181870646,
+    "near": "121-64-e45",
+    "pending": {
+      "id": "action_runic_warbeast_special",
+      "form": 11,
+      "element": "arcane",
+      "at": 62869.16000003985,
+      "duration": 0.9,
+      "x": 0.6052421173048433,
+      "y": 0.5193783617880406,
+      "chargeWidth": 24
+    },
+    "pack": 6,
+    "dead": false
+  },
+  "last": {
+    "t": 4.140900000107649,
+    "x": 0.4168199923048482,
+    "y": 0.5193783617880406,
+    "hp": 61,
+    "energy": 11.686039999818624,
+    "clock": 62872.51940003995,
+    "distance": 136.96480965655914,
+    "near": "121-64-e45",
+    "pending": null,
+    "pack": 6,
+    "dead": false
+  },
+  "events": [
+    {
+      "kind": "dodge",
+      "t": 0.09090000009746291,
+      "target": "player",
+      "actor": "player"
+    },
+    {
+      "kind": "release",
+      "t": 0.24059999991004588,
+      "art": "action_night_haunt_melee",
+      "target": "action_night_haunt_melee",
+      "actor": "121-64-e29"
+    },
+    {
+      "kind": "windup",
+      "t": 0.3900000000066939,
+      "art": "action_runic_warbeast_special",
+      "target": "player",
+      "actor": "121-64-e46"
+    },
+    {
+      "kind": "release",
+      "t": 0.841500000016822,
+      "art": "action_runic_warbeast_special",
+      "target": "action_runic_warbeast_special",
+      "actor": "121-64-e45"
+    },
+    {
+      "kind": "windup",
+      "t": 0.9912000000622356,
+      "art": "action_runic_warbeast_special",
+      "target": "player",
+      "actor": "121-64-e44"
+    },
+    {
+      "kind": "release",
+      "t": 1.4420000000172877,
+      "art": "action_runic_warbeast_special",
+      "target": "action_runic_warbeast_special",
+      "actor": "121-64-e46"
+    },
+    {
+      "kind": "dodge",
+      "t": 1.7405000000144355,
+      "target": "player",
+      "actor": "player"
+    },
+    {
+      "kind": "release",
+      "t": 2.04120000005787,
+      "art": "action_runic_warbeast_special",
+      "target": "action_runic_warbeast_special",
+      "actor": "121-64-e44"
+    }
+  ],
+  "frames": [
+    {
+      "t": 0,
+      "x": 0.6052421173048433,
+      "y": 0.5193783617880406,
+      "hp": 61,
+      "energy": 15.818329999637431,
+      "clock": 62868.37850003984,
+      "distance": 92.56329181870646,
+      "near": "121-64-e45",
+      "pending": {
+        "id": "action_runic_warbeast_special",
+        "form": 11,
+        "element": "arcane",
+        "at": 62869.16000003985,
+        "duration": 0.9,
+        "x": 0.6052421173048433,
+        "y": 0.5193783617880406,
+        "chargeWidth": 24
+      },
+      "pack": 6,
+      "dead": false
+    },
+    {
+      "t": 0.5405000000100699,
+      "x": 0.5696404298048446,
+      "y": 0.5193783617880406,
+      "hp": 61,
+      "energy": 10.84527999963743,
+      "clock": 62868.91900003985,
+      "distance": 93.22686825902035,
+      "near": "121-64-e46",
+      "pending": {
+        "id": "action_runic_warbeast_special",
+        "form": 11,
+        "element": "arcane",
+        "at": 62869.66850003985,
+        "duration": 0.9,
+        "x": 0.5753123048048444,
+        "y": 0.5193783617880406,
+        "chargeWidth": 24
+      },
+      "pack": 6,
+      "dead": false
+    },
+    {
+      "t": 0.9912000000622356,
+      "x": 0.5526248048048453,
+      "y": 0.5193783617880406,
+      "hp": 61,
+      "energy": 11.701609999728028,
+      "clock": 62869.369700039904,
+      "distance": 118.83014159642845,
+      "near": "121-64-e46",
+      "pending": {
+        "id": "action_runic_warbeast_special",
+        "form": 11,
+        "element": "arcane",
+        "at": 62869.66850003985,
+        "duration": 0.9,
+        "x": 0.5753123048048444,
+        "y": 0.5193783617880406,
+        "chargeWidth": 24
+      },
+      "pack": 6,
+      "dead": false
+    },
+    {
+      "t": 1.4420000000172877,
+      "x": 0.535609179804846,
+      "y": 0.5193783617880406,
+      "hp": 61,
+      "energy": 12.558129999637428,
+      "clock": 62869.82050003986,
+      "distance": 121.96799999999132,
+      "near": "121-64-e46",
+      "pending": null,
+      "pack": 6,
+      "dead": false
+    },
+    {
+      "t": 2.04120000005787,
+      "x": 0.49622246105484735,
+      "y": 0.5193783617880406,
+      "hp": 61,
+      "energy": 7.696609999728028,
+      "clock": 62870.4197000399,
+      "distance": 173.2679999999931,
+      "near": "121-64-e44",
+      "pending": null,
+      "pack": 6,
+      "dead": false
+    },
+    {
+      "t": 2.640099999916856,
+      "x": 0.4735349610548476,
+      "y": 0.5193783617880406,
+      "hp": 61,
+      "energy": 8.83451999945623,
+      "clock": 62871.01860003976,
+      "distance": 208.55395520372346,
+      "near": "121-64-e45",
+      "pending": null,
+      "pack": 6,
+      "dead": false
+    },
+    {
+      "t": 3.2385999999169144,
+      "x": 0.45084746105484785,
+      "y": 0.5193783617880406,
+      "hp": 61,
+      "energy": 9.971669999456228,
+      "clock": 62871.61710003976,
+      "distance": 180.2013011271024,
+      "near": "121-64-e45",
+      "pending": null,
+      "pack": 6,
+      "dead": false
+    },
+    {
+      "t": 3.6919000001071254,
+      "x": 0.43383561730484804,
+      "y": 0.5193783617880406,
+      "hp": 61,
+      "energy": 10.832939999818624,
+      "clock": 62872.07040003995,
+      "distance": 158.22019167192673,
+      "near": "121-64-e45",
+      "pending": null,
+      "pack": 6,
+      "dead": false
+    }
+  ],
+  "tell": {
+    "mob": "121-64-e45",
+    "attack": {
+      "id": "action_runic_warbeast_special",
+      "form": 11,
+      "element": "arcane",
+      "at": 62869.16000003985,
+      "duration": 0.9,
+      "x": 0.6052421173048433,
+      "y": 0.5193783617880406,
+      "chargeWidth": 24
+    },
+    "hero": {
+      "t": 0,
+      "x": 0.6052421173048433,
+      "y": 0.5193783617880406,
+      "hp": 61,
+      "energy": 15.818329999637431,
+      "clock": 62868.37850003984,
+      "distance": 92.56329181870646,
+      "near": "121-64-e45",
+      "pending": {
+        "id": "action_runic_warbeast_special",
+        "form": 11,
+        "element": "arcane",
+        "at": 62869.16000003985,
+        "duration": 0.9,
+        "x": 0.6052421173048433,
+        "y": 0.5193783617880406,
+        "chargeWidth": 24
+      },
+      "pack": 6,
+      "dead": false
+    }
+  }
+}

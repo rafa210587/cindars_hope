@@ -1,0 +1,17 @@
+rumo,acao,quadros,quadros_alterados,desvio_topo_max_px,ultima_linha_alterada_desde_topo_px
+L,andar,24,0,0,-1
+L,oficio,24,0,0,-1
+NE,andar,24,24,0,13
+NE,oficio,24,24,0,13
+N,andar,24,0,0,-1
+N,oficio,24,0,0,-1
+NO,andar,24,24,0,13
+NO,oficio,24,24,0,13
+O,andar,24,0,0,-1
+O,oficio,24,0,0,-1
+SO,andar,24,24,0,16
+SO,oficio,24,24,0,17
+S,andar,24,0,0,-1
+S,oficio,24,0,0,-1
+SE,andar,24,24,0,16
+SE,oficio,24,24,0,17

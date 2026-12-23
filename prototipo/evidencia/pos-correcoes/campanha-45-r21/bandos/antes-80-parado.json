@@ -1,0 +1,242 @@
+{
+  "source": "80-vitoria.json",
+  "sha256": "ee0e34de284d097fead46b5d2a073797bc9f171403ad4357058f5c21380e4955",
+  "initial": {
+    "hp": 92,
+    "energy": 0.5537499987363891,
+    "x": 0.5037774687499996,
+    "y": 0.5394757899305562
+  },
+  "end": {
+    "t": 4.796,
+    "hp": 0,
+    "energy": 9.665769998645791,
+    "x": 0.5037774687499996,
+    "y": 0.5394757899305562,
+    "dead": true
+  },
+  "inputs": [],
+  "events": [
+    {
+      "kind": "windup",
+      "t": 0.145,
+      "actor": "81-80-e27",
+      "art": "action_deep_angler_special",
+      "target": "player"
+    },
+    {
+      "kind": "windup",
+      "t": 0.445,
+      "actor": "81-80-e43",
+      "art": "action_void_tendril_watcher_melee",
+      "target": "player"
+    },
+    {
+      "kind": "release",
+      "t": 0.895,
+      "actor": "81-80-e27",
+      "art": "action_deep_angler_special",
+      "target": "action_deep_angler_special"
+    },
+    {
+      "kind": "impact",
+      "t": 0.895,
+      "actor": "81-80-e27",
+      "art": "action_deep_angler_special",
+      "target": "player",
+      "amount": 7
+    },
+    {
+      "kind": "release",
+      "t": 1.047,
+      "actor": "81-80-e43",
+      "art": "action_void_tendril_watcher_melee",
+      "target": "action_void_tendril_watcher_melee"
+    },
+    {
+      "kind": "impact",
+      "t": 1.047,
+      "actor": "81-80-e43",
+      "art": "action_void_tendril_watcher_melee",
+      "target": "player",
+      "amount": 13
+    },
+    {
+      "kind": "windup",
+      "t": 1.195,
+      "actor": "81-80-e28",
+      "art": "action_deep_angler_melee",
+      "target": "player"
+    },
+    {
+      "kind": "windup",
+      "t": 1.494,
+      "actor": "81-80-e44",
+      "art": "action_void_tendril_watcher_special",
+      "target": "player"
+    },
+    {
+      "kind": "release",
+      "t": 1.645,
+      "actor": "81-80-e28",
+      "art": "action_deep_angler_melee",
+      "target": "action_deep_angler_melee"
+    },
+    {
+      "kind": "impact",
+      "t": 1.645,
+      "actor": "81-80-e28",
+      "art": "action_deep_angler_melee",
+      "target": "player",
+      "amount": 7
+    },
+    {
+      "kind": "windup",
+      "t": 2.093,
+      "actor": "81-80-boss-add1-0",
+      "art": "action_abyssal_lurker_melee",
+      "target": "player"
+    },
+    {
+      "kind": "release",
+      "t": 2.394,
+      "actor": "81-80-e44",
+      "art": "action_void_tendril_watcher_special",
+      "target": "action_void_tendril_watcher_special"
+    },
+    {
+      "kind": "release",
+      "t": 2.545,
+      "actor": "81-80-boss-add1-0",
+      "art": "action_abyssal_lurker_melee",
+      "target": "action_abyssal_lurker_melee"
+    },
+    {
+      "kind": "impact",
+      "t": 2.545,
+      "actor": "81-80-boss-add1-0",
+      "art": "action_abyssal_lurker_melee",
+      "target": "player",
+      "amount": 7
+    },
+    {
+      "kind": "impact",
+      "t": 2.695,
+      "actor": "81-80-e44",
+      "art": "action_void_tendril_watcher_special",
+      "target": "player",
+      "amount": 13
+    },
+    {
+      "kind": "windup",
+      "t": 2.845,
+      "actor": "81-80-e28",
+      "art": "action_deep_angler_special",
+      "target": "player"
+    },
+    {
+      "kind": "windup",
+      "t": 2.845,
+      "actor": "81-80-e43",
+      "art": "action_void_tendril_watcher_special",
+      "target": "player"
+    },
+    {
+      "kind": "windup",
+      "t": 3.146,
+      "actor": "81-80-e27",
+      "art": "action_deep_angler_melee",
+      "target": "player"
+    },
+    {
+      "kind": "release",
+      "t": 3.596,
+      "actor": "81-80-e28",
+      "art": "action_deep_angler_special",
+      "target": "action_deep_angler_special"
+    },
+    {
+      "kind": "impact",
+      "t": 3.596,
+      "actor": "81-80-e28",
+      "art": "action_deep_angler_special",
+      "target": "player",
+      "amount": 7
+    },
+    {
+      "kind": "release",
+      "t": 3.596,
+      "actor": "81-80-e27",
+      "art": "action_deep_angler_melee",
+      "target": "action_deep_angler_melee"
+    },
+    {
+      "kind": "impact",
+      "t": 3.596,
+      "actor": "81-80-e27",
+      "art": "action_deep_angler_melee",
+      "target": "player",
+      "amount": 7
+    },
+    {
+      "kind": "release",
+      "t": 3.747,
+      "actor": "81-80-e43",
+      "art": "action_void_tendril_watcher_special",
+      "target": "action_void_tendril_watcher_special"
+    },
+    {
+      "kind": "impact",
+      "t": 4.045,
+      "actor": "81-80-e43",
+      "art": "action_void_tendril_watcher_special",
+      "target": "player",
+      "amount": 13
+    },
+    {
+      "kind": "windup",
+      "t": 4.195,
+      "actor": "81-80-boss-add1-1",
+      "art": "action_abyssal_lurker_melee",
+      "target": "player"
+    },
+    {
+      "kind": "windup",
+      "t": 4.195,
+      "actor": "81-80-boss-add1-0",
+      "art": "action_abyssal_lurker_special",
+      "target": "player"
+    },
+    {
+      "kind": "release",
+      "t": 4.645,
+      "actor": "81-80-boss-add1-1",
+      "art": "action_abyssal_lurker_melee",
+      "target": "action_abyssal_lurker_melee"
+    },
+    {
+      "kind": "impact",
+      "t": 4.645,
+      "actor": "81-80-boss-add1-1",
+      "art": "action_abyssal_lurker_melee",
+      "target": "player",
+      "amount": 7
+    },
+    {
+      "kind": "release",
+      "t": 4.796,
+      "actor": "81-80-boss-add1-0",
+      "art": "action_abyssal_lurker_special",
+      "target": "action_abyssal_lurker_special"
+    },
+    {
+      "kind": "impact",
+      "t": 4.796,
+      "actor": "81-80-boss-add1-0",
+      "art": "action_abyssal_lurker_special",
+      "target": "player",
+      "amount": 6
+    }
+  ],
+  "errors": []
+}

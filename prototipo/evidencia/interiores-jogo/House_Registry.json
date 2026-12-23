@@ -1,0 +1,25 @@
+{
+  "id": "House_Registry",
+  "interactions": [
+    {
+      "route": "interior",
+      "panel": "interior",
+      "title": "Interior"
+    },
+    {
+      "route": "furniture:counter_npc_mara",
+      "panel": "market",
+      "title": "Mercado"
+    },
+    {
+      "route": "furniture:farm_registry",
+      "panel": "services",
+      "title": "Registro de fazenda"
+    }
+  ],
+  "failures": [],
+  "entered": true,
+  "walkPx": 52,
+  "returnPx": 0,
+  "exited": true
+}

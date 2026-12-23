@@ -1,0 +1,43 @@
+[
+  {
+    "depositedOn": 637,
+    "receivedOn": 638,
+    "receipt": 2800,
+    "items": {
+      "item_material_stabilized_blackstone": {
+        "name": "Pedra negra estabilizada",
+        "n": 14,
+        "price": 200
+      }
+    }
+  },
+  {
+    "depositedOn": 638,
+    "receivedOn": 639,
+    "receipt": 2252,
+    "items": {
+      "item_material_stabilized_blackstone": {
+        "name": "Pedra negra estabilizada",
+        "n": 11,
+        "price": 200
+      },
+      "item_crop_brigandini_grape": {
+        "name": "Uva Brigandini",
+        "n": 1,
+        "price": 52
+      }
+    }
+  },
+  {
+    "depositedOn": 639,
+    "receivedOn": 640,
+    "receipt": 360,
+    "items": {
+      "item_consumable_food_vale_wine": {
+        "name": "Vinho do vale",
+        "n": 3,
+        "price": 120
+      }
+    }
+  }
+]

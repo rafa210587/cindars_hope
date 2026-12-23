@@ -1,0 +1,99 @@
+{
+  "depth": 20,
+  "weapon": "Lança",
+  "seed": 713,
+  "level": 13,
+  "attacks": 4,
+  "signals": [
+    [
+      0,
+      "enemy_thorn_archer",
+      "action_thorn_archer_bleeding_arrow"
+    ],
+    [
+      11,
+      "enemy_orc_nyx_stalker",
+      "action_orc_grunt_melee"
+    ],
+    [
+      18,
+      "enemy_cave_stalker_cat",
+      "action_cave_stalker_cat_melee"
+    ],
+    [
+      33,
+      "enemy_orc_nyx_stalker",
+      "action_orc_grunt_melee"
+    ],
+    [
+      39,
+      "enemy_thorn_archer",
+      "action_thorn_archer_ranged"
+    ],
+    [
+      54,
+      "enemy_cave_stalker_cat",
+      "action_cave_stalker_cat_melee"
+    ],
+    [
+      78,
+      "enemy_thorn_archer",
+      "action_thorn_archer_ranged"
+    ],
+    [
+      81,
+      "enemy_cave_stalker_cat",
+      "action_cave_stalker_cat_special"
+    ],
+    [
+      116,
+      "enemy_thorn_archer",
+      "action_thorn_archer_bleeding_arrow"
+    ]
+  ],
+  "heroStart": 115,
+  "opponents": [
+    [
+      "enemy_thorn_archer",
+      42
+    ],
+    [
+      "enemy_orc_nyx_stalker",
+      43
+    ],
+    [
+      "enemy_cave_stalker_cat",
+      45
+    ]
+  ],
+  "defenses": [
+    [
+      14,
+      "av:block"
+    ],
+    [
+      22,
+      "av:block"
+    ],
+    [
+      29,
+      "av:block"
+    ],
+    [
+      48,
+      "av:block"
+    ],
+    [
+      59,
+      "av:block"
+    ],
+    [
+      86,
+      "av:block"
+    ]
+  ],
+  "frames": 128,
+  "heroEnd": 35,
+  "enemyEnd": 63,
+  "remaining": 2
+}

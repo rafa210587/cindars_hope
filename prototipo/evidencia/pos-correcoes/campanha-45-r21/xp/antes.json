@@ -1,0 +1,88 @@
+{
+  "inputs": [
+    "Canteiros",
+    "Colher Uva Brigandini",
+    "Próximo canteiro",
+    "Colher Uva Brigandini",
+    "Continuar",
+    "Pular introdução",
+    "Caverna",
+    "Subir um andar",
+    "Sair para a fazenda",
+    "Caverna"
+  ],
+  "steps": [
+    {
+      "title": "Retomada R20",
+      "xp": 1520,
+      "level": 64,
+      "scene": "farm",
+      "floor": 80,
+      "plot": 1,
+      "grapes": 2
+    },
+    {
+      "title": "Primeira uva",
+      "xp": 1520,
+      "level": 64,
+      "scene": "farm",
+      "floor": 80,
+      "plot": 1,
+      "grapes": 4
+    },
+    {
+      "title": "Segunda uva",
+      "xp": 1520,
+      "level": 64,
+      "scene": "farm",
+      "floor": 80,
+      "plot": 2,
+      "grapes": 6
+    },
+    {
+      "title": "Restauração após colher",
+      "xp": 1520,
+      "level": 64,
+      "scene": "farm",
+      "floor": 80,
+      "plot": 2,
+      "grapes": 6
+    },
+    {
+      "title": "Novo personagem na fazenda",
+      "xp": 0,
+      "level": 1,
+      "scene": "farm",
+      "floor": 1,
+      "plot": 0,
+      "grapes": 0
+    },
+    {
+      "title": "Primeira entrada no andar 1",
+      "xp": 0,
+      "level": 1,
+      "scene": "cave",
+      "floor": 1,
+      "plot": 0,
+      "grapes": 0
+    },
+    {
+      "title": "Reentrada no andar 1",
+      "xp": 0,
+      "level": 1,
+      "scene": "cave",
+      "floor": 1,
+      "plot": 0,
+      "grapes": 0
+    },
+    {
+      "title": "Restauração na caverna",
+      "xp": 0,
+      "level": 1,
+      "scene": "cave",
+      "floor": 1,
+      "plot": 0,
+      "grapes": 0
+    }
+  ]
+}

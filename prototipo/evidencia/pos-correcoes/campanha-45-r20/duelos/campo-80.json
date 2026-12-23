@@ -1,0 +1,1612 @@
+{
+  "source": "preparo-36-entrada",
+  "sha256": "5b95c720b96e1a5c6818372ed5a7015662c6b36e942756caff4a9712faea2f84",
+  "mode": "campo-80",
+  "inputs": [
+    {
+      "pointer": "81-80-boss"
+    },
+    {
+      "k": "f"
+    },
+    {
+      "k": "x"
+    },
+    {
+      "k": "q"
+    },
+    {
+      "k": "f"
+    },
+    {
+      "k": "x"
+    },
+    {
+      "k": "q"
+    },
+    {
+      "k": "f"
+    },
+    {
+      "k": "x"
+    },
+    {
+      "k": "q"
+    },
+    {
+      "k": "f"
+    },
+    {
+      "k": "x"
+    },
+    {
+      "k": "q"
+    },
+    {
+      "k": "f"
+    },
+    {
+      "k": "x"
+    },
+    {
+      "k": "q"
+    },
+    {
+      "k": "f"
+    },
+    {
+      "k": "x"
+    },
+    {
+      "k": "q"
+    },
+    {
+      "pointer": "81-80-boss"
+    },
+    {
+      "k": "f"
+    },
+    {
+      "k": "x"
+    },
+    {
+      "k": "q"
+    },
+    {
+      "k": "f"
+    },
+    {
+      "k": "x"
+    },
+    {
+      "k": "q"
+    },
+    {
+      "k": "i"
+    },
+    {
+      "k": "f"
+    },
+    {
+      "k": "x"
+    },
+    {
+      "k": "q"
+    },
+    {
+      "k": "f"
+    },
+    {
+      "k": "x"
+    },
+    {
+      "k": "q"
+    },
+    {
+      "k": "f"
+    },
+    {
+      "k": "x"
+    },
+    {
+      "k": "q"
+    },
+    {
+      "k": "f"
+    },
+    {
+      "k": "x"
+    },
+    {
+      "k": "q"
+    },
+    {
+      "k": "f"
+    },
+    {
+      "k": "x"
+    },
+    {
+      "k": "q"
+    },
+    {
+      "k": "f"
+    },
+    {
+      "k": "x"
+    },
+    {
+      "k": "q"
+    },
+    {
+      "pointer": "81-80-boss"
+    },
+    {
+      "k": "f"
+    },
+    {
+      "k": "x"
+    },
+    {
+      "k": "q"
+    },
+    {
+      "k": "f"
+    },
+    {
+      "k": "x"
+    },
+    {
+      "k": "q"
+    },
+    {
+      "k": "f"
+    },
+    {
+      "k": "x"
+    },
+    {
+      "k": "q"
+    },
+    {
+      "k": "f"
+    },
+    {
+      "k": "x"
+    },
+    {
+      "k": "q"
+    },
+    {
+      "k": "f"
+    },
+    {
+      "k": "x"
+    },
+    {
+      "k": "q"
+    },
+    {
+      "k": "f"
+    },
+    {
+      "k": "x"
+    },
+    {
+      "k": "q"
+    },
+    {
+      "k": "f"
+    },
+    {
+      "k": "x"
+    },
+    {
+      "k": "q"
+    },
+    {
+      "k": "f"
+    },
+    {
+      "k": "x"
+    },
+    {
+      "k": "q"
+    },
+    {
+      "pointer": "81-80-boss"
+    },
+    {
+      "k": "f"
+    },
+    {
+      "k": "x"
+    },
+    {
+      "k": "q"
+    }
+  ],
+  "errors": [],
+  "initial": {
+    "clock": 53589.07570002532,
+    "scene": "cave",
+    "run": 81,
+    "floor": 80,
+    "level": 64,
+    "weapon": "weapon_sword_steel",
+    "hp": 93,
+    "vigor": 72.24599999828338,
+    "mana": 115,
+    "pos": [
+      0.5037774687499996,
+      0.5394757899305562
+    ],
+    "gold": 40905,
+    "xp": 0,
+    "potions": 36,
+    "dead": false,
+    "phase": 1,
+    "id": "81-80-boss",
+    "foe": 656,
+    "max": 656,
+    "prepared": null,
+    "uses": 1,
+    "distance": 99.69174625221025,
+    "sight": true,
+    "near": true,
+    "blind": false,
+    "eye": false,
+    "panel": ""
+  },
+  "end": {
+    "clock": 53595.85580002524,
+    "scene": "cave",
+    "run": 81,
+    "floor": 80,
+    "level": 64,
+    "weapon": null,
+    "hp": 0,
+    "vigor": 13.128189998102178,
+    "mana": 105,
+    "pos": [
+      0.5254091800884003,
+      0.4912497344933357
+    ],
+    "gold": 0,
+    "xp": 0,
+    "potions": 0,
+    "dead": true,
+    "phase": 3,
+    "id": "81-80-boss",
+    "foe": 0,
+    "max": 656,
+    "prepared": {
+      "id": "gateErosion",
+      "form": 3,
+      "element": "arcane",
+      "at": 53593.50050002527,
+      "duration": 1.25,
+      "x": 0.49338949742173377,
+      "y": 0.4912497344933357,
+      "gatePhase": 3,
+      "radiusPx": 208,
+      "safeRadiusPx": 120
+    },
+    "uses": 2,
+    "distance": 98.36446515199964,
+    "sight": true,
+    "near": true,
+    "blind": false,
+    "eye": false,
+    "panel": "corpse"
+  },
+  "events": [
+    {
+      "kind": "light",
+      "art": "weapon_sword_steel",
+      "actor": "player",
+      "target": "81-80-boss",
+      "time": 53589.264200025325,
+      "phase": 1,
+      "hp": 79,
+      "boss": 591
+    },
+    {
+      "kind": "impact",
+      "art": "weapon_sword_steel",
+      "actor": "player",
+      "target": "81-80-boss",
+      "time": 53589.264200025325,
+      "amount": 65,
+      "phase": 1,
+      "hp": 79,
+      "boss": 591
+    },
+    {
+      "kind": "magic",
+      "art": "spell_ice_nova",
+      "actor": "player",
+      "target": "81-80-boss",
+      "time": 53589.74760002542,
+      "phase": 1,
+      "hp": 79,
+      "boss": 526
+    },
+    {
+      "kind": "light",
+      "art": "weapon_sword_steel",
+      "actor": "player",
+      "target": "81-80-boss",
+      "time": 53589.74760002542,
+      "phase": 1,
+      "hp": 79,
+      "boss": 526
+    },
+    {
+      "kind": "impact",
+      "art": "weapon_sword_steel",
+      "actor": "player",
+      "target": "81-80-boss",
+      "time": 53589.74760002542,
+      "amount": 65,
+      "phase": 1,
+      "hp": 79,
+      "boss": 526
+    },
+    {
+      "kind": "light",
+      "art": "weapon_sword_steel",
+      "actor": "player",
+      "target": "81-80-boss",
+      "time": 53590.16510002541,
+      "phase": 2,
+      "hp": 71,
+      "boss": 427
+    },
+    {
+      "kind": "impact",
+      "art": "weapon_sword_steel",
+      "actor": "player",
+      "target": "81-80-boss",
+      "time": 53590.16510002541,
+      "amount": 99,
+      "phase": 2,
+      "hp": 71,
+      "boss": 427
+    },
+    {
+      "kind": "windup",
+      "art": "phase",
+      "actor": "81-80-boss",
+      "target": "81-80-boss",
+      "time": 53590.16510002541,
+      "phase": 2,
+      "hp": 71,
+      "boss": 427
+    },
+    {
+      "kind": "windup",
+      "art": "gatePortal",
+      "actor": "81-80-boss",
+      "target": "player",
+      "time": 53590.46430002546,
+      "phase": 2,
+      "hp": 64,
+      "boss": 427
+    },
+    {
+      "kind": "light",
+      "art": "weapon_sword_steel",
+      "actor": "player",
+      "target": "81-80-boss",
+      "time": 53590.63320002532,
+      "phase": 2,
+      "hp": 51,
+      "boss": 362
+    },
+    {
+      "kind": "impact",
+      "art": "weapon_sword_steel",
+      "actor": "player",
+      "target": "81-80-boss",
+      "time": 53590.63320002532,
+      "amount": 65,
+      "phase": 2,
+      "hp": 51,
+      "boss": 362
+    },
+    {
+      "kind": "light",
+      "art": "weapon_sword_steel",
+      "actor": "player",
+      "target": "81-80-boss",
+      "time": 53591.07440002537,
+      "phase": 2,
+      "hp": 79,
+      "boss": 297
+    },
+    {
+      "kind": "impact",
+      "art": "weapon_sword_steel",
+      "actor": "player",
+      "target": "81-80-boss",
+      "time": 53591.07440002537,
+      "amount": 65,
+      "phase": 2,
+      "hp": 79,
+      "boss": 297
+    },
+    {
+      "kind": "light",
+      "art": "weapon_sword_steel",
+      "actor": "player",
+      "target": "81-80-boss",
+      "time": 53591.50840002536,
+      "phase": 2,
+      "hp": 78,
+      "boss": 232
+    },
+    {
+      "kind": "impact",
+      "art": "weapon_sword_steel",
+      "actor": "player",
+      "target": "81-80-boss",
+      "time": 53591.50840002536,
+      "amount": 65,
+      "phase": 2,
+      "hp": 78,
+      "boss": 232
+    },
+    {
+      "kind": "release",
+      "art": "gatePortal",
+      "actor": "81-80-boss",
+      "target": "gatePortal",
+      "time": 53591.66100002527,
+      "phase": 2,
+      "hp": 78,
+      "boss": 232
+    },
+    {
+      "kind": "light",
+      "art": "weapon_sword_steel",
+      "actor": "player",
+      "target": "81-80-boss",
+      "time": 53591.95700002527,
+      "phase": 3,
+      "hp": 78,
+      "boss": 147
+    },
+    {
+      "kind": "impact",
+      "art": "weapon_sword_steel",
+      "actor": "player",
+      "target": "81-80-boss",
+      "time": 53591.95700002527,
+      "amount": 85,
+      "phase": 3,
+      "hp": 78,
+      "boss": 147
+    },
+    {
+      "kind": "windup",
+      "art": "phase",
+      "actor": "81-80-boss",
+      "target": "81-80-boss",
+      "time": 53591.95700002527,
+      "phase": 3,
+      "hp": 78,
+      "boss": 147
+    },
+    {
+      "kind": "windup",
+      "art": "gateErosion",
+      "actor": "81-80-boss",
+      "target": "player",
+      "time": 53592.25050002527,
+      "phase": 3,
+      "hp": 63,
+      "boss": 147
+    },
+    {
+      "kind": "light",
+      "art": "weapon_sword_steel",
+      "actor": "player",
+      "target": "81-80-boss",
+      "time": 53592.41230002522,
+      "phase": 3,
+      "hp": 63,
+      "boss": 62
+    },
+    {
+      "kind": "impact",
+      "art": "weapon_sword_steel",
+      "actor": "player",
+      "target": "81-80-boss",
+      "time": 53592.41230002522,
+      "amount": 85,
+      "phase": 3,
+      "hp": 63,
+      "boss": 62
+    },
+    {
+      "kind": "light",
+      "art": "weapon_sword_steel",
+      "actor": "player",
+      "target": "81-80-boss",
+      "time": 53592.89180002522,
+      "phase": 3,
+      "hp": 63,
+      "boss": 0
+    },
+    {
+      "kind": "impact",
+      "art": "weapon_sword_steel",
+      "actor": "player",
+      "target": "81-80-boss",
+      "time": 53592.89180002522,
+      "amount": 62,
+      "phase": 3,
+      "hp": 63,
+      "boss": 0
+    }
+  ],
+  "steps": [
+    {
+      "clock": 53589.07570002532,
+      "scene": "cave",
+      "run": 81,
+      "floor": 80,
+      "level": 64,
+      "weapon": "weapon_sword_steel",
+      "hp": 93,
+      "vigor": 72.24599999828338,
+      "mana": 115,
+      "pos": [
+        0.5037774687499996,
+        0.5394757899305562
+      ],
+      "gold": 40905,
+      "xp": 0,
+      "potions": 36,
+      "dead": false,
+      "phase": 1,
+      "id": "81-80-boss",
+      "foe": 656,
+      "max": 656,
+      "prepared": null,
+      "uses": 1,
+      "distance": 99.69174625221025,
+      "sight": true,
+      "near": true,
+      "blind": false,
+      "eye": false,
+      "panel": ""
+    },
+    {
+      "clock": 53589.13130002547,
+      "scene": "cave",
+      "run": 81,
+      "floor": 80,
+      "level": 64,
+      "weapon": "weapon_sword_steel",
+      "hp": 80,
+      "vigor": 72.35163999855517,
+      "mana": 115,
+      "pos": [
+        0.5037774687499996,
+        0.5394757899305562
+      ],
+      "gold": 40905,
+      "xp": 0,
+      "potions": 36,
+      "dead": false,
+      "phase": 1,
+      "id": "81-80-boss",
+      "foe": 656,
+      "max": 656,
+      "prepared": null,
+      "uses": 1,
+      "distance": 99.69174625221025,
+      "sight": true,
+      "near": true,
+      "blind": false,
+      "eye": false,
+      "panel": ""
+    },
+    {
+      "clock": 53589.264200025325,
+      "scene": "cave",
+      "run": 81,
+      "floor": 80,
+      "level": 64,
+      "weapon": "weapon_sword_steel",
+      "hp": 79,
+      "vigor": 64.60414999828338,
+      "mana": 115,
+      "pos": [
+        0.5037774687499996,
+        0.5394757899305562
+      ],
+      "gold": 40905,
+      "xp": 0,
+      "potions": 36,
+      "dead": false,
+      "phase": 1,
+      "id": "81-80-boss",
+      "foe": 591,
+      "max": 656,
+      "prepared": null,
+      "uses": 1,
+      "distance": 99.69174625221025,
+      "sight": true,
+      "near": true,
+      "blind": false,
+      "eye": false,
+      "panel": ""
+    },
+    {
+      "clock": 53589.74760002542,
+      "scene": "cave",
+      "run": 81,
+      "floor": 80,
+      "level": 64,
+      "weapon": "weapon_sword_steel",
+      "hp": 79,
+      "vigor": 57.522609998464574,
+      "mana": 93,
+      "pos": [
+        0.5037774687499996,
+        0.5394757899305562
+      ],
+      "gold": 40905,
+      "xp": 0,
+      "potions": 36,
+      "dead": false,
+      "phase": 1,
+      "id": "81-80-boss",
+      "foe": 526,
+      "max": 656,
+      "prepared": null,
+      "uses": 1,
+      "distance": 99.69174625221025,
+      "sight": true,
+      "near": true,
+      "blind": false,
+      "eye": false,
+      "panel": ""
+    },
+    {
+      "clock": 53589.865800025465,
+      "scene": "cave",
+      "run": 81,
+      "floor": 80,
+      "level": 64,
+      "weapon": "weapon_sword_steel",
+      "hp": 72,
+      "vigor": 57.74718999855517,
+      "mana": 115,
+      "pos": [
+        0.5037774687499996,
+        0.5394757899305562
+      ],
+      "gold": 40905,
+      "xp": 0,
+      "potions": 36,
+      "dead": false,
+      "phase": 1,
+      "id": "81-80-boss",
+      "foe": 526,
+      "max": 656,
+      "prepared": null,
+      "uses": 1,
+      "distance": 99.69174625221025,
+      "sight": true,
+      "near": true,
+      "blind": false,
+      "eye": false,
+      "panel": ""
+    },
+    {
+      "clock": 53590.16510002541,
+      "scene": "cave",
+      "run": 81,
+      "floor": 80,
+      "level": 64,
+      "weapon": "weapon_sword_steel",
+      "hp": 71,
+      "vigor": 50.315859998464575,
+      "mana": 117,
+      "pos": [
+        0.5037774687499996,
+        0.5394757899305562
+      ],
+      "gold": 40905,
+      "xp": 0,
+      "potions": 36,
+      "dead": false,
+      "phase": 2,
+      "id": "81-80-boss",
+      "foe": 427,
+      "max": 656,
+      "prepared": null,
+      "uses": 1,
+      "distance": 99.69174625221025,
+      "sight": true,
+      "near": true,
+      "blind": false,
+      "eye": false,
+      "panel": ""
+    },
+    {
+      "clock": 53590.46430002546,
+      "scene": "cave",
+      "run": 81,
+      "floor": 80,
+      "level": 64,
+      "weapon": "weapon_sword_steel",
+      "hp": 64,
+      "vigor": 50.88433999855518,
+      "mana": 117,
+      "pos": [
+        0.5037774687499996,
+        0.5394757899305562
+      ],
+      "gold": 40905,
+      "xp": 0,
+      "potions": 36,
+      "dead": false,
+      "phase": 2,
+      "id": "81-80-boss",
+      "foe": 427,
+      "max": 656,
+      "prepared": {
+        "id": "gatePortal",
+        "form": 9,
+        "element": "arcane",
+        "at": 53591.56430002546,
+        "duration": 1.1,
+        "x": 0.5037774687499996,
+        "y": 0.5394757899305562,
+        "gatePhase": 2,
+        "radiusPx": 40,
+        "landing": {
+          "x": 0.5254091800884003,
+          "y": 0.4912497344933357
+        }
+      },
+      "uses": 1,
+      "distance": 99.69174625221025,
+      "sight": true,
+      "near": true,
+      "blind": false,
+      "eye": false,
+      "panel": ""
+    },
+    {
+      "clock": 53590.63320002532,
+      "scene": "cave",
+      "run": 81,
+      "floor": 80,
+      "level": 64,
+      "weapon": "weapon_sword_steel",
+      "hp": 51,
+      "vigor": 43.20524999828338,
+      "mana": 117,
+      "pos": [
+        0.5037774687499996,
+        0.5394757899305562
+      ],
+      "gold": 40905,
+      "xp": 0,
+      "potions": 36,
+      "dead": false,
+      "phase": 2,
+      "id": "81-80-boss",
+      "foe": 362,
+      "max": 656,
+      "prepared": {
+        "id": "gatePortal",
+        "form": 9,
+        "element": "arcane",
+        "at": 53591.56430002546,
+        "duration": 1.1,
+        "x": 0.5037774687499996,
+        "y": 0.5394757899305562,
+        "gatePhase": 2,
+        "radiusPx": 40,
+        "landing": {
+          "x": 0.5254091800884003,
+          "y": 0.4912497344933357
+        }
+      },
+      "uses": 1,
+      "distance": 99.69174625221025,
+      "sight": true,
+      "near": true,
+      "blind": false,
+      "eye": false,
+      "panel": ""
+    },
+    {
+      "clock": 53590.774400025366,
+      "scene": "cave",
+      "run": 81,
+      "floor": 80,
+      "level": 64,
+      "weapon": "weapon_sword_steel",
+      "hp": 86,
+      "vigor": 43.47352999837398,
+      "mana": 117,
+      "pos": [
+        0.5037774687499996,
+        0.5394757899305562
+      ],
+      "gold": 40905,
+      "xp": 0,
+      "potions": 35,
+      "dead": false,
+      "phase": 2,
+      "id": "81-80-boss",
+      "foe": 362,
+      "max": 656,
+      "prepared": {
+        "id": "gatePortal",
+        "form": 9,
+        "element": "arcane",
+        "at": 53591.56430002546,
+        "duration": 1.1,
+        "x": 0.5037774687499996,
+        "y": 0.5394757899305562,
+        "gatePhase": 2,
+        "radiusPx": 40,
+        "landing": {
+          "x": 0.5254091800884003,
+          "y": 0.4912497344933357
+        }
+      },
+      "uses": 1,
+      "distance": 99.69174625221025,
+      "sight": true,
+      "near": true,
+      "blind": false,
+      "eye": false,
+      "panel": ""
+    },
+    {
+      "clock": 53590.943300025225,
+      "scene": "cave",
+      "run": 81,
+      "floor": 80,
+      "level": 64,
+      "weapon": "weapon_sword_steel",
+      "hp": 79,
+      "vigor": 43.79443999810218,
+      "mana": 117,
+      "pos": [
+        0.5037774687499996,
+        0.5394757899305562
+      ],
+      "gold": 40905,
+      "xp": 0,
+      "potions": 35,
+      "dead": false,
+      "phase": 2,
+      "id": "81-80-boss",
+      "foe": 362,
+      "max": 656,
+      "prepared": {
+        "id": "gatePortal",
+        "form": 9,
+        "element": "arcane",
+        "at": 53591.56430002546,
+        "duration": 1.1,
+        "x": 0.5037774687499996,
+        "y": 0.5394757899305562,
+        "gatePhase": 2,
+        "radiusPx": 40,
+        "landing": {
+          "x": 0.5254091800884003,
+          "y": 0.4912497344933357
+        }
+      },
+      "uses": 1,
+      "distance": 99.69174625221025,
+      "sight": true,
+      "near": true,
+      "blind": false,
+      "eye": false,
+      "panel": ""
+    },
+    {
+      "clock": 53591.07440002537,
+      "scene": "cave",
+      "run": 81,
+      "floor": 80,
+      "level": 64,
+      "weapon": "weapon_sword_steel",
+      "hp": 79,
+      "vigor": 36.04352999837398,
+      "mana": 119,
+      "pos": [
+        0.5037774687499996,
+        0.5394757899305562
+      ],
+      "gold": 40905,
+      "xp": 0,
+      "potions": 35,
+      "dead": false,
+      "phase": 2,
+      "id": "81-80-boss",
+      "foe": 297,
+      "max": 656,
+      "prepared": {
+        "id": "gatePortal",
+        "form": 9,
+        "element": "arcane",
+        "at": 53591.56430002546,
+        "duration": 1.1,
+        "x": 0.5037774687499996,
+        "y": 0.5394757899305562,
+        "gatePhase": 2,
+        "radiusPx": 40,
+        "landing": {
+          "x": 0.5254091800884003,
+          "y": 0.4912497344933357
+        }
+      },
+      "uses": 1,
+      "distance": 99.69174625221025,
+      "sight": true,
+      "near": true,
+      "blind": false,
+      "eye": false,
+      "panel": ""
+    },
+    {
+      "clock": 53591.22800002527,
+      "scene": "cave",
+      "run": 81,
+      "floor": 80,
+      "level": 64,
+      "weapon": "weapon_sword_steel",
+      "hp": 78,
+      "vigor": 36.33536999819278,
+      "mana": 119,
+      "pos": [
+        0.5037774687499996,
+        0.5394757899305562
+      ],
+      "gold": 40905,
+      "xp": 0,
+      "potions": 35,
+      "dead": false,
+      "phase": 2,
+      "id": "81-80-boss",
+      "foe": 297,
+      "max": 656,
+      "prepared": {
+        "id": "gatePortal",
+        "form": 9,
+        "element": "arcane",
+        "at": 53591.56430002546,
+        "duration": 1.1,
+        "x": 0.5037774687499996,
+        "y": 0.5394757899305562,
+        "gatePhase": 2,
+        "radiusPx": 40,
+        "landing": {
+          "x": 0.5254091800884003,
+          "y": 0.4912497344933357
+        }
+      },
+      "uses": 1,
+      "distance": 99.69174625221025,
+      "sight": true,
+      "near": true,
+      "blind": false,
+      "eye": false,
+      "panel": ""
+    },
+    {
+      "clock": 53591.50840002536,
+      "scene": "cave",
+      "run": 81,
+      "floor": 80,
+      "level": 64,
+      "weapon": "weapon_sword_steel",
+      "hp": 78,
+      "vigor": 28.868129998373977,
+      "mana": 119,
+      "pos": [
+        0.5037774687499996,
+        0.5394757899305562
+      ],
+      "gold": 40905,
+      "xp": 0,
+      "potions": 35,
+      "dead": false,
+      "phase": 2,
+      "id": "81-80-boss",
+      "foe": 232,
+      "max": 656,
+      "prepared": {
+        "id": "gatePortal",
+        "form": 9,
+        "element": "arcane",
+        "at": 53591.56430002546,
+        "duration": 1.1,
+        "x": 0.5037774687499996,
+        "y": 0.5394757899305562,
+        "gatePhase": 2,
+        "radiusPx": 40,
+        "landing": {
+          "x": 0.5254091800884003,
+          "y": 0.4912497344933357
+        }
+      },
+      "uses": 1,
+      "distance": 99.69174625221025,
+      "sight": true,
+      "near": true,
+      "blind": false,
+      "eye": false,
+      "panel": ""
+    },
+    {
+      "clock": 53591.66100002527,
+      "scene": "cave",
+      "run": 81,
+      "floor": 80,
+      "level": 64,
+      "weapon": "weapon_sword_steel",
+      "hp": 78,
+      "vigor": 29.15806999819278,
+      "mana": 119,
+      "pos": [
+        0.5254091800884003,
+        0.4912497344933357
+      ],
+      "gold": 40905,
+      "xp": 0,
+      "potions": 35,
+      "dead": false,
+      "phase": 2,
+      "id": "81-80-boss",
+      "foe": 232,
+      "max": 656,
+      "prepared": null,
+      "uses": 2,
+      "distance": 79.99999999999989,
+      "sight": true,
+      "near": true,
+      "blind": false,
+      "eye": true,
+      "panel": ""
+    },
+    {
+      "clock": 53591.95700002527,
+      "scene": "cave",
+      "run": 81,
+      "floor": 80,
+      "level": 64,
+      "weapon": "weapon_sword_steel",
+      "hp": 78,
+      "vigor": 21.72046999819278,
+      "mana": 119,
+      "pos": [
+        0.5254091800884003,
+        0.4912497344933357
+      ],
+      "gold": 40905,
+      "xp": 0,
+      "potions": 35,
+      "dead": false,
+      "phase": 3,
+      "id": "81-80-boss",
+      "foe": 147,
+      "max": 656,
+      "prepared": null,
+      "uses": 2,
+      "distance": 98.36446515199964,
+      "sight": true,
+      "near": true,
+      "blind": false,
+      "eye": true,
+      "panel": ""
+    },
+    {
+      "clock": 53592.11640002537,
+      "scene": "cave",
+      "run": 81,
+      "floor": 80,
+      "level": 64,
+      "weapon": "weapon_sword_steel",
+      "hp": 64,
+      "vigor": 22.023329998373978,
+      "mana": 121,
+      "pos": [
+        0.5254091800884003,
+        0.4912497344933357
+      ],
+      "gold": 40905,
+      "xp": 0,
+      "potions": 35,
+      "dead": false,
+      "phase": 3,
+      "id": "81-80-boss",
+      "foe": 147,
+      "max": 656,
+      "prepared": null,
+      "uses": 2,
+      "distance": 98.36446515199964,
+      "sight": true,
+      "near": true,
+      "blind": false,
+      "eye": true,
+      "panel": ""
+    },
+    {
+      "clock": 53592.25050002527,
+      "scene": "cave",
+      "run": 81,
+      "floor": 80,
+      "level": 64,
+      "weapon": "weapon_sword_steel",
+      "hp": 63,
+      "vigor": 22.27811999819278,
+      "mana": 121,
+      "pos": [
+        0.5254091800884003,
+        0.4912497344933357
+      ],
+      "gold": 40905,
+      "xp": 0,
+      "potions": 35,
+      "dead": false,
+      "phase": 3,
+      "id": "81-80-boss",
+      "foe": 147,
+      "max": 656,
+      "prepared": {
+        "id": "gateErosion",
+        "form": 3,
+        "element": "arcane",
+        "at": 53593.50050002527,
+        "duration": 1.25,
+        "x": 0.49338949742173377,
+        "y": 0.4912497344933357,
+        "gatePhase": 3,
+        "radiusPx": 208,
+        "safeRadiusPx": 120
+      },
+      "uses": 2,
+      "distance": 98.36446515199964,
+      "sight": true,
+      "near": true,
+      "blind": false,
+      "eye": true,
+      "panel": ""
+    },
+    {
+      "clock": 53592.41230002522,
+      "scene": "cave",
+      "run": 81,
+      "floor": 80,
+      "level": 64,
+      "weapon": "weapon_sword_steel",
+      "hp": 63,
+      "vigor": 14.58553999810218,
+      "mana": 121,
+      "pos": [
+        0.5254091800884003,
+        0.4912497344933357
+      ],
+      "gold": 40905,
+      "xp": 0,
+      "potions": 35,
+      "dead": false,
+      "phase": 3,
+      "id": "81-80-boss",
+      "foe": 62,
+      "max": 656,
+      "prepared": {
+        "id": "gateErosion",
+        "form": 3,
+        "element": "arcane",
+        "at": 53593.50050002527,
+        "duration": 1.25,
+        "x": 0.49338949742173377,
+        "y": 0.4912497344933357,
+        "gatePhase": 3,
+        "radiusPx": 208,
+        "safeRadiusPx": 120
+      },
+      "uses": 2,
+      "distance": 98.36446515199964,
+      "sight": true,
+      "near": true,
+      "blind": false,
+      "eye": true,
+      "panel": ""
+    },
+    {
+      "clock": 53592.89180002522,
+      "scene": "cave",
+      "run": 81,
+      "floor": 80,
+      "level": 64,
+      "weapon": "weapon_sword_steel",
+      "hp": 63,
+      "vigor": 7.496589998102181,
+      "mana": 99,
+      "pos": [
+        0.5254091800884003,
+        0.4912497344933357
+      ],
+      "gold": 40905,
+      "xp": 1800,
+      "potions": 35,
+      "dead": false,
+      "phase": 3,
+      "id": "81-80-boss",
+      "foe": 0,
+      "max": 656,
+      "prepared": {
+        "id": "gateErosion",
+        "form": 3,
+        "element": "arcane",
+        "at": 53593.50050002527,
+        "duration": 1.25,
+        "x": 0.49338949742173377,
+        "y": 0.4912497344933357,
+        "gatePhase": 3,
+        "radiusPx": 208,
+        "safeRadiusPx": 120
+      },
+      "uses": 2,
+      "distance": 98.36446515199964,
+      "sight": true,
+      "near": true,
+      "blind": false,
+      "eye": false,
+      "panel": ""
+    },
+    {
+      "clock": 53593.15860002542,
+      "scene": "cave",
+      "run": 81,
+      "floor": 80,
+      "level": 64,
+      "weapon": "weapon_sword_steel",
+      "hp": 42,
+      "vigor": 8.003509998464576,
+      "mana": 101,
+      "pos": [
+        0.5254091800884003,
+        0.4912497344933357
+      ],
+      "gold": 40905,
+      "xp": 1800,
+      "potions": 35,
+      "dead": false,
+      "phase": 3,
+      "id": "81-80-boss",
+      "foe": 0,
+      "max": 656,
+      "prepared": {
+        "id": "gateErosion",
+        "form": 3,
+        "element": "arcane",
+        "at": 53593.50050002527,
+        "duration": 1.25,
+        "x": 0.49338949742173377,
+        "y": 0.4912497344933357,
+        "gatePhase": 3,
+        "radiusPx": 208,
+        "safeRadiusPx": 120
+      },
+      "uses": 2,
+      "distance": 98.36446515199964,
+      "sight": true,
+      "near": true,
+      "blind": false,
+      "eye": false,
+      "panel": ""
+    },
+    {
+      "clock": 53593.30930002523,
+      "scene": "cave",
+      "run": 81,
+      "floor": 80,
+      "level": 64,
+      "weapon": "weapon_sword_steel",
+      "hp": 35,
+      "vigor": 8.28983999810218,
+      "mana": 101,
+      "pos": [
+        0.5254091800884003,
+        0.4912497344933357
+      ],
+      "gold": 40905,
+      "xp": 1800,
+      "potions": 35,
+      "dead": false,
+      "phase": 3,
+      "id": "81-80-boss",
+      "foe": 0,
+      "max": 656,
+      "prepared": {
+        "id": "gateErosion",
+        "form": 3,
+        "element": "arcane",
+        "at": 53593.50050002527,
+        "duration": 1.25,
+        "x": 0.49338949742173377,
+        "y": 0.4912497344933357,
+        "gatePhase": 3,
+        "radiusPx": 208,
+        "safeRadiusPx": 120
+      },
+      "uses": 2,
+      "distance": 98.36446515199964,
+      "sight": true,
+      "near": true,
+      "blind": false,
+      "eye": false,
+      "panel": ""
+    },
+    {
+      "clock": 53594.05770002532,
+      "scene": "cave",
+      "run": 81,
+      "floor": 80,
+      "level": 64,
+      "weapon": "weapon_sword_steel",
+      "hp": 28,
+      "vigor": 9.711799998283377,
+      "mana": 103,
+      "pos": [
+        0.5254091800884003,
+        0.4912497344933357
+      ],
+      "gold": 40905,
+      "xp": 1800,
+      "potions": 35,
+      "dead": false,
+      "phase": 3,
+      "id": "81-80-boss",
+      "foe": 0,
+      "max": 656,
+      "prepared": {
+        "id": "gateErosion",
+        "form": 3,
+        "element": "arcane",
+        "at": 53593.50050002527,
+        "duration": 1.25,
+        "x": 0.49338949742173377,
+        "y": 0.4912497344933357,
+        "gatePhase": 3,
+        "radiusPx": 208,
+        "safeRadiusPx": 120
+      },
+      "uses": 2,
+      "distance": 98.36446515199964,
+      "sight": true,
+      "near": true,
+      "blind": false,
+      "eye": false,
+      "panel": ""
+    },
+    {
+      "clock": 53594.20720002532,
+      "scene": "cave",
+      "run": 81,
+      "floor": 80,
+      "level": 64,
+      "weapon": "weapon_sword_steel",
+      "hp": 27,
+      "vigor": 9.995849998283378,
+      "mana": 103,
+      "pos": [
+        0.5254091800884003,
+        0.4912497344933357
+      ],
+      "gold": 40905,
+      "xp": 1800,
+      "potions": 35,
+      "dead": false,
+      "phase": 3,
+      "id": "81-80-boss",
+      "foe": 0,
+      "max": 656,
+      "prepared": {
+        "id": "gateErosion",
+        "form": 3,
+        "element": "arcane",
+        "at": 53593.50050002527,
+        "duration": 1.25,
+        "x": 0.49338949742173377,
+        "y": 0.4912497344933357,
+        "gatePhase": 3,
+        "radiusPx": 208,
+        "safeRadiusPx": 120
+      },
+      "uses": 2,
+      "distance": 98.36446515199964,
+      "sight": true,
+      "near": true,
+      "blind": false,
+      "eye": false,
+      "panel": ""
+    },
+    {
+      "clock": 53594.50520002532,
+      "scene": "cave",
+      "run": 81,
+      "floor": 80,
+      "level": 64,
+      "weapon": "weapon_sword_steel",
+      "hp": 14,
+      "vigor": 10.562049998283378,
+      "mana": 103,
+      "pos": [
+        0.5254091800884003,
+        0.4912497344933357
+      ],
+      "gold": 40905,
+      "xp": 1800,
+      "potions": 35,
+      "dead": false,
+      "phase": 3,
+      "id": "81-80-boss",
+      "foe": 0,
+      "max": 656,
+      "prepared": {
+        "id": "gateErosion",
+        "form": 3,
+        "element": "arcane",
+        "at": 53593.50050002527,
+        "duration": 1.25,
+        "x": 0.49338949742173377,
+        "y": 0.4912497344933357,
+        "gatePhase": 3,
+        "radiusPx": 208,
+        "safeRadiusPx": 120
+      },
+      "uses": 2,
+      "distance": 98.36446515199964,
+      "sight": true,
+      "near": true,
+      "blind": false,
+      "eye": false,
+      "panel": ""
+    },
+    {
+      "clock": 53595.10630002523,
+      "scene": "cave",
+      "run": 81,
+      "floor": 80,
+      "level": 64,
+      "weapon": "weapon_sword_steel",
+      "hp": 7,
+      "vigor": 11.704139998102178,
+      "mana": 105,
+      "pos": [
+        0.5254091800884003,
+        0.4912497344933357
+      ],
+      "gold": 40905,
+      "xp": 1800,
+      "potions": 35,
+      "dead": false,
+      "phase": 3,
+      "id": "81-80-boss",
+      "foe": 0,
+      "max": 656,
+      "prepared": {
+        "id": "gateErosion",
+        "form": 3,
+        "element": "arcane",
+        "at": 53593.50050002527,
+        "duration": 1.25,
+        "x": 0.49338949742173377,
+        "y": 0.4912497344933357,
+        "gatePhase": 3,
+        "radiusPx": 208,
+        "safeRadiusPx": 120
+      },
+      "uses": 2,
+      "distance": 98.36446515199964,
+      "sight": true,
+      "near": true,
+      "blind": false,
+      "eye": false,
+      "panel": ""
+    },
+    {
+      "clock": 53595.25500002528,
+      "scene": "cave",
+      "run": 81,
+      "floor": 80,
+      "level": 64,
+      "weapon": "weapon_sword_steel",
+      "hp": 6,
+      "vigor": 11.986669998192777,
+      "mana": 105,
+      "pos": [
+        0.5254091800884003,
+        0.4912497344933357
+      ],
+      "gold": 40905,
+      "xp": 1800,
+      "potions": 35,
+      "dead": false,
+      "phase": 3,
+      "id": "81-80-boss",
+      "foe": 0,
+      "max": 656,
+      "prepared": {
+        "id": "gateErosion",
+        "form": 3,
+        "element": "arcane",
+        "at": 53593.50050002527,
+        "duration": 1.25,
+        "x": 0.49338949742173377,
+        "y": 0.4912497344933357,
+        "gatePhase": 3,
+        "radiusPx": 208,
+        "safeRadiusPx": 120
+      },
+      "uses": 2,
+      "distance": 98.36446515199964,
+      "sight": true,
+      "near": true,
+      "blind": false,
+      "eye": false,
+      "panel": ""
+    },
+    {
+      "clock": 53595.85580002524,
+      "scene": "cave",
+      "run": 81,
+      "floor": 80,
+      "level": 64,
+      "weapon": null,
+      "hp": 0,
+      "vigor": 13.128189998102178,
+      "mana": 105,
+      "pos": [
+        0.5254091800884003,
+        0.4912497344933357
+      ],
+      "gold": 0,
+      "xp": 0,
+      "potions": 0,
+      "dead": true,
+      "phase": 3,
+      "id": "81-80-boss",
+      "foe": 0,
+      "max": 656,
+      "prepared": {
+        "id": "gateErosion",
+        "form": 3,
+        "element": "arcane",
+        "at": 53593.50050002527,
+        "duration": 1.25,
+        "x": 0.49338949742173377,
+        "y": 0.4912497344933357,
+        "gatePhase": 3,
+        "radiusPx": 208,
+        "safeRadiusPx": 120
+      },
+      "uses": 2,
+      "distance": 98.36446515199964,
+      "sight": true,
+      "near": true,
+      "blind": false,
+      "eye": false,
+      "panel": ""
+    }
+  ]
+}

@@ -1,0 +1,521 @@
+{
+  "method": "Tempo do primeiro dano observado até a morte. O relógio de jogo desconta pausas. A distribuição requer vida cheia na primeira redução observada e nenhum retorno de um outro andar ou cena. Uma leitura por tick pode agrupar efeitos simultâneos.",
+  "captured": 309,
+  "observedDeaths": 353,
+  "illusions": 44,
+  "duplicates": 0,
+  "interrupted": 2,
+  "alreadyDamaged": 54,
+  "eligible": {
+    "samples": 254,
+    "singleSampleKills": 8,
+    "medianGameMs": 3311,
+    "p90GameMs": 15002,
+    "medianWallMs": 3599
+  },
+  "perRole": {
+    "ordinary": {
+      "samples": 230,
+      "singleSampleKills": 8,
+      "medianGameMs": 3534,
+      "p90GameMs": 16800,
+      "medianWallMs": 3604
+    },
+    "elite": {
+      "samples": 22,
+      "singleSampleKills": 0,
+      "medianGameMs": 1197,
+      "p90GameMs": 4350,
+      "medianWallMs": 1201
+    },
+    "miniboss": {
+      "samples": 0,
+      "singleSampleKills": 0,
+      "medianGameMs": null,
+      "p90GameMs": null,
+      "medianWallMs": null
+    },
+    "guardian": {
+      "samples": 2,
+      "singleSampleKills": 0,
+      "medianGameMs": 15002,
+      "p90GameMs": 15683,
+      "medianWallMs": 16775
+    }
+  },
+  "multipleHits": {
+    "samples": 246,
+    "singleSampleKills": 0,
+    "medianGameMs": 3534,
+    "p90GameMs": 15683,
+    "medianWallMs": 3604
+  },
+  "perSpecies": {
+    "enemy_abyssal_gatekeeper": {
+      "samples": 1,
+      "singleSampleKills": 0,
+      "medianGameMs": 15683,
+      "p90GameMs": 15683,
+      "medianWallMs": 16775
+    },
+    "enemy_abyssal_lurker": {
+      "samples": 42,
+      "singleSampleKills": 0,
+      "medianGameMs": 3586,
+      "p90GameMs": 7806,
+      "medianWallMs": 3751
+    },
+    "enemy_abyssal_riftstalker": {
+      "samples": 8,
+      "singleSampleKills": 0,
+      "medianGameMs": 1501,
+      "p90GameMs": 36693,
+      "medianWallMs": 1501
+    },
+    "enemy_abyssal_void_reaver": {
+      "samples": 11,
+      "singleSampleKills": 0,
+      "medianGameMs": 3898,
+      "p90GameMs": 4646,
+      "medianWallMs": 3898
+    },
+    "enemy_blackstone_thrall": {
+      "samples": 9,
+      "singleSampleKills": 0,
+      "medianGameMs": 2812,
+      "p90GameMs": 7778,
+      "medianWallMs": 3299
+    },
+    "enemy_chromatic_hoardling": {
+      "samples": 1,
+      "singleSampleKills": 0,
+      "medianGameMs": 2129,
+      "p90GameMs": 2129,
+      "medianWallMs": 2129
+    },
+    "enemy_clockwork_guard": {
+      "samples": 1,
+      "singleSampleKills": 0,
+      "medianGameMs": 749,
+      "p90GameMs": 749,
+      "medianWallMs": 749
+    },
+    "enemy_construct_sentry": {
+      "samples": 16,
+      "singleSampleKills": 0,
+      "medianGameMs": 3600,
+      "p90GameMs": 16819,
+      "medianWallMs": 3603
+    },
+    "enemy_corrupt_pseudowyrm": {
+      "samples": 2,
+      "singleSampleKills": 0,
+      "medianGameMs": 1810,
+      "p90GameMs": 11841,
+      "medianWallMs": 1810
+    },
+    "enemy_corrupted_orc_champion": {
+      "samples": 17,
+      "singleSampleKills": 0,
+      "medianGameMs": 2097,
+      "p90GameMs": 7350,
+      "medianWallMs": 2096
+    },
+    "enemy_deep_angler": {
+      "samples": 12,
+      "singleSampleKills": 0,
+      "medianGameMs": 4947,
+      "p90GameMs": 20779,
+      "medianWallMs": 5100
+    },
+    "enemy_drow_shadowblade": {
+      "samples": 4,
+      "singleSampleKills": 0,
+      "medianGameMs": 3618,
+      "p90GameMs": 6901,
+      "medianWallMs": 3910
+    },
+    "enemy_gloomspine_lurker": {
+      "samples": 1,
+      "singleSampleKills": 0,
+      "medianGameMs": 8096,
+      "p90GameMs": 8096,
+      "medianWallMs": 8398
+    },
+    "enemy_gnome_gem_madcap": {
+      "samples": 8,
+      "singleSampleKills": 0,
+      "medianGameMs": 4185,
+      "p90GameMs": 25146,
+      "medianWallMs": 4185
+    },
+    "enemy_gnome_tinkerer": {
+      "samples": 1,
+      "singleSampleKills": 0,
+      "medianGameMs": 440,
+      "p90GameMs": 440,
+      "medianWallMs": 441
+    },
+    "enemy_gnomorin_rune_tinker": {
+      "samples": 7,
+      "singleSampleKills": 1,
+      "medianGameMs": 3572,
+      "p90GameMs": 20972,
+      "medianWallMs": 3604
+    },
+    "enemy_gravedelver_artificer_lord": {
+      "samples": 1,
+      "singleSampleKills": 0,
+      "medianGameMs": 15002,
+      "p90GameMs": 15002,
+      "medianWallMs": 17865
+    },
+    "enemy_gravedelver_runepriest": {
+      "samples": 6,
+      "singleSampleKills": 0,
+      "medianGameMs": 10289,
+      "p90GameMs": 23051,
+      "medianWallMs": 11080
+    },
+    "enemy_hoardmaw": {
+      "samples": 1,
+      "singleSampleKills": 0,
+      "medianGameMs": 4021,
+      "p90GameMs": 4021,
+      "medianWallMs": 4021
+    },
+    "enemy_mirror_adept": {
+      "samples": 14,
+      "singleSampleKills": 3,
+      "medianGameMs": 3311,
+      "p90GameMs": 14419,
+      "medianWallMs": 3312
+    },
+    "enemy_mirror_golem": {
+      "samples": 1,
+      "singleSampleKills": 0,
+      "medianGameMs": 21270,
+      "p90GameMs": 21270,
+      "medianWallMs": 22648
+    },
+    "enemy_night_haunt": {
+      "samples": 7,
+      "singleSampleKills": 1,
+      "medianGameMs": 3534,
+      "p90GameMs": 12290,
+      "medianWallMs": 3997
+    },
+    "enemy_ninrorin_echo_shade": {
+      "samples": 1,
+      "singleSampleKills": 0,
+      "medianGameMs": 605,
+      "p90GameMs": 605,
+      "medianWallMs": 605
+    },
+    "enemy_ninrorin_echo_warrior": {
+      "samples": 8,
+      "singleSampleKills": 1,
+      "medianGameMs": 906,
+      "p90GameMs": 8848,
+      "medianWallMs": 906
+    },
+    "enemy_ninrorin_phantom": {
+      "samples": 5,
+      "singleSampleKills": 1,
+      "medianGameMs": 747,
+      "p90GameMs": 752,
+      "medianWallMs": 746
+    },
+    "enemy_ninrorin_phasewalker": {
+      "samples": 5,
+      "singleSampleKills": 0,
+      "medianGameMs": 10043,
+      "p90GameMs": 57698,
+      "medianWallMs": 10647
+    },
+    "enemy_nyx_shade_elemental": {
+      "samples": 2,
+      "singleSampleKills": 0,
+      "medianGameMs": 3434,
+      "p90GameMs": 13311,
+      "medianWallMs": 3432
+    },
+    "enemy_oathless_shade": {
+      "samples": 7,
+      "singleSampleKills": 0,
+      "medianGameMs": 3910,
+      "p90GameMs": 4352,
+      "medianWallMs": 4036
+    },
+    "enemy_puzzle_golem": {
+      "samples": 13,
+      "singleSampleKills": 1,
+      "medianGameMs": 1347,
+      "p90GameMs": 3885,
+      "medianWallMs": 1347
+    },
+    "enemy_ruin_warden": {
+      "samples": 4,
+      "singleSampleKills": 0,
+      "medianGameMs": 442,
+      "p90GameMs": 21547,
+      "medianWallMs": 443
+    },
+    "enemy_rune_shard": {
+      "samples": 3,
+      "singleSampleKills": 0,
+      "medianGameMs": 3899,
+      "p90GameMs": 4657,
+      "medianWallMs": 3904
+    },
+    "enemy_runic_warbeast": {
+      "samples": 15,
+      "singleSampleKills": 0,
+      "medianGameMs": 7320,
+      "p90GameMs": 25316,
+      "medianWallMs": 8090
+    },
+    "enemy_sealed_knight": {
+      "samples": 4,
+      "singleSampleKills": 0,
+      "medianGameMs": 1646,
+      "p90GameMs": 3894,
+      "medianWallMs": 1646
+    },
+    "enemy_shadow_sentinel": {
+      "samples": 2,
+      "singleSampleKills": 0,
+      "medianGameMs": 1960,
+      "p90GameMs": 2700,
+      "medianWallMs": 2267
+    },
+    "enemy_veilkin_voidassassin": {
+      "samples": 5,
+      "singleSampleKills": 0,
+      "medianGameMs": 1197,
+      "p90GameMs": 4350,
+      "medianWallMs": 1197
+    },
+    "enemy_void_spitter": {
+      "samples": 5,
+      "singleSampleKills": 0,
+      "medianGameMs": 1764,
+      "p90GameMs": 30062,
+      "medianWallMs": 2374
+    },
+    "enemy_void_tick": {
+      "samples": 2,
+      "singleSampleKills": 0,
+      "medianGameMs": 1351,
+      "p90GameMs": 4200,
+      "medianWallMs": 1351
+    },
+    "enemy_whisper_of_veyraath": {
+      "samples": 2,
+      "singleSampleKills": 0,
+      "medianGameMs": 750,
+      "p90GameMs": 2854,
+      "medianWallMs": 750
+    }
+  },
+  "perFloor": {
+    "60": {
+      "samples": 12,
+      "singleSampleKills": 1,
+      "medianGameMs": 1046,
+      "p90GameMs": 15002,
+      "medianWallMs": 1046,
+      "multipleHits": {
+        "samples": 11,
+        "singleSampleKills": 0,
+        "medianGameMs": 1200,
+        "p90GameMs": 15002,
+        "medianWallMs": 1202
+      }
+    },
+    "61": {
+      "samples": 15,
+      "singleSampleKills": 2,
+      "medianGameMs": 1501,
+      "p90GameMs": 16930,
+      "medianWallMs": 1501,
+      "multipleHits": {
+        "samples": 13,
+        "singleSampleKills": 0,
+        "medianGameMs": 2129,
+        "p90GameMs": 16930,
+        "medianWallMs": 2129
+      }
+    },
+    "62": {
+      "samples": 21,
+      "singleSampleKills": 1,
+      "medianGameMs": 3170,
+      "p90GameMs": 13772,
+      "medianWallMs": 3170,
+      "multipleHits": {
+        "samples": 20,
+        "singleSampleKills": 0,
+        "medianGameMs": 3170,
+        "p90GameMs": 13772,
+        "medianWallMs": 3170
+      }
+    },
+    "63": {
+      "samples": 8,
+      "singleSampleKills": 0,
+      "medianGameMs": 4214,
+      "p90GameMs": 25316,
+      "medianWallMs": 4208,
+      "multipleHits": {
+        "samples": 8,
+        "singleSampleKills": 0,
+        "medianGameMs": 4214,
+        "p90GameMs": 25316,
+        "medianWallMs": 4208
+      }
+    },
+    "64": {
+      "samples": 17,
+      "singleSampleKills": 1,
+      "medianGameMs": 1646,
+      "p90GameMs": 20689,
+      "medianWallMs": 1646,
+      "multipleHits": {
+        "samples": 16,
+        "singleSampleKills": 0,
+        "medianGameMs": 1646,
+        "p90GameMs": 20689,
+        "medianWallMs": 1646
+      }
+    },
+    "65": {
+      "samples": 15,
+      "singleSampleKills": 2,
+      "medianGameMs": 1949,
+      "p90GameMs": 4050,
+      "medianWallMs": 1949,
+      "multipleHits": {
+        "samples": 13,
+        "singleSampleKills": 0,
+        "medianGameMs": 2097,
+        "p90GameMs": 4050,
+        "medianWallMs": 2096
+      }
+    },
+    "66": {
+      "samples": 16,
+      "singleSampleKills": 1,
+      "medianGameMs": 3887,
+      "p90GameMs": 21547,
+      "medianWallMs": 4046,
+      "multipleHits": {
+        "samples": 15,
+        "singleSampleKills": 0,
+        "medianGameMs": 3900,
+        "p90GameMs": 21547,
+        "medianWallMs": 4051
+      }
+    },
+    "67": {
+      "samples": 19,
+      "singleSampleKills": 0,
+      "medianGameMs": 3311,
+      "p90GameMs": 4204,
+      "medianWallMs": 3312,
+      "multipleHits": {
+        "samples": 19,
+        "singleSampleKills": 0,
+        "medianGameMs": 3311,
+        "p90GameMs": 4204,
+        "medianWallMs": 3312
+      }
+    },
+    "68": {
+      "samples": 9,
+      "singleSampleKills": 0,
+      "medianGameMs": 4202,
+      "p90GameMs": 23830,
+      "medianWallMs": 4652,
+      "multipleHits": {
+        "samples": 9,
+        "singleSampleKills": 0,
+        "medianGameMs": 4202,
+        "p90GameMs": 23830,
+        "medianWallMs": 4652
+      }
+    },
+    "69": {
+      "samples": 8,
+      "singleSampleKills": 0,
+      "medianGameMs": 1349,
+      "p90GameMs": 14676,
+      "medianWallMs": 1349,
+      "multipleHits": {
+        "samples": 8,
+        "singleSampleKills": 0,
+        "medianGameMs": 1349,
+        "p90GameMs": 14676,
+        "medianWallMs": 1349
+      }
+    },
+    "80": {
+      "samples": 114,
+      "singleSampleKills": 0,
+      "medianGameMs": 3301,
+      "p90GameMs": 13943,
+      "medianWallMs": 3596,
+      "multipleHits": {
+        "samples": 114,
+        "singleSampleKills": 0,
+        "medianGameMs": 3301,
+        "p90GameMs": 13943,
+        "medianWallMs": 3596
+      }
+    }
+  },
+  "bosses": [
+    {
+      "id": "73-60/73-60-boss",
+      "species": "enemy_gravedelver_artificer_lord",
+      "illusion": false,
+      "boss": true,
+      "run": 73,
+      "floor": 60,
+      "maxHp": 146,
+      "startHp": 146,
+      "first": 38535.299999952316,
+      "firstClock": 50501.16240002387,
+      "interrupted": false,
+      "hits": 5,
+      "wallMs": 17865,
+      "gameMs": 15002,
+      "weapon": "weapon_sword_steel",
+      "spell": "spell_ice_nova",
+      "feedback": "Recarga · 0.3 s",
+      "time": "2026-12-07T19:10:09.552Z",
+      "activeMs": 41894
+    },
+    {
+      "id": "73-80/73-80-boss",
+      "species": "enemy_abyssal_gatekeeper",
+      "illusion": false,
+      "boss": true,
+      "run": 73,
+      "floor": 80,
+      "maxHp": 656,
+      "startHp": 656,
+      "first": 49338.200000047684,
+      "firstClock": 52358.73960002444,
+      "interrupted": false,
+      "hits": 14,
+      "wallMs": 16775,
+      "gameMs": 15683,
+      "weapon": "weapon_staff_meteoric",
+      "spell": "spell_fireball",
+      "feedback": "Abyssal Gatekeeper derrotado · +1800 XP · Saque aguardando retirada no inventário.",
+      "time": "2026-12-07T19:52:08.493Z",
+      "activeMs": 1843793
+    }
+  ]
+}

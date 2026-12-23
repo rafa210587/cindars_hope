@@ -1,0 +1,11 @@
+{
+  "day": 2,
+  "initialGold": 100,
+  "gold": 1140,
+  "units": 20,
+  "energyBeforeSleep": 60,
+  "receipt": 1040,
+  "grapeUnit": 52,
+  "wine": 120,
+  "inputsForBottle": 5
+}

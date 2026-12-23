@@ -1,0 +1,111 @@
+[
+  {
+    "response": "parado",
+    "config": {
+      "id": "183-85-e20-add2-0",
+      "key": "s",
+      "floor": 85,
+      "run": 183,
+      "hp": 130,
+      "corruption": 1632
+    },
+    "events": [
+      {
+        "kind": "windup",
+        "art": "lurkerGrasp",
+        "time": 89729.07770007537,
+        "displacement": 0,
+        "rootTime": 0
+      },
+      {
+        "kind": "release",
+        "art": "lurkerGrasp",
+        "time": 89729.97790007536,
+        "displacement": 59.99999999999915,
+        "rootTime": 1
+      },
+      {
+        "kind": "impact",
+        "art": "lurkerGrasp",
+        "amount": 13,
+        "time": 89729.97790007536,
+        "displacement": 59.99999999999915,
+        "rootTime": 1
+      },
+      {
+        "kind": "hit",
+        "art": "lurkerGrasp",
+        "time": 89729.97790007536,
+        "displacement": 59.99999999999915,
+        "rootTime": 1
+      }
+    ],
+    "last": {
+      "hp": 114,
+      "x": 0.4542385960812737,
+      "y": 0.5006632212036214,
+      "clock": 89730.57840007536,
+      "pending": null,
+      "dot": "status_burn_minor",
+      "corruption": 1632,
+      "silenced": false
+    },
+    "target": {
+      "id": "lurkerGrasp",
+      "form": 12,
+      "element": "arcane",
+      "at": 89729.87770007538,
+      "duration": 0.8,
+      "x": 0.429239363664527,
+      "y": 0.5006632212036214,
+      "beamWidth": 12
+    }
+  },
+  {
+    "response": "lateral",
+    "config": {
+      "id": "183-85-e20-add2-0",
+      "key": "s",
+      "floor": 85,
+      "run": 183,
+      "hp": 130,
+      "corruption": 1632
+    },
+    "events": [
+      {
+        "kind": "windup",
+        "art": "lurkerGrasp",
+        "time": 89729.07390007535,
+        "displacement": 0,
+        "rootTime": 0
+      },
+      {
+        "kind": "release",
+        "art": "lurkerGrasp",
+        "time": 89729.98920007536,
+        "displacement": 0,
+        "rootTime": 0
+      }
+    ],
+    "last": {
+      "hp": 127,
+      "x": 0.434707346081274,
+      "y": 0.5134662973754963,
+      "clock": 89730.57890007537,
+      "pending": null,
+      "dot": "status_burn_minor",
+      "corruption": 1632,
+      "silenced": false
+    },
+    "target": {
+      "id": "lurkerGrasp",
+      "form": 12,
+      "element": "arcane",
+      "at": 89729.87390007536,
+      "duration": 0.8,
+      "x": 0.4297220595396877,
+      "y": 0.5006632212036214,
+      "beamWidth": 12
+    }
+  }
+]

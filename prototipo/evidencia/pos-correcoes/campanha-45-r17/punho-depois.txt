@@ -1,0 +1,22 @@
+✔ as 30 armas têm preparo, contato e recuperação em oito direções por mão e material (29.2004ms)
+✔ todos os golpes do catálogo inimigo produzem uma assinatura de soltura finita (3.8103ms)
+✔ cada arma do catálogo chega ao renderer por ataque leve, pesado e carga da campanha (817.2924ms)
+✔ a arma quebrada usa o punho e a quebra no último uso conserva a silhueta daquele golpe (6.8116ms)
+✔ porte usa as mãos equipadas atuais nas oito direções e libera apenas a arma usada (12.7919ms)
+✔ saque e retorno unem o punho à mesma fixação nas oito direções, inclusive a secundária (0.9077ms)
+✔ soltar a carga conserva a arma na mão e retirar uma arma não prolonga o gesto antigo (0.3639ms)
+✔ os quatro arcos equipáveis mantêm envergaduras e acabamentos distintos (0.237ms)
+✔ os quatro arcos tensionam com as duas mãos e a flecha só sai na soltura (2.504ms)
+✔ os golpes básicos orientam o contato ao alvo e os focos soltam o disparo pela ponta (6.1562ms)
+✔ as famílias transferem o peso conforme a arma e mantêm a empunhadura sobre a mão (0.6865ms)
+✔ a espada seleciona 18 poses próprias por golpe, com oito rumos e continuidade da carga (1.1782ms)
+✔ mão vazia e arco quebrado seguem o custo, tempo e alcance do punho (8.4624ms)
+✔ a adaga intacta alcança a criatura além do punho (0.5222ms)
+ℹ tests 14
+ℹ suites 0
+ℹ pass 14
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1026.4582

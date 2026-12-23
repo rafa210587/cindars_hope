@@ -1,0 +1,15 @@
+{
+  "source": "arco-68-filacterio.json",
+  "position": {
+    "floor": 68,
+    "run": 130,
+    "hp": 0
+  },
+  "preservedModal": "corpse",
+  "restored": {
+    "scene": "town",
+    "hp": 100,
+    "run": 131
+  },
+  "errors": []
+}

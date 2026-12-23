@@ -1,0 +1,15 @@
+{
+  "fixture": "Slot de teste, gravura, escritura leste e três pedras.",
+  "shipping": {
+    "item_material_stone": 1
+  },
+  "sellGold": 1,
+  "restoredEngraving": 1,
+  "preservedDeed": 1,
+  "bagStone": 1,
+  "checkedScreens": [
+    "remessa",
+    "baú antes e após recarga",
+    "loja da praça"
+  ]
+}

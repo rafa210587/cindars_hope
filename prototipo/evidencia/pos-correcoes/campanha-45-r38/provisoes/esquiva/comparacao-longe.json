@@ -1,0 +1,124 @@
+{
+  "origin": "tres-preparo-3",
+  "results": [
+    {
+      "id": "cerco-rota-longe-1",
+      "arrived": false,
+      "returned": false,
+      "ko": true,
+      "firstHp": 90,
+      "hp": 0,
+      "remaining": 1455.9812789540358,
+      "seconds": 4.196699999985867,
+      "vigor": 0,
+      "healthChange": -90,
+      "turns": [],
+      "sameGroup": null
+    },
+    {
+      "id": "cerco-rota-longe-2",
+      "arrived": false,
+      "returned": false,
+      "ko": true,
+      "firstHp": 90,
+      "hp": 0,
+      "remaining": 1455.9812789540358,
+      "seconds": 4.5407000000122935,
+      "vigor": 0,
+      "healthChange": -90,
+      "turns": [],
+      "sameGroup": null
+    },
+    {
+      "id": "cerco-rota-longe-3",
+      "arrived": false,
+      "returned": false,
+      "ko": true,
+      "firstHp": 90,
+      "hp": 0,
+      "remaining": 1453.5293731411966,
+      "seconds": 4.220699999976205,
+      "vigor": 0,
+      "healthChange": -90,
+      "turns": [],
+      "sameGroup": null
+    },
+    {
+      "id": "cerco-esquiva-longe-1",
+      "arrived": false,
+      "returned": false,
+      "ko": true,
+      "firstHp": 90,
+      "hp": 0,
+      "remaining": 865.3500857851368,
+      "seconds": 10.830600000044797,
+      "vigor": 6,
+      "healthChange": -90,
+      "turns": [
+        {
+          "key": "s",
+          "dir": "sul",
+          "cost": 6,
+          "dx": 0,
+          "dy": 54,
+          "pixels": 54
+        }
+      ],
+      "sameGroup": null
+    },
+    {
+      "id": "cerco-esquiva-longe-2",
+      "arrived": false,
+      "returned": false,
+      "ko": true,
+      "firstHp": 90,
+      "hp": 0,
+      "remaining": 455.42430539876256,
+      "seconds": 15.715900000039255,
+      "vigor": 6,
+      "healthChange": -90,
+      "turns": [
+        {
+          "key": "s",
+          "dir": "sul",
+          "cost": 6,
+          "dx": 0,
+          "dy": 54,
+          "pixels": 54
+        }
+      ],
+      "sameGroup": null
+    },
+    {
+      "id": "cerco-esquiva-longe-3",
+      "arrived": false,
+      "returned": false,
+      "ko": true,
+      "firstHp": 90,
+      "hp": 0,
+      "remaining": 457.9174929603239,
+      "seconds": 14.122300000090036,
+      "vigor": 12,
+      "healthChange": -90,
+      "turns": [
+        {
+          "key": "s",
+          "dir": "sul",
+          "cost": 6,
+          "dx": 0,
+          "dy": 54,
+          "pixels": 54
+        },
+        {
+          "key": "a",
+          "dir": "oeste",
+          "cost": 6,
+          "dx": -54.000000000001535,
+          "dy": 0,
+          "pixels": 54.000000000001535
+        }
+      ],
+      "sameGroup": null
+    }
+  ]
+}

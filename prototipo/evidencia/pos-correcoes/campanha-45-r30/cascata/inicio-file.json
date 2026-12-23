@@ -1,0 +1,13 @@
+{
+  "reads": [
+    {
+      "w": 180,
+      "h": 153,
+      "result": "SecurityError"
+    }
+  ],
+  "composites": 0,
+  "finished": 69,
+  "exception": [],
+  "wetOffsets": []
+}

@@ -1,0 +1,879 @@
+{
+  "firstDay": 1921,
+  "lastDay": 1969,
+  "daysObserved": 49,
+  "daysWithActivity": 40,
+  "opening": 220017,
+  "closing": 212756,
+  "income": 30,
+  "outgo": 7291,
+  "net": -7261,
+  "perObservedDay": {
+    "income": 0.6122448979591837,
+    "outgo": 148.79591836734693,
+    "net": -148.18367346938774
+  },
+  "days": [
+    {
+      "day": 1921,
+      "income": 0,
+      "outgo": 0,
+      "transactions": 0,
+      "groups": {},
+      "opening": 220017,
+      "closing": 220017
+    },
+    {
+      "day": 1922,
+      "income": 0,
+      "outgo": 241,
+      "transactions": 7,
+      "groups": {
+        "Reparar Espada de aço": {
+          "income": 0,
+          "outgo": 21,
+          "transactions": 1
+        },
+        "Comprar · Poção pequena de vida": {
+          "income": 0,
+          "outgo": 200,
+          "transactions": 5
+        },
+        "Comprar · Pão": {
+          "income": 0,
+          "outgo": 20,
+          "transactions": 1
+        }
+      },
+      "opening": 220017,
+      "closing": 219776
+    },
+    {
+      "day": 1923,
+      "income": 0,
+      "outgo": 21,
+      "transactions": 1,
+      "groups": {
+        "Reparar Espada de aço": {
+          "income": 0,
+          "outgo": 21,
+          "transactions": 1
+        }
+      },
+      "opening": 219776,
+      "closing": 219755
+    },
+    {
+      "day": 1924,
+      "income": 0,
+      "outgo": 0,
+      "transactions": 0,
+      "groups": {},
+      "opening": 219755,
+      "closing": 219755
+    },
+    {
+      "day": 1925,
+      "income": 0,
+      "outgo": 220,
+      "transactions": 6,
+      "groups": {
+        "Comprar · Poção pequena de vida": {
+          "income": 0,
+          "outgo": 200,
+          "transactions": 5
+        },
+        "Comprar · Pão": {
+          "income": 0,
+          "outgo": 20,
+          "transactions": 1
+        }
+      },
+      "opening": 219755,
+      "closing": 219535
+    },
+    {
+      "day": 1926,
+      "income": 0,
+      "outgo": 200,
+      "transactions": 5,
+      "groups": {
+        "Comprar · Poção pequena de vida": {
+          "income": 0,
+          "outgo": 200,
+          "transactions": 5
+        }
+      },
+      "opening": 219535,
+      "closing": 219335
+    },
+    {
+      "day": 1927,
+      "income": 0,
+      "outgo": 80,
+      "transactions": 2,
+      "groups": {
+        "Comprar · Poção pequena de vida": {
+          "income": 0,
+          "outgo": 80,
+          "transactions": 2
+        }
+      },
+      "opening": 219335,
+      "closing": 219255
+    },
+    {
+      "day": 1928,
+      "income": 0,
+      "outgo": 41,
+      "transactions": 2,
+      "groups": {
+        "Comprar · Pão": {
+          "income": 0,
+          "outgo": 20,
+          "transactions": 1
+        },
+        "Reparar Espada de aço": {
+          "income": 0,
+          "outgo": 21,
+          "transactions": 1
+        }
+      },
+      "opening": 219255,
+      "closing": 219214
+    },
+    {
+      "day": 1929,
+      "income": 0,
+      "outgo": 23,
+      "transactions": 1,
+      "groups": {
+        "Reparar Espada de aço": {
+          "income": 0,
+          "outgo": 23,
+          "transactions": 1
+        }
+      },
+      "opening": 219214,
+      "closing": 219191
+    },
+    {
+      "day": 1930,
+      "income": 0,
+      "outgo": 71,
+      "transactions": 2,
+      "groups": {
+        "Reparar Espada de aço": {
+          "income": 0,
+          "outgo": 21,
+          "transactions": 1
+        },
+        "Banho termal": {
+          "income": 0,
+          "outgo": 50,
+          "transactions": 1
+        }
+      },
+      "opening": 219191,
+      "closing": 219120
+    },
+    {
+      "day": 1931,
+      "income": 30,
+      "outgo": 277,
+      "transactions": 9,
+      "groups": {
+        "Remessa liquidada ao amanhecer": {
+          "income": 30,
+          "outgo": 0,
+          "transactions": 1
+        },
+        "Reparar Arco de ferro meteórico": {
+          "income": 0,
+          "outgo": 37,
+          "transactions": 1
+        },
+        "Comprar · Flecha de madeira ×10": {
+          "income": 0,
+          "outgo": 20,
+          "transactions": 1
+        },
+        "Comprar · Poção pequena de vida": {
+          "income": 0,
+          "outgo": 200,
+          "transactions": 5
+        },
+        "Comprar · Pão": {
+          "income": 0,
+          "outgo": 20,
+          "transactions": 1
+        }
+      },
+      "opening": 219120,
+      "closing": 218873
+    },
+    {
+      "day": 1932,
+      "income": 0,
+      "outgo": 40,
+      "transactions": 1,
+      "groups": {
+        "Comprar · Poção pequena de vida": {
+          "income": 0,
+          "outgo": 40,
+          "transactions": 1
+        }
+      },
+      "opening": 218873,
+      "closing": 218833
+    },
+    {
+      "day": 1933,
+      "income": 0,
+      "outgo": 272,
+      "transactions": 7,
+      "groups": {
+        "Reparar Arco de ferro meteórico": {
+          "income": 0,
+          "outgo": 72,
+          "transactions": 1
+        },
+        "Comprar · Flecha de madeira ×10": {
+          "income": 0,
+          "outgo": 40,
+          "transactions": 2
+        },
+        "Comprar · Poção pequena de vida": {
+          "income": 0,
+          "outgo": 160,
+          "transactions": 4
+        }
+      },
+      "opening": 218833,
+      "closing": 218561
+    },
+    {
+      "day": 1934,
+      "income": 0,
+      "outgo": 264,
+      "transactions": 7,
+      "groups": {
+        "Reparar Arco de ferro meteórico": {
+          "income": 0,
+          "outgo": 44,
+          "transactions": 1
+        },
+        "Comprar · Flecha de madeira ×10": {
+          "income": 0,
+          "outgo": 20,
+          "transactions": 1
+        },
+        "Comprar · Poção pequena de vida": {
+          "income": 0,
+          "outgo": 200,
+          "transactions": 5
+        }
+      },
+      "opening": 218561,
+      "closing": 218297
+    },
+    {
+      "day": 1935,
+      "income": 0,
+      "outgo": 60,
+      "transactions": 2,
+      "groups": {
+        "Comprar · Poção pequena de vida": {
+          "income": 0,
+          "outgo": 40,
+          "transactions": 1
+        },
+        "Comprar · Pão": {
+          "income": 0,
+          "outgo": 20,
+          "transactions": 1
+        }
+      },
+      "opening": 218297,
+      "closing": 218237
+    },
+    {
+      "day": 1936,
+      "income": 0,
+      "outgo": 220,
+      "transactions": 6,
+      "groups": {
+        "Comprar · Flecha de madeira ×10": {
+          "income": 0,
+          "outgo": 20,
+          "transactions": 1
+        },
+        "Comprar · Poção pequena de vida": {
+          "income": 0,
+          "outgo": 200,
+          "transactions": 5
+        }
+      },
+      "opening": 218237,
+      "closing": 218017
+    },
+    {
+      "day": 1937,
+      "income": 0,
+      "outgo": 316,
+      "transactions": 9,
+      "groups": {
+        "Reparar Arco de ferro meteórico": {
+          "income": 0,
+          "outgo": 76,
+          "transactions": 2
+        },
+        "Comprar · Flecha de madeira ×10": {
+          "income": 0,
+          "outgo": 40,
+          "transactions": 2
+        },
+        "Comprar · Poção pequena de vida": {
+          "income": 0,
+          "outgo": 200,
+          "transactions": 5
+        }
+      },
+      "opening": 218017,
+      "closing": 217701
+    },
+    {
+      "day": 1938,
+      "income": 0,
+      "outgo": 140,
+      "transactions": 4,
+      "groups": {
+        "Comprar · Poção pequena de vida": {
+          "income": 0,
+          "outgo": 120,
+          "transactions": 3
+        },
+        "Comprar · Pão": {
+          "income": 0,
+          "outgo": 20,
+          "transactions": 1
+        }
+      },
+      "opening": 217701,
+      "closing": 217561
+    },
+    {
+      "day": 1939,
+      "income": 0,
+      "outgo": 229,
+      "transactions": 6,
+      "groups": {
+        "Reparar Arco de ferro meteórico": {
+          "income": 0,
+          "outgo": 49,
+          "transactions": 1
+        },
+        "Comprar · Flecha de madeira ×10": {
+          "income": 0,
+          "outgo": 20,
+          "transactions": 1
+        },
+        "Comprar · Poção pequena de vida": {
+          "income": 0,
+          "outgo": 160,
+          "transactions": 4
+        }
+      },
+      "opening": 217561,
+      "closing": 217332
+    },
+    {
+      "day": 1940,
+      "income": 0,
+      "outgo": 264,
+      "transactions": 7,
+      "groups": {
+        "Reparar Arco de ferro meteórico": {
+          "income": 0,
+          "outgo": 44,
+          "transactions": 1
+        },
+        "Comprar · Flecha de madeira ×10": {
+          "income": 0,
+          "outgo": 20,
+          "transactions": 1
+        },
+        "Comprar · Poção pequena de vida": {
+          "income": 0,
+          "outgo": 200,
+          "transactions": 5
+        }
+      },
+      "opening": 217332,
+      "closing": 217068
+    },
+    {
+      "day": 1941,
+      "income": 0,
+      "outgo": 180,
+      "transactions": 5,
+      "groups": {
+        "Comprar · Poção pequena de vida": {
+          "income": 0,
+          "outgo": 160,
+          "transactions": 4
+        },
+        "Comprar · Pão": {
+          "income": 0,
+          "outgo": 20,
+          "transactions": 1
+        }
+      },
+      "opening": 217068,
+      "closing": 216888
+    },
+    {
+      "day": 1942,
+      "income": 0,
+      "outgo": 240,
+      "transactions": 7,
+      "groups": {
+        "Reparar Arco de ferro meteórico": {
+          "income": 0,
+          "outgo": 60,
+          "transactions": 1
+        },
+        "Comprar · Flecha de madeira ×10": {
+          "income": 0,
+          "outgo": 60,
+          "transactions": 3
+        },
+        "Comprar · Poção pequena de vida": {
+          "income": 0,
+          "outgo": 120,
+          "transactions": 3
+        }
+      },
+      "opening": 216888,
+      "closing": 216648
+    },
+    {
+      "day": 1943,
+      "income": 0,
+      "outgo": 120,
+      "transactions": 3,
+      "groups": {
+        "Reparar Arco de ferro meteórico": {
+          "income": 0,
+          "outgo": 60,
+          "transactions": 1
+        },
+        "Comprar · Flecha de madeira ×10": {
+          "income": 0,
+          "outgo": 20,
+          "transactions": 1
+        },
+        "Comprar · Poção pequena de vida": {
+          "income": 0,
+          "outgo": 40,
+          "transactions": 1
+        }
+      },
+      "opening": 216648,
+      "closing": 216528
+    },
+    {
+      "day": 1944,
+      "income": 0,
+      "outgo": 200,
+      "transactions": 5,
+      "groups": {
+        "Comprar · Poção pequena de vida": {
+          "income": 0,
+          "outgo": 200,
+          "transactions": 5
+        }
+      },
+      "opening": 216528,
+      "closing": 216328
+    },
+    {
+      "day": 1945,
+      "income": 0,
+      "outgo": 220,
+      "transactions": 6,
+      "groups": {
+        "Comprar · Poção pequena de vida": {
+          "income": 0,
+          "outgo": 200,
+          "transactions": 5
+        },
+        "Comprar · Pão": {
+          "income": 0,
+          "outgo": 20,
+          "transactions": 1
+        }
+      },
+      "opening": 216328,
+      "closing": 216108
+    },
+    {
+      "day": 1946,
+      "income": 0,
+      "outgo": 0,
+      "transactions": 0,
+      "groups": {},
+      "opening": 216108,
+      "closing": 216108
+    },
+    {
+      "day": 1947,
+      "income": 0,
+      "outgo": 0,
+      "transactions": 0,
+      "groups": {},
+      "opening": 216108,
+      "closing": 216108
+    },
+    {
+      "day": 1948,
+      "income": 0,
+      "outgo": 200,
+      "transactions": 5,
+      "groups": {
+        "Comprar · Poção pequena de vida": {
+          "income": 0,
+          "outgo": 200,
+          "transactions": 5
+        }
+      },
+      "opening": 216108,
+      "closing": 215908
+    },
+    {
+      "day": 1949,
+      "income": 0,
+      "outgo": 220,
+      "transactions": 6,
+      "groups": {
+        "Comprar · Poção pequena de vida": {
+          "income": 0,
+          "outgo": 200,
+          "transactions": 5
+        },
+        "Comprar · Pão": {
+          "income": 0,
+          "outgo": 20,
+          "transactions": 1
+        }
+      },
+      "opening": 215908,
+      "closing": 215688
+    },
+    {
+      "day": 1950,
+      "income": 0,
+      "outgo": 160,
+      "transactions": 4,
+      "groups": {
+        "Comprar · Poção pequena de vida": {
+          "income": 0,
+          "outgo": 160,
+          "transactions": 4
+        }
+      },
+      "opening": 215688,
+      "closing": 215528
+    },
+    {
+      "day": 1951,
+      "income": 0,
+      "outgo": 0,
+      "transactions": 0,
+      "groups": {},
+      "opening": 215528,
+      "closing": 215528
+    },
+    {
+      "day": 1952,
+      "income": 0,
+      "outgo": 200,
+      "transactions": 5,
+      "groups": {
+        "Comprar · Poção pequena de vida": {
+          "income": 0,
+          "outgo": 200,
+          "transactions": 5
+        }
+      },
+      "opening": 215528,
+      "closing": 215328
+    },
+    {
+      "day": 1953,
+      "income": 0,
+      "outgo": 220,
+      "transactions": 6,
+      "groups": {
+        "Comprar · Poção pequena de vida": {
+          "income": 0,
+          "outgo": 200,
+          "transactions": 5
+        },
+        "Comprar · Pão": {
+          "income": 0,
+          "outgo": 20,
+          "transactions": 1
+        }
+      },
+      "opening": 215328,
+      "closing": 215108
+    },
+    {
+      "day": 1954,
+      "income": 0,
+      "outgo": 200,
+      "transactions": 5,
+      "groups": {
+        "Comprar · Poção pequena de vida": {
+          "income": 0,
+          "outgo": 200,
+          "transactions": 5
+        }
+      },
+      "opening": 215108,
+      "closing": 214908
+    },
+    {
+      "day": 1955,
+      "income": 0,
+      "outgo": 220,
+      "transactions": 6,
+      "groups": {
+        "Comprar · Poção pequena de vida": {
+          "income": 0,
+          "outgo": 200,
+          "transactions": 5
+        },
+        "Comprar · Pão": {
+          "income": 0,
+          "outgo": 20,
+          "transactions": 1
+        }
+      },
+      "opening": 214908,
+      "closing": 214688
+    },
+    {
+      "day": 1956,
+      "income": 0,
+      "outgo": 80,
+      "transactions": 2,
+      "groups": {
+        "Comprar · Poção pequena de vida": {
+          "income": 0,
+          "outgo": 80,
+          "transactions": 2
+        }
+      },
+      "opening": 214688,
+      "closing": 214608
+    },
+    {
+      "day": 1957,
+      "income": 0,
+      "outgo": 0,
+      "transactions": 0,
+      "groups": {},
+      "opening": 214608,
+      "closing": 214608
+    },
+    {
+      "day": 1958,
+      "income": 0,
+      "outgo": 200,
+      "transactions": 5,
+      "groups": {
+        "Comprar · Poção pequena de vida": {
+          "income": 0,
+          "outgo": 200,
+          "transactions": 5
+        }
+      },
+      "opening": 214608,
+      "closing": 214408
+    },
+    {
+      "day": 1959,
+      "income": 0,
+      "outgo": 220,
+      "transactions": 6,
+      "groups": {
+        "Comprar · Poção pequena de vida": {
+          "income": 0,
+          "outgo": 200,
+          "transactions": 5
+        },
+        "Comprar · Pão": {
+          "income": 0,
+          "outgo": 20,
+          "transactions": 1
+        }
+      },
+      "opening": 214408,
+      "closing": 214188
+    },
+    {
+      "day": 1960,
+      "income": 0,
+      "outgo": 0,
+      "transactions": 0,
+      "groups": {},
+      "opening": 214188,
+      "closing": 214188
+    },
+    {
+      "day": 1961,
+      "income": 0,
+      "outgo": 0,
+      "transactions": 0,
+      "groups": {},
+      "opening": 214188,
+      "closing": 214188
+    },
+    {
+      "day": 1962,
+      "income": 0,
+      "outgo": 292,
+      "transactions": 6,
+      "groups": {
+        "Reparar Cajado de ferro meteórico": {
+          "income": 0,
+          "outgo": 92,
+          "transactions": 1
+        },
+        "Comprar · Poção pequena de vida": {
+          "income": 0,
+          "outgo": 200,
+          "transactions": 5
+        }
+      },
+      "opening": 214188,
+      "closing": 213896
+    },
+    {
+      "day": 1963,
+      "income": 0,
+      "outgo": 220,
+      "transactions": 6,
+      "groups": {
+        "Comprar · Poção pequena de vida": {
+          "income": 0,
+          "outgo": 200,
+          "transactions": 5
+        },
+        "Comprar · Pão": {
+          "income": 0,
+          "outgo": 20,
+          "transactions": 1
+        }
+      },
+      "opening": 213896,
+      "closing": 213676
+    },
+    {
+      "day": 1964,
+      "income": 0,
+      "outgo": 160,
+      "transactions": 4,
+      "groups": {
+        "Comprar · Poção pequena de vida": {
+          "income": 0,
+          "outgo": 160,
+          "transactions": 4
+        }
+      },
+      "opening": 213676,
+      "closing": 213516
+    },
+    {
+      "day": 1965,
+      "income": 0,
+      "outgo": 0,
+      "transactions": 0,
+      "groups": {},
+      "opening": 213516,
+      "closing": 213516
+    },
+    {
+      "day": 1966,
+      "income": 0,
+      "outgo": 220,
+      "transactions": 6,
+      "groups": {
+        "Comprar · Poção pequena de vida": {
+          "income": 0,
+          "outgo": 200,
+          "transactions": 5
+        },
+        "Comprar · Pão": {
+          "income": 0,
+          "outgo": 20,
+          "transactions": 1
+        }
+      },
+      "opening": 213516,
+      "closing": 213296
+    },
+    {
+      "day": 1967,
+      "income": 0,
+      "outgo": 200,
+      "transactions": 5,
+      "groups": {
+        "Comprar · Poção pequena de vida": {
+          "income": 0,
+          "outgo": 200,
+          "transactions": 5
+        }
+      },
+      "opening": 213296,
+      "closing": 213096
+    },
+    {
+      "day": 1968,
+      "income": 0,
+      "outgo": 220,
+      "transactions": 6,
+      "groups": {
+        "Comprar · Poção pequena de vida": {
+          "income": 0,
+          "outgo": 200,
+          "transactions": 5
+        },
+        "Comprar · Pão": {
+          "income": 0,
+          "outgo": 20,
+          "transactions": 1
+        }
+      },
+      "opening": 213096,
+      "closing": 212876
+    },
+    {
+      "day": 1969,
+      "income": 0,
+      "outgo": 120,
+      "transactions": 3,
+      "groups": {
+        "Comprar · Poção pequena de vida": {
+          "income": 0,
+          "outgo": 120,
+          "transactions": 3
+        }
+      },
+      "opening": 212876,
+      "closing": 212756
+    }
+  ]
+}

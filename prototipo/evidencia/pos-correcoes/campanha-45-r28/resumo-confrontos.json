@@ -1,0 +1,329 @@
+{
+  "method": "Tempo do primeiro dano observado até a morte. O relógio de jogo desconta pausas. A distribuição requer vida cheia na primeira redução observada e nenhum retorno de um outro andar ou cena. Uma leitura por tick pode agrupar efeitos simultâneos.",
+  "captured": 139,
+  "observedDeaths": 139,
+  "illusions": 0,
+  "duplicates": 0,
+  "interrupted": 20,
+  "alreadyDamaged": 5,
+  "eligible": {
+    "samples": 114,
+    "singleSampleKills": 0,
+    "medianGameMs": 8243,
+    "p90GameMs": 21151,
+    "medianWallMs": 8243
+  },
+  "perRole": {
+    "ordinary": {
+      "samples": 107,
+      "singleSampleKills": 0,
+      "medianGameMs": 8244,
+      "p90GameMs": 21151,
+      "medianWallMs": 8399
+    },
+    "elite": {
+      "samples": 7,
+      "singleSampleKills": 0,
+      "medianGameMs": 3300,
+      "p90GameMs": 23698,
+      "medianWallMs": 3300
+    },
+    "miniboss": {
+      "samples": 0,
+      "singleSampleKills": 0,
+      "medianGameMs": null,
+      "p90GameMs": null,
+      "medianWallMs": null
+    },
+    "guardian": {
+      "samples": 0,
+      "singleSampleKills": 0,
+      "medianGameMs": null,
+      "p90GameMs": null,
+      "medianWallMs": null
+    }
+  },
+  "eliteOrigins": {
+    "species": {
+      "samples": 1,
+      "singleSampleKills": 0,
+      "medianGameMs": 23698,
+      "p90GameMs": 23698,
+      "medianWallMs": 23697
+    },
+    "affixed": {
+      "samples": 6,
+      "singleSampleKills": 0,
+      "medianGameMs": 2698,
+      "p90GameMs": 15597,
+      "medianWallMs": 2696
+    },
+    "both": {
+      "samples": 0,
+      "singleSampleKills": 0,
+      "medianGameMs": null,
+      "p90GameMs": null,
+      "medianWallMs": null
+    },
+    "observationsWithAffixField": 114
+  },
+  "multipleHits": {
+    "samples": 114,
+    "singleSampleKills": 0,
+    "medianGameMs": 8243,
+    "p90GameMs": 21151,
+    "medianWallMs": 8243
+  },
+  "perSpecies": {
+    "enemy_blackstone_wyvern": {
+      "samples": 2,
+      "singleSampleKills": 0,
+      "medianGameMs": 20091,
+      "p90GameMs": 20091,
+      "medianWallMs": 20091
+    },
+    "enemy_corrupted_draconic_spawn": {
+      "samples": 10,
+      "singleSampleKills": 0,
+      "medianGameMs": 10799,
+      "p90GameMs": 24749,
+      "medianWallMs": 10799
+    },
+    "enemy_corrupted_lich_shard": {
+      "samples": 14,
+      "singleSampleKills": 0,
+      "medianGameMs": 3000,
+      "p90GameMs": 11401,
+      "medianWallMs": 3000
+    },
+    "enemy_draconic_ashspitter": {
+      "samples": 3,
+      "singleSampleKills": 0,
+      "medianGameMs": 4049,
+      "p90GameMs": 4500,
+      "medianWallMs": 4049
+    },
+    "enemy_draconic_elder_kin": {
+      "samples": 12,
+      "singleSampleKills": 0,
+      "medianGameMs": 10497,
+      "p90GameMs": 12615,
+      "medianWallMs": 10649
+    },
+    "enemy_draconic_void_wyrm": {
+      "samples": 6,
+      "singleSampleKills": 0,
+      "medianGameMs": 9900,
+      "p90GameMs": 37499,
+      "medianWallMs": 9900
+    },
+    "enemy_draconic_wyrmling": {
+      "samples": 7,
+      "singleSampleKills": 0,
+      "medianGameMs": 15597,
+      "p90GameMs": 15597,
+      "medianWallMs": 15749
+    },
+    "enemy_dread_choir": {
+      "samples": 2,
+      "singleSampleKills": 0,
+      "medianGameMs": 1500,
+      "p90GameMs": 3000,
+      "medianWallMs": 1500
+    },
+    "enemy_dread_chorister": {
+      "samples": 3,
+      "singleSampleKills": 0,
+      "medianGameMs": 2996,
+      "p90GameMs": 6011,
+      "medianWallMs": 3298
+    },
+    "enemy_ninrorin_void_acolyte": {
+      "samples": 13,
+      "singleSampleKills": 0,
+      "medianGameMs": 5996,
+      "p90GameMs": 21151,
+      "medianWallMs": 6148
+    },
+    "enemy_ninrorin_void_knight": {
+      "samples": 4,
+      "singleSampleKills": 0,
+      "medianGameMs": 1507,
+      "p90GameMs": 11853,
+      "medianWallMs": 1507
+    },
+    "enemy_reality_render": {
+      "samples": 8,
+      "singleSampleKills": 0,
+      "medianGameMs": 3300,
+      "p90GameMs": 13060,
+      "medianWallMs": 3300
+    },
+    "enemy_silence_warden": {
+      "samples": 1,
+      "singleSampleKills": 0,
+      "medianGameMs": 2698,
+      "p90GameMs": 2698,
+      "medianWallMs": 2696
+    },
+    "enemy_starfall_remnant": {
+      "samples": 7,
+      "singleSampleKills": 0,
+      "medianGameMs": 18299,
+      "p90GameMs": 23407,
+      "medianWallMs": 18299
+    },
+    "enemy_undead_shambler": {
+      "samples": 2,
+      "singleSampleKills": 0,
+      "medianGameMs": 1050,
+      "p90GameMs": 14401,
+      "medianWallMs": 1050
+    },
+    "enemy_veilkin_blademaster": {
+      "samples": 16,
+      "singleSampleKills": 0,
+      "medianGameMs": 4343,
+      "p90GameMs": 18299,
+      "medianWallMs": 4344
+    },
+    "enemy_veilkin_voidknight": {
+      "samples": 1,
+      "singleSampleKills": 0,
+      "medianGameMs": 23698,
+      "p90GameMs": 23698,
+      "medianWallMs": 23697
+    },
+    "enemy_void_husk": {
+      "samples": 3,
+      "singleSampleKills": 0,
+      "medianGameMs": 13047,
+      "p90GameMs": 27153,
+      "medianWallMs": 13200
+    }
+  },
+  "perFloor": {
+    "90": {
+      "samples": 17,
+      "singleSampleKills": 0,
+      "medianGameMs": 7794,
+      "p90GameMs": 27153,
+      "medianWallMs": 7946,
+      "multipleHits": {
+        "samples": 17,
+        "singleSampleKills": 0,
+        "medianGameMs": 7794,
+        "p90GameMs": 27153,
+        "medianWallMs": 7946
+      }
+    },
+    "95": {
+      "samples": 48,
+      "singleSampleKills": 0,
+      "medianGameMs": 3009,
+      "p90GameMs": 21600,
+      "medianWallMs": 3298,
+      "multipleHits": {
+        "samples": 48,
+        "singleSampleKills": 0,
+        "medianGameMs": 3009,
+        "p90GameMs": 21600,
+        "medianWallMs": 3298
+      }
+    },
+    "96": {
+      "samples": 26,
+      "singleSampleKills": 0,
+      "medianGameMs": 15597,
+      "p90GameMs": 23407,
+      "medianWallMs": 15749,
+      "multipleHits": {
+        "samples": 26,
+        "singleSampleKills": 0,
+        "medianGameMs": 15597,
+        "p90GameMs": 23407,
+        "medianWallMs": 15749
+      }
+    },
+    "97": {
+      "samples": 2,
+      "singleSampleKills": 0,
+      "medianGameMs": 1507,
+      "p90GameMs": 3000,
+      "medianWallMs": 1507,
+      "multipleHits": {
+        "samples": 2,
+        "singleSampleKills": 0,
+        "medianGameMs": 1507,
+        "p90GameMs": 3000,
+        "medianWallMs": 1507
+      }
+    },
+    "98": {
+      "samples": 8,
+      "singleSampleKills": 0,
+      "medianGameMs": 1812,
+      "p90GameMs": 20091,
+      "medianWallMs": 1811,
+      "multipleHits": {
+        "samples": 8,
+        "singleSampleKills": 0,
+        "medianGameMs": 1812,
+        "p90GameMs": 20091,
+        "medianWallMs": 1811
+      }
+    },
+    "99": {
+      "samples": 7,
+      "singleSampleKills": 0,
+      "medianGameMs": 10799,
+      "p90GameMs": 21151,
+      "medianWallMs": 10799,
+      "multipleHits": {
+        "samples": 7,
+        "singleSampleKills": 0,
+        "medianGameMs": 10799,
+        "p90GameMs": 21151,
+        "medianWallMs": 10799
+      }
+    },
+    "100": {
+      "samples": 6,
+      "singleSampleKills": 0,
+      "medianGameMs": 11401,
+      "p90GameMs": 14401,
+      "medianWallMs": 11402,
+      "multipleHits": {
+        "samples": 6,
+        "singleSampleKills": 0,
+        "medianGameMs": 11401,
+        "p90GameMs": 14401,
+        "medianWallMs": 11402
+      }
+    }
+  },
+  "bosses": [
+    {
+      "id": "182-90/182-90-boss",
+      "species": "enemy_void_herald",
+      "illusion": false,
+      "boss": true,
+      "eliteAffix": null,
+      "run": 182,
+      "floor": 90,
+      "maxHp": 743,
+      "startHp": 743,
+      "first": 139276.29999995232,
+      "firstClock": 82319.76790006777,
+      "interrupted": true,
+      "hits": 26,
+      "wallMs": 275239,
+      "gameMs": 264939,
+      "weapon": "weapon_staff_meteoric",
+      "spell": "spell_ice_spike",
+      "feedback": "Fagulha Ígnea · Void Herald derrotado · +6000 XP · Saque aguardando retirada no inventário.",
+      "time": "2026-12-08T07:14:42.057Z",
+      "activeMs": 2636452
+    }
+  ]
+}

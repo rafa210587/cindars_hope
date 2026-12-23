@@ -1,0 +1,33 @@
+{
+  "model": "claude-fable-5-2",
+  "usageModels": [
+    "claude-fable-5-2"
+  ],
+  "session": "017fb1d1-ff3e-43ca-aa98-e783a55f1e03",
+  "sources": [
+    {
+      "f": ".specs/a_implementar/spec_prototipo_navegador_integral_v1.md",
+      "sha256": "afd9057919dbe30a1b4f0c0a219e01cb9f08f4132e9a807365d17633d1a2738a"
+    },
+    {
+      "f": "prototipo/mundo.js",
+      "sha256": "25439afae6c1e2fabcca91f07833be33a718fd3b7f7eb3e315f70ed9078f0e82"
+    },
+    {
+      "f": "prototipo/aldeia.js",
+      "sha256": "26fcf8bf8169662b46d1e1a0329e8d42d47ef7489a3956a1164b431c7b49ef98"
+    },
+    {
+      "f": "prototipo/evidencia/farm-1280.webp",
+      "sha256": "ea3024b6c78a27d41f2c4c7f938c84ef38f4d8344ee5638b53b0a24ed8499c9b"
+    },
+    {
+      "f": "prototipo/evidencia/farm-412.webp",
+      "sha256": "8b270c95e543768b13c3d258ae1997063298987db3ef9667f4edfc39144a4209"
+    },
+    {
+      "f": "prototipo/evidencia/plantio.webp",
+      "sha256": "0e2148b3406988eb7691ac9e86fc1b9d0faef0b721c9f6f5dacbec74a344b965"
+    }
+  ]
+}

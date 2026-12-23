@@ -1,0 +1,195 @@
+{
+  "method": "Tempo do primeiro dano observado até a morte. O relógio de jogo desconta pausas. A distribuição requer vida cheia na primeira redução observada e nenhum retorno de um outro andar ou cena. Uma leitura por tick pode agrupar efeitos simultâneos.",
+  "captured": 320,
+  "observedDeaths": 320,
+  "illusions": 0,
+  "duplicates": 0,
+  "interrupted": 149,
+  "alreadyDamaged": 7,
+  "eligible": {
+    "samples": 164,
+    "singleSampleKills": 0,
+    "medianGameMs": 1203,
+    "p90GameMs": 6308,
+    "medianWallMs": 1204
+  },
+  "multipleHits": {
+    "samples": 164,
+    "singleSampleKills": 0,
+    "medianGameMs": 1203,
+    "p90GameMs": 6308,
+    "medianWallMs": 1204
+  },
+  "perSpecies": {
+    "enemy_abyssal_gatekeeper": {
+      "samples": 1,
+      "singleSampleKills": 0,
+      "medianGameMs": 8836,
+      "p90GameMs": 8836,
+      "medianWallMs": 9145
+    },
+    "enemy_abyssal_lurker": {
+      "samples": 11,
+      "singleSampleKills": 0,
+      "medianGameMs": 1051,
+      "p90GameMs": 4800,
+      "medianWallMs": 1051
+    },
+    "enemy_abyssal_riftstalker": {
+      "samples": 15,
+      "singleSampleKills": 0,
+      "medianGameMs": 1348,
+      "p90GameMs": 6146,
+      "medianWallMs": 1503
+    },
+    "enemy_abyssal_void_reaver": {
+      "samples": 14,
+      "singleSampleKills": 0,
+      "medianGameMs": 756,
+      "p90GameMs": 3301,
+      "medianWallMs": 756
+    },
+    "enemy_blackstone_thrall": {
+      "samples": 7,
+      "singleSampleKills": 0,
+      "medianGameMs": 2546,
+      "p90GameMs": 13652,
+      "medianWallMs": 2700
+    },
+    "enemy_corrupt_pseudowyrm": {
+      "samples": 11,
+      "singleSampleKills": 0,
+      "medianGameMs": 1202,
+      "p90GameMs": 3306,
+      "medianWallMs": 1204
+    },
+    "enemy_deep_angler": {
+      "samples": 10,
+      "singleSampleKills": 0,
+      "medianGameMs": 1502,
+      "p90GameMs": 4495,
+      "medianWallMs": 1502
+    },
+    "enemy_drow_shadow_warden": {
+      "samples": 2,
+      "singleSampleKills": 0,
+      "medianGameMs": 450,
+      "p90GameMs": 2998,
+      "medianWallMs": 450
+    },
+    "enemy_drow_shadowblade": {
+      "samples": 15,
+      "singleSampleKills": 0,
+      "medianGameMs": 1192,
+      "p90GameMs": 6735,
+      "medianWallMs": 1192
+    },
+    "enemy_earth_elemental_greater": {
+      "samples": 11,
+      "singleSampleKills": 0,
+      "medianGameMs": 1499,
+      "p90GameMs": 3730,
+      "medianWallMs": 1499
+    },
+    "enemy_gloomspine_lurker": {
+      "samples": 2,
+      "singleSampleKills": 0,
+      "medianGameMs": 602,
+      "p90GameMs": 6596,
+      "medianWallMs": 602
+    },
+    "enemy_mindbound_thrall": {
+      "samples": 7,
+      "singleSampleKills": 0,
+      "medianGameMs": 1350,
+      "p90GameMs": 7949,
+      "medianWallMs": 1350
+    },
+    "enemy_ninrorin_echo_shade": {
+      "samples": 13,
+      "singleSampleKills": 0,
+      "medianGameMs": 1043,
+      "p90GameMs": 7188,
+      "medianWallMs": 1043
+    },
+    "enemy_ninrorin_phasewalker": {
+      "samples": 2,
+      "singleSampleKills": 0,
+      "medianGameMs": 1050,
+      "p90GameMs": 1352,
+      "medianWallMs": 1050
+    },
+    "enemy_nyx_shade_elemental": {
+      "samples": 8,
+      "singleSampleKills": 0,
+      "medianGameMs": 1501,
+      "p90GameMs": 10341,
+      "medianWallMs": 1501
+    },
+    "enemy_shadow_sentinel": {
+      "samples": 1,
+      "singleSampleKills": 0,
+      "medianGameMs": 300,
+      "p90GameMs": 300,
+      "medianWallMs": 301
+    },
+    "enemy_veilkin_voidassassin": {
+      "samples": 10,
+      "singleSampleKills": 0,
+      "medianGameMs": 750,
+      "p90GameMs": 1942,
+      "medianWallMs": 751
+    },
+    "enemy_void_brood_larva": {
+      "samples": 2,
+      "singleSampleKills": 0,
+      "medianGameMs": 451,
+      "p90GameMs": 2698,
+      "medianWallMs": 452
+    },
+    "enemy_void_spitter": {
+      "samples": 6,
+      "singleSampleKills": 0,
+      "medianGameMs": 601,
+      "p90GameMs": 1500,
+      "medianWallMs": 601
+    },
+    "enemy_void_tick": {
+      "samples": 6,
+      "singleSampleKills": 0,
+      "medianGameMs": 603,
+      "p90GameMs": 5673,
+      "medianWallMs": 603
+    },
+    "enemy_whisper_of_veyraath": {
+      "samples": 10,
+      "singleSampleKills": 0,
+      "medianGameMs": 1356,
+      "p90GameMs": 7351,
+      "medianWallMs": 1361
+    }
+  },
+  "bosses": [
+    {
+      "id": "18-80/18-80-boss",
+      "species": "enemy_abyssal_gatekeeper",
+      "illusion": false,
+      "boss": true,
+      "run": 18,
+      "floor": 80,
+      "maxHp": 204,
+      "startHp": 204,
+      "first": 1645732.2999999523,
+      "firstClock": 26741.29760000139,
+      "interrupted": false,
+      "hits": 7,
+      "wallMs": 9145,
+      "gameMs": 8836,
+      "weapon": "weapon_sword_mithril",
+      "spell": "spell_ice_nova",
+      "feedback": "Fagulha Ígnea · Abyssal Gatekeeper derrotado · +1800 XP",
+      "time": "2026-12-07T09:11:09.501Z",
+      "activeMs": 1486930
+    }
+  ]
+}

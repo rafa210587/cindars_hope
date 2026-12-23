@@ -1,0 +1,430 @@
+{
+  "events": [
+    {
+      "timestamp": "2026-12-07T09:43:26.988Z",
+      "activeMs": 37583,
+      "action": "Receitas na forja física",
+      "stage": "liga bromeciana liberada",
+      "run": 18,
+      "floor": 84,
+      "day": 454,
+      "pick": 5,
+      "mithril": 0,
+      "recipes": [
+        {
+          "title": "Fabricar · Martelo de liga bromeciana",
+          "detail": "5 × Liga bromeciana → ×1 · 6 s",
+          "enabled": true
+        },
+        {
+          "title": "Fabricar · Escudo de pipa de liga bromeciana",
+          "detail": "5 × Liga bromeciana → ×1 · 6 s",
+          "enabled": true
+        },
+        {
+          "title": "Fabricar · Armadura média de liga bromeciana",
+          "detail": "5 × Liga bromeciana → ×1 · 6 s",
+          "enabled": true
+        },
+        {
+          "title": "Fabricar · Lança de liga bromeciana",
+          "detail": "5 × Liga bromeciana → ×1 · 6 s",
+          "enabled": true
+        }
+      ]
+    },
+    {
+      "timestamp": "2026-12-07T09:44:51.990Z",
+      "activeMs": 109517,
+      "action": "Receitas na forja física",
+      "stage": "antes da pedra negra",
+      "run": 18,
+      "floor": 84,
+      "day": 454,
+      "pick": 5,
+      "mithril": 0,
+      "recipes": [
+        {
+          "title": "Fabricar · Machado de pedra negra",
+          "detail": "Derrote o guardião do andar 90 da caverna.",
+          "enabled": false
+        },
+        {
+          "title": "Fabricar · Armadura pesada de pedra negra",
+          "detail": "Derrote o guardião do andar 90 da caverna.",
+          "enabled": false
+        },
+        {
+          "title": "Fabricar · Espada de pedra negra",
+          "detail": "Derrote o guardião do andar 90 da caverna.",
+          "enabled": false
+        }
+      ]
+    },
+    {
+      "timestamp": "2026-12-07T09:46:28.123Z",
+      "activeMs": 187729,
+      "action": "Espada de mithril equipada",
+      "run": 18,
+      "floor": 84,
+      "right": "weapon_sword_mithril",
+      "left": null,
+      "integrity": 60
+    },
+    {
+      "timestamp": "2026-12-07T09:48:26.218Z",
+      "activeMs": 289245,
+      "action": "Espada de mithril equipada",
+      "run": 18,
+      "floor": 85,
+      "right": "weapon_sword_mithril",
+      "left": null,
+      "integrity": 100
+    },
+    {
+      "timestamp": "2026-12-07T09:49:13.732Z",
+      "activeMs": 327850,
+      "action": "Espada de mithril equipada",
+      "run": 18,
+      "floor": 85,
+      "right": "weapon_sword_mithril",
+      "left": null,
+      "integrity": 98
+    },
+    {
+      "timestamp": "2026-12-07T09:57:39.177Z",
+      "activeMs": 762064,
+      "action": "Espada de mithril equipada",
+      "run": 18,
+      "floor": 86,
+      "right": "weapon_sword_mithril",
+      "left": null,
+      "integrity": 100
+    },
+    {
+      "timestamp": "2026-12-07T10:07:40.819Z",
+      "activeMs": 1284787,
+      "action": "Espada de mithril equipada",
+      "run": 18,
+      "floor": 88,
+      "right": "weapon_sword_mithril",
+      "left": null,
+      "integrity": 17
+    },
+    {
+      "timestamp": "2026-12-07T10:09:41.498Z",
+      "activeMs": 1389156,
+      "action": "Espada de mithril equipada",
+      "run": 18,
+      "floor": 88,
+      "right": "weapon_sword_mithril",
+      "left": "weapon_dagger_copper",
+      "integrity": 100
+    },
+    {
+      "timestamp": "2026-12-07T10:17:22.107Z",
+      "activeMs": 1798864,
+      "action": "Espada de mithril equipada",
+      "run": 18,
+      "floor": 89,
+      "right": "weapon_sword_mithril",
+      "left": "weapon_dagger_copper",
+      "integrity": 100
+    },
+    {
+      "timestamp": "2026-12-07T10:21:33.199Z",
+      "activeMs": 1989773,
+      "action": "Receitas na forja física",
+      "stage": "pedra negra com material",
+      "run": 18,
+      "floor": 90,
+      "day": 486,
+      "pick": 5,
+      "mithril": 0,
+      "recipes": [
+        {
+          "title": "Fabricar · Machado de pedra negra",
+          "detail": "5 × Pedra negra estabilizada → ×1 · 6 s",
+          "enabled": true
+        },
+        {
+          "title": "Fabricar · Armadura pesada de pedra negra",
+          "detail": "5 × Pedra negra estabilizada → ×1 · 6 s",
+          "enabled": true
+        },
+        {
+          "title": "Fabricar · Espada de pedra negra",
+          "detail": "5 × Pedra negra estabilizada → ×1 · 6 s",
+          "enabled": true
+        }
+      ]
+    },
+    {
+      "timestamp": "2026-12-07T10:21:40.520Z",
+      "activeMs": 1990810,
+      "action": "Receitas na forja física",
+      "stage": "pedra negra liberada",
+      "run": 18,
+      "floor": 90,
+      "day": 486,
+      "pick": 5,
+      "mithril": 0,
+      "recipes": [
+        {
+          "title": "Fabricar · Machado de pedra negra",
+          "detail": "Falta 5 × Pedra negra estabilizada.",
+          "enabled": false
+        },
+        {
+          "title": "Fabricar · Armadura pesada de pedra negra",
+          "detail": "Falta 5 × Pedra negra estabilizada.",
+          "enabled": false
+        },
+        {
+          "title": "Fabricar · Espada de pedra negra",
+          "detail": "Falta 5 × Pedra negra estabilizada.",
+          "enabled": false
+        }
+      ]
+    }
+  ],
+  "guardianTransitions": [
+    {
+      "run": 18,
+      "floor": 90,
+      "id": "18-90-boss",
+      "species": "enemy_void_herald",
+      "hp": 252,
+      "phase": 1,
+      "action": null,
+      "gameClock": 29986.22150000669,
+      "heroHP": 89,
+      "gold": 463,
+      "xp": 22485,
+      "granted": true,
+      "bromecianUnlocked": true,
+      "carried": [],
+      "timestamp": "2026-12-07T10:18:08.955Z",
+      "activeMs": 1835353
+    },
+    {
+      "run": 18,
+      "floor": 90,
+      "id": "18-90-boss",
+      "species": "enemy_void_herald",
+      "hp": 196,
+      "phase": 1,
+      "action": null,
+      "gameClock": 30130.578900006643,
+      "heroHP": 92,
+      "gold": 635,
+      "xp": 3665,
+      "granted": true,
+      "bromecianUnlocked": true,
+      "carried": [],
+      "timestamp": "2026-12-07T10:20:48.897Z",
+      "activeMs": 1951454
+    },
+    {
+      "run": 18,
+      "floor": 90,
+      "id": "18-90-boss",
+      "species": "enemy_void_herald",
+      "hp": 140,
+      "phase": 2,
+      "action": null,
+      "gameClock": 30135.372200006597,
+      "heroHP": 92,
+      "gold": 635,
+      "xp": 4359,
+      "granted": true,
+      "bromecianUnlocked": true,
+      "carried": [],
+      "timestamp": "2026-12-07T10:20:53.835Z",
+      "activeMs": 1955287
+    },
+    {
+      "run": 18,
+      "floor": 90,
+      "id": "18-90-boss",
+      "species": "enemy_void_herald",
+      "hp": 84,
+      "phase": 3,
+      "action": null,
+      "gameClock": 30136.123400006647,
+      "heroHP": 92,
+      "gold": 635,
+      "xp": 4359,
+      "granted": true,
+      "bromecianUnlocked": true,
+      "carried": [],
+      "timestamp": "2026-12-07T10:20:54.582Z",
+      "activeMs": 1955650
+    },
+    {
+      "run": 18,
+      "floor": 90,
+      "id": "18-90-boss",
+      "species": "enemy_void_herald",
+      "hp": 62,
+      "phase": 4,
+      "action": null,
+      "gameClock": 30136.437900006647,
+      "heroHP": 92,
+      "gold": 635,
+      "xp": 4359,
+      "granted": true,
+      "bromecianUnlocked": true,
+      "carried": [],
+      "timestamp": "2026-12-07T10:20:56.150Z",
+      "activeMs": 1956019
+    },
+    {
+      "run": 18,
+      "floor": 90,
+      "id": "18-90-boss",
+      "species": "enemy_void_herald",
+      "hp": 62,
+      "phase": 4,
+      "action": "action_void_herald_special",
+      "gameClock": 30137.616100006457,
+      "heroHP": 92,
+      "gold": 635,
+      "xp": 4359,
+      "granted": true,
+      "bromecianUnlocked": true,
+      "carried": [],
+      "timestamp": "2026-12-07T10:20:56.151Z",
+      "activeMs": 1956019
+    },
+    {
+      "run": 18,
+      "floor": 90,
+      "id": "18-90-boss",
+      "species": "enemy_void_herald",
+      "hp": 6,
+      "phase": 4,
+      "action": "action_void_herald_special",
+      "gameClock": 30138.372600006456,
+      "heroHP": 92,
+      "gold": 635,
+      "xp": 4359,
+      "granted": true,
+      "bromecianUnlocked": true,
+      "carried": [],
+      "timestamp": "2026-12-07T10:20:56.863Z",
+      "activeMs": 1957920
+    },
+    {
+      "run": 18,
+      "floor": 90,
+      "id": "18-90-boss",
+      "species": "enemy_void_herald",
+      "hp": 6,
+      "phase": 4,
+      "action": null,
+      "gameClock": 30138.521600006457,
+      "heroHP": 92,
+      "gold": 635,
+      "xp": 4359,
+      "granted": true,
+      "bromecianUnlocked": true,
+      "carried": [],
+      "timestamp": "2026-12-07T10:20:56.864Z",
+      "activeMs": 1957920
+    },
+    {
+      "run": 18,
+      "floor": 90,
+      "id": "18-90-boss",
+      "species": "enemy_void_herald",
+      "hp": 0,
+      "phase": 4,
+      "action": null,
+      "gameClock": 30138.691600006456,
+      "heroHP": 92,
+      "gold": 635,
+      "xp": 7359,
+      "granted": true,
+      "bromecianUnlocked": true,
+      "carried": [],
+      "timestamp": "2026-12-07T10:20:57.646Z",
+      "activeMs": 1958291
+    }
+  ],
+  "physicalAttacks": [
+    {
+      "timestamp": "2026-12-07T09:46:29.583Z",
+      "activeMs": 189248,
+      "floor": 84,
+      "run": 18,
+      "weapon": "weapon_sword_mithril",
+      "durability": 59,
+      "feedback": "Ninrorin Phasewalker derrotado · +307 XP"
+    },
+    {
+      "timestamp": "2026-12-07T09:46:29.948Z",
+      "activeMs": 189612,
+      "floor": 84,
+      "run": 18,
+      "weapon": "weapon_sword_mithril",
+      "durability": 58,
+      "feedback": "Ninrorin Echo Shade · −47 PV"
+    },
+    {
+      "timestamp": "2026-12-07T09:46:30.698Z",
+      "activeMs": 189989,
+      "floor": 84,
+      "run": 18,
+      "weapon": "weapon_sword_mithril",
+      "durability": 57,
+      "feedback": "Ninrorin Echo Shade derrotado · +310 XP"
+    },
+    {
+      "timestamp": "2026-12-07T09:46:31.387Z",
+      "activeMs": 190675,
+      "floor": 84,
+      "run": 18,
+      "weapon": "weapon_sword_mithril",
+      "durability": 56,
+      "feedback": "Ninrorin Phasewalker derrotado · +307 XP"
+    },
+    {
+      "timestamp": "2026-12-07T09:46:31.766Z",
+      "activeMs": 191052,
+      "floor": 84,
+      "run": 18,
+      "weapon": "weapon_sword_mithril",
+      "durability": 55,
+      "feedback": "Ninrorin Phasewalker derrotado · +307 XP"
+    },
+    {
+      "timestamp": "2026-12-07T09:46:32.502Z",
+      "activeMs": 191421,
+      "floor": 84,
+      "run": 18,
+      "weapon": "weapon_sword_mithril",
+      "durability": 54,
+      "feedback": "Ninrorin Phasewalker derrotado · +307 XP"
+    },
+    {
+      "timestamp": "2026-12-07T09:46:40.930Z",
+      "activeMs": 196734,
+      "floor": 84,
+      "run": 18,
+      "weapon": "weapon_sword_mithril",
+      "durability": 52,
+      "feedback": "Shadow Sentinel derrotado · +287 XP"
+    },
+    {
+      "timestamp": "2026-12-07T09:46:43.679Z",
+      "activeMs": 199382,
+      "floor": 84,
+      "run": 18,
+      "weapon": "weapon_sword_mithril",
+      "durability": 51,
+      "feedback": "Void Tick · −47 PV"
+    }
+  ],
+  "forgeUnlockedInFinalSave": true
+}

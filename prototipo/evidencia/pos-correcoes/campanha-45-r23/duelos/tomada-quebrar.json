@@ -1,0 +1,30 @@
+{
+  "mode": "quebrar",
+  "initial": {
+    "t": 0,
+    "foe": 1,
+    "vessel": 1,
+    "ward": false,
+    "hot": false,
+    "exposed": 0,
+    "kills": 1
+  },
+  "afterSmash": {
+    "t": 0.4738999998589861,
+    "foe": 1,
+    "vessel": 0,
+    "ward": false,
+    "hot": false,
+    "exposed": 0,
+    "kills": 1
+  },
+  "afterArrow": {
+    "t": 1.498799999957555,
+    "foe": 0,
+    "vessel": 0,
+    "ward": false,
+    "hot": false,
+    "exposed": 0,
+    "kills": 2
+  }
+}

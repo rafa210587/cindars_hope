@@ -1,0 +1,11 @@
+{
+  "segment": "retomada-mochila",
+  "firstCheckpoint": "sessao.json",
+  "firstCheckpointSha256": "18dd5fe2a6036db8c81780697f8f7a488f9f495d6254fc521deef741f99f9532",
+  "creditedBeforeResumeMs": 959863,
+  "originalRecordedMs": 1053248.047499998,
+  "excludedMs": 93385.047499998,
+  "reason": "O último golpe do veio não avançou com a mochila 40/40. O último avanço confirmado entra no total. O checkpoint e os eventos originais são preservados inteiros.",
+  "lastAcceptedTimestamp": "2026-12-07T05:52:34.042Z",
+  "pausedAt": "2026-12-07T05:54:44.149Z"
+}

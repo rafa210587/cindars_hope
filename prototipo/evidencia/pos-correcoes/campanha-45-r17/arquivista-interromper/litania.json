@@ -1,0 +1,362 @@
+{
+  "choiceOptions": [],
+  "trace": [
+    {
+      "kind": "state",
+      "clock": 34189.897100004775,
+      "hp": 815,
+      "phase": 1,
+      "hidden": [
+        "minimap"
+      ],
+      "playerHP": 98
+    },
+    {
+      "kind": "magic",
+      "clock": 34190.33450000487,
+      "art": "spell_ice_nova",
+      "from": "player",
+      "to": "18-101-guardian1"
+    },
+    {
+      "kind": "state",
+      "clock": 34190.47990000473,
+      "hp": 753,
+      "phase": 1,
+      "hidden": [
+        "minimap"
+      ],
+      "playerHP": 90
+    },
+    {
+      "kind": "light",
+      "clock": 34190.47990000473,
+      "art": "weapon_sword_mithril",
+      "from": "player",
+      "to": "18-101-guardian1"
+    },
+    {
+      "kind": "impact",
+      "clock": 34190.47990000473,
+      "art": "weapon_sword_mithril",
+      "from": "player",
+      "to": "18-101-guardian1",
+      "amount": 62,
+      "down": false
+    },
+    {
+      "kind": "state",
+      "clock": 34190.633600004774,
+      "hp": 737,
+      "phase": 1,
+      "hidden": [
+        "minimap"
+      ],
+      "playerHP": 90
+    },
+    {
+      "kind": "impact",
+      "clock": 34190.633600004774,
+      "art": "spell_ice_nova",
+      "from": "player",
+      "to": "18-101-guardian1",
+      "amount": 16,
+      "down": false
+    },
+    {
+      "kind": "state",
+      "clock": 34190.946500004866,
+      "hp": 675,
+      "phase": 1,
+      "hidden": [
+        "minimap"
+      ],
+      "playerHP": 90
+    },
+    {
+      "kind": "light",
+      "clock": 34190.946500004866,
+      "art": "weapon_sword_mithril",
+      "from": "player",
+      "to": "18-101-guardian1"
+    },
+    {
+      "kind": "impact",
+      "clock": 34190.946500004866,
+      "art": "weapon_sword_mithril",
+      "from": "player",
+      "to": "18-101-guardian1",
+      "amount": 62,
+      "down": false
+    },
+    {
+      "kind": "state",
+      "clock": 34191.379700004916,
+      "hp": 613,
+      "phase": 1,
+      "hidden": [
+        "minimap"
+      ],
+      "windup": "litany",
+      "release": 34192.82970000491,
+      "pose": 1.45,
+      "playerHP": 90
+    },
+    {
+      "kind": "light",
+      "clock": 34191.379700004916,
+      "art": "weapon_sword_mithril",
+      "from": "player",
+      "to": "18-101-guardian1"
+    },
+    {
+      "kind": "impact",
+      "clock": 34191.379700004916,
+      "art": "weapon_sword_mithril",
+      "from": "player",
+      "to": "18-101-guardian1",
+      "amount": 62,
+      "down": false
+    },
+    {
+      "kind": "windup",
+      "clock": 34191.379700004916,
+      "art": "litany",
+      "from": "18-101-guardian1",
+      "to": "player"
+    },
+    {
+      "kind": "state",
+      "clock": 34192.43040000473,
+      "hp": 551,
+      "phase": 2,
+      "hidden": [
+        "minimap",
+        "bossHp"
+      ],
+      "windup": "litany",
+      "release": 34192.82970000491,
+      "pose": 1.45,
+      "playerHP": 90
+    },
+    {
+      "kind": "light",
+      "clock": 34192.43040000473,
+      "art": "weapon_sword_mithril",
+      "from": "player",
+      "to": "18-101-guardian1"
+    },
+    {
+      "kind": "impact",
+      "clock": 34192.43040000473,
+      "art": "weapon_sword_mithril",
+      "from": "player",
+      "to": "18-101-guardian1",
+      "amount": 62,
+      "down": false
+    },
+    {
+      "kind": "state",
+      "clock": 34192.88130000482,
+      "hp": 551,
+      "phase": 2,
+      "hidden": [
+        "minimap",
+        "bossHp"
+      ],
+      "recovery": 34195.38130000482,
+      "playerHP": 52
+    },
+    {
+      "kind": "release",
+      "clock": 34192.88130000482,
+      "art": "litany",
+      "from": "18-101-guardian1",
+      "to": "litany"
+    },
+    {
+      "kind": "impact",
+      "clock": 34192.88130000482,
+      "art": "litany",
+      "from": "18-101-guardian1",
+      "to": "player",
+      "amount": 38,
+      "down": false
+    },
+    {
+      "kind": "hit",
+      "clock": 34192.88130000482,
+      "art": "litany",
+      "from": "18-101-guardian1",
+      "to": "player"
+    },
+    {
+      "kind": "state",
+      "clock": 34196.76550000487,
+      "hp": 551,
+      "phase": 2,
+      "hidden": [
+        "minimap",
+        "bossHp"
+      ],
+      "windup": "litany",
+      "release": 34198.215500004866,
+      "pose": 1.45,
+      "recovery": 34195.38130000482,
+      "playerHP": 87
+    },
+    {
+      "kind": "windup",
+      "clock": 34196.76550000487,
+      "art": "litany",
+      "from": "18-101-guardian1",
+      "to": "player"
+    },
+    {
+      "kind": "state",
+      "clock": 34198.275700004684,
+      "hp": 551,
+      "phase": 2,
+      "hidden": [
+        "minimap",
+        "bossHp"
+      ],
+      "recovery": 34200.775700004684,
+      "playerHP": 49
+    },
+    {
+      "kind": "release",
+      "clock": 34198.275700004684,
+      "art": "litany",
+      "from": "18-101-guardian1",
+      "to": "litany"
+    },
+    {
+      "kind": "impact",
+      "clock": 34198.275700004684,
+      "art": "litany",
+      "from": "18-101-guardian1",
+      "to": "player",
+      "amount": 38,
+      "down": false
+    },
+    {
+      "kind": "hit",
+      "clock": 34198.275700004684,
+      "art": "litany",
+      "from": "18-101-guardian1",
+      "to": "player"
+    },
+    {
+      "kind": "state",
+      "clock": 34202.17580000459,
+      "hp": 551,
+      "phase": 2,
+      "hidden": [
+        "minimap",
+        "bossHp"
+      ],
+      "windup": "litany",
+      "release": 34203.625800004585,
+      "pose": 1.45,
+      "recovery": 34200.775700004684,
+      "playerHP": 49
+    },
+    {
+      "kind": "windup",
+      "clock": 34202.17580000459,
+      "art": "litany",
+      "from": "18-101-guardian1",
+      "to": "player"
+    },
+    {
+      "kind": "state",
+      "clock": 34203.66980000459,
+      "hp": 551,
+      "phase": 2,
+      "hidden": [
+        "minimap",
+        "bossHp"
+      ],
+      "recovery": 34206.16980000459,
+      "playerHP": 11
+    },
+    {
+      "kind": "release",
+      "clock": 34203.66980000459,
+      "art": "litany",
+      "from": "18-101-guardian1",
+      "to": "litany"
+    },
+    {
+      "kind": "impact",
+      "clock": 34203.66980000459,
+      "art": "litany",
+      "from": "18-101-guardian1",
+      "to": "player",
+      "amount": 38,
+      "down": false
+    },
+    {
+      "kind": "hit",
+      "clock": 34203.66980000459,
+      "art": "litany",
+      "from": "18-101-guardian1",
+      "to": "player"
+    },
+    {
+      "kind": "state",
+      "clock": 34207.50570000445,
+      "hp": 551,
+      "phase": 2,
+      "hidden": [
+        "minimap",
+        "bossHp"
+      ],
+      "windup": "litany",
+      "release": 34208.955700004444,
+      "pose": 1.45,
+      "recovery": 34206.16980000459,
+      "playerHP": 11
+    },
+    {
+      "kind": "windup",
+      "clock": 34207.50570000445,
+      "art": "litany",
+      "from": "18-101-guardian1",
+      "to": "player"
+    },
+    {
+      "kind": "state",
+      "clock": 34209.023200004696,
+      "hp": 551,
+      "phase": 2,
+      "hidden": [],
+      "recovery": 34211.523200004696,
+      "playerHP": 0
+    },
+    {
+      "kind": "release",
+      "clock": 34209.023200004696,
+      "art": "litany",
+      "from": "18-101-guardian1",
+      "to": "litany"
+    },
+    {
+      "kind": "impact",
+      "clock": 34209.023200004696,
+      "art": "litany",
+      "from": "18-101-guardian1",
+      "to": "player",
+      "amount": 11,
+      "down": true
+    },
+    {
+      "kind": "hit",
+      "clock": 34209.023200004696,
+      "art": "litany",
+      "from": "18-101-guardian1",
+      "to": "player"
+    }
+  ]
+}

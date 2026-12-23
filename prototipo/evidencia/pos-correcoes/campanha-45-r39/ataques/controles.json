@@ -1,0 +1,173 @@
+[
+  {
+    "id": "weapon_axe_blackstone",
+    "kind": "light",
+    "frames": 17,
+    "poses": [
+      "gesture_swing/down"
+    ],
+    "event": "weapon_axe_blackstone"
+  },
+  {
+    "id": "weapon_axe_blackstone",
+    "kind": "heavy",
+    "frames": 21,
+    "poses": [
+      "gesture_swing/down"
+    ],
+    "event": "weapon_axe_blackstone"
+  },
+  {
+    "id": "weapon_axe_blackstone",
+    "kind": "magic",
+    "frames": 21,
+    "poses": [
+      "gesture_invoke/down"
+    ],
+    "event": "arcane_projectile"
+  },
+  {
+    "id": "weapon_bow_basic",
+    "kind": "light",
+    "frames": 22,
+    "poses": [
+      "archery/down"
+    ],
+    "event": "weapon_bow_basic"
+  },
+  {
+    "id": "weapon_bow_basic",
+    "kind": "heavy",
+    "frames": 22,
+    "poses": [
+      "archery/down"
+    ],
+    "event": "weapon_bow_basic"
+  },
+  {
+    "id": "weapon_dagger_copper",
+    "kind": "light",
+    "frames": 16,
+    "poses": [
+      "gesture_brace/down"
+    ],
+    "event": "weapon_dagger_copper"
+  },
+  {
+    "id": "weapon_dagger_copper",
+    "kind": "heavy",
+    "frames": 21,
+    "poses": [
+      "gesture_brace/down"
+    ],
+    "event": "weapon_dagger_copper"
+  },
+  {
+    "id": "weapon_hammer_bromecian",
+    "kind": "light",
+    "frames": 22,
+    "poses": [
+      "gesture_swing/down"
+    ],
+    "event": "weapon_hammer_bromecian"
+  },
+  {
+    "id": "weapon_hammer_bromecian",
+    "kind": "heavy",
+    "frames": 21,
+    "poses": [
+      "gesture_swing/down"
+    ],
+    "event": "weapon_hammer_bromecian"
+  },
+  {
+    "id": "weapon_spear_bromecian",
+    "kind": "light",
+    "frames": 17,
+    "poses": [
+      "gesture_brace/down"
+    ],
+    "event": "weapon_spear_bromecian"
+  },
+  {
+    "id": "weapon_spear_bromecian",
+    "kind": "heavy",
+    "frames": 22,
+    "poses": [
+      "gesture_brace/down"
+    ],
+    "event": "weapon_spear_bromecian"
+  },
+  {
+    "id": "weapon_staff_apprentice",
+    "kind": "light",
+    "frames": 21,
+    "poses": [
+      "gesture_invoke/down"
+    ],
+    "event": "weapon_staff_apprentice"
+  },
+  {
+    "id": "weapon_staff_apprentice",
+    "kind": "heavy",
+    "frames": 22,
+    "poses": [
+      "gesture_invoke/down"
+    ],
+    "event": "weapon_staff_apprentice"
+  },
+  {
+    "id": "weapon_sword_blackstone",
+    "kind": "light",
+    "frames": 20,
+    "poses": [
+      "sword/light/down"
+    ],
+    "event": "weapon_sword_blackstone"
+  },
+  {
+    "id": "weapon_sword_blackstone",
+    "kind": "heavy",
+    "frames": 21,
+    "poses": [
+      "sword/heavy/down"
+    ],
+    "event": "weapon_sword_blackstone"
+  },
+  {
+    "id": "weapon_tool_shovel",
+    "kind": "light",
+    "frames": 21,
+    "poses": [
+      "gesture_swing/down"
+    ],
+    "event": "weapon_tool_shovel"
+  },
+  {
+    "id": "weapon_tool_shovel",
+    "kind": "heavy",
+    "frames": 22,
+    "poses": [
+      "gesture_swing/down"
+    ],
+    "event": "weapon_tool_shovel"
+  },
+  {
+    "id": "weapon_wand_fire",
+    "kind": "light",
+    "frames": 19,
+    "poses": [
+      "gesture_invoke/down"
+    ],
+    "event": "weapon_wand_fire"
+  },
+  {
+    "id": "weapon_wand_fire",
+    "kind": "heavy",
+    "frames": 22,
+    "poses": [
+      "gesture_invoke/down"
+    ],
+    "event": "weapon_wand_fire"
+  }
+]

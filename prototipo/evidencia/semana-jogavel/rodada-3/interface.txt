@@ -1,0 +1,4 @@
+botao Iniciar campanha;esperar 650;tela 412 780;e;e;e;e;e;esperar 1000;foto;clique 212 305;esperar 1500;botao Ferramentas;botao Enxada;esperar 1000;botao Sementes
+clique 308 195;foto;clique 165 200;clique 357 686;esperar 1100;clique 112 156;clique 353 684;esperar 950;t;foto;j;foto;botao Ver mapa
+tela 1280 800;botao Descanso;ver Dormir até amanhã;botao Dormir até amanhã;esperar 1200;foto;reabrir;esperar 1500;botao Continuar campanha;esperar 1300;j;botao Ver mapa
+clique 1100 640;esperar 420;clique 325 298;esperar 1500;foto;m;botao Caminhar até o objetivo;esperar 6500

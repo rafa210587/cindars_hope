@@ -1,0 +1,24 @@
+{
+  "id": "House_Bakery",
+  "interactions": [
+    {
+      "route": "interior",
+      "panel": "interior",
+      "title": "Interior"
+    },
+    {
+      "route": "furniture:counter_npc_mella",
+      "panel": "market",
+      "title": "Mercado",
+      "use": {
+        "name": "counter_npc_mella",
+        "px": 4
+      }
+    }
+  ],
+  "failures": [],
+  "entered": true,
+  "walkPx": 50,
+  "returnPx": 0,
+  "exited": true
+}

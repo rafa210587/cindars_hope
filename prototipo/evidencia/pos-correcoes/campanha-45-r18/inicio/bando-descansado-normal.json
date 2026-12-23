@@ -1,0 +1,277 @@
+{
+  "mode": "descansado-normal",
+  "sourceSha256": "35498ae33b5f6dd2e9e6be0880a1bf26e91aa8b9820a4f5fb266edd520f975f7",
+  "pack": "5-18-b20",
+  "initial": {
+    "x": 0.2486575241204419,
+    "y": 0.7103470471526706,
+    "hp": 100,
+    "energy": 100,
+    "mana": 100,
+    "scene": "cave",
+    "dead": false,
+    "floor": 18,
+    "run": 5,
+    "clock": 4038.7638999998585,
+    "level": 13,
+    "weapon": "weapon_sword_iron",
+    "integrity": 41,
+    "spell": "arcane_projectile",
+    "kills": 745,
+    "members": [
+      [
+        "5-18-e20",
+        44
+      ],
+      [
+        "5-18-e21",
+        44
+      ],
+      [
+        "5-18-e22",
+        0
+      ],
+      [
+        "5-18-e23",
+        8
+      ],
+      [
+        "5-18-e24",
+        44
+      ]
+    ],
+    "near": {
+      "id": "5-18-e23",
+      "pack": "5-18-b20",
+      "type": "enemy_spore_amalgam",
+      "hp": 8,
+      "pending": false,
+      "d": 82.7541801563562,
+      "dx": 20.040390206117934,
+      "dy": -80.29095275146005
+    },
+    "cluster": 4,
+    "danger": 0,
+    "others": []
+  },
+  "final": {
+    "x": 0.2522293630383505,
+    "y": 0.6888814209714432,
+    "hp": 100,
+    "energy": 43.027,
+    "mana": 88,
+    "scene": "cave",
+    "dead": false,
+    "floor": 18,
+    "run": 5,
+    "clock": 4040.4756999998112,
+    "level": 13,
+    "weapon": "weapon_sword_iron",
+    "integrity": 37,
+    "spell": "arcane_projectile",
+    "kills": 749,
+    "members": [
+      [
+        "5-18-e20",
+        0
+      ],
+      [
+        "5-18-e21",
+        0
+      ],
+      [
+        "5-18-e22",
+        0
+      ],
+      [
+        "5-18-e23",
+        0
+      ],
+      [
+        "5-18-e24",
+        0
+      ]
+    ],
+    "near": {
+      "id": "5-18-e8",
+      "pack": "5-18-b4",
+      "type": "enemy_orc_grunt",
+      "hp": 29,
+      "pending": false,
+      "d": 528.4920582792317,
+      "dx": -1.8117137222048427,
+      "dy": -528.4889529191767
+    },
+    "cluster": 0,
+    "danger": 0,
+    "others": []
+  },
+  "damage": 0,
+  "packKills": 4,
+  "totalKills": 4,
+  "elapsed": 1.7117999999527456,
+  "keys": {
+    "1": 1,
+    "f": 2,
+    "x": 4,
+    "Shift": 2
+  },
+  "trace": [
+    {
+      "x": 0.2486575241204419,
+      "y": 0.7103470471526706,
+      "hp": 100,
+      "energy": 100,
+      "mana": 100,
+      "scene": "cave",
+      "dead": false,
+      "floor": 18,
+      "run": 5,
+      "clock": 4038.9621999998108,
+      "level": 13,
+      "weapon": "weapon_sword_iron",
+      "integrity": 41,
+      "spell": "arcane_projectile",
+      "kills": 745,
+      "members": [
+        [
+          "5-18-e20",
+          44
+        ],
+        [
+          "5-18-e21",
+          44
+        ],
+        [
+          "5-18-e22",
+          0
+        ],
+        [
+          "5-18-e23",
+          8
+        ],
+        [
+          "5-18-e24",
+          44
+        ]
+      ],
+      "near": {
+        "id": "5-18-e23",
+        "pack": "5-18-b20",
+        "type": "enemy_spore_amalgam",
+        "hp": 8,
+        "pending": false,
+        "d": 75.51715027009634,
+        "dx": 18.28781525969265,
+        "dy": -73.26933736525575
+      },
+      "cluster": 4,
+      "danger": 0,
+      "others": []
+    },
+    {
+      "x": 0.2522293630383505,
+      "y": 0.6888814209714432,
+      "hp": 100,
+      "energy": 60.22759999990463,
+      "mana": 94,
+      "scene": "cave",
+      "dead": false,
+      "floor": 18,
+      "run": 5,
+      "clock": 4039.5759999997636,
+      "level": 13,
+      "weapon": "weapon_sword_iron",
+      "integrity": 39,
+      "spell": "arcane_projectile",
+      "kills": 747,
+      "members": [
+        [
+          "5-18-e20",
+          0
+        ],
+        [
+          "5-18-e21",
+          12
+        ],
+        [
+          "5-18-e22",
+          0
+        ],
+        [
+          "5-18-e23",
+          0
+        ],
+        [
+          "5-18-e24",
+          44
+        ]
+      ],
+      "near": {
+        "id": "5-18-e21",
+        "pack": "5-18-b20",
+        "type": "enemy_spore_amalgam",
+        "hp": 12,
+        "pending": false,
+        "d": 59.07106675256419,
+        "dx": 5.565013955996051,
+        "dy": -58.80834589542087
+      },
+      "cluster": 2,
+      "danger": 0,
+      "others": []
+    },
+    {
+      "x": 0.2522293630383505,
+      "y": 0.6888814209714432,
+      "hp": 100,
+      "energy": 53.397599999904635,
+      "mana": 88,
+      "scene": "cave",
+      "dead": false,
+      "floor": 18,
+      "run": 5,
+      "clock": 4040.1609999997636,
+      "level": 13,
+      "weapon": "weapon_sword_iron",
+      "integrity": 38,
+      "spell": "arcane_projectile",
+      "kills": 748,
+      "members": [
+        [
+          "5-18-e20",
+          0
+        ],
+        [
+          "5-18-e21",
+          0
+        ],
+        [
+          "5-18-e22",
+          0
+        ],
+        [
+          "5-18-e23",
+          0
+        ],
+        [
+          "5-18-e24",
+          44
+        ]
+      ],
+      "near": {
+        "id": "5-18-e24",
+        "pack": "5-18-b20",
+        "type": "enemy_spore_amalgam",
+        "hp": 44,
+        "pending": true,
+        "d": 46.84942674914612,
+        "dx": -15.634432441172862,
+        "dy": -44.16371031702397
+      },
+      "cluster": 1,
+      "danger": 1,
+      "others": []
+    }
+  ]
+}

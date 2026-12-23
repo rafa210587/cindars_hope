@@ -1,0 +1,45 @@
+{
+  "floor95": {
+    "guardian": false,
+    "checkpoint": true
+  },
+  "floor100": {
+    "xp": 4500,
+    "scales": 1,
+    "forge": true,
+    "lockedWithoutLife": true
+  },
+  "sequence": [
+    "Vel-Karaum",
+    "Cindrathel",
+    "Archivist"
+  ],
+  "mirror": {
+    "tree": "magic",
+    "weapon": "weapon_sword_mithril",
+    "skills": [
+      "skill_magic_fire_spark"
+    ],
+    "phases": 2,
+    "move": "echoSpell",
+    "power": 15
+  },
+  "hudRestoredOnKO": true,
+  "outcomes": [
+    {
+      "choice": "protect",
+      "completed": true,
+      "repeatedPrelude": false
+    },
+    {
+      "choice": "seal",
+      "completed": true,
+      "repeatedPrelude": false
+    },
+    {
+      "choice": "use",
+      "completed": true,
+      "repeatedPrelude": false
+    }
+  ]
+}

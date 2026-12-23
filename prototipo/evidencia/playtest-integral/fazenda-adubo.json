@@ -1,0 +1,25 @@
+{
+  "action": {
+    "id": "v:plots:fert",
+    "label": "Adubar",
+    "detail": "+1 unidade na colheita",
+    "disabled": "Falta 1 × Adubo simples."
+  },
+  "mensagem": "Falta 1 × Adubo simples.",
+  "aduboMelhoradoNaBolsa": 1,
+  "adubado": false,
+  "IDsPrata": [
+    "item_crop_alihana_tear_silver",
+    "item_crop_brigandini_grape_silver",
+    "item_crop_carrot_silver",
+    "item_crop_crystal_berry_silver",
+    "item_crop_moonbean_silver",
+    "item_crop_senya_pepper_silver",
+    "item_crop_shadowroot_silver",
+    "item_crop_starroot_silver",
+    "item_crop_sunpepper_silver",
+    "item_crop_thandra_wheat_silver",
+    "item_crop_vale_pumpkin_silver",
+    "item_crop_wheat_silver"
+  ]
+}

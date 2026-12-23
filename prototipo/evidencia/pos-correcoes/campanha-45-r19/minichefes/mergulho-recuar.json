@@ -1,0 +1,214 @@
+{
+  "profile": "recuar",
+  "sha256": "6dad2f7ca03b9fa12e2ed1fc38ad84968dded75adbeb64aa9a30e41cff4e5b78",
+  "start": {
+    "x": 0.7027040766580068,
+    "y": 0.582004267794117,
+    "hp": 100,
+    "energy": 36.10960000038147,
+    "clock": 16624.03499998669,
+    "ex": 0.713560358066843,
+    "ey": 0.5517650098397308,
+    "eid": "15-55-enemy_ashwing_matriarch0",
+    "foe": 95,
+    "uses": 0,
+    "exposure": 0,
+    "windup": 0.8499999999985448
+  },
+  "release": {
+    "x": 0.7027040766580068,
+    "y": 0.6149011427941176,
+    "hp": 100,
+    "energy": 37.97180000066757,
+    "clock": 16624.966099986832,
+    "ex": 0.7027040766580068,
+    "ey": 0.5820042677941174,
+    "eid": "15-55-enemy_ashwing_matriarch0",
+    "foe": 95,
+    "uses": 1,
+    "exposure": 3,
+    "windup": 0
+  },
+  "end": {
+    "x": 0.7027040766580068,
+    "y": 0.6050521681847424,
+    "hp": 80,
+    "energy": 24.995800000667565,
+    "clock": 16626.478099986834,
+    "ex": 0.7027040766580068,
+    "ey": 0.5820042677941174,
+    "eid": "15-55-enemy_ashwing_matriarch0",
+    "foe": 0,
+    "uses": 1,
+    "exposure": 1.4879999999975553,
+    "windup": 0
+  },
+  "inputs": [
+    {
+      "k": "s",
+      "time": 470
+    },
+    {
+      "k": "w",
+      "time": 130
+    },
+    {
+      "k": "q"
+    },
+    {
+      "k": "q"
+    }
+  ],
+  "events": [
+    {
+      "art": "action_ashwing_matriarch_special",
+      "kind": "release",
+      "hero": 100,
+      "foe": 95,
+      "actor": "15-55-enemy_ashwing_matriarch0",
+      "target": "action_ashwing_matriarch_special",
+      "clock": 16624.966099986832
+    },
+    {
+      "art": "action_forge_tyrant_vask_melee",
+      "kind": "windup",
+      "hero": 100,
+      "foe": 95,
+      "actor": "15-55-e45",
+      "target": "player",
+      "clock": 16625.112199986736
+    },
+    {
+      "art": "action_abyssal_hound_melee",
+      "kind": "windup",
+      "hero": 100,
+      "foe": 95,
+      "actor": "15-55-e31",
+      "target": "player",
+      "clock": 16625.263899986785
+    },
+    {
+      "art": "weapon_sword_steel",
+      "kind": "light",
+      "hero": 100,
+      "foe": 34,
+      "actor": "player",
+      "target": "15-55-enemy_ashwing_matriarch0",
+      "clock": 16625.41109998683
+    },
+    {
+      "art": "weapon_sword_steel",
+      "kind": "impact",
+      "amount": 61,
+      "hero": 100,
+      "foe": 34,
+      "actor": "player",
+      "target": "15-55-enemy_ashwing_matriarch0",
+      "clock": 16625.41109998683
+    },
+    {
+      "art": "weapon_sword_steel",
+      "kind": "light",
+      "hero": 100,
+      "foe": 0,
+      "actor": "player",
+      "target": "15-55-enemy_ashwing_matriarch0",
+      "clock": 16625.72699998669
+    },
+    {
+      "art": "weapon_sword_steel",
+      "kind": "impact",
+      "amount": 34,
+      "hero": 100,
+      "foe": 0,
+      "actor": "player",
+      "target": "15-55-enemy_ashwing_matriarch0",
+      "clock": 16625.72699998669
+    },
+    {
+      "art": "action_abyssal_hound_melee",
+      "kind": "release",
+      "hero": 100,
+      "foe": 0,
+      "actor": "15-55-e31",
+      "target": "action_abyssal_hound_melee",
+      "clock": 16625.72699998669
+    },
+    {
+      "art": "action_abyssal_hound_melee",
+      "kind": "deflect",
+      "amount": 0,
+      "hero": 100,
+      "foe": 0,
+      "actor": "15-55-e31",
+      "target": "player",
+      "clock": 16625.72699998669
+    },
+    {
+      "art": "action_abyssal_hound_melee",
+      "kind": "windup",
+      "hero": 100,
+      "foe": 0,
+      "actor": "15-55-e26",
+      "target": "player",
+      "clock": 16625.72699998669
+    },
+    {
+      "art": "action_forge_tyrant_vask_melee",
+      "kind": "release",
+      "hero": 80,
+      "foe": 0,
+      "actor": "15-55-e45",
+      "target": "action_forge_tyrant_vask_melee",
+      "clock": 16626.183899986787
+    },
+    {
+      "art": "action_forge_tyrant_vask_melee",
+      "kind": "impact",
+      "amount": 5,
+      "hero": 80,
+      "foe": 0,
+      "actor": "15-55-e45",
+      "target": "player",
+      "clock": 16626.183899986787
+    },
+    {
+      "art": "action_forge_tyrant_vask_melee",
+      "kind": "hit",
+      "hero": 80,
+      "foe": 0,
+      "actor": "15-55-e45",
+      "target": "player",
+      "clock": 16626.183899986787
+    },
+    {
+      "art": "action_abyssal_hound_melee",
+      "kind": "release",
+      "hero": 80,
+      "foe": 0,
+      "actor": "15-55-e26",
+      "target": "action_abyssal_hound_melee",
+      "clock": 16626.183899986787
+    },
+    {
+      "art": "action_abyssal_hound_melee",
+      "kind": "impact",
+      "amount": 15,
+      "hero": 80,
+      "foe": 0,
+      "actor": "15-55-e26",
+      "target": "player",
+      "clock": 16626.183899986787
+    },
+    {
+      "art": "action_abyssal_hound_melee",
+      "kind": "hit",
+      "hero": 80,
+      "foe": 0,
+      "actor": "15-55-e26",
+      "target": "player",
+      "clock": 16626.183899986787
+    }
+  ],
+  "errors": []
+}

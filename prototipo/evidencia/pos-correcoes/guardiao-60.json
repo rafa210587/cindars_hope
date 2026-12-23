@@ -1,0 +1,42 @@
+{
+  "before": {
+    "level": 32,
+    "xp": 9406,
+    "bossHp": 146,
+    "down": false,
+    "count": 0,
+    "unlock": false,
+    "loot": 45
+  },
+  "observed": [
+    {
+      "hp": 146,
+      "phase": 1
+    },
+    {
+      "hp": 96,
+      "phase": 2
+    },
+    {
+      "hp": 48,
+      "phase": 3
+    }
+  ],
+  "telegraph": "action_gravedelver_artificer_lord_special",
+  "windup": 0.7999999999992724,
+  "sentries": [
+    "enemy_construct_sentry",
+    "enemy_construct_sentry"
+  ],
+  "after": {
+    "level": 32,
+    "xp": 10306,
+    "count": 1,
+    "unlock": true,
+    "loot": 46
+  },
+  "reloadAndRevisit": true,
+  "lightningDamage": 18,
+  "sameDefenseControl": 13,
+  "nominalXp": 900
+}

@@ -1,0 +1,24 @@
+{
+  "id": "House_Tannery",
+  "interactions": [
+    {
+      "route": "interior",
+      "panel": "interior",
+      "title": "Interior"
+    },
+    {
+      "route": "furniture:counter_npc_hess",
+      "panel": "market",
+      "title": "Mercado",
+      "use": {
+        "name": "counter_npc_hess",
+        "px": 4
+      }
+    }
+  ],
+  "failures": [],
+  "entered": true,
+  "walkPx": 48,
+  "returnPx": 0,
+  "exited": true
+}

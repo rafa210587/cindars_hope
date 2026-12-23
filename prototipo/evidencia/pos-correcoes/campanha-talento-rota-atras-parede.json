@@ -1,0 +1,785 @@
+{
+  "before": {
+    "world": 1492271417,
+    "run": 1,
+    "level": 2,
+    "xp": 45,
+    "points": 0,
+    "ranks": {
+      "melee_iron_grip": 1
+    },
+    "hp": 90,
+    "mana": 100,
+    "energy": 100,
+    "day": 2,
+    "gold": 100,
+    "scene": "cave",
+    "floor": 1,
+    "dead": false,
+    "kills": 24,
+    "enemyDistance": 492.1990373136366,
+    "enemies": 8,
+    "position": [
+      0.21354166666666666,
+      0.798828125
+    ],
+    "feedback": "Chegada · Caverna",
+    "bag": {
+      "item_seed_wheat": 4,
+      "item_seed_carrot": 2,
+      "fertilizer_simple": 1,
+      "item_animal_feed": 5,
+      "item_material_grub_meat": 5,
+      "item_material_spores": 11,
+      "item_material_mycel_thread": 1,
+      "item_essence_toxic": 1,
+      "item_material_sinew": 6,
+      "item_material_leather": 3,
+      "item_material_chitin": 5
+    }
+  },
+  "samples": [
+    {
+      "world": 1492271417,
+      "run": 1,
+      "level": 2,
+      "xp": 45,
+      "points": 0,
+      "ranks": {
+        "melee_iron_grip": 1
+      },
+      "hp": 90,
+      "mana": 100,
+      "energy": 100,
+      "day": 2,
+      "gold": 100,
+      "scene": "cave",
+      "floor": 1,
+      "dead": false,
+      "kills": 24,
+      "enemyDistance": 492.1990373136366,
+      "enemies": 8,
+      "position": [
+        0.21354166666666666,
+        0.798828125
+      ],
+      "feedback": "Chegada · Caverna",
+      "bag": {
+        "item_seed_wheat": 4,
+        "item_seed_carrot": 2,
+        "fertilizer_simple": 1,
+        "item_animal_feed": 5,
+        "item_material_grub_meat": 5,
+        "item_material_spores": 11,
+        "item_material_mycel_thread": 1,
+        "item_essence_toxic": 1,
+        "item_material_sinew": 6,
+        "item_material_leather": 3,
+        "item_material_chitin": 5
+      }
+    },
+    {
+      "world": 1492271417,
+      "run": 1,
+      "level": 2,
+      "xp": 45,
+      "points": 0,
+      "ranks": {
+        "melee_iron_grip": 1
+      },
+      "hp": 90,
+      "mana": 100,
+      "energy": 100,
+      "day": 2,
+      "gold": 100,
+      "scene": "cave",
+      "floor": 1,
+      "dead": false,
+      "kills": 24,
+      "enemyDistance": 492.1990373136366,
+      "enemies": 8,
+      "position": [
+        0.21354166666666666,
+        0.798828125
+      ],
+      "feedback": "Chegada · Caverna",
+      "bag": {
+        "item_seed_wheat": 4,
+        "item_seed_carrot": 2,
+        "fertilizer_simple": 1,
+        "item_animal_feed": 5,
+        "item_material_grub_meat": 5,
+        "item_material_spores": 11,
+        "item_material_mycel_thread": 1,
+        "item_essence_toxic": 1,
+        "item_material_sinew": 6,
+        "item_material_leather": 3,
+        "item_material_chitin": 5
+      }
+    },
+    {
+      "world": 1492271417,
+      "run": 1,
+      "level": 2,
+      "xp": 45,
+      "points": 0,
+      "ranks": {
+        "melee_iron_grip": 1
+      },
+      "hp": 90,
+      "mana": 100,
+      "energy": 100,
+      "day": 2,
+      "gold": 100,
+      "scene": "cave",
+      "floor": 1,
+      "dead": false,
+      "kills": 24,
+      "enemyDistance": 492.1990373136366,
+      "enemies": 8,
+      "position": [
+        0.21354166666666666,
+        0.798828125
+      ],
+      "feedback": "Chegada · Caverna",
+      "bag": {
+        "item_seed_wheat": 4,
+        "item_seed_carrot": 2,
+        "fertilizer_simple": 1,
+        "item_animal_feed": 5,
+        "item_material_grub_meat": 5,
+        "item_material_spores": 11,
+        "item_material_mycel_thread": 1,
+        "item_essence_toxic": 1,
+        "item_material_sinew": 6,
+        "item_material_leather": 3,
+        "item_material_chitin": 5
+      }
+    },
+    {
+      "world": 1492271417,
+      "run": 1,
+      "level": 2,
+      "xp": 45,
+      "points": 0,
+      "ranks": {
+        "melee_iron_grip": 1
+      },
+      "hp": 90,
+      "mana": 100,
+      "energy": 100,
+      "day": 2,
+      "gold": 100,
+      "scene": "cave",
+      "floor": 1,
+      "dead": false,
+      "kills": 24,
+      "enemyDistance": 492.1990373136366,
+      "enemies": 8,
+      "position": [
+        0.21354166666666666,
+        0.798828125
+      ],
+      "feedback": "Chegada · Caverna",
+      "bag": {
+        "item_seed_wheat": 4,
+        "item_seed_carrot": 2,
+        "fertilizer_simple": 1,
+        "item_animal_feed": 5,
+        "item_material_grub_meat": 5,
+        "item_material_spores": 11,
+        "item_material_mycel_thread": 1,
+        "item_essence_toxic": 1,
+        "item_material_sinew": 6,
+        "item_material_leather": 3,
+        "item_material_chitin": 5
+      }
+    },
+    {
+      "world": 1492271417,
+      "run": 1,
+      "level": 2,
+      "xp": 45,
+      "points": 0,
+      "ranks": {
+        "melee_iron_grip": 1
+      },
+      "hp": 90,
+      "mana": 100,
+      "energy": 100,
+      "day": 2,
+      "gold": 100,
+      "scene": "cave",
+      "floor": 1,
+      "dead": false,
+      "kills": 24,
+      "enemyDistance": 492.1990373136366,
+      "enemies": 8,
+      "position": [
+        0.21354166666666666,
+        0.798828125
+      ],
+      "feedback": "Chegada · Caverna",
+      "bag": {
+        "item_seed_wheat": 4,
+        "item_seed_carrot": 2,
+        "fertilizer_simple": 1,
+        "item_animal_feed": 5,
+        "item_material_grub_meat": 5,
+        "item_material_spores": 11,
+        "item_material_mycel_thread": 1,
+        "item_essence_toxic": 1,
+        "item_material_sinew": 6,
+        "item_material_leather": 3,
+        "item_material_chitin": 5
+      }
+    },
+    {
+      "world": 1492271417,
+      "run": 1,
+      "level": 2,
+      "xp": 45,
+      "points": 0,
+      "ranks": {
+        "melee_iron_grip": 1
+      },
+      "hp": 90,
+      "mana": 100,
+      "energy": 100,
+      "day": 2,
+      "gold": 100,
+      "scene": "cave",
+      "floor": 1,
+      "dead": false,
+      "kills": 24,
+      "enemyDistance": 492.1990373136366,
+      "enemies": 8,
+      "position": [
+        0.21354166666666666,
+        0.798828125
+      ],
+      "feedback": "Chegada · Caverna",
+      "bag": {
+        "item_seed_wheat": 4,
+        "item_seed_carrot": 2,
+        "fertilizer_simple": 1,
+        "item_animal_feed": 5,
+        "item_material_grub_meat": 5,
+        "item_material_spores": 11,
+        "item_material_mycel_thread": 1,
+        "item_essence_toxic": 1,
+        "item_material_sinew": 6,
+        "item_material_leather": 3,
+        "item_material_chitin": 5
+      }
+    },
+    {
+      "world": 1492271417,
+      "run": 1,
+      "level": 2,
+      "xp": 45,
+      "points": 0,
+      "ranks": {
+        "melee_iron_grip": 1
+      },
+      "hp": 90,
+      "mana": 100,
+      "energy": 100,
+      "day": 2,
+      "gold": 100,
+      "scene": "cave",
+      "floor": 1,
+      "dead": false,
+      "kills": 24,
+      "enemyDistance": 492.1990373136366,
+      "enemies": 8,
+      "position": [
+        0.21354166666666666,
+        0.798828125
+      ],
+      "feedback": "Chegada · Caverna",
+      "bag": {
+        "item_seed_wheat": 4,
+        "item_seed_carrot": 2,
+        "fertilizer_simple": 1,
+        "item_animal_feed": 5,
+        "item_material_grub_meat": 5,
+        "item_material_spores": 11,
+        "item_material_mycel_thread": 1,
+        "item_essence_toxic": 1,
+        "item_material_sinew": 6,
+        "item_material_leather": 3,
+        "item_material_chitin": 5
+      }
+    },
+    {
+      "world": 1492271417,
+      "run": 1,
+      "level": 2,
+      "xp": 45,
+      "points": 0,
+      "ranks": {
+        "melee_iron_grip": 1
+      },
+      "hp": 90,
+      "mana": 100,
+      "energy": 100,
+      "day": 2,
+      "gold": 100,
+      "scene": "cave",
+      "floor": 1,
+      "dead": false,
+      "kills": 24,
+      "enemyDistance": 492.1990373136366,
+      "enemies": 8,
+      "position": [
+        0.21354166666666666,
+        0.798828125
+      ],
+      "feedback": "Chegada · Caverna",
+      "bag": {
+        "item_seed_wheat": 4,
+        "item_seed_carrot": 2,
+        "fertilizer_simple": 1,
+        "item_animal_feed": 5,
+        "item_material_grub_meat": 5,
+        "item_material_spores": 11,
+        "item_material_mycel_thread": 1,
+        "item_essence_toxic": 1,
+        "item_material_sinew": 6,
+        "item_material_leather": 3,
+        "item_material_chitin": 5
+      }
+    },
+    {
+      "world": 1492271417,
+      "run": 1,
+      "level": 2,
+      "xp": 45,
+      "points": 0,
+      "ranks": {
+        "melee_iron_grip": 1
+      },
+      "hp": 90,
+      "mana": 100,
+      "energy": 100,
+      "day": 2,
+      "gold": 100,
+      "scene": "cave",
+      "floor": 1,
+      "dead": false,
+      "kills": 24,
+      "enemyDistance": 492.1990373136366,
+      "enemies": 8,
+      "position": [
+        0.21354166666666666,
+        0.798828125
+      ],
+      "feedback": "Chegada · Caverna",
+      "bag": {
+        "item_seed_wheat": 4,
+        "item_seed_carrot": 2,
+        "fertilizer_simple": 1,
+        "item_animal_feed": 5,
+        "item_material_grub_meat": 5,
+        "item_material_spores": 11,
+        "item_material_mycel_thread": 1,
+        "item_essence_toxic": 1,
+        "item_material_sinew": 6,
+        "item_material_leather": 3,
+        "item_material_chitin": 5
+      }
+    },
+    {
+      "world": 1492271417,
+      "run": 1,
+      "level": 2,
+      "xp": 45,
+      "points": 0,
+      "ranks": {
+        "melee_iron_grip": 1
+      },
+      "hp": 90,
+      "mana": 100,
+      "energy": 100,
+      "day": 2,
+      "gold": 100,
+      "scene": "cave",
+      "floor": 1,
+      "dead": false,
+      "kills": 24,
+      "enemyDistance": 492.1990373136366,
+      "enemies": 8,
+      "position": [
+        0.21354166666666666,
+        0.798828125
+      ],
+      "feedback": "Chegada · Caverna",
+      "bag": {
+        "item_seed_wheat": 4,
+        "item_seed_carrot": 2,
+        "fertilizer_simple": 1,
+        "item_animal_feed": 5,
+        "item_material_grub_meat": 5,
+        "item_material_spores": 11,
+        "item_material_mycel_thread": 1,
+        "item_essence_toxic": 1,
+        "item_material_sinew": 6,
+        "item_material_leather": 3,
+        "item_material_chitin": 5
+      }
+    },
+    {
+      "world": 1492271417,
+      "run": 1,
+      "level": 2,
+      "xp": 45,
+      "points": 0,
+      "ranks": {
+        "melee_iron_grip": 1
+      },
+      "hp": 90,
+      "mana": 100,
+      "energy": 100,
+      "day": 2,
+      "gold": 100,
+      "scene": "cave",
+      "floor": 1,
+      "dead": false,
+      "kills": 24,
+      "enemyDistance": 492.1990373136366,
+      "enemies": 8,
+      "position": [
+        0.21354166666666666,
+        0.798828125
+      ],
+      "feedback": "Chegada · Caverna",
+      "bag": {
+        "item_seed_wheat": 4,
+        "item_seed_carrot": 2,
+        "fertilizer_simple": 1,
+        "item_animal_feed": 5,
+        "item_material_grub_meat": 5,
+        "item_material_spores": 11,
+        "item_material_mycel_thread": 1,
+        "item_essence_toxic": 1,
+        "item_material_sinew": 6,
+        "item_material_leather": 3,
+        "item_material_chitin": 5
+      }
+    },
+    {
+      "world": 1492271417,
+      "run": 1,
+      "level": 2,
+      "xp": 45,
+      "points": 0,
+      "ranks": {
+        "melee_iron_grip": 1
+      },
+      "hp": 90,
+      "mana": 100,
+      "energy": 100,
+      "day": 2,
+      "gold": 100,
+      "scene": "cave",
+      "floor": 1,
+      "dead": false,
+      "kills": 24,
+      "enemyDistance": 492.1990373136366,
+      "enemies": 8,
+      "position": [
+        0.21354166666666666,
+        0.798828125
+      ],
+      "feedback": "Chegada · Caverna",
+      "bag": {
+        "item_seed_wheat": 4,
+        "item_seed_carrot": 2,
+        "fertilizer_simple": 1,
+        "item_animal_feed": 5,
+        "item_material_grub_meat": 5,
+        "item_material_spores": 11,
+        "item_material_mycel_thread": 1,
+        "item_essence_toxic": 1,
+        "item_material_sinew": 6,
+        "item_material_leather": 3,
+        "item_material_chitin": 5
+      }
+    },
+    {
+      "world": 1492271417,
+      "run": 1,
+      "level": 2,
+      "xp": 45,
+      "points": 0,
+      "ranks": {
+        "melee_iron_grip": 1
+      },
+      "hp": 90,
+      "mana": 100,
+      "energy": 100,
+      "day": 2,
+      "gold": 100,
+      "scene": "cave",
+      "floor": 1,
+      "dead": false,
+      "kills": 24,
+      "enemyDistance": 492.1990373136366,
+      "enemies": 8,
+      "position": [
+        0.21354166666666666,
+        0.798828125
+      ],
+      "feedback": "Chegada · Caverna",
+      "bag": {
+        "item_seed_wheat": 4,
+        "item_seed_carrot": 2,
+        "fertilizer_simple": 1,
+        "item_animal_feed": 5,
+        "item_material_grub_meat": 5,
+        "item_material_spores": 11,
+        "item_material_mycel_thread": 1,
+        "item_essence_toxic": 1,
+        "item_material_sinew": 6,
+        "item_material_leather": 3,
+        "item_material_chitin": 5
+      }
+    },
+    {
+      "world": 1492271417,
+      "run": 1,
+      "level": 2,
+      "xp": 45,
+      "points": 0,
+      "ranks": {
+        "melee_iron_grip": 1
+      },
+      "hp": 90,
+      "mana": 100,
+      "energy": 100,
+      "day": 2,
+      "gold": 100,
+      "scene": "cave",
+      "floor": 1,
+      "dead": false,
+      "kills": 24,
+      "enemyDistance": 492.1990373136366,
+      "enemies": 8,
+      "position": [
+        0.21354166666666666,
+        0.798828125
+      ],
+      "feedback": "Chegada · Caverna",
+      "bag": {
+        "item_seed_wheat": 4,
+        "item_seed_carrot": 2,
+        "fertilizer_simple": 1,
+        "item_animal_feed": 5,
+        "item_material_grub_meat": 5,
+        "item_material_spores": 11,
+        "item_material_mycel_thread": 1,
+        "item_essence_toxic": 1,
+        "item_material_sinew": 6,
+        "item_material_leather": 3,
+        "item_material_chitin": 5
+      }
+    },
+    {
+      "world": 1492271417,
+      "run": 1,
+      "level": 2,
+      "xp": 45,
+      "points": 0,
+      "ranks": {
+        "melee_iron_grip": 1
+      },
+      "hp": 90,
+      "mana": 100,
+      "energy": 100,
+      "day": 2,
+      "gold": 100,
+      "scene": "cave",
+      "floor": 1,
+      "dead": false,
+      "kills": 24,
+      "enemyDistance": 492.1990373136366,
+      "enemies": 8,
+      "position": [
+        0.21354166666666666,
+        0.798828125
+      ],
+      "feedback": "Chegada · Caverna",
+      "bag": {
+        "item_seed_wheat": 4,
+        "item_seed_carrot": 2,
+        "fertilizer_simple": 1,
+        "item_animal_feed": 5,
+        "item_material_grub_meat": 5,
+        "item_material_spores": 11,
+        "item_material_mycel_thread": 1,
+        "item_essence_toxic": 1,
+        "item_material_sinew": 6,
+        "item_material_leather": 3,
+        "item_material_chitin": 5
+      }
+    },
+    {
+      "world": 1492271417,
+      "run": 1,
+      "level": 2,
+      "xp": 45,
+      "points": 0,
+      "ranks": {
+        "melee_iron_grip": 1
+      },
+      "hp": 90,
+      "mana": 100,
+      "energy": 100,
+      "day": 2,
+      "gold": 100,
+      "scene": "cave",
+      "floor": 1,
+      "dead": false,
+      "kills": 24,
+      "enemyDistance": 492.1990373136366,
+      "enemies": 8,
+      "position": [
+        0.21354166666666666,
+        0.798828125
+      ],
+      "feedback": "Chegada · Caverna",
+      "bag": {
+        "item_seed_wheat": 4,
+        "item_seed_carrot": 2,
+        "fertilizer_simple": 1,
+        "item_animal_feed": 5,
+        "item_material_grub_meat": 5,
+        "item_material_spores": 11,
+        "item_material_mycel_thread": 1,
+        "item_essence_toxic": 1,
+        "item_material_sinew": 6,
+        "item_material_leather": 3,
+        "item_material_chitin": 5
+      }
+    },
+    {
+      "world": 1492271417,
+      "run": 1,
+      "level": 2,
+      "xp": 58,
+      "points": 0,
+      "ranks": {
+        "melee_iron_grip": 1
+      },
+      "hp": 90,
+      "mana": 100,
+      "energy": 92,
+      "day": 2,
+      "gold": 100,
+      "scene": "cave",
+      "floor": 1,
+      "dead": false,
+      "kills": 25,
+      "enemyDistance": 869.2350532086105,
+      "enemies": 7,
+      "position": [
+        0.3097332860498706,
+        0.7992889598140829
+      ],
+      "feedback": "Stone Rat derrotado · +13 XP",
+      "bag": {
+        "item_seed_wheat": 4,
+        "item_seed_carrot": 2,
+        "fertilizer_simple": 1,
+        "item_animal_feed": 5,
+        "item_material_grub_meat": 7,
+        "item_material_spores": 11,
+        "item_material_mycel_thread": 1,
+        "item_essence_toxic": 1,
+        "item_material_sinew": 6,
+        "item_material_leather": 5,
+        "item_material_chitin": 5
+      }
+    }
+  ],
+  "end": {
+    "world": 1492271417,
+    "run": 1,
+    "level": 2,
+    "xp": 58,
+    "points": 0,
+    "ranks": {
+      "melee_iron_grip": 1
+    },
+    "hp": 90,
+    "mana": 100,
+    "energy": 92,
+    "day": 2,
+    "gold": 100,
+    "scene": "cave",
+    "floor": 1,
+    "dead": false,
+    "kills": 25,
+    "enemyDistance": 869.2350532086105,
+    "enemies": 7,
+    "position": [
+      0.3097332860498706,
+      0.7992889598140829
+    ],
+    "feedback": "Stone Rat derrotado · +13 XP",
+    "bag": {
+      "item_seed_wheat": 4,
+      "item_seed_carrot": 2,
+      "fertilizer_simple": 1,
+      "item_animal_feed": 5,
+      "item_material_grub_meat": 7,
+      "item_material_spores": 11,
+      "item_material_mycel_thread": 1,
+      "item_essence_toxic": 1,
+      "item_material_sinew": 6,
+      "item_material_leather": 5,
+      "item_material_chitin": 5
+    }
+  },
+  "restored": {
+    "world": 1492271417,
+    "run": 1,
+    "level": 2,
+    "xp": 58,
+    "points": 0,
+    "ranks": {
+      "melee_iron_grip": 1
+    },
+    "hp": 90,
+    "mana": 100,
+    "energy": 92,
+    "day": 2,
+    "gold": 100,
+    "scene": "cave",
+    "floor": 1,
+    "dead": false,
+    "kills": 25,
+    "enemyDistance": 869.2350532086105,
+    "enemies": 7,
+    "position": [
+      0.3097332860498706,
+      0.7992889598140829
+    ],
+    "feedback": "Stone Rat derrotado · +13 XP",
+    "bag": {
+      "item_seed_wheat": 4,
+      "item_seed_carrot": 2,
+      "fertilizer_simple": 1,
+      "item_animal_feed": 5,
+      "item_material_grub_meat": 7,
+      "item_material_spores": 11,
+      "item_material_mycel_thread": 1,
+      "item_essence_toxic": 1,
+      "item_material_sinew": 6,
+      "item_material_leather": 5,
+      "item_material_chitin": 5
+    }
+  },
+  "seconds": 3.108
+}

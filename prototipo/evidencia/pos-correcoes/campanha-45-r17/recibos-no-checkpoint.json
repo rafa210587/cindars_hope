@@ -1,0 +1,7 @@
+[
+  {
+    "transaction": "2026-12-07T18:40:00.651Z",
+    "return": "2026-12-07T18:40:29.144Z",
+    "reason": "O salvamento das 18:40:00.650Z já continha a entrega a Tovin. O recibo escrito 1 ms depois registrou 56.247 → 56.665 moedas e 285 → 931 XP. O primeiro estado reaberto confirma esses totais no mesmo dia e instante do relógio ativo."
+  }
+]

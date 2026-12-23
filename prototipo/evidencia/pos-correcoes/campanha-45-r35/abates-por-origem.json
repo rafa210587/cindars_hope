@@ -1,0 +1,216 @@
+{
+  "local": 221,
+  "persisted": 221,
+  "distinctLocal": 221,
+  "bySpecies": [
+    {
+      "id": "enemy_goblin_grashnaar_scavenger",
+      "persisted": 2,
+      "local": 2,
+      "illusions": 0,
+      "missingCounterProbe": 0,
+      "conflicts": []
+    },
+    {
+      "id": "enemy_goblin_shredder",
+      "persisted": 1,
+      "local": 1,
+      "illusions": 0,
+      "missingCounterProbe": 0,
+      "conflicts": []
+    },
+    {
+      "id": "enemy_goblin_urudakh_trapper",
+      "persisted": 1,
+      "local": 1,
+      "illusions": 0,
+      "missingCounterProbe": 0,
+      "conflicts": []
+    },
+    {
+      "id": "enemy_goblin_shaman",
+      "persisted": 1,
+      "local": 1,
+      "illusions": 0,
+      "missingCounterProbe": 0,
+      "conflicts": []
+    },
+    {
+      "id": "enemy_veilkin_skirmisher",
+      "persisted": 25,
+      "local": 25,
+      "illusions": 0,
+      "missingCounterProbe": 0,
+      "conflicts": []
+    },
+    {
+      "id": "enemy_abyssal_void_reaver",
+      "persisted": 23,
+      "local": 23,
+      "illusions": 0,
+      "missingCounterProbe": 0,
+      "conflicts": []
+    },
+    {
+      "id": "enemy_shadow_sentinel",
+      "persisted": 6,
+      "local": 6,
+      "illusions": 0,
+      "missingCounterProbe": 0,
+      "conflicts": []
+    },
+    {
+      "id": "enemy_abyssal_riftstalker",
+      "persisted": 22,
+      "local": 22,
+      "illusions": 0,
+      "missingCounterProbe": 0,
+      "conflicts": []
+    },
+    {
+      "id": "enemy_drow_arcane_adept",
+      "persisted": 20,
+      "local": 20,
+      "illusions": 0,
+      "missingCounterProbe": 0,
+      "conflicts": []
+    },
+    {
+      "id": "enemy_draconic_wyrmling",
+      "persisted": 4,
+      "local": 4,
+      "illusions": 0,
+      "missingCounterProbe": 0,
+      "conflicts": []
+    },
+    {
+      "id": "enemy_void_tick",
+      "persisted": 21,
+      "local": 21,
+      "illusions": 0,
+      "missingCounterProbe": 0,
+      "conflicts": []
+    },
+    {
+      "id": "enemy_drow_shadowblade",
+      "persisted": 16,
+      "local": 16,
+      "illusions": 0,
+      "missingCounterProbe": 0,
+      "conflicts": []
+    },
+    {
+      "id": "enemy_ninrorin_phasewalker",
+      "persisted": 6,
+      "local": 6,
+      "illusions": 0,
+      "missingCounterProbe": 0,
+      "conflicts": []
+    },
+    {
+      "id": "enemy_abyssal_lurker",
+      "persisted": 2,
+      "local": 2,
+      "illusions": 0,
+      "missingCounterProbe": 0,
+      "conflicts": []
+    },
+    {
+      "id": "enemy_ninrorin_echo_shade",
+      "persisted": 16,
+      "local": 16,
+      "illusions": 0,
+      "missingCounterProbe": 0,
+      "conflicts": []
+    },
+    {
+      "id": "enemy_drow_shadow_warden",
+      "persisted": 7,
+      "local": 7,
+      "illusions": 0,
+      "missingCounterProbe": 0,
+      "conflicts": []
+    },
+    {
+      "id": "enemy_deep_angler",
+      "persisted": 3,
+      "local": 3,
+      "illusions": 0,
+      "missingCounterProbe": 0,
+      "conflicts": []
+    },
+    {
+      "id": "enemy_veilkin_voidassassin",
+      "persisted": 5,
+      "local": 5,
+      "illusions": 0,
+      "missingCounterProbe": 0,
+      "conflicts": []
+    },
+    {
+      "id": "enemy_nyx_shade_elemental",
+      "persisted": 10,
+      "local": 10,
+      "illusions": 0,
+      "missingCounterProbe": 0,
+      "conflicts": []
+    },
+    {
+      "id": "enemy_corrupt_pseudowyrm",
+      "persisted": 5,
+      "local": 5,
+      "illusions": 0,
+      "missingCounterProbe": 0,
+      "conflicts": []
+    },
+    {
+      "id": "enemy_whisper_of_veyraath",
+      "persisted": 15,
+      "local": 15,
+      "illusions": 0,
+      "missingCounterProbe": 0,
+      "conflicts": []
+    },
+    {
+      "id": "enemy_abyssal_gatekeeper",
+      "persisted": 1,
+      "local": 1,
+      "illusions": 0,
+      "missingCounterProbe": 0,
+      "conflicts": []
+    },
+    {
+      "id": "enemy_ninrorin_void_acolyte",
+      "persisted": 3,
+      "local": 3,
+      "illusions": 0,
+      "missingCounterProbe": 0,
+      "conflicts": []
+    },
+    {
+      "id": "enemy_draconic_elder_kin",
+      "persisted": 4,
+      "local": 4,
+      "illusions": 0,
+      "missingCounterProbe": 0,
+      "conflicts": []
+    },
+    {
+      "id": "enemy_void_tendril_watcher",
+      "persisted": 1,
+      "local": 1,
+      "illusions": 0,
+      "missingCounterProbe": 0,
+      "conflicts": []
+    },
+    {
+      "id": "enemy_orc_warlord",
+      "persisted": 1,
+      "local": 1,
+      "illusions": 0,
+      "missingCounterProbe": 0,
+      "conflicts": []
+    }
+  ],
+  "discrepancies": []
+}

@@ -1,0 +1,125 @@
+{
+  "length": 88,
+  "log": [
+    {
+      "dir": "Leste",
+      "id": "action_cindershard_wyrm_melee",
+      "frame": 15
+    },
+    {
+      "dir": "Leste",
+      "id": "action_cindershard_wyrm_special",
+      "frame": 32
+    },
+    {
+      "dir": "Leste",
+      "id": "wyvernBarbedSting",
+      "frame": 60
+    },
+    {
+      "dir": "Sudeste",
+      "id": "action_cindershard_wyrm_melee",
+      "frame": 103
+    },
+    {
+      "dir": "Sudeste",
+      "id": "action_cindershard_wyrm_special",
+      "frame": 120
+    },
+    {
+      "dir": "Sudeste",
+      "id": "wyvernBarbedSting",
+      "frame": 148
+    },
+    {
+      "dir": "Sul",
+      "id": "action_cindershard_wyrm_melee",
+      "frame": 191
+    },
+    {
+      "dir": "Sul",
+      "id": "action_cindershard_wyrm_special",
+      "frame": 208
+    },
+    {
+      "dir": "Sul",
+      "id": "wyvernBarbedSting",
+      "frame": 236
+    },
+    {
+      "dir": "Sudoeste",
+      "id": "action_cindershard_wyrm_melee",
+      "frame": 279
+    },
+    {
+      "dir": "Sudoeste",
+      "id": "action_cindershard_wyrm_special",
+      "frame": 296
+    },
+    {
+      "dir": "Sudoeste",
+      "id": "wyvernBarbedSting",
+      "frame": 324
+    },
+    {
+      "dir": "Oeste",
+      "id": "action_cindershard_wyrm_melee",
+      "frame": 367
+    },
+    {
+      "dir": "Oeste",
+      "id": "action_cindershard_wyrm_special",
+      "frame": 384
+    },
+    {
+      "dir": "Oeste",
+      "id": "wyvernBarbedSting",
+      "frame": 412
+    },
+    {
+      "dir": "Noroeste",
+      "id": "action_cindershard_wyrm_melee",
+      "frame": 455
+    },
+    {
+      "dir": "Noroeste",
+      "id": "action_cindershard_wyrm_special",
+      "frame": 472
+    },
+    {
+      "dir": "Noroeste",
+      "id": "wyvernBarbedSting",
+      "frame": 500
+    },
+    {
+      "dir": "Norte",
+      "id": "action_cindershard_wyrm_melee",
+      "frame": 543
+    },
+    {
+      "dir": "Norte",
+      "id": "action_cindershard_wyrm_special",
+      "frame": 560
+    },
+    {
+      "dir": "Norte",
+      "id": "wyvernBarbedSting",
+      "frame": 588
+    },
+    {
+      "dir": "Nordeste",
+      "id": "action_cindershard_wyrm_melee",
+      "frame": 631
+    },
+    {
+      "dir": "Nordeste",
+      "id": "action_cindershard_wyrm_special",
+      "frame": 648
+    },
+    {
+      "dir": "Nordeste",
+      "id": "wyvernBarbedSting",
+      "frame": 676
+    }
+  ]
+}

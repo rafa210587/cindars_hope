@@ -1,0 +1,161 @@
+[
+  {
+    "response": "parado",
+    "config": {
+      "id": "189-89-e40",
+      "key": "s",
+      "weaponReady": 106839.3610000811,
+      "enemyHP": 123,
+      "floor": 89,
+      "run": 189,
+      "hp": 147,
+      "corruption": 2002
+    },
+    "events": [
+      {
+        "kind": "windup",
+        "art": "huskPulse",
+        "time": 106884.75290008105,
+        "displacement": 0,
+        "stagger": 0,
+        "rootTime": 0,
+        "fear": 0,
+        "confusion": 0,
+        "dot": "status_poison",
+        "vigorChange": 0.278661600005492,
+        "wearChange": 0
+      },
+      {
+        "kind": "release",
+        "art": "huskPulse",
+        "radius": 80,
+        "time": 106886.25080008105,
+        "displacement": 18.431999999999675,
+        "stagger": 0,
+        "rootTime": 0,
+        "fear": 0,
+        "confusion": 0,
+        "dot": "status_poison",
+        "vigorChange": 0.2867708000164768,
+        "wearChange": 0
+      },
+      {
+        "kind": "impact",
+        "art": "huskPulse",
+        "amount": 37,
+        "radius": 80,
+        "time": 106886.25080008105,
+        "displacement": 18.431999999999675,
+        "stagger": 0,
+        "rootTime": 0,
+        "fear": 0,
+        "confusion": 0,
+        "dot": "status_poison",
+        "vigorChange": 0.2867708000164768,
+        "wearChange": 0
+      },
+      {
+        "kind": "hit",
+        "art": "huskPulse",
+        "radius": 80,
+        "time": 106886.25080008105,
+        "displacement": 18.431999999999675,
+        "stagger": 0,
+        "rootTime": 0,
+        "fear": 0,
+        "confusion": 0,
+        "dot": "status_poison",
+        "vigorChange": 0.2867708000164768,
+        "wearChange": 0
+      }
+    ],
+    "last": {
+      "enemyHP": 123,
+      "hp": 110,
+      "x": 0.47461151155091336,
+      "y": 0.32708227304729776,
+      "clock": 106886.84940008105,
+      "pending": null,
+      "dot": "status_poison",
+      "corruption": 2003,
+      "shadowBlind": 0,
+      "weakness": 0,
+      "silenced": false
+    },
+    "target": {
+      "id": "huskPulse",
+      "form": 9,
+      "element": "arcane",
+      "at": 106886.15290008104,
+      "duration": 1.4,
+      "x": 0.44954901988433216,
+      "y": 0.32708227304729776,
+      "radiusPx": 80
+    }
+  },
+  {
+    "response": "lateral",
+    "config": {
+      "id": "189-89-e40",
+      "key": "s",
+      "weaponReady": 106839.3610000811,
+      "enemyHP": 123,
+      "floor": 89,
+      "run": 189,
+      "hp": 147,
+      "corruption": 2002
+    },
+    "events": [
+      {
+        "kind": "windup",
+        "art": "huskPulse",
+        "time": 106884.76640008106,
+        "displacement": 0,
+        "stagger": 0,
+        "rootTime": 0,
+        "fear": 0,
+        "confusion": 0,
+        "dot": "status_poison",
+        "vigorChange": 0.2911939999999973,
+        "wearChange": 0
+      },
+      {
+        "kind": "release",
+        "art": "huskPulse",
+        "radius": 80,
+        "time": 106886.26470008105,
+        "displacement": 0,
+        "stagger": 0,
+        "rootTime": 0,
+        "fear": 0,
+        "confusion": 0,
+        "dot": "status_poison",
+        "vigorChange": 0.2915626000054914,
+        "wearChange": 0
+      }
+    ],
+    "last": {
+      "enemyHP": 123,
+      "hp": 147,
+      "x": 0.46861151155091346,
+      "y": 0.36651309132854737,
+      "clock": 106886.86570008106,
+      "pending": null,
+      "dot": "status_poison",
+      "corruption": 2002,
+      "shadowBlind": 0,
+      "weakness": 0,
+      "silenced": false
+    },
+    "target": {
+      "id": "huskPulse",
+      "form": 9,
+      "element": "arcane",
+      "at": 106886.16640008106,
+      "duration": 1.4,
+      "x": 0.4483068511344178,
+      "y": 0.32708227304729776,
+      "radiusPx": 80
+    }
+  }
+]

@@ -1,0 +1,176 @@
+{
+  "source": "prototipo/evidencia/pos-correcoes/campanha-45-r15/partida-final.json",
+  "sha256": "9b7c97d00ccb7fec7d61e2e444dde7418b625e390415f4a3a2c16cd64265646e",
+  "rows": [
+    {
+      "action": "Cópia da R15",
+      "scene": "farm",
+      "day": 706,
+      "hp": 24,
+      "mana": 13.104460800094643,
+      "barrier": 0,
+      "points": 0,
+      "until": 0,
+      "clock": 43665.09680001678,
+      "prepared": "spell_heal",
+      "learned": true,
+      "pending": null
+    },
+    {
+      "action": "Purificação menor na Fonte",
+      "scene": "town",
+      "day": 707,
+      "hp": 100,
+      "mana": 110,
+      "barrier": 8,
+      "points": 0,
+      "until": 0,
+      "clock": 43675.507900016666,
+      "prepared": "spell_heal",
+      "learned": true,
+      "pending": null
+    },
+    {
+      "action": "Conjuração concluída",
+      "scene": "town",
+      "day": 707,
+      "hp": 100,
+      "mana": 90,
+      "barrier": 48,
+      "points": 40,
+      "until": 43682.256400016675,
+      "clock": 43676.256400016675,
+      "prepared": "spell_arcane_barrier",
+      "learned": true,
+      "pending": null
+    },
+    {
+      "action": "Após o vencimento natural",
+      "scene": "town",
+      "day": 707,
+      "hp": 100,
+      "mana": 90,
+      "barrier": 8,
+      "points": 0,
+      "until": 0,
+      "clock": 43682.26960001672,
+      "prepared": "spell_arcane_barrier",
+      "learned": true,
+      "pending": null
+    },
+    {
+      "action": "Segunda conjuração",
+      "scene": "town",
+      "day": 707,
+      "hp": 100,
+      "mana": 70,
+      "barrier": 48,
+      "points": 40,
+      "until": 43688.869400016665,
+      "clock": 43682.869400016665,
+      "prepared": "spell_arcane_barrier",
+      "learned": true,
+      "pending": null
+    },
+    {
+      "action": "Registro em disco antes da recarga",
+      "scene": "town",
+      "day": 707,
+      "hp": 100,
+      "mana": 70,
+      "barrier": 8,
+      "points": 0,
+      "until": 0,
+      "clock": 43682.869400016665,
+      "prepared": "spell_arcane_barrier",
+      "learned": true,
+      "pending": null
+    },
+    {
+      "action": "Estado vivo durante a pausa",
+      "scene": "town",
+      "day": 707,
+      "hp": 100,
+      "mana": 70,
+      "barrier": 48,
+      "points": 40,
+      "until": 43688.869400016665,
+      "clock": 43682.869400016665,
+      "prepared": "spell_arcane_barrier",
+      "learned": true,
+      "pending": null
+    },
+    {
+      "action": "Retomada do slot de teste",
+      "scene": "town",
+      "day": 707,
+      "hp": 100,
+      "mana": 70,
+      "barrier": 8,
+      "points": 0,
+      "until": 0,
+      "clock": 43683.14220001686,
+      "prepared": "spell_arcane_barrier",
+      "learned": true,
+      "pending": null
+    }
+  ],
+  "events": [
+    {
+      "before": {
+        "scene": "town",
+        "day": 707,
+        "hp": 100,
+        "mana": 90,
+        "barrier": 8,
+        "points": 0,
+        "until": 0,
+        "clock": 43676.11970001663,
+        "prepared": "spell_arcane_barrier",
+        "learned": true,
+        "pending": "spell_arcane_barrier"
+      },
+      "after": {
+        "scene": "town",
+        "day": 707,
+        "hp": 100,
+        "mana": 90,
+        "barrier": 48,
+        "points": 40,
+        "until": 43682.256400016675,
+        "clock": 43676.256400016675,
+        "prepared": "spell_arcane_barrier",
+        "learned": true,
+        "pending": null
+      }
+    },
+    {
+      "before": {
+        "scene": "town",
+        "day": 707,
+        "hp": 100,
+        "mana": 90,
+        "barrier": 48,
+        "points": 40,
+        "until": 43682.256400016675,
+        "clock": 43682.11450001658,
+        "prepared": "spell_arcane_barrier",
+        "learned": true,
+        "pending": null
+      },
+      "after": {
+        "scene": "town",
+        "day": 707,
+        "hp": 100,
+        "mana": 90,
+        "barrier": 8,
+        "points": 0,
+        "until": 0,
+        "clock": 43682.26960001672,
+        "prepared": "spell_arcane_barrier",
+        "learned": true,
+        "pending": null
+      }
+    }
+  ]
+}

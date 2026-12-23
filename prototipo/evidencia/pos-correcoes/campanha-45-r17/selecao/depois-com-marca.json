@@ -1,0 +1,48 @@
+{
+  "id": "18-100-e66",
+  "type": "enemy_ninrorin_void_knight",
+  "nearest": "18-100-e8",
+  "distance": 278.6141269075628,
+  "nearestDistance": 32.70864094761361,
+  "range": 645.12,
+  "hpBefore": 123,
+  "hpAfter": 62,
+  "energyBefore": 16.785790000724795,
+  "energyAfter": 9.785790000724795,
+  "arrowsBefore": 92,
+  "arrowsAfter": 91,
+  "priorTarget": null,
+  "target": "18-100-e66",
+  "actions": [
+    {
+      "id": "av:target:18-100-e66",
+      "out": "Alvo · Ninrorin Void Knight",
+      "target": "18-100-e66"
+    },
+    {
+      "id": "av:light",
+      "out": "Ninrorin Void Knight · −61 PV",
+      "target": "18-100-e66"
+    }
+  ],
+  "health": 61,
+  "afterKeyboard": [
+    {
+      "id": "av:target:18-100-e66",
+      "out": "Alvo · Ninrorin Void Knight",
+      "target": "18-100-e66"
+    },
+    {
+      "id": "av:light",
+      "out": "Ninrorin Void Knight · −61 PV",
+      "target": "18-100-e66"
+    },
+    {
+      "id": "av:light",
+      "out": "Recarga · 0.4 s",
+      "target": "18-100-e66"
+    }
+  ],
+  "pageErrors": [],
+  "sourceSHA256": "da1e4cc8ae94236d419412c4d167802bbb60ecce134cf96452d80dee678be925"
+}

@@ -1,0 +1,161 @@
+[
+  {
+    "response": "parado",
+    "config": {
+      "id": "189-90-e29",
+      "key": "d",
+      "weaponReady": 108443.67110008103,
+      "enemyHP": 117,
+      "floor": 90,
+      "run": 189,
+      "hp": 138,
+      "corruption": 2045
+    },
+    "events": [
+      {
+        "kind": "windup",
+        "art": "dreadHymn",
+        "time": 108444.16380008102,
+        "displacement": 0,
+        "stagger": 0,
+        "rootTime": 0,
+        "fear": 0,
+        "confusion": 0,
+        "dot": "status_burn_minor",
+        "vigorChange": 0.2973499999999998,
+        "wearChange": 0
+      },
+      {
+        "kind": "release",
+        "art": "dreadHymn",
+        "radius": 80,
+        "time": 108445.21260008102,
+        "displacement": 0,
+        "stagger": 0,
+        "rootTime": 0,
+        "fear": 3,
+        "confusion": 0,
+        "dot": "status_burn_minor",
+        "vigorChange": 0.2926000000000002,
+        "wearChange": 0
+      },
+      {
+        "kind": "impact",
+        "art": "dreadHymn",
+        "amount": 8,
+        "radius": 80,
+        "time": 108445.21260008102,
+        "displacement": 0,
+        "stagger": 0,
+        "rootTime": 0,
+        "fear": 3,
+        "confusion": 0,
+        "dot": "status_burn_minor",
+        "vigorChange": 0.2926000000000002,
+        "wearChange": 0
+      },
+      {
+        "kind": "hit",
+        "art": "dreadHymn",
+        "radius": 80,
+        "time": 108445.21260008102,
+        "displacement": 0,
+        "stagger": 0,
+        "rootTime": 0,
+        "fear": 3,
+        "confusion": 0,
+        "dot": "status_burn_minor",
+        "vigorChange": 0.2926000000000002,
+        "wearChange": 0
+      }
+    ],
+    "last": {
+      "enemyHP": 117,
+      "hp": 130,
+      "x": 0.6727181300386567,
+      "y": 0.28672238113881665,
+      "clock": 108445.81440008101,
+      "pending": null,
+      "dot": "status_burn_minor",
+      "corruption": 2045,
+      "shadowBlind": 0,
+      "weakness": 0,
+      "silenced": false
+    },
+    "target": {
+      "id": "dreadHymn",
+      "form": 3,
+      "element": "arcane",
+      "at": 108445.16380008102,
+      "duration": 1,
+      "x": 0.655534553535881,
+      "y": 0.266070361672452,
+      "radiusPx": 80
+    }
+  },
+  {
+    "response": "lateral",
+    "config": {
+      "id": "189-90-e29",
+      "key": "d",
+      "weaponReady": 108443.67110008103,
+      "enemyHP": 117,
+      "floor": 90,
+      "run": 189,
+      "hp": 138,
+      "corruption": 2045
+    },
+    "events": [
+      {
+        "kind": "windup",
+        "art": "dreadHymn",
+        "time": 108444.16460008101,
+        "displacement": 0,
+        "stagger": 0,
+        "rootTime": 0,
+        "fear": 0,
+        "confusion": 0,
+        "dot": "status_burn_minor",
+        "vigorChange": 0.28670999998301205,
+        "wearChange": 0
+      },
+      {
+        "kind": "release",
+        "art": "dreadHymn",
+        "radius": 80,
+        "time": 108445.21320008102,
+        "displacement": 0,
+        "stagger": 0,
+        "rootTime": 0,
+        "fear": 0,
+        "confusion": 0,
+        "dot": "status_burn_minor",
+        "vigorChange": 0.28519000001698736,
+        "wearChange": 0
+      }
+    ],
+    "last": {
+      "enemyHP": 117,
+      "hp": 138,
+      "x": 0.7004498175386555,
+      "y": 0.28672238113881665,
+      "clock": 108445.81340008101,
+      "pending": null,
+      "dot": "status_burn_minor",
+      "corruption": 2045,
+      "shadowBlind": 0,
+      "weakness": 0,
+      "silenced": false
+    },
+    "target": {
+      "id": "dreadHymn",
+      "form": 3,
+      "element": "arcane",
+      "at": 108445.16460008101,
+      "duration": 1,
+      "x": 0.6559112859237699,
+      "y": 0.2657364847231633,
+      "radiusPx": 80
+    }
+  }
+]

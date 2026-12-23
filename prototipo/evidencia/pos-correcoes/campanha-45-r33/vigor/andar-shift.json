@@ -1,0 +1,50 @@
+{
+  "rows": [
+    {
+      "action": "Inicial",
+      "wall": 0.003,
+      "t": 73055.94960005513,
+      "scene": "cave",
+      "floor": 80,
+      "hp": 146,
+      "mana": 76,
+      "v": 116,
+      "hud": "116",
+      "boss": 550,
+      "hero": 0.42407101358645066,
+      "y": 0.5527731870463428,
+      "dead": false,
+      "guard": false,
+      "max": 116,
+      "rate": 2,
+      "cost": 6,
+      "potions": 12,
+      "gold": 143898,
+      "quick": 0,
+      "panel": ""
+    },
+    {
+      "action": "Após caminhar",
+      "wall": 0.448,
+      "t": 73056.35820005513,
+      "scene": "cave",
+      "floor": 80,
+      "hp": 145,
+      "mana": 78,
+      "v": 107.64520000010728,
+      "hud": "107",
+      "boss": 533,
+      "hero": 0.42407101358645066,
+      "y": 0.5642932969096249,
+      "dead": false,
+      "guard": true,
+      "max": 116,
+      "rate": 2,
+      "cost": 6,
+      "potions": 12,
+      "gold": 143898,
+      "quick": 0,
+      "panel": ""
+    }
+  ]
+}

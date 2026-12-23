@@ -1,0 +1,68 @@
+[
+  {
+    "id": "axe_steel",
+    "mode": "Leve",
+    "dist": 50.2,
+    "damage": 23,
+    "start": 4,
+    "delay": 205,
+    "gap": 0,
+    "nearest": 200,
+    "contact": 240
+  },
+  {
+    "id": "axe_steel",
+    "mode": "Pesado",
+    "dist": 50.2,
+    "damage": 47,
+    "start": 22,
+    "delay": 650,
+    "gap": 0,
+    "nearest": 640,
+    "contact": 680
+  },
+  {
+    "id": "hammer_steel",
+    "mode": "Leve",
+    "dist": 42.2,
+    "damage": 25,
+    "start": 4,
+    "delay": 261,
+    "gap": 0,
+    "nearest": 240,
+    "contact": 280
+  },
+  {
+    "id": "hammer_steel",
+    "mode": "Pesado",
+    "dist": 42.2,
+    "damage": 53,
+    "start": 22,
+    "delay": 732,
+    "gap": 0,
+    "nearest": 720,
+    "contact": 760
+  },
+  {
+    "id": "mace_steel",
+    "mode": "Leve",
+    "dist": 40.6,
+    "damage": 20,
+    "start": 4,
+    "delay": 175,
+    "gap": 0,
+    "nearest": 160,
+    "contact": 200
+  },
+  {
+    "id": "mace_steel",
+    "mode": "Pesado",
+    "dist": 40.6,
+    "damage": 39,
+    "start": 22,
+    "delay": 445,
+    "gap": 0,
+    "nearest": 440,
+    "contact": 480
+  }
+]

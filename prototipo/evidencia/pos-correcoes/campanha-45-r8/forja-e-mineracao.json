@@ -1,0 +1,542 @@
+{
+  "events": [
+    {
+      "timestamp": "2026-12-07T07:39:00.424Z",
+      "activeMs": 36624,
+      "action": "Receitas na forja física",
+      "stage": "antes da liga bromeciana",
+      "run": 17,
+      "floor": 72,
+      "day": 358,
+      "pick": 5,
+      "mithril": 0,
+      "recipes": [
+        {
+          "title": "Fabricar · Martelo de liga bromeciana",
+          "detail": "Derrote o guardião do andar 75 da caverna.",
+          "enabled": false
+        },
+        {
+          "title": "Fabricar · Escudo de pipa de liga bromeciana",
+          "detail": "Derrote o guardião do andar 75 da caverna.",
+          "enabled": false
+        },
+        {
+          "title": "Fabricar · Armadura média de liga bromeciana",
+          "detail": "Derrote o guardião do andar 75 da caverna.",
+          "enabled": false
+        },
+        {
+          "title": "Fabricar · Lança de liga bromeciana",
+          "detail": "Derrote o guardião do andar 75 da caverna.",
+          "enabled": false
+        }
+      ]
+    },
+    {
+      "timestamp": "2026-12-07T07:45:28.303Z",
+      "activeMs": 375264,
+      "action": "Espada de mithril equipada",
+      "run": 17,
+      "floor": 73,
+      "right": "weapon_sword_mithril",
+      "left": null,
+      "integrity": 100
+    },
+    {
+      "timestamp": "2026-12-07T07:52:00.421Z",
+      "activeMs": 719201,
+      "action": "Espada de mithril equipada",
+      "run": 18,
+      "floor": 70,
+      "right": "weapon_sword_mithril",
+      "left": "weapon_dagger_copper",
+      "integrity": 100
+    },
+    {
+      "timestamp": "2026-12-07T07:58:19.565Z",
+      "activeMs": 1060838,
+      "action": "Espada de mithril equipada",
+      "run": 18,
+      "floor": 71,
+      "right": "weapon_sword_mithril",
+      "left": "weapon_dagger_copper",
+      "integrity": 100
+    },
+    {
+      "timestamp": "2026-12-07T08:07:02.627Z",
+      "activeMs": 1522702,
+      "action": "Espada de mithril equipada",
+      "run": 18,
+      "floor": 72,
+      "right": "weapon_sword_mithril",
+      "left": null,
+      "integrity": 54
+    },
+    {
+      "timestamp": "2026-12-07T08:08:14.351Z",
+      "activeMs": 1587826,
+      "action": "Espada de mithril equipada",
+      "run": 18,
+      "floor": 73,
+      "right": "weapon_sword_mithril",
+      "left": null,
+      "integrity": 100
+    },
+    {
+      "timestamp": "2026-12-07T08:09:11.561Z",
+      "activeMs": 1636482,
+      "action": "Espada de mithril equipada",
+      "run": 18,
+      "floor": 73,
+      "right": "weapon_sword_mithril",
+      "left": null,
+      "integrity": 98
+    },
+    {
+      "timestamp": "2026-12-07T08:16:05.730Z",
+      "activeMs": 1999613,
+      "action": "Espada de mithril equipada",
+      "run": 18,
+      "floor": 74,
+      "right": "weapon_sword_mithril",
+      "left": null,
+      "integrity": 100
+    },
+    {
+      "timestamp": "2026-12-07T08:25:59.590Z",
+      "activeMs": 2367577,
+      "action": "Receitas na forja física",
+      "stage": "antes da liga bromeciana",
+      "run": 18,
+      "floor": 75,
+      "day": 402,
+      "pick": 5,
+      "mithril": 0,
+      "recipes": [
+        {
+          "title": "Fabricar · Martelo de liga bromeciana",
+          "detail": "Derrote o guardião do andar 75 da caverna.",
+          "enabled": false
+        },
+        {
+          "title": "Fabricar · Escudo de pipa de liga bromeciana",
+          "detail": "Derrote o guardião do andar 75 da caverna.",
+          "enabled": false
+        },
+        {
+          "title": "Fabricar · Armadura média de liga bromeciana",
+          "detail": "Derrote o guardião do andar 75 da caverna.",
+          "enabled": false
+        },
+        {
+          "title": "Fabricar · Lança de liga bromeciana",
+          "detail": "Derrote o guardião do andar 75 da caverna.",
+          "enabled": false
+        }
+      ]
+    },
+    {
+      "timestamp": "2026-12-07T08:29:41.512Z",
+      "activeMs": 2540036,
+      "action": "Receitas na forja física",
+      "stage": "liga bromeciana liberada",
+      "run": 18,
+      "floor": 75,
+      "day": 404,
+      "pick": 5,
+      "mithril": 0,
+      "recipes": [
+        {
+          "title": "Fabricar · Martelo de liga bromeciana",
+          "detail": "5 × Liga bromeciana → ×1 · 6 s",
+          "enabled": true
+        },
+        {
+          "title": "Fabricar · Escudo de pipa de liga bromeciana",
+          "detail": "5 × Liga bromeciana → ×1 · 6 s",
+          "enabled": true
+        },
+        {
+          "title": "Fabricar · Armadura média de liga bromeciana",
+          "detail": "5 × Liga bromeciana → ×1 · 6 s",
+          "enabled": true
+        },
+        {
+          "title": "Fabricar · Lança de liga bromeciana",
+          "detail": "5 × Liga bromeciana → ×1 · 6 s",
+          "enabled": true
+        }
+      ]
+    },
+    {
+      "timestamp": "2026-12-07T08:31:06.562Z",
+      "activeMs": 2600262,
+      "action": "Espada de mithril equipada",
+      "run": 18,
+      "floor": 76,
+      "right": "weapon_sword_mithril",
+      "left": null,
+      "integrity": 100
+    },
+    {
+      "timestamp": "2026-12-07T08:32:06.035Z",
+      "activeMs": 2649233,
+      "action": "Espada de mithril equipada",
+      "run": 18,
+      "floor": 76,
+      "right": "weapon_sword_mithril",
+      "left": null,
+      "integrity": 95
+    }
+  ],
+  "guardianTransitions": [
+    {
+      "run": 18,
+      "floor": 70,
+      "id": "18-70-boss",
+      "species": "enemy_draconic_guardian",
+      "hp": 165,
+      "phase": 1,
+      "action": null,
+      "gameClock": 23021.04379999717,
+      "heroHP": 100,
+      "gold": 312,
+      "xp": 3,
+      "granted": true,
+      "bromecianUnlocked": false,
+      "carried": [],
+      "timestamp": "2026-12-07T07:51:00.396Z",
+      "activeMs": 666224
+    },
+    {
+      "run": 18,
+      "floor": 70,
+      "id": "18-70-boss",
+      "species": "enemy_draconic_guardian",
+      "hp": 165,
+      "phase": 1,
+      "action": "action_draconic_guardian_melee",
+      "gameClock": 23027.645699997283,
+      "heroHP": 84,
+      "gold": 312,
+      "xp": 423,
+      "granted": true,
+      "bromecianUnlocked": false,
+      "carried": [],
+      "timestamp": "2026-12-07T07:51:07.012Z",
+      "activeMs": 671733
+    },
+    {
+      "run": 18,
+      "floor": 70,
+      "id": "18-70-boss",
+      "species": "enemy_draconic_guardian",
+      "hp": 165,
+      "phase": 1,
+      "action": null,
+      "gameClock": 23028.243799997188,
+      "heroHP": 84,
+      "gold": 312,
+      "xp": 423,
+      "granted": true,
+      "bromecianUnlocked": false,
+      "carried": [],
+      "timestamp": "2026-12-07T07:51:07.643Z",
+      "activeMs": 672042
+    },
+    {
+      "run": 18,
+      "floor": 70,
+      "id": "18-70-boss",
+      "species": "enemy_draconic_guardian",
+      "hp": 149,
+      "phase": 1,
+      "action": null,
+      "gameClock": 23029.59539999733,
+      "heroHP": 84,
+      "gold": 312,
+      "xp": 563,
+      "granted": true,
+      "bromecianUnlocked": false,
+      "carried": [],
+      "timestamp": "2026-12-07T07:51:09.961Z",
+      "activeMs": 672745
+    },
+    {
+      "run": 18,
+      "floor": 70,
+      "id": "18-70-boss",
+      "species": "enemy_draconic_guardian",
+      "hp": 149,
+      "phase": 1,
+      "action": "action_draconic_guardian_special",
+      "gameClock": 23030.49429999719,
+      "heroHP": 84,
+      "gold": 312,
+      "xp": 563,
+      "granted": true,
+      "bromecianUnlocked": false,
+      "carried": [],
+      "timestamp": "2026-12-07T07:51:09.961Z",
+      "activeMs": 672745
+    },
+    {
+      "run": 18,
+      "floor": 70,
+      "id": "18-70-boss",
+      "species": "enemy_draconic_guardian",
+      "hp": 96,
+      "phase": 2,
+      "action": "action_draconic_guardian_special",
+      "gameClock": 23030.944899997332,
+      "heroHP": 84,
+      "gold": 312,
+      "xp": 563,
+      "granted": true,
+      "bromecianUnlocked": false,
+      "carried": [],
+      "timestamp": "2026-12-07T07:51:10.290Z",
+      "activeMs": 674351
+    },
+    {
+      "run": 18,
+      "floor": 70,
+      "id": "18-70-boss",
+      "species": "enemy_draconic_guardian",
+      "hp": 96,
+      "phase": 2,
+      "action": null,
+      "gameClock": 23031.09689999733,
+      "heroHP": 84,
+      "gold": 312,
+      "xp": 563,
+      "granted": true,
+      "bromecianUnlocked": false,
+      "carried": [],
+      "timestamp": "2026-12-07T07:51:10.290Z",
+      "activeMs": 674351
+    },
+    {
+      "run": 18,
+      "floor": 70,
+      "id": "18-70-boss",
+      "species": "enemy_draconic_guardian",
+      "hp": 32,
+      "phase": 4,
+      "action": null,
+      "gameClock": 23031.54559999738,
+      "heroHP": 84,
+      "gold": 312,
+      "xp": 563,
+      "granted": true,
+      "bromecianUnlocked": false,
+      "carried": [],
+      "timestamp": "2026-12-07T07:51:10.996Z",
+      "activeMs": 674678
+    },
+    {
+      "run": 18,
+      "floor": 70,
+      "id": "18-70-boss",
+      "species": "enemy_draconic_guardian",
+      "hp": 0,
+      "phase": 4,
+      "action": null,
+      "gameClock": 23031.994199997287,
+      "heroHP": 84,
+      "gold": 312,
+      "xp": 1663,
+      "granted": true,
+      "bromecianUnlocked": false,
+      "carried": [],
+      "timestamp": "2026-12-07T07:51:11.355Z",
+      "activeMs": 675032
+    },
+    {
+      "run": 18,
+      "floor": 70,
+      "id": "18-70-boss",
+      "species": "enemy_draconic_guardian",
+      "hp": 0,
+      "phase": 4,
+      "action": null,
+      "gameClock": 23075.95899999754,
+      "heroHP": 100,
+      "gold": 150,
+      "xp": 1890,
+      "granted": true,
+      "bromecianUnlocked": false,
+      "carried": [],
+      "timestamp": "2026-12-07T07:52:00.394Z",
+      "activeMs": 718815
+    },
+    {
+      "run": 18,
+      "floor": 75,
+      "id": "18-75-boss",
+      "species": "enemy_meteor_ooze_king",
+      "hp": 79,
+      "phase": 1,
+      "action": null,
+      "gameClock": 24673.05129999955,
+      "heroHP": 99,
+      "gold": 151,
+      "xp": 10081,
+      "granted": true,
+      "bromecianUnlocked": false,
+      "carried": [],
+      "timestamp": "2026-12-07T08:21:18.984Z",
+      "activeMs": 2281193
+    },
+    {
+      "run": 18,
+      "floor": 75,
+      "id": "18-75-boss",
+      "species": "enemy_meteor_ooze_king",
+      "hp": 79,
+      "phase": 1,
+      "action": null,
+      "gameClock": 24809.347700000046,
+      "heroHP": 100,
+      "gold": 413,
+      "xp": 11891,
+      "granted": true,
+      "bromecianUnlocked": false,
+      "carried": [],
+      "timestamp": "2026-12-07T08:26:20.922Z",
+      "activeMs": 2385846
+    },
+    {
+      "run": 18,
+      "floor": 75,
+      "id": "18-75-boss",
+      "species": "enemy_meteor_ooze_king",
+      "hp": 56,
+      "phase": 1,
+      "action": null,
+      "gameClock": 24968.711000000792,
+      "heroHP": 83,
+      "gold": 585,
+      "xp": 18223,
+      "granted": true,
+      "bromecianUnlocked": false,
+      "carried": [],
+      "timestamp": "2026-12-07T08:29:16.898Z",
+      "activeMs": 2515454
+    },
+    {
+      "run": 18,
+      "floor": 75,
+      "id": "18-75-boss",
+      "species": "enemy_meteor_ooze_king",
+      "hp": 4,
+      "phase": 3,
+      "action": null,
+      "gameClock": 24969.911600000938,
+      "heroHP": 83,
+      "gold": 585,
+      "xp": 18223,
+      "granted": true,
+      "bromecianUnlocked": false,
+      "carried": [],
+      "timestamp": "2026-12-07T08:29:16.898Z",
+      "activeMs": 2515454
+    },
+    {
+      "run": 18,
+      "floor": 75,
+      "id": "18-75-boss",
+      "species": "enemy_meteor_ooze_king",
+      "hp": 0,
+      "phase": 3,
+      "action": null,
+      "gameClock": 24970.210600000937,
+      "heroHP": 83,
+      "gold": 585,
+      "xp": 18373,
+      "granted": true,
+      "bromecianUnlocked": true,
+      "carried": [
+        "life"
+      ],
+      "timestamp": "2026-12-07T08:29:17.220Z",
+      "activeMs": 2516971
+    }
+  ],
+  "physicalAttacks": [
+    {
+      "timestamp": "2026-12-07T07:45:37.024Z",
+      "activeMs": 382611,
+      "floor": 73,
+      "run": 17,
+      "weapon": "weapon_sword_mithril",
+      "durability": 99,
+      "feedback": "Void Spitter · −54 PV"
+    },
+    {
+      "timestamp": "2026-12-07T07:45:37.702Z",
+      "activeMs": 383280,
+      "floor": 73,
+      "run": 17,
+      "weapon": "weapon_sword_mithril",
+      "durability": 98,
+      "feedback": "Void Spitter derrotado · +290 XP"
+    },
+    {
+      "timestamp": "2026-12-07T07:45:38.054Z",
+      "activeMs": 383631,
+      "floor": 73,
+      "run": 17,
+      "weapon": "weapon_sword_mithril",
+      "durability": 97,
+      "feedback": "Void Spitter · −54 PV"
+    },
+    {
+      "timestamp": "2026-12-07T07:45:39.477Z",
+      "activeMs": 385045,
+      "floor": 73,
+      "run": 17,
+      "weapon": "weapon_sword_mithril",
+      "durability": 96,
+      "feedback": "Void Spitter · −54 PV"
+    },
+    {
+      "timestamp": "2026-12-07T07:45:39.837Z",
+      "activeMs": 385397,
+      "floor": 73,
+      "run": 17,
+      "weapon": "weapon_sword_mithril",
+      "durability": 95,
+      "feedback": "Void Spitter derrotado · +290 XP"
+    },
+    {
+      "timestamp": "2026-12-07T07:45:40.920Z",
+      "activeMs": 386079,
+      "floor": 73,
+      "run": 17,
+      "weapon": "weapon_sword_mithril",
+      "durability": 94,
+      "feedback": "Drow Shadowblade · −54 PV"
+    },
+    {
+      "timestamp": "2026-12-07T07:45:41.624Z",
+      "activeMs": 386432,
+      "floor": 73,
+      "run": 17,
+      "weapon": "weapon_sword_mithril",
+      "durability": 93,
+      "feedback": "Drow Shadowblade derrotado · +290 XP"
+    },
+    {
+      "timestamp": "2026-12-07T07:46:12.518Z",
+      "activeMs": 414067,
+      "floor": 73,
+      "run": 17,
+      "weapon": "weapon_sword_mithril",
+      "durability": 91,
+      "feedback": "Void Spitter derrotado · +290 XP"
+    }
+  ],
+  "forgeUnlockedInFinalSave": true
+}

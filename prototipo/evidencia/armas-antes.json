@@ -1,0 +1,770 @@
+{
+  "right": {
+    "total": 8760,
+    "covered": 2347,
+    "hits": {
+      "great": 52,
+      "dagger": 66,
+      "axe": 192,
+      "bow": 500,
+      "spear": 184,
+      "hammer": 270,
+      "staff": 254,
+      "wand": 90,
+      "crossbow": 488,
+      "flail": 123,
+      "mace": 128
+    },
+    "worst": {
+      "great": {
+        "id": "weapon_sword_blackstone",
+        "action": "guard",
+        "dir": "right",
+        "frame": 0,
+        "overlap": 20
+      },
+      "dagger": {
+        "id": "weapon_dagger_mithril",
+        "action": "draw",
+        "dir": "right",
+        "frame": 10,
+        "overlap": 13
+      },
+      "axe": {
+        "id": "weapon_axe_iron",
+        "action": "heavy",
+        "dir": "right",
+        "frame": 6,
+        "overlap": 20
+      },
+      "bow": {
+        "id": "weapon_bow_wood",
+        "action": "draw",
+        "dir": "right",
+        "frame": 13,
+        "overlap": 14
+      },
+      "spear": {
+        "id": "weapon_spear_iron",
+        "action": "draw",
+        "dir": "right",
+        "frame": 11,
+        "overlap": 17
+      },
+      "hammer": {
+        "id": "weapon_hammer_iron",
+        "action": "heavy",
+        "dir": "right",
+        "frame": 25,
+        "overlap": 22
+      },
+      "staff": {
+        "id": "weapon_staff_apprentice",
+        "action": "light",
+        "dir": "right",
+        "frame": 8,
+        "overlap": 21
+      },
+      "wand": {
+        "id": "weapon_wand_simple",
+        "action": "heavy",
+        "dir": "right",
+        "frame": 13,
+        "overlap": 18
+      },
+      "crossbow": {
+        "id": "weapon_crossbow_wood",
+        "action": "draw",
+        "dir": "right",
+        "frame": 9,
+        "overlap": 21
+      },
+      "flail": {
+        "id": "weapon_flail_iron",
+        "action": "heavy",
+        "dir": "right",
+        "frame": 19,
+        "overlap": 20
+      },
+      "mace": {
+        "id": "weapon_mace_copper",
+        "action": "heavy",
+        "dir": "right",
+        "frame": 18,
+        "overlap": 17
+      }
+    }
+  },
+  "downright": {
+    "total": 8760,
+    "covered": 2144,
+    "hits": {
+      "great": 31,
+      "dagger": 58,
+      "axe": 198,
+      "bow": 520,
+      "spear": 133,
+      "hammer": 279,
+      "staff": 207,
+      "wand": 77,
+      "crossbow": 380,
+      "flail": 105,
+      "mace": 156
+    },
+    "worst": {
+      "great": {
+        "id": "weapon_sword_blackstone",
+        "action": "guard",
+        "dir": "downright",
+        "frame": 0,
+        "overlap": 8
+      },
+      "dagger": {
+        "id": "weapon_dagger_mithril",
+        "action": "draw",
+        "dir": "downright",
+        "frame": 8,
+        "overlap": 7
+      },
+      "axe": {
+        "id": "weapon_axe_iron",
+        "action": "draw",
+        "dir": "downright",
+        "frame": 5,
+        "overlap": 17
+      },
+      "bow": {
+        "id": "weapon_bow_wood",
+        "action": "draw",
+        "dir": "downright",
+        "frame": 8,
+        "overlap": 12
+      },
+      "spear": {
+        "id": "weapon_spear_wood",
+        "action": "draw",
+        "dir": "downright",
+        "frame": 6,
+        "overlap": 11
+      },
+      "hammer": {
+        "id": "weapon_hammer_iron",
+        "action": "draw",
+        "dir": "downright",
+        "frame": 5,
+        "overlap": 18
+      },
+      "staff": {
+        "id": "weapon_staff_apprentice",
+        "action": "heavy",
+        "dir": "downright",
+        "frame": 21,
+        "overlap": 14
+      },
+      "wand": {
+        "id": "weapon_wand_simple",
+        "action": "draw",
+        "dir": "downright",
+        "frame": 6,
+        "overlap": 11
+      },
+      "crossbow": {
+        "id": "weapon_crossbow_wood",
+        "action": "dodge",
+        "dir": "downright",
+        "frame": 5,
+        "overlap": 11
+      },
+      "flail": {
+        "id": "weapon_flail_iron",
+        "action": "draw",
+        "dir": "downright",
+        "frame": 6,
+        "overlap": 11
+      },
+      "mace": {
+        "id": "weapon_mace_copper",
+        "action": "heavy",
+        "dir": "downright",
+        "frame": 10,
+        "overlap": 16
+      }
+    }
+  },
+  "down": {
+    "total": 8760,
+    "covered": 1470,
+    "hits": {
+      "great": 26,
+      "dagger": 24,
+      "axe": 192,
+      "bow": 264,
+      "spear": 150,
+      "hammer": 204,
+      "staff": 232,
+      "wand": 51,
+      "crossbow": 136,
+      "flail": 75,
+      "mace": 116
+    },
+    "worst": {
+      "great": {
+        "id": "weapon_sword_blackstone",
+        "action": "guard",
+        "dir": "down",
+        "frame": 27,
+        "overlap": 10
+      },
+      "dagger": {
+        "id": "weapon_dagger_copper",
+        "action": "draw",
+        "dir": "down",
+        "frame": 6,
+        "overlap": 6
+      },
+      "axe": {
+        "id": "weapon_axe_iron",
+        "action": "draw",
+        "dir": "down",
+        "frame": 7,
+        "overlap": 14
+      },
+      "bow": {
+        "id": "weapon_bow_wood",
+        "action": "dodge",
+        "dir": "down",
+        "frame": 5,
+        "overlap": 11
+      },
+      "spear": {
+        "id": "weapon_spear_wood",
+        "action": "draw",
+        "dir": "down",
+        "frame": 6,
+        "overlap": 11
+      },
+      "hammer": {
+        "id": "weapon_hammer_iron",
+        "action": "draw",
+        "dir": "down",
+        "frame": 7,
+        "overlap": 13
+      },
+      "staff": {
+        "id": "weapon_staff_apprentice",
+        "action": "heavy",
+        "dir": "down",
+        "frame": 26,
+        "overlap": 24
+      },
+      "wand": {
+        "id": "weapon_wand_simple",
+        "action": "draw",
+        "dir": "down",
+        "frame": 6,
+        "overlap": 12
+      },
+      "crossbow": {
+        "id": "weapon_crossbow_wood",
+        "action": "dodge",
+        "dir": "down",
+        "frame": 6,
+        "overlap": 12
+      },
+      "flail": {
+        "id": "weapon_flail_iron",
+        "action": "draw",
+        "dir": "down",
+        "frame": 6,
+        "overlap": 11
+      },
+      "mace": {
+        "id": "weapon_mace_copper",
+        "action": "draw",
+        "dir": "down",
+        "frame": 6,
+        "overlap": 11
+      }
+    }
+  },
+  "downleft": {
+    "total": 8760,
+    "covered": 1619,
+    "hits": {
+      "dagger": 54,
+      "axe": 153,
+      "bow": 272,
+      "spear": 88,
+      "hammer": 210,
+      "staff": 198,
+      "wand": 102,
+      "crossbow": 280,
+      "flail": 114,
+      "mace": 148
+    },
+    "worst": {
+      "dagger": {
+        "id": "weapon_dagger_copper",
+        "action": "draw",
+        "dir": "downleft",
+        "frame": 7,
+        "overlap": 5
+      },
+      "axe": {
+        "id": "weapon_axe_iron",
+        "action": "heavy",
+        "dir": "downleft",
+        "frame": 6,
+        "overlap": 11
+      },
+      "bow": {
+        "id": "weapon_bow_wood",
+        "action": "draw",
+        "dir": "downleft",
+        "frame": 8,
+        "overlap": 8
+      },
+      "spear": {
+        "id": "weapon_spear_iron",
+        "action": "draw",
+        "dir": "downleft",
+        "frame": 11,
+        "overlap": 11
+      },
+      "hammer": {
+        "id": "weapon_hammer_iron",
+        "action": "light",
+        "dir": "downleft",
+        "frame": 5,
+        "overlap": 12
+      },
+      "staff": {
+        "id": "weapon_staff_apprentice",
+        "action": "light",
+        "dir": "downleft",
+        "frame": 8,
+        "overlap": 12
+      },
+      "wand": {
+        "id": "weapon_wand_simple",
+        "action": "draw",
+        "dir": "downleft",
+        "frame": 9,
+        "overlap": 10
+      },
+      "crossbow": {
+        "id": "weapon_crossbow_wood",
+        "action": "leftstep",
+        "dir": "downleft",
+        "frame": 6,
+        "overlap": 5
+      },
+      "flail": {
+        "id": "weapon_flail_iron",
+        "action": "heavy",
+        "dir": "downleft",
+        "frame": 19,
+        "overlap": 12
+      },
+      "mace": {
+        "id": "weapon_mace_copper",
+        "action": "heavy",
+        "dir": "downleft",
+        "frame": 7,
+        "overlap": 12
+      }
+    }
+  },
+  "left": {
+    "total": 8760,
+    "covered": 2577,
+    "hits": {
+      "sword": 100,
+      "dagger": 258,
+      "axe": 177,
+      "bow": 408,
+      "spear": 271,
+      "hammer": 168,
+      "staff": 236,
+      "wand": 231,
+      "crossbow": 296,
+      "flail": 132,
+      "mace": 300
+    },
+    "worst": {
+      "sword": {
+        "id": "weapon_sword_iron",
+        "action": "walk",
+        "dir": "left",
+        "frame": 0,
+        "overlap": 2
+      },
+      "dagger": {
+        "id": "weapon_dagger_copper",
+        "action": "draw",
+        "dir": "left",
+        "frame": 13,
+        "overlap": 15
+      },
+      "axe": {
+        "id": "weapon_axe_iron",
+        "action": "draw",
+        "dir": "left",
+        "frame": 11,
+        "overlap": 18
+      },
+      "bow": {
+        "id": "weapon_bow_wood",
+        "action": "draw",
+        "dir": "left",
+        "frame": 12,
+        "overlap": 7
+      },
+      "spear": {
+        "id": "weapon_spear_iron",
+        "action": "draw",
+        "dir": "left",
+        "frame": 11,
+        "overlap": 16
+      },
+      "hammer": {
+        "id": "weapon_hammer_iron",
+        "action": "draw",
+        "dir": "left",
+        "frame": 11,
+        "overlap": 22
+      },
+      "staff": {
+        "id": "weapon_staff_apprentice",
+        "action": "light",
+        "dir": "left",
+        "frame": 8,
+        "overlap": 20
+      },
+      "wand": {
+        "id": "weapon_wand_simple",
+        "action": "light",
+        "dir": "left",
+        "frame": 2,
+        "overlap": 17
+      },
+      "crossbow": {
+        "id": "weapon_crossbow_wood",
+        "action": "draw",
+        "dir": "left",
+        "frame": 9,
+        "overlap": 10
+      },
+      "flail": {
+        "id": "weapon_flail_iron",
+        "action": "draw",
+        "dir": "left",
+        "frame": 13,
+        "overlap": 15
+      },
+      "mace": {
+        "id": "weapon_mace_copper",
+        "action": "heavy",
+        "dir": "left",
+        "frame": 4,
+        "overlap": 18
+      }
+    }
+  },
+  "upleft": {
+    "total": 8760,
+    "covered": 2272,
+    "hits": {
+      "sword": 380,
+      "great": 76,
+      "dagger": 3,
+      "axe": 225,
+      "bow": 24,
+      "spear": 300,
+      "hammer": 225,
+      "staff": 225,
+      "wand": 225,
+      "crossbow": 64,
+      "flail": 225,
+      "mace": 300
+    },
+    "worst": {
+      "sword": {
+        "id": "weapon_sword_mithril",
+        "action": "backstep",
+        "dir": "upleft",
+        "frame": 6,
+        "overlap": 11
+      },
+      "great": {
+        "id": "weapon_sword_blackstone",
+        "action": "backstep",
+        "dir": "upleft",
+        "frame": 3,
+        "overlap": 11
+      },
+      "dagger": {
+        "id": "weapon_dagger_copper",
+        "action": "heavy",
+        "dir": "upleft",
+        "frame": 14,
+        "overlap": 1
+      },
+      "axe": {
+        "id": "weapon_axe_iron",
+        "action": "backstep",
+        "dir": "upleft",
+        "frame": 3,
+        "overlap": 8
+      },
+      "bow": {
+        "id": "weapon_bow_wood",
+        "action": "draw",
+        "dir": "upleft",
+        "frame": 6,
+        "overlap": 7
+      },
+      "spear": {
+        "id": "weapon_spear_wood",
+        "action": "backstep",
+        "dir": "upleft",
+        "frame": 3,
+        "overlap": 8
+      },
+      "hammer": {
+        "id": "weapon_hammer_iron",
+        "action": "backstep",
+        "dir": "upleft",
+        "frame": 3,
+        "overlap": 8
+      },
+      "staff": {
+        "id": "weapon_staff_apprentice",
+        "action": "backstep",
+        "dir": "upleft",
+        "frame": 3,
+        "overlap": 8
+      },
+      "wand": {
+        "id": "weapon_wand_simple",
+        "action": "backstep",
+        "dir": "upleft",
+        "frame": 3,
+        "overlap": 8
+      },
+      "crossbow": {
+        "id": "weapon_crossbow_wood",
+        "action": "draw",
+        "dir": "upleft",
+        "frame": 6,
+        "overlap": 10
+      },
+      "flail": {
+        "id": "weapon_flail_iron",
+        "action": "backstep",
+        "dir": "upleft",
+        "frame": 3,
+        "overlap": 8
+      },
+      "mace": {
+        "id": "weapon_mace_copper",
+        "action": "backstep",
+        "dir": "upleft",
+        "frame": 3,
+        "overlap": 8
+      }
+    }
+  },
+  "up": {
+    "total": 8760,
+    "covered": 2526,
+    "hits": {
+      "sword": 380,
+      "great": 76,
+      "axe": 249,
+      "bow": 64,
+      "spear": 344,
+      "hammer": 249,
+      "staff": 258,
+      "wand": 249,
+      "crossbow": 64,
+      "flail": 249,
+      "mace": 344
+    },
+    "worst": {
+      "sword": {
+        "id": "weapon_sword_iron",
+        "action": "rightstep",
+        "dir": "up",
+        "frame": 4,
+        "overlap": 6
+      },
+      "great": {
+        "id": "weapon_sword_blackstone",
+        "action": "rightstep",
+        "dir": "up",
+        "frame": 4,
+        "overlap": 6
+      },
+      "axe": {
+        "id": "weapon_axe_iron",
+        "action": "rightstep",
+        "dir": "up",
+        "frame": 4,
+        "overlap": 6
+      },
+      "bow": {
+        "id": "weapon_bow_wood",
+        "action": "draw",
+        "dir": "up",
+        "frame": 6,
+        "overlap": 8
+      },
+      "spear": {
+        "id": "weapon_spear_wood",
+        "action": "rightstep",
+        "dir": "up",
+        "frame": 4,
+        "overlap": 6
+      },
+      "hammer": {
+        "id": "weapon_hammer_iron",
+        "action": "rightstep",
+        "dir": "up",
+        "frame": 4,
+        "overlap": 6
+      },
+      "staff": {
+        "id": "weapon_staff_apprentice",
+        "action": "rightstep",
+        "dir": "up",
+        "frame": 4,
+        "overlap": 6
+      },
+      "wand": {
+        "id": "weapon_wand_simple",
+        "action": "rightstep",
+        "dir": "up",
+        "frame": 4,
+        "overlap": 6
+      },
+      "crossbow": {
+        "id": "weapon_crossbow_wood",
+        "action": "draw",
+        "dir": "up",
+        "frame": 7,
+        "overlap": 12
+      },
+      "flail": {
+        "id": "weapon_flail_iron",
+        "action": "rightstep",
+        "dir": "up",
+        "frame": 4,
+        "overlap": 6
+      },
+      "mace": {
+        "id": "weapon_mace_copper",
+        "action": "rightstep",
+        "dir": "up",
+        "frame": 4,
+        "overlap": 6
+      }
+    }
+  },
+  "upright": {
+    "total": 8760,
+    "covered": 2562,
+    "hits": {
+      "sword": 380,
+      "great": 76,
+      "axe": 258,
+      "bow": 64,
+      "spear": 344,
+      "hammer": 258,
+      "staff": 258,
+      "wand": 258,
+      "crossbow": 64,
+      "flail": 258,
+      "mace": 344
+    },
+    "worst": {
+      "sword": {
+        "id": "weapon_sword_mithril",
+        "action": "dodge",
+        "dir": "upright",
+        "frame": 2,
+        "overlap": 7
+      },
+      "great": {
+        "id": "weapon_sword_blackstone",
+        "action": "dodge",
+        "dir": "upright",
+        "frame": 2,
+        "overlap": 7
+      },
+      "axe": {
+        "id": "weapon_axe_iron",
+        "action": "dodge",
+        "dir": "upright",
+        "frame": 1,
+        "overlap": 6
+      },
+      "bow": {
+        "id": "weapon_bow_wood",
+        "action": "draw",
+        "dir": "upright",
+        "frame": 0,
+        "overlap": 10
+      },
+      "spear": {
+        "id": "weapon_spear_wood",
+        "action": "dodge",
+        "dir": "upright",
+        "frame": 1,
+        "overlap": 6
+      },
+      "hammer": {
+        "id": "weapon_hammer_iron",
+        "action": "dodge",
+        "dir": "upright",
+        "frame": 1,
+        "overlap": 6
+      },
+      "staff": {
+        "id": "weapon_staff_apprentice",
+        "action": "dodge",
+        "dir": "upright",
+        "frame": 1,
+        "overlap": 6
+      },
+      "wand": {
+        "id": "weapon_wand_simple",
+        "action": "dodge",
+        "dir": "upright",
+        "frame": 1,
+        "overlap": 6
+      },
+      "crossbow": {
+        "id": "weapon_crossbow_wood",
+        "action": "draw",
+        "dir": "upright",
+        "frame": 6,
+        "overlap": 15
+      },
+      "flail": {
+        "id": "weapon_flail_iron",
+        "action": "dodge",
+        "dir": "upright",
+        "frame": 1,
+        "overlap": 6
+      },
+      "mace": {
+        "id": "weapon_mace_copper",
+        "action": "dodge",
+        "dir": "upright",
+        "frame": 1,
+        "overlap": 6
+      }
+    }
+  }
+}

@@ -1,0 +1,826 @@
+[
+  {
+    "mode": "repetir",
+    "initial": 139,
+    "beforeResponse": 139,
+    "final": 137,
+    "enemy": 68,
+    "pending": "mirrorRiposte",
+    "rows": [
+      {
+        "cmd": "light",
+        "msg": "Veilkin Blademaster · −31 PV",
+        "enemyLoss": 31,
+        "hp": 139,
+        "hpAfter": 139,
+        "enemy": 99,
+        "pattern": "weapon_dagger_copper:light",
+        "count": 1
+      },
+      {
+        "cmd": "light",
+        "msg": "Veilkin Blademaster · −31 PV",
+        "enemyLoss": 31,
+        "hp": 139,
+        "hpAfter": 139,
+        "enemy": 68,
+        "pattern": "weapon_dagger_copper:light",
+        "count": 2
+      },
+      {
+        "cmd": "light",
+        "msg": "",
+        "enemyLoss": 0,
+        "hp": 139,
+        "hpAfter": 139,
+        "enemy": 68,
+        "pattern": "weapon_dagger_copper:light",
+        "count": 0,
+        "pending": "mirrorRiposte"
+      }
+    ],
+    "events": [
+      {
+        "art": "mirrorRiposte",
+        "kind": "deflect",
+        "target": "159-92-e14"
+      },
+      {
+        "art": "mirrorRiposte",
+        "kind": "windup",
+        "target": "player"
+      },
+      {
+        "art": "mirrorRiposte",
+        "kind": "release",
+        "target": "mirrorRiposte"
+      },
+      {
+        "art": "mirrorRiposte",
+        "kind": "impact",
+        "amount": 1,
+        "target": "player"
+      },
+      {
+        "art": "mirrorRiposte",
+        "kind": "hit",
+        "target": "player"
+      }
+    ],
+    "reflectRemaining": -76774.60780006241
+  },
+  {
+    "mode": "variar",
+    "initial": 139,
+    "beforeResponse": 138,
+    "final": 138,
+    "enemy": 0,
+    "rows": [
+      {
+        "cmd": "light",
+        "msg": "Veilkin Blademaster · −31 PV",
+        "enemyLoss": 31,
+        "hp": 139,
+        "hpAfter": 139,
+        "enemy": 99,
+        "pattern": "weapon_dagger_copper:light",
+        "count": 1
+      },
+      {
+        "cmd": "heavy",
+        "msg": "Veilkin Blademaster · −55 PV",
+        "enemyLoss": 55,
+        "hp": 139,
+        "hpAfter": 139,
+        "enemy": 44,
+        "pattern": "weapon_dagger_copper:heavy",
+        "count": 1
+      },
+      {
+        "cmd": "light",
+        "msg": "Veilkin Blademaster derrotado · +600 XP",
+        "enemyLoss": 44,
+        "hp": 138,
+        "hpAfter": 138,
+        "enemy": 0,
+        "pattern": "weapon_dagger_copper:light",
+        "count": 1
+      }
+    ],
+    "events": [],
+    "reflectRemaining": -76774.88280006235
+  },
+  {
+    "mode": "guarda",
+    "initial": 139,
+    "beforeResponse": 139,
+    "final": 138,
+    "enemy": 68,
+    "pending": "mirrorRiposte",
+    "rows": [
+      {
+        "cmd": "light",
+        "msg": "Veilkin Blademaster · −31 PV",
+        "enemyLoss": 31,
+        "hp": 139,
+        "hpAfter": 139,
+        "enemy": 99,
+        "pattern": "weapon_dagger_copper:light",
+        "count": 1
+      },
+      {
+        "cmd": "light",
+        "msg": "Veilkin Blademaster · −31 PV",
+        "enemyLoss": 31,
+        "hp": 139,
+        "hpAfter": 139,
+        "enemy": 68,
+        "pattern": "weapon_dagger_copper:light",
+        "count": 2
+      },
+      {
+        "cmd": "light",
+        "msg": "",
+        "enemyLoss": 0,
+        "hp": 139,
+        "hpAfter": 139,
+        "enemy": 68,
+        "pattern": "weapon_dagger_copper:light",
+        "count": 0,
+        "pending": "mirrorRiposte"
+      },
+      {
+        "cmd": "block",
+        "msg": "Guarda erguida.",
+        "enemyLoss": 0,
+        "hp": 139,
+        "hpAfter": 139,
+        "enemy": 68,
+        "pattern": "weapon_dagger_copper:light",
+        "count": 0,
+        "pending": "mirrorRiposte"
+      }
+    ],
+    "events": [
+      {
+        "art": "mirrorRiposte",
+        "kind": "deflect",
+        "target": "159-92-e14"
+      },
+      {
+        "art": "mirrorRiposte",
+        "kind": "windup",
+        "target": "player"
+      },
+      {
+        "art": "mirrorRiposte",
+        "kind": "release",
+        "target": "mirrorRiposte"
+      },
+      {
+        "art": "mirrorRiposte",
+        "kind": "deflect",
+        "amount": 0,
+        "target": "player"
+      }
+    ],
+    "reflectRemaining": -76774.70780006239
+  },
+  {
+    "mode": "esquiva",
+    "initial": 139,
+    "beforeResponse": 139,
+    "final": 139,
+    "enemy": 68,
+    "pending": "mirrorRiposte",
+    "rows": [
+      {
+        "cmd": "light",
+        "msg": "Veilkin Blademaster · −31 PV",
+        "enemyLoss": 31,
+        "hp": 139,
+        "hpAfter": 139,
+        "enemy": 99,
+        "pattern": "weapon_dagger_copper:light",
+        "count": 1
+      },
+      {
+        "cmd": "light",
+        "msg": "Veilkin Blademaster · −31 PV",
+        "enemyLoss": 31,
+        "hp": 139,
+        "hpAfter": 139,
+        "enemy": 68,
+        "pattern": "weapon_dagger_copper:light",
+        "count": 2
+      },
+      {
+        "cmd": "light",
+        "msg": "",
+        "enemyLoss": 0,
+        "hp": 139,
+        "hpAfter": 139,
+        "enemy": 68,
+        "pattern": "weapon_dagger_copper:light",
+        "count": 0,
+        "pending": "mirrorRiposte"
+      },
+      {
+        "cmd": "dodge",
+        "msg": "Esquiva.",
+        "enemyLoss": 0,
+        "hp": 139,
+        "hpAfter": 139,
+        "enemy": 68,
+        "pattern": "weapon_dagger_copper:light",
+        "count": 0,
+        "pending": "mirrorRiposte"
+      }
+    ],
+    "events": [
+      {
+        "art": "mirrorRiposte",
+        "kind": "deflect",
+        "target": "159-92-e14"
+      },
+      {
+        "art": "mirrorRiposte",
+        "kind": "windup",
+        "target": "player"
+      },
+      {
+        "art": "mirrorRiposte",
+        "kind": "release",
+        "target": "mirrorRiposte"
+      }
+    ],
+    "reflectRemaining": -76774.60780006241
+  },
+  {
+    "mode": "flecha",
+    "initial": 139,
+    "beforeResponse": 139,
+    "final": 119,
+    "enemy": 130,
+    "pending": "mirrorReturn",
+    "rows": [
+      {
+        "cmd": "light",
+        "msg": "",
+        "enemyLoss": 0,
+        "hp": 139,
+        "hpAfter": 139,
+        "enemy": 130,
+        "pattern": "weapon_bow_basic:light",
+        "count": 0,
+        "pending": "mirrorReturn"
+      }
+    ],
+    "events": [
+      {
+        "art": "mirrorReturn",
+        "kind": "deflect",
+        "target": "159-92-e14"
+      },
+      {
+        "art": "mirrorReturn",
+        "kind": "windup",
+        "target": "player"
+      },
+      {
+        "art": "mirrorReturn",
+        "kind": "release",
+        "target": "mirrorReturn"
+      },
+      {
+        "art": "mirrorReturn",
+        "kind": "impact",
+        "amount": 20,
+        "target": "player"
+      }
+    ],
+    "reflectRemaining": 8.300000000162981
+  },
+  {
+    "mode": "flecha-guarda",
+    "initial": 139,
+    "beforeResponse": 139,
+    "final": 132,
+    "enemy": 130,
+    "pending": "mirrorReturn",
+    "rows": [
+      {
+        "cmd": "light",
+        "msg": "",
+        "enemyLoss": 0,
+        "hp": 139,
+        "hpAfter": 139,
+        "enemy": 130,
+        "pattern": "weapon_bow_basic:light",
+        "count": 0,
+        "pending": "mirrorReturn"
+      },
+      {
+        "cmd": "block",
+        "msg": "Guarda erguida.",
+        "enemyLoss": 0,
+        "hp": 139,
+        "hpAfter": 139,
+        "enemy": 130,
+        "pattern": "weapon_bow_basic:light",
+        "count": 0,
+        "pending": "mirrorReturn"
+      }
+    ],
+    "events": [
+      {
+        "art": "mirrorReturn",
+        "kind": "deflect",
+        "target": "159-92-e14"
+      },
+      {
+        "art": "mirrorReturn",
+        "kind": "windup",
+        "target": "player"
+      },
+      {
+        "art": "mirrorReturn",
+        "kind": "release",
+        "target": "mirrorReturn"
+      },
+      {
+        "art": "mirrorReturn",
+        "kind": "impact",
+        "amount": 6,
+        "target": "player"
+      }
+    ],
+    "reflectRemaining": 8.200000000186265
+  },
+  {
+    "mode": "flecha-esquiva",
+    "initial": 139,
+    "beforeResponse": 139,
+    "final": 139,
+    "enemy": 130,
+    "pending": "mirrorReturn",
+    "rows": [
+      {
+        "cmd": "light",
+        "msg": "",
+        "enemyLoss": 0,
+        "hp": 139,
+        "hpAfter": 139,
+        "enemy": 130,
+        "pattern": "weapon_bow_basic:light",
+        "count": 0,
+        "pending": "mirrorReturn"
+      },
+      {
+        "cmd": "dodge",
+        "msg": "Esquiva.",
+        "enemyLoss": 0,
+        "hp": 139,
+        "hpAfter": 139,
+        "enemy": 130,
+        "pattern": "weapon_bow_basic:light",
+        "count": 0,
+        "pending": "mirrorReturn"
+      }
+    ],
+    "events": [
+      {
+        "art": "mirrorReturn",
+        "kind": "deflect",
+        "target": "159-92-e14"
+      },
+      {
+        "art": "mirrorReturn",
+        "kind": "windup",
+        "target": "player"
+      },
+      {
+        "art": "mirrorReturn",
+        "kind": "release",
+        "target": "mirrorReturn"
+      }
+    ],
+    "reflectRemaining": 8.300000000162981
+  },
+  {
+    "mode": "flecha-recarga",
+    "initial": 139,
+    "beforeResponse": 139,
+    "final": 119,
+    "enemy": 88,
+    "pending": "mirrorReturn",
+    "rows": [
+      {
+        "cmd": "light",
+        "msg": "",
+        "enemyLoss": 0,
+        "hp": 139,
+        "hpAfter": 139,
+        "enemy": 130,
+        "pattern": "weapon_bow_basic:light",
+        "count": 0,
+        "pending": "mirrorReturn"
+      },
+      {
+        "cmd": "light",
+        "msg": "Veilkin Blademaster · −42 PV",
+        "enemyLoss": 42,
+        "hp": 119,
+        "hpAfter": 119,
+        "enemy": 88,
+        "pattern": "weapon_bow_basic:light",
+        "count": 0
+      }
+    ],
+    "events": [
+      {
+        "art": "mirrorReturn",
+        "kind": "deflect",
+        "target": "159-92-e14"
+      },
+      {
+        "art": "mirrorReturn",
+        "kind": "windup",
+        "target": "player"
+      },
+      {
+        "art": "mirrorReturn",
+        "kind": "release",
+        "target": "mirrorReturn"
+      },
+      {
+        "art": "mirrorReturn",
+        "kind": "impact",
+        "amount": 20,
+        "target": "player"
+      }
+    ],
+    "reflectRemaining": 8.300000000162981
+  },
+  {
+    "mode": "flecha-9s",
+    "initial": 139,
+    "beforeResponse": 139,
+    "final": 103,
+    "enemy": 130,
+    "pending": "mirrorReturn",
+    "rows": [
+      {
+        "cmd": "light",
+        "msg": "",
+        "enemyLoss": 0,
+        "hp": 139,
+        "hpAfter": 139,
+        "enemy": 130,
+        "pattern": "weapon_bow_basic:light",
+        "count": 0,
+        "pending": "mirrorReturn"
+      },
+      {
+        "cmd": "light",
+        "msg": "",
+        "enemyLoss": 0,
+        "hp": 103,
+        "hpAfter": 103,
+        "enemy": 130,
+        "pattern": "weapon_bow_basic:light",
+        "count": 0,
+        "pending": "mirrorReturn"
+      }
+    ],
+    "events": [
+      {
+        "art": "mirrorReturn",
+        "kind": "deflect",
+        "target": "159-92-e14"
+      },
+      {
+        "art": "mirrorReturn",
+        "kind": "windup",
+        "target": "player"
+      },
+      {
+        "art": "mirrorReturn",
+        "kind": "release",
+        "target": "mirrorReturn"
+      },
+      {
+        "art": "mirrorReturn",
+        "kind": "impact",
+        "amount": 20,
+        "target": "player"
+      },
+      {
+        "art": "mirrorReturn",
+        "kind": "deflect",
+        "target": "159-92-e14"
+      },
+      {
+        "art": "mirrorReturn",
+        "kind": "windup",
+        "target": "player"
+      }
+    ],
+    "reflectRemaining": 9
+  },
+  {
+    "mode": "area",
+    "initial": 139,
+    "beforeResponse": 137,
+    "final": 136,
+    "enemy": 15,
+    "rows": [
+      {
+        "cmd": "light",
+        "msg": "Veilkin Blademaster · −31 PV",
+        "enemyLoss": 31,
+        "hp": 139,
+        "hpAfter": 139,
+        "enemy": 99,
+        "pattern": "weapon_dagger_copper:light",
+        "count": 1
+      },
+      {
+        "cmd": "light",
+        "msg": "Veilkin Blademaster · −31 PV",
+        "enemyLoss": 31,
+        "hp": 139,
+        "hpAfter": 139,
+        "enemy": 68,
+        "pattern": "weapon_dagger_copper:light",
+        "count": 2
+      },
+      {
+        "cmd": "magic",
+        "msg": "Nova de Gelo · conjurando",
+        "enemyLoss": 0,
+        "hp": 138,
+        "hpAfter": 138,
+        "enemy": 68,
+        "pattern": "weapon_dagger_copper:light",
+        "count": 2
+      }
+    ],
+    "events": [],
+    "reflectRemaining": -76776.30780006202
+  },
+  {
+    "mode": "sem-contato",
+    "initial": 139,
+    "beforeResponse": 139,
+    "final": 138,
+    "enemy": 68,
+    "rows": [
+      {
+        "cmd": "light",
+        "msg": "Veilkin Blademaster · −31 PV",
+        "enemyLoss": 31,
+        "hp": 139,
+        "hpAfter": 139,
+        "enemy": 99,
+        "pattern": "weapon_dagger_copper:light",
+        "count": 1
+      },
+      {
+        "cmd": "light",
+        "msg": "Veilkin Blademaster · −31 PV",
+        "enemyLoss": 31,
+        "hp": 139,
+        "hpAfter": 139,
+        "enemy": 68,
+        "pattern": "weapon_dagger_copper:light",
+        "count": 2
+      },
+      {
+        "cmd": "light",
+        "msg": "Golpe no ar.",
+        "enemyLoss": 0,
+        "hp": 139,
+        "hpAfter": 139,
+        "enemy": 68,
+        "pattern": "weapon_dagger_copper:light",
+        "count": 2
+      }
+    ],
+    "events": [],
+    "reflectRemaining": -76774.60780006241
+  },
+  {
+    "mode": "flurry",
+    "initial": 139,
+    "final": 133,
+    "events": [
+      {
+        "time": 0.024999999994179234,
+        "kind": "windup",
+        "target": "player"
+      },
+      {
+        "time": 0.6499999998486601,
+        "kind": "release",
+        "target": "action_veilkin_blademaster_special"
+      },
+      {
+        "time": 0.6499999998486601,
+        "kind": "impact",
+        "amount": 1,
+        "target": "player"
+      },
+      {
+        "time": 0.6499999998486601,
+        "kind": "hit",
+        "target": "player"
+      },
+      {
+        "time": 0.9749999997729901,
+        "kind": "release",
+        "target": "action_veilkin_blademaster_special"
+      },
+      {
+        "time": 0.9749999997729901,
+        "kind": "impact",
+        "amount": 1,
+        "target": "player"
+      },
+      {
+        "time": 0.9749999997729901,
+        "kind": "hit",
+        "target": "player"
+      },
+      {
+        "time": 1.2999999996973202,
+        "kind": "release",
+        "target": "action_veilkin_blademaster_special"
+      },
+      {
+        "time": 1.2999999996973202,
+        "kind": "impact",
+        "amount": 1,
+        "target": "player"
+      },
+      {
+        "time": 1.2999999996973202,
+        "kind": "hit",
+        "target": "player"
+      },
+      {
+        "time": 1.6249999996216502,
+        "kind": "release",
+        "target": "action_veilkin_blademaster_special"
+      },
+      {
+        "time": 1.6249999996216502,
+        "kind": "impact",
+        "amount": 1,
+        "target": "player"
+      },
+      {
+        "time": 1.6249999996216502,
+        "kind": "hit",
+        "target": "player"
+      }
+    ],
+    "rows": []
+  },
+  {
+    "mode": "flurry-guarda",
+    "initial": 139,
+    "final": 134,
+    "events": [
+      {
+        "time": 0.024999999994179234,
+        "kind": "windup",
+        "target": "player"
+      },
+      {
+        "time": 0.6499999998486601,
+        "kind": "release",
+        "target": "action_veilkin_blademaster_special"
+      },
+      {
+        "time": 0.6499999998486601,
+        "kind": "impact",
+        "amount": 1,
+        "target": "player"
+      },
+      {
+        "time": 0.6499999998486601,
+        "kind": "hit",
+        "target": "player"
+      },
+      {
+        "time": 0.9749999997729901,
+        "kind": "release",
+        "target": "action_veilkin_blademaster_special"
+      },
+      {
+        "time": 0.9749999997729901,
+        "kind": "deflect",
+        "amount": 0,
+        "target": "player"
+      },
+      {
+        "time": 1.2999999996973202,
+        "kind": "release",
+        "target": "action_veilkin_blademaster_special"
+      },
+      {
+        "time": 1.2999999996973202,
+        "kind": "impact",
+        "amount": 1,
+        "target": "player"
+      },
+      {
+        "time": 1.2999999996973202,
+        "kind": "hit",
+        "target": "player"
+      },
+      {
+        "time": 1.6249999996216502,
+        "kind": "release",
+        "target": "action_veilkin_blademaster_special"
+      },
+      {
+        "time": 1.6249999996216502,
+        "kind": "impact",
+        "amount": 1,
+        "target": "player"
+      },
+      {
+        "time": 1.6249999996216502,
+        "kind": "hit",
+        "target": "player"
+      }
+    ],
+    "rows": [
+      {
+        "cmd": "block",
+        "msg": "Guarda erguida.",
+        "enemyLoss": 0,
+        "hp": 137,
+        "hpAfter": 137,
+        "enemy": 130,
+        "pending": "action_veilkin_blademaster_special"
+      }
+    ]
+  },
+  {
+    "mode": "flurry-sair",
+    "initial": 139,
+    "final": 137,
+    "events": [
+      {
+        "time": 0.024999999994179234,
+        "kind": "windup",
+        "target": "player"
+      },
+      {
+        "time": 0.6499999998486601,
+        "kind": "release",
+        "target": "action_veilkin_blademaster_special"
+      },
+      {
+        "time": 0.6499999998486601,
+        "kind": "impact",
+        "amount": 1,
+        "target": "player"
+      },
+      {
+        "time": 0.6499999998486601,
+        "kind": "hit",
+        "target": "player"
+      },
+      {
+        "time": 0.9749999997729901,
+        "kind": "release",
+        "target": "action_veilkin_blademaster_special"
+      },
+      {
+        "time": 1.2999999996973202,
+        "kind": "release",
+        "target": "action_veilkin_blademaster_special"
+      },
+      {
+        "time": 1.6249999996216502,
+        "kind": "release",
+        "target": "action_veilkin_blademaster_special"
+      }
+    ],
+    "rows": [
+      {
+        "cmd": "dodge",
+        "msg": "Esquiva.",
+        "enemyLoss": 0,
+        "hp": 138,
+        "hpAfter": 138,
+        "enemy": 130,
+        "pending": "action_veilkin_blademaster_special"
+      }
+    ]
+  }
+]

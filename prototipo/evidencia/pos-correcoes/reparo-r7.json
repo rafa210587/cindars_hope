@@ -1,0 +1,161 @@
+{
+  "source": "prototipo/evidencia/pos-correcoes/campanha-45-r6/partida-final.json",
+  "setup": "Cópia integral do fim da R6, navegação pela interface.",
+  "rows": [
+    {
+      "action": "Chegada",
+      "scene": "cave",
+      "day": 299,
+      "hour": 10.833333333333327,
+      "gold": 141,
+      "hand": "weapon_sword_steel",
+      "condition": 2,
+      "max": 100,
+      "origin": "item_weapon_sword_mithril",
+      "bag": 0
+    },
+    {
+      "action": "Prévia da troca de aço para mithril",
+      "scene": "cave",
+      "day": 299,
+      "hour": 10.833333333333327,
+      "gold": 141,
+      "hand": "weapon_sword_steel",
+      "condition": 2,
+      "max": 100,
+      "origin": "item_weapon_sword_mithril",
+      "bag": 0,
+      "comparison": "Principal · Espada de aço → Espada de mithril\n\nAtributo\tAtual\tApós troca\nDano leve bruto\t51\t52\nDano pesado bruto\t89\t91\nVigor por golpe leve\t8\t7\nIntegridade da arma\t94\t2\nPrincipal · Espada de mithril",
+      "listed": [
+        "Principal · Espada de mithril",
+        "Principal · Espada de mithril",
+        "Secundária · Espada de mithril",
+        "Reparar Espada de mithril"
+      ]
+    },
+    {
+      "action": "Mithril empunhado após recarga",
+      "scene": "cave",
+      "day": 299,
+      "hour": 10.833333333333327,
+      "gold": 141,
+      "hand": "weapon_sword_mithril",
+      "condition": 2,
+      "max": 100,
+      "origin": "item_weapon_sword_mithril",
+      "bag": 0
+    },
+    {
+      "action": "A espada empunhada fica fora dos itens vendáveis",
+      "scene": "town",
+      "day": 299,
+      "hour": 10.999999999999993,
+      "gold": 141,
+      "hand": "weapon_sword_mithril",
+      "condition": 2,
+      "max": 100,
+      "origin": "item_weapon_sword_mithril",
+      "bag": 0
+    },
+    {
+      "action": "Primeira cotação na banca",
+      "scene": "town",
+      "day": 299,
+      "hour": 10.999999999999993,
+      "gold": 141,
+      "hand": "weapon_sword_mithril",
+      "condition": 2,
+      "max": 100,
+      "origin": "item_weapon_sword_mithril",
+      "bag": 0,
+      "option": "Reparar Espada de mithril · Custa 157 moedas · faltam 16."
+    },
+    {
+      "action": "Cotação dos ingredientes da próxima liga",
+      "scene": "town",
+      "day": 299,
+      "hour": 10.999999999999993,
+      "gold": 141,
+      "hand": "weapon_sword_mithril",
+      "condition": 2,
+      "max": 100,
+      "origin": "item_weapon_sword_mithril",
+      "bag": 0,
+      "available": 81,
+      "unit": 54,
+      "fiveUnits": 270
+    },
+    {
+      "action": "Prévia do reparo financiado pela venda de minério",
+      "scene": "town",
+      "day": 299,
+      "hour": 10.999999999999993,
+      "gold": 168,
+      "hand": "weapon_sword_mithril",
+      "condition": 2,
+      "max": 100,
+      "origin": "item_weapon_sword_mithril",
+      "bag": 0,
+      "comparison": "Ouro · 168 → 11\n\nAtributo\tAtual\tApós troca\nIntegridade da arma\t2\t100\nReparar Espada de mithril"
+    },
+    {
+      "action": "Reparo aplicado",
+      "scene": "town",
+      "day": 299,
+      "hour": 10.999999999999993,
+      "gold": 11,
+      "hand": "weapon_sword_mithril",
+      "condition": 100,
+      "max": 100,
+      "origin": "item_weapon_sword_mithril",
+      "bag": 0,
+      "quote": 157
+    },
+    {
+      "action": "Guardada no arsenal após trocar para o aço e reabrir",
+      "scene": "town",
+      "day": 299,
+      "hour": 10.999999999999993,
+      "gold": 11,
+      "hand": "weapon_sword_steel",
+      "condition": 100,
+      "max": 100,
+      "origin": "item_weapon_sword_mithril",
+      "bag": 0,
+      "comparison": "Principal · Espada de mithril → Espada de aço\n\nAtributo\tAtual\tApós troca\nDano leve bruto\t52\t51\nDano pesado bruto\t91\t89\nVigor por golpe leve\t7\t8\nIntegridade da arma\t100\t94\nPrincipal · Espada de aço"
+    },
+    {
+      "action": "A espada no arsenal também não aparece para venda",
+      "scene": "town",
+      "day": 299,
+      "hour": 10.999999999999993,
+      "gold": 11,
+      "hand": "weapon_sword_steel",
+      "condition": 100,
+      "max": 100,
+      "origin": "item_weapon_sword_mithril",
+      "bag": 0
+    },
+    {
+      "action": "Controle isolado da espada reparada transferida à mochila",
+      "scene": "town",
+      "day": 299,
+      "hour": 10.999999999999993,
+      "gold": 11,
+      "hand": "weapon_sword_steel",
+      "bag": 1,
+      "unit": 384,
+      "quantity": 1
+    },
+    {
+      "action": "Venda do controle confirmada após recarga",
+      "scene": "town",
+      "day": 299,
+      "hour": 10.999999999999993,
+      "gold": 395,
+      "hand": "weapon_sword_steel",
+      "bag": 0,
+      "unit": 384
+    }
+  ]
+}

@@ -1,0 +1,553 @@
+{
+  "variant": "comprar",
+  "hash": "c28303a0ea7f5d41a9b9e2c5dac6b60986433d17742ea52dcd92642ad8cbc2ad",
+  "steps": [
+    {
+      "action": "Retomada",
+      "state": {
+        "scene": "town",
+        "clock": 54940.52710002875,
+        "x": 0.278,
+        "y": 0.504,
+        "hp": 100,
+        "level": 64,
+        "gold": 35947,
+        "energy": 100,
+        "run": 94,
+        "floor": 1,
+        "dead": false,
+        "shop": "shop_general_store",
+        "ring": "item_acc_ring_alihana",
+        "free": 0,
+        "root": 0,
+        "speed": 1,
+        "sprouts": []
+      }
+    },
+    {
+      "action": "Venda para abrir um espaço",
+      "state": {
+        "scene": "town",
+        "clock": 54940.52710002875,
+        "x": 0.278,
+        "y": 0.504,
+        "hp": 100,
+        "level": 64,
+        "gold": 36019,
+        "energy": 100,
+        "run": 94,
+        "floor": 1,
+        "dead": false,
+        "shop": "shop_savra",
+        "ring": "item_acc_ring_alihana",
+        "free": 1,
+        "root": 0,
+        "speed": 1,
+        "sprouts": []
+      }
+    },
+    {
+      "action": "Compra com Savra",
+      "state": {
+        "scene": "town",
+        "clock": 54940.52710002875,
+        "x": 0.278,
+        "y": 0.504,
+        "hp": 100,
+        "level": 64,
+        "gold": 35569,
+        "energy": 100,
+        "run": 94,
+        "floor": 1,
+        "dead": false,
+        "shop": "shop_savra",
+        "ring": "item_acc_ring_alihana",
+        "free": 0,
+        "root": 0,
+        "speed": 1,
+        "sprouts": []
+      }
+    },
+    {
+      "action": "Equipado no segundo espaço",
+      "state": {
+        "scene": "town",
+        "clock": 54940.52710002875,
+        "x": 0.278,
+        "y": 0.504,
+        "hp": 100,
+        "level": 64,
+        "gold": 35569,
+        "energy": 100,
+        "run": 94,
+        "floor": 1,
+        "dead": false,
+        "shop": "shop_savra",
+        "ring": "item_acc_ring_alihana",
+        "ring2": "item_acc_ring_rootguard",
+        "free": 1,
+        "root": 0,
+        "speed": 1,
+        "sprouts": []
+      }
+    },
+    {
+      "action": "Chegada pela fazenda",
+      "state": {
+        "scene": "cave",
+        "clock": 54940.96750002884,
+        "x": 0.21354166666666666,
+        "y": 0.798828125,
+        "hp": 100,
+        "level": 64,
+        "gold": 35569,
+        "energy": 100,
+        "run": 94,
+        "floor": 1,
+        "dead": false,
+        "shop": "shop_savra",
+        "ring": "item_acc_ring_alihana",
+        "ring2": "item_acc_ring_rootguard",
+        "free": 1,
+        "root": 0,
+        "speed": 1,
+        "sprouts": [
+          {
+            "id": "94-1-e0",
+            "x": 0.203125,
+            "y": 0.3046875,
+            "hp": 22,
+            "dist": 1013,
+            "pending": "",
+            "uses": 0
+          },
+          {
+            "id": "94-1-e2",
+            "x": 0.22395833333333334,
+            "y": 0.3046875,
+            "hp": 22,
+            "dist": 1013,
+            "pending": "",
+            "uses": 0
+          },
+          {
+            "id": "94-1-e1",
+            "x": 0.203125,
+            "y": 0.2734375,
+            "hp": 22,
+            "dist": 1076,
+            "pending": "",
+            "uses": 0
+          },
+          {
+            "id": "94-1-e3",
+            "x": 0.22395833333333334,
+            "y": 0.2734375,
+            "hp": 22,
+            "dist": 1076,
+            "pending": "",
+            "uses": 0
+          }
+        ]
+      }
+    },
+    {
+      "action": "Aproximação",
+      "state": {
+        "scene": "cave",
+        "clock": 54940.96750002884,
+        "x": 0.21354166666666666,
+        "y": 0.798828125,
+        "hp": 100,
+        "level": 64,
+        "gold": 35569,
+        "energy": 100,
+        "run": 94,
+        "floor": 1,
+        "dead": false,
+        "shop": "shop_savra",
+        "ring": "item_acc_ring_alihana",
+        "ring2": "item_acc_ring_rootguard",
+        "free": 1,
+        "root": 0,
+        "speed": 1,
+        "sprouts": [
+          {
+            "id": "94-1-e0",
+            "x": 0.203125,
+            "y": 0.3046875,
+            "hp": 22,
+            "dist": 1013,
+            "pending": "",
+            "uses": 0
+          },
+          {
+            "id": "94-1-e2",
+            "x": 0.22395833333333334,
+            "y": 0.3046875,
+            "hp": 22,
+            "dist": 1013,
+            "pending": "",
+            "uses": 0
+          },
+          {
+            "id": "94-1-e1",
+            "x": 0.203125,
+            "y": 0.2734375,
+            "hp": 22,
+            "dist": 1076,
+            "pending": "",
+            "uses": 0
+          },
+          {
+            "id": "94-1-e3",
+            "x": 0.22395833333333334,
+            "y": 0.2734375,
+            "hp": 22,
+            "dist": 1076,
+            "pending": "",
+            "uses": 0
+          }
+        ]
+      }
+    },
+    {
+      "action": "Aproximação",
+      "state": {
+        "scene": "cave",
+        "clock": 54944.21090002894,
+        "x": 0.24991927287656668,
+        "y": 0.6264344485030343,
+        "hp": 99,
+        "level": 64,
+        "gold": 35569,
+        "energy": 100,
+        "run": 94,
+        "floor": 1,
+        "dead": false,
+        "shop": "shop_savra",
+        "ring": "item_acc_ring_alihana",
+        "ring2": "item_acc_ring_rootguard",
+        "free": 1,
+        "root": 0,
+        "speed": 1,
+        "sprouts": [
+          {
+            "id": "94-1-e2",
+            "x": 0.2100020806143058,
+            "y": 0.31251569158751796,
+            "hp": 22,
+            "dist": 654,
+            "pending": "",
+            "uses": 0
+          },
+          {
+            "id": "94-1-e0",
+            "x": 0.19071346408967288,
+            "y": 0.31740869409802114,
+            "hp": 22,
+            "dist": 659,
+            "pending": "",
+            "uses": 0
+          },
+          {
+            "id": "94-1-e3",
+            "x": 0.2124127347962014,
+            "y": 0.28785375172835226,
+            "hp": 22,
+            "dist": 703,
+            "pending": "",
+            "uses": 0
+          },
+          {
+            "id": "94-1-e1",
+            "x": 0.19493791454871917,
+            "y": 0.29165077211715473,
+            "hp": 22,
+            "dist": 706,
+            "pending": "",
+            "uses": 0
+          }
+        ]
+      }
+    },
+    {
+      "action": "Aproximação",
+      "state": {
+        "scene": "cave",
+        "clock": 54947.50960002877,
+        "x": 0.24999999999999997,
+        "y": 0.43344342812363185,
+        "hp": 96,
+        "level": 64,
+        "gold": 35569,
+        "energy": 100,
+        "run": 94,
+        "floor": 1,
+        "dead": false,
+        "shop": "shop_savra",
+        "ring": "item_acc_ring_alihana",
+        "ring2": "item_acc_ring_rootguard",
+        "free": 1,
+        "root": 0,
+        "speed": 1,
+        "sprouts": [
+          {
+            "id": "94-1-e2",
+            "x": 0.1971025468168152,
+            "y": 0.3247399536253391,
+            "hp": 22,
+            "dist": 276,
+            "pending": "",
+            "uses": 0
+          },
+          {
+            "id": "94-1-e0",
+            "x": 0.18432031941881402,
+            "y": 0.32396134276635047,
+            "hp": 22,
+            "dist": 302,
+            "pending": "",
+            "uses": 0
+          },
+          {
+            "id": "94-1-e3",
+            "x": 0.1965888521847986,
+            "y": 0.30495319242002894,
+            "hp": 22,
+            "dist": 310,
+            "pending": "",
+            "uses": 0
+          },
+          {
+            "id": "94-1-e1",
+            "x": 0.18398465194924463,
+            "y": 0.30399284223595197,
+            "hp": 22,
+            "dist": 334,
+            "pending": "",
+            "uses": 0
+          }
+        ]
+      }
+    },
+    {
+      "action": "Aproximação",
+      "state": {
+        "scene": "cave",
+        "clock": 54950.66860002877,
+        "x": 0.22156444227430552,
+        "y": 0.3333333333333333,
+        "hp": 91,
+        "level": 64,
+        "gold": 35569,
+        "energy": 96.51639999961853,
+        "run": 94,
+        "floor": 1,
+        "dead": false,
+        "shop": "shop_savra",
+        "ring": "item_acc_ring_alihana",
+        "ring2": "item_acc_ring_rootguard",
+        "free": 0,
+        "root": 0,
+        "speed": 1,
+        "sprouts": [
+          {
+            "id": "94-1-e0",
+            "x": 0.20839384747461465,
+            "y": 0.32371691766468524,
+            "hp": 22,
+            "dist": 45,
+            "pending": "action_blackroot_sprout_melee",
+            "uses": 0
+          },
+          {
+            "id": "94-1-e3",
+            "x": 0.2219355141412813,
+            "y": 0.30340441766468523,
+            "hp": 22,
+            "dist": 61,
+            "pending": "",
+            "uses": 0
+          },
+          {
+            "id": "94-1-e1",
+            "x": 0.20839384747461467,
+            "y": 0.3034044176646852,
+            "hp": 22,
+            "dist": 73,
+            "pending": "",
+            "uses": 0
+          }
+        ]
+      }
+    },
+    {
+      "action": "Após agarrão",
+      "state": {
+        "scene": "cave",
+        "clock": 54954.56000002886,
+        "x": 0.22156444227430552,
+        "y": 0.3333333333333333,
+        "hp": 79,
+        "level": 64,
+        "gold": 35569,
+        "energy": 100,
+        "run": 94,
+        "floor": 1,
+        "dead": false,
+        "shop": "shop_savra",
+        "ring": "item_acc_ring_alihana",
+        "ring2": "item_acc_ring_rootguard",
+        "free": 0,
+        "root": 0,
+        "speed": 1,
+        "sprouts": [
+          {
+            "id": "94-1-e0",
+            "x": 0.21221136115207875,
+            "y": 0.326504247994224,
+            "hp": 22,
+            "dist": 32,
+            "pending": "",
+            "uses": 2
+          },
+          {
+            "id": "94-1-e3",
+            "x": 0.22523373367879632,
+            "y": 0.3058125890891029,
+            "hp": 22,
+            "dist": 57,
+            "pending": "",
+            "uses": 0
+          },
+          {
+            "id": "94-1-e1",
+            "x": 0.21169206701212961,
+            "y": 0.30581258908910286,
+            "hp": 22,
+            "dist": 64,
+            "pending": "",
+            "uses": 0
+          }
+        ]
+      }
+    },
+    {
+      "action": "Final",
+      "state": {
+        "scene": "cave",
+        "clock": 54955.01090002896,
+        "x": 0.22156444227430552,
+        "y": 0.3333333333333333,
+        "hp": 76,
+        "level": 64,
+        "gold": 35569,
+        "energy": 100,
+        "run": 94,
+        "floor": 1,
+        "dead": false,
+        "shop": "shop_savra",
+        "ring": "item_acc_ring_alihana",
+        "ring2": "item_acc_ring_rootguard",
+        "free": 0,
+        "root": 0,
+        "speed": 1,
+        "sprouts": [
+          {
+            "id": "94-1-e0",
+            "x": 0.21221136115207875,
+            "y": 0.326504247994224,
+            "hp": 22,
+            "dist": 32,
+            "pending": "action_blackroot_sprout_melee",
+            "uses": 2
+          },
+          {
+            "id": "94-1-e3",
+            "x": 0.22523373367879632,
+            "y": 0.3058125890891029,
+            "hp": 22,
+            "dist": 57,
+            "pending": "",
+            "uses": 0
+          },
+          {
+            "id": "94-1-e1",
+            "x": 0.21169206701212961,
+            "y": 0.30581258908910286,
+            "hp": 22,
+            "dist": 64,
+            "pending": "",
+            "uses": 0
+          }
+        ]
+      }
+    }
+  ],
+  "errors": [],
+  "sale": {
+    "id": "item_material_star_iron",
+    "n": 1
+  },
+  "offer": "Anel guardião das raízes\nQuantidade ×1 · Estoque 1\nComparar no espaço\nAnel 1 · Anel de Alihana\nAnel 2 · Livre\n\nEm uso · Anel de Alihana\n\nAtributo\tAtual\tSe equipar\tΔ\nChance de saque adicional\t10%\t0%\t−10%\nImunidade a raízes\t0%\t100%\t+100%\nRedução da duração de frio\t0%\t50%\t+50%\nFixar para comparar com outra peça\nPreço\n450 moedas\nSaldo após a compra\n35.569 moedas\nComprar · Anel guardião das raízes",
+  "events": [
+    {
+      "clock": 54950.061900028966,
+      "kind": "impact",
+      "actor": "player",
+      "target": "94-1-e2",
+      "art": "weapon_staff_meteoric",
+      "amount": 22,
+      "hp": 93,
+      "root": 0,
+      "x": 0.22156444227430552,
+      "y": 0.3333333333333333
+    },
+    {
+      "clock": 54952.60960002876,
+      "kind": "windup",
+      "actor": "94-1-e0",
+      "target": "player",
+      "art": "action_blackroot_sprout_special",
+      "hp": 86,
+      "root": 0,
+      "x": 0.22156444227430552,
+      "y": 0.3333333333333333
+    },
+    {
+      "clock": 54953.21110002876,
+      "kind": "release",
+      "actor": "94-1-e0",
+      "target": "action_blackroot_sprout_special",
+      "art": "action_blackroot_sprout_special",
+      "hp": 82,
+      "root": 0,
+      "x": 0.22156444227430552,
+      "y": 0.3333333333333333
+    },
+    {
+      "clock": 54953.21110002876,
+      "kind": "impact",
+      "actor": "94-1-e0",
+      "target": "player",
+      "art": "action_blackroot_sprout_special",
+      "amount": 1,
+      "hp": 82,
+      "root": 0,
+      "x": 0.22156444227430552,
+      "y": 0.3333333333333333
+    },
+    {
+      "clock": 54953.21110002876,
+      "kind": "hit",
+      "actor": "94-1-e0",
+      "target": "player",
+      "art": "action_blackroot_sprout_special",
+      "hp": 82,
+      "root": 0,
+      "x": 0.22156444227430552,
+      "y": 0.3333333333333333
+    }
+  ]
+}

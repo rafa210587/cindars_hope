@@ -1,0 +1,930 @@
+{
+  "mode": "novo-compras",
+  "source": "prototipo/evidencia/pos-correcoes/campanha-45-r16/partida-final.json",
+  "steps": [
+    {
+      "action": "Origem",
+      "state": {
+        "scene": "farm",
+        "floor": 1,
+        "run": 59,
+        "hp": 100,
+        "dead": false,
+        "clock": 46651.221200019565,
+        "mana": 100,
+        "energy": 100,
+        "guard": false,
+        "weapon": "weapon_bow_meteoric",
+        "condition": 3,
+        "potions": 0,
+        "target": null,
+        "crest": 0,
+        "duel": null,
+        "done": false,
+        "members": [],
+        "options": []
+      }
+    },
+    {
+      "action": "Compra de provisões",
+      "state": {
+        "scene": "town",
+        "floor": 1,
+        "run": 59,
+        "hp": 100,
+        "dead": false,
+        "clock": 46656.745000019764,
+        "mana": 100,
+        "energy": 100,
+        "guard": false,
+        "weapon": "weapon_bow_meteoric",
+        "condition": 3,
+        "potions": 10,
+        "target": null,
+        "crest": 0,
+        "duel": null,
+        "done": false,
+        "members": [],
+        "options": []
+      }
+    },
+    {
+      "action": "Encontro encontrado",
+      "state": {
+        "scene": "cave",
+        "floor": 85,
+        "run": 59,
+        "hp": 100,
+        "dead": false,
+        "clock": 46658.65300001977,
+        "mana": 100,
+        "energy": 100,
+        "guard": false,
+        "imminent": false,
+        "weapon": "weapon_bow_basic",
+        "condition": 11,
+        "potions": 10,
+        "target": null,
+        "reach": true,
+        "crest": 0,
+        "duel": null,
+        "done": false,
+        "chief": {
+          "id": "59-85-enemy_goblin_warchief0",
+          "type": "enemy_goblin_warchief",
+          "hp": 656,
+          "pack": "59-85-guarda-goblin",
+          "distance": 563,
+          "sight": true,
+          "uses": 0
+        },
+        "members": [
+          {
+            "id": "59-85-enemy_goblin_warchief0-guarda-0",
+            "type": "enemy_goblin_shredder",
+            "hp": 98,
+            "pack": "59-85-guarda-goblin",
+            "distance": 424,
+            "sight": true,
+            "uses": 0
+          },
+          {
+            "id": "59-85-enemy_goblin_warchief0-guarda-1",
+            "type": "enemy_goblin_grashnaar_scavenger",
+            "hp": 96,
+            "pack": "59-85-guarda-goblin",
+            "distance": 469,
+            "sight": true,
+            "uses": 0
+          },
+          {
+            "id": "59-85-enemy_goblin_warchief0-guarda-2",
+            "type": "enemy_goblin_urudakh_trapper",
+            "hp": 98,
+            "pack": "59-85-guarda-goblin",
+            "distance": 407,
+            "sight": true,
+            "uses": 0
+          },
+          {
+            "id": "59-85-enemy_goblin_warchief0-guarda-3",
+            "type": "enemy_goblin_shredder",
+            "hp": 98,
+            "pack": "59-85-guarda-goblin",
+            "distance": 333,
+            "sight": true,
+            "uses": 0
+          },
+          {
+            "id": "59-85-enemy_goblin_warchief0-guarda-4",
+            "type": "enemy_goblin_grashnaar_scavenger",
+            "hp": 96,
+            "pack": "59-85-guarda-goblin",
+            "distance": 495,
+            "sight": true,
+            "uses": 0
+          },
+          {
+            "id": "59-85-enemy_goblin_warchief0-guarda-5",
+            "type": "enemy_goblin_shaman",
+            "hp": 98,
+            "pack": "59-85-guarda-goblin",
+            "distance": 560,
+            "sight": true,
+            "uses": 0
+          }
+        ],
+        "others": [
+          {
+            "id": "59-85-e22",
+            "type": "enemy_ninrorin_phasewalker",
+            "hp": 108,
+            "pack": "59-85-b22",
+            "distance": 362,
+            "sight": false,
+            "uses": 0
+          },
+          {
+            "id": "59-85-e39",
+            "type": "enemy_void_spitter",
+            "hp": 106,
+            "pack": "59-85-b36",
+            "distance": 362,
+            "sight": false,
+            "uses": 0
+          },
+          {
+            "id": "59-85-e24",
+            "type": "enemy_ninrorin_phasewalker",
+            "hp": 108,
+            "pack": "59-85-b22",
+            "distance": 371,
+            "sight": false,
+            "uses": 0
+          },
+          {
+            "id": "59-85-e60",
+            "type": "enemy_shadow_sentinel",
+            "hp": 108,
+            "pack": "",
+            "distance": 380,
+            "sight": false,
+            "uses": 0
+          },
+          {
+            "id": "59-85-e36",
+            "type": "enemy_void_spitter",
+            "hp": 106,
+            "pack": "59-85-b36",
+            "distance": 381,
+            "sight": false,
+            "uses": 0
+          }
+        ],
+        "options": []
+      }
+    },
+    {
+      "action": "Chefe ao alcance",
+      "state": {
+        "scene": "cave",
+        "floor": 85,
+        "run": 59,
+        "hp": 100,
+        "dead": false,
+        "clock": 46661.30420001981,
+        "mana": 84,
+        "energy": 99.59040000009537,
+        "guard": false,
+        "imminent": true,
+        "weapon": "weapon_bow_basic",
+        "condition": 11,
+        "potions": 10,
+        "target": null,
+        "reach": true,
+        "crest": 0,
+        "duel": null,
+        "done": false,
+        "chief": {
+          "id": "59-85-enemy_goblin_warchief0",
+          "type": "enemy_goblin_warchief",
+          "hp": 656,
+          "pack": "59-85-guarda-goblin",
+          "distance": 136,
+          "sight": true,
+          "uses": 0
+        },
+        "members": [
+          {
+            "id": "59-85-enemy_goblin_warchief0-guarda-0",
+            "type": "enemy_goblin_shredder",
+            "hp": 98,
+            "pack": "59-85-guarda-goblin",
+            "distance": 26,
+            "sight": true,
+            "uses": 0
+          },
+          {
+            "id": "59-85-enemy_goblin_warchief0-guarda-1",
+            "type": "enemy_goblin_grashnaar_scavenger",
+            "hp": 96,
+            "pack": "59-85-guarda-goblin",
+            "distance": 39,
+            "sight": true,
+            "uses": 0
+          },
+          {
+            "id": "59-85-enemy_goblin_warchief0-guarda-2",
+            "type": "enemy_goblin_urudakh_trapper",
+            "hp": 98,
+            "pack": "59-85-guarda-goblin",
+            "distance": 15,
+            "sight": true,
+            "uses": 1
+          },
+          {
+            "id": "59-85-enemy_goblin_warchief0-guarda-3",
+            "type": "enemy_goblin_shredder",
+            "hp": 98,
+            "pack": "59-85-guarda-goblin",
+            "distance": 39,
+            "sight": true,
+            "uses": 1
+          },
+          {
+            "id": "59-85-enemy_goblin_warchief0-guarda-4",
+            "type": "enemy_goblin_grashnaar_scavenger",
+            "hp": 96,
+            "pack": "59-85-guarda-goblin",
+            "distance": 66,
+            "sight": true,
+            "uses": 0
+          },
+          {
+            "id": "59-85-enemy_goblin_warchief0-guarda-5",
+            "type": "enemy_goblin_shaman",
+            "hp": 98,
+            "pack": "59-85-guarda-goblin",
+            "distance": 259,
+            "sight": true,
+            "uses": 0
+          }
+        ],
+        "others": [
+          {
+            "id": "59-85-e23",
+            "type": "enemy_ninrorin_phasewalker",
+            "hp": 108,
+            "pack": "59-85-b22",
+            "distance": 46,
+            "sight": true,
+            "uses": 0
+          },
+          {
+            "id": "59-85-e22",
+            "type": "enemy_ninrorin_phasewalker",
+            "hp": 108,
+            "pack": "59-85-b22",
+            "distance": 114,
+            "sight": false,
+            "uses": 0
+          },
+          {
+            "id": "59-85-e24",
+            "type": "enemy_ninrorin_phasewalker",
+            "hp": 108,
+            "pack": "59-85-b22",
+            "distance": 270,
+            "sight": false,
+            "uses": 0
+          },
+          {
+            "id": "59-85-e61",
+            "type": "enemy_drow_shadow_warden",
+            "hp": 224,
+            "pack": "",
+            "distance": 302,
+            "sight": true,
+            "uses": 0
+          },
+          {
+            "id": "59-85-e25",
+            "type": "enemy_ninrorin_phasewalker",
+            "hp": 108,
+            "pack": "59-85-b22",
+            "distance": 351,
+            "sight": false,
+            "uses": 0
+          }
+        ],
+        "options": [
+          "Desafiar o chefe goblin"
+        ]
+      }
+    },
+    {
+      "action": "Desafio aceito",
+      "state": {
+        "scene": "cave",
+        "floor": 85,
+        "run": 59,
+        "hp": 87,
+        "dead": false,
+        "clock": 46661.45220001981,
+        "mana": 84,
+        "energy": 99.88640000009538,
+        "guard": false,
+        "imminent": false,
+        "weapon": "weapon_bow_basic",
+        "condition": 11,
+        "potions": 10,
+        "target": "59-85-enemy_goblin_warchief0",
+        "reach": true,
+        "crest": 0,
+        "duel": {
+          "run": 59,
+          "floor": 85,
+          "chiefId": "59-85-enemy_goblin_warchief0",
+          "members": [
+            "59-85-enemy_goblin_warchief0-guarda-0",
+            "59-85-enemy_goblin_warchief0-guarda-1",
+            "59-85-enemy_goblin_warchief0-guarda-2",
+            "59-85-enemy_goblin_warchief0-guarda-3",
+            "59-85-enemy_goblin_warchief0-guarda-4",
+            "59-85-enemy_goblin_warchief0-guarda-5"
+          ],
+          "outcome": "active"
+        },
+        "done": false,
+        "chief": {
+          "id": "59-85-enemy_goblin_warchief0",
+          "type": "enemy_goblin_warchief",
+          "hp": 656,
+          "pack": "59-85-guarda-goblin",
+          "distance": 114,
+          "sight": true,
+          "uses": 0
+        },
+        "members": [
+          {
+            "id": "59-85-enemy_goblin_warchief0-guarda-0",
+            "type": "enemy_goblin_shredder",
+            "hp": 98,
+            "pack": "59-85-guarda-goblin",
+            "distance": 26,
+            "sight": true,
+            "uses": 0
+          },
+          {
+            "id": "59-85-enemy_goblin_warchief0-guarda-1",
+            "type": "enemy_goblin_grashnaar_scavenger",
+            "hp": 96,
+            "pack": "59-85-guarda-goblin",
+            "distance": 39,
+            "sight": true,
+            "uses": 1
+          },
+          {
+            "id": "59-85-enemy_goblin_warchief0-guarda-2",
+            "type": "enemy_goblin_urudakh_trapper",
+            "hp": 98,
+            "pack": "59-85-guarda-goblin",
+            "distance": 15,
+            "sight": true,
+            "uses": 1
+          },
+          {
+            "id": "59-85-enemy_goblin_warchief0-guarda-3",
+            "type": "enemy_goblin_shredder",
+            "hp": 98,
+            "pack": "59-85-guarda-goblin",
+            "distance": 43,
+            "sight": true,
+            "uses": 1
+          },
+          {
+            "id": "59-85-enemy_goblin_warchief0-guarda-4",
+            "type": "enemy_goblin_grashnaar_scavenger",
+            "hp": 96,
+            "pack": "59-85-guarda-goblin",
+            "distance": 49,
+            "sight": true,
+            "uses": 0
+          },
+          {
+            "id": "59-85-enemy_goblin_warchief0-guarda-5",
+            "type": "enemy_goblin_shaman",
+            "hp": 98,
+            "pack": "59-85-guarda-goblin",
+            "distance": 251,
+            "sight": true,
+            "uses": 0
+          }
+        ],
+        "others": [
+          {
+            "id": "59-85-e23",
+            "type": "enemy_ninrorin_phasewalker",
+            "hp": 108,
+            "pack": "59-85-b22",
+            "distance": 46,
+            "sight": true,
+            "uses": 1
+          },
+          {
+            "id": "59-85-e22",
+            "type": "enemy_ninrorin_phasewalker",
+            "hp": 108,
+            "pack": "59-85-b22",
+            "distance": 114,
+            "sight": false,
+            "uses": 0
+          },
+          {
+            "id": "59-85-e24",
+            "type": "enemy_ninrorin_phasewalker",
+            "hp": 108,
+            "pack": "59-85-b22",
+            "distance": 270,
+            "sight": false,
+            "uses": 0
+          },
+          {
+            "id": "59-85-e61",
+            "type": "enemy_drow_shadow_warden",
+            "hp": 224,
+            "pack": "",
+            "distance": 302,
+            "sight": true,
+            "uses": 0
+          },
+          {
+            "id": "59-85-e25",
+            "type": "enemy_ninrorin_phasewalker",
+            "hp": 108,
+            "pack": "59-85-b22",
+            "distance": 351,
+            "sight": false,
+            "uses": 0
+          }
+        ],
+        "options": [
+          "Duelo ritual em andamento"
+        ]
+      }
+    },
+    {
+      "action": "Resolução do combate",
+      "state": {
+        "scene": "cave",
+        "floor": 85,
+        "run": 59,
+        "hp": 81,
+        "dead": false,
+        "clock": 46669.23190001987,
+        "mana": 78,
+        "energy": 26.363600000381446,
+        "guard": false,
+        "imminent": false,
+        "weapon": "weapon_bow_basic",
+        "condition": 4,
+        "potions": 7,
+        "target": null,
+        "reach": false,
+        "crest": 0,
+        "duel": {
+          "run": 59,
+          "floor": 85,
+          "chiefId": "59-85-enemy_goblin_warchief0",
+          "members": [
+            "59-85-enemy_goblin_warchief0-guarda-0",
+            "59-85-enemy_goblin_warchief0-guarda-1",
+            "59-85-enemy_goblin_warchief0-guarda-2",
+            "59-85-enemy_goblin_warchief0-guarda-3",
+            "59-85-enemy_goblin_warchief0-guarda-4",
+            "59-85-enemy_goblin_warchief0-guarda-5"
+          ],
+          "outcome": "won"
+        },
+        "done": false,
+        "chief": {
+          "id": "59-85-enemy_goblin_warchief0",
+          "type": "enemy_goblin_warchief",
+          "hp": 0,
+          "pack": "59-85-guarda-goblin",
+          "distance": 33,
+          "sight": true,
+          "uses": 3
+        },
+        "members": [
+          {
+            "id": "59-85-enemy_goblin_warchief0-guarda-0",
+            "type": "enemy_goblin_shredder",
+            "hp": 98,
+            "pack": "59-85-guarda-goblin",
+            "distance": 15,
+            "sight": true,
+            "uses": 0
+          },
+          {
+            "id": "59-85-enemy_goblin_warchief0-guarda-1",
+            "type": "enemy_goblin_grashnaar_scavenger",
+            "hp": 96,
+            "pack": "59-85-guarda-goblin",
+            "distance": 49,
+            "sight": true,
+            "uses": 1
+          },
+          {
+            "id": "59-85-enemy_goblin_warchief0-guarda-2",
+            "type": "enemy_goblin_urudakh_trapper",
+            "hp": 98,
+            "pack": "59-85-guarda-goblin",
+            "distance": 18,
+            "sight": true,
+            "uses": 1
+          },
+          {
+            "id": "59-85-enemy_goblin_warchief0-guarda-3",
+            "type": "enemy_goblin_shredder",
+            "hp": 98,
+            "pack": "59-85-guarda-goblin",
+            "distance": 30,
+            "sight": true,
+            "uses": 1
+          },
+          {
+            "id": "59-85-enemy_goblin_warchief0-guarda-4",
+            "type": "enemy_goblin_grashnaar_scavenger",
+            "hp": 96,
+            "pack": "59-85-guarda-goblin",
+            "distance": 61,
+            "sight": true,
+            "uses": 0
+          },
+          {
+            "id": "59-85-enemy_goblin_warchief0-guarda-5",
+            "type": "enemy_goblin_shaman",
+            "hp": 98,
+            "pack": "59-85-guarda-goblin",
+            "distance": 267,
+            "sight": true,
+            "uses": 0
+          }
+        ],
+        "others": [
+          {
+            "id": "59-85-e22",
+            "type": "enemy_ninrorin_phasewalker",
+            "hp": 108,
+            "pack": "59-85-b22",
+            "distance": 52,
+            "sight": true,
+            "uses": 3
+          },
+          {
+            "id": "59-85-e15",
+            "type": "enemy_drow_arcane_adept",
+            "hp": 106,
+            "pack": "59-85-b13",
+            "distance": 70,
+            "sight": true,
+            "uses": 1
+          },
+          {
+            "id": "59-85-e23",
+            "type": "enemy_ninrorin_phasewalker",
+            "hp": 108,
+            "pack": "59-85-b22",
+            "distance": 97,
+            "sight": true,
+            "uses": 3
+          },
+          {
+            "id": "59-85-e17",
+            "type": "enemy_drow_arcane_adept",
+            "hp": 106,
+            "pack": "59-85-b13",
+            "distance": 107,
+            "sight": true,
+            "uses": 1
+          },
+          {
+            "id": "59-85-e16",
+            "type": "enemy_drow_arcane_adept",
+            "hp": 106,
+            "pack": "59-85-b13",
+            "distance": 143,
+            "sight": true,
+            "uses": 0
+          }
+        ],
+        "options": []
+      }
+    },
+    {
+      "action": "Pagamento",
+      "state": {
+        "scene": "cave",
+        "floor": 85,
+        "run": 59,
+        "hp": 81,
+        "dead": false,
+        "clock": 46669.40950001978,
+        "mana": 78,
+        "energy": 26.71880000019071,
+        "guard": false,
+        "imminent": false,
+        "weapon": "weapon_bow_basic",
+        "condition": 4,
+        "potions": 7,
+        "target": null,
+        "reach": false,
+        "crest": 0,
+        "duel": {
+          "run": 59,
+          "floor": 85,
+          "chiefId": "59-85-enemy_goblin_warchief0",
+          "members": [
+            "59-85-enemy_goblin_warchief0-guarda-0",
+            "59-85-enemy_goblin_warchief0-guarda-1",
+            "59-85-enemy_goblin_warchief0-guarda-2",
+            "59-85-enemy_goblin_warchief0-guarda-3",
+            "59-85-enemy_goblin_warchief0-guarda-4",
+            "59-85-enemy_goblin_warchief0-guarda-5"
+          ],
+          "outcome": "won"
+        },
+        "done": false,
+        "chief": {
+          "id": "59-85-enemy_goblin_warchief0",
+          "type": "enemy_goblin_warchief",
+          "hp": 0,
+          "pack": "59-85-guarda-goblin",
+          "distance": 33,
+          "sight": true,
+          "uses": 3
+        },
+        "members": [
+          {
+            "id": "59-85-enemy_goblin_warchief0-guarda-0",
+            "type": "enemy_goblin_shredder",
+            "hp": 98,
+            "pack": "59-85-guarda-goblin",
+            "distance": 15,
+            "sight": true,
+            "uses": 0
+          },
+          {
+            "id": "59-85-enemy_goblin_warchief0-guarda-1",
+            "type": "enemy_goblin_grashnaar_scavenger",
+            "hp": 96,
+            "pack": "59-85-guarda-goblin",
+            "distance": 49,
+            "sight": true,
+            "uses": 1
+          },
+          {
+            "id": "59-85-enemy_goblin_warchief0-guarda-2",
+            "type": "enemy_goblin_urudakh_trapper",
+            "hp": 98,
+            "pack": "59-85-guarda-goblin",
+            "distance": 18,
+            "sight": true,
+            "uses": 1
+          },
+          {
+            "id": "59-85-enemy_goblin_warchief0-guarda-3",
+            "type": "enemy_goblin_shredder",
+            "hp": 98,
+            "pack": "59-85-guarda-goblin",
+            "distance": 30,
+            "sight": true,
+            "uses": 1
+          },
+          {
+            "id": "59-85-enemy_goblin_warchief0-guarda-4",
+            "type": "enemy_goblin_grashnaar_scavenger",
+            "hp": 96,
+            "pack": "59-85-guarda-goblin",
+            "distance": 61,
+            "sight": true,
+            "uses": 0
+          },
+          {
+            "id": "59-85-enemy_goblin_warchief0-guarda-5",
+            "type": "enemy_goblin_shaman",
+            "hp": 98,
+            "pack": "59-85-guarda-goblin",
+            "distance": 267,
+            "sight": true,
+            "uses": 0
+          }
+        ],
+        "others": [
+          {
+            "id": "59-85-e22",
+            "type": "enemy_ninrorin_phasewalker",
+            "hp": 108,
+            "pack": "59-85-b22",
+            "distance": 67,
+            "sight": true,
+            "uses": 3
+          },
+          {
+            "id": "59-85-e15",
+            "type": "enemy_drow_arcane_adept",
+            "hp": 106,
+            "pack": "59-85-b13",
+            "distance": 85,
+            "sight": true,
+            "uses": 1
+          },
+          {
+            "id": "59-85-e23",
+            "type": "enemy_ninrorin_phasewalker",
+            "hp": 108,
+            "pack": "59-85-b22",
+            "distance": 97,
+            "sight": true,
+            "uses": 3
+          },
+          {
+            "id": "59-85-e17",
+            "type": "enemy_drow_arcane_adept",
+            "hp": 106,
+            "pack": "59-85-b13",
+            "distance": 107,
+            "sight": true,
+            "uses": 1
+          },
+          {
+            "id": "59-85-e16",
+            "type": "enemy_drow_arcane_adept",
+            "hp": 106,
+            "pack": "59-85-b13",
+            "distance": 118,
+            "sight": true,
+            "uses": 0
+          }
+        ],
+        "options": [
+          "Firmar trégua com o bando"
+        ]
+      }
+    },
+    {
+      "action": "Interrupção",
+      "state": {
+        "scene": "cave",
+        "floor": 85,
+        "run": 59,
+        "hp": 81,
+        "dead": false,
+        "clock": 46669.40950001978,
+        "mana": 78,
+        "energy": 26.71880000019071,
+        "guard": false,
+        "imminent": false,
+        "weapon": "weapon_bow_basic",
+        "condition": 4,
+        "potions": 7,
+        "target": null,
+        "reach": false,
+        "crest": 0,
+        "duel": {
+          "run": 59,
+          "floor": 85,
+          "chiefId": "59-85-enemy_goblin_warchief0",
+          "members": [
+            "59-85-enemy_goblin_warchief0-guarda-0",
+            "59-85-enemy_goblin_warchief0-guarda-1",
+            "59-85-enemy_goblin_warchief0-guarda-2",
+            "59-85-enemy_goblin_warchief0-guarda-3",
+            "59-85-enemy_goblin_warchief0-guarda-4",
+            "59-85-enemy_goblin_warchief0-guarda-5"
+          ],
+          "outcome": "won"
+        },
+        "done": false,
+        "chief": {
+          "id": "59-85-enemy_goblin_warchief0",
+          "type": "enemy_goblin_warchief",
+          "hp": 0,
+          "pack": "59-85-guarda-goblin",
+          "distance": 33,
+          "sight": true,
+          "uses": 3
+        },
+        "members": [
+          {
+            "id": "59-85-enemy_goblin_warchief0-guarda-0",
+            "type": "enemy_goblin_shredder",
+            "hp": 98,
+            "pack": "59-85-guarda-goblin",
+            "distance": 15,
+            "sight": true,
+            "uses": 0
+          },
+          {
+            "id": "59-85-enemy_goblin_warchief0-guarda-1",
+            "type": "enemy_goblin_grashnaar_scavenger",
+            "hp": 96,
+            "pack": "59-85-guarda-goblin",
+            "distance": 49,
+            "sight": true,
+            "uses": 1
+          },
+          {
+            "id": "59-85-enemy_goblin_warchief0-guarda-2",
+            "type": "enemy_goblin_urudakh_trapper",
+            "hp": 98,
+            "pack": "59-85-guarda-goblin",
+            "distance": 18,
+            "sight": true,
+            "uses": 1
+          },
+          {
+            "id": "59-85-enemy_goblin_warchief0-guarda-3",
+            "type": "enemy_goblin_shredder",
+            "hp": 98,
+            "pack": "59-85-guarda-goblin",
+            "distance": 30,
+            "sight": true,
+            "uses": 1
+          },
+          {
+            "id": "59-85-enemy_goblin_warchief0-guarda-4",
+            "type": "enemy_goblin_grashnaar_scavenger",
+            "hp": 96,
+            "pack": "59-85-guarda-goblin",
+            "distance": 61,
+            "sight": true,
+            "uses": 0
+          },
+          {
+            "id": "59-85-enemy_goblin_warchief0-guarda-5",
+            "type": "enemy_goblin_shaman",
+            "hp": 98,
+            "pack": "59-85-guarda-goblin",
+            "distance": 267,
+            "sight": true,
+            "uses": 0
+          }
+        ],
+        "others": [
+          {
+            "id": "59-85-e22",
+            "type": "enemy_ninrorin_phasewalker",
+            "hp": 108,
+            "pack": "59-85-b22",
+            "distance": 67,
+            "sight": true,
+            "uses": 3
+          },
+          {
+            "id": "59-85-e15",
+            "type": "enemy_drow_arcane_adept",
+            "hp": 106,
+            "pack": "59-85-b13",
+            "distance": 85,
+            "sight": true,
+            "uses": 1
+          },
+          {
+            "id": "59-85-e23",
+            "type": "enemy_ninrorin_phasewalker",
+            "hp": 108,
+            "pack": "59-85-b22",
+            "distance": 97,
+            "sight": true,
+            "uses": 3
+          },
+          {
+            "id": "59-85-e17",
+            "type": "enemy_drow_arcane_adept",
+            "hp": 106,
+            "pack": "59-85-b13",
+            "distance": 107,
+            "sight": true,
+            "uses": 1
+          },
+          {
+            "id": "59-85-e16",
+            "type": "enemy_drow_arcane_adept",
+            "hp": 106,
+            "pack": "59-85-b13",
+            "distance": 118,
+            "sight": true,
+            "uses": 0
+          }
+        ],
+        "options": [
+          "Firmar trégua com o bando"
+        ]
+      }
+    }
+  ],
+  "errors": [],
+  "failure": "Expected values to be strictly equal:\n\n0 !== 1\n"
+}

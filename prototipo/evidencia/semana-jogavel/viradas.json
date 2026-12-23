@@ -1,0 +1,56 @@
+[
+  {
+    "id": "integrate:water",
+    "dia": 92,
+    "fase": 0,
+    "apos": 0
+  },
+  {
+    "id": "quests:finish:mq_act1_05_fragmento_da_agua",
+    "dia": 92,
+    "fase": 0,
+    "apos": 1
+  },
+  {
+    "id": "integrate:memory",
+    "dia": 162,
+    "fase": 1,
+    "apos": 1
+  },
+  {
+    "id": "quests:finish:mq_act2_05_fragment_of_memory",
+    "dia": 162,
+    "fase": 1,
+    "apos": 2
+  },
+  {
+    "id": "integrate:life",
+    "dia": 268,
+    "fase": 2,
+    "apos": 2
+  },
+  {
+    "id": "quests:finish:mq_act3_05_fragment_of_life",
+    "dia": 268,
+    "fase": 2,
+    "apos": 3
+  },
+  {
+    "id": "quests:finish:mq_act4_03_vel_karaum",
+    "dia": 360,
+    "fase": 3,
+    "apos": 4
+  },
+  {
+    "id": "integrate:hope",
+    "dia": 408,
+    "fase": 4,
+    "apos": 4
+  },
+  {
+    "id": "confirmEnding",
+    "dia": 408,
+    "fase": 4,
+    "apos": 4
+  }
+]

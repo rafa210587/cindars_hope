@@ -1,0 +1,168 @@
+{
+  "local": 149,
+  "persisted": 149,
+  "distinctLocal": 149,
+  "bySpecies": [
+    {
+      "id": "enemy_cracked_bone",
+      "persisted": 34,
+      "local": 34,
+      "illusions": 0,
+      "missingCounterProbe": 0,
+      "conflicts": []
+    },
+    {
+      "id": "enemy_shadow_sentinel",
+      "persisted": 1,
+      "local": 1,
+      "illusions": 0,
+      "missingCounterProbe": 0,
+      "conflicts": []
+    },
+    {
+      "id": "enemy_draconic_wyrmling",
+      "persisted": 17,
+      "local": 17,
+      "illusions": 0,
+      "missingCounterProbe": 0,
+      "conflicts": []
+    },
+    {
+      "id": "enemy_void_spitter",
+      "persisted": 3,
+      "local": 3,
+      "illusions": 0,
+      "missingCounterProbe": 0,
+      "conflicts": []
+    },
+    {
+      "id": "enemy_drow_shadow_warden",
+      "persisted": 1,
+      "local": 1,
+      "illusions": 0,
+      "missingCounterProbe": 0,
+      "conflicts": []
+    },
+    {
+      "id": "enemy_void_husk",
+      "persisted": 15,
+      "local": 15,
+      "illusions": 0,
+      "missingCounterProbe": 0,
+      "conflicts": []
+    },
+    {
+      "id": "enemy_ninrorin_void_acolyte",
+      "persisted": 2,
+      "local": 2,
+      "illusions": 0,
+      "missingCounterProbe": 0,
+      "conflicts": []
+    },
+    {
+      "id": "enemy_corrupted_lich_shard",
+      "persisted": 3,
+      "local": 3,
+      "illusions": 0,
+      "missingCounterProbe": 0,
+      "conflicts": []
+    },
+    {
+      "id": "enemy_draconic_elder_kin",
+      "persisted": 8,
+      "local": 8,
+      "illusions": 0,
+      "missingCounterProbe": 0,
+      "conflicts": []
+    },
+    {
+      "id": "enemy_draconic_ashspitter",
+      "persisted": 1,
+      "local": 1,
+      "illusions": 0,
+      "missingCounterProbe": 0,
+      "conflicts": []
+    },
+    {
+      "id": "enemy_corrupted_draconic_spawn",
+      "persisted": 12,
+      "local": 12,
+      "illusions": 0,
+      "missingCounterProbe": 0,
+      "conflicts": []
+    },
+    {
+      "id": "enemy_ninrorin_void_knight",
+      "persisted": 2,
+      "local": 2,
+      "illusions": 0,
+      "missingCounterProbe": 0,
+      "conflicts": []
+    },
+    {
+      "id": "enemy_veilkin_blademaster",
+      "persisted": 8,
+      "local": 8,
+      "illusions": 0,
+      "missingCounterProbe": 0,
+      "conflicts": []
+    },
+    {
+      "id": "enemy_draconic_void_wyrm",
+      "persisted": 3,
+      "local": 3,
+      "illusions": 0,
+      "missingCounterProbe": 0,
+      "conflicts": []
+    },
+    {
+      "id": "enemy_reality_render",
+      "persisted": 9,
+      "local": 9,
+      "illusions": 0,
+      "missingCounterProbe": 0,
+      "conflicts": []
+    },
+    {
+      "id": "enemy_void_herald",
+      "persisted": 1,
+      "local": 1,
+      "illusions": 0,
+      "missingCounterProbe": 0,
+      "conflicts": []
+    },
+    {
+      "id": "enemy_starfall_remnant",
+      "persisted": 6,
+      "local": 6,
+      "illusions": 0,
+      "missingCounterProbe": 0,
+      "conflicts": []
+    },
+    {
+      "id": "enemy_dread_chorister",
+      "persisted": 20,
+      "local": 20,
+      "illusions": 0,
+      "missingCounterProbe": 0,
+      "conflicts": []
+    },
+    {
+      "id": "enemy_silence_warden",
+      "persisted": 1,
+      "local": 1,
+      "illusions": 0,
+      "missingCounterProbe": 0,
+      "conflicts": []
+    },
+    {
+      "id": "enemy_ninrorin_void_sentinel",
+      "persisted": 2,
+      "local": 2,
+      "illusions": 0,
+      "missingCounterProbe": 0,
+      "conflicts": []
+    }
+  ],
+  "discrepancies": []
+}

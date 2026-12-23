@@ -1,0 +1,1 @@
+Se houver nova incursão após a 142, amostrar a borda superior pelo marco80

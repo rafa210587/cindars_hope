@@ -1,0 +1,226 @@
+[
+  {
+    "action": "Cópia da R24 retomada",
+    "day": 1302,
+    "floor": 80,
+    "scene": "cave",
+    "mana": 15,
+    "cap": 180,
+    "gold": 65064,
+    "free": 0,
+    "spores": 0,
+    "thread": 0,
+    "reserveSpores": 118,
+    "reserveThread": 17,
+    "potions": 0,
+    "station": 2,
+    "quick": [
+      "item_consumable_potion_hp_small",
+      null,
+      null,
+      null,
+      null,
+      null
+    ],
+    "jobs": [
+      {
+        "id": "recipe_bread",
+        "n": 1
+      }
+    ],
+    "dead": false
+  },
+  {
+    "action": "Espaço liberado via remessa",
+    "day": 1302,
+    "floor": 80,
+    "scene": "farm",
+    "mana": 43,
+    "cap": 180,
+    "gold": 65064,
+    "free": 3,
+    "spores": 0,
+    "thread": 0,
+    "reserveSpores": 118,
+    "reserveThread": 17,
+    "potions": 0,
+    "station": 2,
+    "quick": [
+      "item_consumable_potion_hp_small",
+      null,
+      null,
+      null,
+      null,
+      null
+    ],
+    "jobs": [
+      {
+        "id": "recipe_bread",
+        "n": 1
+      }
+    ],
+    "dead": false,
+    "stones": 214
+  },
+  {
+    "action": "Retirada dos materiais",
+    "day": 1302,
+    "floor": 80,
+    "scene": "farm",
+    "mana": 43,
+    "cap": 180,
+    "gold": 65064,
+    "free": 1,
+    "spores": 4,
+    "thread": 2,
+    "reserveSpores": 114,
+    "reserveThread": 15,
+    "potions": 0,
+    "station": 2,
+    "quick": [
+      "item_consumable_potion_hp_small",
+      null,
+      null,
+      null,
+      null,
+      null
+    ],
+    "jobs": [
+      {
+        "id": "recipe_bread",
+        "n": 1
+      }
+    ],
+    "dead": false
+  },
+  {
+    "action": "Orçamento para duas poções",
+    "day": 1302,
+    "floor": 80,
+    "scene": "farm",
+    "mana": 50,
+    "cap": 180,
+    "gold": 65064,
+    "free": 1,
+    "spores": 4,
+    "thread": 2,
+    "reserveSpores": 114,
+    "reserveThread": 15,
+    "potions": 0,
+    "station": 4,
+    "quick": [
+      "item_consumable_potion_hp_small",
+      null,
+      null,
+      null,
+      null,
+      null
+    ],
+    "jobs": [
+      {
+        "id": "recipe_bread",
+        "n": 1
+      }
+    ],
+    "dead": false,
+    "materials": "Material\tTenho\tPreciso\tFalta\tSobra\n\nEsporos\n\t4\t4\t0\t0\n\nFio de micélio\n\t2\t2\t0\t0",
+    "facts": "Produção\n×2\nVigor\n0\nTempo\nImediato",
+    "enabled": true
+  },
+  {
+    "action": "Lote recolhido após recarga",
+    "day": 1302,
+    "floor": 80,
+    "scene": "farm",
+    "mana": 50,
+    "cap": 180,
+    "gold": 65064,
+    "free": 2,
+    "spores": 0,
+    "thread": 0,
+    "reserveSpores": 114,
+    "reserveThread": 15,
+    "potions": 2,
+    "station": 4,
+    "quick": [
+      "item_consumable_potion_hp_small",
+      null,
+      null,
+      null,
+      null,
+      null
+    ],
+    "jobs": [
+      {
+        "id": "recipe_bread",
+        "n": 1
+      }
+    ],
+    "dead": false
+  },
+  {
+    "action": "Poção usada no atalho 2",
+    "day": 1302,
+    "floor": 80,
+    "scene": "cave",
+    "mana": 50,
+    "cap": 180,
+    "gold": 65064,
+    "free": 2,
+    "spores": 0,
+    "thread": 0,
+    "reserveSpores": 114,
+    "reserveThread": 15,
+    "potions": 1,
+    "station": 4,
+    "quick": [
+      "item_consumable_potion_hp_small",
+      "item_consumable_potion_mp_small",
+      null,
+      null,
+      null,
+      null
+    ],
+    "jobs": [
+      {
+        "id": "recipe_bread",
+        "n": 1
+      }
+    ],
+    "dead": false,
+    "expected": 72,
+    "after": 122,
+    "used": 1
+  },
+  {
+    "action": "Mana e poção restante após recarga",
+    "day": 1302,
+    "floor": 80,
+    "scene": "cave",
+    "mana": 122,
+    "cap": 180,
+    "gold": 65064,
+    "free": 2,
+    "spores": 0,
+    "thread": 0,
+    "reserveSpores": 114,
+    "reserveThread": 15,
+    "potions": 1,
+    "station": 4,
+    "quick": [
+      "item_consumable_potion_hp_small",
+      "item_consumable_potion_mp_small",
+      null,
+      null,
+      null,
+      null
+    ],
+    "jobs": [
+      {
+        "id": "recipe_bread",
+        "n": 1
+      }
+    ],
+    "dead": false
+  }
+]

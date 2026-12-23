@@ -1,0 +1,179 @@
+{
+  "preparation": {
+    "source": "../campanha-45-r38/provisoes/esquiva/tres-preparo-3-comum.json",
+    "sourceSha": "1771d10b828835c11657c1492ef3d1ce36cc6959dee627930137b81c14cf94f6",
+    "changedField": "energy",
+    "natural": 6.599400000005961,
+    "experimental": 116
+  },
+  "results": [
+    {
+      "mode": "natural-1",
+      "vigor": 6.599400000005961,
+      "outcome": "KO",
+      "hp": 0,
+      "restored": false,
+      "initialDistance": 1455.9812789540358,
+      "remaining": 526.5393154771965,
+      "progress": 929.4419634768393,
+      "seconds": 16.149199999999837,
+      "dodges": [
+        {
+          "t": 0,
+          "dir": "sul",
+          "walked": 54,
+          "cost": 6
+        },
+        {
+          "t": 8.498300000006566,
+          "dir": "oeste",
+          "walked": 54.000000000001535,
+          "cost": 6
+        }
+      ],
+      "spent": 12,
+      "finalVigor": 27.232199999988065,
+      "unavailable": 0,
+      "potions": 0,
+      "firstHp": 90
+    },
+    {
+      "mode": "natural-2",
+      "vigor": 6.599400000005961,
+      "outcome": "Superfície",
+      "hp": 41,
+      "restored": true,
+      "initialDistance": 1455.9812789540358,
+      "remaining": 0,
+      "progress": 1455.9812789540358,
+      "seconds": 21.14720000005036,
+      "dodges": [
+        {
+          "t": 0,
+          "dir": "sul",
+          "walked": 54,
+          "cost": 6
+        }
+      ],
+      "spent": 6,
+      "finalVigor": 43.17540000000594,
+      "unavailable": 0,
+      "potions": 0,
+      "firstHp": 90
+    },
+    {
+      "mode": "natural-3",
+      "vigor": 6.599400000005961,
+      "outcome": "Superfície",
+      "hp": 13,
+      "restored": true,
+      "initialDistance": 1455.9812789540358,
+      "remaining": 0,
+      "progress": 1455.9812789540358,
+      "seconds": 23.99230000002717,
+      "dodges": [
+        {
+          "t": 0,
+          "dir": "sul",
+          "walked": 54,
+          "cost": 6
+        },
+        {
+          "t": 14.235300000014831,
+          "dir": "sul",
+          "walked": 54,
+          "cost": 6
+        }
+      ],
+      "spent": 12,
+      "finalVigor": 33.02819999998808,
+      "unavailable": 0,
+      "potions": 0,
+      "firstHp": 90
+    },
+    {
+      "mode": "cheio-1",
+      "vigor": 116,
+      "outcome": "Superfície",
+      "hp": 25,
+      "restored": true,
+      "initialDistance": 1455.9812789540358,
+      "remaining": 0,
+      "progress": 1455.9812789540358,
+      "seconds": 19.294299999979557,
+      "dodges": [
+        {
+          "t": 0,
+          "dir": "sul",
+          "walked": 54,
+          "cost": 6
+        }
+      ],
+      "spent": 6,
+      "finalVigor": 116,
+      "unavailable": 0,
+      "potions": 0,
+      "firstHp": 90
+    },
+    {
+      "mode": "cheio-2",
+      "vigor": 116,
+      "outcome": "KO",
+      "hp": 0,
+      "restored": false,
+      "initialDistance": 1455.9812789540358,
+      "remaining": 455.4209082505418,
+      "progress": 1000.5603707034941,
+      "seconds": 15.891999999977998,
+      "dodges": [
+        {
+          "t": 0,
+          "dir": "sul",
+          "walked": 54,
+          "cost": 6
+        },
+        {
+          "t": 8.842299999960233,
+          "dir": "sul",
+          "walked": 44,
+          "cost": 6
+        }
+      ],
+      "spent": 12,
+      "finalVigor": 114.39959999999411,
+      "unavailable": 0,
+      "potions": 0,
+      "firstHp": 90
+    },
+    {
+      "mode": "cheio-3",
+      "vigor": 116,
+      "outcome": "Superfície",
+      "hp": 33,
+      "restored": true,
+      "initialDistance": 1455.9812789540358,
+      "remaining": 0,
+      "progress": 1455.9812789540358,
+      "seconds": 20.320700000054785,
+      "dodges": [
+        {
+          "t": 0,
+          "dir": "sul",
+          "walked": 54,
+          "cost": 6
+        },
+        {
+          "t": 8.774700000067241,
+          "dir": "sul",
+          "walked": 48,
+          "cost": 6
+        }
+      ],
+      "spent": 12,
+      "finalVigor": 116,
+      "unavailable": 0,
+      "potions": 0,
+      "firstHp": 90
+    }
+  ]
+}

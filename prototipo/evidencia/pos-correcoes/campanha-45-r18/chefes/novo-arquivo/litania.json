@@ -1,0 +1,3076 @@
+{
+  "choiceOptions": [],
+  "trace": [
+    {
+      "kind": "state",
+      "clock": 34114.45130000575,
+      "hp": 1040,
+      "phase": 1,
+      "hidden": [],
+      "playerHP": 75
+    },
+    {
+      "kind": "state",
+      "clock": 34328.919100006126,
+      "hp": 1040,
+      "phase": 1,
+      "hidden": [
+        "minimap"
+      ],
+      "windup": "litany",
+      "release": 34330.36910000612,
+      "pose": 1.45,
+      "playerHP": 70
+    },
+    {
+      "kind": "windup",
+      "clock": 34328.919100006126,
+      "art": "litany",
+      "from": "18-101-guardian1",
+      "to": "player"
+    },
+    {
+      "kind": "state",
+      "clock": 34330.41730000594,
+      "hp": 1040,
+      "phase": 1,
+      "hidden": [
+        "minimap"
+      ],
+      "recovery": 34332.91730000594,
+      "playerHP": 36
+    },
+    {
+      "kind": "release",
+      "clock": 34330.41730000594,
+      "art": "litany",
+      "from": "18-101-guardian1",
+      "to": "litany"
+    },
+    {
+      "kind": "impact",
+      "clock": 34330.41730000594,
+      "art": "litany",
+      "from": "18-101-guardian1",
+      "to": "player",
+      "amount": 34,
+      "down": false
+    },
+    {
+      "kind": "hit",
+      "clock": 34330.41730000594,
+      "art": "litany",
+      "from": "18-101-guardian1",
+      "to": "player"
+    },
+    {
+      "kind": "state",
+      "clock": 34330.68980000594,
+      "hp": 1013,
+      "phase": 1,
+      "hidden": [
+        "minimap"
+      ],
+      "recovery": 34332.91730000594,
+      "playerHP": 71
+    },
+    {
+      "kind": "magic",
+      "clock": 34330.68980000594,
+      "art": "skill_magic_fire_spark",
+      "from": "player",
+      "to": "18-101-guardian1"
+    },
+    {
+      "kind": "impact",
+      "clock": 34330.68980000594,
+      "art": "skill_magic_fire_spark",
+      "from": "player",
+      "to": "18-101-guardian1",
+      "amount": 27,
+      "down": false
+    },
+    {
+      "kind": "state",
+      "clock": 34334.28500000598,
+      "hp": 1013,
+      "phase": 1,
+      "hidden": [
+        "minimap"
+      ],
+      "windup": "litany",
+      "release": 34335.735000005974,
+      "pose": 1.45,
+      "recovery": 34332.91730000594,
+      "playerHP": 71
+    },
+    {
+      "kind": "windup",
+      "clock": 34334.28500000598,
+      "art": "litany",
+      "from": "18-101-guardian1",
+      "to": "player"
+    },
+    {
+      "kind": "state",
+      "clock": 34335.78990000583,
+      "hp": 1013,
+      "phase": 1,
+      "hidden": [
+        "minimap"
+      ],
+      "recovery": 34338.28990000583,
+      "playerHP": 37
+    },
+    {
+      "kind": "release",
+      "clock": 34335.78990000583,
+      "art": "litany",
+      "from": "18-101-guardian1",
+      "to": "litany"
+    },
+    {
+      "kind": "impact",
+      "clock": 34335.78990000583,
+      "art": "litany",
+      "from": "18-101-guardian1",
+      "to": "player",
+      "amount": 34,
+      "down": false
+    },
+    {
+      "kind": "hit",
+      "clock": 34335.78990000583,
+      "art": "litany",
+      "from": "18-101-guardian1",
+      "to": "player"
+    },
+    {
+      "kind": "state",
+      "clock": 34336.100200005785,
+      "hp": 986,
+      "phase": 1,
+      "hidden": [
+        "minimap"
+      ],
+      "recovery": 34338.28990000583,
+      "playerHP": 72
+    },
+    {
+      "kind": "magic",
+      "clock": 34336.100200005785,
+      "art": "skill_magic_fire_spark",
+      "from": "player",
+      "to": "18-101-guardian1"
+    },
+    {
+      "kind": "impact",
+      "clock": 34336.100200005785,
+      "art": "skill_magic_fire_spark",
+      "from": "player",
+      "to": "18-101-guardian1",
+      "amount": 27,
+      "down": false
+    },
+    {
+      "kind": "state",
+      "clock": 34339.69170000579,
+      "hp": 986,
+      "phase": 1,
+      "hidden": [
+        "minimap"
+      ],
+      "windup": "litany",
+      "release": 34341.141700005785,
+      "pose": 1.45,
+      "recovery": 34338.28990000583,
+      "playerHP": 72
+    },
+    {
+      "kind": "windup",
+      "clock": 34339.69170000579,
+      "art": "litany",
+      "from": "18-101-guardian1",
+      "to": "player"
+    },
+    {
+      "kind": "state",
+      "clock": 34341.19320000579,
+      "hp": 986,
+      "phase": 1,
+      "hidden": [
+        "minimap"
+      ],
+      "recovery": 34343.69320000579,
+      "playerHP": 38
+    },
+    {
+      "kind": "release",
+      "clock": 34341.19320000579,
+      "art": "litany",
+      "from": "18-101-guardian1",
+      "to": "litany"
+    },
+    {
+      "kind": "impact",
+      "clock": 34341.19320000579,
+      "art": "litany",
+      "from": "18-101-guardian1",
+      "to": "player",
+      "amount": 34,
+      "down": false
+    },
+    {
+      "kind": "hit",
+      "clock": 34341.19320000579,
+      "art": "litany",
+      "from": "18-101-guardian1",
+      "to": "player"
+    },
+    {
+      "kind": "state",
+      "clock": 34341.63770000579,
+      "hp": 959,
+      "phase": 1,
+      "hidden": [
+        "minimap"
+      ],
+      "recovery": 34343.69320000579,
+      "playerHP": 73
+    },
+    {
+      "kind": "magic",
+      "clock": 34341.63770000579,
+      "art": "skill_magic_fire_spark",
+      "from": "player",
+      "to": "18-101-guardian1"
+    },
+    {
+      "kind": "impact",
+      "clock": 34341.63770000579,
+      "art": "skill_magic_fire_spark",
+      "from": "player",
+      "to": "18-101-guardian1",
+      "amount": 27,
+      "down": false
+    },
+    {
+      "kind": "state",
+      "clock": 34345.07940000586,
+      "hp": 959,
+      "phase": 1,
+      "hidden": [
+        "minimap"
+      ],
+      "windup": "litany",
+      "release": 34346.52940000586,
+      "pose": 1.45,
+      "recovery": 34343.69320000579,
+      "playerHP": 73
+    },
+    {
+      "kind": "windup",
+      "clock": 34345.07940000586,
+      "art": "litany",
+      "from": "18-101-guardian1",
+      "to": "player"
+    },
+    {
+      "kind": "state",
+      "clock": 34346.58020000581,
+      "hp": 959,
+      "phase": 1,
+      "hidden": [
+        "minimap"
+      ],
+      "recovery": 34349.08020000581,
+      "playerHP": 39
+    },
+    {
+      "kind": "release",
+      "clock": 34346.58020000581,
+      "art": "litany",
+      "from": "18-101-guardian1",
+      "to": "litany"
+    },
+    {
+      "kind": "impact",
+      "clock": 34346.58020000581,
+      "art": "litany",
+      "from": "18-101-guardian1",
+      "to": "player",
+      "amount": 34,
+      "down": false
+    },
+    {
+      "kind": "hit",
+      "clock": 34346.58020000581,
+      "art": "litany",
+      "from": "18-101-guardian1",
+      "to": "player"
+    },
+    {
+      "kind": "state",
+      "clock": 34346.69050000576,
+      "hp": 932,
+      "phase": 1,
+      "hidden": [
+        "minimap"
+      ],
+      "recovery": 34349.08020000581,
+      "playerHP": 74
+    },
+    {
+      "kind": "magic",
+      "clock": 34346.69050000576,
+      "art": "skill_magic_fire_spark",
+      "from": "player",
+      "to": "18-101-guardian1"
+    },
+    {
+      "kind": "impact",
+      "clock": 34346.69050000576,
+      "art": "skill_magic_fire_spark",
+      "from": "player",
+      "to": "18-101-guardian1",
+      "amount": 27,
+      "down": false
+    },
+    {
+      "kind": "state",
+      "clock": 34350.43640000586,
+      "hp": 932,
+      "phase": 1,
+      "hidden": [
+        "minimap"
+      ],
+      "windup": "litany",
+      "release": 34351.88640000586,
+      "pose": 1.45,
+      "recovery": 34349.08020000581,
+      "playerHP": 74
+    },
+    {
+      "kind": "windup",
+      "clock": 34350.43640000586,
+      "art": "litany",
+      "from": "18-101-guardian1",
+      "to": "player"
+    },
+    {
+      "kind": "state",
+      "clock": 34351.93640000587,
+      "hp": 932,
+      "phase": 1,
+      "hidden": [
+        "minimap"
+      ],
+      "recovery": 34354.43640000587,
+      "playerHP": 40
+    },
+    {
+      "kind": "release",
+      "clock": 34351.93640000587,
+      "art": "litany",
+      "from": "18-101-guardian1",
+      "to": "litany"
+    },
+    {
+      "kind": "impact",
+      "clock": 34351.93640000587,
+      "art": "litany",
+      "from": "18-101-guardian1",
+      "to": "player",
+      "amount": 34,
+      "down": false
+    },
+    {
+      "kind": "hit",
+      "clock": 34351.93640000587,
+      "art": "litany",
+      "from": "18-101-guardian1",
+      "to": "player"
+    },
+    {
+      "kind": "state",
+      "clock": 34352.076200005824,
+      "hp": 905,
+      "phase": 1,
+      "hidden": [
+        "minimap"
+      ],
+      "recovery": 34354.43640000587,
+      "playerHP": 75
+    },
+    {
+      "kind": "magic",
+      "clock": 34352.076200005824,
+      "art": "skill_magic_fire_spark",
+      "from": "player",
+      "to": "18-101-guardian1"
+    },
+    {
+      "kind": "impact",
+      "clock": 34352.076200005824,
+      "art": "skill_magic_fire_spark",
+      "from": "player",
+      "to": "18-101-guardian1",
+      "amount": 27,
+      "down": false
+    },
+    {
+      "kind": "state",
+      "clock": 34355.84270000585,
+      "hp": 892,
+      "phase": 1,
+      "hidden": [
+        "minimap"
+      ],
+      "windup": "litany",
+      "release": 34357.29270000585,
+      "pose": 1.45,
+      "recovery": 34354.43640000587,
+      "playerHP": 75
+    },
+    {
+      "kind": "magic",
+      "clock": 34355.84270000585,
+      "art": "skill_magic_fire_spark",
+      "from": "player",
+      "to": "18-101-guardian1"
+    },
+    {
+      "kind": "impact",
+      "clock": 34355.84270000585,
+      "art": "skill_magic_fire_spark",
+      "from": "player",
+      "to": "18-101-guardian1",
+      "amount": 13,
+      "down": false
+    },
+    {
+      "kind": "windup",
+      "clock": 34355.84270000585,
+      "art": "litany",
+      "from": "18-101-guardian1",
+      "to": "player"
+    },
+    {
+      "kind": "state",
+      "clock": 34357.32490000591,
+      "hp": 892,
+      "phase": 1,
+      "hidden": [
+        "minimap"
+      ],
+      "recovery": 34359.82490000591,
+      "playerHP": 41
+    },
+    {
+      "kind": "release",
+      "clock": 34357.32490000591,
+      "art": "litany",
+      "from": "18-101-guardian1",
+      "to": "litany"
+    },
+    {
+      "kind": "impact",
+      "clock": 34357.32490000591,
+      "art": "litany",
+      "from": "18-101-guardian1",
+      "to": "player",
+      "amount": 34,
+      "down": false
+    },
+    {
+      "kind": "hit",
+      "clock": 34357.32490000591,
+      "art": "litany",
+      "from": "18-101-guardian1",
+      "to": "player"
+    },
+    {
+      "kind": "state",
+      "clock": 34359.881900005916,
+      "hp": 865,
+      "phase": 1,
+      "hidden": [
+        "minimap"
+      ],
+      "recovery": 34359.82490000591,
+      "playerHP": 76
+    },
+    {
+      "kind": "magic",
+      "clock": 34359.881900005916,
+      "art": "skill_magic_fire_spark",
+      "from": "player",
+      "to": "18-101-guardian1"
+    },
+    {
+      "kind": "impact",
+      "clock": 34359.881900005916,
+      "art": "skill_magic_fire_spark",
+      "from": "player",
+      "to": "18-101-guardian1",
+      "amount": 27,
+      "down": false
+    },
+    {
+      "kind": "state",
+      "clock": 34361.210200005866,
+      "hp": 865,
+      "phase": 1,
+      "hidden": [
+        "minimap"
+      ],
+      "windup": "litany",
+      "release": 34362.66020000586,
+      "pose": 1.45,
+      "recovery": 34359.82490000591,
+      "playerHP": 76
+    },
+    {
+      "kind": "windup",
+      "clock": 34361.210200005866,
+      "art": "litany",
+      "from": "18-101-guardian1",
+      "to": "player"
+    },
+    {
+      "kind": "state",
+      "clock": 34362.71190000591,
+      "hp": 865,
+      "phase": 1,
+      "hidden": [
+        "minimap"
+      ],
+      "recovery": 34365.21190000591,
+      "playerHP": 42
+    },
+    {
+      "kind": "release",
+      "clock": 34362.71190000591,
+      "art": "litany",
+      "from": "18-101-guardian1",
+      "to": "litany"
+    },
+    {
+      "kind": "impact",
+      "clock": 34362.71190000591,
+      "art": "litany",
+      "from": "18-101-guardian1",
+      "to": "player",
+      "amount": 34,
+      "down": false
+    },
+    {
+      "kind": "hit",
+      "clock": 34362.71190000591,
+      "art": "litany",
+      "from": "18-101-guardian1",
+      "to": "player"
+    },
+    {
+      "kind": "state",
+      "clock": 34363.91110000597,
+      "hp": 838,
+      "phase": 1,
+      "hidden": [
+        "minimap"
+      ],
+      "recovery": 34365.21190000591,
+      "playerHP": 77
+    },
+    {
+      "kind": "magic",
+      "clock": 34363.91110000597,
+      "art": "skill_magic_fire_spark",
+      "from": "player",
+      "to": "18-101-guardian1"
+    },
+    {
+      "kind": "impact",
+      "clock": 34363.91110000597,
+      "art": "skill_magic_fire_spark",
+      "from": "player",
+      "to": "18-101-guardian1",
+      "amount": 27,
+      "down": false
+    },
+    {
+      "kind": "state",
+      "clock": 34366.61150000608,
+      "hp": 838,
+      "phase": 1,
+      "hidden": [
+        "minimap"
+      ],
+      "windup": "litany",
+      "release": 34368.06150000608,
+      "pose": 1.45,
+      "recovery": 34365.21190000591,
+      "playerHP": 77
+    },
+    {
+      "kind": "windup",
+      "clock": 34366.61150000608,
+      "art": "litany",
+      "from": "18-101-guardian1",
+      "to": "player"
+    },
+    {
+      "kind": "state",
+      "clock": 34368.11250000609,
+      "hp": 838,
+      "phase": 1,
+      "hidden": [
+        "minimap"
+      ],
+      "recovery": 34370.61250000609,
+      "playerHP": 43
+    },
+    {
+      "kind": "release",
+      "clock": 34368.11250000609,
+      "art": "litany",
+      "from": "18-101-guardian1",
+      "to": "litany"
+    },
+    {
+      "kind": "impact",
+      "clock": 34368.11250000609,
+      "art": "litany",
+      "from": "18-101-guardian1",
+      "to": "player",
+      "amount": 34,
+      "down": false
+    },
+    {
+      "kind": "hit",
+      "clock": 34368.11250000609,
+      "art": "litany",
+      "from": "18-101-guardian1",
+      "to": "player"
+    },
+    {
+      "kind": "state",
+      "clock": 34368.44780000604,
+      "hp": 811,
+      "phase": 1,
+      "hidden": [
+        "minimap"
+      ],
+      "recovery": 34370.61250000609,
+      "playerHP": 78
+    },
+    {
+      "kind": "magic",
+      "clock": 34368.44780000604,
+      "art": "skill_magic_fire_spark",
+      "from": "player",
+      "to": "18-101-guardian1"
+    },
+    {
+      "kind": "impact",
+      "clock": 34368.44780000604,
+      "art": "skill_magic_fire_spark",
+      "from": "player",
+      "to": "18-101-guardian1",
+      "amount": 27,
+      "down": false
+    },
+    {
+      "kind": "state",
+      "clock": 34372.04750000607,
+      "hp": 811,
+      "phase": 1,
+      "hidden": [
+        "minimap"
+      ],
+      "windup": "litany",
+      "release": 34373.497500006066,
+      "pose": 1.45,
+      "recovery": 34370.61250000609,
+      "playerHP": 78
+    },
+    {
+      "kind": "windup",
+      "clock": 34372.04750000607,
+      "art": "litany",
+      "from": "18-101-guardian1",
+      "to": "player"
+    },
+    {
+      "kind": "state",
+      "clock": 34373.55040000593,
+      "hp": 811,
+      "phase": 1,
+      "hidden": [
+        "minimap"
+      ],
+      "recovery": 34376.05040000593,
+      "playerHP": 44
+    },
+    {
+      "kind": "release",
+      "clock": 34373.55040000593,
+      "art": "litany",
+      "from": "18-101-guardian1",
+      "to": "litany"
+    },
+    {
+      "kind": "impact",
+      "clock": 34373.55040000593,
+      "art": "litany",
+      "from": "18-101-guardian1",
+      "to": "player",
+      "amount": 34,
+      "down": false
+    },
+    {
+      "kind": "hit",
+      "clock": 34373.55040000593,
+      "art": "litany",
+      "from": "18-101-guardian1",
+      "to": "player"
+    },
+    {
+      "kind": "state",
+      "clock": 34373.693800005785,
+      "hp": 784,
+      "phase": 1,
+      "hidden": [
+        "minimap"
+      ],
+      "recovery": 34376.05040000593,
+      "playerHP": 79
+    },
+    {
+      "kind": "magic",
+      "clock": 34373.693800005785,
+      "art": "skill_magic_fire_spark",
+      "from": "player",
+      "to": "18-101-guardian1"
+    },
+    {
+      "kind": "impact",
+      "clock": 34373.693800005785,
+      "art": "skill_magic_fire_spark",
+      "from": "player",
+      "to": "18-101-guardian1",
+      "amount": 27,
+      "down": false
+    },
+    {
+      "kind": "state",
+      "clock": 34377.44280000578,
+      "hp": 784,
+      "phase": 1,
+      "hidden": [
+        "minimap"
+      ],
+      "windup": "litany",
+      "release": 34378.89280000578,
+      "pose": 1.45,
+      "recovery": 34376.05040000593,
+      "playerHP": 79
+    },
+    {
+      "kind": "windup",
+      "clock": 34377.44280000578,
+      "art": "litany",
+      "from": "18-101-guardian1",
+      "to": "player"
+    },
+    {
+      "kind": "state",
+      "clock": 34378.943000005835,
+      "hp": 784,
+      "phase": 1,
+      "hidden": [
+        "minimap"
+      ],
+      "recovery": 34381.443000005835,
+      "playerHP": 45
+    },
+    {
+      "kind": "release",
+      "clock": 34378.943000005835,
+      "art": "litany",
+      "from": "18-101-guardian1",
+      "to": "litany"
+    },
+    {
+      "kind": "impact",
+      "clock": 34378.943000005835,
+      "art": "litany",
+      "from": "18-101-guardian1",
+      "to": "player",
+      "amount": 34,
+      "down": false
+    },
+    {
+      "kind": "hit",
+      "clock": 34378.943000005835,
+      "art": "litany",
+      "from": "18-101-guardian1",
+      "to": "player"
+    },
+    {
+      "kind": "state",
+      "clock": 34379.10840000593,
+      "hp": 757,
+      "phase": 2,
+      "hidden": [
+        "minimap",
+        "bossHp"
+      ],
+      "recovery": 34381.443000005835,
+      "playerHP": 80
+    },
+    {
+      "kind": "magic",
+      "clock": 34379.10840000593,
+      "art": "skill_magic_fire_spark",
+      "from": "player",
+      "to": "18-101-guardian1"
+    },
+    {
+      "kind": "impact",
+      "clock": 34379.10840000593,
+      "art": "skill_magic_fire_spark",
+      "from": "player",
+      "to": "18-101-guardian1",
+      "amount": 27,
+      "down": false
+    },
+    {
+      "kind": "state",
+      "clock": 34382.854900005936,
+      "hp": 757,
+      "phase": 2,
+      "hidden": [
+        "minimap",
+        "bossHp"
+      ],
+      "windup": "litany",
+      "release": 34384.30490000593,
+      "pose": 1.45,
+      "recovery": 34381.443000005835,
+      "playerHP": 80
+    },
+    {
+      "kind": "windup",
+      "clock": 34382.854900005936,
+      "art": "litany",
+      "from": "18-101-guardian1",
+      "to": "player"
+    },
+    {
+      "kind": "state",
+      "clock": 34384.338100005756,
+      "hp": 757,
+      "phase": 2,
+      "hidden": [
+        "minimap",
+        "bossHp"
+      ],
+      "recovery": 34386.838100005756,
+      "playerHP": 42
+    },
+    {
+      "kind": "release",
+      "clock": 34384.338100005756,
+      "art": "litany",
+      "from": "18-101-guardian1",
+      "to": "litany"
+    },
+    {
+      "kind": "impact",
+      "clock": 34384.338100005756,
+      "art": "litany",
+      "from": "18-101-guardian1",
+      "to": "player",
+      "amount": 38,
+      "down": false
+    },
+    {
+      "kind": "hit",
+      "clock": 34384.338100005756,
+      "art": "litany",
+      "from": "18-101-guardian1",
+      "to": "player"
+    },
+    {
+      "kind": "state",
+      "clock": 34384.65440000595,
+      "hp": 730,
+      "phase": 2,
+      "hidden": [
+        "minimap",
+        "bossHp"
+      ],
+      "recovery": 34386.838100005756,
+      "playerHP": 77
+    },
+    {
+      "kind": "magic",
+      "clock": 34384.65440000595,
+      "art": "skill_magic_fire_spark",
+      "from": "player",
+      "to": "18-101-guardian1"
+    },
+    {
+      "kind": "impact",
+      "clock": 34384.65440000595,
+      "art": "skill_magic_fire_spark",
+      "from": "player",
+      "to": "18-101-guardian1",
+      "amount": 27,
+      "down": false
+    },
+    {
+      "kind": "state",
+      "clock": 34388.253400005975,
+      "hp": 730,
+      "phase": 2,
+      "hidden": [
+        "minimap",
+        "bossHp"
+      ],
+      "windup": "litany",
+      "release": 34389.70340000597,
+      "pose": 1.45,
+      "recovery": 34386.838100005756,
+      "playerHP": 77
+    },
+    {
+      "kind": "windup",
+      "clock": 34388.253400005975,
+      "art": "litany",
+      "from": "18-101-guardian1",
+      "to": "player"
+    },
+    {
+      "kind": "state",
+      "clock": 34389.75650000589,
+      "hp": 730,
+      "phase": 2,
+      "hidden": [
+        "minimap",
+        "bossHp"
+      ],
+      "recovery": 34392.25650000589,
+      "playerHP": 39
+    },
+    {
+      "kind": "release",
+      "clock": 34389.75650000589,
+      "art": "litany",
+      "from": "18-101-guardian1",
+      "to": "litany"
+    },
+    {
+      "kind": "impact",
+      "clock": 34389.75650000589,
+      "art": "litany",
+      "from": "18-101-guardian1",
+      "to": "player",
+      "amount": 38,
+      "down": false
+    },
+    {
+      "kind": "hit",
+      "clock": 34389.75650000589,
+      "art": "litany",
+      "from": "18-101-guardian1",
+      "to": "player"
+    },
+    {
+      "kind": "state",
+      "clock": 34389.91910000579,
+      "hp": 703,
+      "phase": 2,
+      "hidden": [
+        "minimap",
+        "bossHp"
+      ],
+      "recovery": 34392.25650000589,
+      "playerHP": 74
+    },
+    {
+      "kind": "magic",
+      "clock": 34389.91910000579,
+      "art": "skill_magic_fire_spark",
+      "from": "player",
+      "to": "18-101-guardian1"
+    },
+    {
+      "kind": "impact",
+      "clock": 34389.91910000579,
+      "art": "skill_magic_fire_spark",
+      "from": "player",
+      "to": "18-101-guardian1",
+      "amount": 27,
+      "down": false
+    },
+    {
+      "kind": "state",
+      "clock": 34393.656700005944,
+      "hp": 703,
+      "phase": 2,
+      "hidden": [
+        "minimap",
+        "bossHp"
+      ],
+      "windup": "litany",
+      "release": 34395.10670000594,
+      "pose": 1.45,
+      "recovery": 34392.25650000589,
+      "playerHP": 74
+    },
+    {
+      "kind": "windup",
+      "clock": 34393.656700005944,
+      "art": "litany",
+      "from": "18-101-guardian1",
+      "to": "player"
+    },
+    {
+      "kind": "state",
+      "clock": 34395.1566000058,
+      "hp": 703,
+      "phase": 2,
+      "hidden": [
+        "minimap",
+        "bossHp"
+      ],
+      "recovery": 34397.6566000058,
+      "playerHP": 36
+    },
+    {
+      "kind": "release",
+      "clock": 34395.1566000058,
+      "art": "litany",
+      "from": "18-101-guardian1",
+      "to": "litany"
+    },
+    {
+      "kind": "impact",
+      "clock": 34395.1566000058,
+      "art": "litany",
+      "from": "18-101-guardian1",
+      "to": "player",
+      "amount": 38,
+      "down": false
+    },
+    {
+      "kind": "hit",
+      "clock": 34395.1566000058,
+      "art": "litany",
+      "from": "18-101-guardian1",
+      "to": "player"
+    },
+    {
+      "kind": "state",
+      "clock": 34395.456600006044,
+      "hp": 676,
+      "phase": 2,
+      "hidden": [
+        "minimap",
+        "bossHp"
+      ],
+      "recovery": 34397.6566000058,
+      "playerHP": 71
+    },
+    {
+      "kind": "magic",
+      "clock": 34395.456600006044,
+      "art": "skill_magic_fire_spark",
+      "from": "player",
+      "to": "18-101-guardian1"
+    },
+    {
+      "kind": "impact",
+      "clock": 34395.456600006044,
+      "art": "skill_magic_fire_spark",
+      "from": "player",
+      "to": "18-101-guardian1",
+      "amount": 27,
+      "down": false
+    },
+    {
+      "kind": "state",
+      "clock": 34398.77340000601,
+      "hp": 670,
+      "phase": 2,
+      "hidden": [
+        "minimap",
+        "bossHp"
+      ],
+      "recovery": 34397.6566000058,
+      "playerHP": 71
+    },
+    {
+      "kind": "magic",
+      "clock": 34398.77340000601,
+      "art": "skill_magic_fire_spark",
+      "from": "player",
+      "to": "18-101-guardian1"
+    },
+    {
+      "kind": "impact",
+      "clock": 34398.77340000601,
+      "art": "skill_magic_fire_spark",
+      "from": "player",
+      "to": "18-101-guardian1",
+      "amount": 6,
+      "down": false
+    },
+    {
+      "kind": "state",
+      "clock": 34399.060800005864,
+      "hp": 670,
+      "phase": 2,
+      "hidden": [
+        "minimap",
+        "bossHp"
+      ],
+      "windup": "litany",
+      "release": 34400.51080000586,
+      "pose": 1.45,
+      "recovery": 34397.6566000058,
+      "playerHP": 71
+    },
+    {
+      "kind": "windup",
+      "clock": 34399.060800005864,
+      "art": "litany",
+      "from": "18-101-guardian1",
+      "to": "player"
+    },
+    {
+      "kind": "state",
+      "clock": 34400.557300005865,
+      "hp": 670,
+      "phase": 2,
+      "hidden": [
+        "minimap",
+        "bossHp"
+      ],
+      "recovery": 34403.057300005865,
+      "playerHP": 33
+    },
+    {
+      "kind": "release",
+      "clock": 34400.557300005865,
+      "art": "litany",
+      "from": "18-101-guardian1",
+      "to": "litany"
+    },
+    {
+      "kind": "impact",
+      "clock": 34400.557300005865,
+      "art": "litany",
+      "from": "18-101-guardian1",
+      "to": "player",
+      "amount": 38,
+      "down": false
+    },
+    {
+      "kind": "hit",
+      "clock": 34400.557300005865,
+      "art": "litany",
+      "from": "18-101-guardian1",
+      "to": "player"
+    },
+    {
+      "kind": "state",
+      "clock": 34402.20630000586,
+      "hp": 643,
+      "phase": 2,
+      "hidden": [
+        "minimap",
+        "bossHp"
+      ],
+      "recovery": 34403.057300005865,
+      "playerHP": 68
+    },
+    {
+      "kind": "magic",
+      "clock": 34402.20630000586,
+      "art": "skill_magic_fire_spark",
+      "from": "player",
+      "to": "18-101-guardian1"
+    },
+    {
+      "kind": "impact",
+      "clock": 34402.20630000586,
+      "art": "skill_magic_fire_spark",
+      "from": "player",
+      "to": "18-101-guardian1",
+      "amount": 27,
+      "down": false
+    },
+    {
+      "kind": "state",
+      "clock": 34404.47250000567,
+      "hp": 643,
+      "phase": 2,
+      "hidden": [
+        "minimap",
+        "bossHp"
+      ],
+      "windup": "litany",
+      "release": 34405.92250000567,
+      "pose": 1.45,
+      "recovery": 34403.057300005865,
+      "playerHP": 68
+    },
+    {
+      "kind": "windup",
+      "clock": 34404.47250000567,
+      "art": "litany",
+      "from": "18-101-guardian1",
+      "to": "player"
+    },
+    {
+      "kind": "state",
+      "clock": 34405.97300000567,
+      "hp": 643,
+      "phase": 2,
+      "hidden": [
+        "minimap",
+        "bossHp"
+      ],
+      "recovery": 34408.47300000567,
+      "playerHP": 30
+    },
+    {
+      "kind": "release",
+      "clock": 34405.97300000567,
+      "art": "litany",
+      "from": "18-101-guardian1",
+      "to": "litany"
+    },
+    {
+      "kind": "impact",
+      "clock": 34405.97300000567,
+      "art": "litany",
+      "from": "18-101-guardian1",
+      "to": "player",
+      "amount": 38,
+      "down": false
+    },
+    {
+      "kind": "hit",
+      "clock": 34405.97300000567,
+      "art": "litany",
+      "from": "18-101-guardian1",
+      "to": "player"
+    },
+    {
+      "kind": "state",
+      "clock": 34406.27980000563,
+      "hp": 616,
+      "phase": 2,
+      "hidden": [
+        "minimap",
+        "bossHp"
+      ],
+      "recovery": 34408.47300000567,
+      "playerHP": 65
+    },
+    {
+      "kind": "magic",
+      "clock": 34406.27980000563,
+      "art": "skill_magic_fire_spark",
+      "from": "player",
+      "to": "18-101-guardian1"
+    },
+    {
+      "kind": "impact",
+      "clock": 34406.27980000563,
+      "art": "skill_magic_fire_spark",
+      "from": "player",
+      "to": "18-101-guardian1",
+      "amount": 27,
+      "down": false
+    },
+    {
+      "kind": "state",
+      "clock": 34409.87600000546,
+      "hp": 616,
+      "phase": 2,
+      "hidden": [
+        "minimap",
+        "bossHp"
+      ],
+      "windup": "litany",
+      "release": 34411.32600000546,
+      "pose": 1.45,
+      "recovery": 34408.47300000567,
+      "playerHP": 100
+    },
+    {
+      "kind": "windup",
+      "clock": 34409.87600000546,
+      "art": "litany",
+      "from": "18-101-guardian1",
+      "to": "player"
+    },
+    {
+      "kind": "state",
+      "clock": 34411.377000005465,
+      "hp": 616,
+      "phase": 2,
+      "hidden": [
+        "minimap",
+        "bossHp"
+      ],
+      "recovery": 34413.877000005465,
+      "playerHP": 62
+    },
+    {
+      "kind": "release",
+      "clock": 34411.377000005465,
+      "art": "litany",
+      "from": "18-101-guardian1",
+      "to": "litany"
+    },
+    {
+      "kind": "impact",
+      "clock": 34411.377000005465,
+      "art": "litany",
+      "from": "18-101-guardian1",
+      "to": "player",
+      "amount": 38,
+      "down": false
+    },
+    {
+      "kind": "hit",
+      "clock": 34411.377000005465,
+      "art": "litany",
+      "from": "18-101-guardian1",
+      "to": "player"
+    },
+    {
+      "kind": "state",
+      "clock": 34411.527700005514,
+      "hp": 589,
+      "phase": 2,
+      "hidden": [
+        "minimap",
+        "bossHp"
+      ],
+      "recovery": 34413.877000005465,
+      "playerHP": 97
+    },
+    {
+      "kind": "magic",
+      "clock": 34411.527700005514,
+      "art": "skill_magic_fire_spark",
+      "from": "player",
+      "to": "18-101-guardian1"
+    },
+    {
+      "kind": "impact",
+      "clock": 34411.527700005514,
+      "art": "skill_magic_fire_spark",
+      "from": "player",
+      "to": "18-101-guardian1",
+      "amount": 27,
+      "down": false
+    },
+    {
+      "kind": "state",
+      "clock": 34415.276900005556,
+      "hp": 589,
+      "phase": 2,
+      "hidden": [
+        "minimap",
+        "bossHp"
+      ],
+      "windup": "litany",
+      "release": 34416.72690000555,
+      "pose": 1.45,
+      "recovery": 34413.877000005465,
+      "playerHP": 97
+    },
+    {
+      "kind": "windup",
+      "clock": 34415.276900005556,
+      "art": "litany",
+      "from": "18-101-guardian1",
+      "to": "player"
+    },
+    {
+      "kind": "state",
+      "clock": 34416.794000005466,
+      "hp": 589,
+      "phase": 2,
+      "hidden": [
+        "minimap",
+        "bossHp"
+      ],
+      "recovery": 34419.294000005466,
+      "playerHP": 59
+    },
+    {
+      "kind": "release",
+      "clock": 34416.794000005466,
+      "art": "litany",
+      "from": "18-101-guardian1",
+      "to": "litany"
+    },
+    {
+      "kind": "impact",
+      "clock": 34416.794000005466,
+      "art": "litany",
+      "from": "18-101-guardian1",
+      "to": "player",
+      "amount": 38,
+      "down": false
+    },
+    {
+      "kind": "hit",
+      "clock": 34416.794000005466,
+      "art": "litany",
+      "from": "18-101-guardian1",
+      "to": "player"
+    },
+    {
+      "kind": "state",
+      "clock": 34417.05610000537,
+      "hp": 562,
+      "phase": 2,
+      "hidden": [
+        "minimap",
+        "bossHp"
+      ],
+      "recovery": 34419.294000005466,
+      "playerHP": 94
+    },
+    {
+      "kind": "magic",
+      "clock": 34417.05610000537,
+      "art": "skill_magic_fire_spark",
+      "from": "player",
+      "to": "18-101-guardian1"
+    },
+    {
+      "kind": "impact",
+      "clock": 34417.05610000537,
+      "art": "skill_magic_fire_spark",
+      "from": "player",
+      "to": "18-101-guardian1",
+      "amount": 27,
+      "down": false
+    },
+    {
+      "kind": "state",
+      "clock": 34420.65710000537,
+      "hp": 562,
+      "phase": 2,
+      "hidden": [
+        "minimap",
+        "bossHp"
+      ],
+      "windup": "litany",
+      "release": 34422.10710000536,
+      "pose": 1.45,
+      "recovery": 34419.294000005466,
+      "playerHP": 94
+    },
+    {
+      "kind": "windup",
+      "clock": 34420.65710000537,
+      "art": "litany",
+      "from": "18-101-guardian1",
+      "to": "player"
+    },
+    {
+      "kind": "state",
+      "clock": 34422.17040000533,
+      "hp": 562,
+      "phase": 2,
+      "hidden": [
+        "minimap",
+        "bossHp"
+      ],
+      "recovery": 34424.67040000533,
+      "playerHP": 56
+    },
+    {
+      "kind": "release",
+      "clock": 34422.17040000533,
+      "art": "litany",
+      "from": "18-101-guardian1",
+      "to": "litany"
+    },
+    {
+      "kind": "impact",
+      "clock": 34422.17040000533,
+      "art": "litany",
+      "from": "18-101-guardian1",
+      "to": "player",
+      "amount": 38,
+      "down": false
+    },
+    {
+      "kind": "hit",
+      "clock": 34422.17040000533,
+      "art": "litany",
+      "from": "18-101-guardian1",
+      "to": "player"
+    },
+    {
+      "kind": "state",
+      "clock": 34422.34690000533,
+      "hp": 535,
+      "phase": 2,
+      "hidden": [
+        "minimap",
+        "bossHp"
+      ],
+      "recovery": 34424.67040000533,
+      "playerHP": 91
+    },
+    {
+      "kind": "magic",
+      "clock": 34422.34690000533,
+      "art": "skill_magic_fire_spark",
+      "from": "player",
+      "to": "18-101-guardian1"
+    },
+    {
+      "kind": "impact",
+      "clock": 34422.34690000533,
+      "art": "skill_magic_fire_spark",
+      "from": "player",
+      "to": "18-101-guardian1",
+      "amount": 27,
+      "down": false
+    },
+    {
+      "kind": "state",
+      "clock": 34426.06880000519,
+      "hp": 535,
+      "phase": 2,
+      "hidden": [
+        "minimap",
+        "bossHp"
+      ],
+      "windup": "litany",
+      "release": 34427.518800005186,
+      "pose": 1.45,
+      "recovery": 34424.67040000533,
+      "playerHP": 91
+    },
+    {
+      "kind": "windup",
+      "clock": 34426.06880000519,
+      "art": "litany",
+      "from": "18-101-guardian1",
+      "to": "player"
+    },
+    {
+      "kind": "state",
+      "clock": 34427.57030000519,
+      "hp": 535,
+      "phase": 2,
+      "hidden": [
+        "minimap",
+        "bossHp"
+      ],
+      "recovery": 34430.07030000519,
+      "playerHP": 53
+    },
+    {
+      "kind": "release",
+      "clock": 34427.57030000519,
+      "art": "litany",
+      "from": "18-101-guardian1",
+      "to": "litany"
+    },
+    {
+      "kind": "impact",
+      "clock": 34427.57030000519,
+      "art": "litany",
+      "from": "18-101-guardian1",
+      "to": "player",
+      "amount": 38,
+      "down": false
+    },
+    {
+      "kind": "hit",
+      "clock": 34427.57030000519,
+      "art": "litany",
+      "from": "18-101-guardian1",
+      "to": "player"
+    },
+    {
+      "kind": "state",
+      "clock": 34427.71640000533,
+      "hp": 508,
+      "phase": 3,
+      "hidden": [
+        "minimap",
+        "bossHp",
+        "damage"
+      ],
+      "recovery": 34430.07030000519,
+      "playerHP": 88
+    },
+    {
+      "kind": "magic",
+      "clock": 34427.71640000533,
+      "art": "skill_magic_fire_spark",
+      "from": "player",
+      "to": "18-101-guardian1"
+    },
+    {
+      "kind": "impact",
+      "clock": 34427.71640000533,
+      "art": "skill_magic_fire_spark",
+      "from": "player",
+      "to": "18-101-guardian1",
+      "amount": 27,
+      "down": false
+    },
+    {
+      "kind": "state",
+      "clock": 34431.46530000519,
+      "hp": 508,
+      "phase": 3,
+      "hidden": [
+        "minimap",
+        "bossHp",
+        "damage"
+      ],
+      "windup": "litany",
+      "release": 34432.91530000519,
+      "pose": 1.45,
+      "recovery": 34430.07030000519,
+      "playerHP": 88
+    },
+    {
+      "kind": "windup",
+      "clock": 34431.46530000519,
+      "art": "litany",
+      "from": "18-101-guardian1",
+      "to": "player"
+    },
+    {
+      "kind": "state",
+      "clock": 34432.96460000539,
+      "hp": 508,
+      "phase": 3,
+      "hidden": [
+        "minimap",
+        "bossHp",
+        "damage"
+      ],
+      "recovery": 34435.46460000539,
+      "playerHP": 45
+    },
+    {
+      "kind": "release",
+      "clock": 34432.96460000539,
+      "art": "litany",
+      "from": "18-101-guardian1",
+      "to": "litany"
+    },
+    {
+      "kind": "impact",
+      "clock": 34432.96460000539,
+      "art": "litany",
+      "from": "18-101-guardian1",
+      "to": "player",
+      "amount": 43,
+      "down": false
+    },
+    {
+      "kind": "hit",
+      "clock": 34432.96460000539,
+      "art": "litany",
+      "from": "18-101-guardian1",
+      "to": "player"
+    },
+    {
+      "kind": "state",
+      "clock": 34433.073500005245,
+      "hp": 481,
+      "phase": 3,
+      "hidden": [
+        "minimap",
+        "bossHp",
+        "damage"
+      ],
+      "recovery": 34435.46460000539,
+      "playerHP": 80
+    },
+    {
+      "kind": "magic",
+      "clock": 34433.073500005245,
+      "art": "skill_magic_fire_spark",
+      "from": "player",
+      "to": "18-101-guardian1"
+    },
+    {
+      "kind": "impact",
+      "clock": 34433.073500005245,
+      "art": "skill_magic_fire_spark",
+      "from": "player",
+      "to": "18-101-guardian1",
+      "amount": 27,
+      "down": false
+    },
+    {
+      "kind": "state",
+      "clock": 34436.52470000505,
+      "hp": 475,
+      "phase": 3,
+      "hidden": [
+        "minimap",
+        "bossHp",
+        "damage"
+      ],
+      "recovery": 34435.46460000539,
+      "playerHP": 80
+    },
+    {
+      "kind": "magic",
+      "clock": 34436.52470000505,
+      "art": "skill_magic_fire_spark",
+      "from": "player",
+      "to": "18-101-guardian1"
+    },
+    {
+      "kind": "impact",
+      "clock": 34436.52470000505,
+      "art": "skill_magic_fire_spark",
+      "from": "player",
+      "to": "18-101-guardian1",
+      "amount": 6,
+      "down": false
+    },
+    {
+      "kind": "state",
+      "clock": 34436.823500005245,
+      "hp": 475,
+      "phase": 3,
+      "hidden": [
+        "minimap",
+        "bossHp",
+        "damage"
+      ],
+      "windup": "litany",
+      "release": 34438.27350000524,
+      "pose": 1.45,
+      "recovery": 34435.46460000539,
+      "playerHP": 80
+    },
+    {
+      "kind": "windup",
+      "clock": 34436.823500005245,
+      "art": "litany",
+      "from": "18-101-guardian1",
+      "to": "player"
+    },
+    {
+      "kind": "state",
+      "clock": 34438.325900005104,
+      "hp": 475,
+      "phase": 3,
+      "hidden": [
+        "minimap",
+        "bossHp",
+        "damage"
+      ],
+      "recovery": 34440.825900005104,
+      "playerHP": 37
+    },
+    {
+      "kind": "release",
+      "clock": 34438.325900005104,
+      "art": "litany",
+      "from": "18-101-guardian1",
+      "to": "litany"
+    },
+    {
+      "kind": "impact",
+      "clock": 34438.325900005104,
+      "art": "litany",
+      "from": "18-101-guardian1",
+      "to": "player",
+      "amount": 43,
+      "down": false
+    },
+    {
+      "kind": "hit",
+      "clock": 34438.325900005104,
+      "art": "litany",
+      "from": "18-101-guardian1",
+      "to": "player"
+    },
+    {
+      "kind": "state",
+      "clock": 34440.56940000486,
+      "hp": 448,
+      "phase": 3,
+      "hidden": [
+        "minimap",
+        "bossHp",
+        "damage"
+      ],
+      "recovery": 34440.825900005104,
+      "playerHP": 72
+    },
+    {
+      "kind": "magic",
+      "clock": 34440.56940000486,
+      "art": "skill_magic_fire_spark",
+      "from": "player",
+      "to": "18-101-guardian1"
+    },
+    {
+      "kind": "impact",
+      "clock": 34440.56940000486,
+      "art": "skill_magic_fire_spark",
+      "from": "player",
+      "to": "18-101-guardian1",
+      "amount": 27,
+      "down": false
+    },
+    {
+      "kind": "state",
+      "clock": 34442.219400004855,
+      "hp": 448,
+      "phase": 3,
+      "hidden": [
+        "minimap",
+        "bossHp",
+        "damage"
+      ],
+      "windup": "litany",
+      "release": 34443.66940000485,
+      "pose": 1.45,
+      "recovery": 34440.825900005104,
+      "playerHP": 72
+    },
+    {
+      "kind": "windup",
+      "clock": 34442.219400004855,
+      "art": "litany",
+      "from": "18-101-guardian1",
+      "to": "player"
+    },
+    {
+      "kind": "state",
+      "clock": 34443.722600004905,
+      "hp": 448,
+      "phase": 3,
+      "hidden": [
+        "minimap",
+        "bossHp",
+        "damage"
+      ],
+      "recovery": 34446.222600004905,
+      "playerHP": 29
+    },
+    {
+      "kind": "release",
+      "clock": 34443.722600004905,
+      "art": "litany",
+      "from": "18-101-guardian1",
+      "to": "litany"
+    },
+    {
+      "kind": "impact",
+      "clock": 34443.722600004905,
+      "art": "litany",
+      "from": "18-101-guardian1",
+      "to": "player",
+      "amount": 43,
+      "down": false
+    },
+    {
+      "kind": "hit",
+      "clock": 34443.722600004905,
+      "art": "litany",
+      "from": "18-101-guardian1",
+      "to": "player"
+    },
+    {
+      "kind": "state",
+      "clock": 34444.57060000514,
+      "hp": 421,
+      "phase": 3,
+      "hidden": [
+        "minimap",
+        "bossHp",
+        "damage"
+      ],
+      "recovery": 34446.222600004905,
+      "playerHP": 99
+    },
+    {
+      "kind": "magic",
+      "clock": 34444.57060000514,
+      "art": "skill_magic_fire_spark",
+      "from": "player",
+      "to": "18-101-guardian1"
+    },
+    {
+      "kind": "impact",
+      "clock": 34444.57060000514,
+      "art": "skill_magic_fire_spark",
+      "from": "player",
+      "to": "18-101-guardian1",
+      "amount": 27,
+      "down": false
+    },
+    {
+      "kind": "state",
+      "clock": 34447.5738000052,
+      "hp": 421,
+      "phase": 3,
+      "hidden": [
+        "minimap",
+        "bossHp",
+        "damage"
+      ],
+      "windup": "litany",
+      "release": 34449.0238000052,
+      "pose": 1.45,
+      "recovery": 34446.222600004905,
+      "playerHP": 99
+    },
+    {
+      "kind": "windup",
+      "clock": 34447.5738000052,
+      "art": "litany",
+      "from": "18-101-guardian1",
+      "to": "player"
+    },
+    {
+      "kind": "state",
+      "clock": 34449.07610000516,
+      "hp": 421,
+      "phase": 3,
+      "hidden": [
+        "minimap",
+        "bossHp",
+        "damage"
+      ],
+      "recovery": 34451.57610000516,
+      "playerHP": 56
+    },
+    {
+      "kind": "release",
+      "clock": 34449.07610000516,
+      "art": "litany",
+      "from": "18-101-guardian1",
+      "to": "litany"
+    },
+    {
+      "kind": "impact",
+      "clock": 34449.07610000516,
+      "art": "litany",
+      "from": "18-101-guardian1",
+      "to": "player",
+      "amount": 43,
+      "down": false
+    },
+    {
+      "kind": "hit",
+      "clock": 34449.07610000516,
+      "art": "litany",
+      "from": "18-101-guardian1",
+      "to": "player"
+    },
+    {
+      "kind": "state",
+      "clock": 34449.37060000515,
+      "hp": 394,
+      "phase": 3,
+      "hidden": [
+        "minimap",
+        "bossHp",
+        "damage"
+      ],
+      "recovery": 34451.57610000516,
+      "playerHP": 91
+    },
+    {
+      "kind": "magic",
+      "clock": 34449.37060000515,
+      "art": "skill_magic_fire_spark",
+      "from": "player",
+      "to": "18-101-guardian1"
+    },
+    {
+      "kind": "impact",
+      "clock": 34449.37060000515,
+      "art": "skill_magic_fire_spark",
+      "from": "player",
+      "to": "18-101-guardian1",
+      "amount": 27,
+      "down": false
+    },
+    {
+      "kind": "state",
+      "clock": 34452.97820000507,
+      "hp": 394,
+      "phase": 3,
+      "hidden": [
+        "minimap",
+        "bossHp",
+        "damage"
+      ],
+      "windup": "litany",
+      "release": 34454.428200005066,
+      "pose": 1.45,
+      "recovery": 34451.57610000516,
+      "playerHP": 91
+    },
+    {
+      "kind": "windup",
+      "clock": 34452.97820000507,
+      "art": "litany",
+      "from": "18-101-guardian1",
+      "to": "player"
+    },
+    {
+      "kind": "state",
+      "clock": 34454.478800004974,
+      "hp": 394,
+      "phase": 3,
+      "hidden": [
+        "minimap",
+        "bossHp",
+        "damage"
+      ],
+      "recovery": 34456.978800004974,
+      "playerHP": 48
+    },
+    {
+      "kind": "release",
+      "clock": 34454.478800004974,
+      "art": "litany",
+      "from": "18-101-guardian1",
+      "to": "litany"
+    },
+    {
+      "kind": "impact",
+      "clock": 34454.478800004974,
+      "art": "litany",
+      "from": "18-101-guardian1",
+      "to": "player",
+      "amount": 43,
+      "down": false
+    },
+    {
+      "kind": "hit",
+      "clock": 34454.478800004974,
+      "art": "litany",
+      "from": "18-101-guardian1",
+      "to": "player"
+    },
+    {
+      "kind": "state",
+      "clock": 34454.66300000502,
+      "hp": 367,
+      "phase": 3,
+      "hidden": [
+        "minimap",
+        "bossHp",
+        "damage"
+      ],
+      "recovery": 34456.978800004974,
+      "playerHP": 83
+    },
+    {
+      "kind": "magic",
+      "clock": 34454.66300000502,
+      "art": "skill_magic_fire_spark",
+      "from": "player",
+      "to": "18-101-guardian1"
+    },
+    {
+      "kind": "impact",
+      "clock": 34454.66300000502,
+      "art": "skill_magic_fire_spark",
+      "from": "player",
+      "to": "18-101-guardian1",
+      "amount": 27,
+      "down": false
+    },
+    {
+      "kind": "state",
+      "clock": 34458.39210000494,
+      "hp": 367,
+      "phase": 3,
+      "hidden": [
+        "minimap",
+        "bossHp",
+        "damage"
+      ],
+      "windup": "litany",
+      "release": 34459.842100004935,
+      "pose": 1.45,
+      "recovery": 34456.978800004974,
+      "playerHP": 83
+    },
+    {
+      "kind": "windup",
+      "clock": 34458.39210000494,
+      "art": "litany",
+      "from": "18-101-guardian1",
+      "to": "player"
+    },
+    {
+      "kind": "state",
+      "clock": 34459.87790000488,
+      "hp": 367,
+      "phase": 3,
+      "hidden": [
+        "minimap",
+        "bossHp",
+        "damage"
+      ],
+      "recovery": 34462.37790000488,
+      "playerHP": 40
+    },
+    {
+      "kind": "release",
+      "clock": 34459.87790000488,
+      "art": "litany",
+      "from": "18-101-guardian1",
+      "to": "litany"
+    },
+    {
+      "kind": "impact",
+      "clock": 34459.87790000488,
+      "art": "litany",
+      "from": "18-101-guardian1",
+      "to": "player",
+      "amount": 43,
+      "down": false
+    },
+    {
+      "kind": "hit",
+      "clock": 34459.87790000488,
+      "art": "litany",
+      "from": "18-101-guardian1",
+      "to": "player"
+    },
+    {
+      "kind": "state",
+      "clock": 34460.16450000479,
+      "hp": 340,
+      "phase": 3,
+      "hidden": [
+        "minimap",
+        "bossHp",
+        "damage"
+      ],
+      "recovery": 34462.37790000488,
+      "playerHP": 75
+    },
+    {
+      "kind": "magic",
+      "clock": 34460.16450000479,
+      "art": "skill_magic_fire_spark",
+      "from": "player",
+      "to": "18-101-guardian1"
+    },
+    {
+      "kind": "impact",
+      "clock": 34460.16450000479,
+      "art": "skill_magic_fire_spark",
+      "from": "player",
+      "to": "18-101-guardian1",
+      "amount": 27,
+      "down": false
+    },
+    {
+      "kind": "state",
+      "clock": 34463.76720000485,
+      "hp": 340,
+      "phase": 3,
+      "hidden": [
+        "minimap",
+        "bossHp",
+        "damage"
+      ],
+      "windup": "litany",
+      "release": 34465.217200004845,
+      "pose": 1.45,
+      "recovery": 34462.37790000488,
+      "playerHP": 75
+    },
+    {
+      "kind": "windup",
+      "clock": 34463.76720000485,
+      "art": "litany",
+      "from": "18-101-guardian1",
+      "to": "player"
+    },
+    {
+      "kind": "state",
+      "clock": 34465.2694000049,
+      "hp": 340,
+      "phase": 3,
+      "hidden": [
+        "minimap",
+        "bossHp",
+        "damage"
+      ],
+      "recovery": 34467.7694000049,
+      "playerHP": 32
+    },
+    {
+      "kind": "release",
+      "clock": 34465.2694000049,
+      "art": "litany",
+      "from": "18-101-guardian1",
+      "to": "litany"
+    },
+    {
+      "kind": "impact",
+      "clock": 34465.2694000049,
+      "art": "litany",
+      "from": "18-101-guardian1",
+      "to": "player",
+      "amount": 43,
+      "down": false
+    },
+    {
+      "kind": "hit",
+      "clock": 34465.2694000049,
+      "art": "litany",
+      "from": "18-101-guardian1",
+      "to": "player"
+    },
+    {
+      "kind": "state",
+      "clock": 34465.57790000466,
+      "hp": 313,
+      "phase": 3,
+      "hidden": [
+        "minimap",
+        "bossHp",
+        "damage"
+      ],
+      "recovery": 34467.7694000049,
+      "playerHP": 67
+    },
+    {
+      "kind": "magic",
+      "clock": 34465.57790000466,
+      "art": "skill_magic_fire_spark",
+      "from": "player",
+      "to": "18-101-guardian1"
+    },
+    {
+      "kind": "impact",
+      "clock": 34465.57790000466,
+      "art": "skill_magic_fire_spark",
+      "from": "player",
+      "to": "18-101-guardian1",
+      "amount": 27,
+      "down": false
+    },
+    {
+      "kind": "state",
+      "clock": 34469.18830000476,
+      "hp": 313,
+      "phase": 3,
+      "hidden": [
+        "minimap",
+        "bossHp",
+        "damage"
+      ],
+      "windup": "litany",
+      "release": 34470.63830000476,
+      "pose": 1.45,
+      "recovery": 34467.7694000049,
+      "playerHP": 100
+    },
+    {
+      "kind": "windup",
+      "clock": 34469.18830000476,
+      "art": "litany",
+      "from": "18-101-guardian1",
+      "to": "player"
+    },
+    {
+      "kind": "state",
+      "clock": 34470.688500004806,
+      "hp": 313,
+      "phase": 3,
+      "hidden": [
+        "minimap",
+        "bossHp",
+        "damage"
+      ],
+      "recovery": 34473.188500004806,
+      "playerHP": 57
+    },
+    {
+      "kind": "release",
+      "clock": 34470.688500004806,
+      "art": "litany",
+      "from": "18-101-guardian1",
+      "to": "litany"
+    },
+    {
+      "kind": "impact",
+      "clock": 34470.688500004806,
+      "art": "litany",
+      "from": "18-101-guardian1",
+      "to": "player",
+      "amount": 43,
+      "down": false
+    },
+    {
+      "kind": "hit",
+      "clock": 34470.688500004806,
+      "art": "litany",
+      "from": "18-101-guardian1",
+      "to": "player"
+    },
+    {
+      "kind": "state",
+      "clock": 34470.7975000048,
+      "hp": 286,
+      "phase": 3,
+      "hidden": [
+        "minimap",
+        "bossHp",
+        "damage"
+      ],
+      "recovery": 34473.188500004806,
+      "playerHP": 92
+    },
+    {
+      "kind": "magic",
+      "clock": 34470.7975000048,
+      "art": "skill_magic_fire_spark",
+      "from": "player",
+      "to": "18-101-guardian1"
+    },
+    {
+      "kind": "impact",
+      "clock": 34470.7975000048,
+      "art": "skill_magic_fire_spark",
+      "from": "player",
+      "to": "18-101-guardian1",
+      "amount": 27,
+      "down": false
+    },
+    {
+      "kind": "state",
+      "clock": 34474.53490000465,
+      "hp": 286,
+      "phase": 3,
+      "hidden": [
+        "minimap",
+        "bossHp",
+        "damage"
+      ],
+      "windup": "litany",
+      "release": 34475.984900004645,
+      "pose": 1.45,
+      "recovery": 34473.188500004806,
+      "playerHP": 92
+    },
+    {
+      "kind": "windup",
+      "clock": 34474.53490000465,
+      "art": "litany",
+      "from": "18-101-guardian1",
+      "to": "player"
+    },
+    {
+      "kind": "state",
+      "clock": 34476.04690000465,
+      "hp": 286,
+      "phase": 3,
+      "hidden": [
+        "minimap",
+        "bossHp",
+        "damage"
+      ],
+      "recovery": 34478.54690000465,
+      "playerHP": 49
+    },
+    {
+      "kind": "release",
+      "clock": 34476.04690000465,
+      "art": "litany",
+      "from": "18-101-guardian1",
+      "to": "litany"
+    },
+    {
+      "kind": "impact",
+      "clock": 34476.04690000465,
+      "art": "litany",
+      "from": "18-101-guardian1",
+      "to": "player",
+      "amount": 43,
+      "down": false
+    },
+    {
+      "kind": "hit",
+      "clock": 34476.04690000465,
+      "art": "litany",
+      "from": "18-101-guardian1",
+      "to": "player"
+    },
+    {
+      "kind": "state",
+      "clock": 34476.32690000489,
+      "hp": 259,
+      "phase": 4,
+      "hidden": [
+        "minimap",
+        "bossHp",
+        "damage"
+      ],
+      "recovery": 34478.54690000465,
+      "playerHP": 84
+    },
+    {
+      "kind": "magic",
+      "clock": 34476.32690000489,
+      "art": "skill_magic_fire_spark",
+      "from": "player",
+      "to": "18-101-guardian1"
+    },
+    {
+      "kind": "impact",
+      "clock": 34476.32690000489,
+      "art": "skill_magic_fire_spark",
+      "from": "player",
+      "to": "18-101-guardian1",
+      "amount": 27,
+      "down": false
+    },
+    {
+      "kind": "state",
+      "clock": 34479.63910000494,
+      "hp": 253,
+      "phase": 4,
+      "hidden": [
+        "minimap",
+        "bossHp",
+        "damage"
+      ],
+      "recovery": 34478.54690000465,
+      "playerHP": 84
+    },
+    {
+      "kind": "magic",
+      "clock": 34479.63910000494,
+      "art": "skill_magic_fire_spark",
+      "from": "player",
+      "to": "18-101-guardian1"
+    },
+    {
+      "kind": "impact",
+      "clock": 34479.63910000494,
+      "art": "skill_magic_fire_spark",
+      "from": "player",
+      "to": "18-101-guardian1",
+      "amount": 6,
+      "down": false
+    },
+    {
+      "kind": "state",
+      "clock": 34479.92760000494,
+      "hp": 253,
+      "phase": 4,
+      "hidden": [
+        "minimap",
+        "bossHp",
+        "damage"
+      ],
+      "windup": "litany",
+      "release": 34481.37760000494,
+      "pose": 1.45,
+      "recovery": 34478.54690000465,
+      "playerHP": 84
+    },
+    {
+      "kind": "windup",
+      "clock": 34479.92760000494,
+      "art": "litany",
+      "from": "18-101-guardian1",
+      "to": "player"
+    },
+    {
+      "kind": "state",
+      "clock": 34481.43150000479,
+      "hp": 253,
+      "phase": 4,
+      "hidden": [
+        "minimap",
+        "bossHp",
+        "damage"
+      ],
+      "recovery": 34483.93150000479,
+      "playerHP": 37
+    },
+    {
+      "kind": "release",
+      "clock": 34481.43150000479,
+      "art": "litany",
+      "from": "18-101-guardian1",
+      "to": "litany"
+    },
+    {
+      "kind": "impact",
+      "clock": 34481.43150000479,
+      "art": "litany",
+      "from": "18-101-guardian1",
+      "to": "player",
+      "amount": 47,
+      "down": false
+    },
+    {
+      "kind": "hit",
+      "clock": 34481.43150000479,
+      "art": "litany",
+      "from": "18-101-guardian1",
+      "to": "player"
+    },
+    {
+      "kind": "state",
+      "clock": 34483.08080000499,
+      "hp": 226,
+      "phase": 4,
+      "hidden": [
+        "minimap",
+        "bossHp",
+        "damage"
+      ],
+      "recovery": 34483.93150000479,
+      "playerHP": 72
+    },
+    {
+      "kind": "magic",
+      "clock": 34483.08080000499,
+      "art": "skill_magic_fire_spark",
+      "from": "player",
+      "to": "18-101-guardian1"
+    },
+    {
+      "kind": "impact",
+      "clock": 34483.08080000499,
+      "art": "skill_magic_fire_spark",
+      "from": "player",
+      "to": "18-101-guardian1",
+      "amount": 27,
+      "down": false
+    },
+    {
+      "kind": "state",
+      "clock": 34485.32930000499,
+      "hp": 226,
+      "phase": 4,
+      "hidden": [
+        "minimap",
+        "bossHp",
+        "damage"
+      ],
+      "windup": "litany",
+      "release": 34486.779300004986,
+      "pose": 1.45,
+      "recovery": 34483.93150000479,
+      "playerHP": 72
+    },
+    {
+      "kind": "windup",
+      "clock": 34485.32930000499,
+      "art": "litany",
+      "from": "18-101-guardian1",
+      "to": "player"
+    },
+    {
+      "kind": "state",
+      "clock": 34486.83120000484,
+      "hp": 226,
+      "phase": 4,
+      "hidden": [
+        "minimap",
+        "bossHp",
+        "damage"
+      ],
+      "recovery": 34489.33120000484,
+      "playerHP": 25
+    },
+    {
+      "kind": "release",
+      "clock": 34486.83120000484,
+      "art": "litany",
+      "from": "18-101-guardian1",
+      "to": "litany"
+    },
+    {
+      "kind": "impact",
+      "clock": 34486.83120000484,
+      "art": "litany",
+      "from": "18-101-guardian1",
+      "to": "player",
+      "amount": 47,
+      "down": false
+    },
+    {
+      "kind": "hit",
+      "clock": 34486.83120000484,
+      "art": "litany",
+      "from": "18-101-guardian1",
+      "to": "player"
+    },
+    {
+      "kind": "state",
+      "clock": 34487.118700004845,
+      "hp": 199,
+      "phase": 4,
+      "hidden": [
+        "minimap",
+        "bossHp",
+        "damage"
+      ],
+      "recovery": 34489.33120000484,
+      "playerHP": 60
+    },
+    {
+      "kind": "magic",
+      "clock": 34487.118700004845,
+      "art": "skill_magic_fire_spark",
+      "from": "player",
+      "to": "18-101-guardian1"
+    },
+    {
+      "kind": "impact",
+      "clock": 34487.118700004845,
+      "art": "skill_magic_fire_spark",
+      "from": "player",
+      "to": "18-101-guardian1",
+      "amount": 27,
+      "down": false
+    },
+    {
+      "kind": "state",
+      "clock": 34490.689600004946,
+      "hp": 199,
+      "phase": 4,
+      "hidden": [
+        "minimap",
+        "bossHp",
+        "damage"
+      ],
+      "windup": "litany",
+      "release": 34492.13960000494,
+      "pose": 1.45,
+      "recovery": 34489.33120000484,
+      "playerHP": 95
+    },
+    {
+      "kind": "windup",
+      "clock": 34490.689600004946,
+      "art": "litany",
+      "from": "18-101-guardian1",
+      "to": "player"
+    },
+    {
+      "kind": "state",
+      "clock": 34492.200800005,
+      "hp": 199,
+      "phase": 4,
+      "hidden": [
+        "minimap",
+        "bossHp",
+        "damage"
+      ],
+      "recovery": 34494.700800005,
+      "playerHP": 48
+    },
+    {
+      "kind": "release",
+      "clock": 34492.200800005,
+      "art": "litany",
+      "from": "18-101-guardian1",
+      "to": "litany"
+    },
+    {
+      "kind": "impact",
+      "clock": 34492.200800005,
+      "art": "litany",
+      "from": "18-101-guardian1",
+      "to": "player",
+      "amount": 47,
+      "down": false
+    },
+    {
+      "kind": "hit",
+      "clock": 34492.200800005,
+      "art": "litany",
+      "from": "18-101-guardian1",
+      "to": "player"
+    },
+    {
+      "kind": "state",
+      "clock": 34492.36660000495,
+      "hp": 172,
+      "phase": 4,
+      "hidden": [
+        "minimap",
+        "bossHp",
+        "damage"
+      ],
+      "recovery": 34494.700800005,
+      "playerHP": 83
+    },
+    {
+      "kind": "magic",
+      "clock": 34492.36660000495,
+      "art": "skill_magic_fire_spark",
+      "from": "player",
+      "to": "18-101-guardian1"
+    },
+    {
+      "kind": "impact",
+      "clock": 34492.36660000495,
+      "art": "skill_magic_fire_spark",
+      "from": "player",
+      "to": "18-101-guardian1",
+      "amount": 27,
+      "down": false
+    },
+    {
+      "kind": "state",
+      "clock": 34496.11360000495,
+      "hp": 172,
+      "phase": 4,
+      "hidden": [
+        "minimap",
+        "bossHp",
+        "damage"
+      ],
+      "windup": "litany",
+      "release": 34497.56360000495,
+      "pose": 1.45,
+      "recovery": 34494.700800005,
+      "playerHP": 83
+    },
+    {
+      "kind": "windup",
+      "clock": 34496.11360000495,
+      "art": "litany",
+      "from": "18-101-guardian1",
+      "to": "player"
+    },
+    {
+      "kind": "state",
+      "clock": 34497.61360000496,
+      "hp": 172,
+      "phase": 4,
+      "hidden": [
+        "minimap",
+        "bossHp",
+        "damage"
+      ],
+      "recovery": 34500.11360000496,
+      "playerHP": 36
+    },
+    {
+      "kind": "release",
+      "clock": 34497.61360000496,
+      "art": "litany",
+      "from": "18-101-guardian1",
+      "to": "litany"
+    },
+    {
+      "kind": "impact",
+      "clock": 34497.61360000496,
+      "art": "litany",
+      "from": "18-101-guardian1",
+      "to": "player",
+      "amount": 47,
+      "down": false
+    },
+    {
+      "kind": "hit",
+      "clock": 34497.61360000496,
+      "art": "litany",
+      "from": "18-101-guardian1",
+      "to": "player"
+    },
+    {
+      "kind": "state",
+      "clock": 34497.910500005055,
+      "hp": 145,
+      "phase": 4,
+      "hidden": [
+        "minimap",
+        "bossHp",
+        "damage"
+      ],
+      "recovery": 34500.11360000496,
+      "playerHP": 71
+    },
+    {
+      "kind": "magic",
+      "clock": 34497.910500005055,
+      "art": "skill_magic_fire_spark",
+      "from": "player",
+      "to": "18-101-guardian1"
+    },
+    {
+      "kind": "impact",
+      "clock": 34497.910500005055,
+      "art": "skill_magic_fire_spark",
+      "from": "player",
+      "to": "18-101-guardian1",
+      "amount": 27,
+      "down": false
+    },
+    {
+      "kind": "state",
+      "clock": 34501.508800005,
+      "hp": 145,
+      "phase": 4,
+      "hidden": [
+        "minimap",
+        "bossHp",
+        "damage"
+      ],
+      "windup": "litany",
+      "release": 34502.958800005,
+      "pose": 1.45,
+      "recovery": 34500.11360000496,
+      "playerHP": 71
+    },
+    {
+      "kind": "windup",
+      "clock": 34501.508800005,
+      "art": "litany",
+      "from": "18-101-guardian1",
+      "to": "player"
+    },
+    {
+      "kind": "state",
+      "clock": 34503.010600004956,
+      "hp": 145,
+      "phase": 4,
+      "hidden": [
+        "minimap",
+        "bossHp",
+        "damage"
+      ],
+      "recovery": 34505.510600004956,
+      "playerHP": 24
+    },
+    {
+      "kind": "release",
+      "clock": 34503.010600004956,
+      "art": "litany",
+      "from": "18-101-guardian1",
+      "to": "litany"
+    },
+    {
+      "kind": "impact",
+      "clock": 34503.010600004956,
+      "art": "litany",
+      "from": "18-101-guardian1",
+      "to": "player",
+      "amount": 47,
+      "down": false
+    },
+    {
+      "kind": "hit",
+      "clock": 34503.010600004956,
+      "art": "litany",
+      "from": "18-101-guardian1",
+      "to": "player"
+    },
+    {
+      "kind": "state",
+      "clock": 34503.167600004956,
+      "hp": 118,
+      "phase": 4,
+      "hidden": [
+        "minimap",
+        "bossHp",
+        "damage"
+      ],
+      "recovery": 34505.510600004956,
+      "playerHP": 59
+    },
+    {
+      "kind": "magic",
+      "clock": 34503.167600004956,
+      "art": "skill_magic_fire_spark",
+      "from": "player",
+      "to": "18-101-guardian1"
+    },
+    {
+      "kind": "impact",
+      "clock": 34503.167600004956,
+      "art": "skill_magic_fire_spark",
+      "from": "player",
+      "to": "18-101-guardian1",
+      "amount": 27,
+      "down": false
+    },
+    {
+      "kind": "state",
+      "clock": 34506.90960000494,
+      "hp": 118,
+      "phase": 4,
+      "hidden": [
+        "minimap",
+        "bossHp",
+        "damage"
+      ],
+      "windup": "litany",
+      "release": 34508.35960000494,
+      "pose": 1.45,
+      "recovery": 34505.510600004956,
+      "playerHP": 59
+    },
+    {
+      "kind": "windup",
+      "clock": 34506.90960000494,
+      "art": "litany",
+      "from": "18-101-guardian1",
+      "to": "player"
+    },
+    {
+      "kind": "state",
+      "clock": 34508.417700004844,
+      "hp": 118,
+      "phase": 4,
+      "hidden": [
+        "minimap",
+        "bossHp",
+        "damage"
+      ],
+      "recovery": 34510.917700004844,
+      "playerHP": 12
+    },
+    {
+      "kind": "release",
+      "clock": 34508.417700004844,
+      "art": "litany",
+      "from": "18-101-guardian1",
+      "to": "litany"
+    },
+    {
+      "kind": "impact",
+      "clock": 34508.417700004844,
+      "art": "litany",
+      "from": "18-101-guardian1",
+      "to": "player",
+      "amount": 47,
+      "down": false
+    },
+    {
+      "kind": "hit",
+      "clock": 34508.417700004844,
+      "art": "litany",
+      "from": "18-101-guardian1",
+      "to": "player"
+    },
+    {
+      "kind": "state",
+      "clock": 34508.73820000484,
+      "hp": 91,
+      "phase": 4,
+      "hidden": [
+        "minimap",
+        "bossHp",
+        "damage"
+      ],
+      "recovery": 34510.917700004844,
+      "playerHP": 12
+    },
+    {
+      "kind": "magic",
+      "clock": 34508.73820000484,
+      "art": "skill_magic_fire_spark",
+      "from": "player",
+      "to": "18-101-guardian1"
+    },
+    {
+      "kind": "impact",
+      "clock": 34508.73820000484,
+      "art": "skill_magic_fire_spark",
+      "from": "player",
+      "to": "18-101-guardian1",
+      "amount": 27,
+      "down": false
+    },
+    {
+      "kind": "state",
+      "clock": 34512.269300005224,
+      "hp": 91,
+      "phase": 4,
+      "hidden": [
+        "minimap",
+        "bossHp",
+        "damage"
+      ],
+      "windup": "litany",
+      "release": 34513.71930000522,
+      "pose": 1.45,
+      "recovery": 34510.917700004844,
+      "playerHP": 12
+    },
+    {
+      "kind": "windup",
+      "clock": 34512.269300005224,
+      "art": "litany",
+      "from": "18-101-guardian1",
+      "to": "player"
+    },
+    {
+      "kind": "state",
+      "clock": 34513.78110000517,
+      "hp": 91,
+      "phase": 4,
+      "hidden": [],
+      "recovery": 34516.28110000517,
+      "playerHP": 0
+    },
+    {
+      "kind": "release",
+      "clock": 34513.78110000517,
+      "art": "litany",
+      "from": "18-101-guardian1",
+      "to": "litany"
+    },
+    {
+      "kind": "impact",
+      "clock": 34513.78110000517,
+      "art": "litany",
+      "from": "18-101-guardian1",
+      "to": "player",
+      "amount": 12,
+      "down": true
+    },
+    {
+      "kind": "hit",
+      "clock": 34513.78110000517,
+      "art": "litany",
+      "from": "18-101-guardian1",
+      "to": "player"
+    }
+  ]
+}

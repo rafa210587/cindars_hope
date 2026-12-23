@@ -1,0 +1,201 @@
+{
+  "68": {
+    "releases": [
+      {
+        "t": 0.75,
+        "action": "lichRaiseBones"
+      },
+      {
+        "t": 2.15,
+        "action": "action_undead_lich_acolyte_ranged"
+      },
+      {
+        "t": 5.75,
+        "action": "action_undead_lich_acolyte_ranged"
+      },
+      {
+        "t": 9.35,
+        "action": "action_undead_lich_acolyte_ranged"
+      },
+      {
+        "t": 12.95,
+        "action": "action_undead_lich_acolyte_ranged"
+      },
+      {
+        "t": 16.55,
+        "action": "action_undead_lich_acolyte_ranged"
+      },
+      {
+        "t": 20.15,
+        "action": "action_undead_lich_acolyte_ranged"
+      },
+      {
+        "t": 23.65,
+        "action": "lichRaiseBones"
+      },
+      {
+        "t": 25.05,
+        "action": "action_undead_lich_acolyte_ranged"
+      },
+      {
+        "t": 28.65,
+        "action": "action_undead_lich_acolyte_ranged"
+      },
+      {
+        "t": 32.25,
+        "action": "action_undead_lich_acolyte_ranged"
+      },
+      {
+        "t": 35.85,
+        "action": "action_undead_lich_acolyte_ranged"
+      },
+      {
+        "t": 39.45,
+        "action": "action_undead_lich_acolyte_ranged"
+      },
+      {
+        "t": 43.05,
+        "action": "action_undead_lich_acolyte_ranged"
+      },
+      {
+        "t": 46.55,
+        "action": "lichRaiseBones"
+      },
+      {
+        "t": 47.95,
+        "action": "action_undead_lich_acolyte_ranged"
+      },
+      {
+        "t": 51.55,
+        "action": "action_undead_lich_acolyte_ranged"
+      },
+      {
+        "t": 55.15,
+        "action": "action_undead_lich_acolyte_ranged"
+      },
+      {
+        "t": 58.75,
+        "action": "action_undead_lich_acolyte_ranged"
+      }
+    ],
+    "heats": [],
+    "adds": 4
+  },
+  "70": {
+    "releases": [
+      {
+        "t": 1.15,
+        "action": "wargolemSteam"
+      },
+      {
+        "t": 6.75,
+        "action": "action_gnome_wargolem_special"
+      },
+      {
+        "t": 7.1,
+        "action": "action_gnome_wargolem_special"
+      },
+      {
+        "t": 7.45,
+        "action": "action_gnome_wargolem_special"
+      },
+      {
+        "t": 10.75,
+        "action": "action_gnome_wargolem_melee"
+      },
+      {
+        "t": 14.65,
+        "action": "wargolemSteam"
+      },
+      {
+        "t": 20.25,
+        "action": "action_gnome_wargolem_special"
+      },
+      {
+        "t": 20.6,
+        "action": "action_gnome_wargolem_special"
+      },
+      {
+        "t": 20.95,
+        "action": "action_gnome_wargolem_special"
+      },
+      {
+        "t": 24.25,
+        "action": "action_gnome_wargolem_melee"
+      },
+      {
+        "t": 25,
+        "action": "wargolemOverheat"
+      },
+      {
+        "t": 30.1,
+        "action": "wargolemSteam"
+      },
+      {
+        "t": 35.7,
+        "action": "action_gnome_wargolem_special"
+      },
+      {
+        "t": 36.05,
+        "action": "action_gnome_wargolem_special"
+      },
+      {
+        "t": 36.4,
+        "action": "action_gnome_wargolem_special"
+      },
+      {
+        "t": 39.7,
+        "action": "action_gnome_wargolem_melee"
+      },
+      {
+        "t": 43.6,
+        "action": "wargolemSteam"
+      },
+      {
+        "t": 49.2,
+        "action": "action_gnome_wargolem_special"
+      },
+      {
+        "t": 49.55,
+        "action": "action_gnome_wargolem_special"
+      },
+      {
+        "t": 49.9,
+        "action": "action_gnome_wargolem_special"
+      },
+      {
+        "t": 50,
+        "action": "wargolemOverheat"
+      },
+      {
+        "t": 56.35,
+        "action": "action_gnome_wargolem_melee"
+      }
+    ],
+    "heats": [
+      {
+        "t": 25,
+        "hot": true
+      },
+      {
+        "t": 29,
+        "hot": false
+      },
+      {
+        "t": 50,
+        "hot": true
+      },
+      {
+        "t": 54,
+        "hot": false
+      }
+    ],
+    "adds": 0
+  },
+  "ward": {
+    "foe": 2,
+    "spent": true,
+    "kills": 0,
+    "site": "128-68-enemy_undead_lich_acolyte0-phylactery"
+  }
+}

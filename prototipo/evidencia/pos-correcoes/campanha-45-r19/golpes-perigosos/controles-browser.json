@@ -1,0 +1,227 @@
+{
+  "result": [
+    {
+      "type": "enemy_corrupted_orc_champion",
+      "input": "aguardar",
+      "events": [
+        {
+          "clock": 50465.26820002357,
+          "hp": 99,
+          "energy": 100,
+          "player": [
+            0.3580000000000001,
+            0.26
+          ],
+          "id": "enemy_corrupted_orc_champion",
+          "pending": null,
+          "uses": 1,
+          "heading": "right"
+        },
+        {
+          "clock": 50465.35460002367,
+          "hp": 98,
+          "energy": 100,
+          "player": [
+            0.3580000000000001,
+            0.26
+          ],
+          "id": "enemy_corrupted_orc_champion",
+          "pending": null,
+          "uses": 1,
+          "heading": "right"
+        },
+        {
+          "clock": 50465.514000023766,
+          "hp": 97,
+          "energy": 100,
+          "player": [
+            0.3580000000000001,
+            0.26
+          ],
+          "id": "enemy_corrupted_orc_champion",
+          "pending": null,
+          "uses": 1,
+          "heading": "right"
+        },
+        {
+          "clock": 50465.663000023764,
+          "hp": 96,
+          "energy": 100,
+          "player": [
+            0.3580000000000001,
+            0.26
+          ],
+          "id": "enemy_corrupted_orc_champion",
+          "pending": null,
+          "uses": 1,
+          "heading": "right"
+        },
+        {
+          "clock": 50465.79970002357,
+          "hp": 95,
+          "energy": 100,
+          "player": [
+            0.3580000000000001,
+            0.26
+          ],
+          "id": "enemy_corrupted_orc_champion",
+          "pending": null,
+          "uses": 1,
+          "heading": "right"
+        },
+        {
+          "clock": 50465.95030002372,
+          "hp": 94,
+          "energy": 100,
+          "player": [
+            0.3580000000000001,
+            0.26
+          ],
+          "id": "enemy_corrupted_orc_champion",
+          "pending": null,
+          "uses": 1,
+          "heading": "right"
+        },
+        {
+          "clock": 50466.09970002357,
+          "hp": 94,
+          "energy": 100,
+          "player": [
+            0.3580000000000001,
+            0.26
+          ],
+          "id": "enemy_corrupted_orc_champion",
+          "pending": "action_corrupted_orc_champion_special",
+          "uses": 1,
+          "heading": "right",
+          "circle": 80
+        },
+        {
+          "clock": 50467.44970002357,
+          "hp": 48,
+          "energy": 100,
+          "player": [
+            0.3580000000000001,
+            0.26
+          ],
+          "id": "enemy_corrupted_orc_champion",
+          "pending": null,
+          "uses": 2,
+          "heading": "right"
+        }
+      ]
+    },
+    {
+      "type": "enemy_construct_sentry",
+      "input": "W por 500 ms",
+      "events": [
+        {
+          "clock": 50465.296800023716,
+          "hp": 99,
+          "energy": 100,
+          "player": [
+            0.3580000000000001,
+            0.26
+          ],
+          "id": "enemy_construct_sentry",
+          "pending": null,
+          "uses": 0,
+          "heading": "right"
+        },
+        {
+          "clock": 50465.44560002367,
+          "hp": 98,
+          "energy": 100,
+          "player": [
+            0.3580000000000001,
+            0.26
+          ],
+          "id": "enemy_construct_sentry",
+          "pending": null,
+          "uses": 0,
+          "heading": "right"
+        },
+        {
+          "clock": 50465.58250002376,
+          "hp": 97,
+          "energy": 100,
+          "player": [
+            0.3580000000000001,
+            0.26
+          ],
+          "id": "enemy_construct_sentry",
+          "pending": null,
+          "uses": 0,
+          "heading": "right"
+        },
+        {
+          "clock": 50465.73150002376,
+          "hp": 96,
+          "energy": 100,
+          "player": [
+            0.3580000000000001,
+            0.26
+          ],
+          "id": "enemy_construct_sentry",
+          "pending": null,
+          "uses": 0,
+          "heading": "right"
+        },
+        {
+          "clock": 50465.88200002376,
+          "hp": 95,
+          "energy": 100,
+          "player": [
+            0.3580000000000001,
+            0.26
+          ],
+          "id": "enemy_construct_sentry",
+          "pending": null,
+          "uses": 0,
+          "heading": "right"
+        },
+        {
+          "clock": 50466.03240002362,
+          "hp": 94,
+          "energy": 100,
+          "player": [
+            0.3580000000000001,
+            0.26
+          ],
+          "id": "enemy_construct_sentry",
+          "pending": null,
+          "uses": 0,
+          "heading": "right"
+        },
+        {
+          "clock": 50466.18230002372,
+          "hp": 94,
+          "energy": 100,
+          "player": [
+            0.3580000000000001,
+            0.26
+          ],
+          "id": "enemy_construct_sentry",
+          "pending": "action_construct_sentry_special",
+          "uses": 0,
+          "heading": "right",
+          "width": 13
+        },
+        {
+          "clock": 50467.53560002367,
+          "hp": 94,
+          "energy": 100,
+          "player": [
+            0.3580000000000001,
+            0.23069909375000003
+          ],
+          "id": "enemy_construct_sentry",
+          "pending": null,
+          "uses": 1,
+          "heading": "up"
+        }
+      ]
+    }
+  ],
+  "errors": []
+}

@@ -1,0 +1,450 @@
+{
+  "day": 113,
+  "start": 7474,
+  "route": [
+    [
+      "Bosque",
+      30
+    ],
+    [
+      "Criação de animais",
+      11
+    ],
+    [
+      "town",
+      27
+    ],
+    [
+      "Mercado",
+      150
+    ],
+    [
+      "farm",
+      161
+    ],
+    [
+      "Pesca",
+      17
+    ],
+    [
+      "Canteiros",
+      17
+    ],
+    [
+      "Próximo canteiro",
+      3
+    ],
+    [
+      "Próximo canteiro",
+      3
+    ],
+    [
+      "Próximo canteiro",
+      3
+    ],
+    [
+      "Próximo canteiro",
+      2
+    ],
+    [
+      "Próximo canteiro",
+      7
+    ],
+    [
+      "Próximo canteiro",
+      3
+    ],
+    [
+      "Próximo canteiro",
+      3
+    ],
+    [
+      "Próximo canteiro",
+      3
+    ],
+    [
+      "Próximo canteiro",
+      3
+    ],
+    [
+      "Próximo canteiro",
+      8
+    ],
+    [
+      "Próximo canteiro",
+      3
+    ],
+    [
+      "Próximo canteiro",
+      5
+    ],
+    [
+      "Próximo canteiro",
+      3
+    ],
+    [
+      "Próximo canteiro",
+      23
+    ],
+    [
+      "Próximo canteiro",
+      3
+    ],
+    [
+      "Próximo canteiro",
+      6
+    ],
+    [
+      "Próximo canteiro",
+      3
+    ],
+    [
+      "Próximo canteiro",
+      11
+    ],
+    [
+      "Próximo canteiro",
+      3
+    ],
+    [
+      "Irrigação 736,528",
+      16
+    ],
+    [
+      "Canteiros",
+      3
+    ],
+    [
+      "Próximo canteiro",
+      6
+    ],
+    [
+      "Próximo canteiro",
+      3
+    ],
+    [
+      "Próximo canteiro",
+      22
+    ],
+    [
+      "Próximo canteiro",
+      3
+    ],
+    [
+      "Próximo canteiro",
+      6
+    ],
+    [
+      "Próximo canteiro",
+      3
+    ],
+    [
+      "Próximo canteiro",
+      11
+    ],
+    [
+      "Próximo canteiro",
+      3
+    ],
+    [
+      "Irrigação 736,528",
+      16
+    ],
+    [
+      "Canteiros",
+      3
+    ],
+    [
+      "Próximo canteiro",
+      6
+    ],
+    [
+      "Próximo canteiro",
+      3
+    ],
+    [
+      "Próximo canteiro",
+      15
+    ],
+    [
+      "Próximo canteiro",
+      3
+    ],
+    [
+      "Próximo canteiro",
+      6
+    ],
+    [
+      "Próximo canteiro",
+      3
+    ],
+    [
+      "Próximo canteiro",
+      11
+    ],
+    [
+      "Próximo canteiro",
+      3
+    ],
+    [
+      "Pausa na lavoura",
+      120
+    ],
+    [
+      "Canteiros",
+      1
+    ],
+    [
+      "Próximo canteiro",
+      6
+    ],
+    [
+      "Próximo canteiro",
+      3
+    ],
+    [
+      "Próximo canteiro",
+      11
+    ],
+    [
+      "Próximo canteiro",
+      3
+    ],
+    [
+      "Próximo canteiro",
+      6
+    ],
+    [
+      "Próximo canteiro",
+      3
+    ],
+    [
+      "Próximo canteiro",
+      11
+    ],
+    [
+      "Próximo canteiro",
+      3
+    ],
+    [
+      "Irrigação 736,528",
+      26
+    ],
+    [
+      "Canteiros",
+      4
+    ],
+    [
+      "Próximo canteiro",
+      6
+    ],
+    [
+      "Próximo canteiro",
+      3
+    ],
+    [
+      "Voltar ao primeiro",
+      24
+    ],
+    [
+      "Caixa de remessas",
+      19
+    ],
+    [
+      "Descanso",
+      15
+    ]
+  ],
+  "weather": "Nublado",
+  "cost": {
+    "hoe2": 540,
+    "feed": 210,
+    "crystal_berry": 252,
+    "maintenance": 60
+  },
+  "sales": {
+    "item_animal_egg_premium": 72,
+    "item_animal_cow_milk_premium": 106,
+    "item_animal_wool_premium": 226,
+    "item_crop_winter_leek": 179,
+    "item_crop_sunpepper": 429,
+    "item_crop_brigandini_grape": 967
+  },
+  "units": {
+    "item_animal_egg_premium": 4,
+    "item_animal_cow_milk_premium": 2,
+    "item_animal_wool_premium": 2,
+    "item_crop_winter_leek": 8,
+    "item_crop_sunpepper": 14,
+    "item_crop_brigandini_grape": 24
+  },
+  "planted": [
+    "item_seed_crystal_berry",
+    "item_seed_crystal_berry",
+    "item_seed_crystal_berry",
+    "item_seed_crystal_berry",
+    "item_seed_crystal_berry",
+    "item_seed_crystal_berry",
+    "item_seed_crystal_berry",
+    "item_seed_crystal_berry",
+    "item_seed_crystal_berry",
+    "item_seed_crystal_berry",
+    "item_seed_crystal_berry",
+    "item_seed_crystal_berry",
+    "item_seed_crystal_berry",
+    "item_seed_crystal_berry"
+  ],
+  "water": 30,
+  "harvest": 23,
+  "min": 5,
+  "spent": 143,
+  "feed": {},
+  "herd": {
+    "chicken": 4,
+    "cow": 2,
+    "goat": 2,
+    "sheep": 2
+  },
+  "issues": [],
+  "automatic": [
+    "animal_chicken",
+    "animal_chicken#2",
+    "animal_chicken#3",
+    "animal_chicken#4",
+    "animal_cow",
+    "animal_goat",
+    "animal_sheep",
+    "animal_cow#2",
+    "animal_goat#2",
+    "animal_sheep#2"
+  ],
+  "stones": 0,
+  "irrigated": 16,
+  "served": [
+    [
+      "greenhouse",
+      0,
+      2,
+      "iron"
+    ],
+    [
+      "farm",
+      0,
+      3,
+      "iron"
+    ],
+    [
+      "greenhouse",
+      1,
+      7,
+      "iron"
+    ],
+    [
+      "greenhouse",
+      2,
+      4,
+      "arcane"
+    ]
+  ],
+  "initialWater": 9,
+  "trees": 3,
+  "axeEnergy": 9,
+  "coopBatch": 4,
+  "barnBatch": 4,
+  "bought": 50,
+  "refills": 1,
+  "ripe": 23,
+  "glassUnits": {
+    "item_crop_sunpepper": 14,
+    "item_crop_brigandini_grape": 24
+  },
+  "wings": {
+    "0": {
+      "item_crop_sunpepper": 12
+    },
+    "1": {
+      "item_crop_sunpepper": 2
+    },
+    "2": {
+      "item_crop_brigandini_grape": 24
+    }
+  },
+  "transferred": 13,
+  "paused": true,
+  "occupied": 32,
+  "lastWater": 7,
+  "field": [
+    "item_seed_crystal_berry",
+    "item_seed_crystal_berry",
+    "item_seed_crystal_berry",
+    "item_seed_crystal_berry",
+    "item_seed_crystal_berry",
+    "item_seed_crystal_berry",
+    "item_seed_crystal_berry",
+    "item_seed_crystal_berry",
+    "item_seed_crystal_berry",
+    "item_seed_crystal_berry",
+    "item_seed_crystal_berry",
+    "item_seed_crystal_berry",
+    "item_seed_crystal_berry",
+    "item_seed_crystal_berry",
+    "item_seed_crystal_berry",
+    "item_seed_sunpepper",
+    "item_seed_sunpepper",
+    "item_seed_sunpepper",
+    "item_seed_sunpepper",
+    "item_seed_sunpepper",
+    "item_seed_sunpepper",
+    "item_seed_sunpepper",
+    "item_seed_sunpepper",
+    "item_seed_sunpepper",
+    "item_seed_sunpepper",
+    "item_seed_sunpepper",
+    "item_seed_sunpepper",
+    "item_seed_sunpepper",
+    "item_seed_brigandini_grape",
+    "item_seed_brigandini_grape",
+    "item_seed_brigandini_grape",
+    "item_seed_brigandini_grape",
+    "item_seed_brigandini_grape",
+    "item_seed_brigandini_grape",
+    "item_seed_brigandini_grape",
+    "item_seed_brigandini_grape",
+    "item_seed_brigandini_grape",
+    "item_seed_brigandini_grape",
+    "item_seed_brigandini_grape",
+    "item_seed_brigandini_grape",
+    "item_seed_brigandini_grape",
+    "item_seed_brigandini_grape",
+    "item_seed_brigandini_grape",
+    "item_seed_brigandini_grape",
+    "item_seed_brigandini_grape",
+    "item_seed_brigandini_grape"
+  ],
+  "plots": 46,
+  "fieldHour": "22h50",
+  "hour": "23h20",
+  "energy": 47,
+  "stock": 63,
+  "end": 8391,
+  "wood": 126,
+  "stone": 4,
+  "left": 45,
+  "levels": {
+    "coop": 3,
+    "expansion": 1,
+    "barn": 3,
+    "greenhouse": 3
+  },
+  "tools": {
+    "water": 4,
+    "hoe": 1,
+    "axe": 3,
+    "order": {
+      "id": "hoe",
+      "tier": 2,
+      "paid": 540,
+      "ready": 115
+    }
+  }
+}

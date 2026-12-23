@@ -1,0 +1,1 @@
+Atualizar ferrão da wyvern e recuar quando PV cair abaixo de 60% durante a recuperação da poção

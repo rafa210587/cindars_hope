@@ -1,0 +1,405 @@
+[
+  {
+    "action": "Campanha retomada",
+    "day": 1398,
+    "scene": "cave",
+    "run": 153,
+    "floor": 91,
+    "x": 0.10194506250000013,
+    "y": 0.8869877554687476,
+    "hp": 116,
+    "dead": false,
+    "mana": 180,
+    "free": 0,
+    "water": 0,
+    "engraving": 0,
+    "peace": false,
+    "owned": false,
+    "wardens": [
+      {
+        "id": "153-91-e62",
+        "hp": 138,
+        "x": 0.3697916666666667,
+        "y": 0.6484375,
+        "dist": 956.9339597871009,
+        "sight": true,
+        "pending": null
+      },
+      {
+        "id": "153-91-e63",
+        "hp": 138,
+        "x": 0.3802083333333333,
+        "y": 0.6171875,
+        "dist": 1017.8594729703211,
+        "sight": true,
+        "pending": null
+      }
+    ],
+    "threat": false,
+    "msg": "Recarga · 1.2 s"
+  },
+  {
+    "action": "Espaço preparado para frasco e gravura",
+    "day": 1398,
+    "scene": "farm",
+    "run": 153,
+    "floor": 91,
+    "x": 0.779,
+    "y": 0.403,
+    "hp": 106,
+    "dead": false,
+    "mana": 180,
+    "free": 2,
+    "water": 0,
+    "engraving": 0,
+    "peace": false,
+    "owned": false,
+    "wardens": [
+      {
+        "id": "153-91-e63",
+        "hp": 138,
+        "x": 0.3802083333333333,
+        "y": 0.6171875,
+        "dist": 1301.253124522666,
+        "sight": true,
+        "pending": null
+      },
+      {
+        "id": "153-91-e62",
+        "hp": 138,
+        "x": 0.3697916666666667,
+        "y": 0.6484375,
+        "dist": 1353.8586684288725,
+        "sight": true,
+        "pending": null
+      }
+    ],
+    "threat": false,
+    "msg": "175 × Pedra na remessa."
+  },
+  {
+    "action": "Água Viva engarrafada",
+    "day": 1398,
+    "scene": "farm",
+    "run": 153,
+    "floor": 91,
+    "x": 0.17,
+    "y": 0.46,
+    "hp": 106,
+    "dead": false,
+    "mana": 180,
+    "free": 1,
+    "water": 1,
+    "engraving": 0,
+    "peace": false,
+    "owned": false,
+    "wardens": [
+      {
+        "id": "153-91-e63",
+        "hp": 138,
+        "x": 0.3802083333333333,
+        "y": 0.6171875,
+        "dist": 721.5528144217856,
+        "sight": true,
+        "pending": null
+      },
+      {
+        "id": "153-91-e62",
+        "hp": 138,
+        "x": 0.3697916666666667,
+        "y": 0.6484375,
+        "dist": 725.0072992736003,
+        "sight": true,
+        "pending": null
+      }
+    ],
+    "threat": false,
+    "msg": "1 frasco(s) de água viva."
+  },
+  {
+    "action": "Retorno à expedição",
+    "day": 1398,
+    "scene": "cave",
+    "run": 153,
+    "floor": 91,
+    "x": 0.21028029444378152,
+    "y": 0.7725102651016044,
+    "hp": 106,
+    "dead": false,
+    "mana": 180,
+    "free": 1,
+    "water": 1,
+    "engraving": 0,
+    "peace": false,
+    "owned": false,
+    "wardens": [
+      {
+        "id": "153-91-e62",
+        "hp": 138,
+        "x": 0.3697916666666667,
+        "y": 0.6484375,
+        "dist": 551.9835930269854,
+        "sight": true,
+        "pending": null
+      },
+      {
+        "id": "153-91-e63",
+        "hp": 138,
+        "x": 0.3802083333333333,
+        "y": 0.6171875,
+        "dist": 611.3035496181685,
+        "sight": true,
+        "pending": null
+      }
+    ],
+    "threat": false,
+    "msg": "Chegada · Caverna"
+  },
+  {
+    "action": "Consulta longe do guardião",
+    "day": 1398,
+    "scene": "cave",
+    "run": 153,
+    "floor": 91,
+    "x": 0.21028029444378152,
+    "y": 0.7725102651016044,
+    "hp": 106,
+    "dead": false,
+    "mana": 180,
+    "free": 1,
+    "water": 1,
+    "engraving": 0,
+    "peace": false,
+    "owned": false,
+    "wardens": [
+      {
+        "id": "153-91-e62",
+        "hp": 138,
+        "x": 0.3697916666666667,
+        "y": 0.6484375,
+        "dist": 551.9835930269854,
+        "sight": true,
+        "pending": null
+      },
+      {
+        "id": "153-91-e63",
+        "hp": 138,
+        "x": 0.3802083333333333,
+        "y": 0.6171875,
+        "dist": 611.3035496181685,
+        "sight": true,
+        "pending": null
+      }
+    ],
+    "threat": false,
+    "msg": "Chegada · Caverna",
+    "actions": [
+      {
+        "enabled": true,
+        "text": "Oferenda ao Guardião do Silêncio\n1 Água Viva"
+      }
+    ]
+  },
+  {
+    "action": "Campanha retomada",
+    "day": 1398,
+    "scene": "cave",
+    "run": 153,
+    "floor": 91,
+    "x": 0.21028029444378152,
+    "y": 0.7725102651016044,
+    "hp": 106,
+    "dead": false,
+    "mana": 180,
+    "free": 1,
+    "water": 1,
+    "engraving": 0,
+    "peace": false,
+    "owned": false,
+    "wardens": [
+      {
+        "id": "153-91-e62",
+        "hp": 138,
+        "x": 0.3697916666666667,
+        "y": 0.6484375,
+        "dist": 551.9835930269854,
+        "sight": true,
+        "pending": null
+      },
+      {
+        "id": "153-91-e63",
+        "hp": 138,
+        "x": 0.3802083333333333,
+        "y": 0.6171875,
+        "dist": 611.3035496181685,
+        "sight": true,
+        "pending": null
+      }
+    ],
+    "threat": false,
+    "msg": "Chegada · Caverna"
+  },
+  {
+    "action": "Consulta longe do guardião",
+    "day": 1398,
+    "scene": "cave",
+    "run": 153,
+    "floor": 91,
+    "x": 0.21028029444378152,
+    "y": 0.7725102651016044,
+    "hp": 106,
+    "dead": false,
+    "mana": 180,
+    "free": 1,
+    "water": 1,
+    "engraving": 0,
+    "peace": false,
+    "owned": false,
+    "wardens": [
+      {
+        "id": "153-91-e62",
+        "hp": 138,
+        "x": 0.3697916666666667,
+        "y": 0.6484375,
+        "dist": 551.9835930269854,
+        "sight": true,
+        "pending": null
+      },
+      {
+        "id": "153-91-e63",
+        "hp": 138,
+        "x": 0.3802083333333333,
+        "y": 0.6171875,
+        "dist": 611.3035496181685,
+        "sight": true,
+        "pending": null
+      }
+    ],
+    "threat": false,
+    "msg": "Chegada · Caverna",
+    "actions": []
+  },
+  {
+    "action": "Interação E no guardião",
+    "day": 1398,
+    "scene": "cave",
+    "run": 153,
+    "floor": 91,
+    "x": 0.36080662201913133,
+    "y": 0.6628919644258074,
+    "hp": 103,
+    "dead": false,
+    "mana": 180,
+    "free": 1,
+    "water": 1,
+    "engraving": 0,
+    "peace": false,
+    "owned": false,
+    "wardens": [
+      {
+        "id": "153-91-e62",
+        "hp": 138,
+        "x": 0.3697916666666667,
+        "y": 0.6484375,
+        "dist": 40.47463354946812,
+        "sight": true,
+        "pending": null
+      },
+      {
+        "id": "153-91-e63",
+        "hp": 138,
+        "x": 0.3802083333333333,
+        "y": 0.6171875,
+        "dist": 110.96791762246066,
+        "sight": true,
+        "pending": null
+      }
+    ],
+    "threat": false,
+    "msg": "Chegada · Caverna",
+    "actions": [
+      {
+        "enabled": true,
+        "text": "Oferenda ao Guardião do Silêncio\n1 Água Viva"
+      }
+    ]
+  },
+  {
+    "action": "Guardião pacificado",
+    "day": 1398,
+    "scene": "cave",
+    "run": 153,
+    "floor": 91,
+    "x": 0.36080662201913133,
+    "y": 0.6628919644258074,
+    "hp": 103,
+    "dead": false,
+    "mana": 180,
+    "free": 1,
+    "water": 0,
+    "engraving": 1,
+    "peace": true,
+    "owned": true,
+    "wardens": [
+      {
+        "id": "153-91-e62",
+        "hp": 138,
+        "x": 0.3697916666666667,
+        "y": 0.6484375,
+        "dist": 40.47463354946812,
+        "sight": true,
+        "pending": null
+      },
+      {
+        "id": "153-91-e63",
+        "hp": 138,
+        "x": 0.3802083333333333,
+        "y": 0.6171875,
+        "dist": 110.96791762246066,
+        "sight": true,
+        "pending": null
+      }
+    ],
+    "threat": false,
+    "msg": "O Guardião aceitou a oferenda."
+  },
+  {
+    "action": "Paz e gravura após recarga",
+    "day": 1398,
+    "scene": "cave",
+    "run": 153,
+    "floor": 91,
+    "x": 0.36080662201913133,
+    "y": 0.6628919644258074,
+    "hp": 103,
+    "dead": false,
+    "mana": 180,
+    "free": 1,
+    "water": 0,
+    "engraving": 1,
+    "peace": true,
+    "owned": true,
+    "wardens": [
+      {
+        "id": "153-91-e62",
+        "hp": 138,
+        "x": 0.3697916666666667,
+        "y": 0.6484375,
+        "dist": 40.47463354946812,
+        "sight": true,
+        "pending": null
+      },
+      {
+        "id": "153-91-e63",
+        "hp": 138,
+        "x": 0.3802083333333333,
+        "y": 0.6171875,
+        "dist": 110.96791762246066,
+        "sight": true,
+        "pending": null
+      }
+    ],
+    "threat": false,
+    "msg": "O Guardião aceitou a oferenda."
+  }
+]

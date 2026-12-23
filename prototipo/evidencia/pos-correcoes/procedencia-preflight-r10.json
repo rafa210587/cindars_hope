@@ -1,0 +1,12 @@
+{
+  "afterSlotSync": [
+    {
+      "id": "item_consumable_potion_hp_small",
+      "n": 2
+    }
+  ],
+  "currentSaveVersion": 1,
+  "currentLoaderPreservesUnknown": true,
+  "v6IsRejected": true,
+  "v6OriginalBytesUnchangedAtRead": true
+}

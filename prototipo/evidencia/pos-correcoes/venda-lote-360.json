@@ -1,0 +1,21 @@
+{
+  "viewport": [
+    360,
+    800
+  ],
+  "source": "cópia integral R2 no slot teste",
+  "quantity": 241,
+  "unit": 9,
+  "initialGold": 78,
+  "finalGold": 2247,
+  "log": [
+    {
+      "quantity": 40,
+      "preview": "Resumo da venda\nCouro ×40\nEspaço 1\n360 moedas\nOuro a receber\n360 moedas\nSaldo após a venda\n438 moedas\nConfirmar vendaLimpar seleção"
+    },
+    {
+      "quantity": 201,
+      "preview": "Resumo da venda\nCouro ×201\nEspaço 1\n1.809 moedas\nOuro a receber\n1.809 moedas\nSaldo após a venda\n2.247 moedas\nConfirmar vendaLimpar seleção"
+    }
+  ]
+}

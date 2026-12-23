@@ -1,0 +1,138 @@
+{
+  "source": "prototipo/evidencia/pos-correcoes/campanha-45-r16/travessia-guardiao/chegada-100.json",
+  "sourceSha": "da1e4cc8ae94236d419412c4d167802bbb60ecce134cf96452d80dee678be925",
+  "sourcePreserved": true,
+  "seconds": 582.38,
+  "endReason": "KO",
+  "initial": {
+    "scene": "cave",
+    "floor": 100,
+    "run": 18,
+    "clock": 33797.29,
+    "hp": 76,
+    "mana": 23,
+    "energy": 7.3,
+    "weapon": "weapon_bow_basic",
+    "integrity": 19,
+    "spell": "spell_ice_nova",
+    "clockSpell": 33788.29040000493,
+    "guard": 33785.34360000498,
+    "barrier": 0,
+    "potions": 23,
+    "kills": 4547,
+    "dead": false,
+    "level": 57,
+    "x": 0.17,
+    "y": 0.8068,
+    "panel": "",
+    "foes": 68,
+    "near": 449,
+    "threat": null,
+    "visibleBoss": null,
+    "bosses": [
+      {
+        "id": "enemy_draconic_elder",
+        "hp": 830,
+        "max": 830,
+        "phase": 1,
+        "sealed": false
+      }
+    ],
+    "message": "Andar 100 · Portão do Carcereiro"
+  },
+  "final": {
+    "scene": "cave",
+    "floor": 101,
+    "run": 18,
+    "clock": 34256.04,
+    "hp": 0,
+    "mana": 117.7,
+    "energy": 63.9,
+    "weapon": null,
+    "spell": "spell_ice_nova",
+    "clockSpell": 34249.45050000581,
+    "guard": 34257.738200005864,
+    "barrier": 0,
+    "potions": 0,
+    "kills": 4598,
+    "dead": true,
+    "level": 58,
+    "x": 0.1869,
+    "y": 0.803,
+    "panel": "corpse",
+    "foes": 53,
+    "near": 50,
+    "threat": null,
+    "visibleBoss": null,
+    "bosses": [
+      {
+        "id": "boss_vel_karaum",
+        "hp": 1100,
+        "max": 1100,
+        "phase": 1,
+        "sealed": false
+      },
+      {
+        "id": "boss_cindrathel",
+        "hp": 1150,
+        "max": 1150,
+        "phase": 1,
+        "sealed": true
+      },
+      {
+        "id": "boss_archivist_of_silence",
+        "hp": 1040,
+        "max": 1040,
+        "phase": 1,
+        "sealed": true
+      }
+    ],
+    "message": "Guarda erguida."
+  },
+  "counts": {
+    "attacks": 438,
+    "casts": 60,
+    "guards": 63,
+    "sleeps": 5,
+    "potions": 70
+  },
+  "resourceDebits": {
+    "av:magic spell_arcane_barrier": {
+      "inputs": 7,
+      "withManaDebit": 7,
+      "withEnergyDebit": 0,
+      "manaSpent": 140,
+      "energySpent": 0,
+      "insufficient": 0,
+      "onCooldown": 0
+    },
+    "av:light": {
+      "inputs": 435,
+      "withManaDebit": 0,
+      "withEnergyDebit": 309,
+      "manaSpent": 0,
+      "energySpent": 1583,
+      "insufficient": 0,
+      "onCooldown": 126
+    },
+    "av:magic spell_ice_nova": {
+      "inputs": 52,
+      "withManaDebit": 52,
+      "withEnergyDebit": 0,
+      "manaSpent": 1144,
+      "energySpent": 0,
+      "insufficient": 0,
+      "onCooldown": 0
+    },
+    "av:block": {
+      "inputs": 62,
+      "withManaDebit": 0,
+      "withEnergyDebit": 62,
+      "manaSpent": 0,
+      "energySpent": 186,
+      "insufficient": 0,
+      "onCooldown": 0
+    }
+  },
+  "pageErrors": []
+}

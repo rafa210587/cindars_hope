@@ -1,0 +1,265 @@
+[
+  {
+    "mode": "bloqueio-1",
+    "warning": {
+      "actor": "188-85-e7",
+      "id": "reaverPhaseRend",
+      "t": 105321.91360008041,
+      "at": 105322.10000008042,
+      "remaining": 0.18640000000596046,
+      "duration": 0.9,
+      "forward": 38.619640997858696,
+      "length": 38.6196409978587,
+      "lateral": 0,
+      "width": 16,
+      "hero": [
+        0.6012834142238634,
+        0.5120359734190685
+      ],
+      "source": [
+        0.5890225961714307,
+        0.5162023285596753
+      ],
+      "target": [
+        0.6012834142238634,
+        0.5120359734190685
+      ]
+    },
+    "firstDodge": null,
+    "damageFromWarnedStrike": 0,
+    "allRendDamage": 39,
+    "remaining": 1455.9812789540358,
+    "wall": 4.25989999997546,
+    "outcome": "KO",
+    "hp": 0,
+    "reentered": false,
+    "otherDamage": 54,
+    "vigorAtBlockedCheck": [
+      2.4014000000059603
+    ],
+    "leechHitsBeforeBlockedCheck": 1,
+    "nDodge": 0
+  },
+  {
+    "mode": "bloqueio-2",
+    "warning": {
+      "actor": "188-85-e4",
+      "id": "reaverPhaseRend",
+      "t": 105322.03580008043,
+      "at": 105322.54860008041,
+      "remaining": 0.512799999982235,
+      "duration": 0.9,
+      "forward": 25.989238613877205,
+      "length": 25.989238613877205,
+      "lateral": 0,
+      "width": 16,
+      "hero": [
+        0.6012834142238634,
+        0.5120359734190685
+      ],
+      "source": [
+        0.5965855858485657,
+        0.5225896926301642
+      ],
+      "target": [
+        0.6012834142238634,
+        0.5120359734190685
+      ]
+    },
+    "firstDodge": null,
+    "damageFromWarnedStrike": 39,
+    "allRendDamage": 39,
+    "remaining": 1455.9812789540358,
+    "wall": 4.205500000025495,
+    "outcome": "KO",
+    "hp": 0,
+    "reentered": false,
+    "otherDamage": 54,
+    "vigorAtBlockedCheck": [
+      2.3952000000178817
+    ],
+    "leechHitsBeforeBlockedCheck": 1,
+    "nDodge": 0
+  },
+  {
+    "mode": "bloqueio-3",
+    "warning": {
+      "actor": "188-85-e4",
+      "id": "reaverPhaseRend",
+      "t": 105322.07620008041,
+      "at": 105322.54860008041,
+      "remaining": 0.4723999999987427,
+      "duration": 0.9,
+      "forward": 25.989238613877205,
+      "length": 25.989238613877205,
+      "lateral": 0,
+      "width": 16,
+      "hero": [
+        0.6012834142238634,
+        0.5120359734190685
+      ],
+      "source": [
+        0.5965855858485657,
+        0.5225896926301642
+      ],
+      "target": [
+        0.6012834142238634,
+        0.5120359734190685
+      ]
+    },
+    "firstDodge": null,
+    "damageFromWarnedStrike": 39,
+    "allRendDamage": 39,
+    "remaining": 1454.1008093724918,
+    "wall": 4.204500000021653,
+    "outcome": "KO",
+    "hp": 0,
+    "reentered": false,
+    "otherDamage": 54,
+    "vigorAtBlockedCheck": [
+      2.369199999988079
+    ],
+    "leechHitsBeforeBlockedCheck": 1,
+    "nDodge": 0
+  },
+  {
+    "mode": "anuncio-1",
+    "warning": {
+      "actor": "188-85-e7",
+      "id": "reaverPhaseRend",
+      "t": 105321.9505000804,
+      "at": 105322.10000008042,
+      "remaining": 0.14950000001408625,
+      "duration": 0.9,
+      "forward": 38.619640997858696,
+      "length": 38.6196409978587,
+      "lateral": 0,
+      "width": 16,
+      "hero": [
+        0.6012834142238634,
+        0.5120359734190685
+      ],
+      "source": [
+        0.5890225961714307,
+        0.5162023285596753
+      ],
+      "target": [
+        0.6012834142238634,
+        0.5120359734190685
+      ]
+    },
+    "firstDodge": {
+      "moment": 0.10510000000067521,
+      "reason": "rasgo",
+      "remaining": 0.14950000001408625,
+      "key": "s",
+      "distance": 54,
+      "vigor": 6
+    },
+    "damageFromWarnedStrike": 0,
+    "allRendDamage": 39,
+    "remaining": 497.45371123021187,
+    "wall": 14.18739999999525,
+    "outcome": "KO",
+    "hp": 0,
+    "reentered": false,
+    "otherDamage": 51,
+    "vigorAtBlockedCheck": [
+      18.872199999988084
+    ],
+    "leechHitsBeforeBlockedCheck": 0,
+    "nDodge": 2
+  },
+  {
+    "mode": "anuncio-2",
+    "warning": {
+      "actor": "188-85-e4",
+      "id": "reaverPhaseRend",
+      "t": 105322.07670008042,
+      "at": 105322.54860008041,
+      "remaining": 0.4718999999895459,
+      "duration": 0.9,
+      "forward": 25.989238613877205,
+      "length": 25.989238613877205,
+      "lateral": 0,
+      "width": 16,
+      "hero": [
+        0.6012834142238634,
+        0.5120359734190685
+      ],
+      "source": [
+        0.5965855858485657,
+        0.5225896926301642
+      ],
+      "target": [
+        0.6012834142238634,
+        0.5120359734190685
+      ]
+    },
+    "firstDodge": {
+      "moment": 0.13599999999860302,
+      "reason": "rasgo",
+      "remaining": 0.4718999999895459,
+      "key": "s",
+      "distance": 54,
+      "vigor": 6
+    },
+    "damageFromWarnedStrike": 0,
+    "allRendDamage": 0,
+    "remaining": 455.7438619778819,
+    "wall": 13.62579999997979,
+    "outcome": "KO",
+    "hp": 0,
+    "reentered": false,
+    "otherDamage": 90,
+    "vigorAtBlockedCheck": [],
+    "leechHitsBeforeBlockedCheck": 0,
+    "nDodge": 1
+  },
+  {
+    "mode": "anuncio-3",
+    "warning": {
+      "actor": "188-85-e4",
+      "id": "reaverPhaseRend",
+      "t": 105322.07470008041,
+      "at": 105322.54860008041,
+      "remaining": 0.4738999999972293,
+      "duration": 0.9,
+      "forward": 25.989238613877205,
+      "length": 25.989238613877205,
+      "lateral": 0,
+      "width": 16,
+      "hero": [
+        0.6012834142238634,
+        0.5120359734190685
+      ],
+      "source": [
+        0.5965855858485657,
+        0.5225896926301642
+      ],
+      "target": [
+        0.6012834142238634,
+        0.5120359734190685
+      ]
+    },
+    "firstDodge": {
+      "moment": 0.14130000000295695,
+      "reason": "rasgo",
+      "remaining": 0.4738999999972293,
+      "key": "s",
+      "distance": 54,
+      "vigor": 6
+    },
+    "damageFromWarnedStrike": 0,
+    "allRendDamage": 0,
+    "remaining": 0,
+    "wall": 20.516200000056415,
+    "outcome": "Superfície",
+    "hp": 38,
+    "reentered": true,
+    "otherDamage": 52,
+    "vigorAtBlockedCheck": [],
+    "leechHitsBeforeBlockedCheck": 0,
+    "nDodge": 1
+  }
+]

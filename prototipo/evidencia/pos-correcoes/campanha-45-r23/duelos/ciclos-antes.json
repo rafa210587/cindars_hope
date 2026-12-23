@@ -1,0 +1,172 @@
+{
+  "68": {
+    "releases": [
+      {
+        "t": 1.05,
+        "action": "action_undead_lich_acolyte_melee"
+      },
+      {
+        "t": 3.65,
+        "action": "action_undead_lich_acolyte_ranged"
+      },
+      {
+        "t": 7.15,
+        "action": "action_undead_lich_acolyte_special"
+      },
+      {
+        "t": 13.55,
+        "action": "action_undead_lich_acolyte_melee"
+      },
+      {
+        "t": 16.15,
+        "action": "action_undead_lich_acolyte_ranged"
+      },
+      {
+        "t": 19.65,
+        "action": "action_undead_lich_acolyte_special"
+      }
+    ],
+    "heats": [],
+    "adds": 4
+  },
+  "70": {
+    "releases": [
+      {
+        "t": 2.05,
+        "action": "action_gnome_wargolem_melee"
+      },
+      {
+        "t": 5.45,
+        "action": "action_gnome_wargolem_special"
+      },
+      {
+        "t": 5.8,
+        "action": "action_gnome_wargolem_special"
+      },
+      {
+        "t": 6.15,
+        "action": "action_gnome_wargolem_special"
+      },
+      {
+        "t": 9.45,
+        "action": "action_gnome_wargolem_melee"
+      },
+      {
+        "t": 12.85,
+        "action": "action_gnome_wargolem_special"
+      },
+      {
+        "t": 13.2,
+        "action": "action_gnome_wargolem_special"
+      },
+      {
+        "t": 13.55,
+        "action": "action_gnome_wargolem_special"
+      },
+      {
+        "t": 16.85,
+        "action": "action_gnome_wargolem_melee"
+      },
+      {
+        "t": 20.25,
+        "action": "action_gnome_wargolem_special"
+      },
+      {
+        "t": 20.6,
+        "action": "action_gnome_wargolem_special"
+      },
+      {
+        "t": 20.95,
+        "action": "action_gnome_wargolem_special"
+      },
+      {
+        "t": 24.25,
+        "action": "action_gnome_wargolem_melee"
+      },
+      {
+        "t": 27.65,
+        "action": "action_gnome_wargolem_special"
+      },
+      {
+        "t": 28,
+        "action": "action_gnome_wargolem_special"
+      },
+      {
+        "t": 28.35,
+        "action": "action_gnome_wargolem_special"
+      },
+      {
+        "t": 31.65,
+        "action": "action_gnome_wargolem_melee"
+      },
+      {
+        "t": 35.05,
+        "action": "action_gnome_wargolem_special"
+      },
+      {
+        "t": 35.4,
+        "action": "action_gnome_wargolem_special"
+      },
+      {
+        "t": 35.75,
+        "action": "action_gnome_wargolem_special"
+      },
+      {
+        "t": 39.05,
+        "action": "action_gnome_wargolem_melee"
+      },
+      {
+        "t": 42.45,
+        "action": "action_gnome_wargolem_special"
+      },
+      {
+        "t": 42.8,
+        "action": "action_gnome_wargolem_special"
+      },
+      {
+        "t": 43.15,
+        "action": "action_gnome_wargolem_special"
+      },
+      {
+        "t": 46.45,
+        "action": "action_gnome_wargolem_melee"
+      },
+      {
+        "t": 49.85,
+        "action": "action_gnome_wargolem_special"
+      },
+      {
+        "t": 50.2,
+        "action": "action_gnome_wargolem_special"
+      },
+      {
+        "t": 50.55,
+        "action": "action_gnome_wargolem_special"
+      },
+      {
+        "t": 53.85,
+        "action": "action_gnome_wargolem_melee"
+      },
+      {
+        "t": 57.25,
+        "action": "action_gnome_wargolem_special"
+      },
+      {
+        "t": 57.6,
+        "action": "action_gnome_wargolem_special"
+      },
+      {
+        "t": 57.95,
+        "action": "action_gnome_wargolem_special"
+      }
+    ],
+    "heats": [],
+    "adds": 0
+  },
+  "ward": {
+    "foe": 0,
+    "spent": false,
+    "kills": 1,
+    "site": null
+  }
+}

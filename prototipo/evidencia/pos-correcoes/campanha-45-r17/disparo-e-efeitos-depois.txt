@@ -1,0 +1,18 @@
+✔ a direção ao soltar determina o disparo, mesmo com uma presa fixada atrás (19.784ms)
+✔ um alvo lateral não recebe a flecha carregada paga (5.3768ms)
+✔ o disparo carregado é detido pela primeira criatura no raio de lançamento (1.3049ms)
+✔ queimadura avança longe e sem linha de visão enquanto o andar está em jogo (17.3462ms)
+✔ a mesma queimadura continua quando sete criaturas mais próximas ocupam a simulação de IA (8.2238ms)
+✔ um pulso letal longe do jogador paga o abate uma vez, inclusive após salvar e reabrir (11.7032ms)
+✔ a flecha sangrante produz cinco pulsos e a mesma flecha reaplicada apenas renova a duração (13.1107ms)
+✔ a queimadura do cone e a hemorragia da flecha transcorrem separadamente (1.4189ms)
+✔ efeito anterior à atualização mantém dano, prazo inicial e pulsos restantes (0.7673ms)
+✔ a recarga conserva separadamente os relógios ativos de sangramento e queimadura (3.5267ms)
+ℹ tests 10
+ℹ suites 0
+ℹ pass 10
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 243.6575

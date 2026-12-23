@@ -1,0 +1,1140 @@
+{
+  "sha": "cf54f87b16c0569b8756507d91f079d72e565dca8cac59b063846d479c6bed59",
+  "spell": "spell_ice_spike",
+  "initial": {
+    "clock": 58662.22250003291,
+    "level": 64,
+    "world": 1492271417,
+    "run": 115,
+    "floor": 46,
+    "scene": "cave",
+    "day": 1094,
+    "gold": 37148,
+    "xp": 2495,
+    "hp": 100,
+    "energy": 100,
+    "mana": 140,
+    "x": 0.22764813026610972,
+    "y": 0.7574289524118679,
+    "weapon": "weapon_staff_meteoric",
+    "armor": {
+      "armor": "item_armor_medium_bromecian",
+      "ring": "item_acc_ring_alihana",
+      "amulet": "item_acc_amulet_senya"
+    },
+    "integrity": 70,
+    "arrows": 25,
+    "potions": 12,
+    "spell": "spell_ice_spike",
+    "skills": [
+      "skill_ranged_marked_prey",
+      "skill_ranged_charged_shot",
+      "skill_ranged_bleeding_arrow",
+      "skill_magic_fire_spark"
+    ],
+    "selected": null,
+    "dead": false,
+    "target": "115-46-e46",
+    "foe": "enemy_furnace_warden",
+    "foeHP": 114,
+    "max": 114,
+    "foeX": 0.265625,
+    "foeY": 0.6796875,
+    "distance": 197.382786454594,
+    "sight": true,
+    "grace": 2,
+    "ready": true,
+    "spark": true,
+    "nova": true,
+    "spellReady": true
+  },
+  "before": {
+    "state": {
+      "clock": 58662.35090003277,
+      "level": 64,
+      "world": 1492271417,
+      "run": 115,
+      "floor": 46,
+      "scene": "cave",
+      "day": 1094,
+      "gold": 37148,
+      "xp": 2495,
+      "hp": 100,
+      "energy": 100,
+      "mana": 140,
+      "x": 0.22764813026610972,
+      "y": 0.7574289524118679,
+      "weapon": "weapon_staff_meteoric",
+      "armor": {
+        "armor": "item_armor_medium_bromecian",
+        "ring": "item_acc_ring_alihana",
+        "amulet": "item_acc_amulet_senya"
+      },
+      "integrity": 70,
+      "arrows": 25,
+      "potions": 12,
+      "spell": "spell_ice_spike",
+      "skills": [
+        "skill_ranged_marked_prey",
+        "skill_ranged_charged_shot",
+        "skill_ranged_bleeding_arrow",
+        "skill_magic_fire_spark"
+      ],
+      "selected": "115-46-e46",
+      "dead": false,
+      "target": "115-46-e46",
+      "foe": "enemy_furnace_warden",
+      "foeHP": 114,
+      "max": 114,
+      "foeX": 0.265625,
+      "foeY": 0.6796875,
+      "distance": 197.382786454594,
+      "sight": true,
+      "grace": 1.8716000001440989,
+      "ready": true,
+      "spark": true,
+      "nova": true,
+      "spellReady": true
+    },
+    "foes": [
+      {
+        "id": "115-46-e0",
+        "hp": 73
+      },
+      {
+        "id": "115-46-e1",
+        "hp": 73
+      },
+      {
+        "id": "115-46-e2",
+        "hp": 73
+      },
+      {
+        "id": "115-46-e3",
+        "hp": 73
+      },
+      {
+        "id": "115-46-e4",
+        "hp": 19
+      },
+      {
+        "id": "115-46-e5",
+        "hp": 0
+      },
+      {
+        "id": "115-46-e6",
+        "hp": 7
+      },
+      {
+        "id": "115-46-e7",
+        "hp": 0
+      },
+      {
+        "id": "115-46-e8",
+        "hp": 69
+      },
+      {
+        "id": "115-46-e9",
+        "hp": 86
+      },
+      {
+        "id": "115-46-e10",
+        "hp": 69
+      },
+      {
+        "id": "115-46-e11",
+        "hp": 69
+      },
+      {
+        "id": "115-46-e12",
+        "hp": 69
+      },
+      {
+        "id": "115-46-e13",
+        "hp": 69
+      },
+      {
+        "id": "115-46-e14",
+        "hp": 69
+      },
+      {
+        "id": "115-46-e15",
+        "hp": 69
+      },
+      {
+        "id": "115-46-e16",
+        "hp": 69
+      },
+      {
+        "id": "115-46-e17",
+        "hp": 69
+      },
+      {
+        "id": "115-46-e18",
+        "hp": 69
+      },
+      {
+        "id": "115-46-e19",
+        "hp": 71
+      },
+      {
+        "id": "115-46-e20",
+        "hp": 71
+      },
+      {
+        "id": "115-46-e21",
+        "hp": 71
+      },
+      {
+        "id": "115-46-e22",
+        "hp": 71
+      },
+      {
+        "id": "115-46-e23",
+        "hp": 71
+      },
+      {
+        "id": "115-46-e24",
+        "hp": 89
+      },
+      {
+        "id": "115-46-e25",
+        "hp": 69
+      },
+      {
+        "id": "115-46-e26",
+        "hp": 69
+      },
+      {
+        "id": "115-46-e27",
+        "hp": 69
+      },
+      {
+        "id": "115-46-e28",
+        "hp": 69
+      },
+      {
+        "id": "115-46-e29",
+        "hp": 69
+      },
+      {
+        "id": "115-46-e30",
+        "hp": 69
+      },
+      {
+        "id": "115-46-e31",
+        "hp": 69
+      },
+      {
+        "id": "115-46-e32",
+        "hp": 69
+      },
+      {
+        "id": "115-46-e33",
+        "hp": 69
+      },
+      {
+        "id": "115-46-e34",
+        "hp": 69
+      },
+      {
+        "id": "115-46-e35",
+        "hp": 70
+      },
+      {
+        "id": "115-46-e36",
+        "hp": 70
+      },
+      {
+        "id": "115-46-e37",
+        "hp": 70
+      },
+      {
+        "id": "115-46-e38",
+        "hp": 70
+      },
+      {
+        "id": "115-46-e39",
+        "hp": 68
+      },
+      {
+        "id": "115-46-e40",
+        "hp": 68
+      },
+      {
+        "id": "115-46-e41",
+        "hp": 68
+      },
+      {
+        "id": "115-46-e42",
+        "hp": 143
+      },
+      {
+        "id": "115-46-e43",
+        "hp": 71
+      },
+      {
+        "id": "115-46-e44",
+        "hp": 76
+      },
+      {
+        "id": "115-46-e45",
+        "hp": 71
+      },
+      {
+        "id": "115-46-e46",
+        "hp": 114
+      },
+      {
+        "id": "115-46-e47",
+        "hp": 74
+      }
+    ]
+  },
+  "afterInput": {
+    "state": {
+      "clock": 58662.35090003277,
+      "level": 64,
+      "world": 1492271417,
+      "run": 115,
+      "floor": 46,
+      "scene": "cave",
+      "day": 1094,
+      "gold": 37148,
+      "xp": 2495,
+      "hp": 100,
+      "energy": 100,
+      "mana": 118,
+      "x": 0.22764813026610972,
+      "y": 0.7574289524118679,
+      "weapon": "weapon_staff_meteoric",
+      "armor": {
+        "armor": "item_armor_medium_bromecian",
+        "ring": "item_acc_ring_alihana",
+        "amulet": "item_acc_amulet_senya"
+      },
+      "integrity": 70,
+      "arrows": 25,
+      "potions": 12,
+      "spell": "spell_ice_spike",
+      "skills": [
+        "skill_ranged_marked_prey",
+        "skill_ranged_charged_shot",
+        "skill_ranged_bleeding_arrow",
+        "skill_magic_fire_spark"
+      ],
+      "selected": "115-46-e46",
+      "dead": false,
+      "target": "115-46-e46",
+      "foe": "enemy_furnace_warden",
+      "foeHP": 90,
+      "max": 114,
+      "foeX": 0.265625,
+      "foeY": 0.6796875,
+      "distance": 197.382786454594,
+      "sight": true,
+      "grace": 1.8716000001440989,
+      "ready": true,
+      "spark": true,
+      "nova": true,
+      "spellReady": false
+    },
+    "foes": [
+      {
+        "id": "115-46-e0",
+        "hp": 73
+      },
+      {
+        "id": "115-46-e1",
+        "hp": 73
+      },
+      {
+        "id": "115-46-e2",
+        "hp": 73
+      },
+      {
+        "id": "115-46-e3",
+        "hp": 73
+      },
+      {
+        "id": "115-46-e4",
+        "hp": 19
+      },
+      {
+        "id": "115-46-e5",
+        "hp": 0
+      },
+      {
+        "id": "115-46-e6",
+        "hp": 7
+      },
+      {
+        "id": "115-46-e7",
+        "hp": 0
+      },
+      {
+        "id": "115-46-e8",
+        "hp": 69
+      },
+      {
+        "id": "115-46-e9",
+        "hp": 86
+      },
+      {
+        "id": "115-46-e10",
+        "hp": 69
+      },
+      {
+        "id": "115-46-e11",
+        "hp": 69
+      },
+      {
+        "id": "115-46-e12",
+        "hp": 69
+      },
+      {
+        "id": "115-46-e13",
+        "hp": 69
+      },
+      {
+        "id": "115-46-e14",
+        "hp": 69
+      },
+      {
+        "id": "115-46-e15",
+        "hp": 69
+      },
+      {
+        "id": "115-46-e16",
+        "hp": 69
+      },
+      {
+        "id": "115-46-e17",
+        "hp": 69
+      },
+      {
+        "id": "115-46-e18",
+        "hp": 69
+      },
+      {
+        "id": "115-46-e19",
+        "hp": 71
+      },
+      {
+        "id": "115-46-e20",
+        "hp": 71
+      },
+      {
+        "id": "115-46-e21",
+        "hp": 71
+      },
+      {
+        "id": "115-46-e22",
+        "hp": 71
+      },
+      {
+        "id": "115-46-e23",
+        "hp": 71
+      },
+      {
+        "id": "115-46-e24",
+        "hp": 89
+      },
+      {
+        "id": "115-46-e25",
+        "hp": 69
+      },
+      {
+        "id": "115-46-e26",
+        "hp": 69
+      },
+      {
+        "id": "115-46-e27",
+        "hp": 69
+      },
+      {
+        "id": "115-46-e28",
+        "hp": 69
+      },
+      {
+        "id": "115-46-e29",
+        "hp": 69
+      },
+      {
+        "id": "115-46-e30",
+        "hp": 69
+      },
+      {
+        "id": "115-46-e31",
+        "hp": 69
+      },
+      {
+        "id": "115-46-e32",
+        "hp": 69
+      },
+      {
+        "id": "115-46-e33",
+        "hp": 69
+      },
+      {
+        "id": "115-46-e34",
+        "hp": 69
+      },
+      {
+        "id": "115-46-e35",
+        "hp": 70
+      },
+      {
+        "id": "115-46-e36",
+        "hp": 70
+      },
+      {
+        "id": "115-46-e37",
+        "hp": 70
+      },
+      {
+        "id": "115-46-e38",
+        "hp": 70
+      },
+      {
+        "id": "115-46-e39",
+        "hp": 68
+      },
+      {
+        "id": "115-46-e40",
+        "hp": 68
+      },
+      {
+        "id": "115-46-e41",
+        "hp": 68
+      },
+      {
+        "id": "115-46-e42",
+        "hp": 143
+      },
+      {
+        "id": "115-46-e43",
+        "hp": 71
+      },
+      {
+        "id": "115-46-e44",
+        "hp": 76
+      },
+      {
+        "id": "115-46-e45",
+        "hp": 71
+      },
+      {
+        "id": "115-46-e46",
+        "hp": 90
+      },
+      {
+        "id": "115-46-e47",
+        "hp": 74
+      }
+    ],
+    "cast": {
+      "reach": 224,
+      "radius": 0,
+      "actor": "player",
+      "target": "115-46-e46",
+      "contacts": [
+        {
+          "x": 0.265625,
+          "y": 0.6796875
+        }
+      ],
+      "origin": [
+        0.22764813026610972,
+        0.7574289524118679
+      ],
+      "end": [
+        0.265625,
+        0.6796875
+      ],
+      "travel": 197.382786454594
+    }
+  },
+  "release": {
+    "state": {
+      "clock": 58662.35090003277,
+      "level": 64,
+      "world": 1492271417,
+      "run": 115,
+      "floor": 46,
+      "scene": "cave",
+      "day": 1094,
+      "gold": 37148,
+      "xp": 2495,
+      "hp": 100,
+      "energy": 100,
+      "mana": 118,
+      "x": 0.22764813026610972,
+      "y": 0.7574289524118679,
+      "weapon": "weapon_staff_meteoric",
+      "armor": {
+        "armor": "item_armor_medium_bromecian",
+        "ring": "item_acc_ring_alihana",
+        "amulet": "item_acc_amulet_senya"
+      },
+      "integrity": 70,
+      "arrows": 25,
+      "potions": 12,
+      "spell": "spell_ice_spike",
+      "skills": [
+        "skill_ranged_marked_prey",
+        "skill_ranged_charged_shot",
+        "skill_ranged_bleeding_arrow",
+        "skill_magic_fire_spark"
+      ],
+      "selected": "115-46-e46",
+      "dead": false,
+      "target": "115-46-e46",
+      "foe": "enemy_furnace_warden",
+      "foeHP": 90,
+      "max": 114,
+      "foeX": 0.265625,
+      "foeY": 0.6796875,
+      "distance": 197.382786454594,
+      "sight": true,
+      "grace": 1.8716000001440989,
+      "ready": true,
+      "spark": true,
+      "nova": true,
+      "spellReady": false
+    },
+    "foes": [
+      {
+        "id": "115-46-e0",
+        "hp": 73
+      },
+      {
+        "id": "115-46-e1",
+        "hp": 73
+      },
+      {
+        "id": "115-46-e2",
+        "hp": 73
+      },
+      {
+        "id": "115-46-e3",
+        "hp": 73
+      },
+      {
+        "id": "115-46-e4",
+        "hp": 19
+      },
+      {
+        "id": "115-46-e5",
+        "hp": 0
+      },
+      {
+        "id": "115-46-e6",
+        "hp": 7
+      },
+      {
+        "id": "115-46-e7",
+        "hp": 0
+      },
+      {
+        "id": "115-46-e8",
+        "hp": 69
+      },
+      {
+        "id": "115-46-e9",
+        "hp": 86
+      },
+      {
+        "id": "115-46-e10",
+        "hp": 69
+      },
+      {
+        "id": "115-46-e11",
+        "hp": 69
+      },
+      {
+        "id": "115-46-e12",
+        "hp": 69
+      },
+      {
+        "id": "115-46-e13",
+        "hp": 69
+      },
+      {
+        "id": "115-46-e14",
+        "hp": 69
+      },
+      {
+        "id": "115-46-e15",
+        "hp": 69
+      },
+      {
+        "id": "115-46-e16",
+        "hp": 69
+      },
+      {
+        "id": "115-46-e17",
+        "hp": 69
+      },
+      {
+        "id": "115-46-e18",
+        "hp": 69
+      },
+      {
+        "id": "115-46-e19",
+        "hp": 71
+      },
+      {
+        "id": "115-46-e20",
+        "hp": 71
+      },
+      {
+        "id": "115-46-e21",
+        "hp": 71
+      },
+      {
+        "id": "115-46-e22",
+        "hp": 71
+      },
+      {
+        "id": "115-46-e23",
+        "hp": 71
+      },
+      {
+        "id": "115-46-e24",
+        "hp": 89
+      },
+      {
+        "id": "115-46-e25",
+        "hp": 69
+      },
+      {
+        "id": "115-46-e26",
+        "hp": 69
+      },
+      {
+        "id": "115-46-e27",
+        "hp": 69
+      },
+      {
+        "id": "115-46-e28",
+        "hp": 69
+      },
+      {
+        "id": "115-46-e29",
+        "hp": 69
+      },
+      {
+        "id": "115-46-e30",
+        "hp": 69
+      },
+      {
+        "id": "115-46-e31",
+        "hp": 69
+      },
+      {
+        "id": "115-46-e32",
+        "hp": 69
+      },
+      {
+        "id": "115-46-e33",
+        "hp": 69
+      },
+      {
+        "id": "115-46-e34",
+        "hp": 69
+      },
+      {
+        "id": "115-46-e35",
+        "hp": 70
+      },
+      {
+        "id": "115-46-e36",
+        "hp": 70
+      },
+      {
+        "id": "115-46-e37",
+        "hp": 70
+      },
+      {
+        "id": "115-46-e38",
+        "hp": 70
+      },
+      {
+        "id": "115-46-e39",
+        "hp": 68
+      },
+      {
+        "id": "115-46-e40",
+        "hp": 68
+      },
+      {
+        "id": "115-46-e41",
+        "hp": 68
+      },
+      {
+        "id": "115-46-e42",
+        "hp": 143
+      },
+      {
+        "id": "115-46-e43",
+        "hp": 71
+      },
+      {
+        "id": "115-46-e44",
+        "hp": 76
+      },
+      {
+        "id": "115-46-e45",
+        "hp": 71
+      },
+      {
+        "id": "115-46-e46",
+        "hp": 90
+      },
+      {
+        "id": "115-46-e47",
+        "hp": 74
+      }
+    ],
+    "cast": {
+      "reach": 224,
+      "radius": 0,
+      "actor": "player",
+      "target": "115-46-e46",
+      "contacts": [
+        {
+          "x": 0.265625,
+          "y": 0.6796875
+        }
+      ],
+      "origin": [
+        0.22764813026610972,
+        0.7574289524118679
+      ],
+      "end": [
+        0.265625,
+        0.6796875
+      ],
+      "travel": 197.382786454594
+    }
+  },
+  "finish": {
+    "state": {
+      "clock": 58663.099900032765,
+      "level": 64,
+      "world": 1492271417,
+      "run": 115,
+      "floor": 46,
+      "scene": "cave",
+      "day": 1094,
+      "gold": 37148,
+      "xp": 2495,
+      "hp": 100,
+      "energy": 100,
+      "mana": 120,
+      "x": 0.22764813026610972,
+      "y": 0.7574289524118679,
+      "weapon": "weapon_staff_meteoric",
+      "armor": {
+        "armor": "item_armor_medium_bromecian",
+        "ring": "item_acc_ring_alihana",
+        "amulet": "item_acc_amulet_senya"
+      },
+      "integrity": 70,
+      "arrows": 25,
+      "potions": 12,
+      "spell": "spell_ice_spike",
+      "skills": [
+        "skill_ranged_marked_prey",
+        "skill_ranged_charged_shot",
+        "skill_ranged_bleeding_arrow",
+        "skill_magic_fire_spark"
+      ],
+      "selected": "115-46-e46",
+      "dead": false,
+      "target": "115-46-e46",
+      "foe": "enemy_furnace_warden",
+      "foeHP": 90,
+      "max": 114,
+      "foeX": 0.265625,
+      "foeY": 0.6796875,
+      "distance": 197.382786454594,
+      "sight": true,
+      "grace": 1.1226000001479406,
+      "ready": true,
+      "spark": true,
+      "nova": true,
+      "spellReady": false
+    },
+    "foes": [
+      {
+        "id": "115-46-e0",
+        "hp": 73
+      },
+      {
+        "id": "115-46-e1",
+        "hp": 73
+      },
+      {
+        "id": "115-46-e2",
+        "hp": 73
+      },
+      {
+        "id": "115-46-e3",
+        "hp": 73
+      },
+      {
+        "id": "115-46-e4",
+        "hp": 19
+      },
+      {
+        "id": "115-46-e5",
+        "hp": 0
+      },
+      {
+        "id": "115-46-e6",
+        "hp": 7
+      },
+      {
+        "id": "115-46-e7",
+        "hp": 0
+      },
+      {
+        "id": "115-46-e8",
+        "hp": 69
+      },
+      {
+        "id": "115-46-e9",
+        "hp": 86
+      },
+      {
+        "id": "115-46-e10",
+        "hp": 69
+      },
+      {
+        "id": "115-46-e11",
+        "hp": 69
+      },
+      {
+        "id": "115-46-e12",
+        "hp": 69
+      },
+      {
+        "id": "115-46-e13",
+        "hp": 69
+      },
+      {
+        "id": "115-46-e14",
+        "hp": 69
+      },
+      {
+        "id": "115-46-e15",
+        "hp": 69
+      },
+      {
+        "id": "115-46-e16",
+        "hp": 69
+      },
+      {
+        "id": "115-46-e17",
+        "hp": 69
+      },
+      {
+        "id": "115-46-e18",
+        "hp": 69
+      },
+      {
+        "id": "115-46-e19",
+        "hp": 71
+      },
+      {
+        "id": "115-46-e20",
+        "hp": 71
+      },
+      {
+        "id": "115-46-e21",
+        "hp": 71
+      },
+      {
+        "id": "115-46-e22",
+        "hp": 71
+      },
+      {
+        "id": "115-46-e23",
+        "hp": 71
+      },
+      {
+        "id": "115-46-e24",
+        "hp": 89
+      },
+      {
+        "id": "115-46-e25",
+        "hp": 69
+      },
+      {
+        "id": "115-46-e26",
+        "hp": 69
+      },
+      {
+        "id": "115-46-e27",
+        "hp": 69
+      },
+      {
+        "id": "115-46-e28",
+        "hp": 69
+      },
+      {
+        "id": "115-46-e29",
+        "hp": 69
+      },
+      {
+        "id": "115-46-e30",
+        "hp": 69
+      },
+      {
+        "id": "115-46-e31",
+        "hp": 69
+      },
+      {
+        "id": "115-46-e32",
+        "hp": 69
+      },
+      {
+        "id": "115-46-e33",
+        "hp": 69
+      },
+      {
+        "id": "115-46-e34",
+        "hp": 69
+      },
+      {
+        "id": "115-46-e35",
+        "hp": 70
+      },
+      {
+        "id": "115-46-e36",
+        "hp": 70
+      },
+      {
+        "id": "115-46-e37",
+        "hp": 70
+      },
+      {
+        "id": "115-46-e38",
+        "hp": 70
+      },
+      {
+        "id": "115-46-e39",
+        "hp": 68
+      },
+      {
+        "id": "115-46-e40",
+        "hp": 68
+      },
+      {
+        "id": "115-46-e41",
+        "hp": 68
+      },
+      {
+        "id": "115-46-e42",
+        "hp": 143
+      },
+      {
+        "id": "115-46-e43",
+        "hp": 71
+      },
+      {
+        "id": "115-46-e44",
+        "hp": 76
+      },
+      {
+        "id": "115-46-e45",
+        "hp": 71
+      },
+      {
+        "id": "115-46-e46",
+        "hp": 90
+      },
+      {
+        "id": "115-46-e47",
+        "hp": 74
+      }
+    ],
+    "cast": {
+      "reach": 224,
+      "radius": 0,
+      "actor": "player",
+      "target": "115-46-e46",
+      "contacts": [
+        {
+          "x": 0.265625,
+          "y": 0.6796875
+        }
+      ],
+      "origin": [
+        0.22764813026610972,
+        0.7574289524118679
+      ],
+      "end": [
+        0.265625,
+        0.6796875
+      ],
+      "travel": 197.382786454594
+    }
+  },
+  "events": [
+    {
+      "t": 0.12839999985590111,
+      "kind": "magic",
+      "art": "spell_ice_spike",
+      "actor": "player",
+      "target": "115-46-e46"
+    },
+    {
+      "t": 0.12839999985590111,
+      "kind": "impact",
+      "art": "spell_ice_spike",
+      "actor": "player",
+      "target": "115-46-e46",
+      "amount": 24,
+      "critical": false
+    },
+    {
+      "t": 0.42819999980565626,
+      "kind": "windup",
+      "art": "action_veilkin_pyrecaller_special",
+      "actor": "115-46-e6",
+      "target": "player"
+    },
+    {
+      "t": 0.8773999998520594,
+      "kind": "windup",
+      "art": "action_veilkin_pyrecaller_special",
+      "actor": "115-46-e4",
+      "target": "player"
+    }
+  ],
+  "actions": [
+    {
+      "id": "av:target:115-46-e46",
+      "t": 0.12839999985590111,
+      "result": "Alvo · Furnace Warden",
+      "mana": 0,
+      "vigor": 0,
+      "arrows": 0,
+      "integrity": 0,
+      "target": "115-46-e46"
+    },
+    {
+      "id": "av:magic",
+      "t": 0.12839999985590111,
+      "result": "Espinho de Gelo · Furnace Warden · −24 PV",
+      "mana": 22,
+      "vigor": 0,
+      "arrows": 0,
+      "integrity": 0,
+      "target": "115-46-e46"
+    }
+  ]
+}

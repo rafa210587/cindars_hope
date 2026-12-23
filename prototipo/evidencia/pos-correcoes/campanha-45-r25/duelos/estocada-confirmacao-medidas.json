@@ -1,0 +1,110 @@
+[
+  {
+    "formacao": "espada",
+    "arma": "espada",
+    "alcancePx": 40,
+    "recargaFicha": 0.32,
+    "segundos": 7.294,
+    "emAlcance": 6.27,
+    "percentualEmAlcance": 85.963,
+    "prontoEmAlcance": 3.588,
+    "primeiroAcerto": 1.163,
+    "acertos": 6,
+    "dano": 527,
+    "recuperacaoReal": 0.566,
+    "comandoDuranteRecarga": 1,
+    "hpFim": 0,
+    "foeFim": 43,
+    "esquivas": [
+      {
+        "quando": 0.986,
+        "antes": 39.559,
+        "depois": 93.559,
+        "deslocamento": 54,
+        "voltaAoAlcance": 0.177,
+        "proximoAcerto": 0.177
+      }
+    ]
+  },
+  {
+    "formacao": "espada",
+    "arma": "arco",
+    "alcancePx": 208,
+    "recargaFicha": 0.8,
+    "segundos": 5.664,
+    "emAlcance": 5.664,
+    "percentualEmAlcance": 100,
+    "prontoEmAlcance": 0.45,
+    "primeiroAcerto": 0,
+    "acertos": 6,
+    "dano": 417,
+    "recuperacaoReal": 0.983,
+    "comandoDuranteRecarga": 4,
+    "hpFim": 0,
+    "foeFim": 153,
+    "esquivas": [
+      {
+        "quando": 0.862,
+        "antes": 92,
+        "depois": 142.143,
+        "deslocamento": 50.143,
+        "voltaAoAlcance": 0,
+        "proximoAcerto": 0.3
+      }
+    ]
+  },
+  {
+    "formacao": "arco",
+    "arma": "espada",
+    "alcancePx": 40,
+    "recargaFicha": 0.32,
+    "segundos": 4.944,
+    "emAlcance": 3.6,
+    "percentualEmAlcance": 72.821,
+    "prontoEmAlcance": 0.89,
+    "primeiroAcerto": 1.199,
+    "acertos": 7,
+    "dano": 570,
+    "recuperacaoReal": 0.6,
+    "comandoDuranteRecarga": 5,
+    "hpFim": 82,
+    "foeFim": 0,
+    "esquivas": [
+      {
+        "quando": 0.751,
+        "antes": 39.559,
+        "depois": 93.559,
+        "deslocamento": 54,
+        "voltaAoAlcance": 0.448,
+        "proximoAcerto": 0.448
+      }
+    ]
+  },
+  {
+    "formacao": "arco",
+    "arma": "arco",
+    "alcancePx": 208,
+    "recargaFicha": 0.61,
+    "segundos": 6.157,
+    "emAlcance": 6.008,
+    "percentualEmAlcance": 97.583,
+    "prontoEmAlcance": 0.151,
+    "primeiroAcerto": 0,
+    "acertos": 9,
+    "dano": 570,
+    "recuperacaoReal": 0.751,
+    "comandoDuranteRecarga": 6,
+    "hpFim": 7,
+    "foeFim": 0,
+    "esquivas": [
+      {
+        "quando": 0.758,
+        "antes": 92,
+        "depois": 146,
+        "deslocamento": 54,
+        "voltaAoAlcance": 0,
+        "proximoAcerto": 0.6
+      }
+    ]
+  }
+]

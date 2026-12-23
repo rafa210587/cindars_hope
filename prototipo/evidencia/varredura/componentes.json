@@ -1,0 +1,3590 @@
+{
+  "props": [
+    {
+      "id": "macieira-noroeste",
+      "x": 416,
+      "y": 367,
+      "w": 71,
+      "h": 77,
+      "pe": 440,
+      "tipo": "arvore"
+    },
+    {
+      "id": "macieira-nordeste",
+      "x": 481,
+      "y": 361,
+      "w": 71,
+      "h": 82,
+      "pe": 439,
+      "tipo": "arvore"
+    },
+    {
+      "id": "macieira-oeste",
+      "x": 376,
+      "y": 416,
+      "w": 75,
+      "h": 80,
+      "pe": 492,
+      "tipo": "arvore"
+    },
+    {
+      "id": "macieira-centro",
+      "x": 447,
+      "y": 412,
+      "w": 71,
+      "h": 82,
+      "pe": 490,
+      "tipo": "arvore"
+    },
+    {
+      "id": "macieira-sudeste",
+      "x": 493,
+      "y": 458,
+      "w": 59,
+      "h": 70,
+      "pe": 524,
+      "tipo": "arvore"
+    },
+    {
+      "id": "macieira-caminho-norte",
+      "x": 444,
+      "y": 260,
+      "w": 75,
+      "h": 75,
+      "pe": 331,
+      "tipo": "arvore"
+    },
+    {
+      "id": "pinheiro-leste",
+      "x": 328,
+      "y": 326,
+      "w": 69,
+      "h": 127,
+      "pe": 449,
+      "tipo": "arvore"
+    },
+    {
+      "id": "pinheiro-oeste",
+      "x": 103,
+      "y": 371,
+      "w": 68,
+      "h": 125,
+      "pe": 493,
+      "tipo": "arvore"
+    },
+    {
+      "id": "arbusto-pomar",
+      "x": 426,
+      "y": 336,
+      "w": 47,
+      "h": 43,
+      "pe": 374,
+      "tipo": "arbusto"
+    },
+    {
+      "id": "flores-santuario",
+      "x": 300,
+      "y": 452,
+      "w": 48,
+      "h": 38,
+      "pe": 485,
+      "tipo": "flores"
+    },
+    {
+      "id": "flores-pomar",
+      "x": 434,
+      "y": 476,
+      "w": 39,
+      "h": 36,
+      "pe": 506,
+      "tipo": "flores"
+    },
+    {
+      "id": "flores-pasto",
+      "x": 142,
+      "y": 587,
+      "w": 40,
+      "h": 36,
+      "pe": 617,
+      "tipo": "flores"
+    },
+    {
+      "id": "flores-cerca",
+      "x": 282,
+      "y": 582,
+      "w": 37,
+      "h": 36,
+      "pe": 611,
+      "tipo": "flores"
+    },
+    {
+      "id": "pedra-pasto",
+      "x": 209,
+      "y": 683,
+      "w": 38,
+      "h": 32,
+      "pe": 708,
+      "tipo": "rocha"
+    },
+    {
+      "id": "cogumelos-cerca",
+      "x": 251,
+      "y": 679,
+      "w": 29,
+      "h": 27,
+      "pe": 701,
+      "tipo": "flores"
+    },
+    {
+      "id": "toco-fonte",
+      "x": 178,
+      "y": 474,
+      "w": 37,
+      "h": 32,
+      "pe": 500,
+      "tipo": "toco"
+    },
+    {
+      "id": "toco-curral",
+      "x": 367,
+      "y": 672,
+      "w": 29,
+      "h": 27,
+      "pe": 693,
+      "tipo": "toco"
+    },
+    {
+      "id": "barril-fonte",
+      "x": 275,
+      "y": 444,
+      "w": 23,
+      "h": 32,
+      "pe": 472,
+      "tipo": "barril"
+    },
+    {
+      "id": "barril-porteira",
+      "x": 407,
+      "y": 622,
+      "w": 25,
+      "h": 30,
+      "pe": 648,
+      "tipo": "barril"
+    },
+    {
+      "id": "toco-macieiras",
+      "x": 497,
+      "y": 509,
+      "w": 24,
+      "h": 25,
+      "pe": 528,
+      "tipo": "toco"
+    },
+    {
+      "id": "barril-galinheiro",
+      "x": 568,
+      "y": 723,
+      "w": 25,
+      "h": 29,
+      "pe": 748,
+      "tipo": "barril"
+    },
+    {
+      "id": "barril-celeiro",
+      "x": 647,
+      "y": 725,
+      "w": 23,
+      "h": 29,
+      "pe": 750,
+      "tipo": "barril"
+    },
+    {
+      "id": "rocha-curva-curral",
+      "x": 402,
+      "y": 737,
+      "w": 38,
+      "h": 37,
+      "pe": 767,
+      "tipo": "rocha"
+    },
+    {
+      "id": "pedra-musgo-curral",
+      "x": 378,
+      "y": 753,
+      "w": 30,
+      "h": 29,
+      "pe": 775,
+      "tipo": "rocha"
+    },
+    {
+      "id": "rocha-beira-ponte",
+      "x": 1330,
+      "y": 403,
+      "w": 29,
+      "h": 26,
+      "pe": 421,
+      "tipo": "rocha"
+    },
+    {
+      "id": "rocha-junto-juncos",
+      "x": 1334,
+      "y": 348,
+      "w": 34,
+      "h": 29,
+      "pe": 371,
+      "tipo": "rocha"
+    },
+    {
+      "id": "pinheiro-trilha-rio",
+      "x": 1362,
+      "y": 258,
+      "w": 69,
+      "h": 116,
+      "pe": 369,
+      "tipo": "arvore"
+    },
+    {
+      "id": "arvore-marco-estrada",
+      "x": 1405,
+      "y": 331,
+      "w": 49,
+      "h": 93,
+      "pe": 418,
+      "tipo": "arvore"
+    },
+    {
+      "id": "barril-varanda",
+      "x": 918,
+      "y": 301,
+      "w": 22,
+      "h": 35,
+      "pe": 333,
+      "tipo": "barril",
+      "plant": "tampa"
+    },
+    {
+      "id": "vaso-melissa",
+      "x": 1065,
+      "y": 302,
+      "w": 22,
+      "h": 35,
+      "pe": 334,
+      "tipo": "vaso",
+      "plant": "ervas"
+    },
+    {
+      "id": "vaso-agua",
+      "x": 1087,
+      "y": 301,
+      "w": 22,
+      "h": 35,
+      "pe": 333,
+      "tipo": "vaso",
+      "plant": "agua"
+    },
+    {
+      "id": "vaso-margaridas",
+      "x": 1109,
+      "y": 302,
+      "w": 22,
+      "h": 35,
+      "pe": 334,
+      "tipo": "vaso",
+      "plant": "brancas"
+    },
+    {
+      "id": "vaso-calendulas",
+      "x": 1181,
+      "y": 301,
+      "w": 22,
+      "h": 35,
+      "pe": 333,
+      "tipo": "vaso",
+      "plant": "laranjas"
+    },
+    {
+      "id": "barril-mina",
+      "x": 384,
+      "y": 117,
+      "w": 22,
+      "h": 35,
+      "pe": 149,
+      "tipo": "barril",
+      "plant": "tampa"
+    },
+    {
+      "id": "barril-casa",
+      "x": 896,
+      "y": 276,
+      "w": 22,
+      "h": 35,
+      "pe": 308,
+      "tipo": "barril",
+      "plant": "tampa"
+    },
+    {
+      "id": "vaso-casa",
+      "x": 915,
+      "y": 272,
+      "w": 22,
+      "h": 35,
+      "pe": 304,
+      "tipo": "vaso",
+      "plant": "brancas"
+    },
+    {
+      "id": "vaso-abrigo",
+      "x": 669,
+      "y": 717,
+      "w": 22,
+      "h": 35,
+      "pe": 749,
+      "tipo": "vaso",
+      "plant": "ervas"
+    },
+    {
+      "id": "vaso-queijaria",
+      "x": 763,
+      "y": 717,
+      "w": 22,
+      "h": 35,
+      "pe": 749,
+      "tipo": "vaso",
+      "plant": "brancas"
+    },
+    {
+      "id": "vaso-vinicola",
+      "x": 857,
+      "y": 715,
+      "w": 22,
+      "h": 35,
+      "pe": 747,
+      "tipo": "vaso",
+      "plant": "laranjas"
+    },
+    {
+      "id": "banco-sede",
+      "x": 856,
+      "y": 216,
+      "w": 44,
+      "h": 55,
+      "pe": 269,
+      "tipo": "banco",
+      "plant": "banco"
+    },
+    {
+      "id": "cerca-curral-oeste",
+      "x": 470,
+      "y": 664,
+      "w": 15,
+      "h": 79,
+      "pe": 741,
+      "tipo": "cerca"
+    },
+    {
+      "id": "cerca-curral-leste",
+      "x": 506,
+      "y": 687,
+      "w": 36,
+      "h": 61,
+      "pe": 746,
+      "tipo": "cerca"
+    },
+    {
+      "id": "cerca-pasto-norte",
+      "x": 86,
+      "y": 537,
+      "w": 325,
+      "h": 97,
+      "pe": 632,
+      "tipo": "cerca"
+    },
+    {
+      "id": "cerca-pasto-sul",
+      "x": 154,
+      "y": 657,
+      "w": 258,
+      "h": 78,
+      "pe": 733,
+      "tipo": "cerca"
+    },
+    {
+      "id": "cerca-pomar-norte",
+      "x": 473,
+      "y": 330,
+      "w": 84,
+      "h": 37,
+      "pe": 365,
+      "tipo": "cerca"
+    },
+    {
+      "id": "cerca-pomar-leste",
+      "x": 542,
+      "y": 380,
+      "w": 17,
+      "h": 94,
+      "pe": 472,
+      "tipo": "cerca"
+    },
+    {
+      "id": "cerca-pomar-sul",
+      "x": 345,
+      "y": 446,
+      "w": 168,
+      "h": 95,
+      "pe": 539,
+      "tipo": "cerca"
+    },
+    {
+      "id": "cerca-poco",
+      "x": 653,
+      "y": 210,
+      "w": 85,
+      "h": 50,
+      "pe": 258,
+      "tipo": "cerca"
+    },
+    {
+      "id": "cerca-trilha",
+      "x": 381,
+      "y": 218,
+      "w": 66,
+      "h": 32,
+      "pe": 248,
+      "tipo": "cerca"
+    },
+    {
+      "id": "cerca-varanda",
+      "x": 834,
+      "y": 173,
+      "w": 113,
+      "h": 123,
+      "pe": 294,
+      "tipo": "cerca"
+    },
+    {
+      "id": "cerca-horta",
+      "x": 1063,
+      "y": 163,
+      "w": 34,
+      "h": 35,
+      "pe": 196,
+      "tipo": "cerca"
+    },
+    {
+      "id": "cerca-estufa",
+      "x": 1213,
+      "y": 200,
+      "w": 43,
+      "h": 143,
+      "pe": 341,
+      "tipo": "cerca"
+    },
+    {
+      "id": "ponte-leste",
+      "x": 1245,
+      "y": 423,
+      "w": 88,
+      "h": 30,
+      "pe": 451,
+      "tipo": "ponte",
+      "fixed": true
+    },
+    {
+      "id": "ponte-guarda",
+      "x": 1245,
+      "y": 453,
+      "w": 88,
+      "h": 19,
+      "pe": 470,
+      "tipo": "ponte",
+      "fixed": true
+    },
+    {
+      "id": "marco-estrada",
+      "x": 1369,
+      "y": 416,
+      "w": 55,
+      "h": 56,
+      "pe": 470,
+      "tipo": "placa",
+      "fixed": true
+    },
+    {
+      "id": "entrada-mina",
+      "x": 303,
+      "y": 62,
+      "w": 82,
+      "h": 84,
+      "pe": 144,
+      "tipo": "portal",
+      "fixed": true
+    },
+    {
+      "id": "quadro-mina",
+      "x": 405,
+      "y": 100,
+      "w": 57,
+      "h": 53,
+      "pe": 151,
+      "tipo": "quadro"
+    },
+    {
+      "id": "poco-vale",
+      "x": 592,
+      "y": 204,
+      "w": 54,
+      "h": 79,
+      "pe": 281,
+      "tipo": "poco",
+      "fixed": true
+    },
+    {
+      "id": "fonte-anya",
+      "x": 203,
+      "y": 337,
+      "w": 92,
+      "h": 107,
+      "pe": 442,
+      "tipo": "fonte",
+      "fixed": true
+    },
+    {
+      "id": "coluna-0",
+      "x": 190,
+      "y": 348,
+      "w": 18,
+      "h": 37,
+      "pe": 380,
+      "tipo": "pilar"
+    },
+    {
+      "id": "coluna-1",
+      "x": 295,
+      "y": 348,
+      "w": 18,
+      "h": 37,
+      "pe": 380,
+      "tipo": "pilar"
+    },
+    {
+      "id": "coluna-2",
+      "x": 190,
+      "y": 408,
+      "w": 18,
+      "h": 37,
+      "pe": 440,
+      "tipo": "pilar"
+    },
+    {
+      "id": "coluna-3",
+      "x": 293,
+      "y": 408,
+      "w": 18,
+      "h": 37,
+      "pe": 440,
+      "tipo": "pilar"
+    },
+    {
+      "id": "bebedouro-pasto",
+      "x": 349,
+      "y": 702,
+      "w": 43,
+      "h": 36,
+      "pe": 736,
+      "tipo": "tina"
+    },
+    {
+      "id": "barco-cais",
+      "x": 1032,
+      "y": 628,
+      "w": 80,
+      "h": 63,
+      "pe": 689,
+      "tipo": "barco"
+    },
+    {
+      "id": "orla-0",
+      "x": 0,
+      "y": 0,
+      "w": 300,
+      "h": 723,
+      "pe": 721,
+      "tipo": "orla"
+    },
+    {
+      "id": "orla-1",
+      "x": 300,
+      "y": 0,
+      "w": 476,
+      "h": 202,
+      "pe": 200,
+      "tipo": "orla"
+    },
+    {
+      "id": "orla-2",
+      "x": 776,
+      "y": 0,
+      "w": 450,
+      "h": 216,
+      "pe": 214,
+      "tipo": "orla"
+    },
+    {
+      "id": "orla-3",
+      "x": 1278,
+      "y": 0,
+      "w": 222,
+      "h": 435,
+      "pe": 433,
+      "tipo": "orla"
+    },
+    {
+      "id": "orla-4",
+      "x": 1310,
+      "y": 457,
+      "w": 190,
+      "h": 543,
+      "pe": 998,
+      "tipo": "orla"
+    },
+    {
+      "id": "orla-5",
+      "x": 0,
+      "y": 719,
+      "w": 543,
+      "h": 281,
+      "pe": 998,
+      "tipo": "orla"
+    },
+    {
+      "id": "orla-6",
+      "x": 543,
+      "y": 789,
+      "w": 470,
+      "h": 211,
+      "pe": 998,
+      "tipo": "orla"
+    },
+    {
+      "id": "orla-7",
+      "x": 1013,
+      "y": 783,
+      "w": 297,
+      "h": 217,
+      "pe": 998,
+      "tipo": "orla"
+    },
+    {
+      "id": "abeto-0",
+      "x": 297,
+      "y": 168,
+      "w": 60,
+      "h": 116,
+      "pe": 282,
+      "tipo": "conifera"
+    },
+    {
+      "id": "abeto-1",
+      "x": 396,
+      "y": 204,
+      "w": 56,
+      "h": 92,
+      "pe": 294,
+      "tipo": "conifera"
+    },
+    {
+      "id": "abeto-2",
+      "x": 254,
+      "y": 233,
+      "w": 57,
+      "h": 109,
+      "pe": 340,
+      "tipo": "conifera"
+    },
+    {
+      "id": "abeto-3",
+      "x": 253,
+      "y": 142,
+      "w": 53,
+      "h": 96,
+      "pe": 236,
+      "tipo": "conifera"
+    },
+    {
+      "id": "abeto-4",
+      "x": 173,
+      "y": 678,
+      "w": 53,
+      "h": 88,
+      "pe": 764,
+      "tipo": "conifera"
+    },
+    {
+      "id": "abeto-5",
+      "x": 351,
+      "y": 223,
+      "w": 37,
+      "h": 66,
+      "pe": 287,
+      "tipo": "conifera"
+    },
+    {
+      "id": "abeto-6",
+      "x": 494,
+      "y": 73,
+      "w": 45,
+      "h": 88,
+      "pe": 159,
+      "tipo": "conifera"
+    },
+    {
+      "id": "abeto-7",
+      "x": 626,
+      "y": 77,
+      "w": 40,
+      "h": 71,
+      "pe": 146,
+      "tipo": "conifera"
+    },
+    {
+      "id": "abeto-8",
+      "x": 811,
+      "y": 110,
+      "w": 42,
+      "h": 84,
+      "pe": 192,
+      "tipo": "conifera"
+    },
+    {
+      "id": "abeto-9",
+      "x": 1152,
+      "y": 52,
+      "w": 55,
+      "h": 106,
+      "pe": 156,
+      "tipo": "conifera"
+    },
+    {
+      "id": "abeto-10",
+      "x": 1342,
+      "y": 84,
+      "w": 55,
+      "h": 106,
+      "pe": 188,
+      "tipo": "conifera"
+    },
+    {
+      "id": "abeto-11",
+      "x": 39,
+      "y": 579,
+      "w": 60,
+      "h": 106,
+      "pe": 683,
+      "tipo": "conifera"
+    },
+    {
+      "id": "abeto-12",
+      "x": 386,
+      "y": 763,
+      "w": 65,
+      "h": 102,
+      "pe": 863,
+      "tipo": "conifera"
+    },
+    {
+      "id": "abeto-13",
+      "x": 632,
+      "y": 783,
+      "w": 65,
+      "h": 116,
+      "pe": 897,
+      "tipo": "conifera"
+    },
+    {
+      "id": "abeto-14",
+      "x": 808,
+      "y": 773,
+      "w": 64,
+      "h": 104,
+      "pe": 875,
+      "tipo": "conifera"
+    },
+    {
+      "id": "abeto-15",
+      "x": 1048,
+      "y": 789,
+      "w": 62,
+      "h": 93,
+      "pe": 880,
+      "tipo": "conifera"
+    },
+    {
+      "id": "abeto-16",
+      "x": 1384,
+      "y": 687,
+      "w": 68,
+      "h": 102,
+      "pe": 787,
+      "tipo": "conifera"
+    },
+    {
+      "id": "abeto-17",
+      "x": 9,
+      "y": 115,
+      "w": 68,
+      "h": 107,
+      "pe": 220,
+      "tipo": "conifera"
+    },
+    {
+      "id": "abeto-18",
+      "x": 80,
+      "y": 120,
+      "w": 65,
+      "h": 109,
+      "pe": 227,
+      "tipo": "conifera"
+    },
+    {
+      "id": "abeto-19",
+      "x": 1427,
+      "y": 192,
+      "w": 64,
+      "h": 103,
+      "pe": 293,
+      "tipo": "conifera"
+    },
+    {
+      "id": "abeto-20",
+      "x": 870,
+      "y": 775,
+      "w": 62,
+      "h": 106,
+      "pe": 879,
+      "tipo": "conifera"
+    },
+    {
+      "id": "abeto-21",
+      "x": 1289,
+      "y": 51,
+      "w": 42,
+      "h": 83,
+      "pe": 132,
+      "tipo": "conifera"
+    },
+    {
+      "id": "arbusto-0",
+      "x": 301,
+      "y": 285,
+      "w": 84,
+      "h": 86,
+      "pe": 369,
+      "tipo": "arbusto"
+    },
+    {
+      "id": "arbusto-1",
+      "x": 379,
+      "y": 282,
+      "w": 62,
+      "h": 89,
+      "pe": 369,
+      "tipo": "arbusto"
+    },
+    {
+      "id": "arbusto-2",
+      "x": 178,
+      "y": 94,
+      "w": 77,
+      "h": 104,
+      "pe": 196,
+      "tipo": "arbusto"
+    },
+    {
+      "id": "arbusto-3",
+      "x": 184,
+      "y": 247,
+      "w": 61,
+      "h": 70,
+      "pe": 315,
+      "tipo": "arbusto"
+    },
+    {
+      "id": "arbusto-4",
+      "x": 31,
+      "y": 323,
+      "w": 96,
+      "h": 127,
+      "pe": 448,
+      "tipo": "arbusto"
+    },
+    {
+      "id": "arbusto-5",
+      "x": 160,
+      "y": 501,
+      "w": 41,
+      "h": 40,
+      "pe": 539,
+      "tipo": "arbusto"
+    },
+    {
+      "id": "arbusto-6",
+      "x": 214,
+      "y": 496,
+      "w": 49,
+      "h": 48,
+      "pe": 542,
+      "tipo": "arbusto"
+    },
+    {
+      "id": "arbusto-7",
+      "x": 293,
+      "y": 445,
+      "w": 45,
+      "h": 42,
+      "pe": 485,
+      "tipo": "arbusto"
+    },
+    {
+      "id": "arbusto-8",
+      "x": 1349,
+      "y": 492,
+      "w": 53,
+      "h": 65,
+      "pe": 555,
+      "tipo": "arbusto"
+    },
+    {
+      "id": "arbusto-9",
+      "x": 801,
+      "y": 242,
+      "w": 34,
+      "h": 32,
+      "pe": 272,
+      "tipo": "arbusto"
+    },
+    {
+      "id": "arbusto-10",
+      "x": 894,
+      "y": 232,
+      "w": 37,
+      "h": 57,
+      "pe": 287,
+      "tipo": "arbusto"
+    },
+    {
+      "id": "arbusto-11",
+      "x": 313,
+      "y": 468,
+      "w": 35,
+      "h": 34,
+      "pe": 500,
+      "tipo": "arbusto"
+    },
+    {
+      "id": "arbusto-12",
+      "x": 267,
+      "y": 726,
+      "w": 60,
+      "h": 57,
+      "pe": 781,
+      "tipo": "arbusto"
+    },
+    {
+      "id": "arbusto-13",
+      "x": 1436,
+      "y": 269,
+      "w": 62,
+      "h": 74,
+      "pe": 341,
+      "tipo": "arbusto"
+    },
+    {
+      "id": "arbusto-14",
+      "x": 175,
+      "y": 741,
+      "w": 78,
+      "h": 93,
+      "pe": 832,
+      "tipo": "arbusto"
+    },
+    {
+      "id": "arbusto-15",
+      "x": 1135,
+      "y": 797,
+      "w": 65,
+      "h": 92,
+      "pe": 887,
+      "tipo": "arbusto"
+    },
+    {
+      "id": "flores-0",
+      "x": 474,
+      "y": 229,
+      "w": 39,
+      "h": 37,
+      "pe": 264,
+      "tipo": "flores"
+    },
+    {
+      "id": "flores-1",
+      "x": 549,
+      "y": 214,
+      "w": 32,
+      "h": 30,
+      "pe": 242,
+      "tipo": "flores"
+    },
+    {
+      "id": "flores-2",
+      "x": 576,
+      "y": 257,
+      "w": 20,
+      "h": 26,
+      "pe": 281,
+      "tipo": "flores"
+    },
+    {
+      "id": "flores-3",
+      "x": 691,
+      "y": 255,
+      "w": 32,
+      "h": 28,
+      "pe": 281,
+      "tipo": "flores"
+    },
+    {
+      "id": "flores-4",
+      "x": 745,
+      "y": 271,
+      "w": 21,
+      "h": 18,
+      "pe": 287,
+      "tipo": "flores"
+    },
+    {
+      "id": "flores-5",
+      "x": 835,
+      "y": 291,
+      "w": 31,
+      "h": 29,
+      "pe": 318,
+      "tipo": "flores"
+    },
+    {
+      "id": "flores-6",
+      "x": 358,
+      "y": 200,
+      "w": 27,
+      "h": 24,
+      "pe": 222,
+      "tipo": "flores"
+    },
+    {
+      "id": "flores-7",
+      "x": 310,
+      "y": 352,
+      "w": 31,
+      "h": 24,
+      "pe": 374,
+      "tipo": "flores"
+    },
+    {
+      "id": "flores-8",
+      "x": 157,
+      "y": 373,
+      "w": 28,
+      "h": 26,
+      "pe": 397,
+      "tipo": "flores"
+    },
+    {
+      "id": "flores-9",
+      "x": 185,
+      "y": 468,
+      "w": 34,
+      "h": 27,
+      "pe": 493,
+      "tipo": "flores"
+    },
+    {
+      "id": "flores-10",
+      "x": 361,
+      "y": 502,
+      "w": 31,
+      "h": 24,
+      "pe": 524,
+      "tipo": "flores"
+    },
+    {
+      "id": "flores-11",
+      "x": 449,
+      "y": 542,
+      "w": 45,
+      "h": 28,
+      "pe": 568,
+      "tipo": "flores"
+    },
+    {
+      "id": "flores-12",
+      "x": 895,
+      "y": 446,
+      "w": 26,
+      "h": 31,
+      "pe": 475,
+      "tipo": "flores"
+    },
+    {
+      "id": "flores-13",
+      "x": 898,
+      "y": 481,
+      "w": 21,
+      "h": 22,
+      "pe": 501,
+      "tipo": "flores"
+    },
+    {
+      "id": "flores-14",
+      "x": 1198,
+      "y": 394,
+      "w": 45,
+      "h": 38,
+      "pe": 430,
+      "tipo": "flores"
+    },
+    {
+      "id": "flores-15",
+      "x": 1225,
+      "y": 371,
+      "w": 35,
+      "h": 27,
+      "pe": 396,
+      "tipo": "flores"
+    },
+    {
+      "id": "flores-16",
+      "x": 1435,
+      "y": 403,
+      "w": 30,
+      "h": 38,
+      "pe": 439,
+      "tipo": "flores"
+    },
+    {
+      "id": "flores-17",
+      "x": 1335,
+      "y": 461,
+      "w": 37,
+      "h": 33,
+      "pe": 492,
+      "tipo": "flores"
+    },
+    {
+      "id": "flores-18",
+      "x": 1209,
+      "y": 464,
+      "w": 55,
+      "h": 54,
+      "pe": 516,
+      "tipo": "flores"
+    },
+    {
+      "id": "flores-19",
+      "x": 903,
+      "y": 553,
+      "w": 38,
+      "h": 33,
+      "pe": 584,
+      "tipo": "flores"
+    },
+    {
+      "id": "flores-20",
+      "x": 1239,
+      "y": 255,
+      "w": 32,
+      "h": 31,
+      "pe": 284,
+      "tipo": "flores"
+    },
+    {
+      "id": "flores-21",
+      "x": 673,
+      "y": 217,
+      "w": 24,
+      "h": 22,
+      "pe": 237,
+      "tipo": "flores"
+    },
+    {
+      "id": "flores-22",
+      "x": 395,
+      "y": 680,
+      "w": 27,
+      "h": 31,
+      "pe": 709,
+      "tipo": "flores"
+    },
+    {
+      "id": "flores-23",
+      "x": 559,
+      "y": 799,
+      "w": 50,
+      "h": 40,
+      "pe": 837,
+      "tipo": "flores"
+    },
+    {
+      "id": "flores-24",
+      "x": 494,
+      "y": 609,
+      "w": 25,
+      "h": 23,
+      "pe": 630,
+      "tipo": "flores"
+    },
+    {
+      "id": "flores-25",
+      "x": 346,
+      "y": 584,
+      "w": 28,
+      "h": 26,
+      "pe": 608,
+      "tipo": "flores"
+    },
+    {
+      "id": "junco-0",
+      "x": 1258,
+      "y": 245,
+      "w": 33,
+      "h": 44,
+      "pe": 287,
+      "tipo": "junco"
+    },
+    {
+      "id": "junco-1",
+      "x": 1320,
+      "y": 322,
+      "w": 30,
+      "h": 47,
+      "pe": 367,
+      "tipo": "junco"
+    },
+    {
+      "id": "junco-2",
+      "x": 937,
+      "y": 546,
+      "w": 29,
+      "h": 50,
+      "pe": 594,
+      "tipo": "junco"
+    },
+    {
+      "id": "junco-3",
+      "x": 1151,
+      "y": 527,
+      "w": 38,
+      "h": 46,
+      "pe": 571,
+      "tipo": "junco"
+    },
+    {
+      "id": "junco-4",
+      "x": 1294,
+      "y": 562,
+      "w": 54,
+      "h": 51,
+      "pe": 611,
+      "tipo": "junco"
+    },
+    {
+      "id": "junco-5",
+      "x": 1332,
+      "y": 685,
+      "w": 43,
+      "h": 45,
+      "pe": 728,
+      "tipo": "junco"
+    },
+    {
+      "id": "junco-6",
+      "x": 1258,
+      "y": 719,
+      "w": 45,
+      "h": 41,
+      "pe": 758,
+      "tipo": "junco"
+    },
+    {
+      "id": "junco-7",
+      "x": 1177,
+      "y": 746,
+      "w": 43,
+      "h": 44,
+      "pe": 788,
+      "tipo": "junco"
+    },
+    {
+      "id": "junco-8",
+      "x": 1078,
+      "y": 758,
+      "w": 38,
+      "h": 51,
+      "pe": 807,
+      "tipo": "junco"
+    },
+    {
+      "id": "junco-9",
+      "x": 1085,
+      "y": 537,
+      "w": 45,
+      "h": 36,
+      "pe": 571,
+      "tipo": "junco"
+    },
+    {
+      "id": "nenufar-0",
+      "x": 1126,
+      "y": 599,
+      "w": 46,
+      "h": 20,
+      "pe": 617,
+      "tipo": "nenufar"
+    },
+    {
+      "id": "nenufar-1",
+      "x": 1149,
+      "y": 615,
+      "w": 22,
+      "h": 18,
+      "pe": 631,
+      "tipo": "nenufar"
+    },
+    {
+      "id": "nenufar-2",
+      "x": 1199,
+      "y": 625,
+      "w": 31,
+      "h": 18,
+      "pe": 641,
+      "tipo": "nenufar"
+    },
+    {
+      "id": "nenufar-3",
+      "x": 1224,
+      "y": 656,
+      "w": 22,
+      "h": 14,
+      "pe": 668,
+      "tipo": "nenufar"
+    },
+    {
+      "id": "nenufar-4",
+      "x": 1288,
+      "y": 635,
+      "w": 36,
+      "h": 29,
+      "pe": 662,
+      "tipo": "nenufar"
+    },
+    {
+      "id": "nenufar-5",
+      "x": 1256,
+      "y": 705,
+      "w": 32,
+      "h": 28,
+      "pe": 731,
+      "tipo": "nenufar"
+    },
+    {
+      "id": "nenufar-6",
+      "x": 1278,
+      "y": 668,
+      "w": 40,
+      "h": 34,
+      "pe": 700,
+      "tipo": "nenufar"
+    },
+    {
+      "id": "nenufar-7",
+      "x": 1095,
+      "y": 721,
+      "w": 47,
+      "h": 32,
+      "pe": 751,
+      "tipo": "nenufar"
+    },
+    {
+      "id": "nenufar-8",
+      "x": 1136,
+      "y": 757,
+      "w": 28,
+      "h": 23,
+      "pe": 778,
+      "tipo": "nenufar"
+    },
+    {
+      "id": "nenufar-9",
+      "x": 1179,
+      "y": 684,
+      "w": 29,
+      "h": 18,
+      "pe": 700,
+      "tipo": "nenufar"
+    },
+    {
+      "id": "nenufar-10",
+      "x": 1077,
+      "y": 594,
+      "w": 34,
+      "h": 21,
+      "pe": 613,
+      "tipo": "nenufar"
+    },
+    {
+      "id": "nenufar-11",
+      "x": 1065,
+      "y": 624,
+      "w": 24,
+      "h": 23,
+      "pe": 645,
+      "tipo": "nenufar"
+    },
+    {
+      "id": "nenufar-12",
+      "x": 1032,
+      "y": 725,
+      "w": 35,
+      "h": 22,
+      "pe": 745,
+      "tipo": "nenufar"
+    },
+    {
+      "id": "nenufar-13",
+      "x": 1064,
+      "y": 698,
+      "w": 26,
+      "h": 20,
+      "pe": 716,
+      "tipo": "nenufar"
+    },
+    {
+      "id": "nenufar-14",
+      "x": 1199,
+      "y": 643,
+      "w": 30,
+      "h": 18,
+      "pe": 659,
+      "tipo": "nenufar"
+    },
+    {
+      "id": "nenufar-15",
+      "x": 1213,
+      "y": 618,
+      "w": 31,
+      "h": 22,
+      "pe": 638,
+      "tipo": "nenufar"
+    },
+    {
+      "id": "nenufar-16",
+      "x": 1034,
+      "y": 742,
+      "w": 26,
+      "h": 20,
+      "pe": 760,
+      "tipo": "nenufar"
+    },
+    {
+      "id": "pedra-0",
+      "x": 198,
+      "y": 183,
+      "w": 64,
+      "h": 51,
+      "pe": 232,
+      "tipo": "pedra"
+    },
+    {
+      "id": "pedra-1",
+      "x": 116,
+      "y": 262,
+      "w": 61,
+      "h": 55,
+      "pe": 315,
+      "tipo": "pedra"
+    },
+    {
+      "id": "pedra-2",
+      "x": 100,
+      "y": 504,
+      "w": 63,
+      "h": 68,
+      "pe": 570,
+      "tipo": "pedra"
+    },
+    {
+      "id": "pedra-3",
+      "x": 545,
+      "y": 130,
+      "w": 51,
+      "h": 50,
+      "pe": 178,
+      "tipo": "pedra"
+    },
+    {
+      "id": "pedra-4",
+      "x": 588,
+      "y": 149,
+      "w": 42,
+      "h": 35,
+      "pe": 182,
+      "tipo": "pedra"
+    },
+    {
+      "id": "pedra-5",
+      "x": 683,
+      "y": 127,
+      "w": 46,
+      "h": 50,
+      "pe": 175,
+      "tipo": "pedra"
+    },
+    {
+      "id": "pedra-6",
+      "x": 765,
+      "y": 142,
+      "w": 53,
+      "h": 54,
+      "pe": 194,
+      "tipo": "pedra"
+    },
+    {
+      "id": "pedra-7",
+      "x": 955,
+      "y": 106,
+      "w": 52,
+      "h": 44,
+      "pe": 148,
+      "tipo": "pedra"
+    },
+    {
+      "id": "pedra-8",
+      "x": 1023,
+      "y": 547,
+      "w": 31,
+      "h": 27,
+      "pe": 572,
+      "tipo": "pedra"
+    },
+    {
+      "id": "pedra-9",
+      "x": 1126,
+      "y": 546,
+      "w": 28,
+      "h": 25,
+      "pe": 569,
+      "tipo": "pedra"
+    },
+    {
+      "id": "pedra-10",
+      "x": 1191,
+      "y": 546,
+      "w": 30,
+      "h": 26,
+      "pe": 570,
+      "tipo": "pedra"
+    },
+    {
+      "id": "pedra-11",
+      "x": 1219,
+      "y": 142,
+      "w": 25,
+      "h": 36,
+      "pe": 176,
+      "tipo": "pedra"
+    },
+    {
+      "id": "pedra-12",
+      "x": 1244,
+      "y": 373,
+      "w": 35,
+      "h": 32,
+      "pe": 403,
+      "tipo": "pedra"
+    },
+    {
+      "id": "pedra-13",
+      "x": 1251,
+      "y": 486,
+      "w": 30,
+      "h": 38,
+      "pe": 522,
+      "tipo": "pedra"
+    },
+    {
+      "id": "pedra-14",
+      "x": 1321,
+      "y": 506,
+      "w": 31,
+      "h": 49,
+      "pe": 553,
+      "tipo": "pedra"
+    },
+    {
+      "id": "pedra-15",
+      "x": 1362,
+      "y": 553,
+      "w": 42,
+      "h": 44,
+      "pe": 595,
+      "tipo": "pedra"
+    },
+    {
+      "id": "pedra-16",
+      "x": 1393,
+      "y": 684,
+      "w": 44,
+      "h": 55,
+      "pe": 737,
+      "tipo": "pedra"
+    },
+    {
+      "id": "pedra-17",
+      "x": 1111,
+      "y": 770,
+      "w": 44,
+      "h": 40,
+      "pe": 808,
+      "tipo": "pedra"
+    },
+    {
+      "id": "pedra-18",
+      "x": 1139,
+      "y": 770,
+      "w": 36,
+      "h": 37,
+      "pe": 805,
+      "tipo": "pedra"
+    },
+    {
+      "id": "pedra-19",
+      "x": 974,
+      "y": 745,
+      "w": 38,
+      "h": 40,
+      "pe": 783,
+      "tipo": "pedra"
+    },
+    {
+      "id": "pedra-20",
+      "x": 1010,
+      "y": 761,
+      "w": 35,
+      "h": 28,
+      "pe": 787,
+      "tipo": "pedra"
+    },
+    {
+      "id": "pedra-21",
+      "x": 116,
+      "y": 622,
+      "w": 40,
+      "h": 34,
+      "pe": 654,
+      "tipo": "pedra"
+    },
+    {
+      "id": "margem-0",
+      "x": 114,
+      "y": 159,
+      "w": 364,
+      "h": 291,
+      "pe": 448,
+      "tipo": "margem"
+    },
+    {
+      "id": "margem-1",
+      "x": 82,
+      "y": 398,
+      "w": 281,
+      "h": 192,
+      "pe": 588,
+      "tipo": "margem"
+    },
+    {
+      "id": "margem-2",
+      "x": 0,
+      "y": 600,
+      "w": 549,
+      "h": 244,
+      "pe": 842,
+      "tipo": "margem"
+    },
+    {
+      "id": "margem-3",
+      "x": 532,
+      "y": 757,
+      "w": 533,
+      "h": 93,
+      "pe": 848,
+      "tipo": "margem"
+    },
+    {
+      "id": "margem-4",
+      "x": 1192,
+      "y": 93,
+      "w": 114,
+      "h": 339,
+      "pe": 430,
+      "tipo": "margem"
+    },
+    {
+      "id": "margem-5",
+      "x": 1272,
+      "y": 74,
+      "w": 186,
+      "h": 358,
+      "pe": 430,
+      "tipo": "margem"
+    },
+    {
+      "id": "margem-6",
+      "x": 881,
+      "y": 469,
+      "w": 399,
+      "h": 189,
+      "pe": 656,
+      "tipo": "margem"
+    },
+    {
+      "id": "margem-7",
+      "x": 1002,
+      "y": 470,
+      "w": 413,
+      "h": 359,
+      "pe": 827,
+      "tipo": "margem"
+    },
+    {
+      "id": "margem-8",
+      "x": 286,
+      "y": 101,
+      "w": 939,
+      "h": 123,
+      "pe": 222,
+      "tipo": "margem"
+    },
+    {
+      "id": "pedras-fonte",
+      "x": 173,
+      "y": 365,
+      "w": 157,
+      "h": 114,
+      "pe": 477,
+      "tipo": "laje"
+    },
+    {
+      "id": "canal-horta",
+      "x": 698,
+      "y": 446,
+      "w": 31,
+      "h": 127,
+      "pe": 571,
+      "tipo": "canal",
+      "fixed": true
+    },
+    {
+      "id": "queda-nascente",
+      "x": 1225,
+      "y": 0,
+      "w": 54,
+      "h": 106,
+      "pe": 104,
+      "tipo": "cascata"
+    },
+    {
+      "id": "musgo-pomar",
+      "x": 315,
+      "y": 366,
+      "w": 199,
+      "h": 177,
+      "pe": 541,
+      "tipo": "flores"
+    },
+    {
+      "id": "musgo-poco",
+      "x": 565,
+      "y": 229,
+      "w": 193,
+      "h": 66,
+      "pe": 293,
+      "tipo": "flores"
+    },
+    {
+      "id": "musgo-pasto",
+      "x": 131,
+      "y": 655,
+      "w": 274,
+      "h": 83,
+      "pe": 736,
+      "tipo": "flores"
+    },
+    {
+      "id": "flor-porta",
+      "x": 938,
+      "y": 303,
+      "w": 76,
+      "h": 41,
+      "pe": 342,
+      "tipo": "flores"
+    },
+    {
+      "id": "degraus-casa",
+      "x": 1027,
+      "y": 282,
+      "w": 72,
+      "h": 63,
+      "pe": 343,
+      "tipo": "laje"
+    },
+    {
+      "id": "cerca-divisa-0",
+      "x": 557,
+      "y": 670,
+      "w": 10,
+      "h": 82,
+      "pe": 750,
+      "tipo": "cerca"
+    },
+    {
+      "id": "cerca-divisa-1",
+      "x": 672,
+      "y": 667,
+      "w": 10,
+      "h": 82,
+      "pe": 747,
+      "tipo": "cerca"
+    },
+    {
+      "id": "cerca-divisa-2",
+      "x": 779,
+      "y": 661,
+      "w": 10,
+      "h": 82,
+      "pe": 741,
+      "tipo": "cerca"
+    },
+    {
+      "id": "cerca-divisa-3",
+      "x": 886,
+      "y": 668,
+      "w": 10,
+      "h": 82,
+      "pe": 748,
+      "tipo": "cerca"
+    },
+    {
+      "id": "cais-0",
+      "x": 920,
+      "y": 530,
+      "w": 124,
+      "h": 177,
+      "pe": 705,
+      "tipo": "cais",
+      "fixed": true
+    },
+    {
+      "id": "cais-1",
+      "x": 920,
+      "y": 530,
+      "w": 124,
+      "h": 177,
+      "pe": 705,
+      "tipo": "cais",
+      "fixed": true
+    },
+    {
+      "id": "cais-2",
+      "x": 920,
+      "y": 530,
+      "w": 124,
+      "h": 177,
+      "pe": 705,
+      "tipo": "cais",
+      "fixed": true
+    },
+    {
+      "id": "cais-3",
+      "x": 920,
+      "y": 530,
+      "w": 124,
+      "h": 177,
+      "pe": 705,
+      "tipo": "cais",
+      "fixed": true
+    },
+    {
+      "id": "cais-4",
+      "x": 920,
+      "y": 530,
+      "w": 124,
+      "h": 177,
+      "pe": 705,
+      "tipo": "cais",
+      "fixed": true
+    },
+    {
+      "id": "cais-5",
+      "x": 920,
+      "y": 530,
+      "w": 124,
+      "h": 177,
+      "pe": 705,
+      "tipo": "cais",
+      "fixed": true
+    }
+  ],
+  "pots": [
+    "barril-varanda",
+    "vaso-melissa",
+    "vaso-agua",
+    "vaso-margaridas",
+    "vaso-calendulas"
+  ],
+  "edits": [
+    {
+      "id": "barril-fonte",
+      "editable": true,
+      "picked": true,
+      "moved": true,
+      "hidden": true,
+      "restored": true
+    },
+    {
+      "id": "barril-porteira",
+      "editable": true,
+      "picked": true,
+      "moved": true,
+      "hidden": true,
+      "restored": true
+    },
+    {
+      "id": "barril-galinheiro",
+      "editable": true,
+      "picked": true,
+      "moved": true,
+      "hidden": true,
+      "restored": true
+    },
+    {
+      "id": "barril-celeiro",
+      "editable": true,
+      "picked": true,
+      "moved": true,
+      "hidden": true,
+      "restored": true
+    },
+    {
+      "id": "barril-varanda",
+      "editable": true,
+      "picked": true,
+      "moved": true,
+      "hidden": true,
+      "restored": true
+    },
+    {
+      "id": "vaso-melissa",
+      "editable": true,
+      "picked": true,
+      "moved": true,
+      "hidden": true,
+      "restored": true
+    },
+    {
+      "id": "vaso-agua",
+      "editable": true,
+      "picked": true,
+      "moved": true,
+      "hidden": true,
+      "restored": true
+    },
+    {
+      "id": "vaso-margaridas",
+      "editable": true,
+      "picked": true,
+      "moved": true,
+      "hidden": true,
+      "restored": true
+    },
+    {
+      "id": "vaso-calendulas",
+      "editable": true,
+      "picked": true,
+      "moved": true,
+      "hidden": true,
+      "restored": true
+    },
+    {
+      "id": "barril-mina",
+      "editable": true,
+      "picked": true,
+      "moved": true,
+      "hidden": true,
+      "restored": true
+    },
+    {
+      "id": "barril-casa",
+      "editable": true,
+      "picked": true,
+      "moved": true,
+      "hidden": true,
+      "restored": true
+    },
+    {
+      "id": "vaso-casa",
+      "editable": true,
+      "picked": true,
+      "moved": true,
+      "hidden": true,
+      "restored": true
+    },
+    {
+      "id": "vaso-abrigo",
+      "editable": true,
+      "picked": true,
+      "moved": true,
+      "hidden": true,
+      "restored": true
+    },
+    {
+      "id": "vaso-queijaria",
+      "editable": true,
+      "picked": true,
+      "moved": true,
+      "hidden": true,
+      "restored": true
+    },
+    {
+      "id": "vaso-vinicola",
+      "editable": true,
+      "picked": true,
+      "moved": true,
+      "hidden": true,
+      "restored": true
+    },
+    {
+      "id": "banco-sede",
+      "editable": true,
+      "picked": true,
+      "moved": true,
+      "hidden": true,
+      "restored": true
+    },
+    {
+      "id": "cerca-curral-oeste",
+      "editable": true,
+      "picked": true,
+      "moved": true,
+      "hidden": true,
+      "restored": true
+    },
+    {
+      "id": "cerca-curral-leste",
+      "editable": true,
+      "picked": true,
+      "moved": true,
+      "hidden": true,
+      "restored": true
+    },
+    {
+      "id": "cerca-pasto-norte",
+      "editable": true,
+      "picked": true,
+      "moved": true,
+      "hidden": true,
+      "restored": true
+    },
+    {
+      "id": "cerca-pasto-sul",
+      "editable": true,
+      "picked": true,
+      "moved": true,
+      "hidden": true,
+      "restored": true
+    },
+    {
+      "id": "cerca-pomar-norte",
+      "editable": true,
+      "picked": true,
+      "moved": true,
+      "hidden": true,
+      "restored": true
+    },
+    {
+      "id": "cerca-pomar-leste",
+      "editable": true,
+      "picked": true,
+      "moved": true,
+      "hidden": true,
+      "restored": true
+    },
+    {
+      "id": "cerca-pomar-sul",
+      "editable": true,
+      "picked": true,
+      "moved": true,
+      "hidden": true,
+      "restored": true
+    },
+    {
+      "id": "cerca-poco",
+      "editable": true,
+      "picked": true,
+      "moved": true,
+      "hidden": true,
+      "restored": true
+    },
+    {
+      "id": "cerca-trilha",
+      "editable": true,
+      "picked": true,
+      "moved": true,
+      "hidden": true,
+      "restored": true
+    },
+    {
+      "id": "cerca-varanda",
+      "editable": true,
+      "picked": true,
+      "moved": true,
+      "hidden": true,
+      "restored": true
+    },
+    {
+      "id": "cerca-horta",
+      "editable": true,
+      "picked": true,
+      "moved": true,
+      "hidden": true,
+      "restored": true
+    },
+    {
+      "id": "cerca-estufa",
+      "editable": true,
+      "picked": true,
+      "moved": true,
+      "hidden": true,
+      "restored": true
+    },
+    {
+      "id": "quadro-mina",
+      "editable": true,
+      "picked": true,
+      "moved": true,
+      "hidden": true,
+      "restored": true
+    },
+    {
+      "id": "coluna-0",
+      "editable": true,
+      "picked": true,
+      "moved": true,
+      "hidden": true,
+      "restored": true
+    },
+    {
+      "id": "coluna-1",
+      "editable": true,
+      "picked": true,
+      "moved": true,
+      "hidden": true,
+      "restored": true
+    },
+    {
+      "id": "coluna-2",
+      "editable": true,
+      "picked": true,
+      "moved": true,
+      "hidden": true,
+      "restored": true
+    },
+    {
+      "id": "coluna-3",
+      "editable": true,
+      "picked": true,
+      "moved": true,
+      "hidden": true,
+      "restored": true
+    },
+    {
+      "id": "bebedouro-pasto",
+      "editable": true,
+      "picked": true,
+      "moved": true,
+      "hidden": true,
+      "restored": true
+    },
+    {
+      "id": "barco-cais",
+      "editable": true,
+      "picked": true,
+      "moved": true,
+      "hidden": true,
+      "restored": true
+    },
+    {
+      "id": "orla-0",
+      "editable": true,
+      "picked": true,
+      "moved": true,
+      "hidden": true,
+      "restored": true
+    },
+    {
+      "id": "orla-1",
+      "editable": true,
+      "picked": true,
+      "moved": true,
+      "hidden": true,
+      "restored": true
+    },
+    {
+      "id": "orla-2",
+      "editable": true,
+      "picked": true,
+      "moved": true,
+      "hidden": true,
+      "restored": true
+    },
+    {
+      "id": "orla-3",
+      "editable": true,
+      "picked": true,
+      "moved": true,
+      "hidden": true,
+      "restored": true
+    },
+    {
+      "id": "orla-4",
+      "editable": true,
+      "picked": true,
+      "moved": true,
+      "hidden": true,
+      "restored": true
+    },
+    {
+      "id": "orla-5",
+      "editable": true,
+      "picked": true,
+      "moved": true,
+      "hidden": true,
+      "restored": true
+    },
+    {
+      "id": "orla-6",
+      "editable": true,
+      "picked": true,
+      "moved": true,
+      "hidden": true,
+      "restored": true
+    },
+    {
+      "id": "orla-7",
+      "editable": true,
+      "picked": true,
+      "moved": true,
+      "hidden": true,
+      "restored": true
+    },
+    {
+      "id": "abeto-0",
+      "editable": true,
+      "picked": true,
+      "moved": true,
+      "hidden": true,
+      "restored": true
+    },
+    {
+      "id": "abeto-1",
+      "editable": true,
+      "picked": true,
+      "moved": true,
+      "hidden": true,
+      "restored": true
+    },
+    {
+      "id": "abeto-2",
+      "editable": true,
+      "picked": true,
+      "moved": true,
+      "hidden": true,
+      "restored": true
+    },
+    {
+      "id": "abeto-3",
+      "editable": true,
+      "picked": true,
+      "moved": true,
+      "hidden": true,
+      "restored": true
+    },
+    {
+      "id": "abeto-4",
+      "editable": true,
+      "picked": true,
+      "moved": true,
+      "hidden": true,
+      "restored": true
+    },
+    {
+      "id": "abeto-5",
+      "editable": true,
+      "picked": true,
+      "moved": true,
+      "hidden": true,
+      "restored": true
+    },
+    {
+      "id": "abeto-6",
+      "editable": true,
+      "picked": true,
+      "moved": true,
+      "hidden": true,
+      "restored": true
+    },
+    {
+      "id": "abeto-7",
+      "editable": true,
+      "picked": true,
+      "moved": true,
+      "hidden": true,
+      "restored": true
+    },
+    {
+      "id": "abeto-8",
+      "editable": true,
+      "picked": true,
+      "moved": true,
+      "hidden": true,
+      "restored": true
+    },
+    {
+      "id": "abeto-9",
+      "editable": true,
+      "picked": true,
+      "moved": true,
+      "hidden": true,
+      "restored": true
+    },
+    {
+      "id": "abeto-10",
+      "editable": true,
+      "picked": true,
+      "moved": true,
+      "hidden": true,
+      "restored": true
+    },
+    {
+      "id": "abeto-11",
+      "editable": true,
+      "picked": true,
+      "moved": true,
+      "hidden": true,
+      "restored": true
+    },
+    {
+      "id": "abeto-12",
+      "editable": true,
+      "picked": true,
+      "moved": true,
+      "hidden": true,
+      "restored": true
+    },
+    {
+      "id": "abeto-13",
+      "editable": true,
+      "picked": true,
+      "moved": true,
+      "hidden": true,
+      "restored": true
+    },
+    {
+      "id": "abeto-14",
+      "editable": true,
+      "picked": true,
+      "moved": true,
+      "hidden": true,
+      "restored": true
+    },
+    {
+      "id": "abeto-15",
+      "editable": true,
+      "picked": true,
+      "moved": true,
+      "hidden": true,
+      "restored": true
+    },
+    {
+      "id": "abeto-16",
+      "editable": true,
+      "picked": true,
+      "moved": true,
+      "hidden": true,
+      "restored": true
+    },
+    {
+      "id": "abeto-17",
+      "editable": true,
+      "picked": true,
+      "moved": true,
+      "hidden": true,
+      "restored": true
+    },
+    {
+      "id": "abeto-18",
+      "editable": true,
+      "picked": true,
+      "moved": true,
+      "hidden": true,
+      "restored": true
+    },
+    {
+      "id": "abeto-19",
+      "editable": true,
+      "picked": true,
+      "moved": true,
+      "hidden": true,
+      "restored": true
+    },
+    {
+      "id": "abeto-20",
+      "editable": true,
+      "picked": true,
+      "moved": true,
+      "hidden": true,
+      "restored": true
+    },
+    {
+      "id": "abeto-21",
+      "editable": true,
+      "picked": true,
+      "moved": true,
+      "hidden": true,
+      "restored": true
+    },
+    {
+      "id": "arbusto-0",
+      "editable": true,
+      "picked": true,
+      "moved": true,
+      "hidden": true,
+      "restored": true
+    },
+    {
+      "id": "arbusto-1",
+      "editable": true,
+      "picked": true,
+      "moved": true,
+      "hidden": true,
+      "restored": true
+    },
+    {
+      "id": "arbusto-2",
+      "editable": true,
+      "picked": true,
+      "moved": true,
+      "hidden": true,
+      "restored": true
+    },
+    {
+      "id": "arbusto-3",
+      "editable": true,
+      "picked": true,
+      "moved": true,
+      "hidden": true,
+      "restored": true
+    },
+    {
+      "id": "arbusto-4",
+      "editable": true,
+      "picked": true,
+      "moved": true,
+      "hidden": true,
+      "restored": true
+    },
+    {
+      "id": "arbusto-5",
+      "editable": true,
+      "picked": true,
+      "moved": true,
+      "hidden": true,
+      "restored": true
+    },
+    {
+      "id": "arbusto-6",
+      "editable": true,
+      "picked": true,
+      "moved": true,
+      "hidden": true,
+      "restored": true
+    },
+    {
+      "id": "arbusto-7",
+      "editable": true,
+      "picked": true,
+      "moved": true,
+      "hidden": true,
+      "restored": true
+    },
+    {
+      "id": "arbusto-8",
+      "editable": true,
+      "picked": true,
+      "moved": true,
+      "hidden": true,
+      "restored": true
+    },
+    {
+      "id": "arbusto-9",
+      "editable": true,
+      "picked": true,
+      "moved": true,
+      "hidden": true,
+      "restored": true
+    },
+    {
+      "id": "arbusto-10",
+      "editable": true,
+      "picked": true,
+      "moved": true,
+      "hidden": true,
+      "restored": true
+    },
+    {
+      "id": "arbusto-11",
+      "editable": true,
+      "picked": true,
+      "moved": true,
+      "hidden": true,
+      "restored": true
+    },
+    {
+      "id": "arbusto-12",
+      "editable": true,
+      "picked": true,
+      "moved": true,
+      "hidden": true,
+      "restored": true
+    },
+    {
+      "id": "arbusto-13",
+      "editable": true,
+      "picked": true,
+      "moved": true,
+      "hidden": true,
+      "restored": true
+    },
+    {
+      "id": "arbusto-14",
+      "editable": true,
+      "picked": true,
+      "moved": true,
+      "hidden": true,
+      "restored": true
+    },
+    {
+      "id": "arbusto-15",
+      "editable": true,
+      "picked": true,
+      "moved": true,
+      "hidden": true,
+      "restored": true
+    },
+    {
+      "id": "flores-0",
+      "editable": true,
+      "picked": true,
+      "moved": true,
+      "hidden": true,
+      "restored": true
+    },
+    {
+      "id": "flores-1",
+      "editable": true,
+      "picked": true,
+      "moved": true,
+      "hidden": true,
+      "restored": true
+    },
+    {
+      "id": "flores-2",
+      "editable": true,
+      "picked": true,
+      "moved": true,
+      "hidden": true,
+      "restored": true
+    },
+    {
+      "id": "flores-3",
+      "editable": true,
+      "picked": true,
+      "moved": true,
+      "hidden": true,
+      "restored": true
+    },
+    {
+      "id": "flores-4",
+      "editable": true,
+      "picked": true,
+      "moved": true,
+      "hidden": true,
+      "restored": true
+    },
+    {
+      "id": "flores-5",
+      "editable": true,
+      "picked": true,
+      "moved": true,
+      "hidden": true,
+      "restored": true
+    },
+    {
+      "id": "flores-6",
+      "editable": true,
+      "picked": true,
+      "moved": true,
+      "hidden": true,
+      "restored": true
+    },
+    {
+      "id": "flores-7",
+      "editable": true,
+      "picked": true,
+      "moved": true,
+      "hidden": true,
+      "restored": true
+    },
+    {
+      "id": "flores-8",
+      "editable": true,
+      "picked": true,
+      "moved": true,
+      "hidden": true,
+      "restored": true
+    },
+    {
+      "id": "flores-9",
+      "editable": true,
+      "picked": true,
+      "moved": true,
+      "hidden": true,
+      "restored": true
+    },
+    {
+      "id": "flores-10",
+      "editable": true,
+      "picked": true,
+      "moved": true,
+      "hidden": true,
+      "restored": true
+    },
+    {
+      "id": "flores-11",
+      "editable": true,
+      "picked": true,
+      "moved": true,
+      "hidden": true,
+      "restored": true
+    },
+    {
+      "id": "flores-12",
+      "editable": true,
+      "picked": true,
+      "moved": true,
+      "hidden": true,
+      "restored": true
+    },
+    {
+      "id": "flores-13",
+      "editable": true,
+      "picked": true,
+      "moved": true,
+      "hidden": true,
+      "restored": true
+    },
+    {
+      "id": "flores-14",
+      "editable": true,
+      "picked": true,
+      "moved": true,
+      "hidden": true,
+      "restored": true
+    },
+    {
+      "id": "flores-15",
+      "editable": true,
+      "picked": true,
+      "moved": true,
+      "hidden": true,
+      "restored": true
+    },
+    {
+      "id": "flores-16",
+      "editable": true,
+      "picked": true,
+      "moved": true,
+      "hidden": true,
+      "restored": true
+    },
+    {
+      "id": "flores-17",
+      "editable": true,
+      "picked": true,
+      "moved": true,
+      "hidden": true,
+      "restored": true
+    },
+    {
+      "id": "flores-18",
+      "editable": true,
+      "picked": true,
+      "moved": true,
+      "hidden": true,
+      "restored": true
+    },
+    {
+      "id": "flores-19",
+      "editable": true,
+      "picked": true,
+      "moved": true,
+      "hidden": true,
+      "restored": true
+    },
+    {
+      "id": "flores-20",
+      "editable": true,
+      "picked": true,
+      "moved": true,
+      "hidden": true,
+      "restored": true
+    },
+    {
+      "id": "flores-21",
+      "editable": true,
+      "picked": true,
+      "moved": true,
+      "hidden": true,
+      "restored": true
+    },
+    {
+      "id": "flores-22",
+      "editable": true,
+      "picked": true,
+      "moved": true,
+      "hidden": true,
+      "restored": true
+    },
+    {
+      "id": "flores-23",
+      "editable": true,
+      "picked": true,
+      "moved": true,
+      "hidden": true,
+      "restored": true
+    },
+    {
+      "id": "flores-24",
+      "editable": true,
+      "picked": true,
+      "moved": true,
+      "hidden": true,
+      "restored": true
+    },
+    {
+      "id": "flores-25",
+      "editable": true,
+      "picked": true,
+      "moved": true,
+      "hidden": true,
+      "restored": true
+    },
+    {
+      "id": "junco-0",
+      "editable": true,
+      "picked": true,
+      "moved": true,
+      "hidden": true,
+      "restored": true
+    },
+    {
+      "id": "junco-1",
+      "editable": true,
+      "picked": true,
+      "moved": true,
+      "hidden": true,
+      "restored": true
+    },
+    {
+      "id": "junco-2",
+      "editable": true,
+      "picked": true,
+      "moved": true,
+      "hidden": true,
+      "restored": true
+    },
+    {
+      "id": "junco-3",
+      "editable": true,
+      "picked": true,
+      "moved": true,
+      "hidden": true,
+      "restored": true
+    },
+    {
+      "id": "junco-4",
+      "editable": true,
+      "picked": true,
+      "moved": true,
+      "hidden": true,
+      "restored": true
+    },
+    {
+      "id": "junco-5",
+      "editable": true,
+      "picked": true,
+      "moved": true,
+      "hidden": true,
+      "restored": true
+    },
+    {
+      "id": "junco-6",
+      "editable": true,
+      "picked": true,
+      "moved": true,
+      "hidden": true,
+      "restored": true
+    },
+    {
+      "id": "junco-7",
+      "editable": true,
+      "picked": true,
+      "moved": true,
+      "hidden": true,
+      "restored": true
+    },
+    {
+      "id": "junco-8",
+      "editable": true,
+      "picked": true,
+      "moved": true,
+      "hidden": true,
+      "restored": true
+    },
+    {
+      "id": "junco-9",
+      "editable": true,
+      "picked": true,
+      "moved": true,
+      "hidden": true,
+      "restored": true
+    },
+    {
+      "id": "nenufar-0",
+      "editable": true,
+      "picked": true,
+      "moved": true,
+      "hidden": true,
+      "restored": true
+    },
+    {
+      "id": "nenufar-1",
+      "editable": true,
+      "picked": true,
+      "moved": true,
+      "hidden": true,
+      "restored": true
+    },
+    {
+      "id": "nenufar-2",
+      "editable": true,
+      "picked": true,
+      "moved": true,
+      "hidden": true,
+      "restored": true
+    },
+    {
+      "id": "nenufar-3",
+      "editable": true,
+      "picked": true,
+      "moved": true,
+      "hidden": true,
+      "restored": true
+    },
+    {
+      "id": "nenufar-4",
+      "editable": true,
+      "picked": true,
+      "moved": true,
+      "hidden": true,
+      "restored": true
+    },
+    {
+      "id": "nenufar-5",
+      "editable": true,
+      "picked": true,
+      "moved": true,
+      "hidden": true,
+      "restored": true
+    },
+    {
+      "id": "nenufar-6",
+      "editable": true,
+      "picked": true,
+      "moved": true,
+      "hidden": true,
+      "restored": true
+    },
+    {
+      "id": "nenufar-7",
+      "editable": true,
+      "picked": true,
+      "moved": true,
+      "hidden": true,
+      "restored": true
+    },
+    {
+      "id": "nenufar-8",
+      "editable": true,
+      "picked": true,
+      "moved": true,
+      "hidden": true,
+      "restored": true
+    },
+    {
+      "id": "nenufar-9",
+      "editable": true,
+      "picked": true,
+      "moved": true,
+      "hidden": true,
+      "restored": true
+    },
+    {
+      "id": "nenufar-10",
+      "editable": true,
+      "picked": true,
+      "moved": true,
+      "hidden": true,
+      "restored": true
+    },
+    {
+      "id": "nenufar-11",
+      "editable": true,
+      "picked": true,
+      "moved": true,
+      "hidden": true,
+      "restored": true
+    },
+    {
+      "id": "nenufar-12",
+      "editable": true,
+      "picked": true,
+      "moved": true,
+      "hidden": true,
+      "restored": true
+    },
+    {
+      "id": "nenufar-13",
+      "editable": true,
+      "picked": true,
+      "moved": true,
+      "hidden": true,
+      "restored": true
+    },
+    {
+      "id": "nenufar-14",
+      "editable": true,
+      "picked": true,
+      "moved": true,
+      "hidden": true,
+      "restored": true
+    },
+    {
+      "id": "nenufar-15",
+      "editable": true,
+      "picked": true,
+      "moved": true,
+      "hidden": true,
+      "restored": true
+    },
+    {
+      "id": "nenufar-16",
+      "editable": true,
+      "picked": true,
+      "moved": true,
+      "hidden": true,
+      "restored": true
+    },
+    {
+      "id": "pedra-0",
+      "editable": true,
+      "picked": true,
+      "moved": true,
+      "hidden": true,
+      "restored": true
+    },
+    {
+      "id": "pedra-1",
+      "editable": true,
+      "picked": true,
+      "moved": true,
+      "hidden": true,
+      "restored": true
+    },
+    {
+      "id": "pedra-2",
+      "editable": true,
+      "picked": true,
+      "moved": true,
+      "hidden": true,
+      "restored": true
+    },
+    {
+      "id": "pedra-3",
+      "editable": true,
+      "picked": true,
+      "moved": true,
+      "hidden": true,
+      "restored": true
+    },
+    {
+      "id": "pedra-4",
+      "editable": true,
+      "picked": true,
+      "moved": true,
+      "hidden": true,
+      "restored": true
+    },
+    {
+      "id": "pedra-5",
+      "editable": true,
+      "picked": true,
+      "moved": true,
+      "hidden": true,
+      "restored": true
+    },
+    {
+      "id": "pedra-6",
+      "editable": true,
+      "picked": true,
+      "moved": true,
+      "hidden": true,
+      "restored": true
+    },
+    {
+      "id": "pedra-7",
+      "editable": true,
+      "picked": true,
+      "moved": true,
+      "hidden": true,
+      "restored": true
+    },
+    {
+      "id": "pedra-8",
+      "editable": true,
+      "picked": true,
+      "moved": true,
+      "hidden": true,
+      "restored": true
+    },
+    {
+      "id": "pedra-9",
+      "editable": true,
+      "picked": true,
+      "moved": true,
+      "hidden": true,
+      "restored": true
+    },
+    {
+      "id": "pedra-10",
+      "editable": true,
+      "picked": true,
+      "moved": true,
+      "hidden": true,
+      "restored": true
+    },
+    {
+      "id": "pedra-11",
+      "editable": true,
+      "picked": true,
+      "moved": true,
+      "hidden": true,
+      "restored": true
+    },
+    {
+      "id": "pedra-12",
+      "editable": true,
+      "picked": true,
+      "moved": true,
+      "hidden": true,
+      "restored": true
+    },
+    {
+      "id": "pedra-13",
+      "editable": true,
+      "picked": true,
+      "moved": true,
+      "hidden": true,
+      "restored": true
+    },
+    {
+      "id": "pedra-14",
+      "editable": true,
+      "picked": true,
+      "moved": true,
+      "hidden": true,
+      "restored": true
+    },
+    {
+      "id": "pedra-15",
+      "editable": true,
+      "picked": true,
+      "moved": true,
+      "hidden": true,
+      "restored": true
+    },
+    {
+      "id": "pedra-16",
+      "editable": true,
+      "picked": true,
+      "moved": true,
+      "hidden": true,
+      "restored": true
+    },
+    {
+      "id": "pedra-17",
+      "editable": true,
+      "picked": true,
+      "moved": true,
+      "hidden": true,
+      "restored": true
+    },
+    {
+      "id": "pedra-18",
+      "editable": true,
+      "picked": true,
+      "moved": true,
+      "hidden": true,
+      "restored": true
+    },
+    {
+      "id": "pedra-19",
+      "editable": true,
+      "picked": true,
+      "moved": true,
+      "hidden": true,
+      "restored": true
+    },
+    {
+      "id": "pedra-20",
+      "editable": true,
+      "picked": true,
+      "moved": true,
+      "hidden": true,
+      "restored": true
+    },
+    {
+      "id": "pedra-21",
+      "editable": true,
+      "picked": true,
+      "moved": true,
+      "hidden": true,
+      "restored": true
+    },
+    {
+      "id": "margem-0",
+      "editable": true,
+      "picked": true,
+      "moved": true,
+      "hidden": true,
+      "restored": true
+    },
+    {
+      "id": "margem-1",
+      "editable": true,
+      "picked": true,
+      "moved": true,
+      "hidden": true,
+      "restored": true
+    },
+    {
+      "id": "margem-2",
+      "editable": true,
+      "picked": true,
+      "moved": true,
+      "hidden": true,
+      "restored": true
+    },
+    {
+      "id": "margem-3",
+      "editable": true,
+      "picked": true,
+      "moved": true,
+      "hidden": true,
+      "restored": true
+    },
+    {
+      "id": "margem-4",
+      "editable": true,
+      "picked": true,
+      "moved": true,
+      "hidden": true,
+      "restored": true
+    },
+    {
+      "id": "margem-5",
+      "editable": true,
+      "picked": true,
+      "moved": true,
+      "hidden": true,
+      "restored": true
+    },
+    {
+      "id": "margem-6",
+      "editable": true,
+      "picked": true,
+      "moved": true,
+      "hidden": true,
+      "restored": true
+    },
+    {
+      "id": "margem-7",
+      "editable": true,
+      "picked": true,
+      "moved": true,
+      "hidden": true,
+      "restored": true
+    },
+    {
+      "id": "margem-8",
+      "editable": true,
+      "picked": true,
+      "moved": true,
+      "hidden": true,
+      "restored": true
+    },
+    {
+      "id": "pedras-fonte",
+      "editable": true,
+      "picked": true,
+      "moved": true,
+      "hidden": true,
+      "restored": true
+    },
+    {
+      "id": "queda-nascente",
+      "editable": true,
+      "picked": true,
+      "moved": true,
+      "hidden": true,
+      "restored": true
+    },
+    {
+      "id": "musgo-pomar",
+      "editable": true,
+      "picked": true,
+      "moved": true,
+      "hidden": true,
+      "restored": true
+    },
+    {
+      "id": "musgo-poco",
+      "editable": true,
+      "picked": true,
+      "moved": true,
+      "hidden": true,
+      "restored": true
+    },
+    {
+      "id": "musgo-pasto",
+      "editable": true,
+      "picked": true,
+      "moved": true,
+      "hidden": true,
+      "restored": true
+    },
+    {
+      "id": "flor-porta",
+      "editable": true,
+      "picked": true,
+      "moved": true,
+      "hidden": true,
+      "restored": true
+    },
+    {
+      "id": "degraus-casa",
+      "editable": true,
+      "picked": true,
+      "moved": true,
+      "hidden": true,
+      "restored": true
+    },
+    {
+      "id": "cerca-divisa-0",
+      "editable": true,
+      "picked": true,
+      "moved": true,
+      "hidden": true,
+      "restored": true
+    },
+    {
+      "id": "cerca-divisa-1",
+      "editable": true,
+      "picked": true,
+      "moved": true,
+      "hidden": true,
+      "restored": true
+    },
+    {
+      "id": "cerca-divisa-2",
+      "editable": true,
+      "picked": true,
+      "moved": true,
+      "hidden": true,
+      "restored": true
+    },
+    {
+      "id": "cerca-divisa-3",
+      "editable": true,
+      "picked": true,
+      "moved": true,
+      "hidden": true,
+      "restored": true
+    }
+  ],
+  "drawn": [
+    "macieira-noroeste",
+    "macieira-nordeste",
+    "macieira-oeste",
+    "macieira-centro",
+    "macieira-sudeste",
+    "macieira-caminho-norte",
+    "pinheiro-leste",
+    "pinheiro-oeste",
+    "arbusto-pomar",
+    "flores-santuario",
+    "flores-pomar",
+    "flores-pasto",
+    "flores-cerca",
+    "pedra-pasto",
+    "cogumelos-cerca",
+    "toco-fonte",
+    "toco-curral",
+    "barril-fonte",
+    "barril-porteira",
+    "toco-macieiras",
+    "barril-galinheiro",
+    "barril-celeiro",
+    "rocha-curva-curral",
+    "pedra-musgo-curral",
+    "rocha-beira-ponte",
+    "rocha-junto-juncos",
+    "pinheiro-trilha-rio",
+    "arvore-marco-estrada",
+    "barril-varanda",
+    "vaso-melissa",
+    "vaso-agua",
+    "vaso-margaridas",
+    "vaso-calendulas",
+    "barril-mina",
+    "barril-casa",
+    "vaso-casa",
+    "vaso-abrigo",
+    "vaso-queijaria",
+    "vaso-vinicola",
+    "banco-sede",
+    "cerca-curral-oeste",
+    "cerca-curral-leste",
+    "cerca-pasto-norte",
+    "cerca-pasto-sul",
+    "cerca-pomar-norte",
+    "cerca-pomar-leste",
+    "cerca-pomar-sul",
+    "cerca-poco",
+    "cerca-trilha",
+    "cerca-varanda",
+    "cerca-horta",
+    "cerca-estufa",
+    "ponte-leste",
+    "ponte-guarda",
+    "marco-estrada",
+    "entrada-mina",
+    "quadro-mina",
+    "poco-vale",
+    "fonte-anya",
+    "coluna-0",
+    "coluna-1",
+    "coluna-2",
+    "coluna-3",
+    "bebedouro-pasto",
+    "barco-cais",
+    "orla-0",
+    "orla-1",
+    "orla-2",
+    "orla-3",
+    "orla-4",
+    "orla-5",
+    "orla-6",
+    "orla-7",
+    "abeto-0",
+    "abeto-1",
+    "abeto-2",
+    "abeto-3",
+    "abeto-4",
+    "abeto-5",
+    "abeto-6",
+    "abeto-7",
+    "abeto-8",
+    "abeto-9",
+    "abeto-10",
+    "abeto-11",
+    "abeto-12",
+    "abeto-13",
+    "abeto-14",
+    "abeto-15",
+    "abeto-16",
+    "abeto-17",
+    "abeto-18",
+    "abeto-19",
+    "abeto-20",
+    "abeto-21",
+    "arbusto-0",
+    "arbusto-1",
+    "arbusto-2",
+    "arbusto-3",
+    "arbusto-4",
+    "arbusto-5",
+    "arbusto-6",
+    "arbusto-7",
+    "arbusto-8",
+    "arbusto-9",
+    "arbusto-10",
+    "arbusto-11",
+    "arbusto-12",
+    "arbusto-13",
+    "arbusto-14",
+    "arbusto-15",
+    "flores-0",
+    "flores-1",
+    "flores-2",
+    "flores-3",
+    "flores-4",
+    "flores-5",
+    "flores-6",
+    "flores-7",
+    "flores-8",
+    "flores-9",
+    "flores-10",
+    "flores-11",
+    "flores-12",
+    "flores-13",
+    "flores-14",
+    "flores-15",
+    "flores-16",
+    "flores-17",
+    "flores-18",
+    "flores-19",
+    "flores-20",
+    "flores-21",
+    "flores-22",
+    "flores-23",
+    "flores-24",
+    "flores-25",
+    "junco-0",
+    "junco-1",
+    "junco-2",
+    "junco-3",
+    "junco-4",
+    "junco-5",
+    "junco-6",
+    "junco-7",
+    "junco-8",
+    "junco-9",
+    "nenufar-0",
+    "nenufar-1",
+    "nenufar-2",
+    "nenufar-3",
+    "nenufar-4",
+    "nenufar-5",
+    "nenufar-6",
+    "nenufar-7",
+    "nenufar-8",
+    "nenufar-9",
+    "nenufar-10",
+    "nenufar-11",
+    "nenufar-12",
+    "nenufar-13",
+    "nenufar-14",
+    "nenufar-15",
+    "nenufar-16",
+    "pedra-0",
+    "pedra-1",
+    "pedra-2",
+    "pedra-3",
+    "pedra-4",
+    "pedra-5",
+    "pedra-6",
+    "pedra-7",
+    "pedra-8",
+    "pedra-9",
+    "pedra-10",
+    "pedra-11",
+    "pedra-12",
+    "pedra-13",
+    "pedra-14",
+    "pedra-15",
+    "pedra-16",
+    "pedra-17",
+    "pedra-18",
+    "pedra-19",
+    "pedra-20",
+    "pedra-21",
+    "margem-0",
+    "margem-1",
+    "margem-2",
+    "margem-3",
+    "margem-4",
+    "margem-5",
+    "margem-6",
+    "margem-7",
+    "margem-8",
+    "pedras-fonte",
+    "canal-horta",
+    "queda-nascente",
+    "musgo-pomar",
+    "musgo-poco",
+    "musgo-pasto",
+    "flor-porta",
+    "degraus-casa",
+    "cerca-divisa-0",
+    "cerca-divisa-1",
+    "cerca-divisa-2",
+    "cerca-divisa-3",
+    "cais-0",
+    "cais-1",
+    "cais-2",
+    "cais-3",
+    "cais-4",
+    "cais-5"
+  ],
+  "south": [
+    "Moinho",
+    "Galpão",
+    "Estábulo",
+    "Viveiro",
+    "Poço do vale",
+    "Composteira",
+    "Colmeia 1",
+    "Colmeia 2",
+    "Colmeia 3",
+    "Colmeia 4"
+  ]
+}

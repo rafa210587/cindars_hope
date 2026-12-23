@@ -1,0 +1,106 @@
+{
+  "charge": [
+    {
+      "seconds": 0.1,
+      "energy": 100,
+      "billed": 0,
+      "arrows": 0,
+      "feedback": "Aguarde a tensão mínima antes de soltar.",
+      "held": true,
+      "reach": null,
+      "damage": 0,
+      "cooldown": false
+    },
+    {
+      "seconds": 0.2,
+      "energy": 100,
+      "billed": 12,
+      "arrows": 1,
+      "feedback": "Disparo Carregado · Kobold Sentry · −12 PV",
+      "held": false,
+      "reach": 488.72727272727275,
+      "damage": 12,
+      "cooldown": true
+    },
+    {
+      "seconds": 0.65,
+      "energy": 100,
+      "billed": 12,
+      "arrows": 1,
+      "feedback": "Disparo Carregado · Kobold Sentry · −17 PV",
+      "held": false,
+      "reach": 580.3636363636364,
+      "damage": 17,
+      "cooldown": true
+    },
+    {
+      "seconds": 1.1,
+      "energy": 100,
+      "billed": 12,
+      "arrows": 1,
+      "feedback": "Disparo Carregado · Kobold Sentry · −22 PV",
+      "held": false,
+      "reach": 672,
+      "damage": 22,
+      "cooldown": true
+    },
+    {
+      "seconds": 1.1,
+      "energy": 18,
+      "billed": 12,
+      "arrows": 1,
+      "feedback": "Disparo Carregado · Kobold Sentry · −22 PV",
+      "held": false,
+      "reach": 672,
+      "damage": 22,
+      "cooldown": true
+    }
+  ],
+  "marks": [
+    {
+      "rank": 1,
+      "first": [
+        "longe"
+      ],
+      "after": [
+        "perto",
+        "longe"
+      ],
+      "duration": null,
+      "shots": {
+        "control": 30,
+        "marked": 30
+      }
+    },
+    {
+      "rank": 2,
+      "first": [
+        "longe"
+      ],
+      "after": [
+        "perto",
+        "longe"
+      ],
+      "duration": null,
+      "shots": {
+        "control": 30,
+        "marked": 30
+      }
+    },
+    {
+      "rank": 3,
+      "first": [
+        "longe"
+      ],
+      "after": [
+        "perto",
+        "longe"
+      ],
+      "duration": null,
+      "shots": {
+        "control": 30,
+        "marked": 30
+      }
+    }
+  ]
+}

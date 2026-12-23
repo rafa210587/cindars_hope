@@ -1,0 +1,11 @@
+{
+  "segment": "retomada-mochila",
+  "firstCheckpoint": "sessao.json",
+  "firstCheckpointSha256": "103d91cf2609b494a86c624d3fe21ddd991d18e6c33d3e9f528138cab4f3a9f5",
+  "creditedBeforeResumeMs": 2283815,
+  "originalRecordedMs": 2379549.8805,
+  "excludedMs": 95734.88049999997,
+  "reason": "A rota observada depois do encontro com Alaric alternou 100 e 101 sem novos abates. O tempo subsequente foi excluído e o próximo segmento joga em um marco anterior.",
+  "lastAcceptedTimestamp": "2026-12-07T12:33:34.767Z",
+  "pausedAt": "2026-12-07T12:35:17.329Z"
+}

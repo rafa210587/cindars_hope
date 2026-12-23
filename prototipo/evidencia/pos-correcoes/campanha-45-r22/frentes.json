@@ -1,0 +1,146 @@
+[
+  {
+    "build": "espada",
+    "activeMs": 900000,
+    "floors": [
+      46,
+      60,
+      61,
+      62,
+      63
+    ],
+    "combatFloors": [
+      60,
+      61,
+      62,
+      63
+    ],
+    "weapons": [
+      "weapon_staff_meteoric",
+      "weapon_sword_steel"
+    ],
+    "kills": 39,
+    "falls": 0,
+    "fallWeapons": [],
+    "observedXpGained": 4112,
+    "observedXpLost": 0,
+    "potionsUsed": 56,
+    "purchases": 66,
+    "purchaseCost": 2500,
+    "end": {
+      "level": 64,
+      "xp": 4270,
+      "gold": 29048
+    }
+  },
+  {
+    "build": "arco",
+    "activeMs": 900000,
+    "floors": [
+      60,
+      61,
+      62,
+      63,
+      64,
+      65,
+      66,
+      67,
+      68
+    ],
+    "combatFloors": [
+      60,
+      61,
+      62,
+      63,
+      64,
+      65,
+      66,
+      67,
+      68
+    ],
+    "weapons": [
+      "weapon_bow_meteoric"
+    ],
+    "kills": 81,
+    "falls": 2,
+    "fallWeapons": [
+      {
+        "run": 121,
+        "floor": 68,
+        "weapon": "weapon_bow_meteoric"
+      },
+      {
+        "run": 122,
+        "floor": 66,
+        "weapon": "weapon_bow_meteoric"
+      }
+    ],
+    "observedXpGained": 13567,
+    "observedXpLost": 17623,
+    "potionsUsed": 36,
+    "purchases": 62,
+    "purchaseCost": 1980,
+    "end": {
+      "level": 64,
+      "xp": 214,
+      "gold": 26386
+    }
+  },
+  {
+    "build": "magia",
+    "activeMs": 900293.7162000076,
+    "floors": [
+      60,
+      61,
+      62
+    ],
+    "combatFloors": [
+      60,
+      61,
+      62
+    ],
+    "weapons": [
+      "weapon_bow_meteoric",
+      "weapon_staff_meteoric"
+    ],
+    "kills": 70,
+    "falls": 5,
+    "fallWeapons": [
+      {
+        "run": 123,
+        "floor": 60,
+        "weapon": "weapon_staff_meteoric"
+      },
+      {
+        "run": 124,
+        "floor": 60,
+        "weapon": "weapon_staff_meteoric"
+      },
+      {
+        "run": 125,
+        "floor": 60,
+        "weapon": "weapon_staff_meteoric"
+      },
+      {
+        "run": 126,
+        "floor": 60,
+        "weapon": "weapon_staff_meteoric"
+      },
+      {
+        "run": 127,
+        "floor": 61,
+        "weapon": "weapon_staff_meteoric"
+      }
+    ],
+    "observedXpGained": 10397,
+    "observedXpLost": 8177,
+    "potionsUsed": 65,
+    "purchases": 70,
+    "purchaseCost": 2660,
+    "end": {
+      "level": 64,
+      "xp": 2434,
+      "gold": 23129
+    }
+  }
+]

@@ -1,0 +1,127 @@
+{
+  "source": "prototipo/evidencia/pos-correcoes/campanha-45-r16/partida-final.json",
+  "sha256": "cc412be77bdbf9a141c96ba7c1853e433ac9bb0fee943819c28b242287397d5d",
+  "rows": [
+    {
+      "action": "Antes de receber a refeição",
+      "day": 776,
+      "hour": 8.499999999999998,
+      "scene": "interior",
+      "house": "House_Inn",
+      "room": "salon",
+      "gold": 39509,
+      "friend": 30,
+      "grapes": 1,
+      "juice": 0,
+      "wheat": 40,
+      "dishes": {},
+      "served": false,
+      "effects": {},
+      "history": "Orlan Pouso-Curto · amizade +2."
+    },
+    {
+      "action": "Prato do dia recebido",
+      "day": 776,
+      "hour": 9.166666666666663,
+      "scene": "interior",
+      "house": "House_Inn",
+      "room": "kitchen",
+      "gold": 39509,
+      "friend": 30,
+      "grapes": 1,
+      "juice": 0,
+      "wheat": 40,
+      "dishes": {
+        "item_consumable_food_pumpkin_soup": 1
+      },
+      "served": true,
+      "effects": {},
+      "history": "Orlan serviu Sopa de abóbora."
+    },
+    {
+      "action": "Refeição após retomar",
+      "day": 776,
+      "hour": 9.166666666666663,
+      "scene": "interior",
+      "house": "House_Inn",
+      "room": "kitchen",
+      "gold": 39509,
+      "friend": 30,
+      "grapes": 1,
+      "juice": 0,
+      "wheat": 40,
+      "dishes": {
+        "item_consumable_food_pumpkin_soup": 1
+      },
+      "served": true,
+      "effects": {},
+      "history": "Orlan serviu Sopa de abóbora."
+    },
+    {
+      "action": "Prato consumido",
+      "day": 776,
+      "hour": 9.166666666666663,
+      "scene": "interior",
+      "house": "House_Inn",
+      "room": "kitchen",
+      "gold": 39509,
+      "friend": 30,
+      "grapes": 1,
+      "juice": 0,
+      "wheat": 40,
+      "dishes": {},
+      "served": true,
+      "effects": {
+        "cold": {
+          "value": 0.25,
+          "until": 18657.166666666668
+        }
+      },
+      "history": "Consumido · Sopa de abóbora"
+    },
+    {
+      "action": "Efeito do prato após nova recarga",
+      "day": 776,
+      "hour": 9.166666666666663,
+      "scene": "interior",
+      "house": "House_Inn",
+      "room": "kitchen",
+      "gold": 39509,
+      "friend": 30,
+      "grapes": 1,
+      "juice": 0,
+      "wheat": 40,
+      "dishes": {},
+      "served": true,
+      "effects": {
+        "cold": {
+          "value": 0.25,
+          "until": 18657.166666666668
+        }
+      },
+      "history": "Consumido · Sopa de abóbora"
+    },
+    {
+      "action": "Retorno à fazenda",
+      "day": 776,
+      "hour": 9.166666666666663,
+      "scene": "farm",
+      "house": null,
+      "room": null,
+      "gold": 39509,
+      "friend": 30,
+      "grapes": 1,
+      "juice": 0,
+      "wheat": 40,
+      "dishes": {},
+      "served": true,
+      "effects": {
+        "cold": {
+          "value": 0.25,
+          "until": 18657.166666666668
+        }
+      },
+      "history": "Chegada · Fazenda"
+    }
+  ]
+}

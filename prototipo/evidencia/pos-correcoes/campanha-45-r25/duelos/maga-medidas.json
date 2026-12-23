@@ -1,0 +1,393 @@
+[
+  {
+    "tentativa": 1,
+    "tatica": "continua",
+    "duracao": 5.78,
+    "vidaInicial": 100,
+    "vidaFinal": 0,
+    "manaInicial": 140,
+    "manaFinal": 90,
+    "manaGasta": 64,
+    "danoNoGuardiao": 132,
+    "vidaGuardiao": 438,
+    "danoPeriodicoSemAutoria": [
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "estocadasRecebidas": [
+      55
+    ],
+    "esquivas": 0,
+    "conjuracoes": [
+      {
+        "tempo": 0,
+        "magia": "skill_magic_fire_spark",
+        "mana": 11,
+        "danoImediatoGuardiao": 39,
+        "impactosGuardiao": [
+          39
+        ],
+        "fase": 1,
+        "abertura": false,
+        "retorno": "Fagulha Ígnea · Draconic Guardian · −39 PV"
+      },
+      {
+        "tempo": 0.08,
+        "magia": "skill_magic_lightning_chain",
+        "mana": 22,
+        "danoImediatoGuardiao": 38,
+        "impactosGuardiao": [
+          38
+        ],
+        "fase": 1,
+        "abertura": false,
+        "retorno": "Corrente Relâmpago · Draconic Guardian · −38 PV"
+      },
+      {
+        "tempo": 0.233,
+        "magia": "skill_magic_toxic_cloud",
+        "mana": 20,
+        "danoImediatoGuardiao": 11,
+        "impactosGuardiao": [
+          11
+        ],
+        "fase": 1,
+        "abertura": false,
+        "retorno": "Nuvem Tóxica · campo criado"
+      },
+      {
+        "tempo": 3.083,
+        "magia": "skill_magic_fire_spark",
+        "mana": 11,
+        "danoImediatoGuardiao": 39,
+        "impactosGuardiao": [
+          39
+        ],
+        "fase": 1,
+        "abertura": false,
+        "retorno": "Fagulha Ígnea · Draconic Guardian · −39 PV"
+      }
+    ]
+  },
+  {
+    "tentativa": 1,
+    "tatica": "abertura",
+    "duracao": 11.697,
+    "vidaInicial": 100,
+    "vidaFinal": 18,
+    "manaInicial": 140,
+    "manaFinal": 17,
+    "manaGasta": 150,
+    "danoNoGuardiao": 570,
+    "vidaGuardiao": 0,
+    "danoPeriodicoSemAutoria": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "estocadasRecebidas": [],
+    "esquivas": 2,
+    "conjuracoes": [
+      {
+        "tempo": 0,
+        "magia": "spell_arcane_barrier",
+        "mana": 22,
+        "danoImediatoGuardiao": 0,
+        "impactosGuardiao": [],
+        "fase": 1,
+        "abertura": false,
+        "retorno": "Barreira Arcana · conjurando"
+      },
+      {
+        "tempo": 1.198,
+        "magia": "skill_magic_fire_spark",
+        "mana": 11,
+        "danoImediatoGuardiao": 115,
+        "impactosGuardiao": [
+          115
+        ],
+        "fase": 1,
+        "abertura": true,
+        "retorno": "Fagulha Ígnea · Draconic Guardian · −115 PV"
+      },
+      {
+        "tempo": 1.348,
+        "magia": "skill_magic_lightning_chain",
+        "mana": 22,
+        "danoImediatoGuardiao": 113,
+        "impactosGuardiao": [
+          113
+        ],
+        "fase": 1,
+        "abertura": true,
+        "retorno": "Corrente Relâmpago · Draconic Guardian · −113 PV"
+      },
+      {
+        "tempo": 1.499,
+        "magia": "skill_magic_toxic_cloud",
+        "mana": 20,
+        "danoImediatoGuardiao": 35,
+        "impactosGuardiao": [
+          35,
+          35,
+          11,
+          26
+        ],
+        "fase": 2,
+        "abertura": true,
+        "retorno": "Nuvem Tóxica · campo criado"
+      },
+      {
+        "tempo": 4.2,
+        "magia": "skill_magic_fire_spark",
+        "mana": 11,
+        "danoImediatoGuardiao": 88,
+        "impactosGuardiao": [
+          88
+        ],
+        "fase": 2,
+        "abertura": false,
+        "retorno": "Fagulha Ígnea · Draconic Guardian · −88 PV"
+      },
+      {
+        "tempo": 7.347,
+        "magia": "skill_magic_fire_spark",
+        "mana": 11,
+        "danoImediatoGuardiao": 0,
+        "impactosGuardiao": [],
+        "fase": 3,
+        "abertura": false,
+        "retorno": "Fagulha Ígnea · Construct Sentry · −88 PV"
+      },
+      {
+        "tempo": 9.448,
+        "magia": "skill_magic_lightning_chain",
+        "mana": 22,
+        "danoImediatoGuardiao": 60,
+        "impactosGuardiao": [
+          60
+        ],
+        "fase": 3,
+        "abertura": false,
+        "retorno": "Corrente Relâmpago · Gnome Gem Madcap derrotado · +336 XP"
+      },
+      {
+        "tempo": 9.598,
+        "magia": "skill_magic_toxic_cloud",
+        "mana": 20,
+        "danoImediatoGuardiao": 26,
+        "impactosGuardiao": [
+          26,
+          32,
+          22
+        ],
+        "fase": 3,
+        "abertura": false,
+        "retorno": "Nuvem Tóxica · campo criado"
+      },
+      {
+        "tempo": 10.348,
+        "magia": "skill_magic_fire_spark",
+        "mana": 11,
+        "danoImediatoGuardiao": 0,
+        "impactosGuardiao": [],
+        "fase": 3,
+        "abertura": false,
+        "retorno": "Fagulha Ígnea · Gnome Gem Madcap derrotado · +336 XP · Saque aguardando retirada no inventário."
+      }
+    ]
+  },
+  {
+    "tentativa": 2,
+    "tatica": "continua",
+    "duracao": 5.809,
+    "vidaInicial": 100,
+    "vidaFinal": 0,
+    "manaInicial": 140,
+    "manaFinal": 90,
+    "manaGasta": 64,
+    "danoNoGuardiao": 132,
+    "vidaGuardiao": 438,
+    "danoPeriodicoSemAutoria": [
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "estocadasRecebidas": [
+      55
+    ],
+    "esquivas": 0,
+    "conjuracoes": [
+      {
+        "tempo": 0,
+        "magia": "skill_magic_fire_spark",
+        "mana": 11,
+        "danoImediatoGuardiao": 39,
+        "impactosGuardiao": [
+          39
+        ],
+        "fase": 1,
+        "abertura": false,
+        "retorno": "Fagulha Ígnea · Draconic Guardian · −39 PV"
+      },
+      {
+        "tempo": 0.109,
+        "magia": "skill_magic_lightning_chain",
+        "mana": 22,
+        "danoImediatoGuardiao": 38,
+        "impactosGuardiao": [
+          38
+        ],
+        "fase": 1,
+        "abertura": false,
+        "retorno": "Corrente Relâmpago · Draconic Guardian · −38 PV"
+      },
+      {
+        "tempo": 0.247,
+        "magia": "skill_magic_toxic_cloud",
+        "mana": 20,
+        "danoImediatoGuardiao": 11,
+        "impactosGuardiao": [
+          11
+        ],
+        "fase": 1,
+        "abertura": false,
+        "retorno": "Nuvem Tóxica · campo criado"
+      },
+      {
+        "tempo": 3.108,
+        "magia": "skill_magic_fire_spark",
+        "mana": 11,
+        "danoImediatoGuardiao": 39,
+        "impactosGuardiao": [
+          39
+        ],
+        "fase": 1,
+        "abertura": false,
+        "retorno": "Fagulha Ígnea · Draconic Guardian · −39 PV"
+      }
+    ]
+  },
+  {
+    "tentativa": 2,
+    "tatica": "abertura",
+    "duracao": 10.175,
+    "vidaInicial": 100,
+    "vidaFinal": 0,
+    "manaInicial": 140,
+    "manaFinal": 46,
+    "manaGasta": 141,
+    "danoNoGuardiao": 341,
+    "vidaGuardiao": 229,
+    "danoPeriodicoSemAutoria": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "estocadasRecebidas": [],
+    "esquivas": 2,
+    "conjuracoes": [
+      {
+        "tempo": 0,
+        "magia": "spell_arcane_barrier",
+        "mana": 22,
+        "danoImediatoGuardiao": 0,
+        "impactosGuardiao": [],
+        "fase": 1,
+        "abertura": false,
+        "retorno": "Barreira Arcana · conjurando"
+      },
+      {
+        "tempo": 1.171,
+        "magia": "skill_magic_fire_spark",
+        "mana": 11,
+        "danoImediatoGuardiao": 115,
+        "impactosGuardiao": [
+          115
+        ],
+        "fase": 1,
+        "abertura": true,
+        "retorno": "Fagulha Ígnea · Draconic Guardian · −115 PV"
+      },
+      {
+        "tempo": 1.321,
+        "magia": "skill_magic_lightning_chain",
+        "mana": 22,
+        "danoImediatoGuardiao": 113,
+        "impactosGuardiao": [
+          113
+        ],
+        "fase": 1,
+        "abertura": true,
+        "retorno": "Corrente Relâmpago · Draconic Guardian · −113 PV"
+      },
+      {
+        "tempo": 1.471,
+        "magia": "skill_magic_toxic_cloud",
+        "mana": 20,
+        "danoImediatoGuardiao": 35,
+        "impactosGuardiao": [
+          35,
+          35,
+          11,
+          26
+        ],
+        "fase": 2,
+        "abertura": true,
+        "retorno": "Nuvem Tóxica · campo criado"
+      },
+      {
+        "tempo": 4.171,
+        "magia": "skill_magic_fire_spark",
+        "mana": 11,
+        "danoImediatoGuardiao": 0,
+        "impactosGuardiao": [],
+        "fase": 2,
+        "abertura": false,
+        "retorno": "Fagulha Ígnea · Gnome Gem Madcap · −90 PV"
+      },
+      {
+        "tempo": 6.871,
+        "magia": "spell_arcane_barrier",
+        "mana": 22,
+        "danoImediatoGuardiao": 0,
+        "impactosGuardiao": [],
+        "fase": 2,
+        "abertura": false,
+        "retorno": "Barreira Arcana · conjurando"
+      },
+      {
+        "tempo": 9.872,
+        "magia": "skill_magic_fire_spark",
+        "mana": 11,
+        "danoImediatoGuardiao": 0,
+        "impactosGuardiao": [],
+        "fase": 2,
+        "abertura": false,
+        "retorno": "Fagulha Ígnea · Gnome Gem Madcap derrotado · +336 XP"
+      },
+      {
+        "tempo": 10.021,
+        "magia": "skill_magic_lightning_chain",
+        "mana": 22,
+        "danoImediatoGuardiao": 0,
+        "impactosGuardiao": [],
+        "fase": 2,
+        "abertura": false,
+        "retorno": "Corrente Relâmpago · Gnome Gem Madcap derrotado · +336 XP · Saque aguardando retirada no inventário."
+      }
+    ]
+  }
+]

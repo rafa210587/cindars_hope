@@ -1,0 +1,50 @@
+Vaalara • Seleção de gravações para avaliação, sem integração ao jogo.
+Cada trecho mantém a licença indicada. Os números entre colchetes identificam recortes de uma gravação longa.
+
+Orc • Comandante — Tim Rockk
+Orc voice | https://opengameart.org/content/orc-voice | CC0 https://creativecommons.org/publicdomain/zero/1.0/ | Seleção, cortes, pausas, mono, volume e MP3.
+["orcs we march.wav", "leave no survivors.wav", "is that all you have.wav"]
+
+Orc • Berserker — Tim Rockk
+Orc voice | https://opengameart.org/content/orc-voice | CC0 https://creativecommons.org/publicdomain/zero/1.0/ | Seleção, cortes, pausas, mono, volume e MP3.
+["orc growl.wav", "orc fight 2.wav", "orc grunt 2.wav", "orc dies.wav"]
+
+Goblin • Saqueador — maclaird
+Goblin speech MP3 files for gaming | https://opengameart.org/content/goblin-speech-mp3-files-for-gaming | CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/ | Seleção, cortes, pausas, mono, volume e MP3.
+["die human die!.mp3", "sit down do it now.mp3", "i am dying.mp3"]
+
+Goblin • Bando — artisticdude
+Goblins Sound Pack | https://opengameart.org/content/goblins-sound-pack | CC0 https://creativecommons.org/publicdomain/zero/1.0/ | Seleção, cortes, pausas, mono, volume e MP3.
+["goblin-1.wav", "goblin-5.wav", "goblin-7.wav", "goblin-12.wav"]
+
+Humano • Mercenário — Brandon Song
+Voice Clip Pack - Male Adventurer RPG | https://opengameart.org/content/voice-clip-pack-male-adventurer-rpg | CC0 https://creativecommons.org/publicdomain/zero/1.0/ | Seleção, cortes, pausas, mono, volume e MP3.
+["attack2.wav", "attackbig3.wav", "hurt4.wav", "death1.wav"]
+
+Elfa sombria • Duelista — RiddlesYouThis
+Female RPG Character voice pack | https://opengameart.org/content/female-rpg-character-voice-pack | CC BY 3.0 https://creativecommons.org/licenses/by/3.0/ | Seleção, cortes, pausas, mono, volume e MP3. Timbre e reverberação adaptados.
+["comeandgetme.ogg", "takethis.ogg", "evillaugh.ogg"]
+
+Elfa • Capitã dos arqueiros — RiddlesYouThis
+Female RPG Character voice pack | https://opengameart.org/content/female-rpg-character-voice-pack | CC BY 3.0 https://creativecommons.org/licenses/by/3.0/ | Seleção, cortes, pausas, mono, volume e MP3.
+["takeaim.ogg", "fire.ogg", "gah.ogg"]
+
+Cultista • Ritual — LICH_REAPER’s Horror Voicepack — https://www.youtube.com/watch?v=7gf5eoXsLYg
+LICH’s Horror Voicepack | https://opengameart.org/content/lichs-horror-voicepack | CC BY 3.0 https://creativecommons.org/licenses/by/3.0/ | Seleção, cortes, pausas, mono, volume e MP3.
+[["cultist_-_chant_edit.wav", 5], ["cultist_-_combat_edit.wav", 7], ["cultist_-_combat_edit.wav", 2], ["cultist_-_dying_edit.wav", 1]]
+
+Espectro • Creaker — LICH_REAPER’s Horror Voicepack — https://www.youtube.com/watch?v=7gf5eoXsLYg
+LICH’s Horror Voicepack | https://opengameart.org/content/lichs-horror-voicepack | CC BY 3.0 https://creativecommons.org/licenses/by/3.0/ | Seleção, cortes, pausas, mono, volume e MP3.
+[["creaker_-_combat.wav", 1], ["creaker_-_combat.wav", 4], ["creaker_-_combat.wav", 6]]
+
+Morto-vivo • Hollow Man — LICH_REAPER’s Horror Voicepack — https://www.youtube.com/watch?v=7gf5eoXsLYg
+LICH’s Horror Voicepack | https://opengameart.org/content/lichs-horror-voicepack | CC BY 3.0 https://creativecommons.org/licenses/by/3.0/ | Seleção, cortes, pausas, mono, volume e MP3.
+[["hollowman_combat.wav", 1], ["hollowman_combat.wav", 3], ["hollowman_combat.wav", 6], ["hollowman_combat.wav", 9]]
+
+Dragão • Fera — Ogrebane
+Monster Sound Pack, Volume 1 | https://opengameart.org/content/monster-sound-pack-volume-1 | CC0 https://creativecommons.org/publicdomain/zero/1.0/ | Seleção, cortes, pausas, mono, volume e MP3. Timbre e reverberação adaptados.
+["monster-1.wav", "monster-2.wav", "monster-14.wav"]
+
+Dragão • Ancião — VoiceBosch
+DRAGON - Announcer Audio Pack | https://opengameart.org/content/dragon-announcer-audio-pack | CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/ | Seleção, cortes, pausas, mono, volume e MP3. Timbre e reverberação adaptados.
+["04._fear_is_weakness.wav", "07._pathetic.wav", "19._i_demand_a_sacrifice.wav"]

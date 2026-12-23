@@ -1,0 +1,1623 @@
+[
+  {
+    "floor": 64,
+    "type": "enemy_corrupted_orc_champion",
+    "uses": 1,
+    "mode": "parado",
+    "id": "121-64-e0",
+    "key": "w",
+    "events": [
+      {
+        "kind": "windup",
+        "art": "action_corrupted_orc_champion_special",
+        "time": 61599.32970003757,
+        "target": "player",
+        "actor": "121-64-e0"
+      },
+      {
+        "kind": "release",
+        "art": "action_corrupted_orc_champion_special",
+        "time": 61600.82790003763,
+        "target": "action_corrupted_orc_champion_special",
+        "actor": "121-64-e0"
+      },
+      {
+        "kind": "impact",
+        "art": "action_corrupted_orc_champion_special",
+        "amount": 54,
+        "time": 61600.82790003763,
+        "target": "player",
+        "actor": "121-64-e0"
+      },
+      {
+        "kind": "hit",
+        "art": "action_corrupted_orc_champion_special",
+        "time": 61600.82790003763,
+        "target": "player",
+        "actor": "121-64-e0"
+      }
+    ],
+    "initial": {
+      "hp": 90,
+      "energy": 40.482200000286,
+      "foe": 317,
+      "time": 61598.822100037425,
+      "pos": [
+        0.36263020833333337,
+        0.2890625
+      ],
+      "mob": [
+        0.3697916666666667,
+        0.2890625
+      ],
+      "adds": 0
+    },
+    "last": {
+      "hp": 36,
+      "energy": 46.2944000005721,
+      "foe": 317,
+      "time": 61601.72820003758,
+      "pos": [
+        0.36263020833333337,
+        0.2890625
+      ],
+      "mob": [
+        0.3727065596718102,
+        0.2890625
+      ],
+      "adds": 0
+    },
+    "tell": {
+      "id": "action_corrupted_orc_champion_special",
+      "form": 3,
+      "element": "physical",
+      "at": 61600.67970003757,
+      "duration": 1.35,
+      "x": 0.37941322467181005,
+      "y": 0.2890625,
+      "radiusPx": 80,
+      "hp": 90,
+      "pos": [
+        0.36263020833333337,
+        0.2890625
+      ],
+      "mob": [
+        0.37941322467181005,
+        0.2890625
+      ],
+      "time": 61599.32970003757
+    },
+    "done": true
+  },
+  {
+    "floor": 64,
+    "type": "enemy_corrupted_orc_champion",
+    "uses": 1,
+    "mode": "flanco",
+    "id": "121-64-e0",
+    "key": "w",
+    "events": [
+      {
+        "kind": "windup",
+        "art": "action_corrupted_orc_champion_special",
+        "time": 61599.34730003747,
+        "target": "player",
+        "actor": "121-64-e0"
+      },
+      {
+        "kind": "release",
+        "art": "action_corrupted_orc_champion_special",
+        "time": 61600.846500037514,
+        "target": "action_corrupted_orc_champion_special",
+        "actor": "121-64-e0"
+      },
+      {
+        "kind": "impact",
+        "art": "action_corrupted_orc_champion_special",
+        "amount": 54,
+        "time": 61600.846500037514,
+        "target": "player",
+        "actor": "121-64-e0"
+      },
+      {
+        "kind": "hit",
+        "art": "action_corrupted_orc_champion_special",
+        "time": 61600.846500037514,
+        "target": "player",
+        "actor": "121-64-e0"
+      }
+    ],
+    "initial": {
+      "hp": 90,
+      "energy": 40.482200000286,
+      "foe": 317,
+      "time": 61598.822100037425,
+      "pos": [
+        0.36263020833333337,
+        0.2890625
+      ],
+      "mob": [
+        0.3697916666666667,
+        0.2890625
+      ],
+      "adds": 0
+    },
+    "last": {
+      "hp": 36,
+      "energy": 46.33200000047673,
+      "foe": 317,
+      "time": 61601.74700003752,
+      "pos": [
+        0.36263020833333337,
+        0.2624814941406247
+      ],
+      "mob": [
+        0.3705807359569675,
+        0.2747196235134215
+      ],
+      "adds": 0
+    },
+    "tell": {
+      "id": "action_corrupted_orc_champion_special",
+      "form": 3,
+      "element": "physical",
+      "at": 61600.69730003747,
+      "duration": 1.35,
+      "x": 0.37989861716538087,
+      "y": 0.2890625,
+      "radiusPx": 80,
+      "hp": 90,
+      "pos": [
+        0.36263020833333337,
+        0.2890625
+      ],
+      "mob": [
+        0.37989861716538087,
+        0.2890625
+      ],
+      "time": 61599.34730003747
+    },
+    "done": true
+  },
+  {
+    "floor": 64,
+    "type": "enemy_corrupted_orc_champion",
+    "uses": 1,
+    "mode": "esquiva",
+    "id": "121-64-e0",
+    "key": "w",
+    "events": [
+      {
+        "kind": "windup",
+        "art": "action_corrupted_orc_champion_special",
+        "time": 61599.32750003752,
+        "target": "player",
+        "actor": "121-64-e0"
+      },
+      {
+        "kind": "dodge",
+        "time": 61600.68210003742,
+        "target": "player",
+        "actor": "player"
+      },
+      {
+        "kind": "release",
+        "art": "action_corrupted_orc_champion_special",
+        "time": 61600.68210003742,
+        "target": "action_corrupted_orc_champion_special",
+        "actor": "121-64-e0"
+      },
+      {
+        "kind": "deflect",
+        "art": "action_corrupted_orc_champion_special",
+        "amount": 0,
+        "time": 61600.68210003742,
+        "target": "player",
+        "actor": "121-64-e0"
+      }
+    ],
+    "initial": {
+      "hp": 90,
+      "energy": 40.482200000286,
+      "foe": 317,
+      "time": 61598.822100037425,
+      "pos": [
+        0.36263020833333337,
+        0.2890625
+      ],
+      "mob": [
+        0.3697916666666667,
+        0.2890625
+      ],
+      "adds": 0
+    },
+    "last": {
+      "hp": 90,
+      "energy": 40.302400000572085,
+      "foe": 317,
+      "time": 61601.732200037564,
+      "pos": [
+        0.373930431547619,
+        0.2890625
+      ],
+      "mob": [
+        0.3797152466666667,
+        0.2890625
+      ],
+      "adds": 0
+    },
+    "tell": {
+      "id": "action_corrupted_orc_champion_special",
+      "form": 3,
+      "element": "physical",
+      "at": 61600.67750003752,
+      "duration": 1.35,
+      "x": 0.3797152466666667,
+      "y": 0.2890625,
+      "radiusPx": 80,
+      "hp": 90,
+      "pos": [
+        0.36263020833333337,
+        0.2890625
+      ],
+      "mob": [
+        0.3797152466666667,
+        0.2890625
+      ],
+      "time": 61599.32750003752
+    },
+    "done": true
+  },
+  {
+    "floor": 64,
+    "type": "enemy_corrupted_orc_champion",
+    "uses": 1,
+    "mode": "guarda",
+    "id": "121-64-e0",
+    "key": "w",
+    "events": [
+      {
+        "kind": "windup",
+        "art": "action_corrupted_orc_champion_special",
+        "time": 61599.33610003743,
+        "target": "player",
+        "actor": "121-64-e0"
+      },
+      {
+        "kind": "block",
+        "time": 61600.686900037384,
+        "actor": "player"
+      },
+      {
+        "kind": "release",
+        "art": "action_corrupted_orc_champion_special",
+        "time": 61600.686900037384,
+        "target": "action_corrupted_orc_champion_special",
+        "actor": "121-64-e0"
+      },
+      {
+        "kind": "deflect",
+        "art": "action_corrupted_orc_champion_special",
+        "amount": 0,
+        "time": 61600.686900037384,
+        "target": "player",
+        "actor": "121-64-e0"
+      }
+    ],
+    "initial": {
+      "hp": 90,
+      "energy": 40.482200000286,
+      "foe": 317,
+      "time": 61598.822100037425,
+      "pos": [
+        0.36263020833333337,
+        0.2890625
+      ],
+      "mob": [
+        0.3697916666666667,
+        0.2890625
+      ],
+      "adds": 0
+    },
+    "last": {
+      "hp": 90,
+      "energy": 21.32879999923695,
+      "foe": 317,
+      "time": 61601.7374000374,
+      "pos": [
+        0.36263020833333337,
+        0.2890625
+      ],
+      "mob": [
+        0.3728747021657589,
+        0.2890625
+      ],
+      "adds": 0
+    },
+    "tell": {
+      "id": "action_corrupted_orc_champion_special",
+      "form": 3,
+      "element": "physical",
+      "at": 61600.68610003743,
+      "duration": 1.35,
+      "x": 0.37958580866152325,
+      "y": 0.2890625,
+      "radiusPx": 80,
+      "hp": 90,
+      "pos": [
+        0.36263020833333337,
+        0.2890625
+      ],
+      "mob": [
+        0.37958580866152325,
+        0.2890625
+      ],
+      "time": 61599.33610003743
+    },
+    "done": true
+  },
+  {
+    "floor": 64,
+    "type": "enemy_runic_warbeast",
+    "uses": 1,
+    "mode": "parado",
+    "id": "121-64-e41",
+    "key": "s",
+    "events": [
+      {
+        "kind": "windup",
+        "art": "action_runic_warbeast_special",
+        "time": 61599.33190003738,
+        "target": "player",
+        "actor": "121-64-e41"
+      },
+      {
+        "kind": "release",
+        "art": "action_runic_warbeast_special",
+        "time": 61600.232100037436,
+        "target": "action_runic_warbeast_special",
+        "actor": "121-64-e41"
+      },
+      {
+        "kind": "impact",
+        "art": "action_runic_warbeast_special",
+        "amount": 11,
+        "time": 61600.232100037436,
+        "target": "player",
+        "actor": "121-64-e41"
+      },
+      {
+        "kind": "hit",
+        "art": "action_runic_warbeast_special",
+        "time": 61600.232100037436,
+        "target": "player",
+        "actor": "121-64-e41"
+      },
+      {
+        "kind": "release",
+        "art": "action_runic_warbeast_special",
+        "time": 61600.681500037535,
+        "target": "action_runic_warbeast_special",
+        "actor": "121-64-e41"
+      },
+      {
+        "kind": "impact",
+        "art": "action_runic_warbeast_special",
+        "amount": 1,
+        "time": 61600.681500037535,
+        "target": "player",
+        "actor": "121-64-e41"
+      },
+      {
+        "kind": "hit",
+        "art": "action_runic_warbeast_special",
+        "time": 61600.681500037535,
+        "target": "player",
+        "actor": "121-64-e41"
+      },
+      {
+        "kind": "release",
+        "art": "action_runic_warbeast_special",
+        "time": 61601.13150003754,
+        "target": "action_runic_warbeast_special",
+        "actor": "121-64-e41"
+      },
+      {
+        "kind": "impact",
+        "art": "action_runic_warbeast_special",
+        "amount": 1,
+        "time": 61601.13150003754,
+        "target": "player",
+        "actor": "121-64-e41"
+      },
+      {
+        "kind": "hit",
+        "art": "action_runic_warbeast_special",
+        "time": 61601.13150003754,
+        "target": "player",
+        "actor": "121-64-e41"
+      }
+    ],
+    "initial": {
+      "hp": 90,
+      "energy": 40.482200000286,
+      "foe": 96,
+      "time": 61598.822100037425,
+      "pos": [
+        0.7018696593552893,
+        0.72265625
+      ],
+      "mob": [
+        0.7090311176886227,
+        0.72265625
+      ],
+      "adds": 0
+    },
+    "last": {
+      "hp": 77,
+      "energy": 45.39940000057209,
+      "foe": 96,
+      "time": 61601.28070003759,
+      "pos": [
+        0.6838696593552896,
+        0.72265625
+      ],
+      "mob": [
+        0.6901896153534746,
+        0.72265625
+      ],
+      "adds": 0
+    },
+    "tell": {
+      "id": "action_runic_warbeast_special",
+      "form": 11,
+      "element": "arcane",
+      "at": 61600.23190003738,
+      "duration": 0.9,
+      "x": 0.7018696593552893,
+      "y": 0.72265625,
+      "hp": 90,
+      "pos": [
+        0.7018696593552893,
+        0.72265625
+      ],
+      "mob": [
+        0.7090311176886227,
+        0.72265625
+      ],
+      "time": 61599.33190003738
+    },
+    "done": true
+  },
+  {
+    "floor": 64,
+    "type": "enemy_runic_warbeast",
+    "uses": 1,
+    "mode": "flanco",
+    "id": "121-64-e41",
+    "key": "s",
+    "events": [
+      {
+        "kind": "windup",
+        "art": "action_runic_warbeast_special",
+        "time": 61599.34850003752,
+        "target": "player",
+        "actor": "121-64-e41"
+      },
+      {
+        "kind": "release",
+        "art": "action_runic_warbeast_special",
+        "time": 61600.39730003748,
+        "target": "action_runic_warbeast_special",
+        "actor": "121-64-e41"
+      },
+      {
+        "kind": "release",
+        "art": "action_runic_warbeast_special",
+        "time": 61600.84640003739,
+        "target": "action_runic_warbeast_special",
+        "actor": "121-64-e41"
+      },
+      {
+        "kind": "impact",
+        "art": "action_runic_warbeast_special",
+        "amount": 1,
+        "time": 61600.84640003739,
+        "target": "player",
+        "actor": "121-64-e41"
+      },
+      {
+        "kind": "hit",
+        "art": "action_runic_warbeast_special",
+        "time": 61600.84640003739,
+        "target": "player",
+        "actor": "121-64-e41"
+      },
+      {
+        "kind": "release",
+        "art": "action_runic_warbeast_special",
+        "time": 61601.29530003749,
+        "target": "action_runic_warbeast_special",
+        "actor": "121-64-e41"
+      },
+      {
+        "kind": "impact",
+        "art": "action_runic_warbeast_special",
+        "amount": 1,
+        "time": 61601.29530003749,
+        "target": "player",
+        "actor": "121-64-e41"
+      },
+      {
+        "kind": "hit",
+        "art": "action_runic_warbeast_special",
+        "time": 61601.29530003749,
+        "target": "player",
+        "actor": "121-64-e41"
+      }
+    ],
+    "initial": {
+      "hp": 90,
+      "energy": 40.482200000286,
+      "foe": 96,
+      "time": 61598.822100037425,
+      "pos": [
+        0.7018696593552893,
+        0.72265625
+      ],
+      "mob": [
+        0.7090311176886227,
+        0.72265625
+      ],
+      "adds": 0
+    },
+    "last": {
+      "hp": 88,
+      "energy": 45.428600000381365,
+      "foe": 96,
+      "time": 61601.29530003749,
+      "pos": [
+        0.6898696593552895,
+        0.778656738281251
+      ],
+      "mob": [
+        0.7018696593552892,
+        0.7738567382812511
+      ],
+      "adds": 0
+    },
+    "tell": {
+      "id": "action_runic_warbeast_special",
+      "form": 11,
+      "element": "arcane",
+      "at": 61600.24850003752,
+      "duration": 0.9,
+      "x": 0.7018696593552893,
+      "y": 0.72265625,
+      "hp": 90,
+      "pos": [
+        0.7018696593552893,
+        0.72265625
+      ],
+      "mob": [
+        0.7090311176886227,
+        0.72265625
+      ],
+      "time": 61599.34850003752
+    },
+    "done": true
+  },
+  {
+    "floor": 64,
+    "type": "enemy_runic_warbeast",
+    "uses": 1,
+    "mode": "esquiva",
+    "id": "121-64-e41",
+    "key": "s",
+    "events": [
+      {
+        "kind": "windup",
+        "art": "action_runic_warbeast_special",
+        "time": 61599.33430003747,
+        "target": "player",
+        "actor": "121-64-e41"
+      },
+      {
+        "kind": "dodge",
+        "time": 61600.23500003752,
+        "target": "player",
+        "actor": "player"
+      },
+      {
+        "kind": "release",
+        "art": "action_runic_warbeast_special",
+        "time": 61600.23500003752,
+        "target": "action_runic_warbeast_special",
+        "actor": "121-64-e41"
+      },
+      {
+        "kind": "deflect",
+        "art": "action_runic_warbeast_special",
+        "amount": 0,
+        "time": 61600.23500003752,
+        "target": "player",
+        "actor": "121-64-e41"
+      },
+      {
+        "kind": "release",
+        "art": "action_runic_warbeast_special",
+        "time": 61600.68630003747,
+        "target": "action_runic_warbeast_special",
+        "actor": "121-64-e41"
+      },
+      {
+        "kind": "deflect",
+        "art": "action_runic_warbeast_special",
+        "amount": 0,
+        "time": 61600.68630003747,
+        "target": "player",
+        "actor": "121-64-e41"
+      },
+      {
+        "kind": "release",
+        "art": "action_runic_warbeast_special",
+        "time": 61601.12880003747,
+        "target": "action_runic_warbeast_special",
+        "actor": "121-64-e41"
+      },
+      {
+        "kind": "impact",
+        "art": "action_runic_warbeast_special",
+        "amount": 1,
+        "time": 61601.12880003747,
+        "target": "player",
+        "actor": "121-64-e41"
+      },
+      {
+        "kind": "hit",
+        "art": "action_runic_warbeast_special",
+        "time": 61601.12880003747,
+        "target": "player",
+        "actor": "121-64-e41"
+      }
+    ],
+    "initial": {
+      "hp": 90,
+      "energy": 40.482200000286,
+      "foe": 96,
+      "time": 61598.822100037425,
+      "pos": [
+        0.7018696593552893,
+        0.72265625
+      ],
+      "mob": [
+        0.7090311176886227,
+        0.72265625
+      ],
+      "adds": 0
+    },
+    "last": {
+      "hp": 89,
+      "energy": 39.41160000038137,
+      "foe": 96,
+      "time": 61601.28680003747,
+      "pos": [
+        0.6971252397124323,
+        0.72265625
+      ],
+      "mob": [
+        0.7090311176886227,
+        0.72265625
+      ],
+      "adds": 0
+    },
+    "tell": {
+      "id": "action_runic_warbeast_special",
+      "form": 11,
+      "element": "arcane",
+      "at": 61600.234300037475,
+      "duration": 0.9,
+      "x": 0.7018696593552893,
+      "y": 0.72265625,
+      "hp": 90,
+      "pos": [
+        0.7018696593552893,
+        0.72265625
+      ],
+      "mob": [
+        0.7090311176886227,
+        0.72265625
+      ],
+      "time": 61599.33430003747
+    },
+    "done": true
+  },
+  {
+    "floor": 64,
+    "type": "enemy_runic_warbeast",
+    "uses": 1,
+    "mode": "guarda",
+    "id": "121-64-e41",
+    "key": "s",
+    "events": [
+      {
+        "kind": "windup",
+        "art": "action_runic_warbeast_special",
+        "time": 61599.327300037236,
+        "target": "player",
+        "actor": "121-64-e41"
+      },
+      {
+        "kind": "block",
+        "time": 61600.228900037386,
+        "actor": "player"
+      },
+      {
+        "kind": "release",
+        "art": "action_runic_warbeast_special",
+        "time": 61600.228900037386,
+        "target": "action_runic_warbeast_special",
+        "actor": "121-64-e41"
+      },
+      {
+        "kind": "impact",
+        "art": "action_runic_warbeast_special",
+        "amount": 6,
+        "time": 61600.228900037386,
+        "target": "player",
+        "actor": "121-64-e41"
+      },
+      {
+        "kind": "hit",
+        "art": "action_runic_warbeast_special",
+        "time": 61600.228900037386,
+        "target": "player",
+        "actor": "121-64-e41"
+      },
+      {
+        "kind": "release",
+        "art": "action_runic_warbeast_special",
+        "time": 61600.67760003744,
+        "target": "action_runic_warbeast_special",
+        "actor": "121-64-e41"
+      },
+      {
+        "kind": "impact",
+        "art": "action_runic_warbeast_special",
+        "amount": 1,
+        "time": 61600.67760003744,
+        "target": "player",
+        "actor": "121-64-e41"
+      },
+      {
+        "kind": "hit",
+        "art": "action_runic_warbeast_special",
+        "time": 61600.67760003744,
+        "target": "player",
+        "actor": "121-64-e41"
+      },
+      {
+        "kind": "release",
+        "art": "action_runic_warbeast_special",
+        "time": 61601.12700003729,
+        "target": "action_runic_warbeast_special",
+        "actor": "121-64-e41"
+      },
+      {
+        "kind": "impact",
+        "art": "action_runic_warbeast_special",
+        "amount": 1,
+        "time": 61601.12700003729,
+        "target": "player",
+        "actor": "121-64-e41"
+      },
+      {
+        "kind": "hit",
+        "art": "action_runic_warbeast_special",
+        "time": 61601.12700003729,
+        "target": "player",
+        "actor": "121-64-e41"
+      }
+    ],
+    "initial": {
+      "hp": 90,
+      "energy": 40.482200000286,
+      "foe": 96,
+      "time": 61598.822100037425,
+      "pos": [
+        0.7018696593552893,
+        0.72265625
+      ],
+      "mob": [
+        0.7090311176886227,
+        0.72265625
+      ],
+      "adds": 0
+    },
+    "last": {
+      "hp": 82,
+      "energy": 8.40359999990452,
+      "foe": 96,
+      "time": 61601.27780003724,
+      "pos": [
+        0.6838696593552896,
+        0.72265625
+      ],
+      "mob": [
+        0.690128703357105,
+        0.72265625
+      ],
+      "adds": 0
+    },
+    "tell": {
+      "id": "action_runic_warbeast_special",
+      "form": 11,
+      "element": "arcane",
+      "at": 61600.22730003724,
+      "duration": 0.9,
+      "x": 0.7018696593552893,
+      "y": 0.72265625,
+      "hp": 90,
+      "pos": [
+        0.7018696593552893,
+        0.72265625
+      ],
+      "mob": [
+        0.7090311176886227,
+        0.72265625
+      ],
+      "time": 61599.327300037236
+    },
+    "done": true
+  },
+  {
+    "floor": 64,
+    "type": "enemy_gravedelver_runepriest",
+    "uses": 1,
+    "mode": "parado",
+    "id": "121-64-e10",
+    "key": "s",
+    "events": [
+      {
+        "kind": "windup",
+        "art": "action_gravedelver_runepriest_ranged",
+        "time": 61599.33180003747,
+        "target": "player",
+        "actor": "121-64-e10"
+      },
+      {
+        "kind": "release",
+        "art": "action_gravedelver_runepriest_ranged",
+        "time": 61600.23170003733,
+        "target": "action_gravedelver_runepriest_ranged",
+        "actor": "121-64-e10"
+      },
+      {
+        "kind": "impact",
+        "art": "action_gravedelver_runepriest_ranged",
+        "amount": 6,
+        "time": 61600.38080003747,
+        "target": "player",
+        "actor": "121-64-e10"
+      }
+    ],
+    "initial": {
+      "hp": 90,
+      "energy": 40.482200000286,
+      "foe": 85,
+      "time": 61598.822100037425,
+      "pos": [
+        0.8352864583333334,
+        0.7421875
+      ],
+      "mob": [
+        0.828125,
+        0.7421875
+      ],
+      "adds": 0
+    },
+    "last": {
+      "hp": 84,
+      "energy": 45.40099999999988,
+      "foe": 85,
+      "time": 61601.28150003728,
+      "pos": [
+        0.8352864583333334,
+        0.7421875
+      ],
+      "mob": [
+        0.8249847920091151,
+        0.7421875
+      ],
+      "adds": 0
+    },
+    "tell": {
+      "id": "action_gravedelver_runepriest_ranged",
+      "form": 2,
+      "element": "arcane",
+      "at": 61600.131800037474,
+      "duration": 0.8,
+      "x": 0.8352864583333334,
+      "y": 0.7421875,
+      "hp": 90,
+      "pos": [
+        0.8352864583333334,
+        0.7421875
+      ],
+      "mob": [
+        0.8182216160026263,
+        0.7421875
+      ],
+      "time": 61599.33180003747
+    },
+    "done": true
+  },
+  {
+    "floor": 64,
+    "type": "enemy_gravedelver_runepriest",
+    "uses": 1,
+    "mode": "flanco",
+    "id": "121-64-e10",
+    "key": "s",
+    "events": [
+      {
+        "kind": "windup",
+        "art": "action_gravedelver_runepriest_ranged",
+        "time": 61599.332700037325,
+        "target": "player",
+        "actor": "121-64-e10"
+      },
+      {
+        "kind": "release",
+        "art": "action_gravedelver_runepriest_ranged",
+        "time": 61600.23180003723,
+        "target": "action_gravedelver_runepriest_ranged",
+        "actor": "121-64-e10"
+      }
+    ],
+    "initial": {
+      "hp": 90,
+      "energy": 40.482200000286,
+      "foe": 85,
+      "time": 61598.822100037425,
+      "pos": [
+        0.8352864583333334,
+        0.7421875
+      ],
+      "mob": [
+        0.828125,
+        0.7421875
+      ],
+      "adds": 0
+    },
+    "last": {
+      "hp": 90,
+      "energy": 45.38559999990452,
+      "foe": 85,
+      "time": 61601.273800037234,
+      "pos": [
+        0.8352864583333334,
+        0.7933879882812511
+      ],
+      "mob": [
+        0.8303877907454581,
+        0.7786902742581076
+      ],
+      "adds": 0
+    },
+    "tell": {
+      "id": "action_gravedelver_runepriest_ranged",
+      "form": 2,
+      "element": "arcane",
+      "at": 61600.13270003733,
+      "duration": 0.8,
+      "x": 0.8352864583333334,
+      "y": 0.7421875,
+      "hp": 90,
+      "pos": [
+        0.8352864583333334,
+        0.7421875
+      ],
+      "mob": [
+        0.8182216160026261,
+        0.7421875
+      ],
+      "time": 61599.332700037325
+    },
+    "done": true
+  },
+  {
+    "floor": 64,
+    "type": "enemy_gravedelver_runepriest",
+    "uses": 1,
+    "mode": "esquiva",
+    "id": "121-64-e10",
+    "key": "s",
+    "events": [
+      {
+        "kind": "windup",
+        "art": "action_gravedelver_runepriest_ranged",
+        "time": 61599.327200037325,
+        "target": "player",
+        "actor": "121-64-e10"
+      },
+      {
+        "kind": "dodge",
+        "time": 61600.22260003742,
+        "target": "player",
+        "actor": "player"
+      },
+      {
+        "kind": "release",
+        "art": "action_gravedelver_runepriest_ranged",
+        "time": 61600.22260003742,
+        "target": "action_gravedelver_runepriest_ranged",
+        "actor": "121-64-e10"
+      },
+      {
+        "kind": "deflect",
+        "art": "action_gravedelver_runepriest_ranged",
+        "amount": 0,
+        "time": 61600.37180003747,
+        "target": "player",
+        "actor": "121-64-e10"
+      }
+    ],
+    "initial": {
+      "hp": 90,
+      "energy": 40.482200000286,
+      "foe": 85,
+      "time": 61598.822100037425,
+      "pos": [
+        0.8352864583333334,
+        0.7421875
+      ],
+      "mob": [
+        0.828125,
+        0.7421875
+      ],
+      "adds": 0
+    },
+    "last": {
+      "hp": 90,
+      "energy": 39.115400000095256,
+      "foe": 85,
+      "time": 61601.13870003733,
+      "pos": [
+        0.8239862351190472,
+        0.7421875
+      ],
+      "mob": [
+        0.8184804919986869,
+        0.7421875
+      ],
+      "adds": 0
+    },
+    "tell": {
+      "id": "action_gravedelver_runepriest_ranged",
+      "form": 2,
+      "element": "arcane",
+      "at": 61600.12720003733,
+      "duration": 0.8,
+      "x": 0.8352864583333334,
+      "y": 0.7421875,
+      "hp": 90,
+      "pos": [
+        0.8352864583333334,
+        0.7421875
+      ],
+      "mob": [
+        0.8184804919986869,
+        0.7421875
+      ],
+      "time": 61599.327200037325
+    },
+    "done": true
+  },
+  {
+    "floor": 64,
+    "type": "enemy_gravedelver_runepriest",
+    "uses": 1,
+    "mode": "guarda",
+    "id": "121-64-e10",
+    "key": "s",
+    "events": [
+      {
+        "kind": "windup",
+        "art": "action_gravedelver_runepriest_ranged",
+        "time": 61599.32710003742,
+        "target": "player",
+        "actor": "121-64-e10"
+      },
+      {
+        "kind": "block",
+        "time": 61600.228300037474,
+        "actor": "player"
+      },
+      {
+        "kind": "release",
+        "art": "action_gravedelver_runepriest_ranged",
+        "time": 61600.228300037474,
+        "target": "action_gravedelver_runepriest_ranged",
+        "actor": "121-64-e10"
+      },
+      {
+        "kind": "impact",
+        "art": "action_gravedelver_runepriest_ranged",
+        "amount": 3,
+        "time": 61600.379500037525,
+        "target": "player",
+        "actor": "121-64-e10"
+      }
+    ],
+    "initial": {
+      "hp": 90,
+      "energy": 40.482200000286,
+      "foe": 85,
+      "time": 61598.822100037425,
+      "pos": [
+        0.8352864583333334,
+        0.7421875
+      ],
+      "mob": [
+        0.828125,
+        0.7421875
+      ],
+      "adds": 0
+    },
+    "last": {
+      "hp": 87,
+      "energy": 18.084200002193356,
+      "foe": 85,
+      "time": 61601.12910003743,
+      "pos": [
+        0.8352864583333334,
+        0.7421875
+      ],
+      "mob": [
+        0.8251626680047893,
+        0.7421875
+      ],
+      "adds": 0
+    },
+    "tell": {
+      "id": "action_gravedelver_runepriest_ranged",
+      "form": 2,
+      "element": "arcane",
+      "at": 61600.127100037425,
+      "duration": 0.8,
+      "x": 0.8352864583333334,
+      "y": 0.7421875,
+      "hp": 90,
+      "pos": [
+        0.8352864583333334,
+        0.7421875
+      ],
+      "mob": [
+        0.8183042360026266,
+        0.7421875
+      ],
+      "time": 61599.32710003742
+    },
+    "done": true
+  },
+  {
+    "floor": 70,
+    "type": "enemy_draconic_guardian",
+    "uses": 0,
+    "mode": "parado",
+    "id": "121-70-boss",
+    "key": "w",
+    "events": [
+      {
+        "kind": "windup",
+        "art": "action_draconic_guardian_melee",
+        "time": 61599.338400037625,
+        "target": "player",
+        "actor": "121-70-boss"
+      },
+      {
+        "kind": "release",
+        "art": "action_draconic_guardian_melee",
+        "time": 61599.938100037434,
+        "target": "action_draconic_guardian_melee",
+        "actor": "121-70-boss"
+      },
+      {
+        "kind": "impact",
+        "art": "action_draconic_guardian_melee",
+        "amount": 20,
+        "time": 61599.938100037434,
+        "target": "player",
+        "actor": "121-70-boss"
+      },
+      {
+        "kind": "hit",
+        "art": "action_draconic_guardian_melee",
+        "time": 61599.938100037434,
+        "target": "player",
+        "actor": "121-70-boss"
+      }
+    ],
+    "initial": {
+      "hp": 90,
+      "energy": 40.482200000286,
+      "foe": 570,
+      "time": 61598.822100037425,
+      "pos": [
+        0.3834635416666667,
+        0.4296875
+      ],
+      "mob": [
+        0.390625,
+        0.4296875
+      ],
+      "adds": 0
+    },
+    "last": {
+      "hp": 70,
+      "energy": 44.51540000057209,
+      "foe": 570,
+      "time": 61600.83870003757,
+      "pos": [
+        0.3834635416666667,
+        0.4296875
+      ],
+      "mob": [
+        0.3932291666666667,
+        0.4296875
+      ],
+      "adds": 0
+    },
+    "tell": {
+      "id": "action_draconic_guardian_melee",
+      "form": 0,
+      "element": "physical",
+      "at": 61599.838400037625,
+      "duration": 0.5,
+      "x": 0.3834635416666667,
+      "y": 0.4296875,
+      "hp": 90,
+      "pos": [
+        0.3834635416666667,
+        0.4296875
+      ],
+      "mob": [
+        0.3932291666666667,
+        0.4296875
+      ],
+      "time": 61599.338400037625
+    },
+    "done": true
+  },
+  {
+    "floor": 70,
+    "type": "enemy_draconic_guardian",
+    "uses": 0,
+    "mode": "flanco",
+    "id": "121-70-boss",
+    "key": "w",
+    "events": [
+      {
+        "kind": "windup",
+        "art": "action_draconic_guardian_melee",
+        "time": 61599.334800037475,
+        "target": "player",
+        "actor": "121-70-boss"
+      },
+      {
+        "kind": "release",
+        "art": "action_draconic_guardian_melee",
+        "time": 61599.93500003753,
+        "target": "action_draconic_guardian_melee",
+        "actor": "121-70-boss"
+      }
+    ],
+    "initial": {
+      "hp": 90,
+      "energy": 40.482200000286,
+      "foe": 570,
+      "time": 61598.822100037425,
+      "pos": [
+        0.3834635416666667,
+        0.4296875
+      ],
+      "mob": [
+        0.390625,
+        0.4296875
+      ],
+      "adds": 0
+    },
+    "last": {
+      "hp": 90,
+      "energy": 44.80580000066746,
+      "foe": 570,
+      "time": 61600.983900037616,
+      "pos": [
+        0.3834635416666667,
+        0.37848701171874954
+      ],
+      "mob": [
+        0.3865123448092369,
+        0.3947990666928187
+      ],
+      "adds": 0
+    },
+    "tell": {
+      "id": "action_draconic_guardian_melee",
+      "form": 0,
+      "element": "physical",
+      "at": 61599.834800037475,
+      "duration": 0.5,
+      "x": 0.3834635416666667,
+      "y": 0.4296875,
+      "hp": 90,
+      "pos": [
+        0.3834635416666667,
+        0.4296875
+      ],
+      "mob": [
+        0.3932291666666667,
+        0.4296875
+      ],
+      "time": 61599.334800037475
+    },
+    "done": true
+  },
+  {
+    "floor": 70,
+    "type": "enemy_draconic_guardian",
+    "uses": 0,
+    "mode": "esquiva",
+    "id": "121-70-boss",
+    "key": "w",
+    "events": [
+      {
+        "kind": "windup",
+        "art": "action_draconic_guardian_melee",
+        "time": 61599.33640003762,
+        "target": "player",
+        "actor": "121-70-boss"
+      },
+      {
+        "kind": "dodge",
+        "time": 61599.93700003752,
+        "target": "player",
+        "actor": "player"
+      },
+      {
+        "kind": "release",
+        "art": "action_draconic_guardian_melee",
+        "time": 61599.93700003752,
+        "target": "action_draconic_guardian_melee",
+        "actor": "121-70-boss"
+      },
+      {
+        "kind": "deflect",
+        "art": "action_draconic_guardian_melee",
+        "amount": 0,
+        "time": 61599.93700003752,
+        "target": "player",
+        "actor": "121-70-boss"
+      }
+    ],
+    "initial": {
+      "hp": 90,
+      "energy": 40.482200000286,
+      "foe": 570,
+      "time": 61598.822100037425,
+      "pos": [
+        0.3834635416666667,
+        0.4296875
+      ],
+      "mob": [
+        0.390625,
+        0.4296875
+      ],
+      "adds": 0
+    },
+    "last": {
+      "hp": 90,
+      "energy": 38.512800000667475,
+      "foe": 570,
+      "time": 61600.83740003762,
+      "pos": [
+        0.3859747023809524,
+        0.4296875
+      ],
+      "mob": [
+        0.3932291666666667,
+        0.4296875
+      ],
+      "adds": 0
+    },
+    "tell": {
+      "id": "action_draconic_guardian_melee",
+      "form": 0,
+      "element": "physical",
+      "at": 61599.83640003762,
+      "duration": 0.5,
+      "x": 0.3834635416666667,
+      "y": 0.4296875,
+      "hp": 90,
+      "pos": [
+        0.3834635416666667,
+        0.4296875
+      ],
+      "mob": [
+        0.3932291666666667,
+        0.4296875
+      ],
+      "time": 61599.33640003762
+    },
+    "done": true
+  },
+  {
+    "floor": 70,
+    "type": "enemy_draconic_guardian",
+    "uses": 0,
+    "mode": "guarda",
+    "id": "121-70-boss",
+    "key": "w",
+    "events": [
+      {
+        "kind": "windup",
+        "art": "action_draconic_guardian_melee",
+        "time": 61599.44950003727,
+        "target": "player",
+        "actor": "121-70-boss"
+      },
+      {
+        "kind": "block",
+        "time": 61600.05610003742,
+        "actor": "player"
+      },
+      {
+        "kind": "release",
+        "art": "action_draconic_guardian_melee",
+        "time": 61600.05610003742,
+        "target": "action_draconic_guardian_melee",
+        "actor": "121-70-boss"
+      },
+      {
+        "kind": "impact",
+        "art": "action_draconic_guardian_melee",
+        "amount": 10,
+        "time": 61600.05610003742,
+        "target": "player",
+        "actor": "121-70-boss"
+      },
+      {
+        "kind": "hit",
+        "art": "action_draconic_guardian_melee",
+        "time": 61600.05610003742,
+        "target": "player",
+        "actor": "121-70-boss"
+      }
+    ],
+    "initial": {
+      "hp": 90,
+      "energy": 40.482200000286,
+      "foe": 570,
+      "time": 61598.822100037425,
+      "pos": [
+        0.3834635416666667,
+        0.4296875
+      ],
+      "mob": [
+        0.390625,
+        0.4296875
+      ],
+      "adds": 0
+    },
+    "last": {
+      "hp": 80,
+      "energy": 0.6041999998092651,
+      "foe": 570,
+      "time": 61600.955800037234,
+      "pos": [
+        0.3834635416666667,
+        0.4296875
+      ],
+      "mob": [
+        0.3932291666666667,
+        0.4296875
+      ],
+      "adds": 0
+    },
+    "tell": {
+      "id": "action_draconic_guardian_melee",
+      "form": 0,
+      "element": "physical",
+      "at": 61599.94950003727,
+      "duration": 0.5,
+      "x": 0.3834635416666667,
+      "y": 0.4296875,
+      "hp": 90,
+      "pos": [
+        0.3834635416666667,
+        0.4296875
+      ],
+      "mob": [
+        0.3932291666666667,
+        0.4296875
+      ],
+      "time": 61599.44950003727
+    },
+    "done": true
+  },
+  {
+    "floor": 60,
+    "type": "enemy_gravedelver_artificer_lord",
+    "uses": 1,
+    "mode": "parado",
+    "id": "121-60-boss",
+    "key": "w",
+    "events": [
+      {
+        "kind": "windup",
+        "art": "action_gravedelver_artificer_lord_special",
+        "time": 61599.32270003758,
+        "target": "player",
+        "actor": "121-60-boss"
+      },
+      {
+        "kind": "release",
+        "art": "action_gravedelver_artificer_lord_special",
+        "time": 61600.223000037535,
+        "target": "action_gravedelver_artificer_lord_special",
+        "actor": "121-60-boss"
+      }
+    ],
+    "initial": {
+      "hp": 90,
+      "energy": 40.482200000286,
+      "foe": 483,
+      "time": 61598.822100037425,
+      "pos": [
+        0.36263020833333337,
+        0.5078125
+      ],
+      "mob": [
+        0.3697916666666667,
+        0.5078125
+      ],
+      "adds": 0
+    },
+    "last": {
+      "hp": 90,
+      "energy": 45.08500000047674,
+      "foe": 483,
+      "time": 61601.12350003754,
+      "pos": [
+        0.36263020833333337,
+        0.5078125
+      ],
+      "mob": [
+        0.37239583333333337,
+        0.5078125
+      ],
+      "adds": 2
+    },
+    "tell": {
+      "id": "action_gravedelver_artificer_lord_special",
+      "form": 10,
+      "element": "physical",
+      "at": 61600.12270003758,
+      "duration": 0.8,
+      "x": 0.36263020833333337,
+      "y": 0.5078125,
+      "hp": 90,
+      "pos": [
+        0.36263020833333337,
+        0.5078125
+      ],
+      "mob": [
+        0.37239583333333337,
+        0.5078125
+      ],
+      "time": 61599.32270003758
+    },
+    "done": true
+  }
+]

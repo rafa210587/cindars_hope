@@ -1,0 +1,295 @@
+{
+  "samples": [
+    {
+      "band": 0,
+      "depth": 1,
+      "frames": [
+        {
+          "time": 50,
+          "colored": 131,
+          "hash": 2484388702
+        },
+        {
+          "time": 220,
+          "colored": 232,
+          "hash": 3852339270
+        },
+        {
+          "time": 420,
+          "colored": 109,
+          "hash": 2251275788
+        },
+        {
+          "time": 1050,
+          "colored": 0,
+          "hash": 2798518273
+        }
+      ]
+    },
+    {
+      "band": 1,
+      "depth": 11,
+      "frames": [
+        {
+          "time": 50,
+          "colored": 278,
+          "hash": 3227712468
+        },
+        {
+          "time": 220,
+          "colored": 277,
+          "hash": 2014536187
+        },
+        {
+          "time": 420,
+          "colored": 238,
+          "hash": 588206088
+        },
+        {
+          "time": 1050,
+          "colored": 0,
+          "hash": 2798518273
+        }
+      ]
+    },
+    {
+      "band": 2,
+      "depth": 26,
+      "frames": [
+        {
+          "time": 50,
+          "colored": 190,
+          "hash": 1974888048
+        },
+        {
+          "time": 220,
+          "colored": 407,
+          "hash": 3363673690
+        },
+        {
+          "time": 420,
+          "colored": 272,
+          "hash": 3458226355
+        },
+        {
+          "time": 1050,
+          "colored": 0,
+          "hash": 2798518273
+        }
+      ]
+    },
+    {
+      "band": 3,
+      "depth": 41,
+      "frames": [
+        {
+          "time": 50,
+          "colored": 106,
+          "hash": 4098905334
+        },
+        {
+          "time": 220,
+          "colored": 278,
+          "hash": 1874034692
+        },
+        {
+          "time": 420,
+          "colored": 318,
+          "hash": 408124576
+        },
+        {
+          "time": 1050,
+          "colored": 0,
+          "hash": 2798518273
+        }
+      ]
+    },
+    {
+      "band": 4,
+      "depth": 56,
+      "frames": [
+        {
+          "time": 50,
+          "colored": 146,
+          "hash": 2984259559
+        },
+        {
+          "time": 220,
+          "colored": 186,
+          "hash": 2613703991
+        },
+        {
+          "time": 420,
+          "colored": 206,
+          "hash": 350709556
+        },
+        {
+          "time": 1050,
+          "colored": 0,
+          "hash": 2798518273
+        }
+      ]
+    },
+    {
+      "band": 5,
+      "depth": 71,
+      "frames": [
+        {
+          "time": 50,
+          "colored": 191,
+          "hash": 1484514609
+        },
+        {
+          "time": 220,
+          "colored": 411,
+          "hash": 1613080347
+        },
+        {
+          "time": 420,
+          "colored": 270,
+          "hash": 766554329
+        },
+        {
+          "time": 1050,
+          "colored": 0,
+          "hash": 2798518273
+        }
+      ]
+    },
+    {
+      "band": 6,
+      "depth": 86,
+      "frames": [
+        {
+          "time": 50,
+          "colored": 320,
+          "hash": 2387862978
+        },
+        {
+          "time": 220,
+          "colored": 311,
+          "hash": 510638754
+        },
+        {
+          "time": 420,
+          "colored": 275,
+          "hash": 1436321468
+        },
+        {
+          "time": 1050,
+          "colored": 0,
+          "hash": 2798518273
+        }
+      ]
+    },
+    {
+      "band": 7,
+      "depth": 100,
+      "frames": [
+        {
+          "time": 50,
+          "colored": 190,
+          "hash": 254741935
+        },
+        {
+          "time": 220,
+          "colored": 234,
+          "hash": 1060665315
+        },
+        {
+          "time": 420,
+          "colored": 232,
+          "hash": 3977599909
+        },
+        {
+          "time": 1050,
+          "colored": 0,
+          "hash": 2798518273
+        }
+      ]
+    },
+    {
+      "band": 8,
+      "depth": 101,
+      "frames": [
+        {
+          "time": 50,
+          "colored": 170,
+          "hash": 1568089739
+        },
+        {
+          "time": 220,
+          "colored": 247,
+          "hash": 3972959239
+        },
+        {
+          "time": 420,
+          "colored": 283,
+          "hash": 3621549365
+        },
+        {
+          "time": 1050,
+          "colored": 0,
+          "hash": 2798518273
+        }
+      ]
+    }
+  ],
+  "site": "1-1-site1",
+  "before": {
+    "hp": 2,
+    "wood": 0,
+    "hero": [
+      0.5989583333333334,
+      0.2265625
+    ],
+    "site": [
+      0.609375,
+      0.2265625
+    ],
+    "heading": "right",
+    "notice": ""
+  },
+  "cracked": {
+    "hp": 1,
+    "wood": 0,
+    "hero": [
+      0.5989583333333334,
+      0.2265625
+    ],
+    "site": [
+      0.609375,
+      0.2265625
+    ],
+    "heading": "right",
+    "notice": "Caixote de escoramento rachou. Mais um golpe."
+  },
+  "broken": {
+    "hp": 0,
+    "wood": 1,
+    "hero": [
+      0.5989583333333334,
+      0.2265625
+    ],
+    "site": [
+      0.609375,
+      0.2265625
+    ],
+    "heading": "right",
+    "notice": "As ripas cedem e expõem o que ficou entre elas. +1 Madeira."
+  },
+  "restored": {
+    "hp": 0,
+    "wood": 1,
+    "hero": [
+      0.5989583333333334,
+      0.2265625
+    ],
+    "site": [
+      0.609375,
+      0.2265625
+    ],
+    "heading": "right",
+    "notice": ""
+  }
+}

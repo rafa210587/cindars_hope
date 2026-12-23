@@ -1,0 +1,64 @@
+{
+  "viewport": [
+    412,
+    850
+  ],
+  "shots": [
+    {
+      "weapon": "weapon_sword_steel",
+      "initialDistance": 100,
+      "reach": 40,
+      "impact": {
+        "dist": 38.84662055613367,
+        "hp": 478,
+        "x": 0.2856514431423611,
+        "y": 0.2916666666666667
+      }
+    },
+    {
+      "weapon": "weapon_spear_iron",
+      "initialDistance": 100,
+      "reach": 54.4,
+      "impact": {
+        "dist": 52.84508595428297,
+        "hp": 481,
+        "x": 0.28106273871527776,
+        "y": 0.2916666666666667
+      }
+    },
+    {
+      "weapon": "weapon_dagger_steel",
+      "initialDistance": 100,
+      "reach": 27.2,
+      "impact": {
+        "dist": 26.701677329928266,
+        "hp": 485,
+        "x": 0.289660279224537,
+        "y": 0.2916666666666667
+      }
+    },
+    {
+      "weapon": "unarmed",
+      "initialDistance": 100,
+      "reach": 19.2,
+      "impact": {
+        "dist": 18.8626159104147,
+        "hp": 499,
+        "x": 0.29228746021412033,
+        "y": 0.2916666666666667
+      }
+    },
+    {
+      "weapon": "weapon_bow_basic",
+      "initialDistance": 224,
+      "reach": 192,
+      "impact": {
+        "dist": 190.2305294136239,
+        "hp": 479,
+        "x": 0.5370370370370371,
+        "y": 0.3055555555555556
+      }
+    }
+  ],
+  "errors": []
+}

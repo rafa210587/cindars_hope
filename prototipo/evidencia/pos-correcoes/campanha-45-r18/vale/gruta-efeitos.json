@@ -1,0 +1,13 @@
+{
+  "before": {},
+  "afterReload": {
+    "energyMax": {
+      "value": 10,
+      "until": 20554.5
+    },
+    "cold": {
+      "value": 0.25,
+      "until": 20554.5
+    }
+  }
+}

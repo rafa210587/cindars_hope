@@ -1,0 +1,828 @@
+{
+  "opening": 425,
+  "closing": 5433,
+  "accounted": 5433,
+  "matches": true,
+  "continuous": true,
+  "gaps": [],
+  "groups": {
+    "Comprar · Poção de vida": {
+      "count": 14,
+      "net": -560
+    },
+    "Comprar · Semente de trigo": {
+      "count": 2,
+      "net": -10
+    },
+    "Concluir · Registros Perdidos": {
+      "count": 1,
+      "net": 40
+    },
+    "Concluir · O Eco da Agua": {
+      "count": 1,
+      "net": 60
+    },
+    "Construir · Galinheiro": {
+      "count": 1,
+      "net": -35
+    },
+    "Adotar · Galinha": {
+      "count": 1,
+      "net": -80
+    },
+    "Vender · Escama de dragonete": {
+      "count": 1,
+      "net": 588
+    },
+    "Comprar ração": {
+      "count": 1,
+      "net": -5
+    },
+    "Concluir · O Guardiao da Agua": {
+      "count": 1,
+      "net": 80
+    },
+    "Concluir · O Fragmento da Agua": {
+      "count": 1,
+      "net": 150
+    },
+    "Concluir · Registros de Prata": {
+      "count": 1,
+      "net": 90
+    },
+    "Concluir · O Visitante Velado": {
+      "count": 1,
+      "net": 100
+    },
+    "Concluir · A Cancao Embaixo": {
+      "count": 1,
+      "net": 120
+    },
+    "Concluir · O Portao de Gelo": {
+      "count": 1,
+      "net": 160
+    },
+    "Concluir · O Fragmento da Memoria": {
+      "count": 1,
+      "net": 220
+    },
+    "Comprar · Flecha de madeira ×10": {
+      "count": 5,
+      "net": -100
+    },
+    "Concluir · O Livro-Razao da Pedra Negra": {
+      "count": 1,
+      "net": 180
+    },
+    "Concluir · A Misericordia do Servo": {
+      "count": 1,
+      "net": 210
+    },
+    "Concluir · O Sacerdote Silencioso": {
+      "count": 1,
+      "net": 200
+    },
+    "Concluir · O Guardiao do Silencio": {
+      "count": 1,
+      "net": 230
+    },
+    "Concluir · O Fragmento da Vida": {
+      "count": 1,
+      "net": 320
+    },
+    "Concluir · A Litania Completa": {
+      "count": 1,
+      "net": 280
+    },
+    "Concluir · O Carcereiro": {
+      "count": 1,
+      "net": 360
+    },
+    "Concluir · Vel-Karaum": {
+      "count": 1,
+      "net": 400
+    },
+    "Concluir · Lembranca Quebrada": {
+      "count": 1,
+      "net": 500
+    },
+    "Concluir · A Ultima Pergunta da Fonte": {
+      "count": 1,
+      "net": 700
+    },
+    "Entregar · Suprimentos para Cindar": {
+      "count": 1,
+      "net": 50
+    },
+    "Remessa liquidada ao amanhecer": {
+      "count": 2,
+      "net": 87
+    },
+    "Entregar · Ferramentas para a Cidade": {
+      "count": 1,
+      "net": 30
+    },
+    "Entregar · Eco das Cavernas": {
+      "count": 1,
+      "net": 60
+    },
+    "Concluir pedido 1/3": {
+      "count": 2,
+      "net": 101
+    },
+    "Construir · Celeiro": {
+      "count": 1,
+      "net": -70
+    },
+    "Adotar · Cabra": {
+      "count": 1,
+      "net": -180
+    },
+    "Aguardar 1 hora": {
+      "count": 1,
+      "net": 28
+    },
+    "Concluir pedido 2/3": {
+      "count": 1,
+      "net": 220
+    },
+    "Concluir pedido 3/3": {
+      "count": 1,
+      "net": 484
+    }
+  },
+  "entries": [
+    {
+      "timestamp": "2026-12-07T12:50:57.759Z",
+      "activeMs": 83099,
+      "action": "Comprar · Poção de vida",
+      "before": 425,
+      "after": 385,
+      "delta": -40,
+      "beforeXP": 13684,
+      "afterXP": 13684,
+      "level": 60,
+      "source": "comando"
+    },
+    {
+      "timestamp": "2026-12-07T12:50:58.352Z",
+      "activeMs": 83476,
+      "action": "Comprar · Poção de vida",
+      "before": 385,
+      "after": 345,
+      "delta": -40,
+      "beforeXP": 13684,
+      "afterXP": 13684,
+      "level": 60,
+      "source": "comando"
+    },
+    {
+      "timestamp": "2026-12-07T12:50:58.976Z",
+      "activeMs": 83848,
+      "action": "Comprar · Poção de vida",
+      "before": 345,
+      "after": 305,
+      "delta": -40,
+      "beforeXP": 13684,
+      "afterXP": 13684,
+      "level": 60,
+      "source": "comando"
+    },
+    {
+      "timestamp": "2026-12-07T12:50:59.631Z",
+      "activeMs": 84257,
+      "action": "Comprar · Poção de vida",
+      "before": 305,
+      "after": 265,
+      "delta": -40,
+      "beforeXP": 13684,
+      "afterXP": 13684,
+      "level": 60,
+      "source": "comando"
+    },
+    {
+      "timestamp": "2026-12-07T12:51:00.211Z",
+      "activeMs": 84664,
+      "action": "Comprar · Poção de vida",
+      "before": 265,
+      "after": 225,
+      "delta": -40,
+      "beforeXP": 13684,
+      "afterXP": 13684,
+      "level": 60,
+      "source": "comando"
+    },
+    {
+      "timestamp": "2026-12-07T12:53:22.493Z",
+      "activeMs": 181241,
+      "action": "Comprar · Poção de vida",
+      "before": 225,
+      "after": 185,
+      "delta": -40,
+      "beforeXP": 16275,
+      "afterXP": 16275,
+      "level": 60,
+      "source": "comando"
+    },
+    {
+      "timestamp": "2026-12-07T12:53:22.994Z",
+      "activeMs": 181591,
+      "action": "Comprar · Poção de vida",
+      "before": 185,
+      "after": 145,
+      "delta": -40,
+      "beforeXP": 16275,
+      "afterXP": 16275,
+      "level": 60,
+      "source": "comando"
+    },
+    {
+      "timestamp": "2026-12-07T12:53:23.513Z",
+      "activeMs": 181934,
+      "action": "Comprar · Poção de vida",
+      "before": 145,
+      "after": 105,
+      "delta": -40,
+      "beforeXP": 16275,
+      "afterXP": 16275,
+      "level": 60,
+      "source": "comando"
+    },
+    {
+      "timestamp": "2026-12-07T12:53:24.030Z",
+      "activeMs": 182293,
+      "action": "Comprar · Poção de vida",
+      "before": 105,
+      "after": 65,
+      "delta": -40,
+      "beforeXP": 16275,
+      "afterXP": 16275,
+      "level": 60,
+      "source": "comando"
+    },
+    {
+      "timestamp": "2026-12-07T12:53:36.974Z",
+      "activeMs": 193710,
+      "action": "Comprar · Semente de trigo",
+      "before": 65,
+      "after": 60,
+      "delta": -5,
+      "beforeXP": 16275,
+      "afterXP": 16275,
+      "level": 60,
+      "source": "comando"
+    },
+    {
+      "timestamp": "2026-12-07T12:53:37.159Z",
+      "activeMs": 193710,
+      "action": "Comprar · Semente de trigo",
+      "before": 60,
+      "after": 55,
+      "delta": -5,
+      "beforeXP": 16275,
+      "afterXP": 16275,
+      "level": 60,
+      "source": "comando"
+    },
+    {
+      "timestamp": "2026-12-07T12:58:22.662Z",
+      "activeMs": 406158,
+      "action": "Concluir · Registros Perdidos",
+      "before": 55,
+      "after": 95,
+      "delta": 40,
+      "beforeXP": 21824,
+      "afterXP": 21824,
+      "level": 60,
+      "source": "comando"
+    },
+    {
+      "timestamp": "2026-12-07T12:58:28.350Z",
+      "activeMs": 407069,
+      "action": "Concluir · O Eco da Agua",
+      "before": 95,
+      "after": 155,
+      "delta": 60,
+      "beforeXP": 21824,
+      "afterXP": 21824,
+      "level": 60,
+      "source": "comando"
+    },
+    {
+      "timestamp": "2026-12-07T12:59:06.656Z",
+      "activeMs": 439121,
+      "action": "Construir · Galinheiro",
+      "before": 155,
+      "after": 120,
+      "delta": -35,
+      "beforeXP": 21824,
+      "afterXP": 21824,
+      "level": 60,
+      "source": "comando"
+    },
+    {
+      "timestamp": "2026-12-07T12:59:27.755Z",
+      "activeMs": 458883,
+      "action": "Adotar · Galinha",
+      "before": 120,
+      "after": 40,
+      "delta": -80,
+      "beforeXP": 21824,
+      "afterXP": 21824,
+      "level": 60,
+      "source": "comando"
+    },
+    {
+      "timestamp": "2026-12-07T12:59:36.144Z",
+      "activeMs": 464721,
+      "action": "Vender · Escama de dragonete",
+      "before": 40,
+      "after": 628,
+      "delta": 588,
+      "beforeXP": 21824,
+      "afterXP": 21824,
+      "level": 60,
+      "source": "comando"
+    },
+    {
+      "timestamp": "2026-12-07T12:59:43.390Z",
+      "activeMs": 471807,
+      "action": "Comprar ração",
+      "before": 628,
+      "after": 623,
+      "delta": -5,
+      "beforeXP": 21824,
+      "afterXP": 21824,
+      "level": 60,
+      "source": "comando"
+    },
+    {
+      "timestamp": "2026-12-07T13:00:27.354Z",
+      "activeMs": 507719,
+      "action": "Comprar · Poção de vida",
+      "before": 623,
+      "after": 583,
+      "delta": -40,
+      "beforeXP": 21824,
+      "afterXP": 21824,
+      "level": 60,
+      "source": "comando"
+    },
+    {
+      "timestamp": "2026-12-07T13:00:27.868Z",
+      "activeMs": 508064,
+      "action": "Comprar · Poção de vida",
+      "before": 583,
+      "after": 543,
+      "delta": -40,
+      "beforeXP": 21824,
+      "afterXP": 21824,
+      "level": 60,
+      "source": "comando"
+    },
+    {
+      "timestamp": "2026-12-07T13:00:28.386Z",
+      "activeMs": 508423,
+      "action": "Comprar · Poção de vida",
+      "before": 543,
+      "after": 503,
+      "delta": -40,
+      "beforeXP": 21824,
+      "afterXP": 21824,
+      "level": 60,
+      "source": "comando"
+    },
+    {
+      "timestamp": "2026-12-07T13:00:28.941Z",
+      "activeMs": 508784,
+      "action": "Comprar · Poção de vida",
+      "before": 503,
+      "after": 463,
+      "delta": -40,
+      "beforeXP": 21824,
+      "afterXP": 21824,
+      "level": 60,
+      "source": "comando"
+    },
+    {
+      "timestamp": "2026-12-07T13:00:29.441Z",
+      "activeMs": 509146,
+      "action": "Comprar · Poção de vida",
+      "before": 463,
+      "after": 423,
+      "delta": -40,
+      "beforeXP": 21824,
+      "afterXP": 21824,
+      "level": 60,
+      "source": "comando"
+    },
+    {
+      "timestamp": "2026-12-07T13:02:08.206Z",
+      "activeMs": 574942,
+      "action": "Concluir · O Guardiao da Agua",
+      "before": 423,
+      "after": 503,
+      "delta": 80,
+      "beforeXP": 24668,
+      "afterXP": 24668,
+      "level": 60,
+      "source": "comando"
+    },
+    {
+      "timestamp": "2026-12-07T13:02:57.461Z",
+      "activeMs": 606867,
+      "action": "Concluir · O Fragmento da Agua",
+      "before": 503,
+      "after": 653,
+      "delta": 150,
+      "beforeXP": 24668,
+      "afterXP": 24668,
+      "level": 60,
+      "source": "comando"
+    },
+    {
+      "timestamp": "2026-12-07T13:04:08.386Z",
+      "activeMs": 660515,
+      "action": "Concluir · Registros de Prata",
+      "before": 653,
+      "after": 743,
+      "delta": 90,
+      "beforeXP": 24668,
+      "afterXP": 24668,
+      "level": 60,
+      "source": "comando"
+    },
+    {
+      "timestamp": "2026-12-07T13:04:35.617Z",
+      "activeMs": 680105,
+      "action": "Concluir · O Visitante Velado",
+      "before": 743,
+      "after": 843,
+      "delta": 100,
+      "beforeXP": 24668,
+      "afterXP": 24668,
+      "level": 60,
+      "source": "comando"
+    },
+    {
+      "timestamp": "2026-12-07T13:05:01.378Z",
+      "activeMs": 700747,
+      "action": "Concluir · A Cancao Embaixo",
+      "before": 843,
+      "after": 963,
+      "delta": 120,
+      "beforeXP": 24668,
+      "afterXP": 24668,
+      "level": 60,
+      "source": "comando"
+    },
+    {
+      "timestamp": "2026-12-07T13:05:07.490Z",
+      "activeMs": 701690,
+      "action": "Concluir · O Portao de Gelo",
+      "before": 963,
+      "after": 1123,
+      "delta": 160,
+      "beforeXP": 24668,
+      "afterXP": 24668,
+      "level": 60,
+      "source": "comando"
+    },
+    {
+      "timestamp": "2026-12-07T13:05:43.151Z",
+      "activeMs": 728139,
+      "action": "Concluir · O Fragmento da Memoria",
+      "before": 1123,
+      "after": 1343,
+      "delta": 220,
+      "beforeXP": 24668,
+      "afterXP": 24668,
+      "level": 60,
+      "source": "comando"
+    },
+    {
+      "timestamp": "2026-12-07T13:05:51.012Z",
+      "activeMs": 734439,
+      "action": "Comprar · Flecha de madeira ×10",
+      "before": 1343,
+      "after": 1323,
+      "delta": -20,
+      "beforeXP": 24668,
+      "afterXP": 24668,
+      "level": 60,
+      "source": "comando"
+    },
+    {
+      "timestamp": "2026-12-07T13:05:51.519Z",
+      "activeMs": 734789,
+      "action": "Comprar · Flecha de madeira ×10",
+      "before": 1323,
+      "after": 1303,
+      "delta": -20,
+      "beforeXP": 24668,
+      "afterXP": 24668,
+      "level": 60,
+      "source": "comando"
+    },
+    {
+      "timestamp": "2026-12-07T13:05:52.066Z",
+      "activeMs": 735141,
+      "action": "Comprar · Flecha de madeira ×10",
+      "before": 1303,
+      "after": 1283,
+      "delta": -20,
+      "beforeXP": 24668,
+      "afterXP": 24668,
+      "level": 60,
+      "source": "comando"
+    },
+    {
+      "timestamp": "2026-12-07T13:05:52.601Z",
+      "activeMs": 735503,
+      "action": "Comprar · Flecha de madeira ×10",
+      "before": 1283,
+      "after": 1263,
+      "delta": -20,
+      "beforeXP": 24668,
+      "afterXP": 24668,
+      "level": 60,
+      "source": "comando"
+    },
+    {
+      "timestamp": "2026-12-07T13:05:53.166Z",
+      "activeMs": 735863,
+      "action": "Comprar · Flecha de madeira ×10",
+      "before": 1263,
+      "after": 1243,
+      "delta": -20,
+      "beforeXP": 24668,
+      "afterXP": 24668,
+      "level": 60,
+      "source": "comando"
+    },
+    {
+      "timestamp": "2026-12-07T13:18:17.421Z",
+      "activeMs": 920802,
+      "action": "Concluir · O Livro-Razao da Pedra Negra",
+      "before": 1243,
+      "after": 1423,
+      "delta": 180,
+      "beforeXP": 26059,
+      "afterXP": 26059,
+      "level": 60,
+      "source": "comando"
+    },
+    {
+      "timestamp": "2026-12-07T13:19:05.370Z",
+      "activeMs": 955307,
+      "action": "Concluir · A Misericordia do Servo",
+      "before": 1423,
+      "after": 1633,
+      "delta": 210,
+      "beforeXP": 27546,
+      "afterXP": 27546,
+      "level": 60,
+      "source": "comando"
+    },
+    {
+      "timestamp": "2026-12-07T13:22:34.000Z",
+      "activeMs": 1000199,
+      "action": "Concluir · O Sacerdote Silencioso",
+      "before": 1633,
+      "after": 1833,
+      "delta": 200,
+      "beforeXP": 27546,
+      "afterXP": 27546,
+      "level": 60,
+      "source": "comando"
+    },
+    {
+      "timestamp": "2026-12-07T13:23:00.803Z",
+      "activeMs": 1018204,
+      "action": "Concluir · O Guardiao do Silencio",
+      "before": 1833,
+      "after": 2063,
+      "delta": 230,
+      "beforeXP": 27546,
+      "afterXP": 27546,
+      "level": 60,
+      "source": "comando"
+    },
+    {
+      "timestamp": "2026-12-07T13:23:39.633Z",
+      "activeMs": 1045276,
+      "action": "Concluir · O Fragmento da Vida",
+      "before": 2063,
+      "after": 2383,
+      "delta": 320,
+      "beforeXP": 27546,
+      "afterXP": 27546,
+      "level": 60,
+      "source": "comando"
+    },
+    {
+      "timestamp": "2026-12-07T13:25:32.686Z",
+      "activeMs": 1127566,
+      "action": "Concluir · A Litania Completa",
+      "before": 2383,
+      "after": 2663,
+      "delta": 280,
+      "beforeXP": 27546,
+      "afterXP": 27546,
+      "level": 60,
+      "source": "comando"
+    },
+    {
+      "timestamp": "2026-12-07T13:25:38.355Z",
+      "activeMs": 1128428,
+      "action": "Concluir · O Carcereiro",
+      "before": 2663,
+      "after": 3023,
+      "delta": 360,
+      "beforeXP": 27546,
+      "afterXP": 27546,
+      "level": 60,
+      "source": "comando"
+    },
+    {
+      "timestamp": "2026-12-07T13:26:04.166Z",
+      "activeMs": 1144346,
+      "action": "Concluir · Vel-Karaum",
+      "before": 3023,
+      "after": 3423,
+      "delta": 400,
+      "beforeXP": 27546,
+      "afterXP": 27546,
+      "level": 60,
+      "source": "comando"
+    },
+    {
+      "timestamp": "2026-12-07T13:26:45.964Z",
+      "activeMs": 1171181,
+      "action": "Concluir · Lembranca Quebrada",
+      "before": 3423,
+      "after": 3923,
+      "delta": 500,
+      "beforeXP": 27546,
+      "afterXP": 27546,
+      "level": 60,
+      "source": "comando"
+    },
+    {
+      "timestamp": "2026-12-07T13:27:21.269Z",
+      "activeMs": 1197801,
+      "action": "Concluir · A Ultima Pergunta da Fonte",
+      "before": 3923,
+      "after": 4623,
+      "delta": 700,
+      "beforeXP": 27546,
+      "afterXP": 27546,
+      "level": 60,
+      "source": "comando"
+    },
+    {
+      "timestamp": "2026-12-07T13:27:39.829Z",
+      "activeMs": 1209809,
+      "action": "Entregar · Suprimentos para Cindar",
+      "before": 4623,
+      "after": 4673,
+      "delta": 50,
+      "beforeXP": 27546,
+      "afterXP": 27546,
+      "level": 60,
+      "source": "comando"
+    },
+    {
+      "timestamp": "2026-12-07T13:28:08.118Z",
+      "activeMs": 1229236,
+      "action": "Remessa liquidada ao amanhecer",
+      "before": 4673,
+      "after": 4685,
+      "delta": 12,
+      "beforeXP": 27546,
+      "afterXP": 27546,
+      "level": 60,
+      "source": "comando"
+    },
+    {
+      "timestamp": "2026-12-07T13:28:10.419Z",
+      "activeMs": 1231044,
+      "action": "Entregar · Ferramentas para a Cidade",
+      "before": 4685,
+      "after": 4715,
+      "delta": 30,
+      "beforeXP": 27546,
+      "afterXP": 27546,
+      "level": 60,
+      "source": "comando"
+    },
+    {
+      "timestamp": "2026-12-07T13:28:20.072Z",
+      "activeMs": 1234528,
+      "action": "Entregar · Eco das Cavernas",
+      "before": 4715,
+      "after": 4775,
+      "delta": 60,
+      "beforeXP": 27546,
+      "afterXP": 27546,
+      "level": 60,
+      "source": "comando"
+    },
+    {
+      "timestamp": "2026-12-07T13:31:41.012Z",
+      "activeMs": 1359018,
+      "action": "Concluir pedido 1/3",
+      "before": 4775,
+      "after": 4819,
+      "delta": 44,
+      "beforeXP": 27546,
+      "afterXP": 27590,
+      "level": 60,
+      "source": "comando"
+    },
+    {
+      "timestamp": "2026-12-07T13:32:42.662Z",
+      "activeMs": 1409244,
+      "action": "Construir · Celeiro",
+      "before": 4819,
+      "after": 4749,
+      "delta": -70,
+      "beforeXP": 27590,
+      "afterXP": 27590,
+      "level": 60,
+      "source": "comando"
+    },
+    {
+      "timestamp": "2026-12-07T13:33:03.298Z",
+      "activeMs": 1429123,
+      "action": "Adotar · Cabra",
+      "before": 4749,
+      "after": 4569,
+      "delta": -180,
+      "beforeXP": 27590,
+      "afterXP": 27590,
+      "level": 60,
+      "source": "comando"
+    },
+    {
+      "timestamp": "2026-12-07T13:41:58.139Z",
+      "activeMs": 1592585,
+      "action": "Concluir pedido 1/3",
+      "before": 4569,
+      "after": 4626,
+      "delta": 57,
+      "beforeXP": 27686,
+      "afterXP": 27751,
+      "level": 60,
+      "source": "comando"
+    },
+    {
+      "timestamp": "2026-12-07T13:44:11.390Z",
+      "activeMs": 1678035,
+      "action": "Aguardar 1 hora",
+      "before": 4626,
+      "after": 4654,
+      "delta": 28,
+      "beforeXP": 27875,
+      "afterXP": 27875,
+      "level": 60,
+      "source": "comando"
+    },
+    {
+      "timestamp": "2026-12-07T13:46:31.478Z",
+      "activeMs": 1762262,
+      "action": "Concluir pedido 2/3",
+      "before": 4654,
+      "after": 4874,
+      "delta": 220,
+      "beforeXP": 27875,
+      "afterXP": 266,
+      "level": 61,
+      "source": "comando"
+    },
+    {
+      "timestamp": "2026-12-07T13:47:26.373Z",
+      "activeMs": 1796725,
+      "action": "Concluir pedido 3/3",
+      "before": 4874,
+      "after": 5358,
+      "delta": 484,
+      "beforeXP": 266,
+      "afterXP": 993,
+      "level": 61,
+      "source": "comando"
+    },
+    {
+      "timestamp": "2026-12-07T13:52:25.662Z",
+      "activeMs": 1860233,
+      "action": "Remessa liquidada ao amanhecer",
+      "before": 5358,
+      "after": 5433,
+      "delta": 75,
+      "beforeXP": 1213,
+      "afterXP": 1213,
+      "level": 61,
+      "source": "comando"
+    }
+  ]
+}

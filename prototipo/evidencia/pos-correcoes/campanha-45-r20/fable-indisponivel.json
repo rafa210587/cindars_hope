@@ -1,0 +1,8 @@
+{
+  "modelo": "Fable 5.2",
+  "rodada": 20,
+  "http": 429,
+  "codigo": "credits_required",
+  "motivo": "model_requires_usage_credits",
+  "revisaoRecebida": false
+}

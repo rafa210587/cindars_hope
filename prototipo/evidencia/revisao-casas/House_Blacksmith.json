@@ -1,0 +1,42 @@
+{
+  "id": "House_Blacksmith",
+  "interactions": [
+    {
+      "route": "interior",
+      "panel": "interior",
+      "title": "Interior"
+    },
+    {
+      "route": "furniture:counter_npc_brumdar",
+      "panel": "market",
+      "title": "Mercado",
+      "use": {
+        "name": "counter_npc_brumdar",
+        "px": 4
+      }
+    },
+    {
+      "route": "furniture:Station_Forge",
+      "panel": "workshop",
+      "title": "Oficina",
+      "use": {
+        "name": "Station_Forge",
+        "px": 5
+      }
+    },
+    {
+      "route": "furniture:service_brumdar_repair_discount",
+      "panel": "services",
+      "title": "Serviços da cidade",
+      "use": {
+        "name": "service_brumdar_repair_discount",
+        "px": 6
+      }
+    }
+  ],
+  "failures": [],
+  "entered": true,
+  "walkPx": 52,
+  "returnPx": 0,
+  "exited": true
+}

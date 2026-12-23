@@ -1,0 +1,416 @@
+{
+  "method": "Cópia do final R15, run 24, andar 95. Combate pareado em posições da geração original, entrada preparada a 48 px do primeiro sobrevivente. Uma espada de aço e Cura do grimório, recursos cheios. Mesmos comandos sem esquiva ou guarda. Outras criaturas e a armadilha isoladas. Medição até 30s simulados ou fim do combate. No log real, intervalo entre primeira amostra sem hostil visível a 384 px e nova amostra com contato, mesmo andar e run, sem modal, morte ou salto de relógio acima de 8s. Intervalos interrompidos não entram.",
+  "save": {
+    "floor": 95,
+    "run": 24,
+    "level": 63,
+    "weapon": "weapon_sword_steel",
+    "spell": "spell_heal"
+  },
+  "packs": [
+    {
+      "id": "24-95-b0",
+      "type": "enemy_draconic_ashspitter",
+      "original": 5,
+      "alive": 5
+    },
+    {
+      "id": "24-95-b5",
+      "type": "enemy_starfall_remnant",
+      "original": 5,
+      "alive": 1
+    },
+    {
+      "id": "24-95-b10",
+      "type": "enemy_dread_choir",
+      "original": 4,
+      "alive": 4
+    },
+    {
+      "id": "24-95-b14",
+      "type": "enemy_ninrorin_void_acolyte",
+      "original": 6,
+      "alive": 6
+    },
+    {
+      "id": "24-95-b20",
+      "type": "enemy_draconic_elder_kin",
+      "original": 6,
+      "alive": 6
+    },
+    {
+      "id": "24-95-b26",
+      "type": "enemy_reality_render",
+      "original": 4,
+      "alive": 4
+    },
+    {
+      "id": "24-95-b30",
+      "type": "enemy_corrupted_draconic_spawn",
+      "original": 5,
+      "alive": 5
+    },
+    {
+      "id": "24-95-b35",
+      "type": "enemy_blackstone_wyvern",
+      "original": 4,
+      "alive": 4
+    },
+    {
+      "id": "24-95-b39",
+      "type": "enemy_corrupted_lich_shard",
+      "original": 4,
+      "alive": 2
+    },
+    {
+      "id": "24-95-b43",
+      "type": "enemy_dread_chorister",
+      "original": 5,
+      "alive": 2
+    },
+    {
+      "id": "24-95-b48",
+      "type": "enemy_veilkin_voidknight",
+      "original": 4,
+      "alive": 4
+    },
+    {
+      "id": "24-95-b52",
+      "type": "enemy_draconic_void_wyrm",
+      "original": 4,
+      "alive": 4
+    }
+  ],
+  "trials": [
+    {
+      "solo": {
+        "pack": "24-95-b0",
+        "type": "enemy_draconic_ashspitter",
+        "startingFoes": 1,
+        "elapsed": 0.6,
+        "firstDamageToPlayer": 0.5,
+        "lowestHp": 99,
+        "damageReceived": 1,
+        "maxSimultaneousPreparations": 1,
+        "heals": 0,
+        "killed": 1,
+        "defeated": false
+      },
+      "pack": {
+        "pack": "24-95-b0",
+        "type": "enemy_draconic_ashspitter",
+        "startingFoes": 5,
+        "elapsed": 4.6,
+        "firstDamageToPlayer": 0.5,
+        "lowestHp": 87,
+        "damageReceived": 13,
+        "maxSimultaneousPreparations": 3,
+        "heals": 0,
+        "killed": 5,
+        "defeated": false
+      }
+    },
+    {
+      "solo": {
+        "pack": "24-95-b10",
+        "type": "enemy_dread_choir",
+        "startingFoes": 1,
+        "elapsed": 0.6,
+        "firstDamageToPlayer": 0.5,
+        "lowestHp": 91,
+        "damageReceived": 9,
+        "maxSimultaneousPreparations": 1,
+        "heals": 0,
+        "killed": 1,
+        "defeated": false
+      },
+      "pack": {
+        "pack": "24-95-b10",
+        "type": "enemy_dread_choir",
+        "startingFoes": 4,
+        "elapsed": 3.6,
+        "firstDamageToPlayer": 0.5,
+        "lowestHp": 55,
+        "damageReceived": 45,
+        "maxSimultaneousPreparations": 2,
+        "heals": 1,
+        "killed": 4,
+        "defeated": false
+      }
+    },
+    {
+      "solo": {
+        "pack": "24-95-b14",
+        "type": "enemy_ninrorin_void_acolyte",
+        "startingFoes": 1,
+        "elapsed": 0.6,
+        "firstDamageToPlayer": 0.5,
+        "lowestHp": 94,
+        "damageReceived": 6,
+        "maxSimultaneousPreparations": 1,
+        "heals": 0,
+        "killed": 1,
+        "defeated": false
+      },
+      "pack": {
+        "pack": "24-95-b14",
+        "type": "enemy_ninrorin_void_acolyte",
+        "startingFoes": 6,
+        "elapsed": 5.6,
+        "firstDamageToPlayer": 0.5,
+        "lowestHp": 50,
+        "damageReceived": 63,
+        "maxSimultaneousPreparations": 3,
+        "heals": 1,
+        "killed": 6,
+        "defeated": false
+      }
+    },
+    {
+      "solo": {
+        "pack": "24-95-b20",
+        "type": "enemy_draconic_elder_kin",
+        "startingFoes": 1,
+        "elapsed": 0.6,
+        "firstDamageToPlayer": 0.5,
+        "lowestHp": 91,
+        "damageReceived": 9,
+        "maxSimultaneousPreparations": 1,
+        "heals": 0,
+        "killed": 1,
+        "defeated": false
+      },
+      "pack": {
+        "pack": "24-95-b20",
+        "type": "enemy_draconic_elder_kin",
+        "startingFoes": 6,
+        "elapsed": 5.6,
+        "firstDamageToPlayer": 0.5,
+        "lowestHp": 55,
+        "damageReceived": 54,
+        "maxSimultaneousPreparations": 4,
+        "heals": 1,
+        "killed": 6,
+        "defeated": false
+      }
+    },
+    {
+      "solo": {
+        "pack": "24-95-b26",
+        "type": "enemy_reality_render",
+        "startingFoes": 1,
+        "elapsed": 0.6,
+        "firstDamageToPlayer": 0.5,
+        "lowestHp": 91,
+        "damageReceived": 9,
+        "maxSimultaneousPreparations": 1,
+        "heals": 0,
+        "killed": 1,
+        "defeated": false
+      },
+      "pack": {
+        "pack": "24-95-b26",
+        "type": "enemy_reality_render",
+        "startingFoes": 4,
+        "elapsed": 3.6,
+        "firstDamageToPlayer": 0.5,
+        "lowestHp": 55,
+        "damageReceived": 46,
+        "maxSimultaneousPreparations": 4,
+        "heals": 1,
+        "killed": 4,
+        "defeated": false
+      }
+    },
+    {
+      "solo": {
+        "pack": "24-95-b30",
+        "type": "enemy_corrupted_draconic_spawn",
+        "startingFoes": 1,
+        "elapsed": 0.6,
+        "firstDamageToPlayer": 0.5,
+        "lowestHp": 91,
+        "damageReceived": 9,
+        "maxSimultaneousPreparations": 1,
+        "heals": 0,
+        "killed": 1,
+        "defeated": false
+      },
+      "pack": {
+        "pack": "24-95-b30",
+        "type": "enemy_corrupted_draconic_spawn",
+        "startingFoes": 5,
+        "elapsed": 4.6,
+        "firstDamageToPlayer": 0.5,
+        "lowestHp": 55,
+        "damageReceived": 54,
+        "maxSimultaneousPreparations": 2,
+        "heals": 1,
+        "killed": 5,
+        "defeated": false
+      }
+    },
+    {
+      "solo": {
+        "pack": "24-95-b35",
+        "type": "enemy_blackstone_wyvern",
+        "startingFoes": 1,
+        "elapsed": 0.6,
+        "firstDamageToPlayer": null,
+        "lowestHp": 100,
+        "damageReceived": 0,
+        "maxSimultaneousPreparations": 1,
+        "heals": 0,
+        "killed": 1,
+        "defeated": false
+      },
+      "pack": {
+        "pack": "24-95-b35",
+        "type": "enemy_blackstone_wyvern",
+        "startingFoes": 4,
+        "elapsed": 3.1,
+        "firstDamageToPlayer": 0.5,
+        "lowestHp": 64,
+        "damageReceived": 36,
+        "maxSimultaneousPreparations": 3,
+        "heals": 0,
+        "killed": 4,
+        "defeated": false
+      }
+    },
+    {
+      "solo": {
+        "pack": "24-95-b48",
+        "type": "enemy_veilkin_voidknight",
+        "startingFoes": 1,
+        "elapsed": 1.1,
+        "firstDamageToPlayer": 1,
+        "lowestHp": 91,
+        "damageReceived": 9,
+        "maxSimultaneousPreparations": 1,
+        "heals": 0,
+        "killed": 1,
+        "defeated": false
+      },
+      "pack": {
+        "pack": "24-95-b48",
+        "type": "enemy_veilkin_voidknight",
+        "startingFoes": 4,
+        "elapsed": 4.6,
+        "firstDamageToPlayer": 1,
+        "lowestHp": 55,
+        "damageReceived": 47,
+        "maxSimultaneousPreparations": 4,
+        "heals": 1,
+        "killed": 4,
+        "defeated": false
+      }
+    },
+    {
+      "solo": {
+        "pack": "24-95-b52",
+        "type": "enemy_draconic_void_wyrm",
+        "startingFoes": 1,
+        "elapsed": 0.6,
+        "firstDamageToPlayer": 0.5,
+        "lowestHp": 98,
+        "damageReceived": 2,
+        "maxSimultaneousPreparations": 1,
+        "heals": 0,
+        "killed": 1,
+        "defeated": false
+      },
+      "pack": {
+        "pack": "24-95-b52",
+        "type": "enemy_draconic_void_wyrm",
+        "startingFoes": 4,
+        "elapsed": 30,
+        "firstDamageToPlayer": 0.5,
+        "lowestHp": 64,
+        "damageReceived": 36,
+        "maxSimultaneousPreparations": 1,
+        "heals": 0,
+        "killed": 2,
+        "defeated": false
+      }
+    }
+  ],
+  "observed": {
+    "observations": 470,
+    "completeGaps": 10,
+    "medianSeconds": 6.01,
+    "longestSeconds": 7.2,
+    "gaps": [
+      {
+        "floor": 95,
+        "seconds": 4.37,
+        "deltaHp": -4,
+        "deltaMana": -15.7,
+        "deltaEnergy": 8.3
+      },
+      {
+        "floor": 95,
+        "seconds": 6.46,
+        "deltaHp": 0,
+        "deltaMana": -13.6,
+        "deltaEnergy": 12.3
+      },
+      {
+        "floor": 95,
+        "seconds": 6.59,
+        "deltaHp": 0,
+        "deltaMana": -15.5,
+        "deltaEnergy": 12.5
+      },
+      {
+        "floor": 95,
+        "seconds": 3.46,
+        "deltaHp": -10,
+        "deltaMana": -16.6,
+        "deltaEnergy": 6.6
+      },
+      {
+        "floor": 95,
+        "seconds": 2.85,
+        "deltaHp": 0,
+        "deltaMana": 2.8,
+        "deltaEnergy": 5.4
+      },
+      {
+        "floor": 95,
+        "seconds": 6.6,
+        "deltaHp": 0,
+        "deltaMana": 6.5,
+        "deltaEnergy": 4.5
+      },
+      {
+        "floor": 95,
+        "seconds": 7.2,
+        "deltaHp": -19,
+        "deltaMana": -12.9,
+        "deltaEnergy": 13.7
+      },
+      {
+        "floor": 95,
+        "seconds": 5.87,
+        "deltaHp": -9,
+        "deltaMana": -34.2,
+        "deltaEnergy": 11.1
+      },
+      {
+        "floor": 95,
+        "seconds": 3.61,
+        "deltaHp": -2,
+        "deltaMana": -18.4,
+        "deltaEnergy": 6.9
+      },
+      {
+        "floor": 95,
+        "seconds": 6.15,
+        "deltaHp": -3,
+        "deltaMana": -35.9,
+        "deltaEnergy": 11.7
+      }
+    ]
+  }
+}

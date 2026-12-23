@@ -1,0 +1,29 @@
+{
+  "sangramentoNoMortoVivo": {
+    "message": "Flecha Sangrante · Undead Shambler · −14 PV",
+    "direct": 14,
+    "status": "status_bleed",
+    "periodico": -2
+  },
+  "venenoNoMortoVivo": {
+    "message": "Nuvem Tóxica · Undead Shambler · −24 PV",
+    "direct": 24,
+    "status": "status_poison",
+    "periodico": -2
+  },
+  "recuperacaoDoBesouro": {
+    "antes": 22,
+    "imediatamenteDepois": 22
+  },
+  "invocacaoDoColosso": {
+    "catalogo": 2,
+    "observados": [
+      "enemy_frost_wisp"
+    ]
+  },
+  "rajadaDoCavaleiro": {
+    "contatos": 1,
+    "comboCatalogo": 3,
+    "perdaPV": 37
+  }
+}

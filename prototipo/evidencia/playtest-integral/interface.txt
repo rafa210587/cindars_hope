@@ -1,0 +1,57 @@
+CONTROLES_TOQUE 18:02:23
+Controles por toque verificados em retrato e paisagem, com retorno ao desktop.
+Exit 0
+MENU_HABILIDADES 18:02:26
+PASS cinco abas, navegação por setas, seleção de magia, movimento e limpeza de encaixe, persistência e largura de 320 px.
+Exit 0
+COMPARAR_ITENS 18:02:35
+Comparação de anel e arma, ficha pós-troca e largura de 320 px OK.
+Exit 0
+CASAS 18:02:43
+PASS · entrada, captura e saída pela mesma soleira nos 24 endereços
+Exit 0
+MORADORES 18:03:28
+PASS · conversa por toque na rua, no armazém e com Dagna visitando a ferraria em 412 px
+Exit 0
+DOCUMENTOS 18:03:32
+PASS · registro e licença no móvel correto, preço, aquisição única e persistência ao retomar
+Exit 0
+CONVIVIO_FAZENDA 18:03:35
+PASS · quatro animais, porteira nos dois sentidos com cabra junto ao vão e conversa com Renko a 17.5 px
+Exit 0
+ANEXOS_FAZENDA 18:03:40
+PASS · quatro fachadas, quatro interiores, manejo, recarga, retornos e coleta de queijo e vinho após duas noites
+Exit 0
+ESCADAS 18:04:35
+Error: ENOENT: no such file or directory, open 'C:\projetos\codex-6-projetos-leve-20261019\restaurados\Cindars-Hope\prototipo\evidencia\playtest-integral\cenarios\biomas\escadas-subida-descida.webp'
+    at Object.openSync (node:fs:621:18)
+    at Object.writeFileSync (node:fs:2496:35)
+    at module.exports (C:\projetos\codex-6-projetos-leve-20261019\restaurados\Cindars-Hope\prototipo\testes\escadas-caverna.cjs:82:6)
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at async main (C:\projetos\codex-6-projetos-leve-20261019\restaurados\Cindars-Hope\prototipo\evidencia\playtest-integral\interface-bancada.cjs:510:39) {
+  errno: -4058,
+  code: 'ENOENT',
+  syscall: 'open',
+  path: 'C:\\projetos\\codex-6-projetos-leve-20261019\\restaurados\\Cindars-Hope\\prototipo\\evidencia\\playtest-integral\\cenarios\\biomas\\escadas-subida-descida.webp'
+}
+Exit 1
+ENCONTROS 18:04:42
+PASS · aproximação pelo mapa, desarme, replay, segunda semente, gatilho pelo teclado e ninho na floresta em 412px.
+Exit 0
+WISP 18:05:25
+PASS · Wisp preparou e soltou o golpe sem abrir aviso na tela.
+Exit 0
+GOLPES 18:05:32
+PASS visor de golpes com dois instantes por escolha em 412 px { spells: 10, skills: 31, light: 31, heavy: 31, enemyActions: 362 }
+Exit 0
+FESTA 18:05:49
+PASS · feira em dia comum e festivo, mapa, balcão, prêmio persistido e bloqueio de repetição
+Exit 0
+BIOMAS 18:06:05
+PASS · nove destinos, inspeção de nove marcos e quebra de geodo em 412 px
+Exit 0
+ESCALA_VALE 18:06:16
+PASS · câmera externa em retrato, paisagem e desktop; caminhada nos dois eixos
+Exit 0
+PASS · contato frontal, E, descida, subida, retorno seguro e estado restaurado em 412 px.
+ESCADAS repetição Exit 0

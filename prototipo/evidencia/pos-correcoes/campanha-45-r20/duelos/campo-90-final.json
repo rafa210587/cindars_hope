@@ -1,0 +1,5837 @@
+{
+  "source": "partida-final",
+  "sha256": "c28303a0ea7f5d41a9b9e2c5dac6b60986433d17742ea52dcd92642ad8cbc2ad",
+  "mode": "campo-90-final",
+  "inputs": [
+    {
+      "k": "m"
+    },
+    {
+      "k": "m"
+    },
+    {
+      "k": "m"
+    },
+    {
+      "pointer": [
+        0.49074074074074076,
+        0.4722222222222222
+      ]
+    },
+    {
+      "k": "f"
+    },
+    {
+      "k": "x"
+    },
+    {
+      "pointer": "94-90-boss"
+    },
+    {
+      "k": "f"
+    },
+    {
+      "k": "x"
+    },
+    {
+      "k": "f"
+    },
+    {
+      "k": "x"
+    },
+    {
+      "k": "f"
+    },
+    {
+      "k": "x"
+    },
+    {
+      "k": "f"
+    },
+    {
+      "k": "x"
+    },
+    {
+      "k": "f"
+    },
+    {
+      "k": "x"
+    },
+    {
+      "k": "f"
+    },
+    {
+      "k": "x"
+    },
+    {
+      "k": "q"
+    },
+    {
+      "k": "f"
+    },
+    {
+      "k": "x"
+    },
+    {
+      "k": "q"
+    },
+    {
+      "k": "f"
+    },
+    {
+      "k": "x"
+    },
+    {
+      "k": "q"
+    },
+    {
+      "k": "f"
+    },
+    {
+      "k": "x"
+    },
+    {
+      "k": "q"
+    },
+    {
+      "pointer": "94-90-boss"
+    },
+    {
+      "k": "f"
+    },
+    {
+      "k": "x"
+    },
+    {
+      "k": "q"
+    },
+    {
+      "k": "f"
+    },
+    {
+      "k": "x"
+    },
+    {
+      "k": "q"
+    },
+    {
+      "k": "f"
+    },
+    {
+      "k": "x"
+    },
+    {
+      "k": "q"
+    },
+    {
+      "k": "f"
+    },
+    {
+      "k": "x"
+    },
+    {
+      "k": "q"
+    },
+    {
+      "k": "f"
+    },
+    {
+      "k": "x"
+    },
+    {
+      "k": "q"
+    },
+    {
+      "k": "f"
+    },
+    {
+      "k": "x"
+    },
+    {
+      "k": "q"
+    },
+    {
+      "k": "f"
+    },
+    {
+      "k": "x"
+    },
+    {
+      "k": "q"
+    },
+    {
+      "k": "f"
+    },
+    {
+      "k": "x"
+    },
+    {
+      "k": "q"
+    },
+    {
+      "k": "f"
+    },
+    {
+      "k": "x"
+    },
+    {
+      "k": "q"
+    },
+    {
+      "pointer": "94-90-boss"
+    },
+    {
+      "k": "f"
+    },
+    {
+      "k": "x"
+    },
+    {
+      "k": "q"
+    },
+    {
+      "k": "f"
+    },
+    {
+      "k": "x"
+    },
+    {
+      "k": "q"
+    },
+    {
+      "k": "f"
+    },
+    {
+      "k": "x"
+    },
+    {
+      "k": "q"
+    },
+    {
+      "k": "f"
+    },
+    {
+      "k": "x"
+    },
+    {
+      "k": "q"
+    },
+    {
+      "k": "f"
+    },
+    {
+      "k": "x"
+    },
+    {
+      "k": "q"
+    },
+    {
+      "k": "i"
+    },
+    {
+      "k": "f"
+    },
+    {
+      "k": "x"
+    },
+    {
+      "k": "q"
+    },
+    {
+      "k": "f"
+    },
+    {
+      "k": "x"
+    },
+    {
+      "k": "q"
+    },
+    {
+      "k": "f"
+    },
+    {
+      "k": "x"
+    },
+    {
+      "k": "q"
+    },
+    {
+      "pointer": "94-90-boss"
+    },
+    {
+      "k": "f"
+    },
+    {
+      "k": "x"
+    },
+    {
+      "k": "q"
+    },
+    {
+      "k": "f"
+    },
+    {
+      "k": "x"
+    },
+    {
+      "k": "q"
+    },
+    {
+      "k": "f"
+    },
+    {
+      "k": "x"
+    },
+    {
+      "k": "q"
+    },
+    {
+      "k": "f"
+    },
+    {
+      "k": "x"
+    },
+    {
+      "k": "q"
+    },
+    {
+      "k": "f"
+    },
+    {
+      "k": "x"
+    },
+    {
+      "k": "q"
+    },
+    {
+      "k": "i"
+    },
+    {
+      "k": "f"
+    },
+    {
+      "k": "x"
+    },
+    {
+      "k": "q"
+    },
+    {
+      "k": "i"
+    },
+    {
+      "k": "f"
+    },
+    {
+      "k": "x"
+    },
+    {
+      "k": "q"
+    },
+    {
+      "k": "f"
+    },
+    {
+      "k": "x"
+    },
+    {
+      "k": "q"
+    },
+    {
+      "pointer": "94-90-boss"
+    },
+    {
+      "k": "f"
+    },
+    {
+      "k": "x"
+    },
+    {
+      "k": "q"
+    },
+    {
+      "k": "f"
+    },
+    {
+      "k": "x"
+    },
+    {
+      "k": "q"
+    },
+    {
+      "k": "f"
+    },
+    {
+      "k": "x"
+    },
+    {
+      "k": "q"
+    },
+    {
+      "k": "i"
+    },
+    {
+      "k": "f"
+    },
+    {
+      "k": "x"
+    },
+    {
+      "k": "q"
+    },
+    {
+      "k": "f"
+    },
+    {
+      "k": "x"
+    },
+    {
+      "k": "q"
+    },
+    {
+      "k": "f"
+    },
+    {
+      "k": "x"
+    },
+    {
+      "k": "q"
+    },
+    {
+      "k": "f"
+    },
+    {
+      "k": "x"
+    },
+    {
+      "k": "q"
+    },
+    {
+      "k": "f"
+    },
+    {
+      "k": "x"
+    },
+    {
+      "k": "q"
+    },
+    {
+      "pointer": "94-90-boss"
+    },
+    {
+      "k": "f"
+    },
+    {
+      "k": "x"
+    },
+    {
+      "k": "q"
+    },
+    {
+      "k": "f"
+    },
+    {
+      "k": "x"
+    },
+    {
+      "k": "q"
+    },
+    {
+      "k": "f"
+    },
+    {
+      "k": "x"
+    },
+    {
+      "k": "q"
+    },
+    {
+      "k": "f"
+    },
+    {
+      "k": "x"
+    },
+    {
+      "k": "q"
+    },
+    {
+      "k": "f"
+    },
+    {
+      "k": "x"
+    },
+    {
+      "k": "q"
+    },
+    {
+      "k": "f"
+    },
+    {
+      "k": "x"
+    },
+    {
+      "k": "q"
+    },
+    {
+      "k": "f"
+    },
+    {
+      "k": "x"
+    },
+    {
+      "k": "q"
+    },
+    {
+      "k": "f"
+    },
+    {
+      "k": "x"
+    },
+    {
+      "k": "q"
+    },
+    {
+      "k": "f"
+    },
+    {
+      "k": "x"
+    },
+    {
+      "k": "q"
+    },
+    {
+      "pointer": "94-90-boss"
+    },
+    {
+      "k": "f"
+    },
+    {
+      "k": "x"
+    },
+    {
+      "k": "q"
+    },
+    {
+      "k": "f"
+    },
+    {
+      "k": "x"
+    },
+    {
+      "k": "q"
+    },
+    {
+      "k": "f"
+    },
+    {
+      "k": "x"
+    },
+    {
+      "k": "q"
+    },
+    {
+      "k": "f"
+    },
+    {
+      "k": "x"
+    },
+    {
+      "k": "q"
+    },
+    {
+      "k": "i"
+    },
+    {
+      "k": "f"
+    },
+    {
+      "k": "x"
+    },
+    {
+      "k": "q"
+    },
+    {
+      "k": "f"
+    },
+    {
+      "k": "x"
+    },
+    {
+      "k": "q"
+    },
+    {
+      "k": "f"
+    },
+    {
+      "k": "x"
+    },
+    {
+      "k": "q"
+    },
+    {
+      "k": "f"
+    },
+    {
+      "k": "x"
+    },
+    {
+      "k": "q"
+    },
+    {
+      "k": "f"
+    },
+    {
+      "k": "x"
+    },
+    {
+      "k": "q"
+    },
+    {
+      "pointer": "94-90-boss"
+    },
+    {
+      "k": "f"
+    },
+    {
+      "k": "x"
+    },
+    {
+      "k": "q"
+    },
+    {
+      "k": "f"
+    },
+    {
+      "k": "x"
+    },
+    {
+      "k": "q"
+    },
+    {
+      "k": "f"
+    },
+    {
+      "k": "x"
+    },
+    {
+      "k": "q"
+    },
+    {
+      "k": "i"
+    },
+    {
+      "k": "f"
+    },
+    {
+      "k": "x"
+    },
+    {
+      "k": "q"
+    },
+    {
+      "k": "f"
+    },
+    {
+      "k": "x"
+    },
+    {
+      "k": "q"
+    },
+    {
+      "k": "f"
+    },
+    {
+      "k": "x"
+    },
+    {
+      "k": "q"
+    },
+    {
+      "k": "f"
+    },
+    {
+      "k": "x"
+    },
+    {
+      "k": "q"
+    },
+    {
+      "k": "f"
+    },
+    {
+      "k": "x"
+    },
+    {
+      "k": "q"
+    },
+    {
+      "k": "f"
+    },
+    {
+      "k": "x"
+    },
+    {
+      "k": "q"
+    },
+    {
+      "pointer": "94-90-boss"
+    },
+    {
+      "k": "f"
+    },
+    {
+      "k": "x"
+    },
+    {
+      "k": "q"
+    },
+    {
+      "k": "f"
+    },
+    {
+      "k": "x"
+    },
+    {
+      "k": "q"
+    },
+    {
+      "k": "f"
+    },
+    {
+      "k": "x"
+    },
+    {
+      "k": "q"
+    },
+    {
+      "k": "f"
+    },
+    {
+      "k": "q"
+    },
+    {
+      "k": "i"
+    },
+    {
+      "k": "f"
+    },
+    {
+      "k": "q"
+    },
+    {
+      "k": "f"
+    },
+    {
+      "k": "q"
+    },
+    {
+      "k": "f"
+    },
+    {
+      "k": "q"
+    },
+    {
+      "k": "f"
+    },
+    {
+      "k": "q"
+    },
+    {
+      "k": "f"
+    },
+    {
+      "k": "q"
+    },
+    {
+      "pointer": "94-90-boss"
+    },
+    {
+      "k": "f"
+    },
+    {
+      "k": "q"
+    },
+    {
+      "k": "f"
+    },
+    {
+      "k": "x"
+    },
+    {
+      "k": "q"
+    },
+    {
+      "k": "i"
+    },
+    {
+      "k": "f"
+    },
+    {
+      "k": "i"
+    },
+    {
+      "k": "f"
+    },
+    {
+      "k": "f"
+    },
+    {
+      "k": "f"
+    },
+    {
+      "k": "f"
+    },
+    {
+      "k": "f"
+    },
+    {
+      "k": "f"
+    },
+    {
+      "pointer": "94-90-boss"
+    },
+    {
+      "k": "f"
+    },
+    {
+      "k": "q"
+    },
+    {
+      "k": "f"
+    },
+    {
+      "k": "q"
+    },
+    {
+      "k": "f"
+    },
+    {
+      "k": "q"
+    },
+    {
+      "k": "f"
+    },
+    {
+      "k": "q"
+    },
+    {
+      "k": "f"
+    },
+    {
+      "k": "f"
+    },
+    {
+      "k": "f"
+    },
+    {
+      "k": "f"
+    },
+    {
+      "k": "f"
+    },
+    {
+      "k": "f"
+    },
+    {
+      "pointer": "94-90-boss"
+    },
+    {
+      "k": "f"
+    },
+    {
+      "k": "f"
+    },
+    {
+      "k": "f"
+    },
+    {
+      "k": "f"
+    },
+    {
+      "k": "f"
+    },
+    {
+      "k": "f"
+    },
+    {
+      "k": "f"
+    },
+    {
+      "k": "i"
+    },
+    {
+      "k": "f"
+    },
+    {
+      "k": "f"
+    },
+    {
+      "k": "f"
+    },
+    {
+      "k": "i"
+    },
+    {
+      "pointer": "94-90-boss"
+    },
+    {
+      "k": "f"
+    },
+    {
+      "k": "q"
+    },
+    {
+      "k": "f"
+    },
+    {
+      "k": "q"
+    },
+    {
+      "k": "f"
+    },
+    {
+      "k": "q"
+    },
+    {
+      "k": "f"
+    },
+    {
+      "k": "q"
+    },
+    {
+      "k": "f"
+    },
+    {
+      "k": "q"
+    },
+    {
+      "k": "f"
+    },
+    {
+      "k": "q"
+    },
+    {
+      "k": "f"
+    },
+    {
+      "k": "q"
+    },
+    {
+      "k": "f"
+    },
+    {
+      "k": "q"
+    },
+    {
+      "k": "f"
+    },
+    {
+      "k": "q"
+    },
+    {
+      "k": "f"
+    },
+    {
+      "k": "q"
+    },
+    {
+      "pointer": "94-90-boss"
+    },
+    {
+      "k": "f"
+    },
+    {
+      "k": "q"
+    },
+    {
+      "k": "i"
+    },
+    {
+      "k": "f"
+    },
+    {
+      "k": "q"
+    },
+    {
+      "k": "f"
+    },
+    {
+      "k": "x"
+    },
+    {
+      "k": "q"
+    },
+    {
+      "k": "f"
+    },
+    {
+      "k": "f"
+    },
+    {
+      "k": "f"
+    },
+    {
+      "k": "f"
+    },
+    {
+      "k": "i"
+    },
+    {
+      "k": "f"
+    },
+    {
+      "k": "f"
+    },
+    {
+      "k": "f"
+    },
+    {
+      "pointer": "94-90-boss"
+    },
+    {
+      "k": "f"
+    },
+    {
+      "k": "i"
+    },
+    {
+      "k": "f"
+    },
+    {
+      "k": "q"
+    },
+    {
+      "k": "f"
+    },
+    {
+      "k": "q"
+    },
+    {
+      "k": "f"
+    },
+    {
+      "k": "q"
+    },
+    {
+      "k": "f"
+    },
+    {
+      "k": "q"
+    },
+    {
+      "k": "f"
+    },
+    {
+      "k": "q"
+    },
+    {
+      "k": "f"
+    },
+    {
+      "k": "q"
+    },
+    {
+      "k": "f"
+    },
+    {
+      "k": "q"
+    },
+    {
+      "k": "f"
+    },
+    {
+      "k": "q"
+    },
+    {
+      "pointer": "94-90-boss"
+    },
+    {
+      "k": "f"
+    },
+    {
+      "k": "q"
+    },
+    {
+      "k": "f"
+    },
+    {
+      "k": "q"
+    },
+    {
+      "k": "f"
+    },
+    {
+      "k": "q"
+    },
+    {
+      "k": "f"
+    },
+    {
+      "k": "q"
+    },
+    {
+      "k": "f"
+    },
+    {
+      "k": "x"
+    },
+    {
+      "k": "q"
+    },
+    {
+      "k": "f"
+    },
+    {
+      "k": "i"
+    },
+    {
+      "k": "f"
+    },
+    {
+      "k": "f"
+    },
+    {
+      "k": "f"
+    },
+    {
+      "k": "f"
+    },
+    {
+      "pointer": "94-90-boss"
+    },
+    {
+      "k": "f"
+    },
+    {
+      "k": "f"
+    },
+    {
+      "k": "f"
+    },
+    {
+      "k": "q"
+    },
+    {
+      "k": "f"
+    },
+    {
+      "k": "q"
+    },
+    {
+      "k": "f"
+    },
+    {
+      "k": "q"
+    },
+    {
+      "k": "f"
+    },
+    {
+      "k": "q"
+    },
+    {
+      "k": "f"
+    },
+    {
+      "k": "q"
+    },
+    {
+      "k": "f"
+    },
+    {
+      "k": "q"
+    },
+    {
+      "k": "f"
+    },
+    {
+      "k": "q"
+    },
+    {
+      "k": "f"
+    },
+    {
+      "k": "q"
+    },
+    {
+      "pointer": "94-90-boss"
+    },
+    {
+      "k": "f"
+    },
+    {
+      "k": "q"
+    },
+    {
+      "k": "f"
+    },
+    {
+      "k": "q"
+    },
+    {
+      "k": "f"
+    },
+    {
+      "k": "q"
+    },
+    {
+      "k": "f"
+    },
+    {
+      "k": "q"
+    },
+    {
+      "k": "f"
+    },
+    {
+      "k": "x"
+    },
+    {
+      "k": "q"
+    },
+    {
+      "k": "f"
+    },
+    {
+      "k": "f"
+    },
+    {
+      "k": "f"
+    },
+    {
+      "k": "f"
+    },
+    {
+      "k": "f"
+    },
+    {
+      "k": "i"
+    },
+    {
+      "pointer": "94-90-boss"
+    },
+    {
+      "k": "f"
+    },
+    {
+      "k": "f"
+    },
+    {
+      "k": "f"
+    },
+    {
+      "k": "q"
+    },
+    {
+      "k": "f"
+    },
+    {
+      "k": "q"
+    },
+    {
+      "k": "f"
+    },
+    {
+      "k": "q"
+    },
+    {
+      "k": "f"
+    },
+    {
+      "k": "q"
+    },
+    {
+      "k": "f"
+    },
+    {
+      "k": "q"
+    },
+    {
+      "k": "f"
+    },
+    {
+      "k": "q"
+    },
+    {
+      "k": "f"
+    },
+    {
+      "k": "q"
+    },
+    {
+      "k": "f"
+    },
+    {
+      "k": "q"
+    },
+    {
+      "pointer": "94-90-boss"
+    },
+    {
+      "k": "f"
+    },
+    {
+      "k": "q"
+    },
+    {
+      "k": "f"
+    },
+    {
+      "k": "q"
+    },
+    {
+      "k": "f"
+    },
+    {
+      "k": "q"
+    },
+    {
+      "k": "i"
+    },
+    {
+      "k": "f"
+    },
+    {
+      "k": "q"
+    },
+    {
+      "k": "f"
+    },
+    {
+      "k": "x"
+    },
+    {
+      "k": "q"
+    },
+    {
+      "k": "f"
+    },
+    {
+      "k": "i"
+    },
+    {
+      "k": "f"
+    },
+    {
+      "k": "f"
+    },
+    {
+      "k": "f"
+    },
+    {
+      "pointer": "94-90-boss"
+    },
+    {
+      "k": "f"
+    },
+    {
+      "k": "f"
+    },
+    {
+      "k": "f"
+    },
+    {
+      "k": "f"
+    },
+    {
+      "k": "f"
+    },
+    {
+      "k": "q"
+    },
+    {
+      "k": "f"
+    },
+    {
+      "k": "q"
+    },
+    {
+      "k": "f"
+    },
+    {
+      "k": "q"
+    },
+    {
+      "k": "f"
+    },
+    {
+      "k": "q"
+    },
+    {
+      "k": "f"
+    },
+    {
+      "k": "q"
+    },
+    {
+      "k": "f"
+    },
+    {
+      "k": "q"
+    },
+    {
+      "pointer": "94-90-boss"
+    },
+    {
+      "k": "f"
+    },
+    {
+      "k": "q"
+    },
+    {
+      "k": "f"
+    },
+    {
+      "k": "q"
+    },
+    {
+      "k": "i"
+    },
+    {
+      "k": "f"
+    },
+    {
+      "k": "q"
+    },
+    {
+      "k": "f"
+    },
+    {
+      "k": "q"
+    },
+    {
+      "k": "f"
+    },
+    {
+      "k": "q"
+    },
+    {
+      "k": "f"
+    },
+    {
+      "k": "q"
+    },
+    {
+      "k": "f"
+    },
+    {
+      "k": "x"
+    },
+    {
+      "k": "q"
+    },
+    {
+      "k": "f"
+    },
+    {
+      "k": "f"
+    },
+    {
+      "k": "f"
+    },
+    {
+      "k": "i"
+    },
+    {
+      "pointer": "94-90-boss"
+    },
+    {
+      "k": "f"
+    },
+    {
+      "k": "f"
+    },
+    {
+      "k": "f"
+    },
+    {
+      "k": "f"
+    },
+    {
+      "k": "f"
+    },
+    {
+      "k": "f"
+    },
+    {
+      "k": "q"
+    },
+    {
+      "k": "f"
+    },
+    {
+      "k": "q"
+    },
+    {
+      "k": "f"
+    },
+    {
+      "k": "q"
+    },
+    {
+      "k": "f"
+    },
+    {
+      "k": "q"
+    },
+    {
+      "k": "f"
+    },
+    {
+      "k": "q"
+    },
+    {
+      "k": "f"
+    },
+    {
+      "k": "q"
+    },
+    {
+      "pointer": "94-90-boss"
+    },
+    {
+      "k": "f"
+    },
+    {
+      "k": "q"
+    },
+    {
+      "k": "f"
+    },
+    {
+      "k": "q"
+    },
+    {
+      "k": "f"
+    },
+    {
+      "k": "q"
+    },
+    {
+      "k": "i"
+    },
+    {
+      "k": "f"
+    },
+    {
+      "k": "q"
+    },
+    {
+      "k": "f"
+    },
+    {
+      "k": "q"
+    },
+    {
+      "k": "f"
+    },
+    {
+      "k": "q"
+    },
+    {
+      "k": "f"
+    },
+    {
+      "k": "q"
+    },
+    {
+      "k": "i"
+    },
+    {
+      "k": "f"
+    },
+    {
+      "k": "x"
+    },
+    {
+      "k": "q"
+    },
+    {
+      "k": "f"
+    },
+    {
+      "k": "f"
+    },
+    {
+      "pointer": "94-90-boss"
+    },
+    {
+      "k": "f"
+    },
+    {
+      "k": "f"
+    },
+    {
+      "k": "f"
+    },
+    {
+      "k": "f"
+    },
+    {
+      "k": "f"
+    },
+    {
+      "k": "f"
+    },
+    {
+      "k": "q"
+    },
+    {
+      "k": "f"
+    },
+    {
+      "k": "q"
+    },
+    {
+      "k": "f"
+    },
+    {
+      "k": "q"
+    },
+    {
+      "k": "i"
+    },
+    {
+      "k": "f"
+    },
+    {
+      "k": "q"
+    },
+    {
+      "k": "f"
+    },
+    {
+      "k": "q"
+    },
+    {
+      "pointer": "94-90-boss"
+    },
+    {
+      "k": "f"
+    },
+    {
+      "k": "q"
+    },
+    {
+      "k": "f"
+    },
+    {
+      "k": "q"
+    },
+    {
+      "k": "f"
+    },
+    {
+      "k": "q"
+    },
+    {
+      "k": "f"
+    },
+    {
+      "k": "q"
+    },
+    {
+      "k": "i"
+    },
+    {
+      "k": "f"
+    },
+    {
+      "k": "q"
+    },
+    {
+      "k": "f"
+    },
+    {
+      "k": "q"
+    },
+    {
+      "k": "f"
+    },
+    {
+      "k": "q"
+    },
+    {
+      "k": "f"
+    },
+    {
+      "k": "x"
+    },
+    {
+      "k": "q"
+    },
+    {
+      "k": "f"
+    },
+    {
+      "k": "f"
+    },
+    {
+      "pointer": "94-90-boss"
+    },
+    {
+      "k": "f"
+    },
+    {
+      "k": "f"
+    },
+    {
+      "k": "f"
+    },
+    {
+      "k": "f"
+    },
+    {
+      "k": "f"
+    },
+    {
+      "k": "f"
+    },
+    {
+      "k": "f"
+    },
+    {
+      "k": "q"
+    },
+    {
+      "k": "f"
+    },
+    {
+      "k": "q"
+    },
+    {
+      "k": "f"
+    },
+    {
+      "k": "q"
+    },
+    {
+      "k": "f"
+    },
+    {
+      "k": "q"
+    },
+    {
+      "pointer": "94-90-boss"
+    },
+    {
+      "k": "f"
+    },
+    {
+      "k": "q"
+    },
+    {
+      "k": "f"
+    },
+    {
+      "k": "f"
+    },
+    {
+      "k": "f"
+    },
+    {
+      "k": "f"
+    },
+    {
+      "k": "f"
+    },
+    {
+      "k": "f"
+    },
+    {
+      "k": "f"
+    },
+    {
+      "k": "f"
+    },
+    {
+      "k": "f"
+    },
+    {
+      "k": "f"
+    },
+    {
+      "pointer": "94-90-boss"
+    },
+    {
+      "k": "f"
+    },
+    {
+      "k": "f"
+    },
+    {
+      "k": "f"
+    },
+    {
+      "k": "f"
+    },
+    {
+      "k": "f"
+    },
+    {
+      "k": "f"
+    },
+    {
+      "k": "f"
+    },
+    {
+      "k": "q"
+    },
+    {
+      "k": "f"
+    },
+    {
+      "k": "q"
+    },
+    {
+      "k": "f"
+    },
+    {
+      "k": "q"
+    }
+  ],
+  "errors": [],
+  "initial": {
+    "clock": 54942.02810002874,
+    "scene": "cave",
+    "run": 94,
+    "floor": 90,
+    "level": 64,
+    "weapon": "weapon_staff_meteoric",
+    "hp": 100,
+    "vigor": 100,
+    "mana": 140,
+    "pos": [
+      0.5,
+      0.6
+    ],
+    "gold": 35947,
+    "xp": 0,
+    "potions": 24,
+    "dead": false,
+    "phase": 1,
+    "id": "94-90-boss",
+    "foe": 743,
+    "max": 743,
+    "prepared": null,
+    "uses": 0,
+    "distance": 366.3406065398702,
+    "sight": true,
+    "near": false,
+    "blind": false,
+    "eye": false,
+    "panel": ""
+  },
+  "end": {
+    "clock": 54978.03220002871,
+    "scene": "cave",
+    "run": 94,
+    "floor": 90,
+    "level": 64,
+    "weapon": null,
+    "hp": 0,
+    "vigor": 4.918400000095352,
+    "mana": 117,
+    "pos": [
+      0.38315732116605505,
+      0.19973598174908247
+    ],
+    "gold": 0,
+    "xp": 0,
+    "potions": 0,
+    "dead": true,
+    "phase": 2,
+    "id": "94-90-boss",
+    "foe": 389,
+    "max": 743,
+    "prepared": {
+      "id": "heraldLance",
+      "form": 2,
+      "element": "arcane",
+      "at": 54978.23130002862,
+      "duration": 0.8,
+      "x": 0.3888888888888889,
+      "y": 0.21713378228081603,
+      "gatePhase": 2
+    },
+    "uses": 9,
+    "distance": 47.246817178967156,
+    "sight": true,
+    "near": true,
+    "blind": true,
+    "eye": false,
+    "panel": "corpse"
+  },
+  "events": [
+    {
+      "kind": "windup",
+      "art": "heraldLance",
+      "actor": "94-90-boss",
+      "target": "player",
+      "time": 54942.92410002875,
+      "phase": 1,
+      "hp": 100,
+      "boss": 743
+    },
+    {
+      "kind": "release",
+      "art": "heraldLance",
+      "actor": "94-90-boss",
+      "target": "heraldLance",
+      "time": 54943.82460002875,
+      "phase": 1,
+      "hp": 100,
+      "boss": 743
+    },
+    {
+      "kind": "light",
+      "art": "weapon_staff_meteoric",
+      "actor": "player",
+      "target": "94-90-boss",
+      "time": 54946.0728000288,
+      "phase": 1,
+      "hp": 74,
+      "boss": 685
+    },
+    {
+      "kind": "impact",
+      "art": "weapon_staff_meteoric",
+      "actor": "player",
+      "target": "94-90-boss",
+      "time": 54946.0728000288,
+      "amount": 58,
+      "phase": 1,
+      "hp": 74,
+      "boss": 685
+    },
+    {
+      "kind": "windup",
+      "art": "action_void_herald_special",
+      "actor": "94-90-boss",
+      "target": "player",
+      "time": 54946.0728000288,
+      "phase": 1,
+      "hp": 74,
+      "boss": 685
+    },
+    {
+      "kind": "light",
+      "art": "weapon_staff_meteoric",
+      "actor": "player",
+      "target": "94-90-boss",
+      "time": 54946.52400002861,
+      "phase": 1,
+      "hp": 90,
+      "boss": 597
+    },
+    {
+      "kind": "impact",
+      "art": "weapon_staff_meteoric",
+      "actor": "player",
+      "target": "94-90-boss",
+      "time": 54946.52400002861,
+      "amount": 88,
+      "phase": 1,
+      "hp": 90,
+      "boss": 597
+    },
+    {
+      "kind": "light",
+      "art": "weapon_staff_meteoric",
+      "actor": "player",
+      "target": "94-90-boss",
+      "time": 54946.97600002861,
+      "phase": 1,
+      "hp": 76,
+      "boss": 539
+    },
+    {
+      "kind": "impact",
+      "art": "weapon_staff_meteoric",
+      "actor": "player",
+      "target": "94-90-boss",
+      "time": 54946.97600002861,
+      "amount": 58,
+      "phase": 1,
+      "hp": 76,
+      "boss": 539
+    },
+    {
+      "kind": "release",
+      "art": "action_void_herald_special",
+      "actor": "94-90-boss",
+      "target": "action_void_herald_special",
+      "time": 54946.97600002861,
+      "phase": 1,
+      "hp": 76,
+      "boss": 539
+    },
+    {
+      "kind": "windup",
+      "art": "heraldLance",
+      "actor": "94-90-boss",
+      "target": "player",
+      "time": 54953.12280002879,
+      "phase": 1,
+      "hp": 69,
+      "boss": 539
+    },
+    {
+      "kind": "release",
+      "art": "heraldLance",
+      "actor": "94-90-boss",
+      "target": "heraldLance",
+      "time": 54954.02160002875,
+      "phase": 1,
+      "hp": 63,
+      "boss": 539
+    },
+    {
+      "kind": "impact",
+      "art": "heraldLance",
+      "actor": "94-90-boss",
+      "target": "player",
+      "time": 54954.3235000286,
+      "amount": 33,
+      "phase": 1,
+      "hp": 29,
+      "boss": 539
+    },
+    {
+      "kind": "light",
+      "art": "weapon_staff_meteoric",
+      "actor": "player",
+      "target": "94-90-boss",
+      "time": 54955.823100028756,
+      "phase": 2,
+      "hp": 65,
+      "boss": 481
+    },
+    {
+      "kind": "impact",
+      "art": "weapon_staff_meteoric",
+      "actor": "player",
+      "target": "94-90-boss",
+      "time": 54955.823100028756,
+      "amount": 58,
+      "phase": 2,
+      "hp": 65,
+      "boss": 481
+    },
+    {
+      "kind": "windup",
+      "art": "phase",
+      "actor": "94-90-boss",
+      "target": "94-90-boss",
+      "time": 54955.823100028756,
+      "phase": 2,
+      "hp": 65,
+      "boss": 481
+    },
+    {
+      "kind": "windup",
+      "art": "heraldInversion",
+      "actor": "94-90-boss",
+      "target": "player",
+      "time": 54956.128500028615,
+      "phase": 2,
+      "hp": 64,
+      "boss": 481
+    },
+    {
+      "kind": "release",
+      "art": "heraldInversion",
+      "actor": "94-90-boss",
+      "target": "heraldInversion",
+      "time": 54957.17270002866,
+      "phase": 2,
+      "hp": 53,
+      "boss": 481
+    },
+    {
+      "kind": "windup",
+      "art": "heraldInversion",
+      "actor": "94-90-boss",
+      "target": "player",
+      "time": 54959.86600002861,
+      "phase": 2,
+      "hp": 83,
+      "boss": 481
+    },
+    {
+      "kind": "release",
+      "art": "heraldInversion",
+      "actor": "94-90-boss",
+      "target": "heraldInversion",
+      "time": 54960.94200002862,
+      "phase": 2,
+      "hp": 79,
+      "boss": 481
+    },
+    {
+      "kind": "windup",
+      "art": "heraldLance",
+      "actor": "94-90-boss",
+      "target": "player",
+      "time": 54963.624300028816,
+      "phase": 2,
+      "hp": 77,
+      "boss": 481
+    },
+    {
+      "kind": "release",
+      "art": "heraldLance",
+      "actor": "94-90-boss",
+      "target": "heraldLance",
+      "time": 54964.523900028726,
+      "phase": 2,
+      "hp": 64,
+      "boss": 481
+    },
+    {
+      "kind": "magic",
+      "art": "spell_ice_nova",
+      "actor": "player",
+      "target": "94-90-boss",
+      "time": 54965.121600028775,
+      "phase": 2,
+      "hp": 88,
+      "boss": 481
+    },
+    {
+      "kind": "impact",
+      "art": "spell_ice_nova",
+      "actor": "player",
+      "target": "94-90-boss",
+      "time": 54965.424900028724,
+      "amount": 17,
+      "phase": 2,
+      "hp": 88,
+      "boss": 464
+    },
+    {
+      "kind": "windup",
+      "art": "heraldInversion",
+      "actor": "94-90-boss",
+      "target": "player",
+      "time": 54966.77230002882,
+      "phase": 2,
+      "hp": 58,
+      "boss": 464
+    },
+    {
+      "kind": "release",
+      "art": "heraldInversion",
+      "actor": "94-90-boss",
+      "target": "heraldInversion",
+      "time": 54967.82150002864,
+      "phase": 2,
+      "hp": 73,
+      "boss": 464
+    },
+    {
+      "kind": "magic",
+      "art": "spell_ice_nova",
+      "actor": "player",
+      "target": "94-90-boss",
+      "time": 54968.27220002868,
+      "phase": 2,
+      "hp": 73,
+      "boss": 464
+    },
+    {
+      "kind": "windup",
+      "art": "heraldLance",
+      "actor": "94-90-boss",
+      "target": "player",
+      "time": 54970.52270002868,
+      "phase": 2,
+      "hp": 81,
+      "boss": 464
+    },
+    {
+      "kind": "release",
+      "art": "heraldLance",
+      "actor": "94-90-boss",
+      "target": "heraldLance",
+      "time": 54971.42280002883,
+      "phase": 2,
+      "hp": 94,
+      "boss": 464
+    },
+    {
+      "kind": "impact",
+      "art": "heraldLance",
+      "actor": "94-90-boss",
+      "target": "player",
+      "time": 54971.73790002873,
+      "amount": 36,
+      "phase": 2,
+      "hp": 45,
+      "boss": 464
+    },
+    {
+      "kind": "windup",
+      "art": "heraldInversion",
+      "actor": "94-90-boss",
+      "target": "player",
+      "time": 54973.683600028555,
+      "phase": 2,
+      "hp": 40,
+      "boss": 464
+    },
+    {
+      "kind": "release",
+      "art": "heraldInversion",
+      "actor": "94-90-boss",
+      "target": "heraldInversion",
+      "time": 54974.733100028556,
+      "phase": 2,
+      "hp": 64,
+      "boss": 464
+    },
+    {
+      "kind": "light",
+      "art": "weapon_staff_meteoric",
+      "actor": "player",
+      "target": "94-90-boss",
+      "time": 54975.7852000287,
+      "phase": 2,
+      "hp": 31,
+      "boss": 406
+    },
+    {
+      "kind": "impact",
+      "art": "weapon_staff_meteoric",
+      "actor": "player",
+      "target": "94-90-boss",
+      "time": 54975.7852000287,
+      "amount": 58,
+      "phase": 2,
+      "hp": 31,
+      "boss": 406
+    },
+    {
+      "kind": "magic",
+      "art": "spell_ice_nova",
+      "actor": "player",
+      "target": "94-90-boss",
+      "time": 54977.43130002862,
+      "phase": 2,
+      "hp": 6,
+      "boss": 406
+    },
+    {
+      "kind": "windup",
+      "art": "heraldLance",
+      "actor": "94-90-boss",
+      "target": "player",
+      "time": 54977.43130002862,
+      "phase": 2,
+      "hp": 6,
+      "boss": 406
+    },
+    {
+      "kind": "impact",
+      "art": "spell_ice_nova",
+      "actor": "player",
+      "target": "94-90-boss",
+      "time": 54977.73290002876,
+      "amount": 17,
+      "phase": 2,
+      "hp": 6,
+      "boss": 389
+    }
+  ],
+  "steps": [
+    {
+      "clock": 54942.1730000286,
+      "scene": "cave",
+      "run": 94,
+      "floor": 90,
+      "level": 64,
+      "weapon": "weapon_staff_meteoric",
+      "hp": 100,
+      "vigor": 100,
+      "mana": 140,
+      "pos": [
+        0.5,
+        0.5970458984375
+      ],
+      "gold": 35947,
+      "xp": 0,
+      "potions": 24,
+      "dead": false,
+      "phase": 1,
+      "id": "94-90-boss",
+      "foe": 743,
+      "max": 743,
+      "prepared": null,
+      "uses": 0,
+      "distance": 349.3476505891296,
+      "sight": true,
+      "near": false,
+      "blind": false,
+      "eye": false,
+      "panel": ""
+    },
+    {
+      "clock": 54942.92410002875,
+      "scene": "cave",
+      "run": 94,
+      "floor": 90,
+      "level": 64,
+      "weapon": "weapon_staff_meteoric",
+      "hp": 100,
+      "vigor": 100,
+      "mana": 140,
+      "pos": [
+        0.5,
+        0.5516206922743054
+      ],
+      "gold": 35947,
+      "xp": 0,
+      "potions": 24,
+      "dead": false,
+      "phase": 1,
+      "id": "94-90-boss",
+      "foe": 743,
+      "max": 743,
+      "prepared": {
+        "id": "heraldLance",
+        "form": 2,
+        "element": "arcane",
+        "at": 54943.724100028754,
+        "duration": 0.8,
+        "x": 0.5,
+        "y": 0.5516206922743054,
+        "gatePhase": 1
+      },
+      "uses": 0,
+      "distance": 216.05649887421166,
+      "sight": true,
+      "near": false,
+      "blind": false,
+      "eye": false,
+      "panel": ""
+    },
+    {
+      "clock": 54943.82460002875,
+      "scene": "cave",
+      "run": 94,
+      "floor": 90,
+      "level": 64,
+      "weapon": "weapon_staff_meteoric",
+      "hp": 100,
+      "vigor": 91.50320000028611,
+      "mana": 115,
+      "pos": [
+        0.5,
+        0.5133494699435763
+      ],
+      "gold": 35947,
+      "xp": 0,
+      "potions": 24,
+      "dead": false,
+      "phase": 1,
+      "id": "94-90-boss",
+      "foe": 743,
+      "max": 743,
+      "prepared": null,
+      "uses": 1,
+      "distance": 148.87011546633758,
+      "sight": true,
+      "near": true,
+      "blind": false,
+      "eye": false,
+      "panel": ""
+    },
+    {
+      "clock": 54945.02600002861,
+      "scene": "cave",
+      "run": 94,
+      "floor": 90,
+      "level": 64,
+      "weapon": "weapon_staff_meteoric",
+      "hp": 92,
+      "vigor": 83.90599999999999,
+      "mana": 119,
+      "pos": [
+        0.4898132845710028,
+        0.48471992685650417
+      ],
+      "gold": 35947,
+      "xp": 0,
+      "potions": 24,
+      "dead": false,
+      "phase": 1,
+      "id": "94-90-boss",
+      "foe": 743,
+      "max": 743,
+      "prepared": null,
+      "uses": 1,
+      "distance": 72.735752770889,
+      "sight": true,
+      "near": true,
+      "blind": false,
+      "eye": false,
+      "panel": ""
+    },
+    {
+      "clock": 54945.17450002861,
+      "scene": "cave",
+      "run": 94,
+      "floor": 90,
+      "level": 64,
+      "weapon": "weapon_staff_meteoric",
+      "hp": 91,
+      "vigor": 79.20299999999999,
+      "mana": 119,
+      "pos": [
+        0.4870981775227475,
+        0.48064726628412113
+      ],
+      "gold": 35947,
+      "xp": 130,
+      "potions": 24,
+      "dead": false,
+      "phase": 1,
+      "id": "94-90-boss",
+      "foe": 743,
+      "max": 743,
+      "prepared": null,
+      "uses": 1,
+      "distance": 60.944282357525196,
+      "sight": true,
+      "near": true,
+      "blind": false,
+      "eye": false,
+      "panel": ""
+    },
+    {
+      "clock": 54945.32360002875,
+      "scene": "cave",
+      "run": 94,
+      "floor": 90,
+      "level": 64,
+      "weapon": "weapon_staff_meteoric",
+      "hp": 83,
+      "vigor": 79.50120000028609,
+      "mana": 119,
+      "pos": [
+        0.4848019575853888,
+        0.4772029363780831
+      ],
+      "gold": 35947,
+      "xp": 130,
+      "potions": 24,
+      "dead": false,
+      "phase": 1,
+      "id": "94-90-boss",
+      "foe": 743,
+      "max": 743,
+      "prepared": null,
+      "uses": 1,
+      "distance": 50.97352385745962,
+      "sight": true,
+      "near": true,
+      "blind": false,
+      "eye": false,
+      "panel": ""
+    },
+    {
+      "clock": 54945.7719000287,
+      "scene": "cave",
+      "run": 94,
+      "floor": 90,
+      "level": 64,
+      "weapon": "weapon_staff_meteoric",
+      "hp": 75,
+      "vigor": 75.39780000019071,
+      "mana": 119,
+      "pos": [
+        0.4822233230666143,
+        0.4733349845999215
+      ],
+      "gold": 35947,
+      "xp": 130,
+      "potions": 24,
+      "dead": false,
+      "phase": 1,
+      "id": "94-90-boss",
+      "foe": 743,
+      "max": 743,
+      "prepared": null,
+      "uses": 1,
+      "distance": 39.77949141544831,
+      "sight": true,
+      "near": true,
+      "blind": false,
+      "eye": false,
+      "panel": ""
+    },
+    {
+      "clock": 54946.0728000288,
+      "scene": "cave",
+      "run": 94,
+      "floor": 90,
+      "level": 64,
+      "weapon": "weapon_staff_meteoric",
+      "hp": 74,
+      "vigor": 70.99960000038145,
+      "mana": 122,
+      "pos": [
+        0.4808279610815131,
+        0.4712419416222696
+      ],
+      "gold": 35947,
+      "xp": 130,
+      "potions": 24,
+      "dead": false,
+      "phase": 1,
+      "id": "94-90-boss",
+      "foe": 685,
+      "max": 743,
+      "prepared": {
+        "id": "action_void_herald_special",
+        "form": 10,
+        "element": "arcane",
+        "at": 54946.8728000288,
+        "duration": 0.8,
+        "x": 0.4808279610815131,
+        "y": 0.4712419416222696,
+        "gatePhase": 1
+      },
+      "uses": 1,
+      "distance": 33.724551430855044,
+      "sight": true,
+      "near": true,
+      "blind": false,
+      "eye": false,
+      "panel": ""
+    },
+    {
+      "clock": 54946.224500028606,
+      "scene": "cave",
+      "run": 94,
+      "floor": 90,
+      "level": 64,
+      "weapon": "weapon_staff_meteoric",
+      "hp": 63,
+      "vigor": 71.30299999999998,
+      "mana": 122,
+      "pos": [
+        0.4808279610815131,
+        0.4712419416222696
+      ],
+      "gold": 35947,
+      "xp": 130,
+      "potions": 24,
+      "dead": false,
+      "phase": 1,
+      "id": "94-90-boss",
+      "foe": 685,
+      "max": 743,
+      "prepared": {
+        "id": "action_void_herald_special",
+        "form": 10,
+        "element": "arcane",
+        "at": 54946.8728000288,
+        "duration": 0.8,
+        "x": 0.4808279610815131,
+        "y": 0.4712419416222696,
+        "gatePhase": 1
+      },
+      "uses": 1,
+      "distance": 33.724551430855044,
+      "sight": true,
+      "near": true,
+      "blind": false,
+      "eye": false,
+      "panel": ""
+    },
+    {
+      "clock": 54946.37820002865,
+      "scene": "cave",
+      "run": 94,
+      "floor": 90,
+      "level": 64,
+      "weapon": "weapon_staff_meteoric",
+      "hp": 55,
+      "vigor": 71.61040000009535,
+      "mana": 122,
+      "pos": [
+        0.4808279610815131,
+        0.4712419416222696
+      ],
+      "gold": 35947,
+      "xp": 130,
+      "potions": 24,
+      "dead": false,
+      "phase": 1,
+      "id": "94-90-boss",
+      "foe": 685,
+      "max": 743,
+      "prepared": {
+        "id": "action_void_herald_special",
+        "form": 10,
+        "element": "arcane",
+        "at": 54946.8728000288,
+        "duration": 0.8,
+        "x": 0.4808279610815131,
+        "y": 0.4712419416222696,
+        "gatePhase": 1
+      },
+      "uses": 1,
+      "distance": 33.724551430855044,
+      "sight": true,
+      "near": true,
+      "blind": false,
+      "eye": false,
+      "panel": ""
+    },
+    {
+      "clock": 54946.52400002861,
+      "scene": "cave",
+      "run": 94,
+      "floor": 90,
+      "level": 64,
+      "weapon": "weapon_staff_meteoric",
+      "hp": 90,
+      "vigor": 66.90199999999999,
+      "mana": 122,
+      "pos": [
+        0.4808279610815131,
+        0.4712419416222696
+      ],
+      "gold": 35947,
+      "xp": 130,
+      "potions": 23,
+      "dead": false,
+      "phase": 1,
+      "id": "94-90-boss",
+      "foe": 597,
+      "max": 743,
+      "prepared": {
+        "id": "action_void_herald_special",
+        "form": 10,
+        "element": "arcane",
+        "at": 54946.8728000288,
+        "duration": 0.8,
+        "x": 0.4808279610815131,
+        "y": 0.4712419416222696,
+        "gatePhase": 1
+      },
+      "uses": 1,
+      "distance": 33.724551430855044,
+      "sight": true,
+      "near": true,
+      "blind": false,
+      "eye": false,
+      "panel": ""
+    },
+    {
+      "clock": 54946.67520002866,
+      "scene": "cave",
+      "run": 94,
+      "floor": 90,
+      "level": 64,
+      "weapon": "weapon_staff_meteoric",
+      "hp": 76,
+      "vigor": 67.20440000009535,
+      "mana": 122,
+      "pos": [
+        0.4808279610815131,
+        0.4712419416222696
+      ],
+      "gold": 35947,
+      "xp": 130,
+      "potions": 23,
+      "dead": false,
+      "phase": 1,
+      "id": "94-90-boss",
+      "foe": 597,
+      "max": 743,
+      "prepared": {
+        "id": "action_void_herald_special",
+        "form": 10,
+        "element": "arcane",
+        "at": 54946.8728000288,
+        "duration": 0.8,
+        "x": 0.4808279610815131,
+        "y": 0.4712419416222696,
+        "gatePhase": 1
+      },
+      "uses": 1,
+      "distance": 33.724551430855044,
+      "sight": true,
+      "near": true,
+      "blind": false,
+      "eye": false,
+      "panel": ""
+    },
+    {
+      "clock": 54946.97600002861,
+      "scene": "cave",
+      "run": 94,
+      "floor": 90,
+      "level": 64,
+      "weapon": "weapon_staff_meteoric",
+      "hp": 76,
+      "vigor": 62.80599999999998,
+      "mana": 122,
+      "pos": [
+        0.4808279610815131,
+        0.4712419416222696
+      ],
+      "gold": 35947,
+      "xp": 130,
+      "potions": 23,
+      "dead": false,
+      "phase": 1,
+      "id": "94-90-boss",
+      "foe": 539,
+      "max": 743,
+      "prepared": null,
+      "uses": 2,
+      "distance": 33.724551430855044,
+      "sight": true,
+      "near": true,
+      "blind": false,
+      "eye": false,
+      "panel": ""
+    },
+    {
+      "clock": 54947.12300002861,
+      "scene": "cave",
+      "run": 94,
+      "floor": 90,
+      "level": 64,
+      "weapon": "weapon_staff_meteoric",
+      "hp": 72,
+      "vigor": 63.09999999999998,
+      "mana": 124,
+      "pos": [
+        0.4808279610815131,
+        0.4712419416222696
+      ],
+      "gold": 35947,
+      "xp": 130,
+      "potions": 23,
+      "dead": false,
+      "phase": 1,
+      "id": "94-90-boss",
+      "foe": 539,
+      "max": 743,
+      "prepared": null,
+      "uses": 2,
+      "distance": 45.1247895108551,
+      "sight": true,
+      "near": true,
+      "blind": false,
+      "eye": false,
+      "panel": ""
+    },
+    {
+      "clock": 54947.57450002861,
+      "scene": "cave",
+      "run": 94,
+      "floor": 90,
+      "level": 64,
+      "weapon": "weapon_staff_meteoric",
+      "hp": 41,
+      "vigor": 59.00299999999998,
+      "mana": 124,
+      "pos": [
+        0.4808279610815131,
+        0.4712419416222696
+      ],
+      "gold": 35947,
+      "xp": 130,
+      "potions": 23,
+      "dead": false,
+      "phase": 1,
+      "id": "94-90-boss",
+      "foe": 539,
+      "max": 743,
+      "prepared": null,
+      "uses": 2,
+      "distance": 80.13980647085505,
+      "sight": true,
+      "near": true,
+      "blind": false,
+      "eye": false,
+      "panel": ""
+    },
+    {
+      "clock": 54947.722600028756,
+      "scene": "cave",
+      "run": 94,
+      "floor": 90,
+      "level": 64,
+      "weapon": "weapon_staff_meteoric",
+      "hp": 54,
+      "vigor": 59.29920000028608,
+      "mana": 124,
+      "pos": [
+        0.4808279610815131,
+        0.4712419416222696
+      ],
+      "gold": 35947,
+      "xp": 130,
+      "potions": 22,
+      "dead": false,
+      "phase": 1,
+      "id": "94-90-boss",
+      "foe": 539,
+      "max": 743,
+      "prepared": null,
+      "uses": 2,
+      "distance": 91.62535246594925,
+      "sight": true,
+      "near": true,
+      "blind": false,
+      "eye": false,
+      "panel": ""
+    },
+    {
+      "clock": 54947.9063000288,
+      "scene": "cave",
+      "run": 94,
+      "floor": 90,
+      "level": 64,
+      "weapon": "weapon_staff_meteoric",
+      "hp": 89,
+      "vigor": 54.66660000038144,
+      "mana": 124,
+      "pos": [
+        0.4808279610815131,
+        0.4712419416222696
+      ],
+      "gold": 35947,
+      "xp": 260,
+      "potions": 21,
+      "dead": false,
+      "phase": 1,
+      "id": "94-90-boss",
+      "foe": 539,
+      "max": 743,
+      "prepared": null,
+      "uses": 2,
+      "distance": 105.8717724376473,
+      "sight": true,
+      "near": true,
+      "blind": false,
+      "eye": false,
+      "panel": ""
+    },
+    {
+      "clock": 54948.040200028656,
+      "scene": "cave",
+      "run": 94,
+      "floor": 90,
+      "level": 64,
+      "weapon": "weapon_staff_meteoric",
+      "hp": 88,
+      "vigor": 54.934400000095344,
+      "mana": 126,
+      "pos": [
+        0.4808279610815131,
+        0.4712419416222696
+      ],
+      "gold": 35947,
+      "xp": 260,
+      "potions": 21,
+      "dead": false,
+      "phase": 1,
+      "id": "94-90-boss",
+      "foe": 539,
+      "max": 743,
+      "prepared": null,
+      "uses": 2,
+      "distance": 105.8717724376473,
+      "sight": true,
+      "near": true,
+      "blind": false,
+      "eye": false,
+      "panel": ""
+    },
+    {
+      "clock": 54948.1734000287,
+      "scene": "cave",
+      "run": 94,
+      "floor": 90,
+      "level": 64,
+      "weapon": "weapon_staff_meteoric",
+      "hp": 85,
+      "vigor": 55.20080000019071,
+      "mana": 126,
+      "pos": [
+        0.47943538425007476,
+        0.46915307637511205
+      ],
+      "gold": 35947,
+      "xp": 260,
+      "potions": 21,
+      "dead": false,
+      "phase": 1,
+      "id": "94-90-boss",
+      "foe": 539,
+      "max": 743,
+      "prepared": null,
+      "uses": 2,
+      "distance": 99.83071236156442,
+      "sight": true,
+      "near": true,
+      "blind": false,
+      "eye": false,
+      "panel": ""
+    },
+    {
+      "clock": 54948.32800002861,
+      "scene": "cave",
+      "run": 94,
+      "floor": 90,
+      "level": 64,
+      "weapon": "weapon_staff_meteoric",
+      "hp": 72,
+      "vigor": 50.50999999999998,
+      "mana": 126,
+      "pos": [
+        0.47588709848356975,
+        0.4638306477253547
+      ],
+      "gold": 35947,
+      "xp": 260,
+      "potions": 21,
+      "dead": false,
+      "phase": 1,
+      "id": "94-90-boss",
+      "foe": 539,
+      "max": 743,
+      "prepared": null,
+      "uses": 2,
+      "distance": 96.4335156844277,
+      "sight": true,
+      "near": true,
+      "blind": true,
+      "eye": false,
+      "panel": ""
+    },
+    {
+      "clock": 54948.472900028704,
+      "scene": "cave",
+      "run": 94,
+      "floor": 90,
+      "level": 64,
+      "weapon": "weapon_staff_meteoric",
+      "hp": 61,
+      "vigor": 50.799800000190714,
+      "mana": 126,
+      "pos": [
+        0.47439355983185216,
+        0.46159033974777824
+      ],
+      "gold": 35947,
+      "xp": 260,
+      "potions": 21,
+      "dead": false,
+      "phase": 1,
+      "id": "94-90-boss",
+      "foe": 539,
+      "max": 743,
+      "prepared": null,
+      "uses": 2,
+      "distance": 101.19750902832051,
+      "sight": true,
+      "near": true,
+      "blind": true,
+      "eye": false,
+      "panel": ""
+    },
+    {
+      "clock": 54948.62300002861,
+      "scene": "cave",
+      "run": 94,
+      "floor": 90,
+      "level": 64,
+      "weapon": "weapon_staff_meteoric",
+      "hp": 93,
+      "vigor": 51.09999999999998,
+      "mana": 126,
+      "pos": [
+        0.4734883848914172,
+        0.46023257733712586
+      ],
+      "gold": 35947,
+      "xp": 260,
+      "potions": 20,
+      "dead": false,
+      "phase": 1,
+      "id": "94-90-boss",
+      "foe": 539,
+      "max": 743,
+      "prepared": null,
+      "uses": 2,
+      "distance": 97.2753111402028,
+      "sight": true,
+      "near": true,
+      "blind": true,
+      "eye": false,
+      "panel": ""
+    },
+    {
+      "clock": 54949.07270002866,
+      "scene": "cave",
+      "run": 94,
+      "floor": 90,
+      "level": 64,
+      "weapon": "weapon_staff_meteoric",
+      "hp": 92,
+      "vigor": 46.99940000009535,
+      "mana": 129,
+      "pos": [
+        0.4734883848914172,
+        0.46023257733712586
+      ],
+      "gold": 35947,
+      "xp": 260,
+      "potions": 20,
+      "dead": false,
+      "phase": 1,
+      "id": "94-90-boss",
+      "foe": 539,
+      "max": 743,
+      "prepared": null,
+      "uses": 2,
+      "distance": 97.2753111402028,
+      "sight": true,
+      "near": true,
+      "blind": true,
+      "eye": false,
+      "panel": ""
+    },
+    {
+      "clock": 54949.973700028655,
+      "scene": "cave",
+      "run": 94,
+      "floor": 90,
+      "level": 64,
+      "weapon": "weapon_staff_meteoric",
+      "hp": 78,
+      "vigor": 38.80140000009535,
+      "mana": 104,
+      "pos": [
+        0.4649649860997998,
+        0.4474474791496997
+      ],
+      "gold": 35947,
+      "xp": 260,
+      "potions": 20,
+      "dead": false,
+      "phase": 1,
+      "id": "94-90-boss",
+      "foe": 539,
+      "max": 743,
+      "prepared": null,
+      "uses": 2,
+      "distance": 97.02408189682953,
+      "sight": true,
+      "near": true,
+      "blind": true,
+      "eye": false,
+      "panel": ""
+    },
+    {
+      "clock": 54950.1298000288,
+      "scene": "cave",
+      "run": 94,
+      "floor": 90,
+      "level": 64,
+      "weapon": "weapon_staff_meteoric",
+      "hp": 77,
+      "vigor": 34.11360000038145,
+      "mana": 106,
+      "pos": [
+        0.46279283779523805,
+        0.4441892566928571
+      ],
+      "gold": 35947,
+      "xp": 260,
+      "potions": 20,
+      "dead": false,
+      "phase": 1,
+      "id": "94-90-boss",
+      "foe": 539,
+      "max": 743,
+      "prepared": null,
+      "uses": 2,
+      "distance": 99.7542775137559,
+      "sight": true,
+      "near": true,
+      "blind": true,
+      "eye": false,
+      "panel": ""
+    },
+    {
+      "clock": 54950.57510002875,
+      "scene": "cave",
+      "run": 94,
+      "floor": 90,
+      "level": 64,
+      "weapon": "weapon_staff_meteoric",
+      "hp": 64,
+      "vigor": 30.00420000028609,
+      "mana": 106,
+      "pos": [
+        0.4585595009148242,
+        0.43599588097152103
+      ],
+      "gold": 35947,
+      "xp": 260,
+      "potions": 20,
+      "dead": false,
+      "phase": 1,
+      "id": "94-90-boss",
+      "foe": 539,
+      "max": 743,
+      "prepared": null,
+      "uses": 2,
+      "distance": 102.07150760141073,
+      "sight": true,
+      "near": true,
+      "blind": true,
+      "eye": false,
+      "panel": ""
+    },
+    {
+      "clock": 54950.88000002861,
+      "scene": "cave",
+      "run": 94,
+      "floor": 90,
+      "level": 64,
+      "weapon": "weapon_staff_meteoric",
+      "hp": 50,
+      "vigor": 30.613999999999987,
+      "mana": 102,
+      "pos": [
+        0.46811040925202535,
+        0.4245555555555557
+      ],
+      "gold": 35947,
+      "xp": 260,
+      "potions": 20,
+      "dead": false,
+      "phase": 1,
+      "id": "94-90-boss",
+      "foe": 539,
+      "max": 743,
+      "prepared": null,
+      "uses": 2,
+      "distance": 118.27185461781336,
+      "sight": true,
+      "near": true,
+      "blind": true,
+      "eye": false,
+      "panel": ""
+    },
+    {
+      "clock": 54951.04070002866,
+      "scene": "cave",
+      "run": 94,
+      "floor": 90,
+      "level": 64,
+      "weapon": "weapon_staff_meteoric",
+      "hp": 84,
+      "vigor": 25.935400000095353,
+      "mana": 104,
+      "pos": [
+        0.4656459747937849,
+        0.4255819253039931
+      ],
+      "gold": 35947,
+      "xp": 560,
+      "potions": 19,
+      "dead": false,
+      "phase": 1,
+      "id": "94-90-boss",
+      "foe": 539,
+      "max": 743,
+      "prepared": null,
+      "uses": 2,
+      "distance": 111.74908940450061,
+      "sight": true,
+      "near": true,
+      "blind": true,
+      "eye": false,
+      "panel": ""
+    },
+    {
+      "clock": 54951.6224000287,
+      "scene": "cave",
+      "run": 94,
+      "floor": 90,
+      "level": 64,
+      "weapon": "weapon_staff_meteoric",
+      "hp": 70,
+      "vigor": 22.098800000190717,
+      "mana": 104,
+      "pos": [
+        0.4656459747937849,
+        0.4255819253039931
+      ],
+      "gold": 35947,
+      "xp": 820,
+      "potions": 19,
+      "dead": false,
+      "phase": 1,
+      "id": "94-90-boss",
+      "foe": 539,
+      "max": 743,
+      "prepared": null,
+      "uses": 2,
+      "distance": 111.74908940450061,
+      "sight": true,
+      "near": true,
+      "blind": true,
+      "eye": false,
+      "panel": ""
+    },
+    {
+      "clock": 54952.07360002874,
+      "scene": "cave",
+      "run": 94,
+      "floor": 90,
+      "level": 64,
+      "weapon": "weapon_staff_meteoric",
+      "hp": 55,
+      "vigor": 18.001200000286083,
+      "mana": 107,
+      "pos": [
+        0.45873902102210873,
+        0.4284584832020536
+      ],
+      "gold": 35947,
+      "xp": 820,
+      "potions": 19,
+      "dead": false,
+      "phase": 1,
+      "id": "94-90-boss",
+      "foe": 539,
+      "max": 743,
+      "prepared": null,
+      "uses": 2,
+      "distance": 106.2661083528791,
+      "sight": true,
+      "near": true,
+      "blind": true,
+      "eye": false,
+      "panel": ""
+    },
+    {
+      "clock": 54952.22680002879,
+      "scene": "cave",
+      "run": 94,
+      "floor": 90,
+      "level": 64,
+      "weapon": "weapon_staff_meteoric",
+      "hp": 76,
+      "vigor": 18.307600000381452,
+      "mana": 107,
+      "pos": [
+        0.45873902102210873,
+        0.4284584832020536
+      ],
+      "gold": 35947,
+      "xp": 820,
+      "potions": 18,
+      "dead": false,
+      "phase": 1,
+      "id": "94-90-boss",
+      "foe": 539,
+      "max": 743,
+      "prepared": null,
+      "uses": 2,
+      "distance": 106.2661083528791,
+      "sight": true,
+      "near": true,
+      "blind": true,
+      "eye": false,
+      "panel": ""
+    },
+    {
+      "clock": 54952.67610002874,
+      "scene": "cave",
+      "run": 94,
+      "floor": 90,
+      "level": 64,
+      "weapon": "weapon_staff_meteoric",
+      "hp": 73,
+      "vigor": 14.206200000286085,
+      "mana": 107,
+      "pos": [
+        0.45873902102210873,
+        0.4284584832020536
+      ],
+      "gold": 35947,
+      "xp": 820,
+      "potions": 18,
+      "dead": false,
+      "phase": 1,
+      "id": "94-90-boss",
+      "foe": 539,
+      "max": 743,
+      "prepared": null,
+      "uses": 2,
+      "distance": 106.2661083528791,
+      "sight": true,
+      "near": true,
+      "blind": true,
+      "eye": false,
+      "panel": ""
+    },
+    {
+      "clock": 54953.12280002879,
+      "scene": "cave",
+      "run": 94,
+      "floor": 90,
+      "level": 64,
+      "weapon": "weapon_staff_meteoric",
+      "hp": 69,
+      "vigor": 10.099600000381454,
+      "mana": 109,
+      "pos": [
+        0.4532761467375579,
+        0.4305555555555556
+      ],
+      "gold": 35947,
+      "xp": 820,
+      "potions": 18,
+      "dead": false,
+      "phase": 1,
+      "id": "94-90-boss",
+      "foe": 539,
+      "max": 743,
+      "prepared": {
+        "id": "heraldLance",
+        "form": 2,
+        "element": "arcane",
+        "at": 54953.92280002879,
+        "duration": 0.8,
+        "x": 0.4532761467375579,
+        "y": 0.4305555555555556,
+        "gatePhase": 1
+      },
+      "uses": 2,
+      "distance": 93.99630716198983,
+      "sight": true,
+      "near": true,
+      "blind": true,
+      "eye": false,
+      "panel": ""
+    },
+    {
+      "clock": 54953.4254000287,
+      "scene": "cave",
+      "run": 94,
+      "floor": 90,
+      "level": 64,
+      "weapon": "weapon_staff_meteoric",
+      "hp": 56,
+      "vigor": 5.704800000190719,
+      "mana": 109,
+      "pos": [
+        0.44866954045500596,
+        0.4305555555555556
+      ],
+      "gold": 35947,
+      "xp": 950,
+      "potions": 18,
+      "dead": false,
+      "phase": 1,
+      "id": "94-90-boss",
+      "foe": 539,
+      "max": 743,
+      "prepared": {
+        "id": "heraldLance",
+        "form": 2,
+        "element": "arcane",
+        "at": 54953.92280002879,
+        "duration": 0.8,
+        "x": 0.4532761467375579,
+        "y": 0.4305555555555556,
+        "gatePhase": 1
+      },
+      "uses": 2,
+      "distance": 82.66956613741985,
+      "sight": true,
+      "near": true,
+      "blind": true,
+      "eye": false,
+      "panel": ""
+    },
+    {
+      "clock": 54953.5759000287,
+      "scene": "cave",
+      "run": 94,
+      "floor": 90,
+      "level": 64,
+      "weapon": "weapon_staff_meteoric",
+      "hp": 91,
+      "vigor": 6.005800000190719,
+      "mana": 109,
+      "pos": [
+        0.44866954045500596,
+        0.4305555555555556
+      ],
+      "gold": 35947,
+      "xp": 950,
+      "potions": 17,
+      "dead": false,
+      "phase": 1,
+      "id": "94-90-boss",
+      "foe": 539,
+      "max": 743,
+      "prepared": {
+        "id": "heraldLance",
+        "form": 2,
+        "element": "arcane",
+        "at": 54953.92280002879,
+        "duration": 0.8,
+        "x": 0.4532761467375579,
+        "y": 0.4305555555555556,
+        "gatePhase": 1
+      },
+      "uses": 2,
+      "distance": 82.66956613741985,
+      "sight": true,
+      "near": true,
+      "blind": true,
+      "eye": false,
+      "panel": ""
+    },
+    {
+      "clock": 54954.02160002875,
+      "scene": "cave",
+      "run": 94,
+      "floor": 90,
+      "level": 64,
+      "weapon": "weapon_staff_meteoric",
+      "hp": 63,
+      "vigor": 6.8972000002860865,
+      "mana": 111,
+      "pos": [
+        0.44866954045500596,
+        0.4305555555555556
+      ],
+      "gold": 35947,
+      "xp": 950,
+      "potions": 17,
+      "dead": false,
+      "phase": 1,
+      "id": "94-90-boss",
+      "foe": 539,
+      "max": 743,
+      "prepared": null,
+      "uses": 3,
+      "distance": 82.66956613741985,
+      "sight": true,
+      "near": true,
+      "blind": true,
+      "eye": false,
+      "panel": ""
+    },
+    {
+      "clock": 54954.165900028696,
+      "scene": "cave",
+      "run": 94,
+      "floor": 90,
+      "level": 64,
+      "weapon": "weapon_staff_meteoric",
+      "hp": 62,
+      "vigor": 7.185800000190719,
+      "mana": 111,
+      "pos": [
+        0.44761426529026027,
+        0.42946862190414403
+      ],
+      "gold": 35947,
+      "xp": 950,
+      "potions": 17,
+      "dead": false,
+      "phase": 1,
+      "id": "94-90-boss",
+      "foe": 539,
+      "max": 743,
+      "prepared": null,
+      "uses": 3,
+      "distance": 78.75407665824812,
+      "sight": true,
+      "near": true,
+      "blind": true,
+      "eye": false,
+      "panel": ""
+    },
+    {
+      "clock": 54954.3235000286,
+      "scene": "cave",
+      "run": 94,
+      "floor": 90,
+      "level": 64,
+      "weapon": "weapon_staff_meteoric",
+      "hp": 29,
+      "vigor": 2.5009999999999843,
+      "mana": 111,
+      "pos": [
+        0.44504572553926924,
+        0.4268230253966083
+      ],
+      "gold": 35947,
+      "xp": 1250,
+      "potions": 17,
+      "dead": false,
+      "phase": 1,
+      "id": "94-90-boss",
+      "foe": 539,
+      "max": 743,
+      "prepared": null,
+      "uses": 3,
+      "distance": 69.23183436199272,
+      "sight": true,
+      "near": true,
+      "blind": true,
+      "eye": false,
+      "panel": ""
+    },
+    {
+      "clock": 54954.4730000286,
+      "scene": "cave",
+      "run": 94,
+      "floor": 90,
+      "level": 64,
+      "weapon": "weapon_staff_meteoric",
+      "hp": 61,
+      "vigor": 2.7999999999999843,
+      "mana": 111,
+      "pos": [
+        0.44465917824642287,
+        0.42642488160009623
+      ],
+      "gold": 35947,
+      "xp": 1250,
+      "potions": 16,
+      "dead": false,
+      "phase": 1,
+      "id": "94-90-boss",
+      "foe": 539,
+      "max": 743,
+      "prepared": null,
+      "uses": 3,
+      "distance": 67.80000932210129,
+      "sight": true,
+      "near": true,
+      "blind": true,
+      "eye": false,
+      "panel": ""
+    },
+    {
+      "clock": 54954.62770002865,
+      "scene": "cave",
+      "run": 94,
+      "floor": 90,
+      "level": 64,
+      "weapon": "weapon_staff_meteoric",
+      "hp": 96,
+      "vigor": 3.1094000000953517,
+      "mana": 111,
+      "pos": [
+        0.44465917824642287,
+        0.42642488160009623
+      ],
+      "gold": 35947,
+      "xp": 1250,
+      "potions": 15,
+      "dead": false,
+      "phase": 1,
+      "id": "94-90-boss",
+      "foe": 539,
+      "max": 743,
+      "prepared": null,
+      "uses": 3,
+      "distance": 67.80000932210129,
+      "sight": true,
+      "near": true,
+      "blind": true,
+      "eye": false,
+      "panel": ""
+    },
+    {
+      "clock": 54954.94060002875,
+      "scene": "cave",
+      "run": 94,
+      "floor": 90,
+      "level": 64,
+      "weapon": "weapon_staff_meteoric",
+      "hp": 93,
+      "vigor": 3.7352000002860866,
+      "mana": 111,
+      "pos": [
+        0.44465917824642287,
+        0.42642488160009623
+      ],
+      "gold": 35947,
+      "xp": 1250,
+      "potions": 15,
+      "dead": false,
+      "phase": 1,
+      "id": "94-90-boss",
+      "foe": 539,
+      "max": 743,
+      "prepared": null,
+      "uses": 3,
+      "distance": 67.80000932210129,
+      "sight": true,
+      "near": true,
+      "blind": true,
+      "eye": false,
+      "panel": ""
+    },
+    {
+      "clock": 54955.0729000287,
+      "scene": "cave",
+      "run": 94,
+      "floor": 90,
+      "level": 64,
+      "weapon": "weapon_staff_meteoric",
+      "hp": 92,
+      "vigor": 3.999800000190719,
+      "mana": 114,
+      "pos": [
+        0.44465917824642287,
+        0.42642488160009623
+      ],
+      "gold": 35947,
+      "xp": 1250,
+      "potions": 15,
+      "dead": false,
+      "phase": 1,
+      "id": "94-90-boss",
+      "foe": 539,
+      "max": 743,
+      "prepared": null,
+      "uses": 3,
+      "distance": 67.80000932210129,
+      "sight": true,
+      "near": true,
+      "blind": true,
+      "eye": false,
+      "panel": ""
+    },
+    {
+      "clock": 54955.671900028705,
+      "scene": "cave",
+      "run": 94,
+      "floor": 90,
+      "level": 64,
+      "weapon": "weapon_staff_meteoric",
+      "hp": 79,
+      "vigor": 5.1978000001907185,
+      "mana": 114,
+      "pos": [
+        0.4362190874787869,
+        0.4177315862561067
+      ],
+      "gold": 35947,
+      "xp": 1250,
+      "potions": 15,
+      "dead": false,
+      "phase": 1,
+      "id": "94-90-boss",
+      "foe": 539,
+      "max": 743,
+      "prepared": null,
+      "uses": 3,
+      "distance": 36.705860758294214,
+      "sight": true,
+      "near": true,
+      "blind": true,
+      "eye": false,
+      "panel": ""
+    },
+    {
+      "clock": 54955.823100028756,
+      "scene": "cave",
+      "run": 94,
+      "floor": 90,
+      "level": 64,
+      "weapon": "weapon_staff_meteoric",
+      "hp": 65,
+      "vigor": 0.500200000286086,
+      "mana": 114,
+      "pos": [
+        0.4351851851851852,
+        0.4166666666666667
+      ],
+      "gold": 35947,
+      "xp": 1250,
+      "potions": 15,
+      "dead": false,
+      "phase": 2,
+      "id": "94-90-boss",
+      "foe": 481,
+      "max": 743,
+      "prepared": null,
+      "uses": 3,
+      "distance": 44.669581280002575,
+      "sight": true,
+      "near": true,
+      "blind": true,
+      "eye": false,
+      "panel": ""
+    },
+    {
+      "clock": 54956.128500028615,
+      "scene": "cave",
+      "run": 94,
+      "floor": 90,
+      "level": 64,
+      "weapon": "weapon_staff_meteoric",
+      "hp": 64,
+      "vigor": 1.1109999999999838,
+      "mana": 116,
+      "pos": [
+        0.4351851851851852,
+        0.4166666666666667
+      ],
+      "gold": 35947,
+      "xp": 1250,
+      "potions": 15,
+      "dead": false,
+      "phase": 2,
+      "id": "94-90-boss",
+      "foe": 481,
+      "max": 743,
+      "prepared": {
+        "id": "heraldInversion",
+        "form": 9,
+        "element": "arcane",
+        "at": 54957.128500028615,
+        "duration": 1,
+        "x": 0.4351851851851852,
+        "y": 0.4166666666666667,
+        "gatePhase": 2,
+        "radiusPx": 56
+      },
+      "uses": 3,
+      "distance": 56.18614832000257,
+      "sight": true,
+      "near": true,
+      "blind": true,
+      "eye": false,
+      "panel": ""
+    },
+    {
+      "clock": 54957.17270002866,
+      "scene": "cave",
+      "run": 94,
+      "floor": 90,
+      "level": 64,
+      "weapon": "weapon_staff_meteoric",
+      "hp": 53,
+      "vigor": 3.1994000000953515,
+      "mana": 118,
+      "pos": [
+        0.43005646397268077,
+        0.4089735848479102
+      ],
+      "gold": 35947,
+      "xp": 1250,
+      "potions": 15,
+      "dead": false,
+      "phase": 2,
+      "id": "94-90-boss",
+      "foe": 481,
+      "max": 743,
+      "prepared": null,
+      "uses": 4,
+      "distance": 33.94347062779439,
+      "sight": true,
+      "near": true,
+      "blind": true,
+      "eye": false,
+      "panel": ""
+    },
+    {
+      "clock": 54957.32360002876,
+      "scene": "cave",
+      "run": 94,
+      "floor": 90,
+      "level": 64,
+      "weapon": "weapon_staff_meteoric",
+      "hp": 88,
+      "vigor": 3.5012000002860866,
+      "mana": 118,
+      "pos": [
+        0.43005646397268077,
+        0.4089735848479102
+      ],
+      "gold": 35947,
+      "xp": 1250,
+      "potions": 14,
+      "dead": false,
+      "phase": 2,
+      "id": "94-90-boss",
+      "foe": 481,
+      "max": 743,
+      "prepared": null,
+      "uses": 4,
+      "distance": 45.646164011190194,
+      "sight": true,
+      "near": true,
+      "blind": true,
+      "eye": false,
+      "panel": ""
+    },
+    {
+      "clock": 54957.47350002862,
+      "scene": "cave",
+      "run": 94,
+      "floor": 90,
+      "level": 64,
+      "weapon": "weapon_staff_meteoric",
+      "hp": 74,
+      "vigor": 3.800999999999984,
+      "mana": 118,
+      "pos": [
+        0.43005646397268077,
+        0.4089735848479102
+      ],
+      "gold": 35947,
+      "xp": 1250,
+      "potions": 14,
+      "dead": false,
+      "phase": 2,
+      "id": "94-90-boss",
+      "foe": 481,
+      "max": 743,
+      "prepared": null,
+      "uses": 4,
+      "distance": 57.27130473609621,
+      "sight": true,
+      "near": true,
+      "blind": true,
+      "eye": false,
+      "panel": ""
+    },
+    {
+      "clock": 54957.62260002876,
+      "scene": "cave",
+      "run": 94,
+      "floor": 90,
+      "level": 64,
+      "weapon": "weapon_staff_meteoric",
+      "hp": 60,
+      "vigor": 4.099200000286086,
+      "mana": 118,
+      "pos": [
+        0.43005646397268077,
+        0.4089735848479102
+      ],
+      "gold": 35947,
+      "xp": 1250,
+      "potions": 14,
+      "dead": false,
+      "phase": 2,
+      "id": "94-90-boss",
+      "foe": 481,
+      "max": 743,
+      "prepared": null,
+      "uses": 4,
+      "distance": 68.83440337119033,
+      "sight": true,
+      "near": true,
+      "blind": true,
+      "eye": false,
+      "panel": ""
+    },
+    {
+      "clock": 54957.77240002871,
+      "scene": "cave",
+      "run": 94,
+      "floor": 90,
+      "level": 64,
+      "weapon": "weapon_staff_meteoric",
+      "hp": 82,
+      "vigor": 4.398800000190719,
+      "mana": 118,
+      "pos": [
+        0.42854663217203537,
+        0.40670883714694206
+      ],
+      "gold": 35947,
+      "xp": 1250,
+      "potions": 13,
+      "dead": false,
+      "phase": 2,
+      "id": "94-90-boss",
+      "foe": 481,
+      "max": 743,
+      "prepared": null,
+      "uses": 4,
+      "distance": 73.91331736025357,
+      "sight": true,
+      "near": true,
+      "blind": true,
+      "eye": false,
+      "panel": ""
+    },
+    {
+      "clock": 54957.923200028665,
+      "scene": "cave",
+      "run": 94,
+      "floor": 90,
+      "level": 64,
+      "weapon": "weapon_staff_meteoric",
+      "hp": 79,
+      "vigor": 4.700400000095351,
+      "mana": 118,
+      "pos": [
+        0.42686537753614623,
+        0.40634930743349984
+      ],
+      "gold": 35947,
+      "xp": 1250,
+      "potions": 13,
+      "dead": false,
+      "phase": 2,
+      "id": "94-90-boss",
+      "foe": 481,
+      "max": 743,
+      "prepared": null,
+      "uses": 4,
+      "distance": 81.79900151892866,
+      "sight": true,
+      "near": true,
+      "blind": true,
+      "eye": false,
+      "panel": ""
+    },
+    {
+      "clock": 54958.074300028806,
+      "scene": "cave",
+      "run": 94,
+      "floor": 90,
+      "level": 64,
+      "weapon": "weapon_staff_meteoric",
+      "hp": 65,
+      "vigor": 5.002600000381454,
+      "mana": 121,
+      "pos": [
+        0.42634533151440224,
+        0.4120606198265392
+      ],
+      "gold": 35947,
+      "xp": 1250,
+      "potions": 13,
+      "dead": false,
+      "phase": 2,
+      "id": "94-90-boss",
+      "foe": 481,
+      "max": 743,
+      "prepared": null,
+      "uses": 4,
+      "distance": 101.14956105000275,
+      "sight": true,
+      "near": true,
+      "blind": true,
+      "eye": false,
+      "panel": ""
+    },
+    {
+      "clock": 54958.3723000288,
+      "scene": "cave",
+      "run": 94,
+      "floor": 90,
+      "level": 64,
+      "weapon": "weapon_staff_meteoric",
+      "hp": 62,
+      "vigor": 5.598600000381453,
+      "mana": 121,
+      "pos": [
+        0.4260569270578085,
+        0.405677268983637
+      ],
+      "gold": 35947,
+      "xp": 1250,
+      "potions": 13,
+      "dead": false,
+      "phase": 2,
+      "id": "94-90-boss",
+      "foe": 481,
+      "max": 743,
+      "prepared": null,
+      "uses": 4,
+      "distance": 97.81426448196284,
+      "sight": true,
+      "near": true,
+      "blind": true,
+      "eye": false,
+      "panel": ""
+    },
+    {
+      "clock": 54958.973400028706,
+      "scene": "cave",
+      "run": 94,
+      "floor": 90,
+      "level": 64,
+      "weapon": "weapon_staff_meteoric",
+      "hp": 51,
+      "vigor": 6.800800000190718,
+      "mana": 121,
+      "pos": [
+        0.4360632623972704,
+        0.40233029037071927
+      ],
+      "gold": 35947,
+      "xp": 1250,
+      "potions": 13,
+      "dead": false,
+      "phase": 2,
+      "id": "94-90-boss",
+      "foe": 481,
+      "max": 743,
+      "prepared": null,
+      "uses": 4,
+      "distance": 112.11892240249391,
+      "sight": true,
+      "near": true,
+      "blind": true,
+      "eye": false,
+      "panel": ""
+    },
+    {
+      "clock": 54959.1163000288,
+      "scene": "cave",
+      "run": 94,
+      "floor": 90,
+      "level": 64,
+      "weapon": "weapon_staff_meteoric",
+      "hp": 86,
+      "vigor": 7.086600000381453,
+      "mana": 123,
+      "pos": [
+        0.43598011932392877,
+        0.40105755556581124
+      ],
+      "gold": 35947,
+      "xp": 1250,
+      "potions": 12,
+      "dead": false,
+      "phase": 2,
+      "id": "94-90-boss",
+      "foe": 481,
+      "max": 743,
+      "prepared": null,
+      "uses": 4,
+      "distance": 110.16867981618243,
+      "sight": true,
+      "near": true,
+      "blind": true,
+      "eye": false,
+      "panel": ""
+    },
+    {
+      "clock": 54959.273900028704,
+      "scene": "cave",
+      "run": 94,
+      "floor": 90,
+      "level": 64,
+      "weapon": "weapon_staff_meteoric",
+      "hp": 73,
+      "vigor": 2.4018000001907183,
+      "mana": 123,
+      "pos": [
+        0.43598011932392877,
+        0.40105755556581124
+      ],
+      "gold": 35947,
+      "xp": 1597,
+      "potions": 12,
+      "dead": false,
+      "phase": 2,
+      "id": "94-90-boss",
+      "foe": 481,
+      "max": 743,
+      "prepared": null,
+      "uses": 4,
+      "distance": 110.16867981618243,
+      "sight": true,
+      "near": true,
+      "blind": true,
+      "eye": false,
+      "panel": ""
+    },
+    {
+      "clock": 54959.72210002875,
+      "scene": "cave",
+      "run": 94,
+      "floor": 90,
+      "level": 64,
+      "weapon": "weapon_staff_meteoric",
+      "hp": 59,
+      "vigor": 3.2982000002860854,
+      "mana": 123,
+      "pos": [
+        0.43598011932392877,
+        0.40105755556581124
+      ],
+      "gold": 35947,
+      "xp": 1597,
+      "potions": 12,
+      "dead": false,
+      "phase": 2,
+      "id": "94-90-boss",
+      "foe": 481,
+      "max": 743,
+      "prepared": null,
+      "uses": 4,
+      "distance": 110.16867981618243,
+      "sight": true,
+      "near": true,
+      "blind": true,
+      "eye": false,
+      "panel": ""
+    },
+    {
+      "clock": 54959.86600002861,
+      "scene": "cave",
+      "run": 94,
+      "floor": 90,
+      "level": 64,
+      "weapon": "weapon_staff_meteoric",
+      "hp": 83,
+      "vigor": 3.585999999999983,
+      "mana": 123,
+      "pos": [
+        0.43598011932392877,
+        0.40105755556581124
+      ],
+      "gold": 35947,
+      "xp": 1597,
+      "potions": 11,
+      "dead": false,
+      "phase": 2,
+      "id": "94-90-boss",
+      "foe": 481,
+      "max": 743,
+      "prepared": {
+        "id": "heraldInversion",
+        "form": 9,
+        "element": "arcane",
+        "at": 54960.86600002861,
+        "duration": 1,
+        "x": 0.43598011932392877,
+        "y": 0.40105755556581124,
+        "gatePhase": 2,
+        "radiusPx": 56
+      },
+      "uses": 4,
+      "distance": 110.16867981618243,
+      "sight": true,
+      "near": true,
+      "blind": true,
+      "eye": false,
+      "panel": ""
+    },
+    {
+      "clock": 54960.022800028804,
+      "scene": "cave",
+      "run": 94,
+      "floor": 90,
+      "level": 64,
+      "weapon": "weapon_staff_meteoric",
+      "hp": 64,
+      "vigor": 3.8996000003814526,
+      "mana": 125,
+      "pos": [
+        0.43598011932392877,
+        0.40105755556581124
+      ],
+      "gold": 35947,
+      "xp": 1597,
+      "potions": 11,
+      "dead": false,
+      "phase": 2,
+      "id": "94-90-boss",
+      "foe": 481,
+      "max": 743,
+      "prepared": {
+        "id": "heraldInversion",
+        "form": 9,
+        "element": "arcane",
+        "at": 54960.86600002861,
+        "duration": 1,
+        "x": 0.43598011932392877,
+        "y": 0.40105755556581124,
+        "gatePhase": 2,
+        "radiusPx": 56
+      },
+      "uses": 4,
+      "distance": 110.16867981618243,
+      "sight": true,
+      "near": true,
+      "blind": true,
+      "eye": false,
+      "panel": ""
+    },
+    {
+      "clock": 54960.172800028806,
+      "scene": "cave",
+      "run": 94,
+      "floor": 90,
+      "level": 64,
+      "weapon": "weapon_staff_meteoric",
+      "hp": 61,
+      "vigor": 4.199600000381452,
+      "mana": 125,
+      "pos": [
+        0.43575365738224786,
+        0.4010012792669383
+      ],
+      "gold": 35947,
+      "xp": 1597,
+      "potions": 11,
+      "dead": false,
+      "phase": 2,
+      "id": "94-90-boss",
+      "foe": 481,
+      "max": 743,
+      "prepared": {
+        "id": "heraldInversion",
+        "form": 9,
+        "element": "arcane",
+        "at": 54960.86600002861,
+        "duration": 1,
+        "x": 0.43598011932392877,
+        "y": 0.40105755556581124,
+        "gatePhase": 2,
+        "radiusPx": 56
+      },
+      "uses": 4,
+      "distance": 109.57574615260782,
+      "sight": true,
+      "near": true,
+      "blind": true,
+      "eye": false,
+      "panel": ""
+    },
+    {
+      "clock": 54960.323800028804,
+      "scene": "cave",
+      "run": 94,
+      "floor": 90,
+      "level": 64,
+      "weapon": "weapon_staff_meteoric",
+      "hp": 96,
+      "vigor": 4.501600000381452,
+      "mana": 125,
+      "pos": [
+        0.4351851851851852,
+        0.40085761176215273
+      ],
+      "gold": 35947,
+      "xp": 1597,
+      "potions": 10,
+      "dead": false,
+      "phase": 2,
+      "id": "94-90-boss",
+      "foe": 481,
+      "max": 743,
+      "prepared": {
+        "id": "heraldInversion",
+        "form": 9,
+        "element": "arcane",
+        "at": 54960.86600002861,
+        "duration": 1,
+        "x": 0.43598011932392877,
+        "y": 0.40105755556581124,
+        "gatePhase": 2,
+        "radiusPx": 56
+      },
+      "uses": 4,
+      "distance": 108.0899433276908,
+      "sight": true,
+      "near": true,
+      "blind": true,
+      "eye": false,
+      "panel": ""
+    },
+    {
+      "clock": 54960.621800028806,
+      "scene": "cave",
+      "run": 94,
+      "floor": 90,
+      "level": 64,
+      "weapon": "weapon_staff_meteoric",
+      "hp": 93,
+      "vigor": 5.097600000381452,
+      "mana": 125,
+      "pos": [
+        0.4351851851851852,
+        0.40085761176215273
+      ],
+      "gold": 35947,
+      "xp": 1597,
+      "potions": 10,
+      "dead": false,
+      "phase": 2,
+      "id": "94-90-boss",
+      "foe": 481,
+      "max": 743,
+      "prepared": {
+        "id": "heraldInversion",
+        "form": 9,
+        "element": "arcane",
+        "at": 54960.86600002861,
+        "duration": 1,
+        "x": 0.43598011932392877,
+        "y": 0.40105755556581124,
+        "gatePhase": 2,
+        "radiusPx": 56
+      },
+      "uses": 4,
+      "distance": 108.0899433276908,
+      "sight": true,
+      "near": true,
+      "blind": true,
+      "eye": false,
+      "panel": ""
+    },
+    {
+      "clock": 54960.94200002862,
+      "scene": "cave",
+      "run": 94,
+      "floor": 90,
+      "level": 64,
+      "weapon": "weapon_staff_meteoric",
+      "hp": 79,
+      "vigor": 5.737999999999983,
+      "mana": 125,
+      "pos": [
+        0.4351851851851852,
+        0.40085761176215273
+      ],
+      "gold": 35947,
+      "xp": 1597,
+      "potions": 10,
+      "dead": false,
+      "phase": 2,
+      "id": "94-90-boss",
+      "foe": 481,
+      "max": 743,
+      "prepared": null,
+      "uses": 5,
+      "distance": 108.0899433276908,
+      "sight": true,
+      "near": true,
+      "blind": true,
+      "eye": false,
+      "panel": ""
+    },
+    {
+      "clock": 54961.52340002872,
+      "scene": "cave",
+      "run": 94,
+      "floor": 90,
+      "level": 64,
+      "weapon": "weapon_staff_meteoric",
+      "hp": 68,
+      "vigor": 6.900800000190718,
+      "mana": 128,
+      "pos": [
+        0.4317248595534838,
+        0.39517974248836907
+      ],
+      "gold": 35947,
+      "xp": 1597,
+      "potions": 10,
+      "dead": false,
+      "phase": 2,
+      "id": "94-90-boss",
+      "foe": 481,
+      "max": 743,
+      "prepared": null,
+      "uses": 5,
+      "distance": 97.71034463400596,
+      "sight": true,
+      "near": true,
+      "blind": true,
+      "eye": false,
+      "panel": ""
+    },
+    {
+      "clock": 54961.97430002881,
+      "scene": "cave",
+      "run": 94,
+      "floor": 90,
+      "level": 64,
+      "weapon": "weapon_staff_meteoric",
+      "hp": 55,
+      "vigor": 2.802600000381453,
+      "mana": 128,
+      "pos": [
+        0.42592592592592593,
+        0.3850172581515842
+      ],
+      "gold": 35947,
+      "xp": 1897,
+      "potions": 10,
+      "dead": false,
+      "phase": 2,
+      "id": "94-90-boss",
+      "foe": 481,
+      "max": 743,
+      "prepared": null,
+      "uses": 5,
+      "distance": 91.03559502510377,
+      "sight": true,
+      "near": true,
+      "blind": true,
+      "eye": false,
+      "panel": ""
+    },
+    {
+      "clock": 54962.122200028665,
+      "scene": "cave",
+      "run": 94,
+      "floor": 90,
+      "level": 64,
+      "weapon": "weapon_staff_meteoric",
+      "hp": 77,
+      "vigor": 3.0984000000953507,
+      "mana": 130,
+      "pos": [
+        0.42592592592592593,
+        0.3843139013400607
+      ],
+      "gold": 35947,
+      "xp": 1897,
+      "potions": 9,
+      "dead": false,
+      "phase": 2,
+      "id": "94-90-boss",
+      "foe": 481,
+      "max": 743,
+      "prepared": null,
+      "uses": 5,
+      "distance": 97.78248381813144,
+      "sight": true,
+      "near": true,
+      "blind": true,
+      "eye": false,
+      "panel": ""
+    },
+    {
+      "clock": 54963.624300028816,
+      "scene": "cave",
+      "run": 94,
+      "floor": 90,
+      "level": 64,
+      "weapon": "weapon_staff_meteoric",
+      "hp": 77,
+      "vigor": 6.102600000381454,
+      "mana": 132,
+      "pos": [
+        0.42592592592592593,
+        0.33954155815972203
+      ],
+      "gold": 35947,
+      "xp": 1897,
+      "potions": 9,
+      "dead": false,
+      "phase": 2,
+      "id": "94-90-boss",
+      "foe": 481,
+      "max": 743,
+      "prepared": {
+        "id": "heraldLance",
+        "form": 2,
+        "element": "arcane",
+        "at": 54964.42430002882,
+        "duration": 0.8,
+        "x": 0.42592592592592593,
+        "y": 0.33954155815972203,
+        "gatePhase": 2
+      },
+      "uses": 5,
+      "distance": 76.73250452047719,
+      "sight": true,
+      "near": true,
+      "blind": true,
+      "eye": false,
+      "panel": ""
+    },
+    {
+      "clock": 54964.37150002863,
+      "scene": "cave",
+      "run": 94,
+      "floor": 90,
+      "level": 64,
+      "weapon": "weapon_staff_meteoric",
+      "hp": 64,
+      "vigor": 2.5969999999999835,
+      "mana": 135,
+      "pos": [
+        0.42316722425996256,
+        0.31530639194549887
+      ],
+      "gold": 35947,
+      "xp": 1897,
+      "potions": 9,
+      "dead": false,
+      "phase": 2,
+      "id": "94-90-boss",
+      "foe": 481,
+      "max": 743,
+      "prepared": {
+        "id": "heraldLance",
+        "form": 2,
+        "element": "arcane",
+        "at": 54964.42430002882,
+        "duration": 0.8,
+        "x": 0.42592592592592593,
+        "y": 0.33954155815972203,
+        "gatePhase": 2
+      },
+      "uses": 5,
+      "distance": 43.119980861860384,
+      "sight": true,
+      "near": true,
+      "blind": true,
+      "eye": false,
+      "panel": ""
+    },
+    {
+      "clock": 54964.523900028726,
+      "scene": "cave",
+      "run": 94,
+      "floor": 90,
+      "level": 64,
+      "weapon": "weapon_staff_meteoric",
+      "hp": 64,
+      "vigor": 2.9018000001907183,
+      "mana": 135,
+      "pos": [
+        0.420754027868763,
+        0.31168659735869964
+      ],
+      "gold": 35947,
+      "xp": 1897,
+      "potions": 9,
+      "dead": false,
+      "phase": 2,
+      "id": "94-90-boss",
+      "foe": 481,
+      "max": 743,
+      "prepared": null,
+      "uses": 6,
+      "distance": 34.99718685420948,
+      "sight": true,
+      "near": true,
+      "blind": true,
+      "eye": false,
+      "panel": ""
+    },
+    {
+      "clock": 54964.82200002863,
+      "scene": "cave",
+      "run": 94,
+      "floor": 90,
+      "level": 64,
+      "weapon": "weapon_staff_meteoric",
+      "hp": 53,
+      "vigor": 3.4979999999999833,
+      "mana": 135,
+      "pos": [
+        0.420754027868763,
+        0.31168659735869964
+      ],
+      "gold": 35947,
+      "xp": 1897,
+      "potions": 9,
+      "dead": false,
+      "phase": 2,
+      "id": "94-90-boss",
+      "foe": 481,
+      "max": 743,
+      "prepared": null,
+      "uses": 6,
+      "distance": 47.41013200557834,
+      "sight": true,
+      "near": true,
+      "blind": true,
+      "eye": false,
+      "panel": ""
+    },
+    {
+      "clock": 54964.97260002878,
+      "scene": "cave",
+      "run": 94,
+      "floor": 90,
+      "level": 64,
+      "weapon": "weapon_staff_meteoric",
+      "hp": 88,
+      "vigor": 3.7992000002860857,
+      "mana": 135,
+      "pos": [
+        0.4183060296139277,
+        0.3105620595269784
+      ],
+      "gold": 35947,
+      "xp": 1897,
+      "potions": 8,
+      "dead": false,
+      "phase": 2,
+      "id": "94-90-boss",
+      "foe": 481,
+      "max": 743,
+      "prepared": null,
+      "uses": 6,
+      "distance": 51.245791903995624,
+      "sight": true,
+      "near": true,
+      "blind": true,
+      "eye": false,
+      "panel": ""
+    },
+    {
+      "clock": 54965.424900028724,
+      "scene": "cave",
+      "run": 94,
+      "floor": 90,
+      "level": 64,
+      "weapon": "weapon_staff_meteoric",
+      "hp": 88,
+      "vigor": 4.703800000190718,
+      "mana": 112,
+      "pos": [
+        0.41063681828126725,
+        0.30703905118087055
+      ],
+      "gold": 35947,
+      "xp": 1897,
+      "potions": 8,
+      "dead": false,
+      "phase": 2,
+      "id": "94-90-boss",
+      "foe": 464,
+      "max": 743,
+      "prepared": null,
+      "uses": 6,
+      "distance": 37.57776747396211,
+      "sight": true,
+      "near": true,
+      "blind": true,
+      "eye": false,
+      "panel": ""
+    },
+    {
+      "clock": 54966.17200002862,
+      "scene": "cave",
+      "run": 94,
+      "floor": 90,
+      "level": 64,
+      "weapon": "weapon_staff_meteoric",
+      "hp": 75,
+      "vigor": 6.197999999999983,
+      "mana": 114,
+      "pos": [
+        0.41063681828126725,
+        0.30703905118087055
+      ],
+      "gold": 35947,
+      "xp": 1897,
+      "potions": 8,
+      "dead": false,
+      "phase": 2,
+      "id": "94-90-boss",
+      "foe": 464,
+      "max": 743,
+      "prepared": null,
+      "uses": 6,
+      "distance": 38.53457789228265,
+      "sight": true,
+      "near": true,
+      "blind": true,
+      "eye": false,
+      "panel": ""
+    },
+    {
+      "clock": 54966.472000028625,
+      "scene": "cave",
+      "run": 94,
+      "floor": 90,
+      "level": 64,
+      "weapon": "weapon_staff_meteoric",
+      "hp": 47,
+      "vigor": 6.797999999999983,
+      "mana": 114,
+      "pos": [
+        0.41063681828126725,
+        0.30703905118087055
+      ],
+      "gold": 35947,
+      "xp": 1897,
+      "potions": 8,
+      "dead": false,
+      "phase": 2,
+      "id": "94-90-boss",
+      "foe": 464,
+      "max": 743,
+      "prepared": null,
+      "uses": 6,
+      "distance": 39.09884320673394,
+      "sight": true,
+      "near": true,
+      "blind": true,
+      "eye": false,
+      "panel": ""
+    },
+    {
+      "clock": 54966.62100002862,
+      "scene": "cave",
+      "run": 94,
+      "floor": 90,
+      "level": 64,
+      "weapon": "weapon_staff_meteoric",
+      "hp": 71,
+      "vigor": 7.095999999999983,
+      "mana": 114,
+      "pos": [
+        0.41063681828126725,
+        0.30703905118087055
+      ],
+      "gold": 35947,
+      "xp": 1897,
+      "potions": 7,
+      "dead": false,
+      "phase": 2,
+      "id": "94-90-boss",
+      "foe": 464,
+      "max": 743,
+      "prepared": null,
+      "uses": 6,
+      "distance": 39.42782038420449,
+      "sight": true,
+      "near": true,
+      "blind": true,
+      "eye": false,
+      "panel": ""
+    },
+    {
+      "clock": 54966.77230002882,
+      "scene": "cave",
+      "run": 94,
+      "floor": 90,
+      "level": 64,
+      "weapon": "weapon_staff_meteoric",
+      "hp": 58,
+      "vigor": 2.398600000381453,
+      "mana": 114,
+      "pos": [
+        0.41063681828126725,
+        0.30703905118087055
+      ],
+      "gold": 35947,
+      "xp": 1897,
+      "potions": 7,
+      "dead": false,
+      "phase": 2,
+      "id": "94-90-boss",
+      "foe": 464,
+      "max": 743,
+      "prepared": {
+        "id": "heraldInversion",
+        "form": 9,
+        "element": "arcane",
+        "at": 54967.77230002882,
+        "duration": 1,
+        "x": 0.41063681828126725,
+        "y": 0.30703905118087055,
+        "gatePhase": 2,
+        "radiusPx": 56
+      },
+      "uses": 6,
+      "distance": 39.42782038420449,
+      "sight": true,
+      "near": true,
+      "blind": true,
+      "eye": false,
+      "panel": ""
+    },
+    {
+      "clock": 54966.93930002882,
+      "scene": "cave",
+      "run": 94,
+      "floor": 90,
+      "level": 64,
+      "weapon": "weapon_staff_meteoric",
+      "hp": 76,
+      "vigor": 2.7326000003814532,
+      "mana": 114,
+      "pos": [
+        0.41063681828126725,
+        0.30703905118087055
+      ],
+      "gold": 35947,
+      "xp": 1897,
+      "potions": 6,
+      "dead": false,
+      "phase": 2,
+      "id": "94-90-boss",
+      "foe": 464,
+      "max": 743,
+      "prepared": {
+        "id": "heraldInversion",
+        "form": 9,
+        "element": "arcane",
+        "at": 54967.77230002882,
+        "duration": 1,
+        "x": 0.41063681828126725,
+        "y": 0.30703905118087055,
+        "gatePhase": 2,
+        "radiusPx": 56
+      },
+      "uses": 6,
+      "distance": 39.42782038420449,
+      "sight": true,
+      "near": true,
+      "blind": true,
+      "eye": false,
+      "panel": ""
+    },
+    {
+      "clock": 54967.372400028726,
+      "scene": "cave",
+      "run": 94,
+      "floor": 90,
+      "level": 64,
+      "weapon": "weapon_staff_meteoric",
+      "hp": 73,
+      "vigor": 3.5988000001907183,
+      "mana": 117,
+      "pos": [
+        0.41063681828126725,
+        0.30703905118087055
+      ],
+      "gold": 35947,
+      "xp": 1897,
+      "potions": 6,
+      "dead": false,
+      "phase": 2,
+      "id": "94-90-boss",
+      "foe": 464,
+      "max": 743,
+      "prepared": {
+        "id": "heraldInversion",
+        "form": 9,
+        "element": "arcane",
+        "at": 54967.77230002882,
+        "duration": 1,
+        "x": 0.41063681828126725,
+        "y": 0.30703905118087055,
+        "gatePhase": 2,
+        "radiusPx": 56
+      },
+      "uses": 6,
+      "distance": 39.42782038420449,
+      "sight": true,
+      "near": true,
+      "blind": true,
+      "eye": false,
+      "panel": ""
+    },
+    {
+      "clock": 54967.82150002864,
+      "scene": "cave",
+      "run": 94,
+      "floor": 90,
+      "level": 64,
+      "weapon": "weapon_staff_meteoric",
+      "hp": 73,
+      "vigor": 4.496999999999984,
+      "mana": 117,
+      "pos": [
+        0.41063681828126725,
+        0.30703905118087055
+      ],
+      "gold": 35947,
+      "xp": 1897,
+      "potions": 6,
+      "dead": false,
+      "phase": 2,
+      "id": "94-90-boss",
+      "foe": 464,
+      "max": 743,
+      "prepared": null,
+      "uses": 7,
+      "distance": 39.42782038420449,
+      "sight": true,
+      "near": true,
+      "blind": true,
+      "eye": false,
+      "panel": ""
+    },
+    {
+      "clock": 54968.422600028774,
+      "scene": "cave",
+      "run": 94,
+      "floor": 90,
+      "level": 64,
+      "weapon": "weapon_staff_meteoric",
+      "hp": 62,
+      "vigor": 5.699200000286086,
+      "mana": 119,
+      "pos": [
+        0.41063681828126725,
+        0.30703905118087055
+      ],
+      "gold": 35947,
+      "xp": 1897,
+      "potions": 6,
+      "dead": false,
+      "phase": 2,
+      "id": "94-90-boss",
+      "foe": 464,
+      "max": 743,
+      "prepared": null,
+      "uses": 7,
+      "distance": 41.14991427512491,
+      "sight": true,
+      "near": true,
+      "blind": true,
+      "eye": false,
+      "panel": ""
+    },
+    {
+      "clock": 54968.572100028774,
+      "scene": "cave",
+      "run": 94,
+      "floor": 90,
+      "level": 64,
+      "weapon": "weapon_staff_meteoric",
+      "hp": 49,
+      "vigor": 5.9982000002860865,
+      "mana": 119,
+      "pos": [
+        0.41028546458166576,
+        0.3035102848344271
+      ],
+      "gold": 35947,
+      "xp": 1897,
+      "potions": 6,
+      "dead": false,
+      "phase": 2,
+      "id": "94-90-boss",
+      "foe": 464,
+      "max": 743,
+      "prepared": null,
+      "uses": 7,
+      "distance": 38.64165584361805,
+      "sight": true,
+      "near": true,
+      "blind": true,
+      "eye": false,
+      "panel": ""
+    },
+    {
+      "clock": 54968.73970002868,
+      "scene": "cave",
+      "run": 94,
+      "floor": 90,
+      "level": 64,
+      "weapon": "weapon_staff_meteoric",
+      "hp": 84,
+      "vigor": 6.333400000095351,
+      "mana": 119,
+      "pos": [
+        0.41278916720521247,
+        0.3043127589767817
+      ],
+      "gold": 35947,
+      "xp": 1897,
+      "potions": 5,
+      "dead": false,
+      "phase": 2,
+      "id": "94-90-boss",
+      "foe": 464,
+      "max": 743,
+      "prepared": null,
+      "uses": 7,
+      "distance": 48.36770703154483,
+      "sight": true,
+      "near": true,
+      "blind": true,
+      "eye": false,
+      "panel": ""
+    },
+    {
+      "clock": 54969.02150002863,
+      "scene": "cave",
+      "run": 94,
+      "floor": 90,
+      "level": 64,
+      "weapon": "weapon_staff_meteoric",
+      "hp": 73,
+      "vigor": 6.896999999999983,
+      "mana": 121,
+      "pos": [
+        0.41278916720521247,
+        0.3043127589767817
+      ],
+      "gold": 35947,
+      "xp": 1897,
+      "potions": 5,
+      "dead": false,
+      "phase": 2,
+      "id": "94-90-boss",
+      "foe": 464,
+      "max": 743,
+      "prepared": null,
+      "uses": 7,
+      "distance": 54.13503385730511,
+      "sight": true,
+      "near": true,
+      "blind": true,
+      "eye": false,
+      "panel": ""
+    },
+    {
+      "clock": 54969.625200028684,
+      "scene": "cave",
+      "run": 94,
+      "floor": 90,
+      "level": 64,
+      "weapon": "weapon_staff_meteoric",
+      "hp": 59,
+      "vigor": 3.1044000000953513,
+      "mana": 121,
+      "pos": [
+        0.41278916720521247,
+        0.3043127589767817
+      ],
+      "gold": 35947,
+      "xp": 1897,
+      "potions": 5,
+      "dead": false,
+      "phase": 2,
+      "id": "94-90-boss",
+      "foe": 464,
+      "max": 743,
+      "prepared": null,
+      "uses": 7,
+      "distance": 78.69500069869979,
+      "sight": true,
+      "near": true,
+      "blind": true,
+      "eye": false,
+      "panel": ""
+    },
+    {
+      "clock": 54969.77140002873,
+      "scene": "cave",
+      "run": 94,
+      "floor": 90,
+      "level": 64,
+      "weapon": "weapon_staff_meteoric",
+      "hp": 94,
+      "vigor": 3.396800000190719,
+      "mana": 121,
+      "pos": [
+        0.4136802990648752,
+        0.3014064179521584
+      ],
+      "gold": 35947,
+      "xp": 1897,
+      "potions": 4,
+      "dead": false,
+      "phase": 2,
+      "id": "94-90-boss",
+      "foe": 464,
+      "max": 743,
+      "prepared": null,
+      "uses": 7,
+      "distance": 82.75296210047266,
+      "sight": true,
+      "near": true,
+      "blind": true,
+      "eye": false,
+      "panel": ""
+    },
+    {
+      "clock": 54970.372800028825,
+      "scene": "cave",
+      "run": 94,
+      "floor": 90,
+      "level": 64,
+      "weapon": "weapon_staff_meteoric",
+      "hp": 81,
+      "vigor": 4.599600000381454,
+      "mana": 123,
+      "pos": [
+        0.41453085206786244,
+        0.27984068745490803
+      ],
+      "gold": 35947,
+      "xp": 1897,
+      "potions": 4,
+      "dead": false,
+      "phase": 2,
+      "id": "94-90-boss",
+      "foe": 464,
+      "max": 743,
+      "prepared": null,
+      "uses": 7,
+      "distance": 93.66849418906558,
+      "sight": true,
+      "near": true,
+      "blind": true,
+      "eye": false,
+      "panel": ""
+    },
+    {
+      "clock": 54970.52270002868,
+      "scene": "cave",
+      "run": 94,
+      "floor": 90,
+      "level": 64,
+      "weapon": "weapon_staff_meteoric",
+      "hp": 81,
+      "vigor": 4.899400000095351,
+      "mana": 123,
+      "pos": [
+        0.4123936126427749,
+        0.27505468652117276
+      ],
+      "gold": 35947,
+      "xp": 1897,
+      "potions": 4,
+      "dead": false,
+      "phase": 2,
+      "id": "94-90-boss",
+      "foe": 464,
+      "max": 743,
+      "prepared": {
+        "id": "heraldLance",
+        "form": 2,
+        "element": "arcane",
+        "at": 54971.322700028686,
+        "duration": 0.8,
+        "x": 0.4123936126427749,
+        "y": 0.27505468652117276,
+        "gatePhase": 2
+      },
+      "uses": 7,
+      "distance": 82.62857035084707,
+      "sight": true,
+      "near": true,
+      "blind": true,
+      "eye": false,
+      "panel": ""
+    },
+    {
+      "clock": 54971.12260002878,
+      "scene": "cave",
+      "run": 94,
+      "floor": 90,
+      "level": 64,
+      "weapon": "weapon_staff_meteoric",
+      "hp": 70,
+      "vigor": 6.0992000002860856,
+      "mana": 126,
+      "pos": [
+        0.41049289438073044,
+        0.2707983363574374
+      ],
+      "gold": 35947,
+      "xp": 1897,
+      "potions": 4,
+      "dead": false,
+      "phase": 2,
+      "id": "94-90-boss",
+      "foe": 464,
+      "max": 743,
+      "prepared": {
+        "id": "heraldLance",
+        "form": 2,
+        "element": "arcane",
+        "at": 54971.322700028686,
+        "duration": 0.8,
+        "x": 0.4123936126427749,
+        "y": 0.27505468652117276,
+        "gatePhase": 2
+      },
+      "uses": 7,
+      "distance": 73.0097539518925,
+      "sight": true,
+      "near": true,
+      "blind": true,
+      "eye": false,
+      "panel": ""
+    },
+    {
+      "clock": 54971.273500028634,
+      "scene": "cave",
+      "run": 94,
+      "floor": 90,
+      "level": 64,
+      "weapon": "weapon_staff_meteoric",
+      "hp": 59,
+      "vigor": 6.400999999999983,
+      "mana": 126,
+      "pos": [
+        0.4102085862689294,
+        0.2703193361716921
+      ],
+      "gold": 35947,
+      "xp": 1897,
+      "potions": 4,
+      "dead": false,
+      "phase": 2,
+      "id": "94-90-boss",
+      "foe": 464,
+      "max": 743,
+      "prepared": {
+        "id": "heraldLance",
+        "form": 2,
+        "element": "arcane",
+        "at": 54971.322700028686,
+        "duration": 0.8,
+        "x": 0.4123936126427749,
+        "y": 0.27505468652117276,
+        "gatePhase": 2
+      },
+      "uses": 7,
+      "distance": 71.75657188443613,
+      "sight": true,
+      "near": true,
+      "blind": true,
+      "eye": false,
+      "panel": ""
+    },
+    {
+      "clock": 54971.42280002883,
+      "scene": "cave",
+      "run": 94,
+      "floor": 90,
+      "level": 64,
+      "weapon": "weapon_staff_meteoric",
+      "hp": 94,
+      "vigor": 6.699600000381452,
+      "mana": 126,
+      "pos": [
+        0.40989678369002913,
+        0.2697940135128943
+      ],
+      "gold": 35947,
+      "xp": 1897,
+      "potions": 3,
+      "dead": false,
+      "phase": 2,
+      "id": "94-90-boss",
+      "foe": 464,
+      "max": 743,
+      "prepared": null,
+      "uses": 8,
+      "distance": 70.38472590911205,
+      "sight": true,
+      "near": true,
+      "blind": true,
+      "eye": false,
+      "panel": ""
+    },
+    {
+      "clock": 54971.57160002878,
+      "scene": "cave",
+      "run": 94,
+      "floor": 90,
+      "level": 64,
+      "weapon": "weapon_staff_meteoric",
+      "hp": 81,
+      "vigor": 6.997200000286085,
+      "mana": 126,
+      "pos": [
+        0.40989678369002913,
+        0.2697940135128943
+      ],
+      "gold": 35947,
+      "xp": 1897,
+      "potions": 3,
+      "dead": false,
+      "phase": 2,
+      "id": "94-90-boss",
+      "foe": 464,
+      "max": 743,
+      "prepared": null,
+      "uses": 8,
+      "distance": 73.2664116310739,
+      "sight": true,
+      "near": true,
+      "blind": true,
+      "eye": false,
+      "panel": ""
+    },
+    {
+      "clock": 54971.73790002873,
+      "scene": "cave",
+      "run": 94,
+      "floor": 90,
+      "level": 64,
+      "weapon": "weapon_staff_meteoric",
+      "hp": 45,
+      "vigor": 7.329800000190718,
+      "mana": 126,
+      "pos": [
+        0.40989678369002913,
+        0.2697940135128943
+      ],
+      "gold": 35947,
+      "xp": 1897,
+      "potions": 3,
+      "dead": false,
+      "phase": 2,
+      "id": "94-90-boss",
+      "foe": 464,
+      "max": 743,
+      "prepared": null,
+      "uses": 8,
+      "distance": 76.50795748296584,
+      "sight": true,
+      "near": true,
+      "blind": true,
+      "eye": false,
+      "panel": ""
+    },
+    {
+      "clock": 54971.88330002859,
+      "scene": "cave",
+      "run": 94,
+      "floor": 90,
+      "level": 64,
+      "weapon": "weapon_staff_meteoric",
+      "hp": 80,
+      "vigor": 2.620599999904616,
+      "mana": 126,
+      "pos": [
+        0.40989678369002913,
+        0.2697940135128943
+      ],
+      "gold": 35947,
+      "xp": 1897,
+      "potions": 2,
+      "dead": false,
+      "phase": 2,
+      "id": "94-90-boss",
+      "foe": 464,
+      "max": 743,
+      "prepared": null,
+      "uses": 8,
+      "distance": 71.47207881423097,
+      "sight": true,
+      "near": true,
+      "blind": true,
+      "eye": false,
+      "panel": ""
+    },
+    {
+      "clock": 54972.18600002863,
+      "scene": "cave",
+      "run": 94,
+      "floor": 90,
+      "level": 64,
+      "weapon": "weapon_staff_meteoric",
+      "hp": 69,
+      "vigor": 3.225999999999983,
+      "mana": 128,
+      "pos": [
+        0.40876295613039165,
+        0.26788374929908393
+      ],
+      "gold": 35947,
+      "xp": 1897,
+      "potions": 2,
+      "dead": false,
+      "phase": 2,
+      "id": "94-90-boss",
+      "foe": 464,
+      "max": 743,
+      "prepared": null,
+      "uses": 8,
+      "distance": 86.10760953339638,
+      "sight": true,
+      "near": true,
+      "blind": true,
+      "eye": false,
+      "panel": ""
+    },
+    {
+      "clock": 54972.93210002854,
+      "scene": "cave",
+      "run": 94,
+      "floor": 90,
+      "level": 64,
+      "weapon": "weapon_staff_meteoric",
+      "hp": 41,
+      "vigor": 4.718199999809249,
+      "mana": 128,
+      "pos": [
+        0.4064935985673335,
+        0.2640603526068779
+      ],
+      "gold": 35947,
+      "xp": 1897,
+      "potions": 2,
+      "dead": false,
+      "phase": 2,
+      "id": "94-90-boss",
+      "foe": 464,
+      "max": 743,
+      "prepared": null,
+      "uses": 8,
+      "distance": 98.24827519736408,
+      "sight": true,
+      "near": true,
+      "blind": true,
+      "eye": false,
+      "panel": ""
+    },
+    {
+      "clock": 54973.10170002869,
+      "scene": "cave",
+      "run": 94,
+      "floor": 90,
+      "level": 64,
+      "weapon": "weapon_staff_meteoric",
+      "hp": 62,
+      "vigor": 5.057400000095352,
+      "mana": 130,
+      "pos": [
+        0.4064935985673335,
+        0.2640603526068779
+      ],
+      "gold": 35947,
+      "xp": 1897,
+      "potions": 1,
+      "dead": false,
+      "phase": 2,
+      "id": "94-90-boss",
+      "foe": 464,
+      "max": 743,
+      "prepared": null,
+      "uses": 8,
+      "distance": 98.24827519736408,
+      "sight": true,
+      "near": true,
+      "blind": true,
+      "eye": false,
+      "panel": ""
+    },
+    {
+      "clock": 54973.683600028555,
+      "scene": "cave",
+      "run": 94,
+      "floor": 90,
+      "level": 64,
+      "weapon": "weapon_staff_meteoric",
+      "hp": 40,
+      "vigor": 6.22119999980925,
+      "mana": 130,
+      "pos": [
+        0.40195318099743393,
+        0.25641069095788055
+      ],
+      "gold": 35947,
+      "xp": 1897,
+      "potions": 1,
+      "dead": false,
+      "phase": 2,
+      "id": "94-90-boss",
+      "foe": 464,
+      "max": 743,
+      "prepared": {
+        "id": "heraldInversion",
+        "form": 9,
+        "element": "arcane",
+        "at": 54974.683600028555,
+        "duration": 1,
+        "x": 0.40195318099743393,
+        "y": 0.25641069095788055,
+        "gatePhase": 2,
+        "radiusPx": 56
+      },
+      "uses": 8,
+      "distance": 83.5903065787682,
+      "sight": true,
+      "near": true,
+      "blind": true,
+      "eye": false,
+      "panel": ""
+    },
+    {
+      "clock": 54973.85000002865,
+      "scene": "cave",
+      "run": 94,
+      "floor": 90,
+      "level": 64,
+      "weapon": "weapon_staff_meteoric",
+      "hp": 75,
+      "vigor": 6.553999999999985,
+      "mana": 130,
+      "pos": [
+        0.40195318099743393,
+        0.25641069095788055
+      ],
+      "gold": 35947,
+      "xp": 1897,
+      "potions": 0,
+      "dead": false,
+      "phase": 2,
+      "id": "94-90-boss",
+      "foe": 464,
+      "max": 743,
+      "prepared": {
+        "id": "heraldInversion",
+        "form": 9,
+        "element": "arcane",
+        "at": 54974.683600028555,
+        "duration": 1,
+        "x": 0.40195318099743393,
+        "y": 0.25641069095788055,
+        "gatePhase": 2,
+        "radiusPx": 56
+      },
+      "uses": 8,
+      "distance": 83.5903065787682,
+      "sight": true,
+      "near": true,
+      "blind": true,
+      "eye": false,
+      "panel": ""
+    },
+    {
+      "clock": 54974.28360002855,
+      "scene": "cave",
+      "run": 94,
+      "floor": 90,
+      "level": 64,
+      "weapon": "weapon_staff_meteoric",
+      "hp": 64,
+      "vigor": 2.4211999998092506,
+      "mana": 133,
+      "pos": [
+        0.40195318099743393,
+        0.25641069095788055
+      ],
+      "gold": 35947,
+      "xp": 1897,
+      "potions": 0,
+      "dead": false,
+      "phase": 2,
+      "id": "94-90-boss",
+      "foe": 464,
+      "max": 743,
+      "prepared": {
+        "id": "heraldInversion",
+        "form": 9,
+        "element": "arcane",
+        "at": 54974.683600028555,
+        "duration": 1,
+        "x": 0.40195318099743393,
+        "y": 0.25641069095788055,
+        "gatePhase": 2,
+        "radiusPx": 56
+      },
+      "uses": 8,
+      "distance": 83.5903065787682,
+      "sight": true,
+      "near": true,
+      "blind": true,
+      "eye": false,
+      "panel": ""
+    },
+    {
+      "clock": 54974.733100028556,
+      "scene": "cave",
+      "run": 94,
+      "floor": 90,
+      "level": 64,
+      "weapon": "weapon_staff_meteoric",
+      "hp": 64,
+      "vigor": 3.3201999998092506,
+      "mana": 133,
+      "pos": [
+        0.3971973968328358,
+        0.24902105058692484
+      ],
+      "gold": 35947,
+      "xp": 1897,
+      "potions": 0,
+      "dead": false,
+      "phase": 2,
+      "id": "94-90-boss",
+      "foe": 464,
+      "max": 743,
+      "prepared": null,
+      "uses": 9,
+      "distance": 63.699360778245314,
+      "sight": true,
+      "near": true,
+      "blind": true,
+      "eye": false,
+      "panel": ""
+    },
+    {
+      "clock": 54975.63260002856,
+      "scene": "cave",
+      "run": 94,
+      "floor": 90,
+      "level": 64,
+      "weapon": "weapon_staff_meteoric",
+      "hp": 44,
+      "vigor": 5.119199999809251,
+      "mana": 135,
+      "pos": [
+        0.38949259712713036,
+        0.23704916603858164
+      ],
+      "gold": 35947,
+      "xp": 1897,
+      "potions": 0,
+      "dead": false,
+      "phase": 2,
+      "id": "94-90-boss",
+      "foe": 464,
+      "max": 743,
+      "prepared": null,
+      "uses": 9,
+      "distance": 45.079678462061864,
+      "sight": true,
+      "near": true,
+      "blind": true,
+      "eye": false,
+      "panel": ""
+    },
+    {
+      "clock": 54975.7852000287,
+      "scene": "cave",
+      "run": 94,
+      "floor": 90,
+      "level": 64,
+      "weapon": "weapon_staff_meteoric",
+      "hp": 31,
+      "vigor": 0.42440000009535284,
+      "mana": 135,
+      "pos": [
+        0.38649401252042065,
+        0.23417069645842795
+      ],
+      "gold": 35947,
+      "xp": 1897,
+      "potions": 0,
+      "dead": false,
+      "phase": 2,
+      "id": "94-90-boss",
+      "foe": 406,
+      "max": 743,
+      "prepared": null,
+      "uses": 9,
+      "distance": 40.11675748657536,
+      "sight": true,
+      "near": true,
+      "blind": true,
+      "eye": false,
+      "panel": ""
+    },
+    {
+      "clock": 54976.533400028755,
+      "scene": "cave",
+      "run": 94,
+      "floor": 90,
+      "level": 64,
+      "weapon": "weapon_staff_meteoric",
+      "hp": 20,
+      "vigor": 1.9208000001907204,
+      "mana": 137,
+      "pos": [
+        0.38649401252042065,
+        0.23417069645842795
+      ],
+      "gold": 35947,
+      "xp": 1897,
+      "potions": 0,
+      "dead": false,
+      "phase": 2,
+      "id": "94-90-boss",
+      "foe": 406,
+      "max": 743,
+      "prepared": null,
+      "uses": 9,
+      "distance": 86.05743820123371,
+      "sight": true,
+      "near": true,
+      "blind": true,
+      "eye": false,
+      "panel": ""
+    },
+    {
+      "clock": 54976.681400028756,
+      "scene": "cave",
+      "run": 94,
+      "floor": 90,
+      "level": 64,
+      "weapon": "weapon_staff_meteoric",
+      "hp": 6,
+      "vigor": 2.2168000001907204,
+      "mana": 137,
+      "pos": [
+        0.38649401252042065,
+        0.23417069645842795
+      ],
+      "gold": 35947,
+      "xp": 1897,
+      "potions": 0,
+      "dead": false,
+      "phase": 2,
+      "id": "94-90-boss",
+      "foe": 406,
+      "max": 743,
+      "prepared": null,
+      "uses": 9,
+      "distance": 92.96787820300983,
+      "sight": true,
+      "near": true,
+      "blind": true,
+      "eye": false,
+      "panel": ""
+    },
+    {
+      "clock": 54977.43130002862,
+      "scene": "cave",
+      "run": 94,
+      "floor": 90,
+      "level": 64,
+      "weapon": "weapon_staff_meteoric",
+      "hp": 6,
+      "vigor": 3.716599999904618,
+      "mana": 115,
+      "pos": [
+        0.3888888888888889,
+        0.21713378228081603
+      ],
+      "gold": 35947,
+      "xp": 1897,
+      "potions": 0,
+      "dead": false,
+      "phase": 2,
+      "id": "94-90-boss",
+      "foe": 406,
+      "max": 743,
+      "prepared": {
+        "id": "heraldLance",
+        "form": 2,
+        "element": "arcane",
+        "at": 54978.23130002862,
+        "duration": 0.8,
+        "x": 0.3888888888888889,
+        "y": 0.21713378228081603,
+        "gatePhase": 2
+      },
+      "uses": 9,
+      "distance": 80.2045838602886,
+      "sight": true,
+      "near": true,
+      "blind": true,
+      "eye": false,
+      "panel": ""
+    },
+    {
+      "clock": 54977.73290002876,
+      "scene": "cave",
+      "run": 94,
+      "floor": 90,
+      "level": 64,
+      "weapon": "weapon_staff_meteoric",
+      "hp": 6,
+      "vigor": 4.31980000019072,
+      "mana": 115,
+      "pos": [
+        0.38858837080866454,
+        0.20788255621299678
+      ],
+      "gold": 35947,
+      "xp": 1897,
+      "potions": 0,
+      "dead": false,
+      "phase": 2,
+      "id": "94-90-boss",
+      "foe": 389,
+      "max": 743,
+      "prepared": {
+        "id": "heraldLance",
+        "form": 2,
+        "element": "arcane",
+        "at": 54978.23130002862,
+        "duration": 0.8,
+        "x": 0.3888888888888889,
+        "y": 0.21713378228081603,
+        "gatePhase": 2
+      },
+      "uses": 9,
+      "distance": 61.24352100180411,
+      "sight": true,
+      "near": true,
+      "blind": true,
+      "eye": false,
+      "panel": ""
+    },
+    {
+      "clock": 54978.03220002871,
+      "scene": "cave",
+      "run": 94,
+      "floor": 90,
+      "level": 64,
+      "weapon": null,
+      "hp": 0,
+      "vigor": 4.918400000095352,
+      "mana": 117,
+      "pos": [
+        0.38315732116605505,
+        0.19973598174908247
+      ],
+      "gold": 0,
+      "xp": 0,
+      "potions": 0,
+      "dead": true,
+      "phase": 2,
+      "id": "94-90-boss",
+      "foe": 389,
+      "max": 743,
+      "prepared": {
+        "id": "heraldLance",
+        "form": 2,
+        "element": "arcane",
+        "at": 54978.23130002862,
+        "duration": 0.8,
+        "x": 0.3888888888888889,
+        "y": 0.21713378228081603,
+        "gatePhase": 2
+      },
+      "uses": 9,
+      "distance": 47.246817178967156,
+      "sight": true,
+      "near": true,
+      "blind": true,
+      "eye": false,
+      "panel": ""
+    }
+  ]
+}

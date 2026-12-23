@@ -1,0 +1,47 @@
+{
+  "campanha": {
+    "dia": 5,
+    "ouro": 263,
+    "obra": [
+      "coop"
+    ],
+    "rebanho": {
+      "animal_chicken": {
+        "fed": 4,
+        "neglect": 0,
+        "days": 0,
+        "stock": 1,
+        "remainder": 0
+      }
+    },
+    "recibo": 228
+  },
+  "romance": [
+    {
+      "stage": 2,
+      "gift": 0,
+      "talk": 0,
+      "day": 1,
+      "dia": 1
+    },
+    {
+      "stage": 3,
+      "gift": 0,
+      "talk": 0,
+      "day": 1,
+      "dia": 2
+    }
+  ],
+  "alvos_genericos": [
+    "sq_ozzra_3",
+    "sq_eiran_2",
+    "sq_alaric_1",
+    "sq_alaric_3",
+    "sq_savra_2"
+  ],
+  "entregues": 69,
+  "agua": {
+    "unidades": 10,
+    "vigorGasto": 0
+  }
+}

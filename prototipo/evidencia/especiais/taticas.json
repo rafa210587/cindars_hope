@@ -1,0 +1,8528 @@
+{
+  "enemy_meteor_ooze_king": {
+    "near": {
+      "level": 1,
+      "offset": 65,
+      "profile": "tank_slow_push",
+      "side": 0,
+      "actions": [
+        "action_stone_rat_melee",
+        "action_stone_rat_special",
+        "action_stone_rat_melee"
+      ],
+      "first": 1.25,
+      "range": 28,
+      "windup": 0.5,
+      "cd": 1.6,
+      "damage": 8
+    },
+    "far": {
+      "level": 1,
+      "offset": 200,
+      "profile": "tank_slow_push",
+      "side": 0,
+      "actions": [
+        "action_stone_rat_melee",
+        "action_stone_rat_special"
+      ],
+      "first": 5.55,
+      "range": 29,
+      "windup": 0.5,
+      "cd": 1.6,
+      "damage": 8
+    },
+    "deep": {
+      "level": 100,
+      "offset": 65,
+      "profile": "tank_slow_push",
+      "side": 0,
+      "actions": [
+        "action_stone_rat_melee",
+        "action_stone_rat_special",
+        "action_stone_rat_melee"
+      ],
+      "first": 1.25,
+      "range": 28,
+      "windup": 0.5,
+      "cd": 1.442,
+      "damage": 21
+    }
+  },
+  "enemy_abyssal_riftstalker": {
+    "near": {
+      "level": 1,
+      "offset": 65,
+      "profile": "phase_short_blink",
+      "side": 24,
+      "actions": [
+        "riftClaw",
+        "riftPounce",
+        "riftClaw"
+      ],
+      "first": 0.5,
+      "range": 28,
+      "windup": 0.38,
+      "cd": 1.6,
+      "damage": 15
+    },
+    "far": {
+      "level": 1,
+      "offset": 200,
+      "profile": "phase_short_blink",
+      "side": 54,
+      "actions": [
+        "riftClaw",
+        "riftPounce"
+      ],
+      "first": 2.5,
+      "range": 26,
+      "windup": 0.38,
+      "cd": 1.6,
+      "damage": 15
+    },
+    "deep": {
+      "level": 100,
+      "offset": 65,
+      "profile": "phase_short_blink",
+      "side": 24,
+      "actions": [
+        "riftClaw",
+        "riftPounce",
+        "riftClaw"
+      ],
+      "first": 0.5,
+      "range": 28,
+      "windup": 0.38,
+      "cd": 1.204,
+      "damage": 34
+    }
+  },
+  "enemy_abyssal_void_reaver": {
+    "near": {
+      "level": 1,
+      "offset": 65,
+      "profile": "ground_chase",
+      "side": 0,
+      "actions": [
+        "reaverSlash",
+        "reaverPhaseRend"
+      ],
+      "first": 0.15,
+      "range": 56,
+      "windup": 0.5,
+      "cd": 2.4,
+      "damage": 15
+    },
+    "far": {
+      "level": 1,
+      "offset": 200,
+      "profile": "ground_chase",
+      "side": 0,
+      "actions": [
+        "reaverSlash",
+        "reaverPhaseRend"
+      ],
+      "first": 1.7,
+      "range": 54,
+      "windup": 0.5,
+      "cd": 2.4,
+      "damage": 15
+    },
+    "deep": {
+      "level": 100,
+      "offset": 65,
+      "profile": "ground_chase",
+      "side": 0,
+      "actions": [
+        "reaverSlash",
+        "reaverPhaseRend",
+        "reaverSlash"
+      ],
+      "first": 0.15,
+      "range": 56,
+      "windup": 0.5,
+      "cd": 1.806,
+      "damage": 34
+    }
+  },
+  "enemy_ash_crawler": {
+    "near": {
+      "level": 1,
+      "offset": 65,
+      "profile": "ground_chase",
+      "side": 0,
+      "actions": [
+        "action_ash_crawler_melee",
+        "action_ash_crawler_special",
+        "action_ash_crawler_special",
+        "action_ash_crawler_special"
+      ],
+      "first": 0.4,
+      "range": 32,
+      "windup": 0.38,
+      "cd": 1.8,
+      "damage": 15
+    },
+    "far": {
+      "level": 1,
+      "offset": 200,
+      "profile": "ground_chase",
+      "side": 0,
+      "actions": [
+        "action_ash_crawler_melee",
+        "action_ash_crawler_special",
+        "action_ash_crawler_special",
+        "action_ash_crawler_special"
+      ],
+      "first": 1.85,
+      "range": 28,
+      "windup": 0.38,
+      "cd": 1.8,
+      "damage": 15
+    },
+    "deep": {
+      "level": 100,
+      "offset": 65,
+      "profile": "ground_chase",
+      "side": 0,
+      "actions": [
+        "action_ash_crawler_melee",
+        "action_ash_crawler_special",
+        "action_ash_crawler_special",
+        "action_ash_crawler_special"
+      ],
+      "first": 0.4,
+      "range": 32,
+      "windup": 0.38,
+      "cd": 1.354,
+      "damage": 34
+    }
+  },
+  "enemy_blackroot_sprout": {
+    "near": {
+      "level": 1,
+      "offset": 65,
+      "profile": "protect_anchor",
+      "side": 0,
+      "actions": [
+        "action_blackroot_sprout_melee",
+        "action_blackroot_sprout_special",
+        "action_blackroot_sprout_melee"
+      ],
+      "first": 0.15,
+      "range": 56,
+      "windup": 0.5,
+      "cd": 2.4,
+      "damage": 9
+    },
+    "far": {
+      "level": 1,
+      "offset": 200,
+      "profile": "protect_anchor",
+      "side": 0,
+      "actions": []
+    },
+    "deep": {
+      "level": 100,
+      "offset": 65,
+      "profile": "protect_anchor",
+      "side": 0,
+      "actions": [
+        "action_blackroot_sprout_melee",
+        "action_blackroot_sprout_special",
+        "action_blackroot_sprout_melee",
+        "action_blackroot_sprout_special"
+      ],
+      "first": 0.15,
+      "range": 56,
+      "windup": 0.5,
+      "cd": 1.806,
+      "damage": 28
+    }
+  },
+  "enemy_blackstone_wyvern": {
+    "near": {
+      "level": 1,
+      "offset": 65,
+      "profile": "tank_slow_push",
+      "side": 0,
+      "actions": [
+        "action_cindershard_wyrm_melee",
+        "action_cindershard_wyrm_melee",
+        "wyvernBarbedSting"
+      ],
+      "first": 0.9,
+      "range": 30,
+      "windup": 0.38,
+      "cd": 1.8,
+      "damage": 15
+    },
+    "far": {
+      "level": 1,
+      "offset": 200,
+      "profile": "tank_slow_push",
+      "side": 0,
+      "actions": [
+        "action_cindershard_wyrm_melee",
+        "action_cindershard_wyrm_melee"
+      ],
+      "first": 4.2,
+      "range": 31,
+      "windup": 0.38,
+      "cd": 1.8,
+      "damage": 15
+    },
+    "deep": {
+      "level": 100,
+      "offset": 65,
+      "profile": "tank_slow_push",
+      "side": 0,
+      "actions": [
+        "action_cindershard_wyrm_melee",
+        "action_cindershard_wyrm_melee",
+        "wyvernBarbedSting"
+      ],
+      "first": 0.9,
+      "range": 30,
+      "windup": 0.38,
+      "cd": 1.355,
+      "damage": 34
+    }
+  },
+  "enemy_cave_bat": {
+    "near": {
+      "level": 1,
+      "offset": 65,
+      "profile": "kite_ranged",
+      "side": 74,
+      "actions": [
+        "action_roost_cave_bat_melee",
+        "action_roost_cave_bat_special"
+      ],
+      "first": 0.45,
+      "range": 25,
+      "windup": 0.38,
+      "cd": 1.6,
+      "damage": 2
+    },
+    "far": {
+      "level": 1,
+      "offset": 200,
+      "profile": "kite_ranged",
+      "side": 72,
+      "actions": [
+        "action_roost_cave_bat_melee",
+        "action_roost_cave_bat_special"
+      ],
+      "first": 1.8,
+      "range": 25,
+      "windup": 0.38,
+      "cd": 1.6,
+      "damage": 2
+    },
+    "deep": {
+      "level": 100,
+      "offset": 65,
+      "profile": "kite_ranged",
+      "side": 72,
+      "actions": [
+        "action_roost_cave_bat_melee",
+        "action_roost_cave_bat_special",
+        "action_roost_cave_bat_melee"
+      ],
+      "first": 0.45,
+      "range": 25,
+      "windup": 0.38,
+      "cd": 1.204,
+      "damage": 21
+    }
+  },
+  "enemy_cave_mite": {
+    "near": {
+      "level": 1,
+      "offset": 65,
+      "profile": "swarm_erratic",
+      "side": 1,
+      "actions": [
+        "action_verdant_mite_melee",
+        "action_verdant_mite_special"
+      ],
+      "first": 0.45,
+      "range": 28,
+      "windup": 0.38,
+      "cd": 1.6,
+      "damage": 2
+    },
+    "far": {
+      "level": 1,
+      "offset": 200,
+      "profile": "swarm_erratic",
+      "side": 18,
+      "actions": [
+        "action_verdant_mite_melee",
+        "action_verdant_mite_special"
+      ],
+      "first": 1.95,
+      "range": 27,
+      "windup": 0.38,
+      "cd": 1.6,
+      "damage": 2
+    },
+    "deep": {
+      "level": 100,
+      "offset": 65,
+      "profile": "swarm_erratic",
+      "side": 1,
+      "actions": [
+        "action_verdant_mite_melee",
+        "action_verdant_mite_special"
+      ],
+      "first": 0.45,
+      "range": 28,
+      "windup": 0.38,
+      "cd": 1.204,
+      "damage": 21
+    }
+  },
+  "enemy_cinder_spitter": {
+    "near": {
+      "level": 1,
+      "offset": 65,
+      "profile": "kite_ranged",
+      "side": 72,
+      "actions": [
+        "action_cinder_shade_melee",
+        "action_cinder_shade_special",
+        "action_cinder_shade_melee"
+      ],
+      "first": 0.45,
+      "range": 30,
+      "windup": 0.38,
+      "cd": 1.8,
+      "damage": 11
+    },
+    "far": {
+      "level": 1,
+      "offset": 200,
+      "profile": "kite_ranged",
+      "side": 64,
+      "actions": [
+        "action_cinder_shade_melee",
+        "action_cinder_shade_special"
+      ],
+      "first": 2,
+      "range": 28,
+      "windup": 0.38,
+      "cd": 1.8,
+      "damage": 11
+    },
+    "deep": {
+      "level": 100,
+      "offset": 65,
+      "profile": "kite_ranged",
+      "side": 70,
+      "actions": [
+        "action_cinder_shade_melee",
+        "action_cinder_shade_special",
+        "action_cinder_shade_melee",
+        "action_cinder_shade_special"
+      ],
+      "first": 0.45,
+      "range": 30,
+      "windup": 0.38,
+      "cd": 1.355,
+      "damage": 30
+    }
+  },
+  "enemy_clockwork_guard": {
+    "near": {
+      "level": 1,
+      "offset": 65,
+      "profile": "guard_stationary",
+      "side": 0,
+      "actions": [
+        "action_construct_sentry_melee",
+        "action_construct_sentry_special"
+      ],
+      "first": 0.35,
+      "range": 39,
+      "windup": 1,
+      "cd": 2.8,
+      "damage": 15
+    },
+    "far": {
+      "level": 1,
+      "offset": 200,
+      "profile": "guard_stationary",
+      "side": 0,
+      "actions": []
+    },
+    "deep": {
+      "level": 100,
+      "offset": 65,
+      "profile": "guard_stationary",
+      "side": 0,
+      "actions": [
+        "action_construct_sentry_melee",
+        "action_construct_sentry_special"
+      ],
+      "first": 0.35,
+      "range": 39,
+      "windup": 1,
+      "cd": 2.107,
+      "damage": 34
+    }
+  },
+  "enemy_cold_cult_acolyte": {
+    "near": {
+      "level": 1,
+      "offset": 65,
+      "profile": "caster_keep_away",
+      "side": 99,
+      "actions": [
+        "action_coldcult_preacher_ranged",
+        "action_coldcult_preacher_ranged",
+        "action_coldcult_preacher_ranged"
+      ],
+      "first": 0.05,
+      "range": 65,
+      "windup": 0.8,
+      "cd": 2.8,
+      "damage": 7
+    },
+    "far": {
+      "level": 1,
+      "offset": 200,
+      "profile": "caster_keep_away",
+      "side": 105,
+      "actions": [
+        "action_coldcult_preacher_ranged",
+        "action_coldcult_preacher_ranged",
+        "action_coldcult_preacher_ranged"
+      ],
+      "first": 0.05,
+      "range": 200,
+      "windup": 0.8,
+      "cd": 2.8,
+      "damage": 7
+    },
+    "deep": {
+      "level": 100,
+      "offset": 65,
+      "profile": "caster_keep_away",
+      "side": 97,
+      "actions": [
+        "action_coldcult_preacher_ranged",
+        "action_coldcult_preacher_ranged",
+        "action_coldcult_preacher_ranged"
+      ],
+      "first": 0.05,
+      "range": 65,
+      "windup": 0.8,
+      "cd": 2.107,
+      "damage": 26
+    }
+  },
+  "enemy_corrupted_bone_knight": {
+    "near": {
+      "level": 1,
+      "offset": 65,
+      "profile": "guard_stationary",
+      "side": 0,
+      "actions": [
+        "action_corrupted_bone_knight_melee",
+        "corruptedCleave"
+      ],
+      "first": 0.3,
+      "range": 44,
+      "windup": 0.8,
+      "cd": 2.5,
+      "damage": 15
+    },
+    "far": {
+      "level": 1,
+      "offset": 200,
+      "profile": "guard_stationary",
+      "side": 0,
+      "actions": []
+    },
+    "deep": {
+      "level": 100,
+      "offset": 65,
+      "profile": "guard_stationary",
+      "side": 0,
+      "actions": [
+        "action_corrupted_bone_knight_melee",
+        "corruptedCleave"
+      ],
+      "first": 0.3,
+      "range": 44,
+      "windup": 0.8,
+      "cd": 1.881,
+      "damage": 34
+    }
+  },
+  "enemy_corrupted_draconic_spawn": {
+    "near": {
+      "level": 1,
+      "offset": 65,
+      "profile": "tank_slow_push",
+      "side": 0,
+      "actions": [
+        "action_draconic_wyrmling_melee",
+        "toxicBroodBreath"
+      ],
+      "first": 0.85,
+      "range": 26,
+      "windup": 0.38,
+      "cd": 1.6,
+      "damage": 15
+    },
+    "far": {
+      "level": 1,
+      "offset": 200,
+      "profile": "tank_slow_push",
+      "side": 0,
+      "actions": [
+        "action_draconic_wyrmling_melee",
+        "toxicBroodBreath"
+      ],
+      "first": 3.65,
+      "range": 27,
+      "windup": 0.38,
+      "cd": 1.6,
+      "damage": 15
+    },
+    "deep": {
+      "level": 100,
+      "offset": 65,
+      "profile": "tank_slow_push",
+      "side": 0,
+      "actions": [
+        "action_draconic_wyrmling_melee",
+        "toxicBroodBreath",
+        "action_draconic_wyrmling_melee"
+      ],
+      "first": 0.85,
+      "range": 26,
+      "windup": 0.38,
+      "cd": 1.204,
+      "damage": 34
+    }
+  },
+  "enemy_corrupted_lich_shard": {
+    "near": {
+      "level": 1,
+      "offset": 65,
+      "profile": "swarm_erratic",
+      "side": 0,
+      "actions": [
+        "action_corrupted_lich_shard_void_shard",
+        "action_corrupted_lich_shard_void_shard",
+        "shardCallBones"
+      ],
+      "first": 0.05,
+      "range": 65,
+      "windup": 0.49,
+      "cd": 2,
+      "damage": 15
+    },
+    "far": {
+      "level": 1,
+      "offset": 200,
+      "profile": "swarm_erratic",
+      "side": 0,
+      "actions": [
+        "action_corrupted_lich_shard_void_shard",
+        "action_corrupted_lich_shard_void_shard",
+        "shardCallBones"
+      ],
+      "first": 0.35,
+      "range": 176,
+      "windup": 0.49,
+      "cd": 2,
+      "damage": 15
+    },
+    "deep": {
+      "level": 100,
+      "offset": 65,
+      "profile": "swarm_erratic",
+      "side": 0,
+      "actions": [
+        "action_corrupted_lich_shard_void_shard",
+        "action_corrupted_lich_shard_void_shard",
+        "shardCallBones"
+      ],
+      "first": 0.05,
+      "range": 65,
+      "windup": 0.49,
+      "cd": 1.505,
+      "damage": 34
+    }
+  },
+  "enemy_cracked_bone": {
+    "near": {
+      "level": 1,
+      "offset": 65,
+      "profile": "ground_chase",
+      "side": 0,
+      "actions": [
+        "action_cracked_bone_bone_swing",
+        "action_cracked_bone_bone_swing",
+        "action_cracked_bone_bone_swing"
+      ],
+      "first": 0.5,
+      "range": 25,
+      "windup": 0.45,
+      "cd": 2,
+      "damage": 5
+    },
+    "far": {
+      "level": 1,
+      "offset": 200,
+      "profile": "ground_chase",
+      "side": 0,
+      "actions": [
+        "action_cracked_bone_bone_swing",
+        "action_cracked_bone_bone_swing",
+        "action_cracked_bone_bone_swing"
+      ],
+      "first": 2,
+      "range": 28,
+      "windup": 0.45,
+      "cd": 2,
+      "damage": 5
+    },
+    "deep": {
+      "level": 100,
+      "offset": 65,
+      "profile": "ground_chase",
+      "side": 0,
+      "actions": [
+        "action_cracked_bone_bone_swing",
+        "action_cracked_bone_bone_swing",
+        "action_cracked_bone_bone_swing",
+        "action_cracked_bone_bone_swing"
+      ],
+      "first": 0.5,
+      "range": 25,
+      "windup": 0.45,
+      "cd": 1.505,
+      "damage": 24
+    }
+  },
+  "enemy_crystal_leaper": {
+    "near": {
+      "level": 1,
+      "offset": 65,
+      "profile": "leaper",
+      "side": 62,
+      "actions": [
+        "action_crystal_hound_melee",
+        "action_crystal_hound_special"
+      ],
+      "first": 0.45,
+      "range": 28,
+      "windup": 0.38,
+      "cd": 1.6,
+      "damage": 7
+    },
+    "far": {
+      "level": 1,
+      "offset": 200,
+      "profile": "leaper",
+      "side": 65,
+      "actions": [
+        "action_crystal_hound_melee",
+        "action_crystal_hound_special"
+      ],
+      "first": 2.25,
+      "range": 25,
+      "windup": 0.38,
+      "cd": 1.6,
+      "damage": 7
+    },
+    "deep": {
+      "level": 100,
+      "offset": 65,
+      "profile": "leaper",
+      "side": 59,
+      "actions": [
+        "action_crystal_hound_melee",
+        "action_crystal_hound_special"
+      ],
+      "first": 0.45,
+      "range": 28,
+      "windup": 0.38,
+      "cd": 1.204,
+      "damage": 26
+    }
+  },
+  "enemy_draconic_ashspitter": {
+    "near": {
+      "level": 1,
+      "offset": 65,
+      "profile": "kite_ranged",
+      "side": 108,
+      "actions": [
+        "action_sulfur_wyrmling_ranged",
+        "action_sulfur_wyrmling_ranged",
+        "action_draconic_ashspitter_ember_cloud"
+      ],
+      "first": 0.05,
+      "range": 65,
+      "windup": 0.49,
+      "cd": 2.2,
+      "damage": 10
+    },
+    "far": {
+      "level": 1,
+      "offset": 200,
+      "profile": "kite_ranged",
+      "side": 109,
+      "actions": [
+        "action_sulfur_wyrmling_ranged",
+        "action_sulfur_wyrmling_ranged",
+        "action_draconic_ashspitter_ember_cloud"
+      ],
+      "first": 0.05,
+      "range": 200,
+      "windup": 0.49,
+      "cd": 2.2,
+      "damage": 10
+    },
+    "deep": {
+      "level": 100,
+      "offset": 65,
+      "profile": "kite_ranged",
+      "side": 48,
+      "actions": [
+        "action_sulfur_wyrmling_ranged",
+        "action_sulfur_wyrmling_ranged",
+        "action_draconic_ashspitter_ember_cloud"
+      ],
+      "first": 0.05,
+      "range": 65,
+      "windup": 0.49,
+      "cd": 1.655,
+      "damage": 29
+    }
+  },
+  "enemy_draconic_elder_kin": {
+    "near": {
+      "level": 1,
+      "offset": 65,
+      "profile": "tank_slow_push",
+      "side": 0,
+      "actions": [
+        "action_draconic_elder_melee",
+        "action_draconic_elder_special"
+      ],
+      "first": 0.8,
+      "range": 31,
+      "windup": 0.38,
+      "cd": 1.8,
+      "damage": 15
+    },
+    "far": {
+      "level": 1,
+      "offset": 200,
+      "profile": "tank_slow_push",
+      "side": 0,
+      "actions": [
+        "action_draconic_elder_melee",
+        "action_draconic_elder_special"
+      ],
+      "first": 3.8,
+      "range": 31,
+      "windup": 0.38,
+      "cd": 1.8,
+      "damage": 15
+    },
+    "deep": {
+      "level": 100,
+      "offset": 65,
+      "profile": "tank_slow_push",
+      "side": 0,
+      "actions": [
+        "action_draconic_elder_melee",
+        "action_draconic_elder_special"
+      ],
+      "first": 0.8,
+      "range": 31,
+      "windup": 0.38,
+      "cd": 1.355,
+      "damage": 34
+    }
+  },
+  "enemy_draconic_void_wyrm": {
+    "near": {
+      "level": 1,
+      "offset": 65,
+      "profile": "tank_slow_push",
+      "side": 0,
+      "actions": [
+        "action_corrupt_pseudowyrm_ranged",
+        "action_corrupt_pseudowyrm_ranged",
+        "voidWyrmBreathBeam"
+      ],
+      "first": 0.05,
+      "range": 65,
+      "windup": 0.8,
+      "cd": 2.8,
+      "damage": 13
+    },
+    "far": {
+      "level": 1,
+      "offset": 200,
+      "profile": "tank_slow_push",
+      "side": 0,
+      "actions": [
+        "action_corrupt_pseudowyrm_ranged",
+        "action_corrupt_pseudowyrm_ranged",
+        "voidWyrmBreathBeam"
+      ],
+      "first": 0.05,
+      "range": 200,
+      "windup": 0.8,
+      "cd": 2.8,
+      "damage": 13
+    },
+    "deep": {
+      "level": 100,
+      "offset": 65,
+      "profile": "tank_slow_push",
+      "side": 0,
+      "actions": [
+        "action_corrupt_pseudowyrm_ranged",
+        "action_corrupt_pseudowyrm_ranged",
+        "voidWyrmBreathBeam"
+      ],
+      "first": 0.05,
+      "range": 65,
+      "windup": 0.8,
+      "cd": 2.107,
+      "damage": 33
+    }
+  },
+  "enemy_drow_arcane_adept": {
+    "near": {
+      "level": 1,
+      "offset": 65,
+      "profile": "caster_keep_away",
+      "side": 62,
+      "actions": [
+        "action_veilkin_witch_ranged",
+        "action_veilkin_witch_ranged",
+        "action_veilkin_witch_ranged",
+        "action_veilkin_witch_ranged",
+        "action_veilkin_witch_ranged",
+        "action_veilkin_witch_ranged"
+      ],
+      "first": 0.05,
+      "range": 65,
+      "windup": 0.8,
+      "damage": 36,
+      "cd": 2.8
+    },
+    "far": {
+      "level": 1,
+      "offset": 200,
+      "profile": "caster_keep_away",
+      "side": 55,
+      "actions": [
+        "action_veilkin_witch_ranged",
+        "action_veilkin_witch_ranged",
+        "action_veilkin_witch_ranged",
+        "action_veilkin_witch_ranged",
+        "action_veilkin_witch_ranged",
+        "action_veilkin_witch_ranged"
+      ],
+      "first": 0.05,
+      "range": 200,
+      "windup": 0.8,
+      "damage": 12,
+      "cd": 2.8
+    },
+    "deep": {
+      "level": 100,
+      "offset": 65,
+      "profile": "caster_keep_away",
+      "side": 0,
+      "actions": [
+        "action_veilkin_witch_ranged",
+        "action_veilkin_witch_ranged",
+        "action_veilkin_witch_ranged"
+      ],
+      "first": 0.05,
+      "range": 65,
+      "windup": 0.8,
+      "damage": 93
+    }
+  },
+  "enemy_drow_shadow_warden": {
+    "near": {
+      "level": 1,
+      "offset": 65,
+      "profile": "guard_stationary",
+      "side": 0,
+      "actions": [
+        "wardenCleave",
+        "wardenBash"
+      ],
+      "first": 0.4,
+      "range": 36,
+      "windup": 0.65,
+      "cd": 3,
+      "damage": 15
+    },
+    "far": {
+      "level": 1,
+      "offset": 200,
+      "profile": "guard_stationary",
+      "side": 0,
+      "actions": []
+    },
+    "deep": {
+      "level": 100,
+      "offset": 65,
+      "profile": "guard_stationary",
+      "side": 0,
+      "actions": [
+        "wardenCleave",
+        "wardenBash",
+        "wardenCleave"
+      ],
+      "first": 0.4,
+      "range": 36,
+      "windup": 0.65,
+      "cd": 2.257,
+      "damage": 34
+    }
+  },
+  "enemy_drow_shadowblade": {
+    "near": {
+      "level": 1,
+      "offset": 65,
+      "profile": "circle_strafe",
+      "side": 38,
+      "actions": [
+        "action_veilkin_skirmisher_melee",
+        "shadowDance",
+        "shadowDance",
+        "shadowDance",
+        "action_veilkin_skirmisher_melee"
+      ],
+      "first": 0.4,
+      "range": 37,
+      "windup": 0.4,
+      "cd": 2,
+      "damage": 9
+    },
+    "far": {
+      "level": 1,
+      "offset": 200,
+      "profile": "circle_strafe",
+      "side": 43,
+      "actions": [
+        "action_veilkin_skirmisher_melee",
+        "shadowDance",
+        "shadowDance",
+        "shadowDance"
+      ],
+      "first": 2.05,
+      "range": 38,
+      "windup": 0.4,
+      "cd": 2,
+      "damage": 9
+    },
+    "deep": {
+      "level": 100,
+      "offset": 65,
+      "profile": "circle_strafe",
+      "side": 38,
+      "actions": [
+        "action_veilkin_skirmisher_melee",
+        "shadowDance",
+        "shadowDance",
+        "shadowDance",
+        "action_veilkin_skirmisher_melee"
+      ],
+      "first": 0.4,
+      "range": 37,
+      "windup": 0.4,
+      "cd": 1.505,
+      "damage": 28
+    }
+  },
+  "enemy_duergar_frostdelver": {
+    "near": {
+      "level": 1,
+      "offset": 65,
+      "profile": "ground_chase",
+      "side": 0,
+      "actions": [
+        "action_gravedelver_warder_melee",
+        "action_gravedelver_warder_special"
+      ],
+      "first": 0.35,
+      "range": 39,
+      "windup": 1,
+      "cd": 2.8,
+      "damage": 8
+    },
+    "far": {
+      "level": 1,
+      "offset": 200,
+      "profile": "ground_chase",
+      "side": 0,
+      "actions": [
+        "action_gravedelver_warder_melee",
+        "action_gravedelver_warder_special"
+      ],
+      "first": 1.85,
+      "range": 41,
+      "windup": 1,
+      "cd": 2.8,
+      "damage": 8
+    },
+    "deep": {
+      "level": 100,
+      "offset": 65,
+      "profile": "ground_chase",
+      "side": 0,
+      "actions": [
+        "action_gravedelver_warder_melee",
+        "action_gravedelver_warder_special"
+      ],
+      "first": 0.35,
+      "range": 39,
+      "windup": 1,
+      "cd": 2.107,
+      "damage": 28
+    }
+  },
+  "enemy_duergar_shieldbreaker": {
+    "near": {
+      "level": 1,
+      "offset": 65,
+      "profile": "ground_chase",
+      "side": 0,
+      "actions": [
+        "action_gravedelver_warder_melee",
+        "action_gravedelver_warder_special"
+      ],
+      "first": 0.35,
+      "range": 39,
+      "windup": 1,
+      "cd": 2.8,
+      "damage": 8
+    },
+    "far": {
+      "level": 1,
+      "offset": 200,
+      "profile": "ground_chase",
+      "side": 0,
+      "actions": [
+        "action_gravedelver_warder_melee",
+        "action_gravedelver_warder_special"
+      ],
+      "first": 1.85,
+      "range": 41,
+      "windup": 1,
+      "cd": 2.8,
+      "damage": 8
+    },
+    "deep": {
+      "level": 100,
+      "offset": 65,
+      "profile": "ground_chase",
+      "side": 0,
+      "actions": [
+        "action_gravedelver_warder_melee",
+        "action_gravedelver_warder_special"
+      ],
+      "first": 0.35,
+      "range": 39,
+      "windup": 1,
+      "cd": 2.107,
+      "damage": 28
+    }
+  },
+  "enemy_ember_tick": {
+    "near": {
+      "level": 1,
+      "offset": 65,
+      "profile": "charge_line",
+      "side": 0,
+      "actions": [
+        "action_ember_tick_burning_bite",
+        "action_ember_tick_burning_bite",
+        "action_ember_tick_burning_bite",
+        "action_ember_tick_burning_bite",
+        "action_ember_tick_burning_bite"
+      ],
+      "first": 0.5,
+      "range": 17,
+      "windup": 0.25,
+      "cd": 1.5,
+      "damage": 8
+    },
+    "far": {
+      "level": 1,
+      "offset": 200,
+      "profile": "charge_line",
+      "side": 6,
+      "actions": [
+        "action_ember_tick_burning_bite",
+        "action_ember_tick_burning_bite",
+        "action_ember_tick_burning_bite",
+        "action_ember_tick_burning_bite"
+      ],
+      "first": 1.65,
+      "range": 18,
+      "windup": 0.25,
+      "cd": 1.5,
+      "damage": 8
+    },
+    "deep": {
+      "level": 100,
+      "offset": 65,
+      "profile": "charge_line",
+      "side": 0,
+      "actions": [
+        "action_ember_tick_burning_bite",
+        "action_ember_tick_burning_bite",
+        "action_ember_tick_burning_bite",
+        "action_ember_tick_burning_bite"
+      ],
+      "first": 0.5,
+      "range": 17,
+      "windup": 0.25,
+      "cd": 1.129,
+      "damage": 27
+    }
+  },
+  "enemy_frost_gnawer": {
+    "near": {
+      "level": 1,
+      "offset": 65,
+      "profile": "ground_chase",
+      "side": 0,
+      "actions": [
+        "action_frost_gnawer_melee",
+        "action_frost_gnawer_special",
+        "action_frost_gnawer_melee",
+        "action_frost_gnawer_special"
+      ],
+      "first": 0.5,
+      "range": 25,
+      "windup": 0.38,
+      "cd": 1.6,
+      "damage": 15
+    },
+    "far": {
+      "level": 1,
+      "offset": 200,
+      "profile": "ground_chase",
+      "side": 0,
+      "actions": [
+        "action_frost_gnawer_melee",
+        "action_frost_gnawer_special",
+        "action_frost_gnawer_melee"
+      ],
+      "first": 2,
+      "range": 28,
+      "windup": 0.38,
+      "cd": 1.6,
+      "damage": 15
+    },
+    "deep": {
+      "level": 100,
+      "offset": 65,
+      "profile": "ground_chase",
+      "side": 0,
+      "actions": [
+        "action_frost_gnawer_melee",
+        "action_frost_gnawer_special",
+        "action_frost_gnawer_melee"
+      ],
+      "first": 0.5,
+      "range": 25,
+      "windup": 0.38,
+      "cd": 1.204,
+      "damage": 34
+    }
+  },
+  "enemy_frost_wailer": {
+    "near": {
+      "level": 1,
+      "offset": 65,
+      "profile": "ground_chase",
+      "side": 0,
+      "actions": [
+        "action_frost_wisp_melee",
+        "action_frost_wisp_ranged",
+        "action_frost_wisp_special"
+      ],
+      "first": 0.45,
+      "range": 31,
+      "windup": 0.38,
+      "cd": 1.8,
+      "damage": 4
+    },
+    "far": {
+      "level": 1,
+      "offset": 200,
+      "profile": "ground_chase",
+      "side": 0,
+      "actions": [
+        "action_frost_wisp_melee",
+        "action_frost_wisp_ranged",
+        "action_frost_wisp_special"
+      ],
+      "first": 2.05,
+      "range": 30,
+      "windup": 0.38,
+      "cd": 1.8,
+      "damage": 4
+    },
+    "deep": {
+      "level": 100,
+      "offset": 65,
+      "profile": "ground_chase",
+      "side": 0,
+      "actions": [
+        "action_frost_wisp_melee",
+        "action_frost_wisp_ranged",
+        "action_frost_wisp_special"
+      ],
+      "first": 0.45,
+      "range": 31,
+      "windup": 0.38,
+      "cd": 1.355,
+      "damage": 23
+    }
+  },
+  "enemy_furnace_warden": {
+    "near": {
+      "level": 1,
+      "offset": 65,
+      "profile": "guard_stationary",
+      "side": 0,
+      "actions": [
+        "action_forge_tyrant_vask_melee",
+        "action_forge_tyrant_vask_special"
+      ],
+      "first": 0.35,
+      "range": 40,
+      "windup": 1,
+      "cd": 2.8,
+      "damage": 15
+    },
+    "far": {
+      "level": 1,
+      "offset": 200,
+      "profile": "guard_stationary",
+      "side": 0,
+      "actions": []
+    },
+    "deep": {
+      "level": 100,
+      "offset": 65,
+      "profile": "guard_stationary",
+      "side": 0,
+      "actions": [
+        "action_forge_tyrant_vask_melee",
+        "action_forge_tyrant_vask_special",
+        "action_forge_tyrant_vask_melee"
+      ],
+      "first": 0.35,
+      "range": 40,
+      "windup": 1,
+      "cd": 2.107,
+      "damage": 34
+    }
+  },
+  "enemy_glassbone": {
+    "near": {
+      "level": 1,
+      "offset": 65,
+      "profile": "ground_chase",
+      "side": 0,
+      "actions": [
+        "action_frostbound_revenant_melee",
+        "action_frostbound_revenant_special",
+        "action_frostbound_revenant_melee"
+      ],
+      "first": 0.3,
+      "range": 43,
+      "windup": 0.8,
+      "cd": 2.5,
+      "damage": 9
+    },
+    "far": {
+      "level": 1,
+      "offset": 200,
+      "profile": "ground_chase",
+      "side": 0,
+      "actions": [
+        "action_frostbound_revenant_melee",
+        "action_frostbound_revenant_special"
+      ],
+      "first": 1.85,
+      "range": 41,
+      "windup": 0.8,
+      "cd": 2.5,
+      "damage": 9
+    },
+    "deep": {
+      "level": 100,
+      "offset": 65,
+      "profile": "ground_chase",
+      "side": 0,
+      "actions": [
+        "action_frostbound_revenant_melee",
+        "action_frostbound_revenant_special",
+        "action_frostbound_revenant_melee"
+      ],
+      "first": 0.3,
+      "range": 43,
+      "windup": 0.8,
+      "cd": 1.881,
+      "damage": 28
+    }
+  },
+  "enemy_gnome_gem_madcap": {
+    "near": {
+      "level": 1,
+      "offset": 65,
+      "profile": "ground_chase",
+      "side": 0,
+      "actions": [
+        "action_gnome_tinkerer_melee",
+        "action_gnome_tinkerer_ranged",
+        "action_gnome_tinkerer_special"
+      ],
+      "first": 0.4,
+      "range": 34,
+      "windup": 0.4,
+      "cd": 2,
+      "damage": 8
+    },
+    "far": {
+      "level": 1,
+      "offset": 200,
+      "profile": "ground_chase",
+      "side": 0,
+      "actions": [
+        "action_gnome_tinkerer_melee",
+        "action_gnome_tinkerer_ranged",
+        "action_gnome_tinkerer_special"
+      ],
+      "first": 1.9,
+      "range": 37,
+      "windup": 0.4,
+      "cd": 2,
+      "damage": 8
+    },
+    "deep": {
+      "level": 100,
+      "offset": 65,
+      "profile": "ground_chase",
+      "side": 0,
+      "actions": [
+        "action_gnome_tinkerer_melee",
+        "action_gnome_tinkerer_ranged",
+        "action_gnome_tinkerer_special"
+      ],
+      "first": 0.4,
+      "range": 34,
+      "windup": 0.4,
+      "cd": 1.505,
+      "damage": 28
+    }
+  },
+  "enemy_gnomorin_rune_tinker": {
+    "near": {
+      "level": 1,
+      "offset": 65,
+      "profile": "caster_keep_away",
+      "side": 106,
+      "actions": [
+        "action_gnome_tinkerer_ranged",
+        "action_gnome_tinkerer_ranged",
+        "action_gnome_tinkerer_special"
+      ],
+      "first": 0.05,
+      "range": 65,
+      "windup": 0.49,
+      "cd": 2.3,
+      "damage": 13
+    },
+    "far": {
+      "level": 1,
+      "offset": 200,
+      "profile": "caster_keep_away",
+      "side": 86,
+      "actions": [
+        "action_gnome_tinkerer_ranged",
+        "action_gnome_tinkerer_ranged",
+        "action_gnome_tinkerer_special"
+      ],
+      "first": 0.05,
+      "range": 200,
+      "windup": 0.49,
+      "cd": 2.3,
+      "damage": 13
+    },
+    "deep": {
+      "level": 100,
+      "offset": 65,
+      "profile": "caster_keep_away",
+      "side": 98,
+      "actions": [
+        "action_gnome_tinkerer_ranged",
+        "action_gnome_tinkerer_ranged",
+        "action_gnome_tinkerer_special"
+      ],
+      "first": 0.05,
+      "range": 65,
+      "windup": 0.49,
+      "cd": 1.731,
+      "damage": 33
+    }
+  },
+  "enemy_goblin_grashnaar_scavenger": {
+    "near": {
+      "level": 1,
+      "offset": 65,
+      "profile": "ground_chase",
+      "side": 0,
+      "actions": [
+        "action_goblin_scrounger_melee",
+        "action_goblin_scrounger_special",
+        "action_goblin_scrounger_melee"
+      ],
+      "first": 0.4,
+      "range": 34,
+      "windup": 0.4,
+      "cd": 2,
+      "damage": 3
+    },
+    "far": {
+      "level": 1,
+      "offset": 200,
+      "profile": "ground_chase",
+      "side": 0,
+      "actions": [
+        "action_goblin_scrounger_melee",
+        "action_goblin_scrounger_special",
+        "action_goblin_scrounger_melee"
+      ],
+      "first": 1.9,
+      "range": 37,
+      "windup": 0.4,
+      "cd": 2,
+      "damage": 3
+    },
+    "deep": {
+      "level": 100,
+      "offset": 65,
+      "profile": "ground_chase",
+      "side": 0,
+      "actions": [
+        "action_goblin_scrounger_melee",
+        "action_goblin_scrounger_special",
+        "action_goblin_scrounger_melee",
+        "action_goblin_scrounger_special"
+      ],
+      "first": 0.4,
+      "range": 34,
+      "windup": 0.4,
+      "cd": 1.505,
+      "damage": 22
+    }
+  },
+  "enemy_goblin_urudakh_trapper": {
+    "near": {
+      "level": 1,
+      "offset": 65,
+      "profile": "ground_chase",
+      "side": 0,
+      "actions": [
+        "action_goblin_shredder_melee",
+        "action_goblin_shredder_special",
+        "action_goblin_shredder_special",
+        "action_goblin_shredder_special",
+        "action_goblin_shredder_melee"
+      ],
+      "first": 0.4,
+      "range": 34,
+      "windup": 0.4,
+      "cd": 2,
+      "damage": 4
+    },
+    "far": {
+      "level": 1,
+      "offset": 200,
+      "profile": "ground_chase",
+      "side": 0,
+      "actions": [
+        "action_goblin_shredder_melee",
+        "action_goblin_shredder_special",
+        "action_goblin_shredder_special",
+        "action_goblin_shredder_special"
+      ],
+      "first": 1.9,
+      "range": 37,
+      "windup": 0.4,
+      "cd": 2,
+      "damage": 4
+    },
+    "deep": {
+      "level": 100,
+      "offset": 65,
+      "profile": "ground_chase",
+      "side": 0,
+      "actions": [
+        "action_goblin_shredder_melee",
+        "action_goblin_shredder_special",
+        "action_goblin_shredder_special",
+        "action_goblin_shredder_special",
+        "action_goblin_shredder_melee",
+        "action_goblin_shredder_special"
+      ],
+      "first": 0.4,
+      "range": 34,
+      "windup": 0.4,
+      "cd": 1.505,
+      "damage": 23
+    }
+  },
+  "enemy_hollow_stagling": {
+    "near": {
+      "level": 1,
+      "offset": 65,
+      "profile": "ground_chase",
+      "side": 0,
+      "actions": [
+        "action_hollow_stagling_melee",
+        "action_hollow_stagling_special",
+        "action_hollow_stagling_special",
+        "action_hollow_stagling_special"
+      ],
+      "first": 0.35,
+      "range": 39,
+      "windup": 1,
+      "cd": 2.8,
+      "damage": 12
+    },
+    "far": {
+      "level": 1,
+      "offset": 200,
+      "profile": "ground_chase",
+      "side": 0,
+      "actions": [
+        "action_hollow_stagling_melee",
+        "action_hollow_stagling_special",
+        "action_hollow_stagling_special",
+        "action_hollow_stagling_special"
+      ],
+      "first": 1.85,
+      "range": 41,
+      "windup": 1,
+      "cd": 2.8,
+      "damage": 12
+    },
+    "deep": {
+      "level": 100,
+      "offset": 65,
+      "profile": "ground_chase",
+      "side": 0,
+      "actions": [
+        "action_hollow_stagling_melee",
+        "action_hollow_stagling_special",
+        "action_hollow_stagling_special",
+        "action_hollow_stagling_special"
+      ],
+      "first": 0.35,
+      "range": 39,
+      "windup": 1,
+      "cd": 2.107,
+      "damage": 31
+    }
+  },
+  "enemy_icebound_sentinel": {
+    "near": {
+      "level": 1,
+      "offset": 65,
+      "profile": "guard_stationary",
+      "side": 0,
+      "actions": [
+        "action_rimelock_colossus_melee",
+        "action_rimelock_colossus_special"
+      ],
+      "first": 0.35,
+      "range": 40,
+      "windup": 1,
+      "cd": 2.8,
+      "damage": 12
+    },
+    "far": {
+      "level": 1,
+      "offset": 200,
+      "profile": "guard_stationary",
+      "side": 0,
+      "actions": []
+    },
+    "deep": {
+      "level": 100,
+      "offset": 65,
+      "profile": "guard_stationary",
+      "side": 0,
+      "actions": [
+        "action_rimelock_colossus_melee",
+        "action_rimelock_colossus_special"
+      ],
+      "first": 0.35,
+      "range": 40,
+      "windup": 1,
+      "cd": 2.107,
+      "damage": 31
+    }
+  },
+  "enemy_kobold_scout": {
+    "near": {
+      "level": 1,
+      "offset": 65,
+      "profile": "ground_chase",
+      "side": 0,
+      "actions": [
+        "action_kobold_sentry_melee",
+        "action_kobold_sentry_ranged",
+        "action_kobold_sentry_special"
+      ],
+      "first": 0.4,
+      "range": 34,
+      "windup": 0.4,
+      "cd": 2,
+      "damage": 2
+    },
+    "far": {
+      "level": 1,
+      "offset": 200,
+      "profile": "ground_chase",
+      "side": 0,
+      "actions": [
+        "action_kobold_sentry_melee",
+        "action_kobold_sentry_ranged",
+        "action_kobold_sentry_special"
+      ],
+      "first": 1.9,
+      "range": 37,
+      "windup": 0.4,
+      "cd": 2,
+      "damage": 2
+    },
+    "deep": {
+      "level": 100,
+      "offset": 65,
+      "profile": "ground_chase",
+      "side": 0,
+      "actions": [
+        "action_kobold_sentry_melee",
+        "action_kobold_sentry_ranged",
+        "action_kobold_sentry_special"
+      ],
+      "first": 0.4,
+      "range": 34,
+      "windup": 0.4,
+      "cd": 1.505,
+      "damage": 21
+    }
+  },
+  "enemy_lava_bulwark": {
+    "near": {
+      "level": 1,
+      "offset": 65,
+      "profile": "tank_slow_push",
+      "side": 0,
+      "actions": [
+        "action_forge_tyrant_vask_melee",
+        "action_forge_tyrant_vask_special"
+      ],
+      "first": 0.65,
+      "range": 41,
+      "windup": 1,
+      "cd": 2.8,
+      "damage": 15
+    },
+    "far": {
+      "level": 1,
+      "offset": 200,
+      "profile": "tank_slow_push",
+      "side": 0,
+      "actions": [
+        "action_forge_tyrant_vask_melee",
+        "action_forge_tyrant_vask_special"
+      ],
+      "first": 4.05,
+      "range": 40,
+      "windup": 1,
+      "cd": 2.8,
+      "damage": 15
+    },
+    "deep": {
+      "level": 100,
+      "offset": 65,
+      "profile": "tank_slow_push",
+      "side": 0,
+      "actions": [
+        "action_forge_tyrant_vask_melee",
+        "action_forge_tyrant_vask_special"
+      ],
+      "first": 0.65,
+      "range": 41,
+      "windup": 1,
+      "cd": 2.107,
+      "damage": 34
+    }
+  },
+  "enemy_mirror_adept": {
+    "near": {
+      "level": 1,
+      "offset": 65,
+      "profile": "phase_short_blink",
+      "side": 0,
+      "actions": [
+        "action_mirror_adept_reflective_bolt",
+        "images"
+      ],
+      "first": 0.05,
+      "range": 65,
+      "windup": 0.65,
+      "cd": 3,
+      "damage": 13
+    },
+    "far": {
+      "level": 1,
+      "offset": 200,
+      "profile": "phase_short_blink",
+      "side": 54,
+      "actions": [
+        "action_mirror_adept_reflective_bolt",
+        "images"
+      ],
+      "first": 0.05,
+      "range": 200,
+      "windup": 0.65,
+      "cd": 3,
+      "damage": 13
+    },
+    "deep": {
+      "level": 100,
+      "offset": 65,
+      "profile": "phase_short_blink",
+      "side": 0,
+      "actions": [
+        "action_mirror_adept_reflective_bolt",
+        "images",
+        "action_mirror_adept_reflective_bolt"
+      ],
+      "first": 0.05,
+      "range": 65,
+      "windup": 0.65,
+      "cd": 2.257,
+      "damage": 33
+    }
+  },
+  "enemy_mossling": {
+    "near": {
+      "level": 1,
+      "offset": 65,
+      "profile": "ground_chase",
+      "side": 0,
+      "actions": [
+        "action_mushroom_puffball_melee",
+        "action_mushroom_puffball_special"
+      ],
+      "first": 0.05,
+      "range": 65,
+      "windup": 0.8,
+      "cd": 4.5,
+      "damage": 2
+    },
+    "far": {
+      "level": 1,
+      "offset": 200,
+      "profile": "ground_chase",
+      "side": 0,
+      "actions": [
+        "action_mushroom_puffball_melee",
+        "action_mushroom_puffball_special"
+      ],
+      "first": 1.2,
+      "range": 98,
+      "windup": 0.8,
+      "cd": 4.5,
+      "damage": 2
+    },
+    "deep": {
+      "level": 100,
+      "offset": 65,
+      "profile": "ground_chase",
+      "side": 0,
+      "actions": [
+        "action_mushroom_puffball_melee",
+        "action_mushroom_puffball_special",
+        "action_mushroom_puffball_melee"
+      ],
+      "first": 0.05,
+      "range": 65,
+      "windup": 0.8,
+      "cd": 3.386,
+      "damage": 21
+    }
+  },
+  "enemy_mycobulwark": {
+    "near": {
+      "level": 1,
+      "offset": 65,
+      "profile": "tank_slow_push",
+      "side": 0,
+      "actions": [
+        "action_mycelial_warden_melee",
+        "action_mycelial_warden_special"
+      ],
+      "first": 0.25,
+      "range": 56,
+      "windup": 0.5,
+      "cd": 2.4,
+      "damage": 6
+    },
+    "far": {
+      "level": 1,
+      "offset": 200,
+      "profile": "tank_slow_push",
+      "side": 0,
+      "actions": [
+        "action_mycelial_warden_melee",
+        "action_mycelial_warden_special"
+      ],
+      "first": 3.4,
+      "range": 57,
+      "windup": 0.5,
+      "cd": 2.4,
+      "damage": 6
+    },
+    "deep": {
+      "level": 100,
+      "offset": 65,
+      "profile": "tank_slow_push",
+      "side": 0,
+      "actions": [
+        "action_mycelial_warden_melee",
+        "action_mycelial_warden_special"
+      ],
+      "first": 0.25,
+      "range": 56,
+      "windup": 0.5,
+      "cd": 1.806,
+      "damage": 25
+    }
+  },
+  "enemy_ninrorin_echo_shade": {
+    "near": {
+      "level": 1,
+      "offset": 65,
+      "profile": "phase_short_blink",
+      "side": 7,
+      "actions": [
+        "echoTouch",
+        "echoWail",
+        "echoTouch"
+      ],
+      "first": 0.4,
+      "range": 38,
+      "windup": 0.48,
+      "cd": 2,
+      "damage": 9
+    },
+    "far": {
+      "level": 1,
+      "offset": 200,
+      "profile": "phase_short_blink",
+      "side": 54,
+      "actions": [
+        "echoTouch",
+        "echoWail"
+      ],
+      "first": 2.5,
+      "range": 35,
+      "windup": 0.48,
+      "cd": 2,
+      "damage": 9
+    },
+    "deep": {
+      "level": 100,
+      "offset": 65,
+      "profile": "phase_short_blink",
+      "side": 7,
+      "actions": [
+        "echoTouch",
+        "echoWail",
+        "echoTouch"
+      ],
+      "first": 0.4,
+      "range": 38,
+      "windup": 0.48,
+      "cd": 1.505,
+      "damage": 28
+    }
+  },
+  "enemy_ninrorin_phasewalker": {
+    "near": {
+      "level": 1,
+      "offset": 65,
+      "profile": "phase_short_blink",
+      "side": 24,
+      "actions": [
+        "action_ninrorin_phasewalker_phase_strike",
+        "phaseBackstab"
+      ],
+      "first": 0.5,
+      "range": 30,
+      "windup": 0.38,
+      "cd": 2.5,
+      "damage": 15
+    },
+    "far": {
+      "level": 1,
+      "offset": 200,
+      "profile": "phase_short_blink",
+      "side": 54,
+      "actions": [
+        "action_ninrorin_phasewalker_phase_strike",
+        "phaseBackstab"
+      ],
+      "first": 2.55,
+      "range": 30,
+      "windup": 0.38,
+      "cd": 2.5,
+      "damage": 15
+    },
+    "deep": {
+      "level": 100,
+      "offset": 65,
+      "profile": "phase_short_blink",
+      "side": 24,
+      "actions": [
+        "action_ninrorin_phasewalker_phase_strike",
+        "phaseBackstab",
+        "action_ninrorin_phasewalker_phase_strike"
+      ],
+      "first": 0.5,
+      "range": 30,
+      "windup": 0.38,
+      "cd": 1.881,
+      "damage": 34
+    }
+  },
+  "enemy_ninrorin_void_acolyte": {
+    "near": {
+      "level": 1,
+      "offset": 65,
+      "profile": "caster_keep_away",
+      "side": 102,
+      "actions": [
+        "acolyteVoidBolt",
+        "acolyteVoidLitany",
+        "acolyteVoidBolt"
+      ],
+      "first": 0.05,
+      "range": 65,
+      "windup": 0.5,
+      "cd": 1.8,
+      "damage": 12
+    },
+    "far": {
+      "level": 1,
+      "offset": 200,
+      "profile": "caster_keep_away",
+      "side": 101,
+      "actions": [
+        "acolyteVoidBolt",
+        "acolyteVoidLitany",
+        "acolyteVoidBolt"
+      ],
+      "first": 0.05,
+      "range": 200,
+      "windup": 0.5,
+      "cd": 1.8,
+      "damage": 12
+    },
+    "deep": {
+      "level": 100,
+      "offset": 65,
+      "profile": "caster_keep_away",
+      "side": 100,
+      "actions": [
+        "acolyteVoidBolt",
+        "acolyteVoidLitany",
+        "acolyteVoidBolt",
+        "acolyteVoidLitany"
+      ],
+      "first": 0.05,
+      "range": 65,
+      "windup": 0.5,
+      "cd": 1.354,
+      "damage": 31
+    }
+  },
+  "enemy_ninrorin_void_knight": {
+    "near": {
+      "level": 1,
+      "offset": 65,
+      "profile": "guard_stationary",
+      "side": 0,
+      "actions": [
+        "action_veilkin_voidknight_melee",
+        "voidGreatsword",
+        "voidGreatsword"
+      ],
+      "first": 0.3,
+      "range": 44,
+      "windup": 0.8,
+      "cd": 2.5,
+      "damage": 15
+    },
+    "far": {
+      "level": 1,
+      "offset": 200,
+      "profile": "guard_stationary",
+      "side": 0,
+      "actions": []
+    },
+    "deep": {
+      "level": 100,
+      "offset": 65,
+      "profile": "guard_stationary",
+      "side": 0,
+      "actions": [
+        "action_veilkin_voidknight_melee",
+        "voidGreatsword",
+        "voidGreatsword"
+      ],
+      "first": 0.3,
+      "range": 44,
+      "windup": 0.8,
+      "cd": 1.881,
+      "damage": 34
+    }
+  },
+  "enemy_ninrorin_void_sentinel": {
+    "near": {
+      "level": 1,
+      "offset": 65,
+      "profile": "guard_stationary",
+      "side": 0,
+      "actions": [
+        "action_sealed_observer_melee",
+        "action_sealed_observer_special"
+      ],
+      "first": 0.25,
+      "range": 48,
+      "windup": 0.5,
+      "cd": 3,
+      "damage": 15
+    },
+    "far": {
+      "level": 1,
+      "offset": 200,
+      "profile": "guard_stationary",
+      "side": 0,
+      "actions": []
+    },
+    "deep": {
+      "level": 100,
+      "offset": 65,
+      "profile": "guard_stationary",
+      "side": 0,
+      "actions": [
+        "action_sealed_observer_melee",
+        "action_sealed_observer_special",
+        "action_sealed_observer_melee"
+      ],
+      "first": 0.25,
+      "range": 48,
+      "windup": 0.5,
+      "cd": 2.257,
+      "damage": 34
+    }
+  },
+  "enemy_nyx_moth": {
+    "near": {
+      "level": 1,
+      "offset": 65,
+      "profile": "kite_ranged",
+      "side": 74,
+      "actions": [
+        "action_gloom_moth_melee",
+        "action_gloom_moth_special"
+      ],
+      "first": 0.4,
+      "range": 30,
+      "windup": 0.38,
+      "cd": 1.8,
+      "damage": 3
+    },
+    "far": {
+      "level": 1,
+      "offset": 200,
+      "profile": "kite_ranged",
+      "side": 71,
+      "actions": [
+        "action_gloom_moth_melee",
+        "action_gloom_moth_special"
+      ],
+      "first": 1.75,
+      "range": 30,
+      "windup": 0.38,
+      "cd": 1.8,
+      "damage": 3
+    },
+    "deep": {
+      "level": 100,
+      "offset": 65,
+      "profile": "kite_ranged",
+      "side": 71,
+      "actions": [
+        "action_gloom_moth_melee",
+        "action_gloom_moth_special",
+        "action_gloom_moth_melee"
+      ],
+      "first": 0.4,
+      "range": 30,
+      "windup": 0.38,
+      "cd": 1.354,
+      "damage": 23
+    }
+  },
+  "enemy_oathless_shade": {
+    "near": {
+      "level": 1,
+      "offset": 65,
+      "profile": "phase_short_blink",
+      "side": 8,
+      "actions": [
+        "action_night_haunt_melee",
+        "oathDrain"
+      ],
+      "first": 0.5,
+      "range": 28,
+      "windup": 0.38,
+      "cd": 1.8,
+      "damage": 15
+    },
+    "far": {
+      "level": 1,
+      "offset": 200,
+      "profile": "phase_short_blink",
+      "side": 54,
+      "actions": [
+        "action_night_haunt_melee",
+        "oathDrain"
+      ],
+      "first": 2.45,
+      "range": 30,
+      "windup": 0.38,
+      "cd": 1.8,
+      "damage": 15
+    },
+    "deep": {
+      "level": 100,
+      "offset": 65,
+      "profile": "phase_short_blink",
+      "side": 8,
+      "actions": [
+        "action_night_haunt_melee",
+        "oathDrain",
+        "action_night_haunt_melee"
+      ],
+      "first": 0.5,
+      "range": 28,
+      "windup": 0.38,
+      "cd": 1.354,
+      "damage": 34
+    }
+  },
+  "enemy_orc_kaand_ashcaller": {
+    "near": {
+      "level": 1,
+      "offset": 65,
+      "profile": "retreat_and_call",
+      "side": 45,
+      "actions": [
+        "action_orc_drummer_melee",
+        "action_orc_drummer_special",
+        "action_orc_drummer_melee"
+      ],
+      "first": 0.35,
+      "range": 39,
+      "windup": 1,
+      "cd": 2.8,
+      "damage": 3
+    },
+    "far": {
+      "level": 1,
+      "offset": 200,
+      "profile": "retreat_and_call",
+      "side": 30,
+      "actions": [
+        "action_orc_drummer_melee",
+        "action_orc_drummer_special",
+        "action_orc_drummer_melee"
+      ],
+      "first": 1.85,
+      "range": 41,
+      "windup": 1,
+      "cd": 2.8,
+      "damage": 3
+    },
+    "deep": {
+      "level": 100,
+      "offset": 65,
+      "profile": "retreat_and_call",
+      "side": 45,
+      "actions": [
+        "action_orc_drummer_melee",
+        "action_orc_drummer_special",
+        "action_orc_drummer_melee"
+      ],
+      "first": 0.35,
+      "range": 39,
+      "windup": 1,
+      "cd": 2.107,
+      "damage": 23
+    }
+  },
+  "enemy_orc_kaand_berserker": {
+    "near": {
+      "level": 1,
+      "offset": 65,
+      "profile": "ground_chase",
+      "side": 0,
+      "actions": [
+        "action_orc_berserker_melee",
+        "action_orc_berserker_special",
+        "action_orc_berserker_special",
+        "action_orc_berserker_special"
+      ],
+      "first": 0.3,
+      "range": 43,
+      "windup": 0.8,
+      "cd": 2.5,
+      "damage": 11
+    },
+    "far": {
+      "level": 1,
+      "offset": 200,
+      "profile": "ground_chase",
+      "side": 0,
+      "actions": [
+        "action_orc_berserker_melee",
+        "action_orc_berserker_special",
+        "action_orc_berserker_special",
+        "action_orc_berserker_special"
+      ],
+      "first": 1.85,
+      "range": 41,
+      "windup": 0.8,
+      "cd": 2.5,
+      "damage": 11
+    },
+    "deep": {
+      "level": 100,
+      "offset": 65,
+      "profile": "ground_chase",
+      "side": 0,
+      "actions": [
+        "action_orc_berserker_melee",
+        "action_orc_berserker_special",
+        "action_orc_berserker_special",
+        "action_orc_berserker_special",
+        "action_orc_berserker_melee"
+      ],
+      "first": 0.3,
+      "range": 43,
+      "windup": 0.8,
+      "cd": 1.881,
+      "damage": 31
+    }
+  },
+  "enemy_orc_nyx_stalker": {
+    "near": {
+      "level": 1,
+      "offset": 65,
+      "profile": "pack_flanker",
+      "side": 7,
+      "actions": [
+        "action_orc_grunt_melee",
+        "action_orc_grunt_special"
+      ],
+      "first": 0.3,
+      "range": 40,
+      "windup": 0.8,
+      "cd": 2.5,
+      "damage": 6
+    },
+    "far": {
+      "level": 1,
+      "offset": 200,
+      "profile": "pack_flanker",
+      "side": 54,
+      "actions": [
+        "action_orc_grunt_melee",
+        "action_orc_grunt_special"
+      ],
+      "first": 1.85,
+      "range": 41,
+      "windup": 0.8,
+      "cd": 2.5,
+      "damage": 6
+    },
+    "deep": {
+      "level": 100,
+      "offset": 65,
+      "profile": "pack_flanker",
+      "side": 7,
+      "actions": [
+        "action_orc_grunt_melee",
+        "action_orc_grunt_special",
+        "action_orc_grunt_melee"
+      ],
+      "first": 0.3,
+      "range": 40,
+      "windup": 0.8,
+      "cd": 1.881,
+      "damage": 26
+    }
+  },
+  "enemy_puzzle_golem": {
+    "near": {
+      "level": 1,
+      "offset": 65,
+      "profile": "tank_slow_push",
+      "side": 0,
+      "actions": [
+        "action_gnome_wargolem_melee",
+        "action_gnome_wargolem_special",
+        "action_gnome_wargolem_special",
+        "action_gnome_wargolem_special"
+      ],
+      "first": 0.65,
+      "range": 41,
+      "windup": 1,
+      "cd": 2.8,
+      "damage": 15
+    },
+    "far": {
+      "level": 1,
+      "offset": 200,
+      "profile": "tank_slow_push",
+      "side": 0,
+      "actions": [
+        "action_gnome_wargolem_melee",
+        "action_gnome_wargolem_special"
+      ],
+      "first": 4.05,
+      "range": 40,
+      "windup": 1,
+      "cd": 2.8,
+      "damage": 15
+    },
+    "deep": {
+      "level": 100,
+      "offset": 65,
+      "profile": "tank_slow_push",
+      "side": 0,
+      "actions": [
+        "action_gnome_wargolem_melee",
+        "action_gnome_wargolem_special",
+        "action_gnome_wargolem_special",
+        "action_gnome_wargolem_special"
+      ],
+      "first": 0.65,
+      "range": 41,
+      "windup": 1,
+      "cd": 2.107,
+      "damage": 34
+    }
+  },
+  "enemy_rootsnare": {
+    "near": {
+      "level": 1,
+      "offset": 65,
+      "profile": "burrow_ambush",
+      "side": 0,
+      "actions": [
+        "action_corrupted_vine_horror_melee",
+        "action_corrupted_vine_horror_special",
+        "action_corrupted_vine_horror_melee"
+      ],
+      "first": 0.2,
+      "range": 54,
+      "windup": 0.5,
+      "cd": 2.4,
+      "damage": 13
+    },
+    "far": {
+      "level": 1,
+      "offset": 200,
+      "profile": "burrow_ambush",
+      "side": 0,
+      "actions": []
+    },
+    "deep": {
+      "level": 100,
+      "offset": 65,
+      "profile": "burrow_ambush",
+      "side": 0,
+      "actions": [
+        "action_corrupted_vine_horror_melee",
+        "action_corrupted_vine_horror_special",
+        "action_corrupted_vine_horror_melee",
+        "action_corrupted_vine_horror_special"
+      ],
+      "first": 0.2,
+      "range": 54,
+      "windup": 0.5,
+      "cd": 1.806,
+      "damage": 32
+    }
+  },
+  "enemy_rune_shard": {
+    "near": {
+      "level": 1,
+      "offset": 65,
+      "profile": "swarm_erratic",
+      "side": 1,
+      "actions": [
+        "action_rune_sentry_mk2_melee",
+        "action_rune_sentry_mk2_ranged",
+        "action_rune_sentry_mk2_special"
+      ],
+      "first": 0.4,
+      "range": 40,
+      "windup": 1,
+      "cd": 2.8,
+      "damage": 6
+    },
+    "far": {
+      "level": 1,
+      "offset": 200,
+      "profile": "swarm_erratic",
+      "side": 15,
+      "actions": [
+        "action_rune_sentry_mk2_melee",
+        "action_rune_sentry_mk2_ranged"
+      ],
+      "first": 2.3,
+      "range": 41,
+      "windup": 1,
+      "cd": 2.8,
+      "damage": 6
+    },
+    "deep": {
+      "level": 100,
+      "offset": 65,
+      "profile": "swarm_erratic",
+      "side": 1,
+      "actions": [
+        "action_rune_sentry_mk2_melee",
+        "action_rune_sentry_mk2_ranged",
+        "action_rune_sentry_mk2_special"
+      ],
+      "first": 0.4,
+      "range": 40,
+      "windup": 1,
+      "cd": 2.107,
+      "damage": 25
+    }
+  },
+  "enemy_scorched_cultist": {
+    "near": {
+      "level": 1,
+      "offset": 65,
+      "profile": "ground_chase",
+      "side": 0,
+      "actions": [
+        "action_cultist_zealot_melee",
+        "action_cultist_zealot_ranged",
+        "action_cultist_zealot_special"
+      ],
+      "first": 0.4,
+      "range": 34,
+      "windup": 0.4,
+      "cd": 2,
+      "damage": 6
+    },
+    "far": {
+      "level": 1,
+      "offset": 200,
+      "profile": "ground_chase",
+      "side": 0,
+      "actions": [
+        "action_cultist_zealot_melee",
+        "action_cultist_zealot_ranged"
+      ],
+      "first": 1.9,
+      "range": 37,
+      "windup": 0.4,
+      "cd": 2,
+      "damage": 6
+    },
+    "deep": {
+      "level": 100,
+      "offset": 65,
+      "profile": "ground_chase",
+      "side": 0,
+      "actions": [
+        "action_cultist_zealot_melee",
+        "action_cultist_zealot_ranged",
+        "action_cultist_zealot_special"
+      ],
+      "first": 0.4,
+      "range": 34,
+      "windup": 0.4,
+      "cd": 1.505,
+      "damage": 26
+    }
+  },
+  "enemy_sealed_knight": {
+    "near": {
+      "level": 1,
+      "offset": 65,
+      "profile": "guard_stationary",
+      "side": 0,
+      "actions": [
+        "action_ruin_warden_melee",
+        "action_ruin_warden_special",
+        "action_ruin_warden_melee"
+      ],
+      "first": 0.35,
+      "range": 40,
+      "windup": 1,
+      "cd": 2.8,
+      "damage": 15
+    },
+    "far": {
+      "level": 1,
+      "offset": 200,
+      "profile": "guard_stationary",
+      "side": 0,
+      "actions": []
+    },
+    "deep": {
+      "level": 100,
+      "offset": 65,
+      "profile": "guard_stationary",
+      "side": 0,
+      "actions": [
+        "action_ruin_warden_melee",
+        "action_ruin_warden_special",
+        "action_ruin_warden_melee"
+      ],
+      "first": 0.35,
+      "range": 40,
+      "windup": 1,
+      "cd": 2.107,
+      "damage": 34
+    }
+  },
+  "enemy_shadow_sentinel": {
+    "near": {
+      "level": 1,
+      "offset": 65,
+      "profile": "guard_stationary",
+      "side": 0,
+      "actions": [
+        "shadowSentinelBeam",
+        "shadowSentinelBeam"
+      ],
+      "first": 0.05,
+      "range": 65,
+      "windup": 1,
+      "cd": 4.5,
+      "damage": 33
+    },
+    "far": {
+      "level": 1,
+      "offset": 200,
+      "profile": "guard_stationary",
+      "side": 0,
+      "actions": [
+        "shadowSentinelBeam",
+        "shadowSentinelBeam"
+      ],
+      "first": 0.05,
+      "range": 200,
+      "windup": 1,
+      "cd": 4.5,
+      "damage": 33
+    },
+    "deep": {
+      "level": 100,
+      "offset": 65,
+      "profile": "guard_stationary",
+      "side": 0,
+      "actions": [
+        "shadowSentinelBeam",
+        "shadowSentinelBeam"
+      ],
+      "first": 0.05,
+      "range": 65,
+      "windup": 1,
+      "cd": 3.386,
+      "damage": 53
+    }
+  },
+  "enemy_spore_imp": {
+    "near": {
+      "level": 1,
+      "offset": 65,
+      "profile": "ground_chase",
+      "side": 0,
+      "actions": [
+        "action_mushroom_puffball_melee",
+        "action_mushroom_puffball_special"
+      ],
+      "first": 0.05,
+      "range": 65,
+      "windup": 0.8,
+      "cd": 4.5,
+      "damage": 2
+    },
+    "far": {
+      "level": 1,
+      "offset": 200,
+      "profile": "ground_chase",
+      "side": 0,
+      "actions": [
+        "action_mushroom_puffball_melee",
+        "action_mushroom_puffball_special"
+      ],
+      "first": 1.2,
+      "range": 98,
+      "windup": 0.8,
+      "cd": 4.5,
+      "damage": 2
+    },
+    "deep": {
+      "level": 100,
+      "offset": 65,
+      "profile": "ground_chase",
+      "side": 0,
+      "actions": [
+        "action_mushroom_puffball_melee",
+        "action_mushroom_puffball_special",
+        "action_mushroom_puffball_melee"
+      ],
+      "first": 0.05,
+      "range": 65,
+      "windup": 0.8,
+      "cd": 3.386,
+      "damage": 21
+    }
+  },
+  "enemy_stone_rat": {
+    "near": {
+      "level": 1,
+      "offset": 65,
+      "profile": "swarm_erratic",
+      "side": 1,
+      "actions": [
+        "action_stone_rat_melee",
+        "action_stone_rat_special",
+        "action_stone_rat_melee",
+        "action_stone_rat_special"
+      ],
+      "first": 0.5,
+      "range": 28,
+      "windup": 0.38,
+      "cd": 1.6,
+      "damage": 9
+    },
+    "far": {
+      "level": 1,
+      "offset": 200,
+      "profile": "swarm_erratic",
+      "side": 17,
+      "actions": [
+        "action_stone_rat_melee",
+        "action_stone_rat_special",
+        "action_stone_rat_melee"
+      ],
+      "first": 2.2,
+      "range": 25,
+      "windup": 0.38,
+      "cd": 1.6,
+      "damage": 9
+    },
+    "deep": {
+      "level": 100,
+      "offset": 65,
+      "profile": "swarm_erratic",
+      "side": 1,
+      "actions": [
+        "action_stone_rat_melee",
+        "action_stone_rat_special",
+        "action_stone_rat_melee",
+        "action_stone_rat_special"
+      ],
+      "first": 0.5,
+      "range": 28,
+      "windup": 0.38,
+      "cd": 1.204,
+      "damage": 28
+    }
+  },
+  "enemy_thorn_archer": {
+    "near": {
+      "level": 1,
+      "offset": 65,
+      "profile": "kite_ranged",
+      "side": 99,
+      "actions": [
+        "action_thorn_archer_ranged",
+        "action_thorn_archer_ranged",
+        "action_thorn_archer_special",
+        "action_thorn_archer_special",
+        "action_thorn_archer_special"
+      ],
+      "first": 0.05,
+      "range": 65,
+      "windup": 0.6,
+      "cd": 2.5,
+      "damage": 12
+    },
+    "far": {
+      "level": 1,
+      "offset": 200,
+      "profile": "kite_ranged",
+      "side": 105,
+      "actions": [
+        "action_thorn_archer_ranged",
+        "action_thorn_archer_ranged",
+        "action_thorn_archer_special",
+        "action_thorn_archer_special",
+        "action_thorn_archer_special"
+      ],
+      "first": 0.05,
+      "range": 200,
+      "windup": 0.6,
+      "cd": 2.5,
+      "damage": 12
+    },
+    "deep": {
+      "level": 100,
+      "offset": 65,
+      "profile": "kite_ranged",
+      "side": 79,
+      "actions": [
+        "action_thorn_archer_ranged",
+        "action_thorn_archer_ranged",
+        "action_thorn_archer_special",
+        "action_thorn_archer_special",
+        "action_thorn_archer_special"
+      ],
+      "first": 0.05,
+      "range": 65,
+      "windup": 0.6,
+      "cd": 1.881,
+      "damage": 31
+    }
+  },
+  "enemy_void_spitter": {
+    "near": {
+      "level": 1,
+      "offset": 65,
+      "profile": "kite_ranged",
+      "side": 104,
+      "actions": [
+        "voidGlob",
+        "corrosiveVolley",
+        "voidGlob"
+      ],
+      "first": 0.05,
+      "range": 65,
+      "windup": 0.49,
+      "cd": 1.8,
+      "damage": 12
+    },
+    "far": {
+      "level": 1,
+      "offset": 200,
+      "profile": "kite_ranged",
+      "side": 116,
+      "actions": [
+        "voidGlob",
+        "corrosiveVolley",
+        "voidGlob"
+      ],
+      "first": 0.05,
+      "range": 200,
+      "windup": 0.49,
+      "cd": 1.8,
+      "damage": 12
+    },
+    "deep": {
+      "level": 100,
+      "offset": 65,
+      "profile": "kite_ranged",
+      "side": 101,
+      "actions": [
+        "voidGlob",
+        "corrosiveVolley",
+        "voidGlob",
+        "corrosiveVolley"
+      ],
+      "first": 0.05,
+      "range": 65,
+      "windup": 0.49,
+      "cd": 1.355,
+      "damage": 31
+    }
+  },
+  "enemy_void_tick": {
+    "near": {
+      "level": 1,
+      "offset": 65,
+      "profile": "swarm_erratic",
+      "side": 1,
+      "actions": [
+        "action_void_brood_larva_melee",
+        "voidLeech",
+        "action_void_brood_larva_melee"
+      ],
+      "first": 0.5,
+      "range": 27,
+      "windup": 0.38,
+      "cd": 1.6,
+      "damage": 6
+    },
+    "far": {
+      "level": 1,
+      "offset": 200,
+      "profile": "swarm_erratic",
+      "side": 17,
+      "actions": [
+        "action_void_brood_larva_melee",
+        "voidLeech"
+      ],
+      "first": 2.1,
+      "range": 27,
+      "windup": 0.38,
+      "cd": 1.6,
+      "damage": 6
+    },
+    "deep": {
+      "level": 100,
+      "offset": 65,
+      "profile": "swarm_erratic",
+      "side": 1,
+      "actions": [
+        "action_void_brood_larva_melee",
+        "voidLeech",
+        "action_void_brood_larva_melee",
+        "voidLeech"
+      ],
+      "first": 0.5,
+      "range": 27,
+      "windup": 0.38,
+      "cd": 1.204,
+      "damage": 25
+    }
+  },
+  "boss_archivist_of_silence": {
+    "near": {
+      "level": 1,
+      "offset": 65,
+      "profile": "boss_arena_control",
+      "side": 0,
+      "actions": [
+        "litany",
+        "litany"
+      ],
+      "first": 0.05,
+      "range": 65,
+      "windup": 1.45,
+      "cd": 3.8,
+      "damage": 39
+    },
+    "far": {
+      "level": 1,
+      "offset": 200,
+      "profile": "boss_arena_control",
+      "side": 0,
+      "actions": [
+        "litany",
+        "litany"
+      ],
+      "first": 0.35,
+      "range": 177,
+      "windup": 1.45,
+      "cd": 3.8,
+      "damage": 39
+    },
+    "deep": {
+      "level": 100,
+      "offset": 65,
+      "profile": "boss_arena_control",
+      "side": 0,
+      "actions": [
+        "litany",
+        "litany"
+      ],
+      "first": 0.05,
+      "range": 65,
+      "windup": 1.45,
+      "cd": 3.424,
+      "damage": 53
+    }
+  },
+  "boss_cindrathel": {
+    "near": {
+      "level": 1,
+      "offset": 65,
+      "profile": "boss_phase_shift",
+      "side": 0,
+      "actions": [
+        "echoBlade",
+        "echoBlade",
+        "echoBlade",
+        "echoBlade"
+      ],
+      "first": 0.25,
+      "range": 48,
+      "windup": 0.7,
+      "damage": 39,
+      "cd": 2
+    },
+    "far": {
+      "level": 1,
+      "offset": 200,
+      "profile": "boss_phase_shift",
+      "side": 0,
+      "actions": [
+        "echoBlade",
+        "echoBlade",
+        "echoBlade",
+        "echoBlade"
+      ],
+      "first": 1.85,
+      "range": 47,
+      "windup": 0.7,
+      "damage": 39,
+      "cd": 2
+    },
+    "deep": {
+      "level": 100,
+      "offset": 65,
+      "profile": "boss_phase_shift",
+      "side": 0,
+      "actions": [
+        "echoBlade",
+        "echoBlade",
+        "echoBlade",
+        "echoBlade"
+      ],
+      "first": 0.25,
+      "range": 48,
+      "windup": 0.7,
+      "damage": 53,
+      "cd": 1.802
+    }
+  },
+  "boss_ithryndor": {
+    "near": {
+      "level": 1,
+      "offset": 65,
+      "profile": "boss_phase_shift",
+      "side": 0,
+      "actions": [
+        "claw",
+        "claw",
+        "claw"
+      ],
+      "first": 0.25,
+      "range": 48,
+      "windup": 0.65,
+      "cd": 2,
+      "damage": 43
+    },
+    "far": {
+      "level": 1,
+      "offset": 200,
+      "profile": "boss_phase_shift",
+      "side": 0,
+      "actions": [
+        "claw",
+        "claw",
+        "claw"
+      ],
+      "first": 1.9,
+      "range": 45,
+      "windup": 0.65,
+      "cd": 2,
+      "damage": 43
+    },
+    "deep": {
+      "level": 100,
+      "offset": 65,
+      "profile": "boss_phase_shift",
+      "side": 0,
+      "actions": [
+        "claw",
+        "claw"
+      ],
+      "first": 0.25,
+      "range": 48,
+      "windup": 0.65,
+      "cd": 1.802,
+      "damage": 58
+    }
+  },
+  "boss_vel_karaum": {
+    "near": {
+      "level": 1,
+      "offset": 65,
+      "profile": "boss_arena_control",
+      "side": 0,
+      "actions": [
+        "beam",
+        "beam",
+        "beam"
+      ],
+      "first": 0.05,
+      "range": 65,
+      "windup": 1.1,
+      "cd": 2.5,
+      "damage": 36
+    },
+    "far": {
+      "level": 1,
+      "offset": 200,
+      "profile": "boss_arena_control",
+      "side": 0,
+      "actions": [
+        "beam",
+        "beam",
+        "beam"
+      ],
+      "first": 0.05,
+      "range": 200,
+      "windup": 1.1,
+      "cd": 2.5,
+      "damage": 36
+    },
+    "deep": {
+      "level": 100,
+      "offset": 65,
+      "profile": "boss_arena_control",
+      "side": 0,
+      "actions": [
+        "beam",
+        "beam"
+      ],
+      "first": 0.05,
+      "range": 65,
+      "windup": 1.1,
+      "cd": 2.252,
+      "damage": 50
+    }
+  },
+  "enemy_abyssal_gatekeeper": {
+    "near": {
+      "level": 1,
+      "offset": 65,
+      "profile": "boss_arena_control",
+      "side": 0,
+      "actions": [
+        "gateTentacles",
+        "action_abyssal_gatekeeper_special"
+      ],
+      "first": 0.05,
+      "range": 65,
+      "windup": 0.85,
+      "cd": 2.4,
+      "damage": 28
+    },
+    "far": {
+      "level": 1,
+      "offset": 200,
+      "profile": "boss_arena_control",
+      "side": 0,
+      "actions": [
+        "gateTentacles",
+        "action_abyssal_gatekeeper_special"
+      ],
+      "first": 0.2,
+      "range": 191,
+      "windup": 0.85,
+      "cd": 2.4,
+      "damage": 28
+    },
+    "deep": {
+      "level": 100,
+      "offset": 65,
+      "profile": "boss_arena_control",
+      "side": 0,
+      "actions": [
+        "gateTentacles",
+        "action_abyssal_gatekeeper_special"
+      ],
+      "first": 0.05,
+      "range": 65,
+      "windup": 0.85,
+      "cd": 2.162,
+      "damage": 42
+    }
+  },
+  "enemy_abyssal_hound": {
+    "near": {
+      "level": 1,
+      "offset": 65,
+      "profile": "pack_flanker",
+      "side": 7,
+      "actions": [
+        "action_abyssal_hound_melee",
+        "action_abyssal_hound_special",
+        "action_abyssal_hound_melee"
+      ],
+      "first": 0.4,
+      "range": 25,
+      "windup": 0.38,
+      "cd": 1.6,
+      "damage": 15
+    },
+    "far": {
+      "level": 1,
+      "offset": 200,
+      "profile": "pack_flanker",
+      "side": 54,
+      "actions": [
+        "action_abyssal_hound_melee",
+        "action_abyssal_hound_special"
+      ],
+      "first": 1.8,
+      "range": 26,
+      "windup": 0.38,
+      "cd": 1.6,
+      "damage": 15
+    },
+    "deep": {
+      "level": 100,
+      "offset": 65,
+      "profile": "pack_flanker",
+      "side": 7,
+      "actions": [
+        "action_abyssal_hound_melee",
+        "action_abyssal_hound_special",
+        "action_abyssal_hound_melee"
+      ],
+      "first": 0.4,
+      "range": 25,
+      "windup": 0.38,
+      "cd": 1.204,
+      "damage": 34
+    }
+  },
+  "enemy_abyssal_lurker": {
+    "near": {
+      "level": 1,
+      "offset": 65,
+      "profile": "treasure_idle_ambush",
+      "side": 0,
+      "actions": [
+        "action_abyssal_lurker_melee",
+        "lurkerGrasp",
+        "action_abyssal_lurker_melee",
+        "lurkerGrasp"
+      ],
+      "first": 0.5,
+      "range": 28,
+      "windup": 0.38,
+      "cd": 1.6,
+      "damage": 15
+    },
+    "far": {
+      "level": 1,
+      "offset": 200,
+      "profile": "treasure_idle_ambush",
+      "side": 0,
+      "actions": []
+    },
+    "deep": {
+      "level": 100,
+      "offset": 65,
+      "profile": "treasure_idle_ambush",
+      "side": 0,
+      "actions": [
+        "action_abyssal_lurker_melee",
+        "lurkerGrasp",
+        "action_abyssal_lurker_melee"
+      ],
+      "first": 0.5,
+      "range": 28,
+      "windup": 0.38,
+      "cd": 1.204,
+      "damage": 34
+    }
+  },
+  "enemy_ashwing_matriarch": {
+    "near": {
+      "level": 1,
+      "offset": 65,
+      "profile": "floating_orbit",
+      "side": 23,
+      "actions": [
+        "action_ashwing_matriarch_special",
+        "ashStorm",
+        "action_ashwing_matriarch_melee"
+      ],
+      "first": 0.05,
+      "range": 65,
+      "windup": 0.85,
+      "cd": 3,
+      "damage": 46
+    },
+    "far": {
+      "level": 1,
+      "offset": 200,
+      "profile": "floating_orbit",
+      "side": 43,
+      "actions": [
+        "action_ashwing_matriarch_special",
+        "ashStorm"
+      ],
+      "first": 1.6,
+      "range": 77,
+      "windup": 0.85,
+      "cd": 3,
+      "damage": 46
+    },
+    "deep": {
+      "level": 100,
+      "offset": 65,
+      "profile": "floating_orbit",
+      "side": 20,
+      "actions": [
+        "action_ashwing_matriarch_special",
+        "ashStorm",
+        "action_ashwing_matriarch_melee"
+      ],
+      "first": 0.05,
+      "range": 65,
+      "windup": 0.85,
+      "cd": 3,
+      "damage": 78
+    }
+  },
+  "enemy_bandit_scavenger": {
+    "near": {
+      "level": 1,
+      "offset": 65,
+      "profile": "ground_chase",
+      "side": 0,
+      "actions": [
+        "action_bandit_scavenger_melee",
+        "action_bandit_scavenger_special"
+      ],
+      "first": 0.4,
+      "range": 34,
+      "windup": 0.4,
+      "cd": 2,
+      "damage": 3
+    },
+    "far": {
+      "level": 1,
+      "offset": 200,
+      "profile": "ground_chase",
+      "side": 0,
+      "actions": [
+        "action_bandit_scavenger_melee",
+        "action_bandit_scavenger_special"
+      ],
+      "first": 1.9,
+      "range": 37,
+      "windup": 0.4,
+      "cd": 2,
+      "damage": 3
+    },
+    "deep": {
+      "level": 100,
+      "offset": 65,
+      "profile": "ground_chase",
+      "side": 0,
+      "actions": [
+        "action_bandit_scavenger_melee",
+        "action_bandit_scavenger_special",
+        "action_bandit_scavenger_melee"
+      ],
+      "first": 0.4,
+      "range": 34,
+      "windup": 0.4,
+      "cd": 1.505,
+      "damage": 22
+    }
+  },
+  "enemy_blackstone_thrall": {
+    "near": {
+      "level": 1,
+      "offset": 65,
+      "profile": "ground_chase",
+      "side": 0,
+      "actions": [
+        "action_blackstone_thrall_melee",
+        "action_blackstone_thrall_melee",
+        "action_blackstone_thrall_melee",
+        "action_blackstone_thrall_melee"
+      ],
+      "first": 0.45,
+      "range": 30,
+      "windup": 0.38,
+      "cd": 1.8,
+      "damage": 15
+    },
+    "far": {
+      "level": 1,
+      "offset": 200,
+      "profile": "ground_chase",
+      "side": 0,
+      "actions": [
+        "action_blackstone_thrall_melee",
+        "action_blackstone_thrall_melee",
+        "action_blackstone_thrall_melee"
+      ],
+      "first": 2,
+      "range": 28,
+      "windup": 0.38,
+      "cd": 1.8,
+      "damage": 15
+    },
+    "deep": {
+      "level": 100,
+      "offset": 65,
+      "profile": "ground_chase",
+      "side": 0,
+      "actions": [
+        "action_blackstone_thrall_melee",
+        "action_blackstone_thrall_melee",
+        "action_blackstone_thrall_melee"
+      ],
+      "first": 0.45,
+      "range": 30,
+      "windup": 0.38,
+      "cd": 1.355,
+      "damage": 34
+    }
+  },
+  "enemy_burrow_matron": {
+    "near": {
+      "level": 1,
+      "offset": 65,
+      "profile": "burrow_ambush",
+      "side": 0,
+      "actions": [
+        "action_burrow_matron_melee",
+        "action_burrow_matron_special"
+      ],
+      "first": 0.35,
+      "range": 38,
+      "windup": 1,
+      "cd": 2.8,
+      "damage": 5
+    },
+    "far": {
+      "level": 1,
+      "offset": 200,
+      "profile": "burrow_ambush",
+      "side": 0,
+      "actions": []
+    },
+    "deep": {
+      "level": 100,
+      "offset": 65,
+      "profile": "burrow_ambush",
+      "side": 0,
+      "actions": [
+        "action_burrow_matron_melee",
+        "action_burrow_matron_special",
+        "action_burrow_matron_melee"
+      ],
+      "first": 0.35,
+      "range": 38,
+      "windup": 1,
+      "cd": 2.107,
+      "damage": 24
+    }
+  },
+  "enemy_burrowing_maggot": {
+    "near": {
+      "level": 1,
+      "offset": 65,
+      "profile": "burrow_ambush",
+      "side": 0,
+      "actions": [
+        "action_burrowing_maggot_melee",
+        "action_burrowing_maggot_special",
+        "action_burrowing_maggot_melee"
+      ],
+      "first": 0.6,
+      "range": 27,
+      "windup": 0.38,
+      "cd": 1.6,
+      "damage": 5
+    },
+    "far": {
+      "level": 1,
+      "offset": 200,
+      "profile": "burrow_ambush",
+      "side": 0,
+      "actions": []
+    },
+    "deep": {
+      "level": 100,
+      "offset": 65,
+      "profile": "burrow_ambush",
+      "side": 0,
+      "actions": [
+        "action_burrowing_maggot_melee",
+        "action_burrowing_maggot_special",
+        "action_burrowing_maggot_melee",
+        "action_burrowing_maggot_special"
+      ],
+      "first": 0.6,
+      "range": 27,
+      "windup": 0.38,
+      "cd": 1.204,
+      "damage": 24
+    }
+  },
+  "enemy_cave_burrower_elite": {
+    "near": {
+      "level": 1,
+      "offset": 65,
+      "profile": "burrow_ambush",
+      "side": 0,
+      "actions": [
+        "action_cave_burrower_elite_melee",
+        "action_cave_burrower_elite_special",
+        "action_cave_burrower_elite_melee"
+      ],
+      "first": 0.5,
+      "range": 25,
+      "windup": 0.38,
+      "cd": 1.6,
+      "damage": 13
+    },
+    "far": {
+      "level": 1,
+      "offset": 200,
+      "profile": "burrow_ambush",
+      "side": 0,
+      "actions": []
+    },
+    "deep": {
+      "level": 100,
+      "offset": 65,
+      "profile": "burrow_ambush",
+      "side": 0,
+      "actions": [
+        "action_cave_burrower_elite_melee",
+        "action_cave_burrower_elite_special",
+        "action_cave_burrower_elite_melee"
+      ],
+      "first": 0.5,
+      "range": 25,
+      "windup": 0.38,
+      "cd": 1.204,
+      "damage": 33
+    }
+  },
+  "enemy_cave_leaper": {
+    "near": {
+      "level": 1,
+      "offset": 65,
+      "profile": "leaper",
+      "side": 171,
+      "actions": [
+        "action_cave_leaper_special",
+        "action_cave_leaper_special"
+      ],
+      "first": 0.05,
+      "range": 65,
+      "windup": 0.7,
+      "cd": 3.2,
+      "damage": 19
+    },
+    "far": {
+      "level": 1,
+      "offset": 200,
+      "profile": "leaper",
+      "side": 159,
+      "actions": [
+        "action_cave_leaper_special",
+        "action_cave_leaper_special"
+      ],
+      "first": 0.7,
+      "range": 128,
+      "windup": 0.7,
+      "cd": 3.2,
+      "damage": 19
+    },
+    "deep": {
+      "level": 100,
+      "offset": 65,
+      "profile": "leaper",
+      "side": 146,
+      "actions": [
+        "action_cave_leaper_special",
+        "action_cave_leaper_special"
+      ],
+      "first": 0.05,
+      "range": 65,
+      "windup": 0.7,
+      "cd": 2.408,
+      "damage": 57
+    }
+  },
+  "enemy_cave_mite_queen": {
+    "near": {
+      "level": 1,
+      "offset": 65,
+      "profile": "boss_arena_control",
+      "side": 0,
+      "actions": [
+        "action_cave_mite_queen_melee",
+        "action_cave_mite_queen_special"
+      ],
+      "first": 0.5,
+      "range": 27,
+      "windup": 0.5,
+      "cd": 1.6,
+      "damage": 6
+    },
+    "far": {
+      "level": 1,
+      "offset": 200,
+      "profile": "boss_arena_control",
+      "side": 0,
+      "actions": [
+        "action_cave_mite_queen_melee",
+        "action_cave_mite_queen_special"
+      ],
+      "first": 2.1,
+      "range": 28,
+      "windup": 0.5,
+      "cd": 1.6,
+      "damage": 6
+    },
+    "deep": {
+      "level": 100,
+      "offset": 65,
+      "profile": "boss_arena_control",
+      "side": 0,
+      "actions": [
+        "action_cave_mite_queen_melee",
+        "action_cave_mite_queen_special",
+        "action_cave_mite_queen_melee"
+      ],
+      "first": 0.5,
+      "range": 27,
+      "windup": 0.5,
+      "cd": 1.442,
+      "damage": 20
+    }
+  },
+  "enemy_cave_stalker_cat": {
+    "near": {
+      "level": 1,
+      "offset": 65,
+      "profile": "leaper",
+      "side": 67,
+      "actions": [
+        "action_cave_stalker_cat_melee",
+        "action_cave_stalker_cat_special",
+        "action_cave_stalker_cat_melee"
+      ],
+      "first": 0.35,
+      "range": 31,
+      "windup": 0.38,
+      "cd": 1.8,
+      "damage": 6
+    },
+    "far": {
+      "level": 1,
+      "offset": 200,
+      "profile": "leaper",
+      "side": 65,
+      "actions": [
+        "action_cave_stalker_cat_melee",
+        "action_cave_stalker_cat_special"
+      ],
+      "first": 1.8,
+      "range": 26,
+      "windup": 0.38,
+      "cd": 1.8,
+      "damage": 6
+    },
+    "deep": {
+      "level": 100,
+      "offset": 65,
+      "profile": "leaper",
+      "side": 65,
+      "actions": [
+        "action_cave_stalker_cat_melee",
+        "action_cave_stalker_cat_special",
+        "action_cave_stalker_cat_melee",
+        "action_cave_stalker_cat_special"
+      ],
+      "first": 0.35,
+      "range": 31,
+      "windup": 0.38,
+      "cd": 1.355,
+      "damage": 26
+    }
+  },
+  "enemy_chromatic_hoardling": {
+    "near": {
+      "level": 1,
+      "offset": 65,
+      "profile": "treasure_idle_ambush",
+      "side": 0,
+      "actions": [
+        "action_chromatic_hoardling_melee",
+        "action_chromatic_hoardling_special",
+        "action_chromatic_hoardling_melee"
+      ],
+      "first": 0.5,
+      "range": 25,
+      "windup": 0.38,
+      "cd": 1.6,
+      "damage": 12
+    },
+    "far": {
+      "level": 1,
+      "offset": 200,
+      "profile": "treasure_idle_ambush",
+      "side": 0,
+      "actions": []
+    },
+    "deep": {
+      "level": 100,
+      "offset": 65,
+      "profile": "treasure_idle_ambush",
+      "side": 0,
+      "actions": [
+        "action_chromatic_hoardling_melee",
+        "action_chromatic_hoardling_special",
+        "action_chromatic_hoardling_melee",
+        "action_chromatic_hoardling_special"
+      ],
+      "first": 0.5,
+      "range": 25,
+      "windup": 0.38,
+      "cd": 1.204,
+      "damage": 31
+    }
+  },
+  "enemy_cinder_shade": {
+    "near": {
+      "level": 1,
+      "offset": 65,
+      "profile": "hazard_lure",
+      "side": 72,
+      "actions": [
+        "action_cinder_shade_melee",
+        "action_cinder_shade_special",
+        "action_cinder_shade_melee"
+      ],
+      "first": 0.45,
+      "range": 31,
+      "windup": 0.38,
+      "cd": 1.8,
+      "damage": 11
+    },
+    "far": {
+      "level": 1,
+      "offset": 200,
+      "profile": "hazard_lure",
+      "side": 70,
+      "actions": [
+        "action_cinder_shade_melee",
+        "action_cinder_shade_special"
+      ],
+      "first": 2.05,
+      "range": 30,
+      "windup": 0.38,
+      "cd": 1.8,
+      "damage": 11
+    },
+    "deep": {
+      "level": 100,
+      "offset": 65,
+      "profile": "hazard_lure",
+      "side": 87,
+      "actions": [
+        "action_cinder_shade_melee",
+        "action_cinder_shade_special",
+        "action_cinder_shade_melee"
+      ],
+      "first": 0.45,
+      "range": 31,
+      "windup": 0.38,
+      "cd": 1.355,
+      "damage": 30
+    }
+  },
+  "enemy_cindershard_wyrm": {
+    "near": {
+      "level": 1,
+      "offset": 65,
+      "profile": "boss_arena_control",
+      "side": 0,
+      "actions": [
+        "wyrmRoar",
+        "action_draconic_void_wyrm_tail_swipe",
+        "action_cindershard_wyrm_melee"
+      ],
+      "first": 0.05,
+      "range": 65,
+      "windup": 0.9,
+      "cd": 1.4,
+      "damage": 26
+    },
+    "far": {
+      "level": 1,
+      "offset": 200,
+      "profile": "boss_arena_control",
+      "side": 0,
+      "actions": [
+        "wyrmRoar",
+        "action_draconic_void_wyrm_tail_swipe",
+        "action_cindershard_wyrm_melee"
+      ],
+      "first": 0.75,
+      "range": 134,
+      "windup": 0.9,
+      "cd": 1.4,
+      "damage": 26
+    },
+    "deep": {
+      "level": 100,
+      "offset": 65,
+      "profile": "boss_arena_control",
+      "side": 0,
+      "actions": [
+        "wyrmRoar",
+        "action_draconic_void_wyrm_tail_swipe",
+        "action_cindershard_wyrm_melee",
+        "action_draconic_void_wyrm_tail_swipe"
+      ],
+      "first": 0.05,
+      "range": 65,
+      "windup": 0.9,
+      "cd": 1.261,
+      "damage": 40
+    }
+  },
+  "enemy_coldcult_preacher": {
+    "near": {
+      "level": 1,
+      "offset": 65,
+      "profile": "caster_keep_away",
+      "side": 99,
+      "actions": [
+        "action_coldcult_preacher_ranged",
+        "action_coldcult_preacher_ranged",
+        "action_coldcult_preacher_ranged"
+      ],
+      "first": 0.05,
+      "range": 65,
+      "windup": 0.8,
+      "cd": 2.8,
+      "damage": 7
+    },
+    "far": {
+      "level": 1,
+      "offset": 200,
+      "profile": "caster_keep_away",
+      "side": 105,
+      "actions": [
+        "action_coldcult_preacher_ranged",
+        "action_coldcult_preacher_ranged",
+        "action_coldcult_preacher_ranged"
+      ],
+      "first": 0.05,
+      "range": 200,
+      "windup": 0.8,
+      "cd": 2.8,
+      "damage": 7
+    },
+    "deep": {
+      "level": 100,
+      "offset": 65,
+      "profile": "caster_keep_away",
+      "side": 97,
+      "actions": [
+        "action_coldcult_preacher_ranged",
+        "action_coldcult_preacher_ranged",
+        "action_coldcult_preacher_ranged"
+      ],
+      "first": 0.05,
+      "range": 65,
+      "windup": 0.8,
+      "cd": 2.107,
+      "damage": 26
+    }
+  },
+  "enemy_construct_sentry": {
+    "near": {
+      "level": 1,
+      "offset": 65,
+      "profile": "guard_stationary",
+      "side": 0,
+      "actions": [
+        "action_construct_sentry_special",
+        "action_construct_sentry_special"
+      ],
+      "first": 0.05,
+      "range": 65,
+      "windup": 1.2,
+      "cd": 4.8,
+      "damage": 42
+    },
+    "far": {
+      "level": 1,
+      "offset": 200,
+      "profile": "guard_stationary",
+      "side": 0,
+      "actions": []
+    },
+    "deep": {
+      "level": 100,
+      "offset": 65,
+      "profile": "guard_stationary",
+      "side": 0,
+      "actions": [
+        "action_construct_sentry_special",
+        "action_construct_sentry_special"
+      ],
+      "first": 0.05,
+      "range": 65,
+      "windup": 1.2,
+      "cd": 3.612,
+      "damage": 70
+    }
+  },
+  "enemy_corrupt_pseudowyrm": {
+    "near": {
+      "level": 1,
+      "offset": 65,
+      "profile": "floating_orbit",
+      "side": 111,
+      "actions": [
+        "action_corrupt_pseudowyrm_melee",
+        "action_corrupt_pseudowyrm_ranged",
+        "action_corrupt_pseudowyrm_special"
+      ],
+      "first": 0.6,
+      "range": 26,
+      "windup": 0.38,
+      "cd": 1.6,
+      "damage": 8
+    },
+    "far": {
+      "level": 1,
+      "offset": 200,
+      "profile": "floating_orbit",
+      "side": 108,
+      "actions": [
+        "action_corrupt_pseudowyrm_melee",
+        "action_corrupt_pseudowyrm_ranged"
+      ],
+      "first": 2.45,
+      "range": 28,
+      "windup": 0.38,
+      "cd": 1.6,
+      "damage": 8
+    },
+    "deep": {
+      "level": 100,
+      "offset": 65,
+      "profile": "floating_orbit",
+      "side": 108,
+      "actions": [
+        "action_corrupt_pseudowyrm_melee",
+        "action_corrupt_pseudowyrm_ranged",
+        "action_corrupt_pseudowyrm_special"
+      ],
+      "first": 0.6,
+      "range": 26,
+      "windup": 0.38,
+      "cd": 1.204,
+      "damage": 28
+    }
+  },
+  "enemy_corrupted_orc_champion": {
+    "near": {
+      "level": 1,
+      "offset": 65,
+      "profile": "ground_chase",
+      "side": 0,
+      "actions": [
+        "action_corrupted_orc_champion_melee",
+        "action_corrupted_orc_champion_special"
+      ],
+      "first": 0.35,
+      "range": 42,
+      "windup": 0.8,
+      "cd": 2.5,
+      "damage": 15
+    },
+    "far": {
+      "level": 1,
+      "offset": 200,
+      "profile": "ground_chase",
+      "side": 0,
+      "actions": [
+        "action_corrupted_orc_champion_melee",
+        "action_corrupted_orc_champion_special"
+      ],
+      "first": 2.15,
+      "range": 41,
+      "windup": 0.8,
+      "cd": 2.5,
+      "damage": 15
+    },
+    "deep": {
+      "level": 100,
+      "offset": 65,
+      "profile": "ground_chase",
+      "side": 0,
+      "actions": [
+        "action_corrupted_orc_champion_melee",
+        "action_corrupted_orc_champion_special"
+      ],
+      "first": 0.35,
+      "range": 42,
+      "windup": 0.8,
+      "cd": 1.881,
+      "damage": 34
+    }
+  },
+  "enemy_corrupted_vine_horror": {
+    "near": {
+      "level": 1,
+      "offset": 65,
+      "profile": "protect_anchor",
+      "side": 0,
+      "actions": [
+        "action_corrupted_vine_horror_melee",
+        "action_corrupted_vine_horror_special",
+        "action_corrupted_vine_horror_melee"
+      ],
+      "first": 0.15,
+      "range": 57,
+      "windup": 0.5,
+      "cd": 2.4,
+      "damage": 13
+    },
+    "far": {
+      "level": 1,
+      "offset": 200,
+      "profile": "protect_anchor",
+      "side": 0,
+      "actions": []
+    },
+    "deep": {
+      "level": 100,
+      "offset": 65,
+      "profile": "protect_anchor",
+      "side": 0,
+      "actions": [
+        "action_corrupted_vine_horror_melee",
+        "action_corrupted_vine_horror_special",
+        "action_corrupted_vine_horror_melee",
+        "action_corrupted_vine_horror_special"
+      ],
+      "first": 0.15,
+      "range": 57,
+      "windup": 0.5,
+      "cd": 1.806,
+      "damage": 32
+    }
+  },
+  "enemy_cracked_golem_shard": {
+    "near": {
+      "level": 1,
+      "offset": 65,
+      "profile": "guard_stationary",
+      "side": 0,
+      "actions": [
+        "action_cracked_golem_shard_melee",
+        "action_cracked_golem_shard_special"
+      ],
+      "first": 0.4,
+      "range": 38,
+      "windup": 1,
+      "cd": 2.8,
+      "damage": 3
+    },
+    "far": {
+      "level": 1,
+      "offset": 200,
+      "profile": "guard_stationary",
+      "side": 0,
+      "actions": []
+    },
+    "deep": {
+      "level": 100,
+      "offset": 65,
+      "profile": "guard_stationary",
+      "side": 0,
+      "actions": [
+        "action_cracked_golem_shard_melee",
+        "action_cracked_golem_shard_special",
+        "action_cracked_golem_shard_melee"
+      ],
+      "first": 0.4,
+      "range": 38,
+      "windup": 1,
+      "cd": 2.107,
+      "damage": 23
+    }
+  },
+  "enemy_crystal_hound": {
+    "near": {
+      "level": 1,
+      "offset": 65,
+      "profile": "pack_leader",
+      "side": 0,
+      "actions": [
+        "action_crystal_hound_melee",
+        "action_crystal_hound_special"
+      ],
+      "first": 0.45,
+      "range": 25,
+      "windup": 0.38,
+      "cd": 1.6,
+      "damage": 7
+    },
+    "far": {
+      "level": 1,
+      "offset": 200,
+      "profile": "pack_leader",
+      "side": 0,
+      "actions": [
+        "action_crystal_hound_melee",
+        "action_crystal_hound_special"
+      ],
+      "first": 1.8,
+      "range": 27,
+      "windup": 0.38,
+      "cd": 1.6,
+      "damage": 7
+    },
+    "deep": {
+      "level": 100,
+      "offset": 65,
+      "profile": "pack_leader",
+      "side": 0,
+      "actions": [
+        "action_crystal_hound_melee",
+        "action_crystal_hound_special"
+      ],
+      "first": 0.45,
+      "range": 25,
+      "windup": 0.38,
+      "cd": 1.204,
+      "damage": 26
+    }
+  },
+  "enemy_cultist_zealot": {
+    "near": {
+      "level": 1,
+      "offset": 65,
+      "profile": "caster_keep_away",
+      "side": 65,
+      "actions": [
+        "action_cultist_zealot_ranged",
+        "action_cultist_zealot_ranged",
+        "action_cultist_zealot_special"
+      ],
+      "first": 0.05,
+      "range": 65,
+      "windup": 0.8,
+      "cd": 2.8,
+      "damage": 10
+    },
+    "far": {
+      "level": 1,
+      "offset": 200,
+      "profile": "caster_keep_away",
+      "side": 58,
+      "actions": [
+        "action_cultist_zealot_ranged",
+        "action_cultist_zealot_ranged",
+        "action_cultist_zealot_special"
+      ],
+      "first": 0.05,
+      "range": 200,
+      "windup": 0.8,
+      "cd": 2.8,
+      "damage": 10
+    },
+    "deep": {
+      "level": 100,
+      "offset": 65,
+      "profile": "caster_keep_away",
+      "side": 101,
+      "actions": [
+        "action_cultist_zealot_ranged",
+        "action_cultist_zealot_ranged",
+        "action_cultist_zealot_special"
+      ],
+      "first": 0.05,
+      "range": 65,
+      "windup": 0.8,
+      "cd": 2.107,
+      "damage": 29
+    }
+  },
+  "enemy_deep_angler": {
+    "near": {
+      "level": 1,
+      "offset": 65,
+      "profile": "hazard_lure",
+      "side": 14,
+      "actions": [
+        "action_deep_angler_special",
+        "action_deep_angler_special"
+      ],
+      "first": 0.05,
+      "range": 65,
+      "windup": 0.85,
+      "cd": 0.9,
+      "damage": 50
+    },
+    "far": {
+      "level": 1,
+      "offset": 200,
+      "profile": "hazard_lure",
+      "side": 0,
+      "actions": []
+    },
+    "deep": {
+      "level": 100,
+      "offset": 65,
+      "profile": "hazard_lure",
+      "side": 14,
+      "actions": [
+        "action_deep_angler_special",
+        "action_deep_angler_special"
+      ],
+      "first": 0.05,
+      "range": 65,
+      "windup": 0.85,
+      "cd": 0.9,
+      "damage": 69
+    }
+  },
+  "enemy_draconic_elder": {
+    "near": {
+      "level": 1,
+      "offset": 65,
+      "profile": "boss_phase_shift",
+      "side": 0,
+      "actions": [
+        "action_draconic_elder_special"
+      ],
+      "first": 0.05,
+      "range": 65,
+      "windup": 0.8,
+      "cd": 6,
+      "damage": 15
+    },
+    "far": {
+      "level": 1,
+      "offset": 200,
+      "profile": "boss_phase_shift",
+      "side": 0,
+      "actions": [
+        "action_draconic_elder_special"
+      ],
+      "first": 0.8,
+      "range": 134,
+      "windup": 0.8,
+      "cd": 6,
+      "damage": 15
+    },
+    "deep": {
+      "level": 100,
+      "offset": 65,
+      "profile": "boss_phase_shift",
+      "side": 0,
+      "actions": [
+        "action_draconic_elder_special"
+      ],
+      "first": 0.05,
+      "range": 65,
+      "windup": 0.8,
+      "cd": 5.406,
+      "damage": 34
+    }
+  },
+  "enemy_draconic_guardian": {
+    "near": {
+      "level": 1,
+      "offset": 65,
+      "profile": "boss_phase_shift",
+      "side": 0,
+      "actions": [
+        "guardianThrust",
+        "action_draconic_guardian_special"
+      ],
+      "first": 0.05,
+      "range": 65,
+      "windup": 1.05,
+      "cd": 3.6,
+      "damage": 50
+    },
+    "far": {
+      "level": 1,
+      "offset": 200,
+      "profile": "boss_phase_shift",
+      "side": 0,
+      "actions": [
+        "guardianThrust",
+        "action_draconic_guardian_special"
+      ],
+      "first": 0.95,
+      "range": 125,
+      "windup": 1.05,
+      "cd": 3.6,
+      "damage": 50
+    },
+    "deep": {
+      "level": 100,
+      "offset": 65,
+      "profile": "boss_phase_shift",
+      "side": 0,
+      "actions": [
+        "guardianThrust",
+        "action_draconic_guardian_special"
+      ],
+      "first": 0.05,
+      "range": 65,
+      "windup": 1.05,
+      "cd": 3.244,
+      "damage": 75
+    }
+  },
+  "enemy_draconic_wyrmling": {
+    "near": {
+      "level": 1,
+      "offset": 65,
+      "profile": "floating_orbit",
+      "side": 40,
+      "actions": [
+        "action_draconic_wyrmling_melee",
+        "sparkBreath"
+      ],
+      "first": 0.5,
+      "range": 28,
+      "windup": 0.38,
+      "cd": 1.6,
+      "damage": 15
+    },
+    "far": {
+      "level": 1,
+      "offset": 200,
+      "profile": "floating_orbit",
+      "side": 43,
+      "actions": [
+        "action_draconic_wyrmling_melee",
+        "sparkBreath"
+      ],
+      "first": 2.1,
+      "range": 28,
+      "windup": 0.38,
+      "cd": 1.6,
+      "damage": 15
+    },
+    "deep": {
+      "level": 100,
+      "offset": 65,
+      "profile": "floating_orbit",
+      "side": 39,
+      "actions": [
+        "action_draconic_wyrmling_melee",
+        "sparkBreath",
+        "action_draconic_wyrmling_melee"
+      ],
+      "first": 0.5,
+      "range": 28,
+      "windup": 0.38,
+      "cd": 1.204,
+      "damage": 34
+    }
+  },
+  "enemy_dread_choir": {
+    "near": {
+      "level": 1,
+      "offset": 65,
+      "profile": "floating_orbit",
+      "side": 77,
+      "actions": [
+        "action_dread_choir_ranged",
+        "action_dread_choir_ranged",
+        "doomVerse"
+      ],
+      "first": 0.05,
+      "range": 65,
+      "windup": 0.8,
+      "cd": 2.8,
+      "damage": 15
+    },
+    "far": {
+      "level": 1,
+      "offset": 200,
+      "profile": "floating_orbit",
+      "side": 66,
+      "actions": [
+        "action_dread_choir_ranged",
+        "action_dread_choir_ranged",
+        "doomVerse"
+      ],
+      "first": 0.05,
+      "range": 200,
+      "windup": 0.8,
+      "cd": 2.8,
+      "damage": 15
+    },
+    "deep": {
+      "level": 100,
+      "offset": 65,
+      "profile": "floating_orbit",
+      "side": 67,
+      "actions": [
+        "action_dread_choir_ranged",
+        "action_dread_choir_ranged",
+        "doomVerse"
+      ],
+      "first": 0.05,
+      "range": 65,
+      "windup": 0.8,
+      "cd": 2.107,
+      "damage": 34
+    }
+  },
+  "enemy_dread_chorister": {
+    "near": {
+      "level": 1,
+      "offset": 65,
+      "profile": "floating_orbit",
+      "side": 67,
+      "actions": [
+        "action_dread_chorister_ranged",
+        "action_dread_chorister_ranged",
+        "dreadHymn"
+      ],
+      "first": 0.05,
+      "range": 65,
+      "windup": 0.8,
+      "cd": 2.8,
+      "damage": 15
+    },
+    "far": {
+      "level": 1,
+      "offset": 200,
+      "profile": "floating_orbit",
+      "side": 57,
+      "actions": [
+        "action_dread_chorister_ranged",
+        "action_dread_chorister_ranged",
+        "dreadHymn"
+      ],
+      "first": 0.05,
+      "range": 200,
+      "windup": 0.8,
+      "cd": 2.8,
+      "damage": 15
+    },
+    "deep": {
+      "level": 100,
+      "offset": 65,
+      "profile": "floating_orbit",
+      "side": 59,
+      "actions": [
+        "action_dread_chorister_ranged",
+        "action_dread_chorister_ranged",
+        "dreadHymn"
+      ],
+      "first": 0.05,
+      "range": 65,
+      "windup": 0.8,
+      "cd": 2.107,
+      "damage": 34
+    }
+  },
+  "enemy_earth_elemental_greater": {
+    "near": {
+      "level": 1,
+      "offset": 65,
+      "profile": "tank_slow_push",
+      "side": 0,
+      "actions": [
+        "action_earth_elemental_greater_melee",
+        "action_earth_elemental_greater_special"
+      ],
+      "first": 0.65,
+      "range": 41,
+      "windup": 1,
+      "cd": 2.8,
+      "damage": 15
+    },
+    "far": {
+      "level": 1,
+      "offset": 200,
+      "profile": "tank_slow_push",
+      "side": 0,
+      "actions": [
+        "action_earth_elemental_greater_melee",
+        "action_earth_elemental_greater_special"
+      ],
+      "first": 4.05,
+      "range": 40,
+      "windup": 1,
+      "cd": 2.8,
+      "damage": 15
+    },
+    "deep": {
+      "level": 100,
+      "offset": 65,
+      "profile": "tank_slow_push",
+      "side": 0,
+      "actions": [
+        "action_earth_elemental_greater_melee",
+        "action_earth_elemental_greater_special"
+      ],
+      "first": 0.65,
+      "range": 41,
+      "windup": 1,
+      "cd": 2.107,
+      "damage": 34
+    }
+  },
+  "enemy_earth_elemental_minor": {
+    "near": {
+      "level": 1,
+      "offset": 65,
+      "profile": "tank_slow_push",
+      "side": 0,
+      "actions": [
+        "action_earth_elemental_minor_melee",
+        "action_earth_elemental_minor_special"
+      ],
+      "first": 0.6,
+      "range": 40,
+      "windup": 1,
+      "cd": 2.8,
+      "damage": 12
+    },
+    "far": {
+      "level": 1,
+      "offset": 200,
+      "profile": "tank_slow_push",
+      "side": 0,
+      "actions": [
+        "action_earth_elemental_minor_melee",
+        "action_earth_elemental_minor_special"
+      ],
+      "first": 3.55,
+      "range": 41,
+      "windup": 1,
+      "cd": 2.8,
+      "damage": 12
+    },
+    "deep": {
+      "level": 100,
+      "offset": 65,
+      "profile": "tank_slow_push",
+      "side": 0,
+      "actions": [
+        "action_earth_elemental_minor_melee",
+        "action_earth_elemental_minor_special",
+        "action_earth_elemental_minor_melee"
+      ],
+      "first": 0.6,
+      "range": 40,
+      "windup": 1,
+      "cd": 2.107,
+      "damage": 31
+    }
+  },
+  "enemy_ember_hound": {
+    "near": {
+      "level": 1,
+      "offset": 65,
+      "profile": "pack_flanker",
+      "side": 7,
+      "actions": [
+        "action_ember_hound_melee",
+        "action_ember_hound_special",
+        "action_ember_hound_melee",
+        "action_ember_hound_special"
+      ],
+      "first": 0.4,
+      "range": 25,
+      "windup": 0.38,
+      "cd": 1.6,
+      "damage": 11
+    },
+    "far": {
+      "level": 1,
+      "offset": 200,
+      "profile": "pack_flanker",
+      "side": 54,
+      "actions": [
+        "action_ember_hound_melee",
+        "action_ember_hound_special",
+        "action_ember_hound_melee"
+      ],
+      "first": 1.8,
+      "range": 26,
+      "windup": 0.38,
+      "cd": 1.6,
+      "damage": 11
+    },
+    "deep": {
+      "level": 100,
+      "offset": 65,
+      "profile": "pack_flanker",
+      "side": 7,
+      "actions": [
+        "action_ember_hound_melee",
+        "action_ember_hound_special",
+        "action_ember_hound_melee"
+      ],
+      "first": 0.4,
+      "range": 25,
+      "windup": 0.38,
+      "cd": 1.204,
+      "damage": 31
+    }
+  },
+  "enemy_ember_scorpion": {
+    "near": {
+      "level": 1,
+      "offset": 65,
+      "profile": "charge_line",
+      "side": 0,
+      "actions": [
+        "action_ember_scorpion_special",
+        "action_ember_scorpion_special"
+      ],
+      "first": 0.05,
+      "range": 65,
+      "windup": 0.9,
+      "cd": 4.5,
+      "damage": 12
+    },
+    "far": {
+      "level": 1,
+      "offset": 200,
+      "profile": "charge_line",
+      "side": 0,
+      "actions": [
+        "action_ember_scorpion_special",
+        "action_ember_scorpion_special"
+      ],
+      "first": 0.8,
+      "range": 126,
+      "windup": 0.9,
+      "cd": 4.5,
+      "damage": 12
+    },
+    "deep": {
+      "level": 100,
+      "offset": 65,
+      "profile": "charge_line",
+      "side": 0,
+      "actions": [
+        "action_ember_scorpion_special",
+        "action_ember_scorpion_melee",
+        "action_ember_scorpion_melee",
+        "action_ember_scorpion_special"
+      ],
+      "first": 0.05,
+      "range": 65,
+      "windup": 0.9,
+      "cd": 3.386,
+      "damage": 31
+    }
+  },
+  "enemy_emberroot_horror": {
+    "near": {
+      "level": 1,
+      "offset": 65,
+      "profile": "protect_anchor",
+      "side": 0,
+      "actions": [
+        "action_emberroot_horror_melee",
+        "action_emberroot_horror_special",
+        "action_emberroot_horror_melee"
+      ],
+      "first": 0.2,
+      "range": 55,
+      "windup": 0.5,
+      "cd": 2.4,
+      "damage": 8
+    },
+    "far": {
+      "level": 1,
+      "offset": 200,
+      "profile": "protect_anchor",
+      "side": 0,
+      "actions": []
+    },
+    "deep": {
+      "level": 100,
+      "offset": 65,
+      "profile": "protect_anchor",
+      "side": 0,
+      "actions": [
+        "action_emberroot_horror_melee",
+        "action_emberroot_horror_special",
+        "action_emberroot_horror_melee",
+        "action_emberroot_horror_special"
+      ],
+      "first": 0.2,
+      "range": 55,
+      "windup": 0.5,
+      "cd": 1.806,
+      "damage": 28
+    }
+  },
+  "enemy_forge_tyrant_vask": {
+    "near": {
+      "level": 1,
+      "offset": 65,
+      "profile": "tank_slow_push",
+      "side": 0,
+      "actions": [
+        "action_forge_tyrant_vask_melee",
+        "action_forge_tyrant_vask_special"
+      ],
+      "first": 0.6,
+      "range": 42,
+      "windup": 1,
+      "cd": 2.8,
+      "damage": 15
+    },
+    "far": {
+      "level": 1,
+      "offset": 200,
+      "profile": "tank_slow_push",
+      "side": 0,
+      "actions": [
+        "action_forge_tyrant_vask_melee",
+        "action_forge_tyrant_vask_special"
+      ],
+      "first": 3.8,
+      "range": 40,
+      "windup": 1,
+      "cd": 2.8,
+      "damage": 15
+    },
+    "deep": {
+      "level": 100,
+      "offset": 65,
+      "profile": "tank_slow_push",
+      "side": 0,
+      "actions": [
+        "action_forge_tyrant_vask_melee",
+        "action_forge_tyrant_vask_special",
+        "action_forge_tyrant_vask_melee"
+      ],
+      "first": 0.6,
+      "range": 42,
+      "windup": 1,
+      "cd": 2.107,
+      "damage": 34
+    }
+  },
+  "enemy_frost_wisp": {
+    "near": {
+      "level": 1,
+      "offset": 65,
+      "profile": "floating_slow",
+      "side": 57,
+      "actions": [
+        "action_frost_wisp_melee",
+        "action_frost_wisp_ranged",
+        "action_frost_wisp_special"
+      ],
+      "first": 0.9,
+      "range": 31,
+      "windup": 0.38,
+      "cd": 1.8,
+      "damage": 4
+    },
+    "far": {
+      "level": 1,
+      "offset": 200,
+      "profile": "floating_slow",
+      "side": 40,
+      "actions": [
+        "action_frost_wisp_melee",
+        "action_frost_wisp_ranged"
+      ],
+      "first": 4.35,
+      "range": 30,
+      "windup": 0.38,
+      "cd": 1.8,
+      "damage": 4
+    },
+    "deep": {
+      "level": 100,
+      "offset": 65,
+      "profile": "floating_slow",
+      "side": 42,
+      "actions": [
+        "action_frost_wisp_melee",
+        "action_frost_wisp_ranged",
+        "action_frost_wisp_special"
+      ],
+      "first": 0.9,
+      "range": 31,
+      "windup": 0.38,
+      "cd": 1.355,
+      "damage": 23
+    }
+  },
+  "enemy_frostbound_revenant": {
+    "near": {
+      "level": 1,
+      "offset": 65,
+      "profile": "tank_slow_push",
+      "side": 0,
+      "actions": [
+        "action_frostbound_revenant_melee",
+        "action_frostbound_revenant_special",
+        "action_frostbound_revenant_melee"
+      ],
+      "first": 0.55,
+      "range": 44,
+      "windup": 0.8,
+      "cd": 2.5,
+      "damage": 9
+    },
+    "far": {
+      "level": 1,
+      "offset": 200,
+      "profile": "tank_slow_push",
+      "side": 0,
+      "actions": [
+        "action_frostbound_revenant_melee",
+        "action_frostbound_revenant_special"
+      ],
+      "first": 3.7,
+      "range": 44,
+      "windup": 0.8,
+      "cd": 2.5,
+      "damage": 9
+    },
+    "deep": {
+      "level": 100,
+      "offset": 65,
+      "profile": "tank_slow_push",
+      "side": 0,
+      "actions": [
+        "action_frostbound_revenant_melee",
+        "action_frostbound_revenant_special",
+        "action_frostbound_revenant_melee"
+      ],
+      "first": 0.55,
+      "range": 44,
+      "windup": 0.8,
+      "cd": 1.881,
+      "damage": 28
+    }
+  },
+  "enemy_frostshard_wisp": {
+    "near": {
+      "level": 1,
+      "offset": 65,
+      "profile": "floating_orbit",
+      "side": 97,
+      "actions": [
+        "action_frostshard_wisp_melee",
+        "action_frostshard_wisp_ranged",
+        "action_frostshard_wisp_special"
+      ],
+      "first": 0.55,
+      "range": 32,
+      "windup": 0.38,
+      "cd": 1.8,
+      "damage": 3
+    },
+    "far": {
+      "level": 1,
+      "offset": 200,
+      "profile": "floating_orbit",
+      "side": 111,
+      "actions": [
+        "action_frostshard_wisp_melee",
+        "action_frostshard_wisp_ranged"
+      ],
+      "first": 2.55,
+      "range": 31,
+      "windup": 0.38,
+      "cd": 1.8,
+      "damage": 3
+    },
+    "deep": {
+      "level": 100,
+      "offset": 65,
+      "profile": "floating_orbit",
+      "side": 92,
+      "actions": [
+        "action_frostshard_wisp_melee",
+        "action_frostshard_wisp_ranged",
+        "action_frostshard_wisp_special",
+        "action_frostshard_wisp_melee"
+      ],
+      "first": 0.55,
+      "range": 32,
+      "windup": 0.38,
+      "cd": 1.355,
+      "damage": 22
+    }
+  },
+  "enemy_fungal_patriarch": {
+    "near": {
+      "level": 1,
+      "offset": 65,
+      "profile": "boss_arena_control",
+      "side": 0,
+      "actions": [
+        "action_fungal_patriarch_special",
+        "action_fungal_patriarch_special"
+      ],
+      "first": 0.05,
+      "range": 65,
+      "windup": 0.8,
+      "cd": 6,
+      "damage": 2
+    },
+    "far": {
+      "level": 1,
+      "offset": 200,
+      "profile": "boss_arena_control",
+      "side": 0,
+      "actions": [
+        "action_fungal_patriarch_special",
+        "action_fungal_patriarch_special"
+      ],
+      "first": 0.9,
+      "range": 134,
+      "windup": 0.8,
+      "cd": 6,
+      "damage": 2
+    },
+    "deep": {
+      "level": 100,
+      "offset": 65,
+      "profile": "boss_arena_control",
+      "side": 0,
+      "actions": [
+        "action_fungal_patriarch_special",
+        "action_fungal_patriarch_melee"
+      ],
+      "first": 0.05,
+      "range": 65,
+      "windup": 0.8,
+      "cd": 5.406,
+      "damage": 21
+    }
+  },
+  "enemy_fungal_spreader": {
+    "near": {
+      "level": 1,
+      "offset": 65,
+      "profile": "floating_slow",
+      "side": 48,
+      "actions": [
+        "action_fungal_spreader_melee",
+        "action_fungal_spreader_ranged",
+        "action_fungal_spreader_special"
+      ],
+      "first": 0.3,
+      "range": 56,
+      "windup": 0.5,
+      "cd": 2.4,
+      "damage": 3
+    },
+    "far": {
+      "level": 1,
+      "offset": 200,
+      "profile": "floating_slow",
+      "side": 33,
+      "actions": [
+        "action_fungal_spreader_melee",
+        "action_fungal_spreader_ranged"
+      ],
+      "first": 4,
+      "range": 57,
+      "windup": 0.5,
+      "cd": 2.4,
+      "damage": 3
+    },
+    "deep": {
+      "level": 100,
+      "offset": 65,
+      "profile": "floating_slow",
+      "side": 39,
+      "actions": [
+        "action_fungal_spreader_melee",
+        "action_fungal_spreader_ranged",
+        "action_fungal_spreader_special"
+      ],
+      "first": 0.3,
+      "range": 56,
+      "windup": 0.5,
+      "cd": 1.806,
+      "damage": 22
+    }
+  },
+  "enemy_fungal_tyrant_sprout": {
+    "near": {
+      "level": 1,
+      "offset": 65,
+      "profile": "protect_anchor",
+      "side": 0,
+      "actions": [
+        "action_fungal_tyrant_sprout_melee",
+        "action_fungal_tyrant_sprout_special"
+      ],
+      "first": 0.15,
+      "range": 57,
+      "windup": 0.5,
+      "cd": 2.4,
+      "damage": 7
+    },
+    "far": {
+      "level": 1,
+      "offset": 200,
+      "profile": "protect_anchor",
+      "side": 0,
+      "actions": []
+    },
+    "deep": {
+      "level": 100,
+      "offset": 65,
+      "profile": "protect_anchor",
+      "side": 0,
+      "actions": [
+        "action_fungal_tyrant_sprout_melee",
+        "action_fungal_tyrant_sprout_special",
+        "action_fungal_tyrant_sprout_melee"
+      ],
+      "first": 0.15,
+      "range": 57,
+      "windup": 0.5,
+      "cd": 1.806,
+      "damage": 26
+    }
+  },
+  "enemy_glacier_maw": {
+    "near": {
+      "level": 1,
+      "offset": 65,
+      "profile": "charge_line",
+      "side": 0,
+      "actions": [
+        "action_glacier_maw_special",
+        "action_glacier_maw_special",
+        "action_glacier_maw_special",
+        "action_glacier_maw_special",
+        "action_glacier_maw_special",
+        "action_glacier_maw_special"
+      ],
+      "first": 0.05,
+      "range": 65,
+      "windup": 0.9,
+      "damage": 15,
+      "cd": 4.5
+    },
+    "far": {
+      "level": 1,
+      "offset": 200,
+      "profile": "charge_line",
+      "side": 0,
+      "actions": [
+        "action_glacier_maw_special",
+        "action_glacier_maw_special",
+        "action_glacier_maw_special",
+        "action_glacier_maw_special",
+        "action_glacier_maw_special",
+        "action_glacier_maw_special"
+      ],
+      "first": 0.3,
+      "range": 176,
+      "windup": 0.9,
+      "damage": 15,
+      "cd": 4.5
+    },
+    "deep": {
+      "level": 100,
+      "offset": 65,
+      "profile": "charge_line",
+      "side": 0,
+      "actions": [
+        "action_glacier_maw_special",
+        "action_glacier_maw_special",
+        "action_glacier_maw_special",
+        "action_glacier_maw_melee"
+      ],
+      "first": 0.05,
+      "range": 65,
+      "windup": 0.9,
+      "damage": 34,
+      "cd": 3.386
+    }
+  },
+  "enemy_glacier_tick": {
+    "near": {
+      "level": 1,
+      "offset": 65,
+      "profile": "swarm_erratic",
+      "side": 1,
+      "actions": [
+        "action_glacier_tick_melee",
+        "action_glacier_tick_special",
+        "action_glacier_tick_melee",
+        "action_glacier_tick_special"
+      ],
+      "first": 0.5,
+      "range": 25,
+      "windup": 0.38,
+      "cd": 1.6,
+      "damage": 3
+    },
+    "far": {
+      "level": 1,
+      "offset": 200,
+      "profile": "swarm_erratic",
+      "side": 18,
+      "actions": [
+        "action_glacier_tick_melee",
+        "action_glacier_tick_special",
+        "action_glacier_tick_melee"
+      ],
+      "first": 2.05,
+      "range": 25,
+      "windup": 0.38,
+      "cd": 1.6,
+      "damage": 3
+    },
+    "deep": {
+      "level": 100,
+      "offset": 65,
+      "profile": "swarm_erratic",
+      "side": 1,
+      "actions": [
+        "action_glacier_tick_melee",
+        "action_glacier_tick_special",
+        "action_glacier_tick_melee",
+        "action_glacier_tick_special"
+      ],
+      "first": 0.5,
+      "range": 25,
+      "windup": 0.38,
+      "cd": 1.204,
+      "damage": 23
+    }
+  },
+  "enemy_glimmer_centipede": {
+    "near": {
+      "level": 1,
+      "offset": 65,
+      "profile": "swarm_erratic",
+      "side": 1,
+      "actions": [
+        "action_glimmer_centipede_melee",
+        "action_glimmer_centipede_special"
+      ],
+      "first": 0.45,
+      "range": 28,
+      "windup": 0.38,
+      "cd": 1.6,
+      "damage": 2
+    },
+    "far": {
+      "level": 1,
+      "offset": 200,
+      "profile": "swarm_erratic",
+      "side": 18,
+      "actions": [
+        "action_glimmer_centipede_melee",
+        "action_glimmer_centipede_special"
+      ],
+      "first": 1.95,
+      "range": 27,
+      "windup": 0.38,
+      "cd": 1.6,
+      "damage": 2
+    },
+    "deep": {
+      "level": 100,
+      "offset": 65,
+      "profile": "swarm_erratic",
+      "side": 1,
+      "actions": [
+        "action_glimmer_centipede_melee",
+        "action_glimmer_centipede_special",
+        "action_glimmer_centipede_melee"
+      ],
+      "first": 0.45,
+      "range": 28,
+      "windup": 0.38,
+      "cd": 1.204,
+      "damage": 21
+    }
+  },
+  "enemy_gloom_moth": {
+    "near": {
+      "level": 1,
+      "offset": 65,
+      "profile": "swarm_erratic",
+      "side": 1,
+      "actions": [
+        "action_gloom_moth_melee",
+        "action_gloom_moth_special"
+      ],
+      "first": 0.45,
+      "range": 28,
+      "windup": 0.38,
+      "cd": 1.8,
+      "damage": 3
+    },
+    "far": {
+      "level": 1,
+      "offset": 200,
+      "profile": "swarm_erratic",
+      "side": 18,
+      "actions": [
+        "action_gloom_moth_melee",
+        "action_gloom_moth_special"
+      ],
+      "first": 1.9,
+      "range": 31,
+      "windup": 0.38,
+      "cd": 1.8,
+      "damage": 3
+    },
+    "deep": {
+      "level": 100,
+      "offset": 65,
+      "profile": "swarm_erratic",
+      "side": 1,
+      "actions": [
+        "action_gloom_moth_melee",
+        "action_gloom_moth_special",
+        "action_gloom_moth_melee"
+      ],
+      "first": 0.45,
+      "range": 28,
+      "windup": 0.38,
+      "cd": 1.355,
+      "damage": 23
+    }
+  },
+  "enemy_gloomspine_lurker": {
+    "near": {
+      "level": 1,
+      "offset": 65,
+      "profile": "burrow_ambush",
+      "side": 0,
+      "actions": [
+        "action_gloomspine_lurker_melee",
+        "action_gloomspine_lurker_special",
+        "action_gloomspine_lurker_melee"
+      ],
+      "first": 0.2,
+      "range": 55,
+      "windup": 0.5,
+      "cd": 2.4,
+      "damage": 15
+    },
+    "far": {
+      "level": 1,
+      "offset": 200,
+      "profile": "burrow_ambush",
+      "side": 0,
+      "actions": []
+    },
+    "deep": {
+      "level": 100,
+      "offset": 65,
+      "profile": "burrow_ambush",
+      "side": 0,
+      "actions": [
+        "action_gloomspine_lurker_melee",
+        "action_gloomspine_lurker_special",
+        "action_gloomspine_lurker_melee"
+      ],
+      "first": 0.2,
+      "range": 55,
+      "windup": 0.5,
+      "cd": 1.806,
+      "damage": 34
+    }
+  },
+  "enemy_gnome_tinkerer": {
+    "near": {
+      "level": 1,
+      "offset": 65,
+      "profile": "retreat_and_call",
+      "side": 106,
+      "actions": [
+        "action_gnome_tinkerer_ranged",
+        "action_gnome_tinkerer_ranged",
+        "action_gnome_tinkerer_special"
+      ],
+      "first": 0.05,
+      "range": 65,
+      "windup": 0.49,
+      "cd": 2.3,
+      "damage": 13
+    },
+    "far": {
+      "level": 1,
+      "offset": 200,
+      "profile": "retreat_and_call",
+      "side": 86,
+      "actions": [
+        "action_gnome_tinkerer_ranged",
+        "action_gnome_tinkerer_ranged",
+        "action_gnome_tinkerer_special"
+      ],
+      "first": 0.05,
+      "range": 200,
+      "windup": 0.49,
+      "cd": 2.3,
+      "damage": 13
+    },
+    "deep": {
+      "level": 100,
+      "offset": 65,
+      "profile": "retreat_and_call",
+      "side": 98,
+      "actions": [
+        "action_gnome_tinkerer_ranged",
+        "action_gnome_tinkerer_ranged",
+        "action_gnome_tinkerer_special"
+      ],
+      "first": 0.05,
+      "range": 65,
+      "windup": 0.49,
+      "cd": 1.731,
+      "damage": 33
+    }
+  },
+  "enemy_gnome_wargolem": {
+    "near": {
+      "level": 1,
+      "offset": 65,
+      "profile": "tank_slow_push",
+      "side": 0,
+      "actions": [
+        "wargolemSteam",
+        "action_gnome_wargolem_special",
+        "action_gnome_wargolem_special",
+        "action_gnome_wargolem_special"
+      ],
+      "first": 0.05,
+      "range": 65,
+      "windup": 1.1,
+      "cd": 5,
+      "damage": 42
+    },
+    "far": {
+      "level": 1,
+      "offset": 200,
+      "profile": "tank_slow_push",
+      "side": 0,
+      "actions": [
+        "wargolemSteam"
+      ],
+      "first": 1.9,
+      "range": 126,
+      "windup": 1.1,
+      "cd": 5,
+      "damage": 42
+    },
+    "deep": {
+      "level": 100,
+      "offset": 65,
+      "profile": "tank_slow_push",
+      "side": 0,
+      "actions": [
+        "wargolemSteam",
+        "action_gnome_wargolem_special",
+        "action_gnome_wargolem_special",
+        "action_gnome_wargolem_special"
+      ],
+      "first": 0.05,
+      "range": 65,
+      "windup": 1.1,
+      "cd": 3.762,
+      "damage": 65
+    }
+  },
+  "enemy_goblin_scrounger": {
+    "near": {
+      "level": 1,
+      "offset": 65,
+      "profile": "pack_flanker",
+      "side": 7,
+      "actions": [
+        "action_goblin_scrounger_melee",
+        "action_goblin_scrounger_special",
+        "action_goblin_scrounger_melee"
+      ],
+      "first": 0.35,
+      "range": 34,
+      "windup": 0.4,
+      "cd": 2,
+      "damage": 3
+    },
+    "far": {
+      "level": 1,
+      "offset": 200,
+      "profile": "pack_flanker",
+      "side": 54,
+      "actions": [
+        "action_goblin_scrounger_melee",
+        "action_goblin_scrounger_special",
+        "action_goblin_scrounger_melee"
+      ],
+      "first": 1.9,
+      "range": 37,
+      "windup": 0.4,
+      "cd": 2,
+      "damage": 3
+    },
+    "deep": {
+      "level": 100,
+      "offset": 65,
+      "profile": "pack_flanker",
+      "side": 7,
+      "actions": [
+        "action_goblin_scrounger_melee",
+        "action_goblin_scrounger_special",
+        "action_goblin_scrounger_melee",
+        "action_goblin_scrounger_special"
+      ],
+      "first": 0.35,
+      "range": 34,
+      "windup": 0.4,
+      "cd": 1.505,
+      "damage": 22
+    }
+  },
+  "enemy_goblin_shaman": {
+    "near": {
+      "level": 1,
+      "offset": 65,
+      "profile": "caster_keep_away",
+      "side": 65,
+      "actions": [
+        "action_goblin_shaman_ranged",
+        "action_goblin_shaman_ranged",
+        "action_goblin_shaman_special"
+      ],
+      "first": 0.05,
+      "range": 65,
+      "windup": 0.8,
+      "cd": 2.8,
+      "damage": 5
+    },
+    "far": {
+      "level": 1,
+      "offset": 200,
+      "profile": "caster_keep_away",
+      "side": 58,
+      "actions": [
+        "action_goblin_shaman_ranged",
+        "action_goblin_shaman_ranged",
+        "action_goblin_shaman_special"
+      ],
+      "first": 0.05,
+      "range": 200,
+      "windup": 0.8,
+      "cd": 2.8,
+      "damage": 5
+    },
+    "deep": {
+      "level": 100,
+      "offset": 65,
+      "profile": "caster_keep_away",
+      "side": 101,
+      "actions": [
+        "action_goblin_shaman_ranged",
+        "action_goblin_shaman_ranged",
+        "action_goblin_shaman_special"
+      ],
+      "first": 0.05,
+      "range": 65,
+      "windup": 0.8,
+      "cd": 2.107,
+      "damage": 24
+    }
+  },
+  "enemy_goblin_shredder": {
+    "near": {
+      "level": 1,
+      "offset": 65,
+      "profile": "pack_flanker",
+      "side": 7,
+      "actions": [
+        "action_goblin_shredder_melee",
+        "action_goblin_shredder_special",
+        "action_goblin_shredder_special",
+        "action_goblin_shredder_special",
+        "action_goblin_shredder_melee"
+      ],
+      "first": 0.3,
+      "range": 37,
+      "windup": 0.4,
+      "cd": 2,
+      "damage": 4
+    },
+    "far": {
+      "level": 1,
+      "offset": 200,
+      "profile": "pack_flanker",
+      "side": 54,
+      "actions": [
+        "action_goblin_shredder_melee",
+        "action_goblin_shredder_special",
+        "action_goblin_shredder_special",
+        "action_goblin_shredder_special"
+      ],
+      "first": 1.7,
+      "range": 38,
+      "windup": 0.4,
+      "cd": 2,
+      "damage": 4
+    },
+    "deep": {
+      "level": 100,
+      "offset": 65,
+      "profile": "pack_flanker",
+      "side": 7,
+      "actions": [
+        "action_goblin_shredder_melee",
+        "action_goblin_shredder_special",
+        "action_goblin_shredder_special",
+        "action_goblin_shredder_special",
+        "action_goblin_shredder_melee",
+        "action_goblin_shredder_special"
+      ],
+      "first": 0.3,
+      "range": 37,
+      "windup": 0.4,
+      "cd": 1.505,
+      "damage": 23
+    }
+  },
+  "enemy_goblin_warchief": {
+    "near": {
+      "level": 1,
+      "offset": 65,
+      "profile": "pack_leader",
+      "side": 0,
+      "actions": [
+        "action_goblin_warchief_melee",
+        "action_goblin_warchief_special"
+      ],
+      "first": 0.4,
+      "range": 34,
+      "windup": 0.4,
+      "cd": 2,
+      "damage": 15
+    },
+    "far": {
+      "level": 1,
+      "offset": 200,
+      "profile": "pack_leader",
+      "side": 0,
+      "actions": [
+        "action_goblin_warchief_melee",
+        "action_goblin_warchief_special"
+      ],
+      "first": 1.9,
+      "range": 37,
+      "windup": 0.4,
+      "cd": 2,
+      "damage": 15
+    },
+    "deep": {
+      "level": 100,
+      "offset": 65,
+      "profile": "pack_leader",
+      "side": 0,
+      "actions": [
+        "action_goblin_warchief_melee",
+        "action_goblin_warchief_special",
+        "action_goblin_warchief_melee"
+      ],
+      "first": 0.4,
+      "range": 34,
+      "windup": 0.4,
+      "cd": 1.505,
+      "damage": 34
+    }
+  },
+  "enemy_gravedelver_artificer_lord": {
+    "near": {
+      "level": 1,
+      "offset": 65,
+      "profile": "boss_arena_control",
+      "side": 0,
+      "actions": [
+        "action_gravedelver_artificer_lord_special",
+        "action_gravedelver_artificer_lord_special"
+      ],
+      "first": 0.05,
+      "range": 65,
+      "windup": 0.8,
+      "cd": 6,
+      "damage": 42
+    },
+    "far": {
+      "level": 1,
+      "offset": 200,
+      "profile": "boss_arena_control",
+      "side": 0,
+      "actions": [
+        "action_gravedelver_artificer_lord_special",
+        "action_gravedelver_artificer_lord_special"
+      ],
+      "first": 0.05,
+      "range": 200,
+      "windup": 0.8,
+      "cd": 6
+    },
+    "deep": {
+      "level": 100,
+      "offset": 65,
+      "profile": "boss_arena_control",
+      "side": 0,
+      "actions": [
+        "action_gravedelver_artificer_lord_special"
+      ],
+      "first": 0.05,
+      "range": 65,
+      "windup": 0.8,
+      "cd": 5.406,
+      "damage": 70
+    }
+  },
+  "enemy_gravedelver_crossbowman": {
+    "near": {
+      "level": 1,
+      "offset": 65,
+      "profile": "kite_ranged",
+      "side": 105,
+      "actions": [
+        "action_gravedelver_crossbowman_ranged",
+        "action_gravedelver_crossbowman_ranged",
+        "action_gravedelver_crossbowman_ranged"
+      ],
+      "first": 0.05,
+      "range": 65,
+      "windup": 0.6,
+      "cd": 2.5,
+      "damage": 7
+    },
+    "far": {
+      "level": 1,
+      "offset": 200,
+      "profile": "kite_ranged",
+      "side": 118,
+      "actions": [
+        "action_gravedelver_crossbowman_ranged",
+        "action_gravedelver_crossbowman_ranged",
+        "action_gravedelver_crossbowman_ranged"
+      ],
+      "first": 0.05,
+      "range": 200,
+      "windup": 0.6,
+      "cd": 2.5,
+      "damage": 7
+    },
+    "deep": {
+      "level": 100,
+      "offset": 65,
+      "profile": "kite_ranged",
+      "side": 101,
+      "actions": [
+        "action_gravedelver_crossbowman_ranged",
+        "action_gravedelver_crossbowman_ranged",
+        "action_gravedelver_crossbowman_ranged",
+        "action_gravedelver_crossbowman_ranged"
+      ],
+      "first": 0.05,
+      "range": 65,
+      "windup": 0.6,
+      "cd": 1.881,
+      "damage": 26
+    }
+  },
+  "enemy_gravedelver_runepriest": {
+    "near": {
+      "level": 1,
+      "offset": 65,
+      "profile": "caster_keep_away",
+      "side": 63,
+      "actions": [
+        "action_gravedelver_runepriest_ranged",
+        "action_gravedelver_runepriest_ranged",
+        "action_gravedelver_runepriest_special"
+      ],
+      "first": 0.05,
+      "range": 65,
+      "windup": 0.8,
+      "cd": 2.8,
+      "damage": 10
+    },
+    "far": {
+      "level": 1,
+      "offset": 200,
+      "profile": "caster_keep_away",
+      "side": 55,
+      "actions": [
+        "action_gravedelver_runepriest_ranged",
+        "action_gravedelver_runepriest_ranged",
+        "action_gravedelver_runepriest_special"
+      ],
+      "first": 0.05,
+      "range": 200,
+      "windup": 0.8,
+      "cd": 2.8,
+      "damage": 10
+    },
+    "deep": {
+      "level": 100,
+      "offset": 65,
+      "profile": "caster_keep_away",
+      "side": 101,
+      "actions": [
+        "action_gravedelver_runepriest_ranged",
+        "action_gravedelver_runepriest_ranged",
+        "action_gravedelver_runepriest_special"
+      ],
+      "first": 0.05,
+      "range": 65,
+      "windup": 0.8,
+      "cd": 2.107,
+      "damage": 29
+    }
+  },
+  "enemy_gravedelver_warder": {
+    "near": {
+      "level": 1,
+      "offset": 65,
+      "profile": "guard_stationary",
+      "side": 0,
+      "actions": [
+        "action_gravedelver_warder_melee",
+        "action_gravedelver_warder_special"
+      ],
+      "first": 0.4,
+      "range": 38,
+      "windup": 1,
+      "cd": 2.8,
+      "damage": 8
+    },
+    "far": {
+      "level": 1,
+      "offset": 200,
+      "profile": "guard_stationary",
+      "side": 0,
+      "actions": []
+    },
+    "deep": {
+      "level": 100,
+      "offset": 65,
+      "profile": "guard_stationary",
+      "side": 0,
+      "actions": [
+        "action_gravedelver_warder_melee",
+        "action_gravedelver_warder_special"
+      ],
+      "first": 0.4,
+      "range": 38,
+      "windup": 1,
+      "cd": 2.107,
+      "damage": 28
+    }
+  },
+  "enemy_gravelborn_twins": {
+    "near": {
+      "level": 1,
+      "offset": 65,
+      "profile": "tank_slow_push",
+      "side": 0,
+      "actions": [
+        "action_gravelborn_twins_melee",
+        "action_gravelborn_twins_ranged",
+        "action_gravelborn_twins_special"
+      ],
+      "first": 0.85,
+      "range": 31,
+      "windup": 0.38,
+      "cd": 1.8,
+      "damage": 15
+    },
+    "far": {
+      "level": 1,
+      "offset": 200,
+      "profile": "tank_slow_push",
+      "side": 0,
+      "actions": [
+        "action_gravelborn_twins_melee",
+        "action_gravelborn_twins_ranged"
+      ],
+      "first": 4,
+      "range": 32,
+      "windup": 0.38,
+      "cd": 1.8,
+      "damage": 15
+    },
+    "deep": {
+      "level": 100,
+      "offset": 65,
+      "profile": "tank_slow_push",
+      "side": 0,
+      "actions": [
+        "action_gravelborn_twins_melee",
+        "action_gravelborn_twins_ranged",
+        "action_gravelborn_twins_special"
+      ],
+      "first": 0.85,
+      "range": 31,
+      "windup": 0.38,
+      "cd": 1.355,
+      "damage": 34
+    }
+  },
+  "enemy_grimfang_packleader": {
+    "near": {
+      "level": 1,
+      "offset": 65,
+      "profile": "pack_leader",
+      "side": 0,
+      "actions": [
+        "action_grimfang_packleader_melee",
+        "action_grimfang_packleader_special"
+      ],
+      "first": 0.45,
+      "range": 25,
+      "windup": 0.38,
+      "cd": 1.6,
+      "damage": 3
+    },
+    "far": {
+      "level": 1,
+      "offset": 200,
+      "profile": "pack_leader",
+      "side": 0,
+      "actions": [
+        "action_grimfang_packleader_melee",
+        "action_grimfang_packleader_special"
+      ],
+      "first": 1.8,
+      "range": 27,
+      "windup": 0.38,
+      "cd": 1.6,
+      "damage": 3
+    },
+    "deep": {
+      "level": 100,
+      "offset": 65,
+      "profile": "pack_leader",
+      "side": 0,
+      "actions": [
+        "action_grimfang_packleader_melee",
+        "action_grimfang_packleader_special"
+      ],
+      "first": 0.45,
+      "range": 25,
+      "windup": 0.38,
+      "cd": 1.204,
+      "damage": 23
+    }
+  },
+  "enemy_heralds_hand": {
+    "near": {
+      "level": 1,
+      "offset": 65,
+      "profile": "charge_line",
+      "side": 0,
+      "actions": [
+        "action_heralds_hand_melee",
+        "action_heralds_hand_special",
+        "action_heralds_hand_melee"
+      ],
+      "first": 0.35,
+      "range": 38,
+      "windup": 1,
+      "cd": 2.8,
+      "damage": 15
+    },
+    "far": {
+      "level": 1,
+      "offset": 200,
+      "profile": "charge_line",
+      "side": 0,
+      "actions": [
+        "action_heralds_hand_melee",
+        "action_heralds_hand_special"
+      ],
+      "first": 1.85,
+      "range": 40,
+      "windup": 1,
+      "cd": 2.8,
+      "damage": 15
+    },
+    "deep": {
+      "level": 100,
+      "offset": 65,
+      "profile": "charge_line",
+      "side": 0,
+      "actions": [
+        "action_heralds_hand_melee",
+        "action_heralds_hand_special",
+        "action_heralds_hand_melee"
+      ],
+      "first": 0.35,
+      "range": 38,
+      "windup": 1,
+      "cd": 2.107,
+      "damage": 34
+    }
+  },
+  "enemy_hoardmaw": {
+    "near": {
+      "level": 1,
+      "offset": 65,
+      "profile": "treasure_idle_ambush",
+      "side": 0,
+      "actions": [
+        "action_hoardmaw_melee",
+        "action_hoardmaw_special",
+        "action_hoardmaw_melee",
+        "action_hoardmaw_special"
+      ],
+      "first": 0.5,
+      "range": 25,
+      "windup": 0.38,
+      "cd": 1.6,
+      "damage": 15
+    },
+    "far": {
+      "level": 1,
+      "offset": 200,
+      "profile": "treasure_idle_ambush",
+      "side": 0,
+      "actions": []
+    },
+    "deep": {
+      "level": 100,
+      "offset": 65,
+      "profile": "treasure_idle_ambush",
+      "side": 0,
+      "actions": [
+        "action_hoardmaw_melee",
+        "action_hoardmaw_special",
+        "action_hoardmaw_melee"
+      ],
+      "first": 0.5,
+      "range": 25,
+      "windup": 0.38,
+      "cd": 1.204,
+      "damage": 34
+    }
+  },
+  "enemy_kobold_sentry": {
+    "near": {
+      "level": 1,
+      "offset": 65,
+      "profile": "kite_ranged",
+      "side": 107,
+      "actions": [
+        "action_kobold_sentry_ranged",
+        "action_kobold_sentry_ranged",
+        "action_kobold_sentry_ranged"
+      ],
+      "first": 0.05,
+      "range": 65,
+      "windup": 0.49,
+      "cd": 2.3,
+      "damage": 3
+    },
+    "far": {
+      "level": 1,
+      "offset": 200,
+      "profile": "kite_ranged",
+      "side": 121,
+      "actions": [
+        "action_kobold_sentry_ranged",
+        "action_kobold_sentry_ranged",
+        "action_kobold_sentry_ranged"
+      ],
+      "first": 0.05,
+      "range": 200,
+      "windup": 0.49,
+      "cd": 2.3,
+      "damage": 3
+    },
+    "deep": {
+      "level": 100,
+      "offset": 65,
+      "profile": "kite_ranged",
+      "side": 104,
+      "actions": [
+        "action_kobold_sentry_ranged",
+        "action_kobold_sentry_ranged",
+        "action_kobold_sentry_ranged",
+        "action_kobold_sentry_ranged"
+      ],
+      "first": 0.05,
+      "range": 65,
+      "windup": 0.49,
+      "cd": 1.731,
+      "damage": 22
+    }
+  },
+  "enemy_kobold_trapmaster": {
+    "near": {
+      "level": 1,
+      "offset": 65,
+      "profile": "retreat_and_call",
+      "side": 107,
+      "actions": [
+        "action_kobold_trapmaster_ranged",
+        "action_kobold_trapmaster_ranged",
+        "action_kobold_trapmaster_ranged"
+      ],
+      "first": 0.05,
+      "range": 65,
+      "windup": 0.49,
+      "cd": 2.3,
+      "damage": 4
+    },
+    "far": {
+      "level": 1,
+      "offset": 200,
+      "profile": "retreat_and_call",
+      "side": 121,
+      "actions": [
+        "action_kobold_trapmaster_ranged",
+        "action_kobold_trapmaster_ranged",
+        "action_kobold_trapmaster_ranged"
+      ],
+      "first": 0.05,
+      "range": 200,
+      "windup": 0.49,
+      "cd": 2.3,
+      "damage": 4
+    },
+    "deep": {
+      "level": 100,
+      "offset": 65,
+      "profile": "retreat_and_call",
+      "side": 104,
+      "actions": [
+        "action_kobold_trapmaster_ranged",
+        "action_kobold_trapmaster_ranged",
+        "action_kobold_trapmaster_ranged",
+        "action_kobold_trapmaster_ranged"
+      ],
+      "first": 0.05,
+      "range": 65,
+      "windup": 0.49,
+      "cd": 1.731,
+      "damage": 23
+    }
+  },
+  "enemy_lake_lurker": {
+    "near": {
+      "level": 1,
+      "offset": 65,
+      "profile": "treasure_idle_ambush",
+      "side": 0,
+      "actions": [
+        "action_lake_lurker_melee",
+        "action_lake_lurker_special",
+        "action_lake_lurker_melee",
+        "action_lake_lurker_special"
+      ],
+      "first": 0.5,
+      "range": 25,
+      "windup": 0.38,
+      "cd": 1.6,
+      "damage": 4
+    },
+    "far": {
+      "level": 1,
+      "offset": 200,
+      "profile": "treasure_idle_ambush",
+      "side": 0,
+      "actions": []
+    },
+    "deep": {
+      "level": 100,
+      "offset": 65,
+      "profile": "treasure_idle_ambush",
+      "side": 0,
+      "actions": [
+        "action_lake_lurker_melee",
+        "action_lake_lurker_special",
+        "action_lake_lurker_melee",
+        "action_lake_lurker_special"
+      ],
+      "first": 0.5,
+      "range": 25,
+      "windup": 0.38,
+      "cd": 1.204,
+      "damage": 23
+    }
+  },
+  "enemy_magma_slug": {
+    "near": {
+      "level": 1,
+      "offset": 65,
+      "profile": "tank_slow_push",
+      "side": 0,
+      "actions": [
+        "action_magma_slug_melee",
+        "action_magma_slug_special",
+        "action_magma_slug_melee"
+      ],
+      "first": 0.8,
+      "range": 40,
+      "windup": 1,
+      "cd": 2.8,
+      "damage": 8
+    },
+    "far": {
+      "level": 1,
+      "offset": 200,
+      "profile": "tank_slow_push",
+      "side": 0,
+      "actions": [
+        "action_magma_slug_melee"
+      ],
+      "first": 4.85,
+      "range": 40,
+      "windup": 1,
+      "cd": 2.8,
+      "damage": 8
+    },
+    "deep": {
+      "level": 100,
+      "offset": 65,
+      "profile": "tank_slow_push",
+      "side": 0,
+      "actions": [
+        "action_magma_slug_melee",
+        "action_magma_slug_special",
+        "action_magma_slug_melee"
+      ],
+      "first": 0.8,
+      "range": 40,
+      "windup": 1,
+      "cd": 2.107,
+      "damage": 27
+    }
+  },
+  "enemy_mindbound_thrall": {
+    "near": {
+      "level": 1,
+      "offset": 65,
+      "profile": "pack_flanker",
+      "side": 7,
+      "actions": [
+        "action_mindbound_thrall_melee",
+        "action_mindbound_thrall_special",
+        "action_mindbound_thrall_special",
+        "action_mindbound_thrall_special",
+        "action_mindbound_thrall_melee"
+      ],
+      "first": 0.35,
+      "range": 34,
+      "windup": 0.4,
+      "cd": 2,
+      "damage": 11
+    },
+    "far": {
+      "level": 1,
+      "offset": 200,
+      "profile": "pack_flanker",
+      "side": 54,
+      "actions": [
+        "action_mindbound_thrall_melee",
+        "action_mindbound_thrall_special",
+        "action_mindbound_thrall_special",
+        "action_mindbound_thrall_special"
+      ],
+      "first": 1.9,
+      "range": 37,
+      "windup": 0.4,
+      "cd": 2,
+      "damage": 11
+    },
+    "deep": {
+      "level": 100,
+      "offset": 65,
+      "profile": "pack_flanker",
+      "side": 7,
+      "actions": [
+        "action_mindbound_thrall_melee",
+        "action_mindbound_thrall_special",
+        "action_mindbound_thrall_special",
+        "action_mindbound_thrall_special",
+        "action_mindbound_thrall_melee"
+      ],
+      "first": 0.35,
+      "range": 34,
+      "windup": 0.4,
+      "cd": 1.505,
+      "damage": 30
+    }
+  },
+  "enemy_mirror_golem": {
+    "near": {
+      "level": 1,
+      "offset": 65,
+      "profile": "protect_anchor",
+      "side": 0,
+      "actions": [
+        "action_mirror_golem_melee",
+        "action_mirror_golem_special"
+      ],
+      "first": 0.35,
+      "range": 40,
+      "windup": 1,
+      "cd": 2.8,
+      "damage": 11
+    },
+    "far": {
+      "level": 1,
+      "offset": 200,
+      "profile": "protect_anchor",
+      "side": 0,
+      "actions": []
+    },
+    "deep": {
+      "level": 100,
+      "offset": 65,
+      "profile": "protect_anchor",
+      "side": 0,
+      "actions": [
+        "action_mirror_golem_melee",
+        "action_mirror_golem_special",
+        "action_mirror_golem_melee"
+      ],
+      "first": 0.35,
+      "range": 40,
+      "windup": 1,
+      "cd": 2.107,
+      "damage": 30
+    }
+  },
+  "enemy_mirrorfin_shoal": {
+    "near": {
+      "level": 1,
+      "offset": 65,
+      "profile": "swarm_erratic",
+      "side": 1,
+      "actions": [
+        "action_mirrorfin_shoal_melee",
+        "action_mirrorfin_shoal_special"
+      ],
+      "first": 0.55,
+      "range": 28,
+      "windup": 0.38,
+      "cd": 1.6,
+      "damage": 3
+    },
+    "far": {
+      "level": 1,
+      "offset": 200,
+      "profile": "swarm_erratic",
+      "side": 15,
+      "actions": [
+        "action_mirrorfin_shoal_melee",
+        "action_mirrorfin_shoal_special"
+      ],
+      "first": 2.4,
+      "range": 27,
+      "windup": 0.38,
+      "cd": 1.6,
+      "damage": 3
+    },
+    "deep": {
+      "level": 100,
+      "offset": 65,
+      "profile": "swarm_erratic",
+      "side": 1,
+      "actions": [
+        "action_mirrorfin_shoal_melee",
+        "action_mirrorfin_shoal_special"
+      ],
+      "first": 0.55,
+      "range": 28,
+      "windup": 0.38,
+      "cd": 1.204,
+      "damage": 22
+    }
+  },
+  "enemy_mushroom_puffball": {
+    "near": {
+      "level": 1,
+      "offset": 65,
+      "profile": "guard_stationary",
+      "side": 0,
+      "actions": [
+        "action_mushroom_puffball_melee",
+        "action_mushroom_puffball_special"
+      ],
+      "first": 0.05,
+      "range": 65,
+      "windup": 0.8,
+      "cd": 4.5,
+      "damage": 2
+    },
+    "far": {
+      "level": 1,
+      "offset": 200,
+      "profile": "guard_stationary",
+      "side": 0,
+      "actions": []
+    },
+    "deep": {
+      "level": 100,
+      "offset": 65,
+      "profile": "guard_stationary",
+      "side": 0,
+      "actions": [
+        "action_mushroom_puffball_melee",
+        "action_mushroom_puffball_special",
+        "action_mushroom_puffball_melee"
+      ],
+      "first": 0.05,
+      "range": 65,
+      "windup": 0.8,
+      "cd": 3.386,
+      "damage": 21
+    }
+  },
+  "enemy_mycelial_warden": {
+    "near": {
+      "level": 1,
+      "offset": 65,
+      "profile": "protect_anchor",
+      "side": 0,
+      "actions": [
+        "action_mycelial_warden_melee",
+        "action_mycelial_warden_special"
+      ],
+      "first": 0.15,
+      "range": 57,
+      "windup": 0.5,
+      "cd": 2.4,
+      "damage": 6
+    },
+    "far": {
+      "level": 1,
+      "offset": 200,
+      "profile": "protect_anchor",
+      "side": 0,
+      "actions": []
+    },
+    "deep": {
+      "level": 100,
+      "offset": 65,
+      "profile": "protect_anchor",
+      "side": 0,
+      "actions": [
+        "action_mycelial_warden_melee",
+        "action_mycelial_warden_special"
+      ],
+      "first": 0.15,
+      "range": 57,
+      "windup": 0.5,
+      "cd": 1.806,
+      "damage": 25
+    }
+  },
+  "enemy_night_haunt": {
+    "near": {
+      "level": 1,
+      "offset": 65,
+      "profile": "circle_strafe",
+      "side": 30,
+      "actions": [
+        "action_night_haunt_melee",
+        "action_night_haunt_special"
+      ],
+      "first": 0.55,
+      "range": 30,
+      "windup": 0.38,
+      "cd": 1.8,
+      "damage": 15
+    },
+    "far": {
+      "level": 1,
+      "offset": 200,
+      "profile": "circle_strafe",
+      "side": 43,
+      "actions": [
+        "action_night_haunt_melee",
+        "action_night_haunt_special"
+      ],
+      "first": 2.4,
+      "range": 32,
+      "windup": 0.38,
+      "cd": 1.8,
+      "damage": 15
+    },
+    "deep": {
+      "level": 100,
+      "offset": 65,
+      "profile": "circle_strafe",
+      "side": 30,
+      "actions": [
+        "action_night_haunt_melee",
+        "action_night_haunt_special",
+        "action_night_haunt_melee"
+      ],
+      "first": 0.55,
+      "range": 30,
+      "windup": 0.38,
+      "cd": 1.355,
+      "damage": 34
+    }
+  },
+  "enemy_ninrorin_echo_warrior": {
+    "near": {
+      "level": 1,
+      "offset": 65,
+      "profile": "circle_strafe",
+      "side": 36,
+      "actions": [
+        "action_ninrorin_echo_warrior_melee",
+        "action_ninrorin_echo_warrior_special",
+        "action_ninrorin_echo_warrior_special",
+        "action_ninrorin_echo_warrior_special",
+        "action_ninrorin_echo_warrior_melee"
+      ],
+      "first": 0.45,
+      "range": 35,
+      "windup": 0.4,
+      "cd": 2,
+      "damage": 10
+    },
+    "far": {
+      "level": 1,
+      "offset": 200,
+      "profile": "circle_strafe",
+      "side": 43,
+      "actions": [
+        "action_ninrorin_echo_warrior_melee",
+        "action_ninrorin_echo_warrior_special",
+        "action_ninrorin_echo_warrior_special",
+        "action_ninrorin_echo_warrior_special"
+      ],
+      "first": 2.25,
+      "range": 36,
+      "windup": 0.4,
+      "cd": 2,
+      "damage": 10
+    },
+    "deep": {
+      "level": 100,
+      "offset": 65,
+      "profile": "circle_strafe",
+      "side": 36,
+      "actions": [
+        "action_ninrorin_echo_warrior_melee",
+        "action_ninrorin_echo_warrior_special",
+        "action_ninrorin_echo_warrior_special",
+        "action_ninrorin_echo_warrior_special",
+        "action_ninrorin_echo_warrior_melee"
+      ],
+      "first": 0.45,
+      "range": 35,
+      "windup": 0.4,
+      "cd": 1.505,
+      "damage": 29
+    }
+  },
+  "enemy_ninrorin_phantom": {
+    "near": {
+      "level": 1,
+      "offset": 65,
+      "profile": "phase_short_blink",
+      "side": 7,
+      "actions": [
+        "action_ninrorin_phantom_melee",
+        "action_ninrorin_phantom_special"
+      ],
+      "first": 0.5,
+      "range": 30,
+      "windup": 0.38,
+      "cd": 1.8,
+      "damage": 15
+    },
+    "far": {
+      "level": 1,
+      "offset": 200,
+      "profile": "phase_short_blink",
+      "side": 54,
+      "actions": [
+        "action_ninrorin_phantom_melee",
+        "action_ninrorin_phantom_special"
+      ],
+      "first": 2.55,
+      "range": 30,
+      "windup": 0.38,
+      "cd": 1.8,
+      "damage": 15
+    },
+    "deep": {
+      "level": 100,
+      "offset": 65,
+      "profile": "phase_short_blink",
+      "side": 7,
+      "actions": [
+        "action_ninrorin_phantom_melee",
+        "action_ninrorin_phantom_special",
+        "action_ninrorin_phantom_melee"
+      ],
+      "first": 0.5,
+      "range": 30,
+      "windup": 0.38,
+      "cd": 1.354,
+      "damage": 34
+    }
+  },
+  "enemy_nyx_shade_elemental": {
+    "near": {
+      "level": 1,
+      "offset": 65,
+      "profile": "hazard_lure",
+      "side": 78,
+      "actions": [
+        "action_nyx_shade_elemental_melee",
+        "shadeGrasp",
+        "action_nyx_shade_elemental_melee"
+      ],
+      "first": 0.45,
+      "range": 30,
+      "windup": 0.38,
+      "cd": 1.8,
+      "damage": 12
+    },
+    "far": {
+      "level": 1,
+      "offset": 200,
+      "profile": "hazard_lure",
+      "side": 74,
+      "actions": [
+        "action_nyx_shade_elemental_melee",
+        "shadeGrasp"
+      ],
+      "first": 2,
+      "range": 28,
+      "windup": 0.38,
+      "cd": 1.8,
+      "damage": 12
+    },
+    "deep": {
+      "level": 100,
+      "offset": 65,
+      "profile": "hazard_lure",
+      "side": 68,
+      "actions": [
+        "action_nyx_shade_elemental_melee",
+        "shadeGrasp",
+        "action_nyx_shade_elemental_melee"
+      ],
+      "first": 0.45,
+      "range": 30,
+      "windup": 0.38,
+      "cd": 1.355,
+      "damage": 31
+    }
+  },
+  "enemy_orc_berserker": {
+    "near": {
+      "level": 1,
+      "offset": 65,
+      "profile": "ground_chase",
+      "side": 0,
+      "actions": [
+        "action_orc_berserker_melee",
+        "action_orc_berserker_special",
+        "action_orc_berserker_special",
+        "action_orc_berserker_special"
+      ],
+      "first": 0.3,
+      "range": 43,
+      "windup": 0.8,
+      "cd": 2.5,
+      "damage": 11
+    },
+    "far": {
+      "level": 1,
+      "offset": 200,
+      "profile": "ground_chase",
+      "side": 0,
+      "actions": [
+        "action_orc_berserker_melee",
+        "action_orc_berserker_special",
+        "action_orc_berserker_special",
+        "action_orc_berserker_special"
+      ],
+      "first": 1.85,
+      "range": 41,
+      "windup": 0.8,
+      "cd": 2.5,
+      "damage": 11
+    },
+    "deep": {
+      "level": 100,
+      "offset": 65,
+      "profile": "ground_chase",
+      "side": 0,
+      "actions": [
+        "action_orc_berserker_melee",
+        "action_orc_berserker_special",
+        "action_orc_berserker_special",
+        "action_orc_berserker_special",
+        "action_orc_berserker_melee"
+      ],
+      "first": 0.3,
+      "range": 43,
+      "windup": 0.8,
+      "cd": 1.881,
+      "damage": 31
+    }
+  },
+  "enemy_orc_drummer": {
+    "near": {
+      "level": 1,
+      "offset": 65,
+      "profile": "retreat_and_call",
+      "side": 69,
+      "actions": [
+        "action_orc_drummer_melee",
+        "action_orc_drummer_melee"
+      ],
+      "first": 0.35,
+      "range": 39,
+      "windup": 1,
+      "cd": 2.8,
+      "damage": 3
+    },
+    "far": {
+      "level": 1,
+      "offset": 200,
+      "profile": "retreat_and_call",
+      "side": 59,
+      "actions": [
+        "action_orc_drummer_melee",
+        "action_orc_drummer_melee"
+      ],
+      "first": 1.85,
+      "range": 41,
+      "windup": 1,
+      "cd": 2.8,
+      "damage": 3
+    },
+    "deep": {
+      "level": 100,
+      "offset": 65,
+      "profile": "retreat_and_call",
+      "side": 64,
+      "actions": [
+        "action_orc_drummer_melee",
+        "action_orc_drummer_melee",
+        "action_orc_drummer_melee"
+      ],
+      "first": 0.35,
+      "range": 39,
+      "windup": 1,
+      "cd": 2.107,
+      "damage": 23
+    }
+  },
+  "enemy_orc_grunt": {
+    "near": {
+      "level": 1,
+      "offset": 65,
+      "profile": "ground_chase",
+      "side": 0,
+      "actions": [
+        "action_orc_grunt_melee",
+        "action_orc_grunt_special"
+      ],
+      "first": 0.35,
+      "range": 41,
+      "windup": 0.8,
+      "cd": 2.5,
+      "damage": 6
+    },
+    "far": {
+      "level": 1,
+      "offset": 200,
+      "profile": "ground_chase",
+      "side": 0,
+      "actions": [
+        "action_orc_grunt_melee",
+        "action_orc_grunt_special"
+      ],
+      "first": 2.05,
+      "range": 41,
+      "windup": 0.8,
+      "cd": 2.5,
+      "damage": 6
+    },
+    "deep": {
+      "level": 100,
+      "offset": 65,
+      "profile": "ground_chase",
+      "side": 0,
+      "actions": [
+        "action_orc_grunt_melee",
+        "action_orc_grunt_special",
+        "action_orc_grunt_melee"
+      ],
+      "first": 0.35,
+      "range": 41,
+      "windup": 0.8,
+      "cd": 1.881,
+      "damage": 26
+    }
+  },
+  "enemy_orc_warlord": {
+    "near": {
+      "level": 1,
+      "offset": 65,
+      "profile": "charge_line",
+      "side": 0,
+      "actions": [
+        "action_orc_warlord_special",
+        "action_orc_warlord_special",
+        "action_orc_warlord_special",
+        "action_orc_warlord_special",
+        "action_orc_warlord_special",
+        "action_orc_warlord_special"
+      ],
+      "first": 0.05,
+      "range": 65,
+      "windup": 0.9,
+      "damage": 15,
+      "cd": 4.5
+    },
+    "far": {
+      "level": 1,
+      "offset": 200,
+      "profile": "charge_line",
+      "side": 0,
+      "actions": [
+        "action_orc_warlord_special",
+        "action_orc_warlord_special",
+        "action_orc_warlord_special",
+        "action_orc_warlord_special",
+        "action_orc_warlord_special",
+        "action_orc_warlord_special"
+      ],
+      "first": 0.3,
+      "range": 176,
+      "windup": 0.9,
+      "damage": 15,
+      "cd": 4.5
+    },
+    "deep": {
+      "level": 100,
+      "offset": 65,
+      "profile": "charge_line",
+      "side": 0,
+      "actions": [
+        "action_orc_warlord_special",
+        "action_orc_warlord_special",
+        "action_orc_warlord_special",
+        "action_orc_warlord_melee"
+      ],
+      "first": 0.05,
+      "range": 65,
+      "windup": 0.9,
+      "damage": 34,
+      "cd": 3.386
+    }
+  },
+  "enemy_packlord_ruvash": {
+    "near": {
+      "level": 1,
+      "offset": 65,
+      "profile": "pack_leader",
+      "side": 0,
+      "actions": [
+        "action_packlord_ruvash_melee",
+        "action_packlord_ruvash_special"
+      ],
+      "first": 0.3,
+      "range": 43,
+      "windup": 0.8,
+      "cd": 2.5,
+      "damage": 8
+    },
+    "far": {
+      "level": 1,
+      "offset": 200,
+      "profile": "pack_leader",
+      "side": 0,
+      "actions": [
+        "action_packlord_ruvash_melee",
+        "action_packlord_ruvash_special"
+      ],
+      "first": 1.85,
+      "range": 41,
+      "windup": 0.8,
+      "cd": 2.5,
+      "damage": 8
+    },
+    "deep": {
+      "level": 100,
+      "offset": 65,
+      "profile": "pack_leader",
+      "side": 0,
+      "actions": [
+        "action_packlord_ruvash_melee",
+        "action_packlord_ruvash_special"
+      ],
+      "first": 0.3,
+      "range": 43,
+      "windup": 0.8,
+      "cd": 1.881,
+      "damage": 27
+    }
+  },
+  "enemy_pale_grub": {
+    "near": {
+      "level": 1,
+      "offset": 65,
+      "profile": "ground_patrol",
+      "side": 0,
+      "actions": [
+        "action_pale_grub_melee",
+        "action_pale_grub_special"
+      ],
+      "first": 0.6,
+      "range": 27,
+      "windup": 0.38,
+      "cd": 1.6,
+      "damage": 2
+    },
+    "far": {
+      "level": 1,
+      "offset": 200,
+      "profile": "ground_patrol",
+      "side": 0,
+      "actions": [
+        "action_pale_grub_melee",
+        "action_pale_grub_special"
+      ],
+      "first": 2.55,
+      "range": 28,
+      "windup": 0.38,
+      "cd": 1.6,
+      "damage": 2
+    },
+    "deep": {
+      "level": 100,
+      "offset": 65,
+      "profile": "ground_patrol",
+      "side": 0,
+      "actions": [
+        "action_pale_grub_melee",
+        "action_pale_grub_special",
+        "action_pale_grub_melee"
+      ],
+      "first": 0.6,
+      "range": 27,
+      "windup": 0.38,
+      "cd": 1.204,
+      "damage": 21
+    }
+  },
+  "enemy_reality_render": {
+    "near": {
+      "level": 1,
+      "offset": 65,
+      "profile": "charge_line",
+      "side": 0,
+      "actions": [
+        "action_reality_render_melee",
+        "action_reality_render_special"
+      ],
+      "first": 0.5,
+      "range": 31,
+      "windup": 0.38,
+      "cd": 1.8,
+      "damage": 15
+    },
+    "far": {
+      "level": 1,
+      "offset": 200,
+      "profile": "charge_line",
+      "side": 0,
+      "actions": [
+        "action_reality_render_melee",
+        "action_reality_render_special"
+      ],
+      "first": 2.3,
+      "range": 29,
+      "windup": 0.38,
+      "cd": 1.8,
+      "damage": 15
+    },
+    "deep": {
+      "level": 100,
+      "offset": 65,
+      "profile": "charge_line",
+      "side": 0,
+      "actions": [
+        "action_reality_render_melee",
+        "action_reality_render_special",
+        "action_reality_render_melee"
+      ],
+      "first": 0.5,
+      "range": 31,
+      "windup": 0.38,
+      "cd": 1.354,
+      "damage": 34
+    }
+  },
+  "enemy_rime_stalker": {
+    "near": {
+      "level": 1,
+      "offset": 65,
+      "profile": "circle_strafe",
+      "side": 33,
+      "actions": [
+        "action_rime_stalker_melee",
+        "action_rime_stalker_special",
+        "action_rime_stalker_melee"
+      ],
+      "first": 0.45,
+      "range": 32,
+      "windup": 0.38,
+      "cd": 1.8,
+      "damage": 11
+    },
+    "far": {
+      "level": 1,
+      "offset": 200,
+      "profile": "circle_strafe",
+      "side": 43,
+      "actions": [
+        "action_rime_stalker_melee",
+        "action_rime_stalker_special"
+      ],
+      "first": 2.1,
+      "range": 29,
+      "windup": 0.38,
+      "cd": 1.8,
+      "damage": 11
+    },
+    "deep": {
+      "level": 100,
+      "offset": 65,
+      "profile": "circle_strafe",
+      "side": 33,
+      "actions": [
+        "action_rime_stalker_melee",
+        "action_rime_stalker_special",
+        "action_rime_stalker_melee",
+        "action_rime_stalker_special"
+      ],
+      "first": 0.45,
+      "range": 32,
+      "windup": 0.38,
+      "cd": 1.355,
+      "damage": 30
+    }
+  },
+  "enemy_rimelock_colossus": {
+    "near": {
+      "level": 1,
+      "offset": 65,
+      "profile": "boss_arena_control",
+      "side": 0,
+      "actions": [
+        "action_rimelock_colossus_special",
+        "action_rimelock_colossus_special"
+      ],
+      "first": 0.05,
+      "range": 65,
+      "windup": 0.8,
+      "cd": 6,
+      "damage": 4
+    },
+    "far": {
+      "level": 1,
+      "offset": 200,
+      "profile": "boss_arena_control",
+      "side": 0,
+      "actions": [
+        "action_rimelock_colossus_special",
+        "action_rimelock_colossus_special"
+      ],
+      "first": 0.9,
+      "range": 134,
+      "windup": 0.8,
+      "cd": 6,
+      "damage": 4
+    },
+    "deep": {
+      "level": 100,
+      "offset": 65,
+      "profile": "boss_arena_control",
+      "side": 0,
+      "actions": [
+        "action_rimelock_colossus_special",
+        "action_rimelock_colossus_melee"
+      ],
+      "first": 0.05,
+      "range": 65,
+      "windup": 0.8,
+      "cd": 5.406,
+      "damage": 23
+    }
+  },
+  "enemy_roost_cave_bat": {
+    "near": {
+      "level": 1,
+      "offset": 65,
+      "profile": "floating_orbit",
+      "side": 27,
+      "actions": [
+        "action_roost_cave_bat_melee",
+        "action_roost_cave_bat_special"
+      ],
+      "first": 0.5,
+      "range": 26,
+      "windup": 0.38,
+      "cd": 1.6,
+      "damage": 2
+    },
+    "far": {
+      "level": 1,
+      "offset": 200,
+      "profile": "floating_orbit",
+      "side": 43,
+      "actions": [
+        "action_roost_cave_bat_melee",
+        "action_roost_cave_bat_special"
+      ],
+      "first": 2.05,
+      "range": 25,
+      "windup": 0.38,
+      "cd": 1.6,
+      "damage": 2
+    },
+    "deep": {
+      "level": 100,
+      "offset": 65,
+      "profile": "floating_orbit",
+      "side": 27,
+      "actions": [
+        "action_roost_cave_bat_melee",
+        "action_roost_cave_bat_special",
+        "action_roost_cave_bat_melee"
+      ],
+      "first": 0.5,
+      "range": 26,
+      "windup": 0.38,
+      "cd": 1.204,
+      "damage": 21
+    }
+  },
+  "enemy_rot_beetle": {
+    "near": {
+      "level": 1,
+      "offset": 65,
+      "profile": "tank_slow_push",
+      "side": 0,
+      "actions": [
+        "action_rot_beetle_melee",
+        "action_rot_beetle_special",
+        "action_rot_beetle_melee"
+      ],
+      "first": 0.8,
+      "range": 28,
+      "windup": 0.38,
+      "cd": 1.6,
+      "damage": 2
+    },
+    "far": {
+      "level": 1,
+      "offset": 200,
+      "profile": "tank_slow_push",
+      "side": 0,
+      "actions": [
+        "action_rot_beetle_melee",
+        "action_rot_beetle_special"
+      ],
+      "first": 3.55,
+      "range": 29,
+      "windup": 0.38,
+      "cd": 1.6,
+      "damage": 2
+    },
+    "deep": {
+      "level": 100,
+      "offset": 65,
+      "profile": "tank_slow_push",
+      "side": 0,
+      "actions": [
+        "action_rot_beetle_melee",
+        "action_rot_beetle_special",
+        "action_rot_beetle_melee",
+        "action_rot_beetle_special"
+      ],
+      "first": 0.8,
+      "range": 28,
+      "windup": 0.38,
+      "cd": 1.204,
+      "damage": 21
+    }
+  },
+  "enemy_rotcap_cluster": {
+    "near": {
+      "level": 1,
+      "offset": 65,
+      "profile": "guard_stationary",
+      "side": 0,
+      "actions": [
+        "action_rotcap_cluster_melee",
+        "action_rotcap_cluster_special"
+      ],
+      "first": 0.05,
+      "range": 65,
+      "windup": 0.8,
+      "cd": 4.5,
+      "damage": 2
+    },
+    "far": {
+      "level": 1,
+      "offset": 200,
+      "profile": "guard_stationary",
+      "side": 0,
+      "actions": []
+    },
+    "deep": {
+      "level": 100,
+      "offset": 65,
+      "profile": "guard_stationary",
+      "side": 0,
+      "actions": [
+        "action_rotcap_cluster_melee",
+        "action_rotcap_cluster_special",
+        "action_rotcap_cluster_melee"
+      ],
+      "first": 0.05,
+      "range": 65,
+      "windup": 0.8,
+      "cd": 3.386,
+      "damage": 21
+    }
+  },
+  "enemy_ruin_warden": {
+    "near": {
+      "level": 1,
+      "offset": 65,
+      "profile": "protect_anchor",
+      "side": 0,
+      "actions": [
+        "action_ruin_warden_melee",
+        "action_ruin_warden_special",
+        "action_ruin_warden_melee"
+      ],
+      "first": 0.35,
+      "range": 40,
+      "windup": 1,
+      "cd": 2.8,
+      "damage": 15
+    },
+    "far": {
+      "level": 1,
+      "offset": 200,
+      "profile": "protect_anchor",
+      "side": 0,
+      "actions": []
+    },
+    "deep": {
+      "level": 100,
+      "offset": 65,
+      "profile": "protect_anchor",
+      "side": 0,
+      "actions": [
+        "action_ruin_warden_melee",
+        "action_ruin_warden_special",
+        "action_ruin_warden_melee"
+      ],
+      "first": 0.35,
+      "range": 40,
+      "windup": 1,
+      "cd": 2.107,
+      "damage": 34
+    }
+  },
+  "enemy_rune_sentry_mk2": {
+    "near": {
+      "level": 1,
+      "offset": 65,
+      "profile": "guard_stationary",
+      "side": 0,
+      "actions": [
+        "action_rune_sentry_mk2_melee",
+        "action_rune_sentry_mk2_ranged",
+        "action_rune_sentry_mk2_special"
+      ],
+      "first": 0.35,
+      "range": 39,
+      "windup": 1,
+      "cd": 2.8,
+      "damage": 6
+    },
+    "far": {
+      "level": 1,
+      "offset": 200,
+      "profile": "guard_stationary",
+      "side": 0,
+      "actions": []
+    },
+    "deep": {
+      "level": 100,
+      "offset": 65,
+      "profile": "guard_stationary",
+      "side": 0,
+      "actions": [
+        "action_rune_sentry_mk2_melee",
+        "action_rune_sentry_mk2_ranged",
+        "action_rune_sentry_mk2_special"
+      ],
+      "first": 0.35,
+      "range": 39,
+      "windup": 1,
+      "cd": 2.107,
+      "damage": 25
+    }
+  },
+  "enemy_runic_warbeast": {
+    "near": {
+      "level": 1,
+      "offset": 65,
+      "profile": "charge_line",
+      "side": 0,
+      "actions": [
+        "action_runic_warbeast_special",
+        "action_runic_warbeast_special"
+      ],
+      "first": 0.05,
+      "range": 65,
+      "windup": 0.9,
+      "cd": 4.5,
+      "damage": 33
+    },
+    "far": {
+      "level": 1,
+      "offset": 200,
+      "profile": "charge_line",
+      "side": 0,
+      "actions": [
+        "action_runic_warbeast_special",
+        "action_runic_warbeast_special"
+      ],
+      "first": 0.75,
+      "range": 125,
+      "windup": 0.9,
+      "cd": 4.5,
+      "damage": 33
+    },
+    "deep": {
+      "level": 100,
+      "offset": 65,
+      "profile": "charge_line",
+      "side": 0,
+      "actions": [
+        "action_runic_warbeast_special",
+        "action_runic_warbeast_melee",
+        "action_runic_warbeast_melee"
+      ],
+      "first": 0.05,
+      "range": 65,
+      "windup": 0.9,
+      "cd": 3.386,
+      "damage": 58
+    }
+  },
+  "enemy_scrounger_king": {
+    "near": {
+      "level": 1,
+      "offset": 65,
+      "profile": "circle_strafe",
+      "side": 36,
+      "actions": [
+        "action_scrounger_king_melee",
+        "action_scrounger_king_special",
+        "action_scrounger_king_special",
+        "action_scrounger_king_special",
+        "action_scrounger_king_melee"
+      ],
+      "first": 0.45,
+      "range": 35,
+      "windup": 0.4,
+      "cd": 2,
+      "damage": 4
+    },
+    "far": {
+      "level": 1,
+      "offset": 200,
+      "profile": "circle_strafe",
+      "side": 43,
+      "actions": [
+        "action_scrounger_king_melee",
+        "action_scrounger_king_special",
+        "action_scrounger_king_special",
+        "action_scrounger_king_special"
+      ],
+      "first": 2.25,
+      "range": 36,
+      "windup": 0.4,
+      "cd": 2,
+      "damage": 4
+    },
+    "deep": {
+      "level": 100,
+      "offset": 65,
+      "profile": "circle_strafe",
+      "side": 36,
+      "actions": [
+        "action_scrounger_king_melee",
+        "action_scrounger_king_special",
+        "action_scrounger_king_special",
+        "action_scrounger_king_special",
+        "action_scrounger_king_melee"
+      ],
+      "first": 0.45,
+      "range": 35,
+      "windup": 0.4,
+      "cd": 1.505,
+      "damage": 23
+    }
+  },
+  "enemy_sealed_observer": {
+    "near": {
+      "level": 1,
+      "offset": 65,
+      "profile": "guard_stationary",
+      "side": 0,
+      "actions": [
+        "action_sealed_observer_melee",
+        "action_sealed_observer_special"
+      ],
+      "first": 0.3,
+      "range": 47,
+      "windup": 0.5,
+      "cd": 3,
+      "damage": 15
+    },
+    "far": {
+      "level": 1,
+      "offset": 200,
+      "profile": "guard_stationary",
+      "side": 0,
+      "actions": []
+    },
+    "deep": {
+      "level": 100,
+      "offset": 65,
+      "profile": "guard_stationary",
+      "side": 0,
+      "actions": [
+        "action_sealed_observer_melee",
+        "action_sealed_observer_special",
+        "action_sealed_observer_melee"
+      ],
+      "first": 0.3,
+      "range": 47,
+      "windup": 0.5,
+      "cd": 2.257,
+      "damage": 34
+    }
+  },
+  "enemy_silence_warden": {
+    "near": {
+      "level": 1,
+      "offset": 65,
+      "profile": "protect_anchor",
+      "side": 0,
+      "actions": [
+        "action_silence_warden_melee",
+        "action_silence_warden_special"
+      ],
+      "first": 0.35,
+      "range": 40,
+      "windup": 1,
+      "cd": 2.8,
+      "damage": 15
+    },
+    "far": {
+      "level": 1,
+      "offset": 200,
+      "profile": "protect_anchor",
+      "side": 0,
+      "actions": []
+    },
+    "deep": {
+      "level": 100,
+      "offset": 65,
+      "profile": "protect_anchor",
+      "side": 0,
+      "actions": [
+        "action_silence_warden_melee",
+        "action_silence_warden_special",
+        "action_silence_warden_melee"
+      ],
+      "first": 0.35,
+      "range": 40,
+      "windup": 1,
+      "cd": 2.107,
+      "damage": 34
+    }
+  },
+  "enemy_spore_amalgam": {
+    "near": {
+      "level": 1,
+      "offset": 65,
+      "profile": "tank_slow_push",
+      "side": 0,
+      "actions": [
+        "action_spore_amalgam_melee",
+        "action_spore_amalgam_special",
+        "action_spore_amalgam_melee"
+      ],
+      "first": 0.7,
+      "range": 41,
+      "windup": 1,
+      "cd": 2.8,
+      "damage": 5
+    },
+    "far": {
+      "level": 1,
+      "offset": 200,
+      "profile": "tank_slow_push",
+      "side": 0,
+      "actions": [
+        "action_spore_amalgam_melee"
+      ],
+      "first": 4.45,
+      "range": 40,
+      "windup": 1,
+      "cd": 2.8,
+      "damage": 5
+    },
+    "deep": {
+      "level": 100,
+      "offset": 65,
+      "profile": "tank_slow_push",
+      "side": 0,
+      "actions": [
+        "action_spore_amalgam_melee",
+        "action_spore_amalgam_special",
+        "action_spore_amalgam_melee"
+      ],
+      "first": 0.7,
+      "range": 41,
+      "windup": 1,
+      "cd": 2.107,
+      "damage": 24
+    }
+  },
+  "enemy_spore_crawler": {
+    "near": {
+      "level": 1,
+      "offset": 65,
+      "profile": "ground_chase",
+      "side": 0,
+      "actions": [
+        "action_spore_crawler_melee",
+        "action_spore_crawler_special",
+        "action_spore_crawler_melee"
+      ],
+      "first": 0.3,
+      "range": 41,
+      "windup": 1,
+      "cd": 2.8,
+      "damage": 2
+    },
+    "far": {
+      "level": 1,
+      "offset": 200,
+      "profile": "ground_chase",
+      "side": 0,
+      "actions": [
+        "action_spore_crawler_melee",
+        "action_spore_crawler_special"
+      ],
+      "first": 1.75,
+      "range": 38,
+      "windup": 1,
+      "cd": 2.8,
+      "damage": 2
+    },
+    "deep": {
+      "level": 100,
+      "offset": 65,
+      "profile": "ground_chase",
+      "side": 0,
+      "actions": [
+        "action_spore_crawler_melee",
+        "action_spore_crawler_special",
+        "action_spore_crawler_melee"
+      ],
+      "first": 0.3,
+      "range": 41,
+      "windup": 1,
+      "cd": 2.107,
+      "damage": 21
+    }
+  },
+  "enemy_starfall_remnant": {
+    "near": {
+      "level": 1,
+      "offset": 65,
+      "profile": "floating_slow",
+      "side": 63,
+      "actions": [
+        "action_starfall_remnant_ranged",
+        "starfallMeteorRain"
+      ],
+      "first": 0.7,
+      "range": 41,
+      "windup": 1,
+      "cd": 2.8,
+      "damage": 15
+    },
+    "far": {
+      "level": 1,
+      "offset": 200,
+      "profile": "floating_slow",
+      "side": 37,
+      "actions": [
+        "action_starfall_remnant_ranged"
+      ],
+      "first": 4.35,
+      "range": 40,
+      "windup": 1,
+      "cd": 2.8,
+      "damage": 15
+    },
+    "deep": {
+      "level": 100,
+      "offset": 65,
+      "profile": "floating_slow",
+      "side": 45,
+      "actions": [
+        "action_starfall_remnant_ranged",
+        "starfallMeteorRain"
+      ],
+      "first": 0.7,
+      "range": 41,
+      "windup": 1,
+      "cd": 2.107,
+      "damage": 34
+    }
+  },
+  "enemy_steam_golem_proto": {
+    "near": {
+      "level": 1,
+      "offset": 65,
+      "profile": "boss_arena_control",
+      "side": 0,
+      "actions": [
+        "action_steam_golem_proto_melee",
+        "action_steam_golem_proto_special"
+      ],
+      "first": 0.35,
+      "range": 40,
+      "windup": 1,
+      "cd": 2.8,
+      "damage": 12
+    },
+    "far": {
+      "level": 1,
+      "offset": 200,
+      "profile": "boss_arena_control",
+      "side": 0,
+      "actions": [
+        "action_steam_golem_proto_melee",
+        "action_steam_golem_proto_special"
+      ],
+      "first": 2,
+      "range": 38,
+      "windup": 1,
+      "cd": 2.8,
+      "damage": 12
+    },
+    "deep": {
+      "level": 100,
+      "offset": 65,
+      "profile": "boss_arena_control",
+      "side": 0,
+      "actions": [
+        "action_steam_golem_proto_melee",
+        "action_steam_golem_proto_special",
+        "action_steam_golem_proto_melee"
+      ],
+      "first": 0.35,
+      "range": 40,
+      "windup": 1,
+      "cd": 2.107,
+      "damage": 31
+    }
+  },
+  "enemy_stone_burrower": {
+    "near": {
+      "level": 1,
+      "offset": 65,
+      "profile": "burrow_ambush",
+      "side": 0,
+      "actions": [
+        "action_stone_burrower_melee",
+        "action_stone_burrower_special",
+        "action_stone_burrower_melee"
+      ],
+      "first": 0.45,
+      "range": 25,
+      "windup": 0.38,
+      "cd": 1.6,
+      "damage": 3
+    },
+    "far": {
+      "level": 1,
+      "offset": 200,
+      "profile": "burrow_ambush",
+      "side": 0,
+      "actions": []
+    },
+    "deep": {
+      "level": 100,
+      "offset": 65,
+      "profile": "burrow_ambush",
+      "side": 0,
+      "actions": [
+        "action_stone_burrower_melee",
+        "action_stone_burrower_special",
+        "action_stone_burrower_melee",
+        "action_stone_burrower_special"
+      ],
+      "first": 0.45,
+      "range": 25,
+      "windup": 0.38,
+      "cd": 1.204,
+      "damage": 22
+    }
+  },
+  "enemy_sulfur_wyrmling": {
+    "near": {
+      "level": 1,
+      "offset": 65,
+      "profile": "kite_ranged",
+      "side": 112,
+      "actions": [
+        "action_sulfur_wyrmling_ranged",
+        "action_sulfur_wyrmling_ranged",
+        "action_sulfur_wyrmling_ranged"
+      ],
+      "first": 0.05,
+      "range": 65,
+      "windup": 0.49,
+      "cd": 2.2,
+      "damage": 10
+    },
+    "far": {
+      "level": 1,
+      "offset": 200,
+      "profile": "kite_ranged",
+      "side": 131,
+      "actions": [
+        "action_sulfur_wyrmling_ranged",
+        "action_sulfur_wyrmling_ranged",
+        "action_sulfur_wyrmling_ranged"
+      ],
+      "first": 0.05,
+      "range": 200,
+      "windup": 0.49,
+      "cd": 2.2,
+      "damage": 10
+    },
+    "deep": {
+      "level": 100,
+      "offset": 65,
+      "profile": "kite_ranged",
+      "side": 105,
+      "actions": [
+        "action_sulfur_wyrmling_ranged",
+        "action_sulfur_wyrmling_ranged",
+        "action_sulfur_wyrmling_ranged",
+        "action_sulfur_wyrmling_ranged"
+      ],
+      "first": 0.05,
+      "range": 65,
+      "windup": 0.49,
+      "cd": 1.655,
+      "damage": 29
+    }
+  },
+  "enemy_undead_lich_acolyte": {
+    "near": {
+      "level": 1,
+      "offset": 65,
+      "profile": "caster_keep_away",
+      "side": 102,
+      "actions": [
+        "lichRaiseBones",
+        "action_undead_lich_acolyte_ranged",
+        "action_undead_lich_acolyte_ranged"
+      ],
+      "first": 0.05,
+      "range": 65,
+      "windup": 0.7,
+      "cd": 0.6,
+      "damage": 15
+    },
+    "far": {
+      "level": 1,
+      "offset": 200,
+      "profile": "caster_keep_away",
+      "side": 86,
+      "actions": [
+        "lichRaiseBones",
+        "action_undead_lich_acolyte_ranged",
+        "action_undead_lich_acolyte_ranged"
+      ],
+      "first": 0.85,
+      "range": 132,
+      "windup": 0.7,
+      "cd": 0.6,
+      "damage": 15
+    },
+    "deep": {
+      "level": 100,
+      "offset": 65,
+      "profile": "caster_keep_away",
+      "side": 71,
+      "actions": [
+        "lichRaiseBones",
+        "action_undead_lich_acolyte_ranged",
+        "action_undead_lich_acolyte_ranged"
+      ],
+      "first": 0.05,
+      "range": 65,
+      "windup": 0.7,
+      "cd": 0.6,
+      "damage": 34
+    }
+  },
+  "enemy_undead_shambler": {
+    "near": {
+      "level": 1,
+      "offset": 65,
+      "profile": "tank_slow_push",
+      "side": 0,
+      "actions": [
+        "action_undead_shambler_melee",
+        "action_undead_shambler_special",
+        "action_undead_shambler_melee"
+      ],
+      "first": 0.8,
+      "range": 31,
+      "windup": 0.38,
+      "cd": 1.8,
+      "damage": 8
+    },
+    "far": {
+      "level": 1,
+      "offset": 200,
+      "profile": "tank_slow_push",
+      "side": 0,
+      "actions": [
+        "action_undead_shambler_melee",
+        "action_undead_shambler_special"
+      ],
+      "first": 3.8,
+      "range": 30,
+      "windup": 0.38,
+      "cd": 1.8,
+      "damage": 8
+    },
+    "deep": {
+      "level": 100,
+      "offset": 65,
+      "profile": "tank_slow_push",
+      "side": 0,
+      "actions": [
+        "action_undead_shambler_melee",
+        "action_undead_shambler_special",
+        "action_undead_shambler_melee",
+        "action_undead_shambler_special"
+      ],
+      "first": 0.8,
+      "range": 31,
+      "windup": 0.38,
+      "cd": 1.355,
+      "damage": 27
+    }
+  },
+  "enemy_veilkin_blademaster": {
+    "near": {
+      "level": 1,
+      "offset": 65,
+      "profile": "circle_strafe",
+      "side": 31,
+      "actions": [
+        "action_veilkin_blademaster_melee",
+        "action_veilkin_blademaster_special",
+        "action_veilkin_blademaster_special",
+        "action_veilkin_blademaster_special",
+        "action_veilkin_blademaster_special",
+        "action_veilkin_blademaster_melee"
+      ],
+      "first": 0.45,
+      "range": 35,
+      "windup": 0.4,
+      "cd": 2,
+      "damage": 15
+    },
+    "far": {
+      "level": 1,
+      "offset": 200,
+      "profile": "circle_strafe",
+      "side": 43,
+      "actions": [
+        "action_veilkin_blademaster_melee",
+        "action_veilkin_blademaster_special",
+        "action_veilkin_blademaster_special",
+        "action_veilkin_blademaster_special",
+        "action_veilkin_blademaster_special"
+      ],
+      "first": 2.25,
+      "range": 36,
+      "windup": 0.4,
+      "cd": 2,
+      "damage": 15
+    },
+    "deep": {
+      "level": 100,
+      "offset": 65,
+      "profile": "circle_strafe",
+      "side": 29,
+      "actions": [
+        "action_veilkin_blademaster_melee",
+        "action_veilkin_blademaster_special",
+        "action_veilkin_blademaster_special",
+        "action_veilkin_blademaster_special",
+        "action_veilkin_blademaster_special"
+      ],
+      "first": 0.45,
+      "range": 35,
+      "windup": 0.4,
+      "cd": 1.505,
+      "damage": 34
+    }
+  },
+  "enemy_veilkin_iceblade": {
+    "near": {
+      "level": 1,
+      "offset": 65,
+      "profile": "circle_strafe",
+      "side": 36,
+      "actions": [
+        "action_veilkin_iceblade_melee",
+        "action_veilkin_iceblade_special",
+        "action_veilkin_iceblade_melee"
+      ],
+      "first": 0.45,
+      "range": 35,
+      "windup": 0.4,
+      "cd": 2,
+      "damage": 8
+    },
+    "far": {
+      "level": 1,
+      "offset": 200,
+      "profile": "circle_strafe",
+      "side": 43,
+      "actions": [
+        "action_veilkin_iceblade_melee",
+        "action_veilkin_iceblade_special",
+        "action_veilkin_iceblade_melee"
+      ],
+      "first": 2.25,
+      "range": 36,
+      "windup": 0.4,
+      "cd": 2,
+      "damage": 8
+    },
+    "deep": {
+      "level": 100,
+      "offset": 65,
+      "profile": "circle_strafe",
+      "side": 36,
+      "actions": [
+        "action_veilkin_iceblade_melee",
+        "action_veilkin_iceblade_special",
+        "action_veilkin_iceblade_melee",
+        "action_veilkin_iceblade_special"
+      ],
+      "first": 0.45,
+      "range": 35,
+      "windup": 0.4,
+      "cd": 1.505,
+      "damage": 27
+    }
+  },
+  "enemy_veilkin_pyrecaller": {
+    "near": {
+      "level": 1,
+      "offset": 65,
+      "profile": "caster_keep_away",
+      "side": 102,
+      "actions": [
+        "action_veilkin_pyrecaller_ranged",
+        "action_veilkin_pyrecaller_ranged",
+        "action_veilkin_pyrecaller_ranged"
+      ],
+      "first": 0.05,
+      "range": 65,
+      "windup": 0.8,
+      "cd": 2.8,
+      "damage": 11
+    },
+    "far": {
+      "level": 1,
+      "offset": 200,
+      "profile": "caster_keep_away",
+      "side": 109,
+      "actions": [
+        "action_veilkin_pyrecaller_ranged",
+        "action_veilkin_pyrecaller_ranged",
+        "action_veilkin_pyrecaller_ranged"
+      ],
+      "first": 0.05,
+      "range": 200,
+      "windup": 0.8,
+      "cd": 2.8,
+      "damage": 11
+    },
+    "deep": {
+      "level": 100,
+      "offset": 65,
+      "profile": "caster_keep_away",
+      "side": 100,
+      "actions": [
+        "action_veilkin_pyrecaller_ranged",
+        "action_veilkin_pyrecaller_ranged",
+        "action_veilkin_pyrecaller_ranged"
+      ],
+      "first": 0.05,
+      "range": 65,
+      "windup": 0.8,
+      "cd": 2.107,
+      "damage": 31
+    }
+  },
+  "enemy_veilkin_pyromancer": {
+    "near": {
+      "level": 1,
+      "offset": 65,
+      "profile": "caster_keep_away",
+      "side": 99,
+      "actions": [
+        "action_veilkin_pyromancer_ranged",
+        "action_veilkin_pyromancer_ranged",
+        "pyromancerWall"
+      ],
+      "first": 0.05,
+      "range": 65,
+      "windup": 0.8,
+      "cd": 2.8,
+      "damage": 14
+    },
+    "far": {
+      "level": 1,
+      "offset": 200,
+      "profile": "caster_keep_away",
+      "side": 105,
+      "actions": [
+        "action_veilkin_pyromancer_ranged",
+        "action_veilkin_pyromancer_ranged",
+        "pyromancerWall"
+      ],
+      "first": 0.05,
+      "range": 200,
+      "windup": 0.8,
+      "cd": 2.8,
+      "damage": 14
+    },
+    "deep": {
+      "level": 100,
+      "offset": 65,
+      "profile": "caster_keep_away",
+      "side": 92,
+      "actions": [
+        "action_veilkin_pyromancer_ranged",
+        "action_veilkin_pyromancer_ranged",
+        "pyromancerWall",
+        "action_veilkin_pyromancer_ranged"
+      ],
+      "first": 0.05,
+      "range": 65,
+      "windup": 0.8,
+      "cd": 2.107,
+      "damage": 33
+    }
+  },
+  "enemy_veilkin_skirmisher": {
+    "near": {
+      "level": 1,
+      "offset": 65,
+      "profile": "circle_strafe",
+      "side": 36,
+      "actions": [
+        "action_veilkin_skirmisher_melee",
+        "action_veilkin_skirmisher_special",
+        "action_veilkin_skirmisher_melee"
+      ],
+      "first": 0.45,
+      "range": 35,
+      "windup": 0.4,
+      "cd": 2,
+      "damage": 9
+    },
+    "far": {
+      "level": 1,
+      "offset": 200,
+      "profile": "circle_strafe",
+      "side": 43,
+      "actions": [
+        "action_veilkin_skirmisher_melee",
+        "action_veilkin_skirmisher_special"
+      ],
+      "first": 2.25,
+      "range": 36,
+      "windup": 0.4,
+      "cd": 2,
+      "damage": 9
+    },
+    "deep": {
+      "level": 100,
+      "offset": 65,
+      "profile": "circle_strafe",
+      "side": 36,
+      "actions": [
+        "action_veilkin_skirmisher_melee",
+        "action_veilkin_skirmisher_special",
+        "action_veilkin_skirmisher_melee",
+        "action_veilkin_skirmisher_special"
+      ],
+      "first": 0.45,
+      "range": 35,
+      "windup": 0.4,
+      "cd": 1.505,
+      "damage": 28
+    }
+  },
+  "enemy_veilkin_voidassassin": {
+    "near": {
+      "level": 1,
+      "offset": 65,
+      "profile": "phase_short_blink",
+      "side": 24,
+      "actions": [
+        "action_veilkin_voidassassin_special",
+        "action_veilkin_voidassassin_melee",
+        "action_veilkin_voidassassin_special"
+      ],
+      "first": 0.05,
+      "range": 65,
+      "windup": 0.68,
+      "cd": 3.5,
+      "damage": 15
+    },
+    "far": {
+      "level": 1,
+      "offset": 200,
+      "profile": "phase_short_blink",
+      "side": 54,
+      "actions": [
+        "action_veilkin_voidassassin_special",
+        "action_veilkin_voidassassin_melee"
+      ],
+      "first": 2.05,
+      "range": 64,
+      "windup": 0.68,
+      "cd": 3.5,
+      "damage": 15
+    },
+    "deep": {
+      "level": 100,
+      "offset": 65,
+      "profile": "phase_short_blink",
+      "side": 24,
+      "actions": [
+        "action_veilkin_voidassassin_special",
+        "action_veilkin_voidassassin_melee",
+        "action_veilkin_voidassassin_special"
+      ],
+      "first": 0.05,
+      "range": 65,
+      "windup": 0.68,
+      "cd": 2.634,
+      "damage": 34
+    }
+  },
+  "enemy_veilkin_voidknight": {
+    "near": {
+      "level": 1,
+      "offset": 65,
+      "profile": "circle_strafe",
+      "side": 31,
+      "actions": [
+        "action_veilkin_voidknight_melee",
+        "voidGreatsword",
+        "voidGreatsword"
+      ],
+      "first": 0.35,
+      "range": 44,
+      "windup": 0.8,
+      "cd": 2.5,
+      "damage": 15
+    },
+    "far": {
+      "level": 1,
+      "offset": 200,
+      "profile": "circle_strafe",
+      "side": 43,
+      "actions": [
+        "action_veilkin_voidknight_melee",
+        "voidGreatsword",
+        "voidGreatsword"
+      ],
+      "first": 2.3,
+      "range": 42,
+      "windup": 0.8,
+      "cd": 2.5,
+      "damage": 15
+    },
+    "deep": {
+      "level": 100,
+      "offset": 65,
+      "profile": "circle_strafe",
+      "side": 31,
+      "actions": [
+        "action_veilkin_voidknight_melee",
+        "voidGreatsword",
+        "voidGreatsword"
+      ],
+      "first": 0.35,
+      "range": 44,
+      "windup": 0.8,
+      "cd": 1.881,
+      "damage": 34
+    }
+  },
+  "enemy_veilkin_witch": {
+    "near": {
+      "level": 1,
+      "offset": 65,
+      "profile": "caster_keep_away",
+      "side": 110,
+      "actions": [
+        "witchMirrorVeil",
+        "action_veilkin_witch_ranged",
+        "action_veilkin_witch_ranged",
+        "action_veilkin_witch_ranged",
+        "witchHex"
+      ],
+      "first": 0.05,
+      "range": 65,
+      "windup": 0.7,
+      "cd": 0.6,
+      "damage": 12
+    },
+    "far": {
+      "level": 1,
+      "offset": 200,
+      "profile": "caster_keep_away",
+      "side": 89,
+      "actions": [
+        "witchMirrorVeil",
+        "action_veilkin_witch_ranged",
+        "action_veilkin_witch_ranged",
+        "action_veilkin_witch_ranged",
+        "witchHex"
+      ],
+      "first": 0.3,
+      "range": 179,
+      "windup": 0.7,
+      "cd": 0.6,
+      "damage": 12
+    },
+    "deep": {
+      "level": 100,
+      "offset": 65,
+      "profile": "caster_keep_away",
+      "side": 19,
+      "actions": [
+        "witchMirrorVeil",
+        "action_veilkin_witch_ranged",
+        "action_veilkin_witch_ranged",
+        "action_veilkin_witch_ranged"
+      ],
+      "first": 0.05,
+      "range": 65,
+      "windup": 0.7,
+      "cd": 0.6,
+      "damage": 31
+    }
+  },
+  "enemy_verdant_mite": {
+    "near": {
+      "level": 1,
+      "offset": 65,
+      "profile": "swarm_erratic",
+      "side": 1,
+      "actions": [
+        "action_verdant_mite_melee",
+        "action_verdant_mite_melee",
+        "action_verdant_mite_melee",
+        "action_verdant_mite_melee"
+      ],
+      "first": 0.45,
+      "range": 28,
+      "windup": 0.38,
+      "cd": 1.6,
+      "damage": 2
+    },
+    "far": {
+      "level": 1,
+      "offset": 200,
+      "profile": "swarm_erratic",
+      "side": 18,
+      "actions": [
+        "action_verdant_mite_melee",
+        "action_verdant_mite_melee",
+        "action_verdant_mite_melee"
+      ],
+      "first": 1.95,
+      "range": 27,
+      "windup": 0.38,
+      "cd": 1.6,
+      "damage": 2
+    },
+    "deep": {
+      "level": 100,
+      "offset": 65,
+      "profile": "swarm_erratic",
+      "side": 1,
+      "actions": [
+        "action_verdant_mite_melee",
+        "action_verdant_mite_melee",
+        "action_verdant_mite_melee",
+        "action_verdant_mite_melee",
+        "action_verdant_mite_melee"
+      ],
+      "first": 0.45,
+      "range": 28,
+      "windup": 0.38,
+      "cd": 1.204,
+      "damage": 21
+    }
+  },
+  "enemy_void_brood_larva": {
+    "near": {
+      "level": 1,
+      "offset": 65,
+      "profile": "swarm_erratic",
+      "side": 1,
+      "actions": [
+        "action_void_brood_larva_melee",
+        "action_void_brood_larva_melee",
+        "action_void_brood_larva_melee",
+        "action_void_brood_larva_melee"
+      ],
+      "first": 0.6,
+      "range": 28,
+      "windup": 0.38,
+      "cd": 1.6,
+      "damage": 6
+    },
+    "far": {
+      "level": 1,
+      "offset": 200,
+      "profile": "swarm_erratic",
+      "side": 14,
+      "actions": [
+        "action_void_brood_larva_melee",
+        "action_void_brood_larva_melee",
+        "action_void_brood_larva_melee"
+      ],
+      "first": 2.7,
+      "range": 26,
+      "windup": 0.38,
+      "cd": 1.6,
+      "damage": 6
+    },
+    "deep": {
+      "level": 100,
+      "offset": 65,
+      "profile": "swarm_erratic",
+      "side": 1,
+      "actions": [
+        "action_void_brood_larva_melee",
+        "action_void_brood_larva_melee",
+        "action_void_brood_larva_melee",
+        "action_void_brood_larva_melee"
+      ],
+      "first": 0.6,
+      "range": 28,
+      "windup": 0.38,
+      "cd": 1.204,
+      "damage": 25
+    }
+  },
+  "enemy_void_herald": {
+    "near": {
+      "level": 1,
+      "offset": 65,
+      "profile": "boss_arena_control",
+      "side": 0,
+      "actions": [
+        "heraldLance",
+        "action_void_herald_special"
+      ],
+      "first": 0.05,
+      "range": 65,
+      "windup": 0.8,
+      "cd": 2.2,
+      "damage": 33
+    },
+    "far": {
+      "level": 1,
+      "offset": 200,
+      "profile": "boss_arena_control",
+      "side": 0,
+      "actions": [
+        "heraldLance",
+        "action_void_herald_special"
+      ],
+      "first": 0.05,
+      "range": 200,
+      "windup": 0.8,
+      "cd": 2.2,
+      "damage": 33
+    },
+    "deep": {
+      "level": 100,
+      "offset": 65,
+      "profile": "boss_arena_control",
+      "side": 0,
+      "actions": [
+        "heraldLance",
+        "action_void_herald_special"
+      ],
+      "first": 0.05,
+      "range": 65,
+      "windup": 0.8,
+      "cd": 1.982,
+      "damage": 48
+    }
+  },
+  "enemy_void_husk": {
+    "near": {
+      "level": 1,
+      "offset": 65,
+      "profile": "ground_chase",
+      "side": 0,
+      "actions": [
+        "action_void_husk_melee",
+        "huskPulse"
+      ],
+      "first": 0.45,
+      "range": 30,
+      "windup": 0.38,
+      "cd": 1.8,
+      "damage": 15
+    },
+    "far": {
+      "level": 1,
+      "offset": 200,
+      "profile": "ground_chase",
+      "side": 0,
+      "actions": [
+        "action_void_husk_melee",
+        "huskPulse"
+      ],
+      "first": 2,
+      "range": 28,
+      "windup": 0.38,
+      "cd": 1.8,
+      "damage": 15
+    },
+    "deep": {
+      "level": 100,
+      "offset": 65,
+      "profile": "ground_chase",
+      "side": 0,
+      "actions": [
+        "action_void_husk_melee",
+        "huskPulse",
+        "action_void_husk_melee"
+      ],
+      "first": 0.45,
+      "range": 30,
+      "windup": 0.38,
+      "cd": 1.355,
+      "damage": 34
+    }
+  },
+  "enemy_void_tendril_watcher": {
+    "near": {
+      "level": 1,
+      "offset": 65,
+      "profile": "protect_anchor",
+      "side": 0,
+      "actions": [
+        "action_void_tendril_watcher_melee",
+        "action_void_tendril_watcher_special",
+        "action_void_tendril_watcher_melee"
+      ],
+      "first": 0.2,
+      "range": 56,
+      "windup": 0.5,
+      "cd": 2.4,
+      "damage": 15
+    },
+    "far": {
+      "level": 1,
+      "offset": 200,
+      "profile": "protect_anchor",
+      "side": 0,
+      "actions": []
+    },
+    "deep": {
+      "level": 100,
+      "offset": 65,
+      "profile": "protect_anchor",
+      "side": 0,
+      "actions": [
+        "action_void_tendril_watcher_melee",
+        "action_void_tendril_watcher_special",
+        "action_void_tendril_watcher_melee"
+      ],
+      "first": 0.2,
+      "range": 56,
+      "windup": 0.5,
+      "cd": 1.806,
+      "damage": 34
+    }
+  },
+  "enemy_whisper_of_veyraath": {
+    "near": {
+      "level": 1,
+      "offset": 65,
+      "profile": "caster_keep_away",
+      "side": 67,
+      "actions": [
+        "action_whisper_of_veyraath_ranged",
+        "action_whisper_of_veyraath_ranged",
+        "whisperLitany"
+      ],
+      "first": 0.05,
+      "range": 65,
+      "windup": 0.8,
+      "cd": 2.8,
+      "damage": 15
+    },
+    "far": {
+      "level": 1,
+      "offset": 200,
+      "profile": "caster_keep_away",
+      "side": 57,
+      "actions": [
+        "action_whisper_of_veyraath_ranged",
+        "action_whisper_of_veyraath_ranged",
+        "whisperLitany"
+      ],
+      "first": 0.05,
+      "range": 200,
+      "windup": 0.8,
+      "cd": 2.8,
+      "damage": 15
+    },
+    "deep": {
+      "level": 100,
+      "offset": 65,
+      "profile": "caster_keep_away",
+      "side": 59,
+      "actions": [
+        "action_whisper_of_veyraath_ranged",
+        "action_whisper_of_veyraath_ranged",
+        "whisperLitany"
+      ],
+      "first": 0.05,
+      "range": 65,
+      "windup": 0.8,
+      "cd": 2.107,
+      "damage": 34
+    }
+  }
+}

@@ -1,0 +1,792 @@
+{
+  "firstDay": 547,
+  "lastDay": 589,
+  "daysObserved": 43,
+  "daysWithActivity": 42,
+  "opening": 370,
+  "closing": 424,
+  "income": 9576,
+  "outgo": 9522,
+  "net": 54,
+  "perObservedDay": {
+    "income": 222.69767441860466,
+    "outgo": 221.4418604651163,
+    "net": 1.255813953488372
+  },
+  "days": [
+    {
+      "day": 547,
+      "income": 0,
+      "outgo": 0,
+      "transactions": 0,
+      "groups": {},
+      "opening": 370,
+      "closing": 370
+    },
+    {
+      "day": 548,
+      "income": 0,
+      "outgo": 200,
+      "transactions": 5,
+      "groups": {
+        "Comprar · Poção de vida": {
+          "income": 0,
+          "outgo": 200,
+          "transactions": 5
+        }
+      },
+      "opening": 370,
+      "closing": 170
+    },
+    {
+      "day": 549,
+      "income": 0,
+      "outgo": 80,
+      "transactions": 2,
+      "groups": {
+        "Comprar · Poção de vida": {
+          "income": 0,
+          "outgo": 80,
+          "transactions": 2
+        }
+      },
+      "opening": 170,
+      "closing": 90
+    },
+    {
+      "day": 550,
+      "income": 672,
+      "outgo": 80,
+      "transactions": 3,
+      "groups": {
+        "Vender · Icor do vazio": {
+          "income": 672,
+          "outgo": 0,
+          "transactions": 1
+        },
+        "Comprar · Poção de vida": {
+          "income": 0,
+          "outgo": 80,
+          "transactions": 2
+        }
+      },
+      "opening": 90,
+      "closing": 682
+    },
+    {
+      "day": 551,
+      "income": 0,
+      "outgo": 200,
+      "transactions": 5,
+      "groups": {
+        "Comprar · Poção de vida": {
+          "income": 0,
+          "outgo": 200,
+          "transactions": 5
+        }
+      },
+      "opening": 682,
+      "closing": 482
+    },
+    {
+      "day": 552,
+      "income": 0,
+      "outgo": 200,
+      "transactions": 5,
+      "groups": {
+        "Comprar · Poção de vida": {
+          "income": 0,
+          "outgo": 200,
+          "transactions": 5
+        }
+      },
+      "opening": 482,
+      "closing": 282
+    },
+    {
+      "day": 553,
+      "income": 0,
+      "outgo": 200,
+      "transactions": 5,
+      "groups": {
+        "Comprar · Poção de vida": {
+          "income": 0,
+          "outgo": 200,
+          "transactions": 5
+        }
+      },
+      "opening": 282,
+      "closing": 82
+    },
+    {
+      "day": 554,
+      "income": 672,
+      "outgo": 200,
+      "transactions": 6,
+      "groups": {
+        "Vender · Icor do vazio": {
+          "income": 672,
+          "outgo": 0,
+          "transactions": 1
+        },
+        "Comprar · Poção de vida": {
+          "income": 0,
+          "outgo": 200,
+          "transactions": 5
+        }
+      },
+      "opening": 82,
+      "closing": 554
+    },
+    {
+      "day": 555,
+      "income": 0,
+      "outgo": 477,
+      "transactions": 7,
+      "groups": {
+        "Reparar Arco básico": {
+          "income": 0,
+          "outgo": 1,
+          "transactions": 1
+        },
+        "Reparar Machado de pedra negra": {
+          "income": 0,
+          "outgo": 276,
+          "transactions": 1
+        },
+        "Comprar · Poção de vida": {
+          "income": 0,
+          "outgo": 200,
+          "transactions": 5
+        }
+      },
+      "opening": 554,
+      "closing": 77
+    },
+    {
+      "day": 556,
+      "income": 672,
+      "outgo": 200,
+      "transactions": 6,
+      "groups": {
+        "Vender · Icor do vazio": {
+          "income": 672,
+          "outgo": 0,
+          "transactions": 1
+        },
+        "Comprar · Poção de vida": {
+          "income": 0,
+          "outgo": 200,
+          "transactions": 5
+        }
+      },
+      "opening": 77,
+      "closing": 549
+    },
+    {
+      "day": 557,
+      "income": 0,
+      "outgo": 300,
+      "transactions": 10,
+      "groups": {
+        "Comprar · Flecha de madeira ×10": {
+          "income": 0,
+          "outgo": 100,
+          "transactions": 5
+        },
+        "Comprar · Poção de vida": {
+          "income": 0,
+          "outgo": 200,
+          "transactions": 5
+        }
+      },
+      "opening": 549,
+      "closing": 249
+    },
+    {
+      "day": 558,
+      "income": 0,
+      "outgo": 160,
+      "transactions": 4,
+      "groups": {
+        "Comprar · Poção de vida": {
+          "income": 0,
+          "outgo": 160,
+          "transactions": 4
+        }
+      },
+      "opening": 249,
+      "closing": 89
+    },
+    {
+      "day": 559,
+      "income": 672,
+      "outgo": 200,
+      "transactions": 6,
+      "groups": {
+        "Vender · Icor do vazio": {
+          "income": 672,
+          "outgo": 0,
+          "transactions": 1
+        },
+        "Comprar · Poção de vida": {
+          "income": 0,
+          "outgo": 200,
+          "transactions": 5
+        }
+      },
+      "opening": 89,
+      "closing": 561
+    },
+    {
+      "day": 560,
+      "income": 0,
+      "outgo": 280,
+      "transactions": 9,
+      "groups": {
+        "Comprar · Flecha de madeira ×10": {
+          "income": 0,
+          "outgo": 80,
+          "transactions": 4
+        },
+        "Comprar · Poção de vida": {
+          "income": 0,
+          "outgo": 200,
+          "transactions": 5
+        }
+      },
+      "opening": 561,
+      "closing": 281
+    },
+    {
+      "day": 561,
+      "income": 0,
+      "outgo": 191,
+      "transactions": 6,
+      "groups": {
+        "Reparar Arco básico": {
+          "income": 0,
+          "outgo": 9,
+          "transactions": 1
+        },
+        "Reparar Machado de pedra negra": {
+          "income": 0,
+          "outgo": 22,
+          "transactions": 1
+        },
+        "Comprar · Poção de vida": {
+          "income": 0,
+          "outgo": 160,
+          "transactions": 4
+        }
+      },
+      "opening": 281,
+      "closing": 90
+    },
+    {
+      "day": 562,
+      "income": 672,
+      "outgo": 200,
+      "transactions": 6,
+      "groups": {
+        "Vender · Icor do vazio": {
+          "income": 672,
+          "outgo": 0,
+          "transactions": 1
+        },
+        "Comprar · Poção de vida": {
+          "income": 0,
+          "outgo": 200,
+          "transactions": 5
+        }
+      },
+      "opening": 90,
+      "closing": 562
+    },
+    {
+      "day": 563,
+      "income": 0,
+      "outgo": 200,
+      "transactions": 5,
+      "groups": {
+        "Comprar · Poção de vida": {
+          "income": 0,
+          "outgo": 200,
+          "transactions": 5
+        }
+      },
+      "opening": 562,
+      "closing": 362
+    },
+    {
+      "day": 564,
+      "income": 0,
+      "outgo": 200,
+      "transactions": 5,
+      "groups": {
+        "Comprar · Poção de vida": {
+          "income": 0,
+          "outgo": 200,
+          "transactions": 5
+        }
+      },
+      "opening": 362,
+      "closing": 162
+    },
+    {
+      "day": 565,
+      "income": 0,
+      "outgo": 80,
+      "transactions": 2,
+      "groups": {
+        "Comprar · Poção de vida": {
+          "income": 0,
+          "outgo": 80,
+          "transactions": 2
+        }
+      },
+      "opening": 162,
+      "closing": 82
+    },
+    {
+      "day": 566,
+      "income": 672,
+      "outgo": 200,
+      "transactions": 6,
+      "groups": {
+        "Vender · Icor do vazio": {
+          "income": 672,
+          "outgo": 0,
+          "transactions": 1
+        },
+        "Comprar · Poção de vida": {
+          "income": 0,
+          "outgo": 200,
+          "transactions": 5
+        }
+      },
+      "opening": 82,
+      "closing": 554
+    },
+    {
+      "day": 567,
+      "income": 0,
+      "outgo": 200,
+      "transactions": 5,
+      "groups": {
+        "Comprar · Poção de vida": {
+          "income": 0,
+          "outgo": 200,
+          "transactions": 5
+        }
+      },
+      "opening": 554,
+      "closing": 354
+    },
+    {
+      "day": 568,
+      "income": 672,
+      "outgo": 483,
+      "transactions": 7,
+      "groups": {
+        "Reparar Machado de pedra negra": {
+          "income": 0,
+          "outgo": 283,
+          "transactions": 1
+        },
+        "Vender · Icor do vazio": {
+          "income": 672,
+          "outgo": 0,
+          "transactions": 1
+        },
+        "Comprar · Poção de vida": {
+          "income": 0,
+          "outgo": 200,
+          "transactions": 5
+        }
+      },
+      "opening": 354,
+      "closing": 543
+    },
+    {
+      "day": 569,
+      "income": 0,
+      "outgo": 200,
+      "transactions": 5,
+      "groups": {
+        "Comprar · Poção de vida": {
+          "income": 0,
+          "outgo": 200,
+          "transactions": 5
+        }
+      },
+      "opening": 543,
+      "closing": 343
+    },
+    {
+      "day": 570,
+      "income": 0,
+      "outgo": 200,
+      "transactions": 5,
+      "groups": {
+        "Comprar · Poção de vida": {
+          "income": 0,
+          "outgo": 200,
+          "transactions": 5
+        }
+      },
+      "opening": 343,
+      "closing": 143
+    },
+    {
+      "day": 571,
+      "income": 672,
+      "outgo": 200,
+      "transactions": 6,
+      "groups": {
+        "Vender · Icor do vazio": {
+          "income": 672,
+          "outgo": 0,
+          "transactions": 1
+        },
+        "Comprar · Poção de vida": {
+          "income": 0,
+          "outgo": 200,
+          "transactions": 5
+        }
+      },
+      "opening": 143,
+      "closing": 615
+    },
+    {
+      "day": 572,
+      "income": 0,
+      "outgo": 200,
+      "transactions": 5,
+      "groups": {
+        "Comprar · Poção de vida": {
+          "income": 0,
+          "outgo": 200,
+          "transactions": 5
+        }
+      },
+      "opening": 615,
+      "closing": 415
+    },
+    {
+      "day": 573,
+      "income": 0,
+      "outgo": 200,
+      "transactions": 5,
+      "groups": {
+        "Comprar · Poção de vida": {
+          "income": 0,
+          "outgo": 200,
+          "transactions": 5
+        }
+      },
+      "opening": 415,
+      "closing": 215
+    },
+    {
+      "day": 574,
+      "income": 0,
+      "outgo": 120,
+      "transactions": 3,
+      "groups": {
+        "Comprar · Poção de vida": {
+          "income": 0,
+          "outgo": 120,
+          "transactions": 3
+        }
+      },
+      "opening": 215,
+      "closing": 95
+    },
+    {
+      "day": 575,
+      "income": 588,
+      "outgo": 476,
+      "transactions": 7,
+      "groups": {
+        "Vender · Escama de dragonete": {
+          "income": 588,
+          "outgo": 0,
+          "transactions": 1
+        },
+        "Reparar Machado de pedra negra": {
+          "income": 0,
+          "outgo": 276,
+          "transactions": 1
+        },
+        "Comprar · Poção de vida": {
+          "income": 0,
+          "outgo": 200,
+          "transactions": 5
+        }
+      },
+      "opening": 95,
+      "closing": 207
+    },
+    {
+      "day": 576,
+      "income": 0,
+      "outgo": 120,
+      "transactions": 3,
+      "groups": {
+        "Comprar · Poção de vida": {
+          "income": 0,
+          "outgo": 120,
+          "transactions": 3
+        }
+      },
+      "opening": 207,
+      "closing": 87
+    },
+    {
+      "day": 577,
+      "income": 588,
+      "outgo": 200,
+      "transactions": 6,
+      "groups": {
+        "Vender · Escama de dragonete": {
+          "income": 588,
+          "outgo": 0,
+          "transactions": 1
+        },
+        "Comprar · Poção de vida": {
+          "income": 0,
+          "outgo": 200,
+          "transactions": 5
+        }
+      },
+      "opening": 87,
+      "closing": 475
+    },
+    {
+      "day": 578,
+      "income": 0,
+      "outgo": 200,
+      "transactions": 5,
+      "groups": {
+        "Comprar · Poção de vida": {
+          "income": 0,
+          "outgo": 200,
+          "transactions": 5
+        }
+      },
+      "opening": 475,
+      "closing": 275
+    },
+    {
+      "day": 579,
+      "income": 0,
+      "outgo": 200,
+      "transactions": 5,
+      "groups": {
+        "Comprar · Poção de vida": {
+          "income": 0,
+          "outgo": 200,
+          "transactions": 5
+        }
+      },
+      "opening": 275,
+      "closing": 75
+    },
+    {
+      "day": 580,
+      "income": 588,
+      "outgo": 200,
+      "transactions": 6,
+      "groups": {
+        "Vender · Escama de dragonete": {
+          "income": 588,
+          "outgo": 0,
+          "transactions": 1
+        },
+        "Comprar · Poção de vida": {
+          "income": 0,
+          "outgo": 200,
+          "transactions": 5
+        }
+      },
+      "opening": 75,
+      "closing": 463
+    },
+    {
+      "day": 581,
+      "income": 0,
+      "outgo": 200,
+      "transactions": 5,
+      "groups": {
+        "Comprar · Poção de vida": {
+          "income": 0,
+          "outgo": 200,
+          "transactions": 5
+        }
+      },
+      "opening": 463,
+      "closing": 263
+    },
+    {
+      "day": 582,
+      "income": 0,
+      "outgo": 200,
+      "transactions": 5,
+      "groups": {
+        "Comprar · Poção de vida": {
+          "income": 0,
+          "outgo": 200,
+          "transactions": 5
+        }
+      },
+      "opening": 263,
+      "closing": 63
+    },
+    {
+      "day": 583,
+      "income": 588,
+      "outgo": 498,
+      "transactions": 7,
+      "groups": {
+        "Vender · Escama de dragonete": {
+          "income": 588,
+          "outgo": 0,
+          "transactions": 1
+        },
+        "Reparar Machado de pedra negra": {
+          "income": 0,
+          "outgo": 298,
+          "transactions": 1
+        },
+        "Comprar · Poção de vida": {
+          "income": 0,
+          "outgo": 200,
+          "transactions": 5
+        }
+      },
+      "opening": 63,
+      "closing": 153
+    },
+    {
+      "day": 584,
+      "income": 672,
+      "outgo": 200,
+      "transactions": 6,
+      "groups": {
+        "Vender · Icor do vazio": {
+          "income": 672,
+          "outgo": 0,
+          "transactions": 1
+        },
+        "Comprar · Poção de vida": {
+          "income": 0,
+          "outgo": 200,
+          "transactions": 5
+        }
+      },
+      "opening": 153,
+      "closing": 625
+    },
+    {
+      "day": 585,
+      "income": 0,
+      "outgo": 200,
+      "transactions": 5,
+      "groups": {
+        "Comprar · Poção de vida": {
+          "income": 0,
+          "outgo": 200,
+          "transactions": 5
+        }
+      },
+      "opening": 625,
+      "closing": 425
+    },
+    {
+      "day": 586,
+      "income": 0,
+      "outgo": 200,
+      "transactions": 5,
+      "groups": {
+        "Comprar · Poção de vida": {
+          "income": 0,
+          "outgo": 200,
+          "transactions": 5
+        }
+      },
+      "opening": 425,
+      "closing": 225
+    },
+    {
+      "day": 587,
+      "income": 588,
+      "outgo": 477,
+      "transactions": 9,
+      "groups": {
+        "Vender · Escama de dragonete": {
+          "income": 588,
+          "outgo": 0,
+          "transactions": 1
+        },
+        "Reparar Machado de pedra negra": {
+          "income": 0,
+          "outgo": 267,
+          "transactions": 1
+        },
+        "Comprar · Poção de vida": {
+          "income": 0,
+          "outgo": 200,
+          "transactions": 5
+        },
+        "Comprar · Semente de trigo": {
+          "income": 0,
+          "outgo": 10,
+          "transactions": 2
+        }
+      },
+      "opening": 225,
+      "closing": 336
+    },
+    {
+      "day": 588,
+      "income": 0,
+      "outgo": 200,
+      "transactions": 5,
+      "groups": {
+        "Comprar · Poção de vida": {
+          "income": 0,
+          "outgo": 200,
+          "transactions": 5
+        }
+      },
+      "opening": 336,
+      "closing": 136
+    },
+    {
+      "day": 589,
+      "income": 588,
+      "outgo": 300,
+      "transactions": 11,
+      "groups": {
+        "Vender · Escama de dragonete": {
+          "income": 588,
+          "outgo": 0,
+          "transactions": 1
+        },
+        "Comprar · Flecha de madeira ×10": {
+          "income": 0,
+          "outgo": 100,
+          "transactions": 5
+        },
+        "Comprar · Poção de vida": {
+          "income": 0,
+          "outgo": 200,
+          "transactions": 5
+        }
+      },
+      "opening": 136,
+      "closing": 424
+    }
+  ]
+}

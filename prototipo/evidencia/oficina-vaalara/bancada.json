@@ -1,0 +1,118 @@
+{
+  "source": "prototipo/evidencia/pos-correcoes/campanha-45-r19/oficina/apos-producao.json",
+  "hash": "cecb6aeeb65f86fc7db0b0b56493cd0895dfb5d44329e97efd712684189c75b5",
+  "mode": "bancada",
+  "steps": [
+    {
+      "action": "Checkpoint de origem",
+      "state": {
+        "scene": "interior",
+        "house": "House_AlchemyLab",
+        "door": null,
+        "panel": "",
+        "floor": 41,
+        "run": 19,
+        "x": 0.4722222222222222,
+        "y": 0.6541979166666666,
+        "hp": 53,
+        "mana": 100,
+        "energy": 100,
+        "day": 667,
+        "clock": 40057.64740001156,
+        "dead": false,
+        "gold": 5670,
+        "level": 62,
+        "xp": 18696,
+        "weapon": "weapon_sword_steel",
+        "integrity": 99,
+        "station": 4,
+        "fang": 214,
+        "fiber": 333,
+        "oil": 1,
+        "free": 1,
+        "arrows": 3,
+        "kills": {
+          "hound": 46,
+          "shambler": 114
+        },
+        "target": null
+      }
+    },
+    {
+      "action": "Consumiu os insumos na estação",
+      "state": {
+        "scene": "interior",
+        "house": "House_AlchemyLab",
+        "door": null,
+        "panel": "workshop",
+        "floor": 41,
+        "run": 19,
+        "x": 0.4722222222222222,
+        "y": 0.6541979166666666,
+        "hp": 53,
+        "mana": 100,
+        "energy": 100,
+        "day": 667,
+        "clock": 40057.831300011654,
+        "dead": false,
+        "gold": 5670,
+        "level": 62,
+        "xp": 18696,
+        "weapon": "weapon_sword_steel",
+        "integrity": 99,
+        "station": 4,
+        "fang": 213,
+        "fiber": 332,
+        "oil": 1,
+        "free": 1,
+        "arrows": 3,
+        "kills": {
+          "hound": 46,
+          "shambler": 114
+        },
+        "target": null
+      }
+    },
+    {
+      "action": "Recolheu o óleo",
+      "state": {
+        "scene": "interior",
+        "house": "House_AlchemyLab",
+        "door": null,
+        "panel": "workshop",
+        "floor": 41,
+        "run": 19,
+        "x": 0.4722222222222222,
+        "y": 0.6541979166666666,
+        "hp": 53,
+        "mana": 100,
+        "energy": 100,
+        "day": 667,
+        "clock": 40057.831300011654,
+        "dead": false,
+        "gold": 5670,
+        "level": 62,
+        "xp": 18696,
+        "weapon": "weapon_sword_steel",
+        "integrity": 99,
+        "station": 4,
+        "fang": 213,
+        "fiber": 332,
+        "oil": 2,
+        "free": 1,
+        "arrows": 3,
+        "kills": {
+          "hound": 46,
+          "shambler": 114
+        },
+        "target": null
+      }
+    }
+  ],
+  "errors": [],
+  "choices": [
+    "Cindar’s Hope",
+    "Interior",
+    "Ozzra Fumacazul"
+  ]
+}

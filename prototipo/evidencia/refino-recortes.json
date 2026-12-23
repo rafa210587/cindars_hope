@@ -1,0 +1,4146 @@
+[
+  {
+    "file": "arte/criaturas/boss_archivist_of_silence.webp",
+    "w": 1280,
+    "h": 480,
+    "opaque": 157095,
+    "changed": 0,
+    "edge": 0
+  },
+  {
+    "file": "arte/criaturas/boss_cindrathel.webp",
+    "w": 1280,
+    "h": 800,
+    "opaque": 156502,
+    "changed": 167,
+    "edge": 0
+  },
+  {
+    "file": "arte/criaturas/boss_ithryndor.webp",
+    "w": 1280,
+    "h": 640,
+    "opaque": 222412,
+    "changed": 0,
+    "edge": 0
+  },
+  {
+    "file": "arte/criaturas/boss_vel_karaum.webp",
+    "w": 1280,
+    "h": 480,
+    "opaque": 112150,
+    "changed": 19,
+    "edge": 0
+  },
+  {
+    "file": "arte/criaturas/enemy_abyssal_gatekeeper.webp",
+    "w": 1280,
+    "h": 560,
+    "opaque": 173239,
+    "changed": 0,
+    "edge": 0
+  },
+  {
+    "file": "arte/criaturas/enemy_abyssal_hound.webp",
+    "w": 1280,
+    "h": 480,
+    "opaque": 120650,
+    "changed": 0,
+    "edge": 0
+  },
+  {
+    "file": "arte/criaturas/enemy_abyssal_lurker.webp",
+    "w": 1280,
+    "h": 560,
+    "opaque": 165376,
+    "changed": 0,
+    "edge": 0
+  },
+  {
+    "file": "arte/criaturas/enemy_abyssal_riftstalker.webp",
+    "w": 1280,
+    "h": 640,
+    "opaque": 75345,
+    "changed": 13,
+    "edge": 0
+  },
+  {
+    "file": "arte/criaturas/enemy_abyssal_void_reaver.webp",
+    "w": 1280,
+    "h": 640,
+    "opaque": 159109,
+    "changed": 30,
+    "edge": 0
+  },
+  {
+    "file": "arte/criaturas/enemy_ashwing_matriarch.webp",
+    "w": 1280,
+    "h": 560,
+    "opaque": 155337,
+    "changed": 0,
+    "edge": 0
+  },
+  {
+    "file": "arte/criaturas/enemy_ash_crawler.webp",
+    "w": 1280,
+    "h": 480,
+    "opaque": 115412,
+    "changed": 0,
+    "edge": 0
+  },
+  {
+    "file": "arte/criaturas/enemy_bandit_scavenger.webp",
+    "w": 1280,
+    "h": 480,
+    "opaque": 114407,
+    "changed": 70,
+    "edge": 0
+  },
+  {
+    "file": "arte/criaturas/enemy_blackroot_sprout.webp",
+    "w": 1280,
+    "h": 480,
+    "opaque": 87081,
+    "changed": 104,
+    "edge": 0
+  },
+  {
+    "file": "arte/criaturas/enemy_blackstone_thrall.webp",
+    "w": 1280,
+    "h": 560,
+    "opaque": 103649,
+    "changed": 17,
+    "edge": 0
+  },
+  {
+    "file": "arte/criaturas/enemy_blackstone_wyvern.webp",
+    "w": 1280,
+    "h": 560,
+    "opaque": 117783,
+    "changed": 544,
+    "edge": 0
+  },
+  {
+    "file": "arte/criaturas/enemy_burrowing_maggot.webp",
+    "w": 1280,
+    "h": 480,
+    "opaque": 201200,
+    "changed": 0,
+    "edge": 0
+  },
+  {
+    "file": "arte/criaturas/enemy_burrow_matron.webp",
+    "w": 1280,
+    "h": 480,
+    "opaque": 137141,
+    "changed": 0,
+    "edge": 0
+  },
+  {
+    "file": "arte/criaturas/enemy_cave_bat.webp",
+    "w": 1280,
+    "h": 480,
+    "opaque": 105726,
+    "changed": 91,
+    "edge": 0
+  },
+  {
+    "file": "arte/criaturas/enemy_cave_burrower_elite.webp",
+    "w": 1280,
+    "h": 480,
+    "opaque": 164251,
+    "changed": 0,
+    "edge": 0
+  },
+  {
+    "file": "arte/criaturas/enemy_cave_leaper.webp",
+    "w": 1280,
+    "h": 480,
+    "opaque": 159675,
+    "changed": 0,
+    "edge": 0
+  },
+  {
+    "file": "arte/criaturas/enemy_cave_mite.webp",
+    "w": 1280,
+    "h": 480,
+    "opaque": 156311,
+    "changed": 321,
+    "edge": 0
+  },
+  {
+    "file": "arte/criaturas/enemy_cave_mite_queen.webp",
+    "w": 1280,
+    "h": 560,
+    "opaque": 162474,
+    "changed": 0,
+    "edge": 0
+  },
+  {
+    "file": "arte/criaturas/enemy_cave_stalker_cat.webp",
+    "w": 1280,
+    "h": 480,
+    "opaque": 162810,
+    "changed": 0,
+    "edge": 0
+  },
+  {
+    "file": "arte/criaturas/enemy_chromatic_hoardling.webp",
+    "w": 1280,
+    "h": 480,
+    "opaque": 198385,
+    "changed": 0,
+    "edge": 0
+  },
+  {
+    "file": "arte/criaturas/enemy_cindershard_wyrm.webp",
+    "w": 1280,
+    "h": 640,
+    "opaque": 204710,
+    "changed": 0,
+    "edge": 0
+  },
+  {
+    "file": "arte/criaturas/enemy_cinder_shade.webp",
+    "w": 1280,
+    "h": 480,
+    "opaque": 72122,
+    "changed": 0,
+    "edge": 0
+  },
+  {
+    "file": "arte/criaturas/enemy_cinder_spitter.webp",
+    "w": 1280,
+    "h": 480,
+    "opaque": 86874,
+    "changed": 0,
+    "edge": 0
+  },
+  {
+    "file": "arte/criaturas/enemy_clockwork_guard.webp",
+    "w": 1280,
+    "h": 480,
+    "opaque": 68275,
+    "changed": 0,
+    "edge": 0
+  },
+  {
+    "file": "arte/criaturas/enemy_coldcult_preacher.webp",
+    "w": 1280,
+    "h": 560,
+    "opaque": 112699,
+    "changed": 414,
+    "edge": 0
+  },
+  {
+    "file": "arte/criaturas/enemy_cold_cult_acolyte.webp",
+    "w": 1280,
+    "h": 560,
+    "opaque": 116350,
+    "changed": 90,
+    "edge": 0
+  },
+  {
+    "file": "arte/criaturas/enemy_construct_sentry.webp",
+    "w": 1280,
+    "h": 480,
+    "opaque": 141734,
+    "changed": 1254,
+    "edge": 0
+  },
+  {
+    "file": "arte/criaturas/enemy_corrupted_bone_knight.webp",
+    "w": 1280,
+    "h": 480,
+    "opaque": 94793,
+    "changed": 156,
+    "edge": 0
+  },
+  {
+    "file": "arte/criaturas/enemy_corrupted_draconic_spawn.webp",
+    "w": 1280,
+    "h": 480,
+    "opaque": 83719,
+    "changed": 359,
+    "edge": 0
+  },
+  {
+    "file": "arte/criaturas/enemy_corrupted_lich_shard.webp",
+    "w": 1280,
+    "h": 560,
+    "opaque": 113307,
+    "changed": 0,
+    "edge": 0
+  },
+  {
+    "file": "arte/criaturas/enemy_corrupted_orc_champion.webp",
+    "w": 1280,
+    "h": 560,
+    "opaque": 151986,
+    "changed": 1400,
+    "edge": 0
+  },
+  {
+    "file": "arte/criaturas/enemy_corrupted_vine_horror.webp",
+    "w": 1280,
+    "h": 480,
+    "opaque": 145417,
+    "changed": 384,
+    "edge": 0
+  },
+  {
+    "file": "arte/criaturas/enemy_corrupt_pseudowyrm.webp",
+    "w": 1280,
+    "h": 560,
+    "opaque": 180233,
+    "changed": 0,
+    "edge": 0
+  },
+  {
+    "file": "arte/criaturas/enemy_cracked_bone.webp",
+    "w": 1280,
+    "h": 560,
+    "opaque": 36713,
+    "changed": 147,
+    "edge": 0
+  },
+  {
+    "file": "arte/criaturas/enemy_cracked_golem_shard.webp",
+    "w": 1280,
+    "h": 480,
+    "opaque": 88019,
+    "changed": 0,
+    "edge": 0
+  },
+  {
+    "file": "arte/criaturas/enemy_crystal_hound.webp",
+    "w": 1280,
+    "h": 480,
+    "opaque": 132487,
+    "changed": 93,
+    "edge": 0
+  },
+  {
+    "file": "arte/criaturas/enemy_crystal_leaper.webp",
+    "w": 1280,
+    "h": 480,
+    "opaque": 73902,
+    "changed": 0,
+    "edge": 0
+  },
+  {
+    "file": "arte/criaturas/enemy_cultist_zealot.webp",
+    "w": 1280,
+    "h": 560,
+    "opaque": 133216,
+    "changed": 1261,
+    "edge": 0
+  },
+  {
+    "file": "arte/criaturas/enemy_deep_angler.webp",
+    "w": 1280,
+    "h": 480,
+    "opaque": 132894,
+    "changed": 0,
+    "edge": 0
+  },
+  {
+    "file": "arte/criaturas/enemy_draconic_ashspitter.webp",
+    "w": 1280,
+    "h": 560,
+    "opaque": 171371,
+    "changed": 0,
+    "edge": 0
+  },
+  {
+    "file": "arte/criaturas/enemy_draconic_elder.webp",
+    "w": 1280,
+    "h": 720,
+    "opaque": 250448,
+    "changed": 0,
+    "edge": 0
+  },
+  {
+    "file": "arte/criaturas/enemy_draconic_elder_kin.webp",
+    "w": 1280,
+    "h": 480,
+    "opaque": 102354,
+    "changed": 168,
+    "edge": 0
+  },
+  {
+    "file": "arte/criaturas/enemy_draconic_guardian.webp",
+    "w": 1280,
+    "h": 560,
+    "opaque": 84496,
+    "changed": 15,
+    "edge": 0
+  },
+  {
+    "file": "arte/criaturas/enemy_draconic_void_wyrm.webp",
+    "w": 1280,
+    "h": 560,
+    "opaque": 174009,
+    "changed": 0,
+    "edge": 0
+  },
+  {
+    "file": "arte/criaturas/enemy_draconic_wyrmling.webp",
+    "w": 1280,
+    "h": 480,
+    "opaque": 143620,
+    "changed": 0,
+    "edge": 0
+  },
+  {
+    "file": "arte/criaturas/enemy_dread_choir.webp",
+    "w": 1280,
+    "h": 640,
+    "opaque": 206571,
+    "changed": 0,
+    "edge": 0
+  },
+  {
+    "file": "arte/criaturas/enemy_dread_chorister.webp",
+    "w": 1280,
+    "h": 560,
+    "opaque": 141733,
+    "changed": 0,
+    "edge": 0
+  },
+  {
+    "file": "arte/criaturas/enemy_drow_arcane_adept.webp",
+    "w": 1280,
+    "h": 560,
+    "opaque": 129061,
+    "changed": 4,
+    "edge": 0
+  },
+  {
+    "file": "arte/criaturas/enemy_drow_shadowblade.webp",
+    "w": 1280,
+    "h": 560,
+    "opaque": 98390,
+    "changed": 3,
+    "edge": 0
+  },
+  {
+    "file": "arte/criaturas/enemy_drow_shadow_warden.webp",
+    "w": 1280,
+    "h": 560,
+    "opaque": 68828,
+    "changed": 215,
+    "edge": 0
+  },
+  {
+    "file": "arte/criaturas/enemy_duergar_frostdelver.webp",
+    "w": 1280,
+    "h": 480,
+    "opaque": 89602,
+    "changed": 0,
+    "edge": 0
+  },
+  {
+    "file": "arte/criaturas/enemy_duergar_shieldbreaker.webp",
+    "w": 1280,
+    "h": 480,
+    "opaque": 94197,
+    "changed": 3,
+    "edge": 0
+  },
+  {
+    "file": "arte/criaturas/enemy_earth_elemental_greater.webp",
+    "w": 1280,
+    "h": 480,
+    "opaque": 146703,
+    "changed": 0,
+    "edge": 0
+  },
+  {
+    "file": "arte/criaturas/enemy_earth_elemental_minor.webp",
+    "w": 1280,
+    "h": 480,
+    "opaque": 160450,
+    "changed": 0,
+    "edge": 0
+  },
+  {
+    "file": "arte/criaturas/enemy_emberroot_horror.webp",
+    "w": 1280,
+    "h": 480,
+    "opaque": 131461,
+    "changed": 0,
+    "edge": 0
+  },
+  {
+    "file": "arte/criaturas/enemy_ember_hound.webp",
+    "w": 1280,
+    "h": 480,
+    "opaque": 121563,
+    "changed": 0,
+    "edge": 0
+  },
+  {
+    "file": "arte/criaturas/enemy_ember_scorpion.webp",
+    "w": 1280,
+    "h": 480,
+    "opaque": 110708,
+    "changed": 0,
+    "edge": 0
+  },
+  {
+    "file": "arte/criaturas/enemy_ember_tick.webp",
+    "w": 1280,
+    "h": 480,
+    "opaque": 154524,
+    "changed": 300,
+    "edge": 0
+  },
+  {
+    "file": "arte/criaturas/enemy_forge_tyrant_vask.webp",
+    "w": 1280,
+    "h": 480,
+    "opaque": 130753,
+    "changed": 0,
+    "edge": 0
+  },
+  {
+    "file": "arte/criaturas/enemy_frostbound_revenant.webp",
+    "w": 1280,
+    "h": 480,
+    "opaque": 136121,
+    "changed": 752,
+    "edge": 0
+  },
+  {
+    "file": "arte/criaturas/enemy_frostshard_wisp.webp",
+    "w": 1280,
+    "h": 560,
+    "opaque": 77428,
+    "changed": 14,
+    "edge": 0
+  },
+  {
+    "file": "arte/criaturas/enemy_frost_gnawer.webp",
+    "w": 1280,
+    "h": 480,
+    "opaque": 122577,
+    "changed": 86,
+    "edge": 0
+  },
+  {
+    "file": "arte/criaturas/enemy_frost_wailer.webp",
+    "w": 1280,
+    "h": 560,
+    "opaque": 101133,
+    "changed": 0,
+    "edge": 0
+  },
+  {
+    "file": "arte/criaturas/enemy_frost_wisp.webp",
+    "w": 1280,
+    "h": 560,
+    "opaque": 91276,
+    "changed": 6,
+    "edge": 0
+  },
+  {
+    "file": "arte/criaturas/enemy_fungal_patriarch.webp",
+    "w": 1280,
+    "h": 480,
+    "opaque": 131783,
+    "changed": 0,
+    "edge": 0
+  },
+  {
+    "file": "arte/criaturas/enemy_fungal_spreader.webp",
+    "w": 1280,
+    "h": 560,
+    "opaque": 114015,
+    "changed": 325,
+    "edge": 0
+  },
+  {
+    "file": "arte/criaturas/enemy_fungal_tyrant_sprout.webp",
+    "w": 1280,
+    "h": 480,
+    "opaque": 112229,
+    "changed": 0,
+    "edge": 0
+  },
+  {
+    "file": "arte/criaturas/enemy_furnace_warden.webp",
+    "w": 1280,
+    "h": 480,
+    "opaque": 108813,
+    "changed": 0,
+    "edge": 0
+  },
+  {
+    "file": "arte/criaturas/enemy_glacier_maw.webp",
+    "w": 1280,
+    "h": 480,
+    "opaque": 163639,
+    "changed": 105,
+    "edge": 0
+  },
+  {
+    "file": "arte/criaturas/enemy_glacier_tick.webp",
+    "w": 1280,
+    "h": 480,
+    "opaque": 145226,
+    "changed": 0,
+    "edge": 0
+  },
+  {
+    "file": "arte/criaturas/enemy_glassbone.webp",
+    "w": 1280,
+    "h": 480,
+    "opaque": 53813,
+    "changed": 520,
+    "edge": 0
+  },
+  {
+    "file": "arte/criaturas/enemy_glimmer_centipede.webp",
+    "w": 1280,
+    "h": 480,
+    "opaque": 91317,
+    "changed": 0,
+    "edge": 0
+  },
+  {
+    "file": "arte/criaturas/enemy_gloomspine_lurker.webp",
+    "w": 1280,
+    "h": 480,
+    "opaque": 111135,
+    "changed": 0,
+    "edge": 0
+  },
+  {
+    "file": "arte/criaturas/enemy_gloom_moth.webp",
+    "w": 1280,
+    "h": 480,
+    "opaque": 145472,
+    "changed": 857,
+    "edge": 0
+  },
+  {
+    "file": "arte/criaturas/enemy_gnome_gem_madcap.webp",
+    "w": 1280,
+    "h": 560,
+    "opaque": 102150,
+    "changed": 0,
+    "edge": 0
+  },
+  {
+    "file": "arte/criaturas/enemy_gnome_tinkerer.webp",
+    "w": 1280,
+    "h": 560,
+    "opaque": 157739,
+    "changed": 2859,
+    "edge": 0
+  },
+  {
+    "file": "arte/criaturas/enemy_gnome_wargolem.webp",
+    "w": 1280,
+    "h": 560,
+    "opaque": 148512,
+    "changed": 219,
+    "edge": 0
+  },
+  {
+    "file": "arte/criaturas/enemy_gnomorin_rune_tinker.webp",
+    "w": 1280,
+    "h": 560,
+    "opaque": 109300,
+    "changed": 0,
+    "edge": 0
+  },
+  {
+    "file": "arte/criaturas/enemy_goblin_grashnaar_scavenger.webp",
+    "w": 1280,
+    "h": 480,
+    "opaque": 91451,
+    "changed": 219,
+    "edge": 0
+  },
+  {
+    "file": "arte/criaturas/enemy_goblin_scrounger.webp",
+    "w": 1280,
+    "h": 480,
+    "opaque": 142158,
+    "changed": 490,
+    "edge": 0
+  },
+  {
+    "file": "arte/criaturas/enemy_goblin_shaman.webp",
+    "w": 1280,
+    "h": 560,
+    "opaque": 153299,
+    "changed": 2334,
+    "edge": 0
+  },
+  {
+    "file": "arte/criaturas/enemy_goblin_shredder.webp",
+    "w": 1280,
+    "h": 480,
+    "opaque": 124089,
+    "changed": 1124,
+    "edge": 0
+  },
+  {
+    "file": "arte/criaturas/enemy_goblin_urudakh_trapper.webp",
+    "w": 1280,
+    "h": 480,
+    "opaque": 85268,
+    "changed": 100,
+    "edge": 0
+  },
+  {
+    "file": "arte/criaturas/enemy_goblin_warchief.webp",
+    "w": 1280,
+    "h": 480,
+    "opaque": 96574,
+    "changed": 19,
+    "edge": 0
+  },
+  {
+    "file": "arte/criaturas/enemy_gravedelver_artificer_lord.webp",
+    "w": 1280,
+    "h": 560,
+    "opaque": 131714,
+    "changed": 0,
+    "edge": 0
+  },
+  {
+    "file": "arte/criaturas/enemy_gravedelver_crossbowman.webp",
+    "w": 1280,
+    "h": 560,
+    "opaque": 160090,
+    "changed": 9,
+    "edge": 0
+  },
+  {
+    "file": "arte/criaturas/enemy_gravedelver_runepriest.webp",
+    "w": 1280,
+    "h": 560,
+    "opaque": 139931,
+    "changed": 0,
+    "edge": 0
+  },
+  {
+    "file": "arte/criaturas/enemy_gravedelver_warder.webp",
+    "w": 1280,
+    "h": 480,
+    "opaque": 65610,
+    "changed": 9,
+    "edge": 0
+  },
+  {
+    "file": "arte/criaturas/enemy_gravelborn_twins.webp",
+    "w": 1280,
+    "h": 560,
+    "opaque": 140625,
+    "changed": 0,
+    "edge": 0
+  },
+  {
+    "file": "arte/criaturas/enemy_grimfang_packleader.webp",
+    "w": 1280,
+    "h": 560,
+    "opaque": 104873,
+    "changed": 0,
+    "edge": 0
+  },
+  {
+    "file": "arte/criaturas/enemy_heralds_hand.webp",
+    "w": 1280,
+    "h": 480,
+    "opaque": 89114,
+    "changed": 0,
+    "edge": 0
+  },
+  {
+    "file": "arte/criaturas/enemy_hoardmaw.webp",
+    "w": 1280,
+    "h": 480,
+    "opaque": 186005,
+    "changed": 0,
+    "edge": 0
+  },
+  {
+    "file": "arte/criaturas/enemy_hollow_stagling.webp",
+    "w": 1280,
+    "h": 480,
+    "opaque": 62755,
+    "changed": 287,
+    "edge": 0
+  },
+  {
+    "file": "arte/criaturas/enemy_icebound_sentinel.webp",
+    "w": 1280,
+    "h": 480,
+    "opaque": 81342,
+    "changed": 0,
+    "edge": 0
+  },
+  {
+    "file": "arte/criaturas/enemy_kobold_scout.webp",
+    "w": 1280,
+    "h": 560,
+    "opaque": 85392,
+    "changed": 114,
+    "edge": 0
+  },
+  {
+    "file": "arte/criaturas/enemy_kobold_sentry.webp",
+    "w": 1280,
+    "h": 560,
+    "opaque": 134709,
+    "changed": 846,
+    "edge": 0
+  },
+  {
+    "file": "arte/criaturas/enemy_kobold_trapmaster.webp",
+    "w": 1280,
+    "h": 560,
+    "opaque": 140832,
+    "changed": 0,
+    "edge": 0
+  },
+  {
+    "file": "arte/criaturas/enemy_lake_lurker.webp",
+    "w": 1280,
+    "h": 480,
+    "opaque": 127829,
+    "changed": 0,
+    "edge": 0
+  },
+  {
+    "file": "arte/criaturas/enemy_lava_bulwark.webp",
+    "w": 1280,
+    "h": 480,
+    "opaque": 83395,
+    "changed": 0,
+    "edge": 0
+  },
+  {
+    "file": "arte/criaturas/enemy_magma_slug.webp",
+    "w": 1280,
+    "h": 480,
+    "opaque": 174947,
+    "changed": 0,
+    "edge": 0
+  },
+  {
+    "file": "arte/criaturas/enemy_meteor_ooze_king.webp",
+    "w": 1280,
+    "h": 480,
+    "opaque": 177524,
+    "changed": 0,
+    "edge": 0
+  },
+  {
+    "file": "arte/criaturas/enemy_mindbound_thrall.webp",
+    "w": 1280,
+    "h": 480,
+    "opaque": 85718,
+    "changed": 0,
+    "edge": 0
+  },
+  {
+    "file": "arte/criaturas/enemy_mirrorfin_shoal.webp",
+    "w": 1280,
+    "h": 480,
+    "opaque": 35766,
+    "changed": 23,
+    "edge": 0
+  },
+  {
+    "file": "arte/criaturas/enemy_mirror_adept.webp",
+    "w": 1280,
+    "h": 640,
+    "opaque": 119449,
+    "changed": 46,
+    "edge": 0
+  },
+  {
+    "file": "arte/criaturas/enemy_mirror_golem.webp",
+    "w": 1280,
+    "h": 480,
+    "opaque": 128067,
+    "changed": 39,
+    "edge": 0
+  },
+  {
+    "file": "arte/criaturas/enemy_mossling.webp",
+    "w": 1280,
+    "h": 480,
+    "opaque": 84989,
+    "changed": 33,
+    "edge": 0
+  },
+  {
+    "file": "arte/criaturas/enemy_mushroom_puffball.webp",
+    "w": 1280,
+    "h": 480,
+    "opaque": 153063,
+    "changed": 0,
+    "edge": 0
+  },
+  {
+    "file": "arte/criaturas/enemy_mycelial_warden.webp",
+    "w": 1280,
+    "h": 480,
+    "opaque": 120802,
+    "changed": 0,
+    "edge": 0
+  },
+  {
+    "file": "arte/criaturas/enemy_mycobulwark.webp",
+    "w": 1280,
+    "h": 480,
+    "opaque": 79873,
+    "changed": 1,
+    "edge": 0
+  },
+  {
+    "file": "arte/criaturas/enemy_night_haunt.webp",
+    "w": 1280,
+    "h": 480,
+    "opaque": 71201,
+    "changed": 0,
+    "edge": 0
+  },
+  {
+    "file": "arte/criaturas/enemy_ninrorin_echo_shade.webp",
+    "w": 1280,
+    "h": 560,
+    "opaque": 109650,
+    "changed": 0,
+    "edge": 0
+  },
+  {
+    "file": "arte/criaturas/enemy_ninrorin_echo_warrior.webp",
+    "w": 1280,
+    "h": 480,
+    "opaque": 95127,
+    "changed": 0,
+    "edge": 0
+  },
+  {
+    "file": "arte/criaturas/enemy_ninrorin_phantom.webp",
+    "w": 1280,
+    "h": 480,
+    "opaque": 96693,
+    "changed": 0,
+    "edge": 0
+  },
+  {
+    "file": "arte/criaturas/enemy_ninrorin_phasewalker.webp",
+    "w": 1280,
+    "h": 640,
+    "opaque": 136270,
+    "changed": 108,
+    "edge": 0
+  },
+  {
+    "file": "arte/criaturas/enemy_ninrorin_void_acolyte.webp",
+    "w": 1280,
+    "h": 640,
+    "opaque": 153647,
+    "changed": 0,
+    "edge": 0
+  },
+  {
+    "file": "arte/criaturas/enemy_ninrorin_void_knight.webp",
+    "w": 1280,
+    "h": 480,
+    "opaque": 81927,
+    "changed": 27,
+    "edge": 0
+  },
+  {
+    "file": "arte/criaturas/enemy_ninrorin_void_sentinel.webp",
+    "w": 1280,
+    "h": 480,
+    "opaque": 77823,
+    "changed": 0,
+    "edge": 0
+  },
+  {
+    "file": "arte/criaturas/enemy_nyx_moth.webp",
+    "w": 1280,
+    "h": 480,
+    "opaque": 131654,
+    "changed": 0,
+    "edge": 0
+  },
+  {
+    "file": "arte/criaturas/enemy_nyx_shade_elemental.webp",
+    "w": 1280,
+    "h": 480,
+    "opaque": 91836,
+    "changed": 0,
+    "edge": 0
+  },
+  {
+    "file": "arte/criaturas/enemy_oathless_shade.webp",
+    "w": 1280,
+    "h": 480,
+    "opaque": 93647,
+    "changed": 0,
+    "edge": 0
+  },
+  {
+    "file": "arte/criaturas/enemy_orc_berserker.webp",
+    "w": 1280,
+    "h": 480,
+    "opaque": 127799,
+    "changed": 0,
+    "edge": 0
+  },
+  {
+    "file": "arte/criaturas/enemy_orc_drummer.webp",
+    "w": 1280,
+    "h": 480,
+    "opaque": 131895,
+    "changed": 0,
+    "edge": 0
+  },
+  {
+    "file": "arte/criaturas/enemy_orc_grunt.webp",
+    "w": 1280,
+    "h": 480,
+    "opaque": 115584,
+    "changed": 732,
+    "edge": 0
+  },
+  {
+    "file": "arte/criaturas/enemy_orc_kaand_ashcaller.webp",
+    "w": 1280,
+    "h": 480,
+    "opaque": 85224,
+    "changed": 0,
+    "edge": 0
+  },
+  {
+    "file": "arte/criaturas/enemy_orc_kaand_berserker.webp",
+    "w": 1280,
+    "h": 480,
+    "opaque": 81922,
+    "changed": 78,
+    "edge": 0
+  },
+  {
+    "file": "arte/criaturas/enemy_orc_nyx_stalker.webp",
+    "w": 1280,
+    "h": 480,
+    "opaque": 96455,
+    "changed": 0,
+    "edge": 0
+  },
+  {
+    "file": "arte/criaturas/enemy_orc_warlord.webp",
+    "w": 1280,
+    "h": 480,
+    "opaque": 116879,
+    "changed": 0,
+    "edge": 0
+  },
+  {
+    "file": "arte/criaturas/enemy_packlord_ruvash.webp",
+    "w": 1280,
+    "h": 480,
+    "opaque": 148580,
+    "changed": 0,
+    "edge": 0
+  },
+  {
+    "file": "arte/criaturas/enemy_pale_grub.webp",
+    "w": 1280,
+    "h": 480,
+    "opaque": 186697,
+    "changed": 0,
+    "edge": 0
+  },
+  {
+    "file": "arte/criaturas/enemy_puzzle_golem.webp",
+    "w": 1280,
+    "h": 480,
+    "opaque": 109955,
+    "changed": 0,
+    "edge": 0
+  },
+  {
+    "file": "arte/criaturas/enemy_reality_render.webp",
+    "w": 1280,
+    "h": 480,
+    "opaque": 111575,
+    "changed": 0,
+    "edge": 0
+  },
+  {
+    "file": "arte/criaturas/enemy_rimelock_colossus.webp",
+    "w": 1280,
+    "h": 480,
+    "opaque": 138063,
+    "changed": 421,
+    "edge": 0
+  },
+  {
+    "file": "arte/criaturas/enemy_rime_stalker.webp",
+    "w": 1280,
+    "h": 480,
+    "opaque": 146653,
+    "changed": 182,
+    "edge": 0
+  },
+  {
+    "file": "arte/criaturas/enemy_roost_cave_bat.webp",
+    "w": 1280,
+    "h": 480,
+    "opaque": 89392,
+    "changed": 1151,
+    "edge": 0
+  },
+  {
+    "file": "arte/criaturas/enemy_rootsnare.webp",
+    "w": 1280,
+    "h": 480,
+    "opaque": 106226,
+    "changed": 0,
+    "edge": 0
+  },
+  {
+    "file": "arte/criaturas/enemy_rotcap_cluster.webp",
+    "w": 1280,
+    "h": 480,
+    "opaque": 145936,
+    "changed": 0,
+    "edge": 0
+  },
+  {
+    "file": "arte/criaturas/enemy_rot_beetle.webp",
+    "w": 1280,
+    "h": 480,
+    "opaque": 164060,
+    "changed": 0,
+    "edge": 0
+  },
+  {
+    "file": "arte/criaturas/enemy_ruin_warden.webp",
+    "w": 1280,
+    "h": 480,
+    "opaque": 139040,
+    "changed": 0,
+    "edge": 0
+  },
+  {
+    "file": "arte/criaturas/enemy_rune_sentry_mk2.webp",
+    "w": 1280,
+    "h": 480,
+    "opaque": 96875,
+    "changed": 0,
+    "edge": 0
+  },
+  {
+    "file": "arte/criaturas/enemy_rune_shard.webp",
+    "w": 1280,
+    "h": 480,
+    "opaque": 105826,
+    "changed": 195,
+    "edge": 0
+  },
+  {
+    "file": "arte/criaturas/enemy_runic_warbeast.webp",
+    "w": 1280,
+    "h": 480,
+    "opaque": 145781,
+    "changed": 0,
+    "edge": 0
+  },
+  {
+    "file": "arte/criaturas/enemy_scorched_cultist.webp",
+    "w": 1280,
+    "h": 560,
+    "opaque": 102727,
+    "changed": 0,
+    "edge": 0
+  },
+  {
+    "file": "arte/criaturas/enemy_scrounger_king.webp",
+    "w": 1280,
+    "h": 480,
+    "opaque": 130575,
+    "changed": 0,
+    "edge": 0
+  },
+  {
+    "file": "arte/criaturas/enemy_sealed_knight.webp",
+    "w": 1280,
+    "h": 480,
+    "opaque": 74410,
+    "changed": 449,
+    "edge": 0
+  },
+  {
+    "file": "arte/criaturas/enemy_sealed_observer.webp",
+    "w": 1280,
+    "h": 480,
+    "opaque": 42523,
+    "changed": 0,
+    "edge": 0
+  },
+  {
+    "file": "arte/criaturas/enemy_shadow_sentinel.webp",
+    "w": 1280,
+    "h": 480,
+    "opaque": 52464,
+    "changed": 4,
+    "edge": 0
+  },
+  {
+    "file": "arte/criaturas/enemy_silence_warden.webp",
+    "w": 1280,
+    "h": 480,
+    "opaque": 99797,
+    "changed": 0,
+    "edge": 0
+  },
+  {
+    "file": "arte/criaturas/enemy_spore_amalgam.webp",
+    "w": 1280,
+    "h": 480,
+    "opaque": 147130,
+    "changed": 0,
+    "edge": 0
+  },
+  {
+    "file": "arte/criaturas/enemy_spore_crawler.webp",
+    "w": 1280,
+    "h": 480,
+    "opaque": 128200,
+    "changed": 0,
+    "edge": 0
+  },
+  {
+    "file": "arte/criaturas/enemy_spore_imp.webp",
+    "w": 1280,
+    "h": 480,
+    "opaque": 97303,
+    "changed": 67,
+    "edge": 0
+  },
+  {
+    "file": "arte/criaturas/enemy_starfall_remnant.webp",
+    "w": 1280,
+    "h": 560,
+    "opaque": 142346,
+    "changed": 3,
+    "edge": 0
+  },
+  {
+    "file": "arte/criaturas/enemy_steam_golem_proto.webp",
+    "w": 1280,
+    "h": 480,
+    "opaque": 118395,
+    "changed": 0,
+    "edge": 0
+  },
+  {
+    "file": "arte/criaturas/enemy_stone_burrower.webp",
+    "w": 1280,
+    "h": 480,
+    "opaque": 146913,
+    "changed": 0,
+    "edge": 0
+  },
+  {
+    "file": "arte/criaturas/enemy_stone_rat.webp",
+    "w": 1280,
+    "h": 480,
+    "opaque": 129882,
+    "changed": 96,
+    "edge": 0
+  },
+  {
+    "file": "arte/criaturas/enemy_sulfur_wyrmling.webp",
+    "w": 1280,
+    "h": 560,
+    "opaque": 171666,
+    "changed": 0,
+    "edge": 0
+  },
+  {
+    "file": "arte/criaturas/enemy_thorn_archer.webp",
+    "w": 1280,
+    "h": 480,
+    "opaque": 80771,
+    "changed": 97,
+    "edge": 0
+  },
+  {
+    "file": "arte/criaturas/enemy_undead_lich_acolyte.webp",
+    "w": 1280,
+    "h": 560,
+    "opaque": 101161,
+    "changed": 19,
+    "edge": 0
+  },
+  {
+    "file": "arte/criaturas/enemy_undead_shambler.webp",
+    "w": 1280,
+    "h": 480,
+    "opaque": 96259,
+    "changed": 562,
+    "edge": 0
+  },
+  {
+    "file": "arte/criaturas/enemy_veilkin_blademaster.webp",
+    "w": 1280,
+    "h": 640,
+    "opaque": 115814,
+    "changed": 514,
+    "edge": 0
+  },
+  {
+    "file": "arte/criaturas/enemy_veilkin_iceblade.webp",
+    "w": 1280,
+    "h": 480,
+    "opaque": 74439,
+    "changed": 0,
+    "edge": 0
+  },
+  {
+    "file": "arte/criaturas/enemy_veilkin_pyrecaller.webp",
+    "w": 1280,
+    "h": 560,
+    "opaque": 105248,
+    "changed": 0,
+    "edge": 0
+  },
+  {
+    "file": "arte/criaturas/enemy_veilkin_pyromancer.webp",
+    "w": 1280,
+    "h": 560,
+    "opaque": 118677,
+    "changed": 111,
+    "edge": 0
+  },
+  {
+    "file": "arte/criaturas/enemy_veilkin_skirmisher.webp",
+    "w": 1280,
+    "h": 480,
+    "opaque": 74797,
+    "changed": 60,
+    "edge": 0
+  },
+  {
+    "file": "arte/criaturas/enemy_veilkin_voidassassin.webp",
+    "w": 1280,
+    "h": 480,
+    "opaque": 102640,
+    "changed": 107,
+    "edge": 0
+  },
+  {
+    "file": "arte/criaturas/enemy_veilkin_voidknight.webp",
+    "w": 1280,
+    "h": 480,
+    "opaque": 110902,
+    "changed": 4,
+    "edge": 0
+  },
+  {
+    "file": "arte/criaturas/enemy_veilkin_witch.webp",
+    "w": 1280,
+    "h": 560,
+    "opaque": 63795,
+    "changed": 104,
+    "edge": 0
+  },
+  {
+    "file": "arte/criaturas/enemy_verdant_mite.webp",
+    "w": 1280,
+    "h": 480,
+    "opaque": 176050,
+    "changed": 677,
+    "edge": 0
+  },
+  {
+    "file": "arte/criaturas/enemy_void_brood_larva.webp",
+    "w": 1280,
+    "h": 480,
+    "opaque": 171738,
+    "changed": 0,
+    "edge": 0
+  },
+  {
+    "file": "arte/criaturas/enemy_void_herald.webp",
+    "w": 1280,
+    "h": 640,
+    "opaque": 88306,
+    "changed": 241,
+    "edge": 0
+  },
+  {
+    "file": "arte/criaturas/enemy_void_husk.webp",
+    "w": 1280,
+    "h": 480,
+    "opaque": 79711,
+    "changed": 0,
+    "edge": 0
+  },
+  {
+    "file": "arte/criaturas/enemy_void_spitter.webp",
+    "w": 1280,
+    "h": 640,
+    "opaque": 122437,
+    "changed": 673,
+    "edge": 0
+  },
+  {
+    "file": "arte/criaturas/enemy_void_tendril_watcher.webp",
+    "w": 1280,
+    "h": 480,
+    "opaque": 128316,
+    "changed": 0,
+    "edge": 0
+  },
+  {
+    "file": "arte/criaturas/enemy_void_tick.webp",
+    "w": 1280,
+    "h": 480,
+    "opaque": 89913,
+    "changed": 171,
+    "edge": 0
+  },
+  {
+    "file": "arte/criaturas/enemy_whisper_of_veyraath.webp",
+    "w": 1280,
+    "h": 560,
+    "opaque": 96229,
+    "changed": 0,
+    "edge": 0
+  },
+  {
+    "file": "arte-hd/arte/criaturas/boss_archivist_of_silence.webp",
+    "w": 1280,
+    "h": 480,
+    "opaque": 157095,
+    "changed": 0,
+    "edge": 0
+  },
+  {
+    "file": "arte-hd/arte/criaturas/boss_cindrathel.webp",
+    "w": 1280,
+    "h": 800,
+    "opaque": 156502,
+    "changed": 0,
+    "edge": 0
+  },
+  {
+    "file": "arte-hd/arte/criaturas/boss_ithryndor.webp",
+    "w": 1280,
+    "h": 640,
+    "opaque": 222412,
+    "changed": 0,
+    "edge": 0
+  },
+  {
+    "file": "arte-hd/arte/criaturas/boss_vel_karaum.webp",
+    "w": 1280,
+    "h": 480,
+    "opaque": 112150,
+    "changed": 0,
+    "edge": 0
+  },
+  {
+    "file": "arte-hd/arte/criaturas/enemy_abyssal_gatekeeper.webp",
+    "w": 1280,
+    "h": 560,
+    "opaque": 173239,
+    "changed": 0,
+    "edge": 0
+  },
+  {
+    "file": "arte-hd/arte/criaturas/enemy_abyssal_hound.webp",
+    "w": 1280,
+    "h": 480,
+    "opaque": 120650,
+    "changed": 0,
+    "edge": 0
+  },
+  {
+    "file": "arte-hd/arte/criaturas/enemy_abyssal_lurker.webp",
+    "w": 1280,
+    "h": 560,
+    "opaque": 165376,
+    "changed": 0,
+    "edge": 0
+  },
+  {
+    "file": "arte-hd/arte/criaturas/enemy_abyssal_riftstalker.webp",
+    "w": 1280,
+    "h": 640,
+    "opaque": 75345,
+    "changed": 0,
+    "edge": 0
+  },
+  {
+    "file": "arte-hd/arte/criaturas/enemy_abyssal_void_reaver.webp",
+    "w": 1280,
+    "h": 640,
+    "opaque": 159109,
+    "changed": 0,
+    "edge": 0
+  },
+  {
+    "file": "arte-hd/arte/criaturas/enemy_ashwing_matriarch.webp",
+    "w": 1280,
+    "h": 560,
+    "opaque": 155337,
+    "changed": 0,
+    "edge": 0
+  },
+  {
+    "file": "arte-hd/arte/criaturas/enemy_ash_crawler.webp",
+    "w": 1280,
+    "h": 480,
+    "opaque": 115412,
+    "changed": 0,
+    "edge": 0
+  },
+  {
+    "file": "arte-hd/arte/criaturas/enemy_bandit_scavenger.webp",
+    "w": 1280,
+    "h": 480,
+    "opaque": 114407,
+    "changed": 0,
+    "edge": 0
+  },
+  {
+    "file": "arte-hd/arte/criaturas/enemy_blackroot_sprout.webp",
+    "w": 1280,
+    "h": 480,
+    "opaque": 87081,
+    "changed": 0,
+    "edge": 0
+  },
+  {
+    "file": "arte-hd/arte/criaturas/enemy_blackstone_thrall.webp",
+    "w": 1280,
+    "h": 560,
+    "opaque": 103649,
+    "changed": 0,
+    "edge": 0
+  },
+  {
+    "file": "arte-hd/arte/criaturas/enemy_blackstone_wyvern.webp",
+    "w": 1280,
+    "h": 560,
+    "opaque": 117783,
+    "changed": 0,
+    "edge": 0
+  },
+  {
+    "file": "arte-hd/arte/criaturas/enemy_burrowing_maggot.webp",
+    "w": 1280,
+    "h": 480,
+    "opaque": 201200,
+    "changed": 0,
+    "edge": 0
+  },
+  {
+    "file": "arte-hd/arte/criaturas/enemy_burrow_matron.webp",
+    "w": 1280,
+    "h": 480,
+    "opaque": 137141,
+    "changed": 0,
+    "edge": 0
+  },
+  {
+    "file": "arte-hd/arte/criaturas/enemy_cave_bat.webp",
+    "w": 1280,
+    "h": 480,
+    "opaque": 105726,
+    "changed": 0,
+    "edge": 0
+  },
+  {
+    "file": "arte-hd/arte/criaturas/enemy_cave_burrower_elite.webp",
+    "w": 1280,
+    "h": 480,
+    "opaque": 164251,
+    "changed": 0,
+    "edge": 0
+  },
+  {
+    "file": "arte-hd/arte/criaturas/enemy_cave_leaper.webp",
+    "w": 1280,
+    "h": 480,
+    "opaque": 159675,
+    "changed": 0,
+    "edge": 0
+  },
+  {
+    "file": "arte-hd/arte/criaturas/enemy_cave_mite.webp",
+    "w": 1280,
+    "h": 480,
+    "opaque": 156311,
+    "changed": 0,
+    "edge": 0
+  },
+  {
+    "file": "arte-hd/arte/criaturas/enemy_cave_mite_queen.webp",
+    "w": 1280,
+    "h": 560,
+    "opaque": 162474,
+    "changed": 0,
+    "edge": 0
+  },
+  {
+    "file": "arte-hd/arte/criaturas/enemy_cave_stalker_cat.webp",
+    "w": 1280,
+    "h": 480,
+    "opaque": 162810,
+    "changed": 0,
+    "edge": 0
+  },
+  {
+    "file": "arte-hd/arte/criaturas/enemy_chromatic_hoardling.webp",
+    "w": 1280,
+    "h": 480,
+    "opaque": 198385,
+    "changed": 0,
+    "edge": 0
+  },
+  {
+    "file": "arte-hd/arte/criaturas/enemy_cindershard_wyrm.webp",
+    "w": 1280,
+    "h": 640,
+    "opaque": 204710,
+    "changed": 0,
+    "edge": 0
+  },
+  {
+    "file": "arte-hd/arte/criaturas/enemy_cinder_shade.webp",
+    "w": 1280,
+    "h": 480,
+    "opaque": 72122,
+    "changed": 0,
+    "edge": 0
+  },
+  {
+    "file": "arte-hd/arte/criaturas/enemy_cinder_spitter.webp",
+    "w": 1280,
+    "h": 480,
+    "opaque": 86874,
+    "changed": 0,
+    "edge": 0
+  },
+  {
+    "file": "arte-hd/arte/criaturas/enemy_clockwork_guard.webp",
+    "w": 1280,
+    "h": 480,
+    "opaque": 68275,
+    "changed": 0,
+    "edge": 0
+  },
+  {
+    "file": "arte-hd/arte/criaturas/enemy_coldcult_preacher.webp",
+    "w": 1280,
+    "h": 560,
+    "opaque": 108937,
+    "changed": 0,
+    "edge": 0
+  },
+  {
+    "file": "arte-hd/arte/criaturas/enemy_cold_cult_acolyte.webp",
+    "w": 1280,
+    "h": 560,
+    "opaque": 116350,
+    "changed": 0,
+    "edge": 0
+  },
+  {
+    "file": "arte-hd/arte/criaturas/enemy_construct_sentry.webp",
+    "w": 1280,
+    "h": 480,
+    "opaque": 135874,
+    "changed": 0,
+    "edge": 0
+  },
+  {
+    "file": "arte-hd/arte/criaturas/enemy_corrupted_bone_knight.webp",
+    "w": 1280,
+    "h": 480,
+    "opaque": 94793,
+    "changed": 0,
+    "edge": 0
+  },
+  {
+    "file": "arte-hd/arte/criaturas/enemy_corrupted_draconic_spawn.webp",
+    "w": 1280,
+    "h": 480,
+    "opaque": 83719,
+    "changed": 0,
+    "edge": 0
+  },
+  {
+    "file": "arte-hd/arte/criaturas/enemy_corrupted_lich_shard.webp",
+    "w": 1280,
+    "h": 560,
+    "opaque": 113307,
+    "changed": 0,
+    "edge": 0
+  },
+  {
+    "file": "arte-hd/arte/criaturas/enemy_corrupted_orc_champion.webp",
+    "w": 1280,
+    "h": 560,
+    "opaque": 146650,
+    "changed": 290,
+    "edge": 0
+  },
+  {
+    "file": "arte-hd/arte/criaturas/enemy_corrupted_vine_horror.webp",
+    "w": 1280,
+    "h": 480,
+    "opaque": 138132,
+    "changed": 0,
+    "edge": 0
+  },
+  {
+    "file": "arte-hd/arte/criaturas/enemy_corrupt_pseudowyrm.webp",
+    "w": 1280,
+    "h": 560,
+    "opaque": 180233,
+    "changed": 0,
+    "edge": 0
+  },
+  {
+    "file": "arte-hd/arte/criaturas/enemy_cracked_bone.webp",
+    "w": 1280,
+    "h": 560,
+    "opaque": 36713,
+    "changed": 0,
+    "edge": 0
+  },
+  {
+    "file": "arte-hd/arte/criaturas/enemy_cracked_golem_shard.webp",
+    "w": 1280,
+    "h": 480,
+    "opaque": 88019,
+    "changed": 0,
+    "edge": 0
+  },
+  {
+    "file": "arte-hd/arte/criaturas/enemy_crystal_hound.webp",
+    "w": 1280,
+    "h": 480,
+    "opaque": 132487,
+    "changed": 0,
+    "edge": 0
+  },
+  {
+    "file": "arte-hd/arte/criaturas/enemy_crystal_leaper.webp",
+    "w": 1280,
+    "h": 480,
+    "opaque": 73902,
+    "changed": 0,
+    "edge": 0
+  },
+  {
+    "file": "arte-hd/arte/criaturas/enemy_cultist_zealot.webp",
+    "w": 1280,
+    "h": 560,
+    "opaque": 127518,
+    "changed": 0,
+    "edge": 0
+  },
+  {
+    "file": "arte-hd/arte/criaturas/enemy_deep_angler.webp",
+    "w": 1280,
+    "h": 480,
+    "opaque": 132894,
+    "changed": 0,
+    "edge": 0
+  },
+  {
+    "file": "arte-hd/arte/criaturas/enemy_draconic_ashspitter.webp",
+    "w": 1280,
+    "h": 560,
+    "opaque": 171371,
+    "changed": 0,
+    "edge": 0
+  },
+  {
+    "file": "arte-hd/arte/criaturas/enemy_draconic_elder.webp",
+    "w": 1280,
+    "h": 720,
+    "opaque": 250448,
+    "changed": 0,
+    "edge": 0
+  },
+  {
+    "file": "arte-hd/arte/criaturas/enemy_draconic_elder_kin.webp",
+    "w": 1280,
+    "h": 480,
+    "opaque": 102354,
+    "changed": 0,
+    "edge": 0
+  },
+  {
+    "file": "arte-hd/arte/criaturas/enemy_draconic_guardian.webp",
+    "w": 1280,
+    "h": 560,
+    "opaque": 84496,
+    "changed": 0,
+    "edge": 0
+  },
+  {
+    "file": "arte-hd/arte/criaturas/enemy_draconic_void_wyrm.webp",
+    "w": 1280,
+    "h": 560,
+    "opaque": 174009,
+    "changed": 0,
+    "edge": 0
+  },
+  {
+    "file": "arte-hd/arte/criaturas/enemy_draconic_wyrmling.webp",
+    "w": 1280,
+    "h": 480,
+    "opaque": 143620,
+    "changed": 0,
+    "edge": 0
+  },
+  {
+    "file": "arte-hd/arte/criaturas/enemy_dread_choir.webp",
+    "w": 1280,
+    "h": 640,
+    "opaque": 206571,
+    "changed": 0,
+    "edge": 0
+  },
+  {
+    "file": "arte-hd/arte/criaturas/enemy_dread_chorister.webp",
+    "w": 1280,
+    "h": 560,
+    "opaque": 141733,
+    "changed": 0,
+    "edge": 0
+  },
+  {
+    "file": "arte-hd/arte/criaturas/enemy_drow_arcane_adept.webp",
+    "w": 1280,
+    "h": 560,
+    "opaque": 129061,
+    "changed": 0,
+    "edge": 0
+  },
+  {
+    "file": "arte-hd/arte/criaturas/enemy_drow_shadowblade.webp",
+    "w": 1280,
+    "h": 560,
+    "opaque": 98390,
+    "changed": 0,
+    "edge": 0
+  },
+  {
+    "file": "arte-hd/arte/criaturas/enemy_drow_shadow_warden.webp",
+    "w": 1280,
+    "h": 560,
+    "opaque": 68828,
+    "changed": 0,
+    "edge": 0
+  },
+  {
+    "file": "arte-hd/arte/criaturas/enemy_duergar_frostdelver.webp",
+    "w": 1280,
+    "h": 480,
+    "opaque": 89602,
+    "changed": 0,
+    "edge": 0
+  },
+  {
+    "file": "arte-hd/arte/criaturas/enemy_duergar_shieldbreaker.webp",
+    "w": 1280,
+    "h": 480,
+    "opaque": 94197,
+    "changed": 0,
+    "edge": 0
+  },
+  {
+    "file": "arte-hd/arte/criaturas/enemy_earth_elemental_greater.webp",
+    "w": 1280,
+    "h": 480,
+    "opaque": 146703,
+    "changed": 0,
+    "edge": 0
+  },
+  {
+    "file": "arte-hd/arte/criaturas/enemy_earth_elemental_minor.webp",
+    "w": 1280,
+    "h": 480,
+    "opaque": 160450,
+    "changed": 0,
+    "edge": 0
+  },
+  {
+    "file": "arte-hd/arte/criaturas/enemy_emberroot_horror.webp",
+    "w": 1280,
+    "h": 480,
+    "opaque": 131461,
+    "changed": 0,
+    "edge": 0
+  },
+  {
+    "file": "arte-hd/arte/criaturas/enemy_ember_hound.webp",
+    "w": 1280,
+    "h": 480,
+    "opaque": 121563,
+    "changed": 0,
+    "edge": 0
+  },
+  {
+    "file": "arte-hd/arte/criaturas/enemy_ember_scorpion.webp",
+    "w": 1280,
+    "h": 480,
+    "opaque": 110708,
+    "changed": 0,
+    "edge": 0
+  },
+  {
+    "file": "arte-hd/arte/criaturas/enemy_ember_tick.webp",
+    "w": 1280,
+    "h": 480,
+    "opaque": 154524,
+    "changed": 0,
+    "edge": 0
+  },
+  {
+    "file": "arte-hd/arte/criaturas/enemy_forge_tyrant_vask.webp",
+    "w": 1280,
+    "h": 480,
+    "opaque": 130753,
+    "changed": 0,
+    "edge": 0
+  },
+  {
+    "file": "arte-hd/arte/criaturas/enemy_frostbound_revenant.webp",
+    "w": 1280,
+    "h": 480,
+    "opaque": 130497,
+    "changed": 0,
+    "edge": 0
+  },
+  {
+    "file": "arte-hd/arte/criaturas/enemy_frostshard_wisp.webp",
+    "w": 1280,
+    "h": 560,
+    "opaque": 77428,
+    "changed": 0,
+    "edge": 0
+  },
+  {
+    "file": "arte-hd/arte/criaturas/enemy_frost_gnawer.webp",
+    "w": 1280,
+    "h": 480,
+    "opaque": 122577,
+    "changed": 0,
+    "edge": 0
+  },
+  {
+    "file": "arte-hd/arte/criaturas/enemy_frost_wailer.webp",
+    "w": 1280,
+    "h": 560,
+    "opaque": 101133,
+    "changed": 0,
+    "edge": 0
+  },
+  {
+    "file": "arte-hd/arte/criaturas/enemy_frost_wisp.webp",
+    "w": 1280,
+    "h": 560,
+    "opaque": 78876,
+    "changed": 0,
+    "edge": 0
+  },
+  {
+    "file": "arte-hd/arte/criaturas/enemy_fungal_patriarch.webp",
+    "w": 1280,
+    "h": 480,
+    "opaque": 131783,
+    "changed": 0,
+    "edge": 0
+  },
+  {
+    "file": "arte-hd/arte/criaturas/enemy_fungal_spreader.webp",
+    "w": 1280,
+    "h": 560,
+    "opaque": 110186,
+    "changed": 0,
+    "edge": 0
+  },
+  {
+    "file": "arte-hd/arte/criaturas/enemy_fungal_tyrant_sprout.webp",
+    "w": 1280,
+    "h": 480,
+    "opaque": 112229,
+    "changed": 0,
+    "edge": 0
+  },
+  {
+    "file": "arte-hd/arte/criaturas/enemy_furnace_warden.webp",
+    "w": 1280,
+    "h": 480,
+    "opaque": 108813,
+    "changed": 0,
+    "edge": 0
+  },
+  {
+    "file": "arte-hd/arte/criaturas/enemy_glacier_maw.webp",
+    "w": 1280,
+    "h": 480,
+    "opaque": 163639,
+    "changed": 0,
+    "edge": 0
+  },
+  {
+    "file": "arte-hd/arte/criaturas/enemy_glacier_tick.webp",
+    "w": 1280,
+    "h": 480,
+    "opaque": 145226,
+    "changed": 0,
+    "edge": 0
+  },
+  {
+    "file": "arte-hd/arte/criaturas/enemy_glassbone.webp",
+    "w": 1280,
+    "h": 480,
+    "opaque": 53813,
+    "changed": 0,
+    "edge": 0
+  },
+  {
+    "file": "arte-hd/arte/criaturas/enemy_glimmer_centipede.webp",
+    "w": 1280,
+    "h": 480,
+    "opaque": 91317,
+    "changed": 0,
+    "edge": 0
+  },
+  {
+    "file": "arte-hd/arte/criaturas/enemy_gloomspine_lurker.webp",
+    "w": 1280,
+    "h": 480,
+    "opaque": 111135,
+    "changed": 0,
+    "edge": 0
+  },
+  {
+    "file": "arte-hd/arte/criaturas/enemy_gloom_moth.webp",
+    "w": 1280,
+    "h": 480,
+    "opaque": 141465,
+    "changed": 0,
+    "edge": 0
+  },
+  {
+    "file": "arte-hd/arte/criaturas/enemy_gnome_gem_madcap.webp",
+    "w": 1280,
+    "h": 560,
+    "opaque": 102150,
+    "changed": 0,
+    "edge": 0
+  },
+  {
+    "file": "arte-hd/arte/criaturas/enemy_gnome_tinkerer.webp",
+    "w": 1280,
+    "h": 560,
+    "opaque": 149104,
+    "changed": 0,
+    "edge": 0
+  },
+  {
+    "file": "arte-hd/arte/criaturas/enemy_gnome_wargolem.webp",
+    "w": 1280,
+    "h": 560,
+    "opaque": 148512,
+    "changed": 0,
+    "edge": 0
+  },
+  {
+    "file": "arte-hd/arte/criaturas/enemy_gnomorin_rune_tinker.webp",
+    "w": 1280,
+    "h": 560,
+    "opaque": 109300,
+    "changed": 0,
+    "edge": 0
+  },
+  {
+    "file": "arte-hd/arte/criaturas/enemy_goblin_grashnaar_scavenger.webp",
+    "w": 1280,
+    "h": 480,
+    "opaque": 91451,
+    "changed": 0,
+    "edge": 0
+  },
+  {
+    "file": "arte-hd/arte/criaturas/enemy_goblin_scrounger.webp",
+    "w": 1280,
+    "h": 480,
+    "opaque": 139749,
+    "changed": 0,
+    "edge": 0
+  },
+  {
+    "file": "arte-hd/arte/criaturas/enemy_goblin_shaman.webp",
+    "w": 1280,
+    "h": 560,
+    "opaque": 143062,
+    "changed": 0,
+    "edge": 0
+  },
+  {
+    "file": "arte-hd/arte/criaturas/enemy_goblin_shredder.webp",
+    "w": 1280,
+    "h": 480,
+    "opaque": 119302,
+    "changed": 0,
+    "edge": 0
+  },
+  {
+    "file": "arte-hd/arte/criaturas/enemy_goblin_urudakh_trapper.webp",
+    "w": 1280,
+    "h": 480,
+    "opaque": 85268,
+    "changed": 0,
+    "edge": 0
+  },
+  {
+    "file": "arte-hd/arte/criaturas/enemy_goblin_warchief.webp",
+    "w": 1280,
+    "h": 480,
+    "opaque": 96574,
+    "changed": 0,
+    "edge": 0
+  },
+  {
+    "file": "arte-hd/arte/criaturas/enemy_gravedelver_artificer_lord.webp",
+    "w": 1280,
+    "h": 560,
+    "opaque": 131714,
+    "changed": 0,
+    "edge": 0
+  },
+  {
+    "file": "arte-hd/arte/criaturas/enemy_gravedelver_crossbowman.webp",
+    "w": 1280,
+    "h": 560,
+    "opaque": 160090,
+    "changed": 0,
+    "edge": 0
+  },
+  {
+    "file": "arte-hd/arte/criaturas/enemy_gravedelver_runepriest.webp",
+    "w": 1280,
+    "h": 560,
+    "opaque": 139931,
+    "changed": 0,
+    "edge": 0
+  },
+  {
+    "file": "arte-hd/arte/criaturas/enemy_gravedelver_warder.webp",
+    "w": 1280,
+    "h": 480,
+    "opaque": 65610,
+    "changed": 0,
+    "edge": 0
+  },
+  {
+    "file": "arte-hd/arte/criaturas/enemy_gravelborn_twins.webp",
+    "w": 1280,
+    "h": 560,
+    "opaque": 140625,
+    "changed": 0,
+    "edge": 0
+  },
+  {
+    "file": "arte-hd/arte/criaturas/enemy_grimfang_packleader.webp",
+    "w": 1280,
+    "h": 560,
+    "opaque": 104873,
+    "changed": 0,
+    "edge": 0
+  },
+  {
+    "file": "arte-hd/arte/criaturas/enemy_heralds_hand.webp",
+    "w": 1280,
+    "h": 480,
+    "opaque": 89114,
+    "changed": 0,
+    "edge": 0
+  },
+  {
+    "file": "arte-hd/arte/criaturas/enemy_hoardmaw.webp",
+    "w": 1280,
+    "h": 480,
+    "opaque": 186005,
+    "changed": 0,
+    "edge": 0
+  },
+  {
+    "file": "arte-hd/arte/criaturas/enemy_hollow_stagling.webp",
+    "w": 1280,
+    "h": 480,
+    "opaque": 62755,
+    "changed": 0,
+    "edge": 0
+  },
+  {
+    "file": "arte-hd/arte/criaturas/enemy_icebound_sentinel.webp",
+    "w": 1280,
+    "h": 480,
+    "opaque": 81342,
+    "changed": 0,
+    "edge": 0
+  },
+  {
+    "file": "arte-hd/arte/criaturas/enemy_kobold_scout.webp",
+    "w": 1280,
+    "h": 560,
+    "opaque": 85392,
+    "changed": 0,
+    "edge": 0
+  },
+  {
+    "file": "arte-hd/arte/criaturas/enemy_kobold_sentry.webp",
+    "w": 1280,
+    "h": 560,
+    "opaque": 130443,
+    "changed": 0,
+    "edge": 0
+  },
+  {
+    "file": "arte-hd/arte/criaturas/enemy_kobold_trapmaster.webp",
+    "w": 1280,
+    "h": 560,
+    "opaque": 140832,
+    "changed": 0,
+    "edge": 0
+  },
+  {
+    "file": "arte-hd/arte/criaturas/enemy_lake_lurker.webp",
+    "w": 1280,
+    "h": 480,
+    "opaque": 127829,
+    "changed": 0,
+    "edge": 0
+  },
+  {
+    "file": "arte-hd/arte/criaturas/enemy_lava_bulwark.webp",
+    "w": 1280,
+    "h": 480,
+    "opaque": 83395,
+    "changed": 0,
+    "edge": 0
+  },
+  {
+    "file": "arte-hd/arte/criaturas/enemy_magma_slug.webp",
+    "w": 1280,
+    "h": 480,
+    "opaque": 174947,
+    "changed": 0,
+    "edge": 0
+  },
+  {
+    "file": "arte-hd/arte/criaturas/enemy_meteor_ooze_king.webp",
+    "w": 1280,
+    "h": 480,
+    "opaque": 177524,
+    "changed": 0,
+    "edge": 0
+  },
+  {
+    "file": "arte-hd/arte/criaturas/enemy_mindbound_thrall.webp",
+    "w": 1280,
+    "h": 480,
+    "opaque": 85718,
+    "changed": 0,
+    "edge": 0
+  },
+  {
+    "file": "arte-hd/arte/criaturas/enemy_mirrorfin_shoal.webp",
+    "w": 1280,
+    "h": 480,
+    "opaque": 35766,
+    "changed": 0,
+    "edge": 0
+  },
+  {
+    "file": "arte-hd/arte/criaturas/enemy_mirror_adept.webp",
+    "w": 1280,
+    "h": 640,
+    "opaque": 119449,
+    "changed": 0,
+    "edge": 0
+  },
+  {
+    "file": "arte-hd/arte/criaturas/enemy_mirror_golem.webp",
+    "w": 1280,
+    "h": 480,
+    "opaque": 128067,
+    "changed": 0,
+    "edge": 0
+  },
+  {
+    "file": "arte-hd/arte/criaturas/enemy_mossling.webp",
+    "w": 1280,
+    "h": 480,
+    "opaque": 84989,
+    "changed": 0,
+    "edge": 0
+  },
+  {
+    "file": "arte-hd/arte/criaturas/enemy_mushroom_puffball.webp",
+    "w": 1280,
+    "h": 480,
+    "opaque": 153063,
+    "changed": 0,
+    "edge": 0
+  },
+  {
+    "file": "arte-hd/arte/criaturas/enemy_mycelial_warden.webp",
+    "w": 1280,
+    "h": 480,
+    "opaque": 120802,
+    "changed": 0,
+    "edge": 0
+  },
+  {
+    "file": "arte-hd/arte/criaturas/enemy_mycobulwark.webp",
+    "w": 1280,
+    "h": 480,
+    "opaque": 79873,
+    "changed": 0,
+    "edge": 0
+  },
+  {
+    "file": "arte-hd/arte/criaturas/enemy_night_haunt.webp",
+    "w": 1280,
+    "h": 480,
+    "opaque": 71201,
+    "changed": 0,
+    "edge": 0
+  },
+  {
+    "file": "arte-hd/arte/criaturas/enemy_ninrorin_echo_shade.webp",
+    "w": 1280,
+    "h": 560,
+    "opaque": 109650,
+    "changed": 0,
+    "edge": 0
+  },
+  {
+    "file": "arte-hd/arte/criaturas/enemy_ninrorin_echo_warrior.webp",
+    "w": 1280,
+    "h": 480,
+    "opaque": 95127,
+    "changed": 0,
+    "edge": 0
+  },
+  {
+    "file": "arte-hd/arte/criaturas/enemy_ninrorin_phantom.webp",
+    "w": 1280,
+    "h": 480,
+    "opaque": 96693,
+    "changed": 0,
+    "edge": 0
+  },
+  {
+    "file": "arte-hd/arte/criaturas/enemy_ninrorin_phasewalker.webp",
+    "w": 1280,
+    "h": 640,
+    "opaque": 136270,
+    "changed": 0,
+    "edge": 0
+  },
+  {
+    "file": "arte-hd/arte/criaturas/enemy_ninrorin_void_acolyte.webp",
+    "w": 1280,
+    "h": 640,
+    "opaque": 153647,
+    "changed": 0,
+    "edge": 0
+  },
+  {
+    "file": "arte-hd/arte/criaturas/enemy_ninrorin_void_knight.webp",
+    "w": 1280,
+    "h": 480,
+    "opaque": 81927,
+    "changed": 0,
+    "edge": 0
+  },
+  {
+    "file": "arte-hd/arte/criaturas/enemy_ninrorin_void_sentinel.webp",
+    "w": 1280,
+    "h": 480,
+    "opaque": 77823,
+    "changed": 0,
+    "edge": 0
+  },
+  {
+    "file": "arte-hd/arte/criaturas/enemy_nyx_moth.webp",
+    "w": 1280,
+    "h": 480,
+    "opaque": 131654,
+    "changed": 0,
+    "edge": 0
+  },
+  {
+    "file": "arte-hd/arte/criaturas/enemy_nyx_shade_elemental.webp",
+    "w": 1280,
+    "h": 480,
+    "opaque": 91836,
+    "changed": 0,
+    "edge": 0
+  },
+  {
+    "file": "arte-hd/arte/criaturas/enemy_oathless_shade.webp",
+    "w": 1280,
+    "h": 480,
+    "opaque": 93647,
+    "changed": 0,
+    "edge": 0
+  },
+  {
+    "file": "arte-hd/arte/criaturas/enemy_orc_berserker.webp",
+    "w": 1280,
+    "h": 480,
+    "opaque": 127799,
+    "changed": 0,
+    "edge": 0
+  },
+  {
+    "file": "arte-hd/arte/criaturas/enemy_orc_drummer.webp",
+    "w": 1280,
+    "h": 480,
+    "opaque": 131895,
+    "changed": 0,
+    "edge": 0
+  },
+  {
+    "file": "arte-hd/arte/criaturas/enemy_orc_grunt.webp",
+    "w": 1280,
+    "h": 480,
+    "opaque": 111681,
+    "changed": 0,
+    "edge": 0
+  },
+  {
+    "file": "arte-hd/arte/criaturas/enemy_orc_kaand_ashcaller.webp",
+    "w": 1280,
+    "h": 480,
+    "opaque": 85224,
+    "changed": 0,
+    "edge": 0
+  },
+  {
+    "file": "arte-hd/arte/criaturas/enemy_orc_kaand_berserker.webp",
+    "w": 1280,
+    "h": 480,
+    "opaque": 81922,
+    "changed": 0,
+    "edge": 0
+  },
+  {
+    "file": "arte-hd/arte/criaturas/enemy_orc_nyx_stalker.webp",
+    "w": 1280,
+    "h": 480,
+    "opaque": 96455,
+    "changed": 0,
+    "edge": 0
+  },
+  {
+    "file": "arte-hd/arte/criaturas/enemy_orc_warlord.webp",
+    "w": 1280,
+    "h": 480,
+    "opaque": 116879,
+    "changed": 0,
+    "edge": 0
+  },
+  {
+    "file": "arte-hd/arte/criaturas/enemy_packlord_ruvash.webp",
+    "w": 1280,
+    "h": 480,
+    "opaque": 148580,
+    "changed": 0,
+    "edge": 0
+  },
+  {
+    "file": "arte-hd/arte/criaturas/enemy_pale_grub.webp",
+    "w": 1280,
+    "h": 480,
+    "opaque": 186697,
+    "changed": 0,
+    "edge": 0
+  },
+  {
+    "file": "arte-hd/arte/criaturas/enemy_puzzle_golem.webp",
+    "w": 1280,
+    "h": 480,
+    "opaque": 109955,
+    "changed": 0,
+    "edge": 0
+  },
+  {
+    "file": "arte-hd/arte/criaturas/enemy_reality_render.webp",
+    "w": 1280,
+    "h": 480,
+    "opaque": 111575,
+    "changed": 0,
+    "edge": 0
+  },
+  {
+    "file": "arte-hd/arte/criaturas/enemy_rimelock_colossus.webp",
+    "w": 1280,
+    "h": 480,
+    "opaque": 130477,
+    "changed": 0,
+    "edge": 0
+  },
+  {
+    "file": "arte-hd/arte/criaturas/enemy_rime_stalker.webp",
+    "w": 1280,
+    "h": 480,
+    "opaque": 146653,
+    "changed": 0,
+    "edge": 0
+  },
+  {
+    "file": "arte-hd/arte/criaturas/enemy_roost_cave_bat.webp",
+    "w": 1280,
+    "h": 480,
+    "opaque": 86126,
+    "changed": 0,
+    "edge": 0
+  },
+  {
+    "file": "arte-hd/arte/criaturas/enemy_rootsnare.webp",
+    "w": 1280,
+    "h": 480,
+    "opaque": 106226,
+    "changed": 0,
+    "edge": 0
+  },
+  {
+    "file": "arte-hd/arte/criaturas/enemy_rotcap_cluster.webp",
+    "w": 1280,
+    "h": 480,
+    "opaque": 145936,
+    "changed": 0,
+    "edge": 0
+  },
+  {
+    "file": "arte-hd/arte/criaturas/enemy_rot_beetle.webp",
+    "w": 1280,
+    "h": 480,
+    "opaque": 164060,
+    "changed": 0,
+    "edge": 0
+  },
+  {
+    "file": "arte-hd/arte/criaturas/enemy_ruin_warden.webp",
+    "w": 1280,
+    "h": 480,
+    "opaque": 139040,
+    "changed": 0,
+    "edge": 0
+  },
+  {
+    "file": "arte-hd/arte/criaturas/enemy_rune_sentry_mk2.webp",
+    "w": 1280,
+    "h": 480,
+    "opaque": 96875,
+    "changed": 0,
+    "edge": 0
+  },
+  {
+    "file": "arte-hd/arte/criaturas/enemy_rune_shard.webp",
+    "w": 1280,
+    "h": 480,
+    "opaque": 105826,
+    "changed": 0,
+    "edge": 0
+  },
+  {
+    "file": "arte-hd/arte/criaturas/enemy_runic_warbeast.webp",
+    "w": 1280,
+    "h": 480,
+    "opaque": 145781,
+    "changed": 0,
+    "edge": 0
+  },
+  {
+    "file": "arte-hd/arte/criaturas/enemy_scorched_cultist.webp",
+    "w": 1280,
+    "h": 560,
+    "opaque": 102727,
+    "changed": 0,
+    "edge": 0
+  },
+  {
+    "file": "arte-hd/arte/criaturas/enemy_scrounger_king.webp",
+    "w": 1280,
+    "h": 480,
+    "opaque": 130575,
+    "changed": 0,
+    "edge": 0
+  },
+  {
+    "file": "arte-hd/arte/criaturas/enemy_sealed_knight.webp",
+    "w": 1280,
+    "h": 480,
+    "opaque": 74410,
+    "changed": 0,
+    "edge": 0
+  },
+  {
+    "file": "arte-hd/arte/criaturas/enemy_sealed_observer.webp",
+    "w": 1280,
+    "h": 480,
+    "opaque": 42523,
+    "changed": 0,
+    "edge": 0
+  },
+  {
+    "file": "arte-hd/arte/criaturas/enemy_shadow_sentinel.webp",
+    "w": 1280,
+    "h": 480,
+    "opaque": 52464,
+    "changed": 0,
+    "edge": 0
+  },
+  {
+    "file": "arte-hd/arte/criaturas/enemy_silence_warden.webp",
+    "w": 1280,
+    "h": 480,
+    "opaque": 99797,
+    "changed": 0,
+    "edge": 0
+  },
+  {
+    "file": "arte-hd/arte/criaturas/enemy_spore_amalgam.webp",
+    "w": 1280,
+    "h": 480,
+    "opaque": 147130,
+    "changed": 0,
+    "edge": 0
+  },
+  {
+    "file": "arte-hd/arte/criaturas/enemy_spore_crawler.webp",
+    "w": 1280,
+    "h": 480,
+    "opaque": 128200,
+    "changed": 0,
+    "edge": 0
+  },
+  {
+    "file": "arte-hd/arte/criaturas/enemy_spore_imp.webp",
+    "w": 1280,
+    "h": 480,
+    "opaque": 97303,
+    "changed": 0,
+    "edge": 0
+  },
+  {
+    "file": "arte-hd/arte/criaturas/enemy_starfall_remnant.webp",
+    "w": 1280,
+    "h": 560,
+    "opaque": 142346,
+    "changed": 0,
+    "edge": 0
+  },
+  {
+    "file": "arte-hd/arte/criaturas/enemy_steam_golem_proto.webp",
+    "w": 1280,
+    "h": 480,
+    "opaque": 118395,
+    "changed": 0,
+    "edge": 0
+  },
+  {
+    "file": "arte-hd/arte/criaturas/enemy_stone_burrower.webp",
+    "w": 1280,
+    "h": 480,
+    "opaque": 146913,
+    "changed": 0,
+    "edge": 0
+  },
+  {
+    "file": "arte-hd/arte/criaturas/enemy_stone_rat.webp",
+    "w": 1280,
+    "h": 480,
+    "opaque": 129882,
+    "changed": 0,
+    "edge": 0
+  },
+  {
+    "file": "arte-hd/arte/criaturas/enemy_sulfur_wyrmling.webp",
+    "w": 1280,
+    "h": 560,
+    "opaque": 171666,
+    "changed": 0,
+    "edge": 0
+  },
+  {
+    "file": "arte-hd/arte/criaturas/enemy_thorn_archer.webp",
+    "w": 1280,
+    "h": 480,
+    "opaque": 80771,
+    "changed": 0,
+    "edge": 0
+  },
+  {
+    "file": "arte-hd/arte/criaturas/enemy_undead_lich_acolyte.webp",
+    "w": 1280,
+    "h": 560,
+    "opaque": 101161,
+    "changed": 0,
+    "edge": 0
+  },
+  {
+    "file": "arte-hd/arte/criaturas/enemy_undead_shambler.webp",
+    "w": 1280,
+    "h": 480,
+    "opaque": 92267,
+    "changed": 0,
+    "edge": 0
+  },
+  {
+    "file": "arte-hd/arte/criaturas/enemy_veilkin_blademaster.webp",
+    "w": 1280,
+    "h": 640,
+    "opaque": 115814,
+    "changed": 0,
+    "edge": 0
+  },
+  {
+    "file": "arte-hd/arte/criaturas/enemy_veilkin_iceblade.webp",
+    "w": 1280,
+    "h": 480,
+    "opaque": 74439,
+    "changed": 0,
+    "edge": 0
+  },
+  {
+    "file": "arte-hd/arte/criaturas/enemy_veilkin_pyrecaller.webp",
+    "w": 1280,
+    "h": 560,
+    "opaque": 105248,
+    "changed": 0,
+    "edge": 0
+  },
+  {
+    "file": "arte-hd/arte/criaturas/enemy_veilkin_pyromancer.webp",
+    "w": 1280,
+    "h": 560,
+    "opaque": 118677,
+    "changed": 0,
+    "edge": 0
+  },
+  {
+    "file": "arte-hd/arte/criaturas/enemy_veilkin_skirmisher.webp",
+    "w": 1280,
+    "h": 480,
+    "opaque": 74797,
+    "changed": 0,
+    "edge": 0
+  },
+  {
+    "file": "arte-hd/arte/criaturas/enemy_veilkin_voidassassin.webp",
+    "w": 1280,
+    "h": 480,
+    "opaque": 102640,
+    "changed": 0,
+    "edge": 0
+  },
+  {
+    "file": "arte-hd/arte/criaturas/enemy_veilkin_voidknight.webp",
+    "w": 1280,
+    "h": 480,
+    "opaque": 110902,
+    "changed": 0,
+    "edge": 0
+  },
+  {
+    "file": "arte-hd/arte/criaturas/enemy_veilkin_witch.webp",
+    "w": 1280,
+    "h": 560,
+    "opaque": 63795,
+    "changed": 0,
+    "edge": 0
+  },
+  {
+    "file": "arte-hd/arte/criaturas/enemy_verdant_mite.webp",
+    "w": 1280,
+    "h": 480,
+    "opaque": 173174,
+    "changed": 0,
+    "edge": 0
+  },
+  {
+    "file": "arte-hd/arte/criaturas/enemy_void_brood_larva.webp",
+    "w": 1280,
+    "h": 480,
+    "opaque": 171738,
+    "changed": 0,
+    "edge": 0
+  },
+  {
+    "file": "arte-hd/arte/criaturas/enemy_void_herald.webp",
+    "w": 1280,
+    "h": 640,
+    "opaque": 88306,
+    "changed": 0,
+    "edge": 0
+  },
+  {
+    "file": "arte-hd/arte/criaturas/enemy_void_husk.webp",
+    "w": 1280,
+    "h": 480,
+    "opaque": 79711,
+    "changed": 0,
+    "edge": 0
+  },
+  {
+    "file": "arte-hd/arte/criaturas/enemy_void_spitter.webp",
+    "w": 1280,
+    "h": 640,
+    "opaque": 122437,
+    "changed": 0,
+    "edge": 0
+  },
+  {
+    "file": "arte-hd/arte/criaturas/enemy_void_tendril_watcher.webp",
+    "w": 1280,
+    "h": 480,
+    "opaque": 128316,
+    "changed": 0,
+    "edge": 0
+  },
+  {
+    "file": "arte-hd/arte/criaturas/enemy_void_tick.webp",
+    "w": 1280,
+    "h": 480,
+    "opaque": 89913,
+    "changed": 0,
+    "edge": 0
+  },
+  {
+    "file": "arte-hd/arte/criaturas/enemy_whisper_of_veyraath.webp",
+    "w": 1280,
+    "h": 560,
+    "opaque": 96229,
+    "changed": 0,
+    "edge": 0
+  },
+  {
+    "file": "retratos/feicoes/anciao_velorin_disdain.webp",
+    "w": 321,
+    "h": 490,
+    "opaque": 116594,
+    "changed": 2140,
+    "edge": 146
+  },
+  {
+    "file": "retratos/feicoes/anciao_velorin_happiness.webp",
+    "w": 336,
+    "h": 501,
+    "opaque": 125326,
+    "changed": 2229,
+    "edge": 278
+  },
+  {
+    "file": "retratos/feicoes/anciao_velorin_hatred.webp",
+    "w": 325,
+    "h": 480,
+    "opaque": 120750,
+    "changed": 1892,
+    "edge": 268
+  },
+  {
+    "file": "retratos/feicoes/anciao_velorin_love.webp",
+    "w": 320,
+    "h": 480,
+    "opaque": 119013,
+    "changed": 1928,
+    "edge": 223
+  },
+  {
+    "file": "retratos/feicoes/anciao_velorin_neutral.webp",
+    "w": 333,
+    "h": 510,
+    "opaque": 125964,
+    "changed": 2294,
+    "edge": 205
+  },
+  {
+    "file": "retratos/feicoes/brumdar_ferro_quieto_disdain.webp",
+    "w": 317,
+    "h": 449,
+    "opaque": 102695,
+    "changed": 1551,
+    "edge": 139
+  },
+  {
+    "file": "retratos/feicoes/brumdar_ferro_quieto_happiness.webp",
+    "w": 354,
+    "h": 458,
+    "opaque": 118910,
+    "changed": 1333,
+    "edge": 48
+  },
+  {
+    "file": "retratos/feicoes/brumdar_ferro_quieto_hatred.webp",
+    "w": 350,
+    "h": 405,
+    "opaque": 114257,
+    "changed": 1243,
+    "edge": 121
+  },
+  {
+    "file": "retratos/feicoes/brumdar_ferro_quieto_love.webp",
+    "w": 353,
+    "h": 418,
+    "opaque": 107449,
+    "changed": 1717,
+    "edge": 136
+  },
+  {
+    "file": "retratos/feicoes/brumdar_ferro_quieto_neutral.webp",
+    "w": 352,
+    "h": 452,
+    "opaque": 116633,
+    "changed": 1430,
+    "edge": 67
+  },
+  {
+    "file": "retratos/feicoes/dagna_rocha_morna_disdain.webp",
+    "w": 304,
+    "h": 429,
+    "opaque": 102264,
+    "changed": 1423,
+    "edge": 157
+  },
+  {
+    "file": "retratos/feicoes/dagna_rocha_morna_happiness.webp",
+    "w": 345,
+    "h": 440,
+    "opaque": 118262,
+    "changed": 1503,
+    "edge": 92
+  },
+  {
+    "file": "retratos/feicoes/dagna_rocha_morna_hatred.webp",
+    "w": 344,
+    "h": 385,
+    "opaque": 105661,
+    "changed": 1716,
+    "edge": 68
+  },
+  {
+    "file": "retratos/feicoes/dagna_rocha_morna_love.webp",
+    "w": 291,
+    "h": 406,
+    "opaque": 92506,
+    "changed": 1456,
+    "edge": 130
+  },
+  {
+    "file": "retratos/feicoes/dagna_rocha_morna_neutral.webp",
+    "w": 344,
+    "h": 428,
+    "opaque": 109459,
+    "changed": 1658,
+    "edge": 129
+  },
+  {
+    "file": "retratos/feicoes/eiran_valeclaro_disdain.webp",
+    "w": 238,
+    "h": 466,
+    "opaque": 91007,
+    "changed": 1612,
+    "edge": 232
+  },
+  {
+    "file": "retratos/feicoes/eiran_valeclaro_happiness.webp",
+    "w": 340,
+    "h": 468,
+    "opaque": 106921,
+    "changed": 1963,
+    "edge": 156
+  },
+  {
+    "file": "retratos/feicoes/eiran_valeclaro_hatred.webp",
+    "w": 309,
+    "h": 433,
+    "opaque": 106557,
+    "changed": 1683,
+    "edge": 263
+  },
+  {
+    "file": "retratos/feicoes/eiran_valeclaro_love.webp",
+    "w": 279,
+    "h": 454,
+    "opaque": 93375,
+    "changed": 1841,
+    "edge": 174
+  },
+  {
+    "file": "retratos/feicoes/eiran_valeclaro_neutral.webp",
+    "w": 291,
+    "h": 468,
+    "opaque": 101779,
+    "changed": 1776,
+    "edge": 171
+  },
+  {
+    "file": "retratos/feicoes/gruta_panela_funda_disdain.webp",
+    "w": 351,
+    "h": 373,
+    "opaque": 91926,
+    "changed": 1928,
+    "edge": 250
+  },
+  {
+    "file": "retratos/feicoes/gruta_panela_funda_happiness.webp",
+    "w": 345,
+    "h": 385,
+    "opaque": 97639,
+    "changed": 1334,
+    "edge": 39
+  },
+  {
+    "file": "retratos/feicoes/gruta_panela_funda_hatred.webp",
+    "w": 317,
+    "h": 346,
+    "opaque": 87732,
+    "changed": 1082,
+    "edge": 24
+  },
+  {
+    "file": "retratos/feicoes/gruta_panela_funda_love.webp",
+    "w": 352,
+    "h": 374,
+    "opaque": 91283,
+    "changed": 1738,
+    "edge": 42
+  },
+  {
+    "file": "retratos/feicoes/gruta_panela_funda_neutral.webp",
+    "w": 325,
+    "h": 380,
+    "opaque": 88533,
+    "changed": 1344,
+    "edge": 153
+  },
+  {
+    "file": "retratos/feicoes/gurd_carvalho_torto_disdain.webp",
+    "w": 351,
+    "h": 358,
+    "opaque": 79330,
+    "changed": 1538,
+    "edge": 245
+  },
+  {
+    "file": "retratos/feicoes/gurd_carvalho_torto_happiness.webp",
+    "w": 351,
+    "h": 355,
+    "opaque": 84678,
+    "changed": 1537,
+    "edge": 279
+  },
+  {
+    "file": "retratos/feicoes/gurd_carvalho_torto_hatred.webp",
+    "w": 329,
+    "h": 324,
+    "opaque": 82771,
+    "changed": 1132,
+    "edge": 289
+  },
+  {
+    "file": "retratos/feicoes/gurd_carvalho_torto_love.webp",
+    "w": 332,
+    "h": 344,
+    "opaque": 77772,
+    "changed": 1509,
+    "edge": 306
+  },
+  {
+    "file": "retratos/feicoes/gurd_carvalho_torto_neutral.webp",
+    "w": 351,
+    "h": 349,
+    "opaque": 79470,
+    "changed": 1469,
+    "edge": 304
+  },
+  {
+    "file": "retratos/feicoes/hess_couro_fundo_disdain.webp",
+    "w": 309,
+    "h": 391,
+    "opaque": 90744,
+    "changed": 1250,
+    "edge": 138
+  },
+  {
+    "file": "retratos/feicoes/hess_couro_fundo_happiness.webp",
+    "w": 354,
+    "h": 396,
+    "opaque": 97592,
+    "changed": 1575,
+    "edge": 154
+  },
+  {
+    "file": "retratos/feicoes/hess_couro_fundo_hatred.webp",
+    "w": 308,
+    "h": 394,
+    "opaque": 93125,
+    "changed": 1240,
+    "edge": 195
+  },
+  {
+    "file": "retratos/feicoes/hess_couro_fundo_love.webp",
+    "w": 327,
+    "h": 394,
+    "opaque": 93447,
+    "changed": 1485,
+    "edge": 158
+  },
+  {
+    "file": "retratos/feicoes/hess_couro_fundo_neutral.webp",
+    "w": 315,
+    "h": 388,
+    "opaque": 89817,
+    "changed": 1324,
+    "edge": 102
+  },
+  {
+    "file": "retratos/feicoes/hund_carvalho_torto_disdain.webp",
+    "w": 310,
+    "h": 347,
+    "opaque": 80147,
+    "changed": 1223,
+    "edge": 350
+  },
+  {
+    "file": "retratos/feicoes/hund_carvalho_torto_happiness.webp",
+    "w": 333,
+    "h": 344,
+    "opaque": 84599,
+    "changed": 1636,
+    "edge": 314
+  },
+  {
+    "file": "retratos/feicoes/hund_carvalho_torto_hatred.webp",
+    "w": 307,
+    "h": 345,
+    "opaque": 78604,
+    "changed": 1225,
+    "edge": 335
+  },
+  {
+    "file": "retratos/feicoes/hund_carvalho_torto_love.webp",
+    "w": 337,
+    "h": 345,
+    "opaque": 86524,
+    "changed": 1674,
+    "edge": 399
+  },
+  {
+    "file": "retratos/feicoes/hund_carvalho_torto_neutral.webp",
+    "w": 316,
+    "h": 342,
+    "opaque": 83395,
+    "changed": 1434,
+    "edge": 363
+  },
+  {
+    "file": "retratos/feicoes/liora_canta_rio_disdain.webp",
+    "w": 355,
+    "h": 520,
+    "opaque": 137052,
+    "changed": 1326,
+    "edge": 122
+  },
+  {
+    "file": "retratos/feicoes/liora_canta_rio_happiness.webp",
+    "w": 358,
+    "h": 523,
+    "opaque": 141088,
+    "changed": 1362,
+    "edge": 91
+  },
+  {
+    "file": "retratos/feicoes/liora_canta_rio_hatred.webp",
+    "w": 362,
+    "h": 522,
+    "opaque": 143983,
+    "changed": 1147,
+    "edge": 22
+  },
+  {
+    "file": "retratos/feicoes/liora_canta_rio_love.webp",
+    "w": 361,
+    "h": 523,
+    "opaque": 141561,
+    "changed": 1228,
+    "edge": 43
+  },
+  {
+    "file": "retratos/feicoes/liora_canta_rio_neutral.webp",
+    "w": 366,
+    "h": 524,
+    "opaque": 144854,
+    "changed": 1191,
+    "edge": 97
+  },
+  {
+    "file": "retratos/feicoes/maelor_cinza_disdain.webp",
+    "w": 342,
+    "h": 584,
+    "opaque": 152005,
+    "changed": 2061,
+    "edge": 37
+  },
+  {
+    "file": "retratos/feicoes/maelor_cinza_happiness.webp",
+    "w": 354,
+    "h": 589,
+    "opaque": 158803,
+    "changed": 2270,
+    "edge": 90
+  },
+  {
+    "file": "retratos/feicoes/maelor_cinza_hatred.webp",
+    "w": 352,
+    "h": 588,
+    "opaque": 156942,
+    "changed": 2283,
+    "edge": 138
+  },
+  {
+    "file": "retratos/feicoes/maelor_cinza_love.webp",
+    "w": 341,
+    "h": 590,
+    "opaque": 154570,
+    "changed": 2251,
+    "edge": 86
+  },
+  {
+    "file": "retratos/feicoes/maelor_cinza_neutral.webp",
+    "w": 355,
+    "h": 587,
+    "opaque": 160421,
+    "changed": 2387,
+    "edge": 95
+  },
+  {
+    "file": "retratos/feicoes/mara_vellum_disdain.webp",
+    "w": 257,
+    "h": 384,
+    "opaque": 68401,
+    "changed": 1344,
+    "edge": 29
+  },
+  {
+    "file": "retratos/feicoes/mara_vellum_happiness.webp",
+    "w": 263,
+    "h": 393,
+    "opaque": 71041,
+    "changed": 1317,
+    "edge": 41
+  },
+  {
+    "file": "retratos/feicoes/mara_vellum_hatred.webp",
+    "w": 278,
+    "h": 387,
+    "opaque": 74842,
+    "changed": 1304,
+    "edge": 69
+  },
+  {
+    "file": "retratos/feicoes/mara_vellum_love.webp",
+    "w": 222,
+    "h": 392,
+    "opaque": 65028,
+    "changed": 1362,
+    "edge": 29
+  },
+  {
+    "file": "retratos/feicoes/mara_vellum_neutral.webp",
+    "w": 235,
+    "h": 392,
+    "opaque": 66702,
+    "changed": 1445,
+    "edge": 48
+  },
+  {
+    "file": "retratos/feicoes/mella_forno_quente_disdain.webp",
+    "w": 285,
+    "h": 364,
+    "opaque": 73958,
+    "changed": 1079,
+    "edge": 86
+  },
+  {
+    "file": "retratos/feicoes/mella_forno_quente_happiness.webp",
+    "w": 289,
+    "h": 362,
+    "opaque": 73100,
+    "changed": 1012,
+    "edge": 74
+  },
+  {
+    "file": "retratos/feicoes/mella_forno_quente_hatred.webp",
+    "w": 313,
+    "h": 362,
+    "opaque": 80499,
+    "changed": 1101,
+    "edge": 101
+  },
+  {
+    "file": "retratos/feicoes/mella_forno_quente_love.webp",
+    "w": 230,
+    "h": 358,
+    "opaque": 64888,
+    "changed": 1063,
+    "edge": 74
+  },
+  {
+    "file": "retratos/feicoes/mella_forno_quente_neutral.webp",
+    "w": 259,
+    "h": 370,
+    "opaque": 72130,
+    "changed": 942,
+    "edge": 50
+  },
+  {
+    "file": "retratos/feicoes/mirela_dos_lacos_disdain.webp",
+    "w": 312,
+    "h": 493,
+    "opaque": 127830,
+    "changed": 1563,
+    "edge": 116
+  },
+  {
+    "file": "retratos/feicoes/mirela_dos_lacos_happiness.webp",
+    "w": 318,
+    "h": 505,
+    "opaque": 135596,
+    "changed": 1409,
+    "edge": 60
+  },
+  {
+    "file": "retratos/feicoes/mirela_dos_lacos_hatred.webp",
+    "w": 323,
+    "h": 484,
+    "opaque": 131481,
+    "changed": 1595,
+    "edge": 57
+  },
+  {
+    "file": "retratos/feicoes/mirela_dos_lacos_love.webp",
+    "w": 317,
+    "h": 492,
+    "opaque": 129778,
+    "changed": 1643,
+    "edge": 71
+  },
+  {
+    "file": "retratos/feicoes/mirela_dos_lacos_neutral.webp",
+    "w": 317,
+    "h": 505,
+    "opaque": 137559,
+    "changed": 1427,
+    "edge": 76
+  },
+  {
+    "file": "retratos/feicoes/nimble_galhobaixo_disdain.webp",
+    "w": 278,
+    "h": 464,
+    "opaque": 98145,
+    "changed": 1753,
+    "edge": 22
+  },
+  {
+    "file": "retratos/feicoes/nimble_galhobaixo_happiness.webp",
+    "w": 305,
+    "h": 475,
+    "opaque": 109950,
+    "changed": 1920,
+    "edge": 54
+  },
+  {
+    "file": "retratos/feicoes/nimble_galhobaixo_hatred.webp",
+    "w": 306,
+    "h": 438,
+    "opaque": 109986,
+    "changed": 1486,
+    "edge": 93
+  },
+  {
+    "file": "retratos/feicoes/nimble_galhobaixo_love.webp",
+    "w": 292,
+    "h": 459,
+    "opaque": 100972,
+    "changed": 1731,
+    "edge": 52
+  },
+  {
+    "file": "retratos/feicoes/nimble_galhobaixo_neutral.webp",
+    "w": 293,
+    "h": 474,
+    "opaque": 110412,
+    "changed": 1883,
+    "edge": 144
+  },
+  {
+    "file": "retratos/feicoes/orlan_pouso_curto_disdain.webp",
+    "w": 288,
+    "h": 390,
+    "opaque": 80428,
+    "changed": 1337,
+    "edge": 73
+  },
+  {
+    "file": "retratos/feicoes/orlan_pouso_curto_happiness.webp",
+    "w": 335,
+    "h": 388,
+    "opaque": 86921,
+    "changed": 1473,
+    "edge": 82
+  },
+  {
+    "file": "retratos/feicoes/orlan_pouso_curto_hatred.webp",
+    "w": 309,
+    "h": 386,
+    "opaque": 84096,
+    "changed": 1324,
+    "edge": 56
+  },
+  {
+    "file": "retratos/feicoes/orlan_pouso_curto_love.webp",
+    "w": 251,
+    "h": 379,
+    "opaque": 74500,
+    "changed": 1362,
+    "edge": 80
+  },
+  {
+    "file": "retratos/feicoes/orlan_pouso_curto_neutral.webp",
+    "w": 275,
+    "h": 386,
+    "opaque": 77215,
+    "changed": 1453,
+    "edge": 71
+  },
+  {
+    "file": "retratos/feicoes/ozzra_fumacazul_disdain.webp",
+    "w": 276,
+    "h": 367,
+    "opaque": 74968,
+    "changed": 2020,
+    "edge": 24
+  },
+  {
+    "file": "retratos/feicoes/ozzra_fumacazul_happiness.webp",
+    "w": 325,
+    "h": 365,
+    "opaque": 85361,
+    "changed": 2311,
+    "edge": 131
+  },
+  {
+    "file": "retratos/feicoes/ozzra_fumacazul_hatred.webp",
+    "w": 299,
+    "h": 363,
+    "opaque": 83826,
+    "changed": 2039,
+    "edge": 227
+  },
+  {
+    "file": "retratos/feicoes/ozzra_fumacazul_love.webp",
+    "w": 295,
+    "h": 366,
+    "opaque": 76494,
+    "changed": 1781,
+    "edge": 24
+  },
+  {
+    "file": "retratos/feicoes/ozzra_fumacazul_neutral.webp",
+    "w": 317,
+    "h": 362,
+    "opaque": 82247,
+    "changed": 2350,
+    "edge": 146
+  },
+  {
+    "file": "retratos/feicoes/pip_semente_solta_disdain.webp",
+    "w": 270,
+    "h": 408,
+    "opaque": 83245,
+    "changed": 1371,
+    "edge": 37
+  },
+  {
+    "file": "retratos/feicoes/pip_semente_solta_happiness.webp",
+    "w": 287,
+    "h": 414,
+    "opaque": 88357,
+    "changed": 1505,
+    "edge": 24
+  },
+  {
+    "file": "retratos/feicoes/pip_semente_solta_hatred.webp",
+    "w": 291,
+    "h": 392,
+    "opaque": 81413,
+    "changed": 1430,
+    "edge": 47
+  },
+  {
+    "file": "retratos/feicoes/pip_semente_solta_love.webp",
+    "w": 258,
+    "h": 413,
+    "opaque": 82450,
+    "changed": 1233,
+    "edge": 59
+  },
+  {
+    "file": "retratos/feicoes/pip_semente_solta_neutral.webp",
+    "w": 269,
+    "h": 408,
+    "opaque": 82593,
+    "changed": 1340,
+    "edge": 41
+  },
+  {
+    "file": "retratos/feicoes/renko_tres_sorrisos_disdain.webp",
+    "w": 250,
+    "h": 394,
+    "opaque": 69640,
+    "changed": 1550,
+    "edge": 141
+  },
+  {
+    "file": "retratos/feicoes/renko_tres_sorrisos_happiness.webp",
+    "w": 290,
+    "h": 382,
+    "opaque": 75910,
+    "changed": 1602,
+    "edge": 106
+  },
+  {
+    "file": "retratos/feicoes/renko_tres_sorrisos_hatred.webp",
+    "w": 282,
+    "h": 370,
+    "opaque": 77715,
+    "changed": 1655,
+    "edge": 151
+  },
+  {
+    "file": "retratos/feicoes/renko_tres_sorrisos_love.webp",
+    "w": 303,
+    "h": 371,
+    "opaque": 76762,
+    "changed": 1691,
+    "edge": 134
+  },
+  {
+    "file": "retratos/feicoes/renko_tres_sorrisos_neutral.webp",
+    "w": 253,
+    "h": 383,
+    "opaque": 72887,
+    "changed": 1546,
+    "edge": 127
+  },
+  {
+    "file": "retratos/feicoes/sael_mare_quieta_disdain.webp",
+    "w": 301,
+    "h": 375,
+    "opaque": 74403,
+    "changed": 1813,
+    "edge": 286
+  },
+  {
+    "file": "retratos/feicoes/sael_mare_quieta_happiness.webp",
+    "w": 355,
+    "h": 385,
+    "opaque": 80995,
+    "changed": 2234,
+    "edge": 217
+  },
+  {
+    "file": "retratos/feicoes/sael_mare_quieta_hatred.webp",
+    "w": 335,
+    "h": 377,
+    "opaque": 82393,
+    "changed": 1889,
+    "edge": 235
+  },
+  {
+    "file": "retratos/feicoes/sael_mare_quieta_love.webp",
+    "w": 285,
+    "h": 373,
+    "opaque": 71719,
+    "changed": 1995,
+    "edge": 213
+  },
+  {
+    "file": "retratos/feicoes/sael_mare_quieta_neutral.webp",
+    "w": 311,
+    "h": 382,
+    "opaque": 74217,
+    "changed": 2039,
+    "edge": 169
+  },
+  {
+    "file": "retratos/feicoes/savra_escama_verde_disdain.webp",
+    "w": 308,
+    "h": 360,
+    "opaque": 73705,
+    "changed": 1983,
+    "edge": 146
+  },
+  {
+    "file": "retratos/feicoes/savra_escama_verde_happiness.webp",
+    "w": 335,
+    "h": 367,
+    "opaque": 82102,
+    "changed": 2315,
+    "edge": 173
+  },
+  {
+    "file": "retratos/feicoes/savra_escama_verde_hatred.webp",
+    "w": 355,
+    "h": 354,
+    "opaque": 87230,
+    "changed": 2300,
+    "edge": 151
+  },
+  {
+    "file": "retratos/feicoes/savra_escama_verde_love.webp",
+    "w": 315,
+    "h": 360,
+    "opaque": 75740,
+    "changed": 1796,
+    "edge": 129
+  },
+  {
+    "file": "retratos/feicoes/savra_escama_verde_neutral.webp",
+    "w": 332,
+    "h": 360,
+    "opaque": 76620,
+    "changed": 1646,
+    "edge": 192
+  },
+  {
+    "file": "retratos/feicoes/ser_alaric_veyr_disdain.webp",
+    "w": 355,
+    "h": 381,
+    "opaque": 85604,
+    "changed": 1617,
+    "edge": 258
+  },
+  {
+    "file": "retratos/feicoes/ser_alaric_veyr_happiness.webp",
+    "w": 355,
+    "h": 387,
+    "opaque": 88131,
+    "changed": 1664,
+    "edge": 266
+  },
+  {
+    "file": "retratos/feicoes/ser_alaric_veyr_hatred.webp",
+    "w": 317,
+    "h": 381,
+    "opaque": 86746,
+    "changed": 1261,
+    "edge": 62
+  },
+  {
+    "file": "retratos/feicoes/ser_alaric_veyr_love.webp",
+    "w": 313,
+    "h": 370,
+    "opaque": 79142,
+    "changed": 1482,
+    "edge": 74
+  },
+  {
+    "file": "retratos/feicoes/ser_alaric_veyr_neutral.webp",
+    "w": 335,
+    "h": 385,
+    "opaque": 84770,
+    "changed": 1525,
+    "edge": 45
+  },
+  {
+    "file": "retratos/feicoes/sylveth_disdain.webp",
+    "w": 220,
+    "h": 360,
+    "opaque": 63471,
+    "changed": 1343,
+    "edge": 177
+  },
+  {
+    "file": "retratos/feicoes/sylveth_happiness.webp",
+    "w": 320,
+    "h": 360,
+    "opaque": 75688,
+    "changed": 1888,
+    "edge": 137
+  },
+  {
+    "file": "retratos/feicoes/sylveth_hatred.webp",
+    "w": 313,
+    "h": 351,
+    "opaque": 80966,
+    "changed": 1527,
+    "edge": 121
+  },
+  {
+    "file": "retratos/feicoes/sylveth_love.webp",
+    "w": 269,
+    "h": 361,
+    "opaque": 73579,
+    "changed": 1493,
+    "edge": 101
+  },
+  {
+    "file": "retratos/feicoes/sylveth_neutral.webp",
+    "w": 270,
+    "h": 360,
+    "opaque": 67476,
+    "changed": 1367,
+    "edge": 115
+  },
+  {
+    "file": "retratos/feicoes/thalindra_veu_de_lua_disdain.webp",
+    "w": 272,
+    "h": 383,
+    "opaque": 79251,
+    "changed": 932,
+    "edge": 107
+  },
+  {
+    "file": "retratos/feicoes/thalindra_veu_de_lua_happiness.webp",
+    "w": 327,
+    "h": 379,
+    "opaque": 85998,
+    "changed": 1325,
+    "edge": 158
+  },
+  {
+    "file": "retratos/feicoes/thalindra_veu_de_lua_hatred.webp",
+    "w": 309,
+    "h": 376,
+    "opaque": 87238,
+    "changed": 1159,
+    "edge": 81
+  },
+  {
+    "file": "retratos/feicoes/thalindra_veu_de_lua_love.webp",
+    "w": 288,
+    "h": 361,
+    "opaque": 78195,
+    "changed": 1151,
+    "edge": 157
+  },
+  {
+    "file": "retratos/feicoes/thalindra_veu_de_lua_neutral.webp",
+    "w": 283,
+    "h": 383,
+    "opaque": 77922,
+    "changed": 1233,
+    "edge": 40
+  },
+  {
+    "file": "retratos/feicoes/tibbet_vela_torta_disdain.webp",
+    "w": 279,
+    "h": 349,
+    "opaque": 64421,
+    "changed": 1313,
+    "edge": 80
+  },
+  {
+    "file": "retratos/feicoes/tibbet_vela_torta_happiness.webp",
+    "w": 305,
+    "h": 350,
+    "opaque": 68134,
+    "changed": 1447,
+    "edge": 52
+  },
+  {
+    "file": "retratos/feicoes/tibbet_vela_torta_hatred.webp",
+    "w": 308,
+    "h": 345,
+    "opaque": 72250,
+    "changed": 1175,
+    "edge": 49
+  },
+  {
+    "file": "retratos/feicoes/tibbet_vela_torta_love.webp",
+    "w": 266,
+    "h": 336,
+    "opaque": 63080,
+    "changed": 1322,
+    "edge": 84
+  },
+  {
+    "file": "retratos/feicoes/tibbet_vela_torta_neutral.webp",
+    "w": 281,
+    "h": 347,
+    "opaque": 64337,
+    "changed": 1444,
+    "edge": 34
+  },
+  {
+    "file": "retratos/feicoes/tovin_maos_de_selo_disdain.webp",
+    "w": 249,
+    "h": 349,
+    "opaque": 66055,
+    "changed": 1101,
+    "edge": 79
+  },
+  {
+    "file": "retratos/feicoes/tovin_maos_de_selo_happiness.webp",
+    "w": 317,
+    "h": 345,
+    "opaque": 73331,
+    "changed": 1439,
+    "edge": 152
+  },
+  {
+    "file": "retratos/feicoes/tovin_maos_de_selo_hatred.webp",
+    "w": 332,
+    "h": 345,
+    "opaque": 84515,
+    "changed": 1411,
+    "edge": 36
+  },
+  {
+    "file": "retratos/feicoes/tovin_maos_de_selo_love.webp",
+    "w": 270,
+    "h": 334,
+    "opaque": 68224,
+    "changed": 1229,
+    "edge": 94
+  },
+  {
+    "file": "retratos/feicoes/tovin_maos_de_selo_neutral.webp",
+    "w": 285,
+    "h": 351,
+    "opaque": 71793,
+    "changed": 1331,
+    "edge": 91
+  },
+  {
+    "file": "retratos/feicoes/yael_noite_mansa_disdain.webp",
+    "w": 266,
+    "h": 364,
+    "opaque": 68337,
+    "changed": 1307,
+    "edge": 182
+  },
+  {
+    "file": "retratos/feicoes/yael_noite_mansa_happiness.webp",
+    "w": 319,
+    "h": 364,
+    "opaque": 80438,
+    "changed": 1363,
+    "edge": 242
+  },
+  {
+    "file": "retratos/feicoes/yael_noite_mansa_hatred.webp",
+    "w": 355,
+    "h": 352,
+    "opaque": 90430,
+    "changed": 1708,
+    "edge": 195
+  },
+  {
+    "file": "retratos/feicoes/yael_noite_mansa_love.webp",
+    "w": 260,
+    "h": 362,
+    "opaque": 69917,
+    "changed": 1280,
+    "edge": 178
+  },
+  {
+    "file": "retratos/feicoes/yael_noite_mansa_neutral.webp",
+    "w": 279,
+    "h": 363,
+    "opaque": 70334,
+    "changed": 1228,
+    "edge": 225
+  },
+  {
+    "file": "retratos/feicoes/zrix_das_estradas_disdain.webp",
+    "w": 300,
+    "h": 434,
+    "opaque": 108512,
+    "changed": 1304,
+    "edge": 373
+  },
+  {
+    "file": "retratos/feicoes/zrix_das_estradas_happiness.webp",
+    "w": 355,
+    "h": 439,
+    "opaque": 120515,
+    "changed": 1107,
+    "edge": 205
+  },
+  {
+    "file": "retratos/feicoes/zrix_das_estradas_hatred.webp",
+    "w": 337,
+    "h": 414,
+    "opaque": 111542,
+    "changed": 1096,
+    "edge": 295
+  },
+  {
+    "file": "retratos/feicoes/zrix_das_estradas_love.webp",
+    "w": 333,
+    "h": 418,
+    "opaque": 108084,
+    "changed": 1278,
+    "edge": 219
+  },
+  {
+    "file": "retratos/feicoes/zrix_das_estradas_neutral.webp",
+    "w": 340,
+    "h": 435,
+    "opaque": 112760,
+    "changed": 1191,
+    "edge": 257
+  },
+  {
+    "file": "retratos/anciao_velorin_neutral.webp",
+    "w": 144,
+    "h": 220,
+    "opaque": 24073,
+    "changed": 902,
+    "edge": 59
+  },
+  {
+    "file": "retratos/brumdar_ferro_quieto_neutral.webp",
+    "w": 170,
+    "h": 218,
+    "opaque": 27638,
+    "changed": 571,
+    "edge": 46
+  },
+  {
+    "file": "retratos/dagna_rocha_morna_neutral.webp",
+    "w": 170,
+    "h": 212,
+    "opaque": 27289,
+    "changed": 811,
+    "edge": 31
+  },
+  {
+    "file": "retratos/eiran_valeclaro_neutral.webp",
+    "w": 137,
+    "h": 220,
+    "opaque": 22974,
+    "changed": 770,
+    "edge": 79
+  },
+  {
+    "file": "retratos/gruta_panela_funda_neutral.webp",
+    "w": 170,
+    "h": 199,
+    "opaque": 24675,
+    "changed": 626,
+    "edge": 67
+  },
+  {
+    "file": "retratos/gurd_carvalho_torto_neutral.webp",
+    "w": 170,
+    "h": 169,
+    "opaque": 18996,
+    "changed": 721,
+    "edge": 162
+  },
+  {
+    "file": "retratos/hess_couro_fundo_neutral.webp",
+    "w": 170,
+    "h": 209,
+    "opaque": 26526,
+    "changed": 712,
+    "edge": 45
+  },
+  {
+    "file": "retratos/hund_carvalho_torto_neutral.webp",
+    "w": 170,
+    "h": 184,
+    "opaque": 24531,
+    "changed": 843,
+    "edge": 193
+  },
+  {
+    "file": "retratos/liora_canta_rio_neutral.webp",
+    "w": 154,
+    "h": 220,
+    "opaque": 26011,
+    "changed": 440,
+    "edge": 14
+  },
+  {
+    "file": "retratos/maelor_cinza_neutral.webp",
+    "w": 133,
+    "h": 220,
+    "opaque": 23076,
+    "changed": 753,
+    "edge": 43
+  },
+  {
+    "file": "retratos/mara_vellum_neutral.webp",
+    "w": 132,
+    "h": 220,
+    "opaque": 21502,
+    "changed": 840,
+    "edge": 40
+  },
+  {
+    "file": "retratos/mella_forno_quente_neutral.webp",
+    "w": 154,
+    "h": 220,
+    "opaque": 25936,
+    "changed": 565,
+    "edge": 26
+  },
+  {
+    "file": "retratos/mirela_dos_lacos_neutral.webp",
+    "w": 138,
+    "h": 220,
+    "opaque": 26565,
+    "changed": 525,
+    "edge": 41
+  },
+  {
+    "file": "retratos/nimble_galhobaixo_neutral.webp",
+    "w": 136,
+    "h": 220,
+    "opaque": 24284,
+    "changed": 800,
+    "edge": 27
+  },
+  {
+    "file": "retratos/orlan_pouso_curto_neutral.webp",
+    "w": 157,
+    "h": 220,
+    "opaque": 25592,
+    "changed": 707,
+    "edge": 61
+  },
+  {
+    "file": "retratos/ozzra_fumacazul_neutral.webp",
+    "w": 170,
+    "h": 194,
+    "opaque": 24390,
+    "changed": 944,
+    "edge": 30
+  },
+  {
+    "file": "retratos/pip_semente_solta_neutral.webp",
+    "w": 145,
+    "h": 220,
+    "opaque": 24611,
+    "changed": 686,
+    "edge": 35
+  },
+  {
+    "file": "retratos/renko_tres_sorrisos_neutral.webp",
+    "w": 145,
+    "h": 220,
+    "opaque": 24514,
+    "changed": 928,
+    "edge": 24
+  },
+  {
+    "file": "retratos/sael_mare_quieta_neutral.webp",
+    "w": 170,
+    "h": 209,
+    "opaque": 22811,
+    "changed": 1163,
+    "edge": 86
+  },
+  {
+    "file": "retratos/savra_escama_verde_neutral.webp",
+    "w": 170,
+    "h": 184,
+    "opaque": 20521,
+    "changed": 817,
+    "edge": 81
+  },
+  {
+    "file": "retratos/ser_alaric_veyr_neutral.webp",
+    "w": 170,
+    "h": 195,
+    "opaque": 22260,
+    "changed": 824,
+    "edge": 160
+  },
+  {
+    "file": "retratos/sylveth_neutral.webp",
+    "w": 165,
+    "h": 220,
+    "opaque": 25692,
+    "changed": 871,
+    "edge": 70
+  },
+  {
+    "file": "retratos/thalindra_veu_de_lua_neutral.webp",
+    "w": 163,
+    "h": 220,
+    "opaque": 26278,
+    "changed": 798,
+    "edge": 41
+  },
+  {
+    "file": "retratos/tibbet_vela_torta_neutral.webp",
+    "w": 170,
+    "h": 210,
+    "opaque": 24176,
+    "changed": 956,
+    "edge": 55
+  },
+  {
+    "file": "retratos/tovin_maos_de_selo_neutral.webp",
+    "w": 170,
+    "h": 209,
+    "opaque": 26005,
+    "changed": 840,
+    "edge": 23
+  },
+  {
+    "file": "retratos/yael_noite_mansa_neutral.webp",
+    "w": 169,
+    "h": 220,
+    "opaque": 26228,
+    "changed": 792,
+    "edge": 77
+  },
+  {
+    "file": "retratos/zrix_das_estradas_neutral.webp",
+    "w": 170,
+    "h": 218,
+    "opaque": 28622,
+    "changed": 612,
+    "edge": 82
+  }
+]

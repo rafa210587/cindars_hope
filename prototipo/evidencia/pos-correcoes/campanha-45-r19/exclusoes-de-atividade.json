@@ -1,0 +1,12 @@
+[
+  {
+    "startActiveMs": 419139,
+    "endActiveMs": 508340,
+    "reason": "O controlador aguardou a abertura do mercado sem selecionar a mercadoria na prateleira. A tentativa e seus intervalos foram retirados do tempo ativo."
+  },
+  {
+    "startActiveMs": 605584,
+    "endActiveMs": 705681,
+    "reason": "O destaque anterior do pão mantinha a compra de poções fora do painel. A janela de diagnóstico foi excluída conservadoramente, inclusive as compras de pão."
+  }
+]

@@ -1,0 +1,5 @@
+﻿"id","nome","custo_pago","produto","primeira_coleta","intervalo","limite_abandono","permite_segundo","sumiu_ao_limite","receitas_que_usam"
+"animal_chicken","Galinha","80","item_animal_egg","1","1","7","false","true","recipe_egg_breakfast / recipe_festival_cake / recipe_hearty_omelette"
+"animal_cow","Vaca","260","item_animal_cow_milk","1","1","7","false","true","recipe_festival_cake"
+"animal_goat","Cabra","180","item_animal_goat_milk","1","1","7","false","true","recipe_goat_cheese"
+"animal_sheep","Ovelha","180","item_animal_wool","1","1","7","false","true","recipe_cloth_from_wool"

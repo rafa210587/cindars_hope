@@ -1,0 +1,402 @@
+{
+  "sourceHash": "07cf4daba5596275185af253ee58f8a987908960734717971dd7f52c243efd50",
+  "first": {
+    "process": 64032,
+    "profile": "cindar-playtest-lYubht",
+    "openedAt": "2026-12-07T01:07:26.049Z",
+    "diskHash": "07cf4daba5596275185af253ee58f8a987908960734717971dd7f52c243efd50",
+    "before": {
+      "world": 1492271417,
+      "run": 5,
+      "floor": 18,
+      "level": 13,
+      "xp": 664,
+      "gold": 32,
+      "bag": {
+        "item_material_leather": 34,
+        "item_material_copper_ore": 11,
+        "item_material_fiber": 4,
+        "item_material_iron_ore": 17,
+        "item_material_mycel_thread": 4,
+        "item_material_sinew": 14,
+        "item_essence_fire": 3,
+        "item_material_magma_chitin": 2,
+        "item_material_ember_fang": 2,
+        "item_acc_ring_finan": 1,
+        "item_material_spores": 19,
+        "item_material_glowcap": 9,
+        "item_material_white_pelt": 1,
+        "item_material_grub_meat": 4
+      },
+      "packHash": "1cd434334c2e77e2eec672723b22e313f5ef2d1e34ef81bee2e55cab25947a52",
+      "deliveries": {},
+      "durability": {
+        "weapon_sword_iron": 45
+      },
+      "right": "weapon_sword_iron",
+      "left": null,
+      "worn": {
+        "armor": "item_shop_armor_leather"
+      },
+      "points": 0,
+      "ranks": {
+        "melee_iron_grip": 2,
+        "melee_dual_wield_flow": 2,
+        "melee_guarded_stance": 1,
+        "melee.avanco_aco": 1
+      },
+      "killCounts": {
+        "enemy_pale_grub": 22,
+        "enemy_spore_crawler": 14,
+        "enemy_blackroot_sprout": 16,
+        "enemy_roost_cave_bat": 13,
+        "enemy_goblin_grashnaar_scavenger": 24,
+        "enemy_glimmer_centipede": 21,
+        "enemy_stone_rat": 19,
+        "enemy_verdant_mite": 19,
+        "enemy_mushroom_puffball": 5,
+        "enemy_cracked_bone": 22,
+        "enemy_cave_mite": 28,
+        "enemy_goblin_scrounger": 12,
+        "enemy_kobold_sentry": 4,
+        "enemy_stone_burrower": 5,
+        "enemy_bandit_scavenger": 16,
+        "enemy_cracked_golem_shard": 9,
+        "enemy_kobold_scout": 20,
+        "enemy_mossling": 21,
+        "enemy_grimfang_packleader": 8,
+        "enemy_rot_beetle": 5,
+        "enemy_lake_lurker": 5,
+        "enemy_cave_bat": 18,
+        "enemy_burrow_matron": 1,
+        "enemy_cave_mite_queen": 1,
+        "enemy_rotcap_cluster": 5,
+        "enemy_goblin_shredder": 17,
+        "enemy_goblin_urudakh_trapper": 43,
+        "enemy_burrowing_maggot": 11,
+        "enemy_kobold_trapmaster": 30,
+        "enemy_orc_nyx_stalker": 29,
+        "enemy_hollow_stagling": 16,
+        "enemy_spore_imp": 22,
+        "enemy_orc_grunt": 35,
+        "enemy_rootsnare": 12,
+        "enemy_goblin_shaman": 10,
+        "enemy_nyx_moth": 16,
+        "enemy_thorn_archer": 26,
+        "enemy_cave_leaper": 21,
+        "enemy_orc_drummer": 35,
+        "enemy_mycobulwark": 21,
+        "enemy_cave_stalker_cat": 28,
+        "enemy_gravedelver_crossbowman": 14,
+        "enemy_meteor_ooze_king": 3,
+        "enemy_mycelial_warden": 7,
+        "enemy_fungal_spreader": 6,
+        "enemy_gloom_moth": 6
+      },
+      "integrated": [],
+      "carried": [
+        "water"
+      ],
+      "boss": {
+        "type": "enemy_meteor_ooze_king",
+        "id": "5-15-boss",
+        "hp": 0,
+        "kills": 3
+      },
+      "floor15Hash": "4c60be0dc20b9a9084783ddd55efc3039421b46bb9919b3ac4dc88bba037ac57",
+      "visited": [
+        "5-1",
+        "5-15",
+        "5-16",
+        "5-17",
+        "5-18"
+      ]
+    },
+    "savedHash": "07cf4daba5596275185af253ee58f8a987908960734717971dd7f52c243efd50",
+    "confirmedExitedAt": "2026-12-07T01:07:27.848Z"
+  },
+  "second": {
+    "process": 51192,
+    "profile": "cindar-playtest-lYubht",
+    "openedAt": "2026-12-07T01:07:29.527Z",
+    "diskHash": "07cf4daba5596275185af253ee58f8a987908960734717971dd7f52c243efd50",
+    "before": {
+      "world": 1492271417,
+      "run": 5,
+      "floor": 18,
+      "level": 13,
+      "xp": 664,
+      "gold": 32,
+      "bag": {
+        "item_material_leather": 34,
+        "item_material_copper_ore": 11,
+        "item_material_fiber": 4,
+        "item_material_iron_ore": 17,
+        "item_material_mycel_thread": 4,
+        "item_material_sinew": 14,
+        "item_essence_fire": 3,
+        "item_material_magma_chitin": 2,
+        "item_material_ember_fang": 2,
+        "item_acc_ring_finan": 1,
+        "item_material_spores": 19,
+        "item_material_glowcap": 9,
+        "item_material_white_pelt": 1,
+        "item_material_grub_meat": 4
+      },
+      "packHash": "1cd434334c2e77e2eec672723b22e313f5ef2d1e34ef81bee2e55cab25947a52",
+      "deliveries": {},
+      "durability": {
+        "weapon_sword_iron": 45
+      },
+      "right": "weapon_sword_iron",
+      "left": null,
+      "worn": {
+        "armor": "item_shop_armor_leather"
+      },
+      "points": 0,
+      "ranks": {
+        "melee_iron_grip": 2,
+        "melee_dual_wield_flow": 2,
+        "melee_guarded_stance": 1,
+        "melee.avanco_aco": 1
+      },
+      "killCounts": {
+        "enemy_pale_grub": 22,
+        "enemy_spore_crawler": 14,
+        "enemy_blackroot_sprout": 16,
+        "enemy_roost_cave_bat": 13,
+        "enemy_goblin_grashnaar_scavenger": 24,
+        "enemy_glimmer_centipede": 21,
+        "enemy_stone_rat": 19,
+        "enemy_verdant_mite": 19,
+        "enemy_mushroom_puffball": 5,
+        "enemy_cracked_bone": 22,
+        "enemy_cave_mite": 28,
+        "enemy_goblin_scrounger": 12,
+        "enemy_kobold_sentry": 4,
+        "enemy_stone_burrower": 5,
+        "enemy_bandit_scavenger": 16,
+        "enemy_cracked_golem_shard": 9,
+        "enemy_kobold_scout": 20,
+        "enemy_mossling": 21,
+        "enemy_grimfang_packleader": 8,
+        "enemy_rot_beetle": 5,
+        "enemy_lake_lurker": 5,
+        "enemy_cave_bat": 18,
+        "enemy_burrow_matron": 1,
+        "enemy_cave_mite_queen": 1,
+        "enemy_rotcap_cluster": 5,
+        "enemy_goblin_shredder": 17,
+        "enemy_goblin_urudakh_trapper": 43,
+        "enemy_burrowing_maggot": 11,
+        "enemy_kobold_trapmaster": 30,
+        "enemy_orc_nyx_stalker": 29,
+        "enemy_hollow_stagling": 16,
+        "enemy_spore_imp": 22,
+        "enemy_orc_grunt": 35,
+        "enemy_rootsnare": 12,
+        "enemy_goblin_shaman": 10,
+        "enemy_nyx_moth": 16,
+        "enemy_thorn_archer": 26,
+        "enemy_cave_leaper": 21,
+        "enemy_orc_drummer": 35,
+        "enemy_mycobulwark": 21,
+        "enemy_cave_stalker_cat": 28,
+        "enemy_gravedelver_crossbowman": 14,
+        "enemy_meteor_ooze_king": 3,
+        "enemy_mycelial_warden": 7,
+        "enemy_fungal_spreader": 6,
+        "enemy_gloom_moth": 6
+      },
+      "integrated": [],
+      "carried": [
+        "water"
+      ],
+      "boss": {
+        "type": "enemy_meteor_ooze_king",
+        "id": "5-15-boss",
+        "hp": 0,
+        "kills": 3
+      },
+      "floor15Hash": "4c60be0dc20b9a9084783ddd55efc3039421b46bb9919b3ac4dc88bba037ac57",
+      "visited": [
+        "5-1",
+        "5-15",
+        "5-16",
+        "5-17",
+        "5-18"
+      ]
+    },
+    "fixture": "Navegação com a simulação pausada pelo dispatcher de produção da cópia. Os comandos de marco, descida e subida substituem apenas a caminhada.",
+    "legs": [
+      {
+        "action": "av:check:15",
+        "result": "Andar 15 · Floresta Subterrânea",
+        "floor": 15,
+        "boss": {
+          "type": "enemy_meteor_ooze_king",
+          "id": "5-15-boss",
+          "hp": 0,
+          "kills": 3
+        },
+        "bagHash": "f6fd076565252ab6d8eabcb2facffae6f4b3367a18b7ba45c7e58175f569382d",
+        "gold": 32,
+        "level": 13,
+        "xp": 664,
+        "carried": [
+          "water"
+        ],
+        "integrated": [],
+        "floor15Hash": "4c60be0dc20b9a9084783ddd55efc3039421b46bb9919b3ac4dc88bba037ac57"
+      },
+      {
+        "action": "av:down",
+        "result": "Andar 16 · Floresta Subterrânea",
+        "floor": 16,
+        "boss": {
+          "type": "enemy_meteor_ooze_king",
+          "id": "5-15-boss",
+          "hp": 0,
+          "kills": 3
+        },
+        "bagHash": "f6fd076565252ab6d8eabcb2facffae6f4b3367a18b7ba45c7e58175f569382d",
+        "gold": 32,
+        "level": 13,
+        "xp": 664,
+        "carried": [
+          "water"
+        ],
+        "integrated": [],
+        "floor15Hash": "4c60be0dc20b9a9084783ddd55efc3039421b46bb9919b3ac4dc88bba037ac57"
+      },
+      {
+        "action": "av:up",
+        "result": "Andar 15 · Floresta Subterrânea",
+        "floor": 15,
+        "boss": {
+          "type": "enemy_meteor_ooze_king",
+          "id": "5-15-boss",
+          "hp": 0,
+          "kills": 3
+        },
+        "bagHash": "f6fd076565252ab6d8eabcb2facffae6f4b3367a18b7ba45c7e58175f569382d",
+        "gold": 32,
+        "level": 13,
+        "xp": 664,
+        "carried": [
+          "water"
+        ],
+        "integrated": [],
+        "floor15Hash": "4c60be0dc20b9a9084783ddd55efc3039421b46bb9919b3ac4dc88bba037ac57"
+      }
+    ],
+    "final": {
+      "world": 1492271417,
+      "run": 5,
+      "floor": 15,
+      "level": 13,
+      "xp": 664,
+      "gold": 32,
+      "bag": {
+        "item_material_leather": 34,
+        "item_material_copper_ore": 11,
+        "item_material_fiber": 4,
+        "item_material_iron_ore": 17,
+        "item_material_mycel_thread": 4,
+        "item_material_sinew": 14,
+        "item_essence_fire": 3,
+        "item_material_magma_chitin": 2,
+        "item_material_ember_fang": 2,
+        "item_acc_ring_finan": 1,
+        "item_material_spores": 19,
+        "item_material_glowcap": 9,
+        "item_material_white_pelt": 1,
+        "item_material_grub_meat": 4
+      },
+      "packHash": "1cd434334c2e77e2eec672723b22e313f5ef2d1e34ef81bee2e55cab25947a52",
+      "deliveries": {},
+      "durability": {
+        "weapon_sword_iron": 45
+      },
+      "right": "weapon_sword_iron",
+      "left": null,
+      "worn": {
+        "armor": "item_shop_armor_leather"
+      },
+      "points": 0,
+      "ranks": {
+        "melee_iron_grip": 2,
+        "melee_dual_wield_flow": 2,
+        "melee_guarded_stance": 1,
+        "melee.avanco_aco": 1
+      },
+      "killCounts": {
+        "enemy_pale_grub": 22,
+        "enemy_spore_crawler": 14,
+        "enemy_blackroot_sprout": 16,
+        "enemy_roost_cave_bat": 13,
+        "enemy_goblin_grashnaar_scavenger": 24,
+        "enemy_glimmer_centipede": 21,
+        "enemy_stone_rat": 19,
+        "enemy_verdant_mite": 19,
+        "enemy_mushroom_puffball": 5,
+        "enemy_cracked_bone": 22,
+        "enemy_cave_mite": 28,
+        "enemy_goblin_scrounger": 12,
+        "enemy_kobold_sentry": 4,
+        "enemy_stone_burrower": 5,
+        "enemy_bandit_scavenger": 16,
+        "enemy_cracked_golem_shard": 9,
+        "enemy_kobold_scout": 20,
+        "enemy_mossling": 21,
+        "enemy_grimfang_packleader": 8,
+        "enemy_rot_beetle": 5,
+        "enemy_lake_lurker": 5,
+        "enemy_cave_bat": 18,
+        "enemy_burrow_matron": 1,
+        "enemy_cave_mite_queen": 1,
+        "enemy_rotcap_cluster": 5,
+        "enemy_goblin_shredder": 17,
+        "enemy_goblin_urudakh_trapper": 43,
+        "enemy_burrowing_maggot": 11,
+        "enemy_kobold_trapmaster": 30,
+        "enemy_orc_nyx_stalker": 29,
+        "enemy_hollow_stagling": 16,
+        "enemy_spore_imp": 22,
+        "enemy_orc_grunt": 35,
+        "enemy_rootsnare": 12,
+        "enemy_goblin_shaman": 10,
+        "enemy_nyx_moth": 16,
+        "enemy_thorn_archer": 26,
+        "enemy_cave_leaper": 21,
+        "enemy_orc_drummer": 35,
+        "enemy_mycobulwark": 21,
+        "enemy_cave_stalker_cat": 28,
+        "enemy_gravedelver_crossbowman": 14,
+        "enemy_meteor_ooze_king": 3,
+        "enemy_mycelial_warden": 7,
+        "enemy_fungal_spreader": 6,
+        "enemy_gloom_moth": 6
+      },
+      "integrated": [],
+      "carried": [
+        "water"
+      ],
+      "boss": {
+        "type": "enemy_meteor_ooze_king",
+        "id": "5-15-boss",
+        "hp": 0,
+        "kills": 3
+      },
+      "floor15Hash": "4c60be0dc20b9a9084783ddd55efc3039421b46bb9919b3ac4dc88bba037ac57",
+      "visited": [
+        "5-1",
+        "5-15",
+        "5-16",
+        "5-17",
+        "5-18"
+      ]
+    },
+    "confirmedExitedAt": "2026-12-07T01:07:31.633Z"
+  }
+}

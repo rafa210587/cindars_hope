@@ -1,0 +1,25 @@
+{
+  "model": "claude-fable-5-2",
+  "usageModels": [
+    "claude-fable-5-2"
+  ],
+  "session": "af5d7d4a-5927-4ad1-b6d6-aa1ccd4eb055",
+  "sources": [
+    {
+      "f": "prototipo/evidencia/ruas/degraus-dos-anexos.webp",
+      "sha256": "1f71ddac6fb1973fbdd2bf0a3e469a03a1c633a17df0099af17fba0ea5093a1f"
+    },
+    {
+      "f": "prototipo/evidencia/ruas/soleiras-circulacao.webp",
+      "sha256": "9068db19616c4e24b7f5f3309dad562f60625b8f4f1d65f35fedfcd909fb3fae"
+    },
+    {
+      "f": "prototipo/evidencia/ruas/documento-registry.webp",
+      "sha256": "367f81ab22738d02cdd29aa3c8185d029db62d4e171ffd9e5e33b19127a4b477"
+    },
+    {
+      "f": "prototipo/evidencia/ruas/fachadas-materiais-antes-depois.webp",
+      "sha256": "25306644798769651e5a8fff7fe36110ea647d2f8f990559267ac1e35c22b59a"
+    }
+  ]
+}

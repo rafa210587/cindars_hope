@@ -1,0 +1,58 @@
+{
+  "depth": 20,
+  "weapon": "Lança",
+  "seed": 713,
+  "level": 13,
+  "attacks": 9,
+  "signals": [
+    [
+      0,
+      "enemy_thorn_archer",
+      "action_thorn_archer_ranged"
+    ],
+    [
+      9,
+      "enemy_orc_nyx_stalker",
+      "action_orc_grunt_melee"
+    ],
+    [
+      23,
+      "enemy_cave_stalker_cat",
+      "action_cave_stalker_cat_melee"
+    ],
+    [
+      38,
+      "enemy_thorn_archer",
+      "action_thorn_archer_ranged"
+    ],
+    [
+      88,
+      "enemy_thorn_archer",
+      "action_thorn_archer_special"
+    ],
+    [
+      98,
+      "enemy_thorn_archer",
+      "action_thorn_archer_special"
+    ]
+  ],
+  "heroStart": 115,
+  "opponents": [
+    [
+      "enemy_thorn_archer",
+      42
+    ],
+    [
+      "enemy_orc_nyx_stalker",
+      43
+    ],
+    [
+      "enemy_cave_stalker_cat",
+      45
+    ]
+  ],
+  "frames": 113,
+  "heroEnd": 78,
+  "enemyEnd": 0,
+  "remaining": 0
+}

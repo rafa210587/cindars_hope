@@ -1,0 +1,131 @@
+{
+  "viewport": [
+    1280,
+    800
+  ],
+  "source": "Chromium headless screenshots and deterministic Mundo.path/collision checks from the same player position.",
+  "houses": [
+    {
+      "house": "House_Fishery",
+      "doors": [
+        {
+          "id": "bedroom",
+          "walkable": true,
+          "reachable": true
+        }
+      ],
+      "rooms": [
+        {
+          "id": "workfront",
+          "reachable": true
+        },
+        {
+          "id": "millwork",
+          "reachable": true
+        },
+        {
+          "id": "domestic",
+          "reachable": true
+        }
+      ],
+      "services": []
+    },
+    {
+      "house": "House_Inn",
+      "doors": [
+        {
+          "id": "orlan_bedroom",
+          "walkable": true,
+          "reachable": true
+        },
+        {
+          "id": "gruta_bedroom",
+          "walkable": true,
+          "reachable": true
+        }
+      ],
+      "rooms": [
+        {
+          "id": "salon",
+          "reachable": true
+        },
+        {
+          "id": "kitchen",
+          "reachable": true
+        },
+        {
+          "id": "bath",
+          "reachable": true
+        },
+        {
+          "id": "corridor",
+          "reachable": true
+        },
+        {
+          "id": "pantry",
+          "reachable": true
+        },
+        {
+          "id": "guest_01",
+          "reachable": true
+        },
+        {
+          "id": "guest_02",
+          "reachable": true
+        }
+      ],
+      "services": [
+        {
+          "id": "counter_npc_orlan",
+          "reachable": true
+        },
+        {
+          "id": "counter_npc_gruta",
+          "reachable": true
+        },
+        {
+          "id": "Station_CookingStation",
+          "reachable": true
+        },
+        {
+          "id": "service_orlan_daily_dish",
+          "reachable": true
+        },
+        {
+          "id": "service_gruta_thermal_bath",
+          "reachable": true
+        },
+        {
+          "id": "GuestBed_Inn",
+          "reachable": true
+        },
+        {
+          "id": "GuestBed_Inn_02",
+          "reachable": true
+        }
+      ]
+    },
+    {
+      "house": "House_Pip",
+      "doors": [
+        {
+          "id": "bedroom",
+          "walkable": true,
+          "reachable": true
+        }
+      ],
+      "rooms": [
+        {
+          "id": "sorting",
+          "reachable": true
+        },
+        {
+          "id": "domestic",
+          "reachable": true
+        }
+      ],
+      "services": []
+    }
+  ],
+  "consoleErrors": []
+}

@@ -1,0 +1,171 @@
+[
+  {
+    "response": "parado",
+    "config": {
+      "id": "189-100-e33",
+      "key": "s",
+      "weaponReady": 111796.59560008248,
+      "enemyHP": 128,
+      "floor": 100,
+      "run": 189,
+      "hp": 108,
+      "corruption": 2080
+    },
+    "events": [
+      {
+        "kind": "windup",
+        "art": "doomVerse",
+        "time": 111797.17720008246,
+        "displacement": 0,
+        "stagger": 0,
+        "rootTime": 0,
+        "fear": 0,
+        "confusion": 0,
+        "dot": "status_burn",
+        "vigorChange": 0.28575999998301427,
+        "wearChange": 0
+      },
+      {
+        "kind": "release",
+        "art": "doomVerse",
+        "radius": 48,
+        "time": 111799.28710008247,
+        "displacement": 0,
+        "stagger": 0,
+        "rootTime": 0,
+        "fear": 3,
+        "confusion": 0,
+        "dot": "status_burn",
+        "vigorChange": 0.28785000000000593,
+        "wearChange": 0
+      },
+      {
+        "kind": "impact",
+        "art": "doomVerse",
+        "amount": 49,
+        "radius": 48,
+        "time": 111799.28710008247,
+        "displacement": 0,
+        "stagger": 0,
+        "rootTime": 0,
+        "fear": 3,
+        "confusion": 0,
+        "dot": "status_burn",
+        "vigorChange": 0.28785000000000593,
+        "wearChange": 0
+      },
+      {
+        "kind": "hit",
+        "art": "doomVerse",
+        "radius": 48,
+        "time": 111799.28710008247,
+        "displacement": 0,
+        "stagger": 0,
+        "rootTime": 0,
+        "fear": 3,
+        "confusion": 0,
+        "dot": "status_burn",
+        "vigorChange": 0.28785000000000593,
+        "wearChange": 0
+      }
+    ],
+    "last": {
+      "enemyHP": 128,
+      "hp": 56,
+      "x": 0.3722817490341218,
+      "y": 0.3735876893851544,
+      "clock": 111799.88420008247,
+      "pending": null,
+      "dot": "status_burn",
+      "corruption": 2081,
+      "shadowBlind": 0,
+      "weakness": 0,
+      "silenced": false
+    },
+    "target": {
+      "id": "doomVerse",
+      "form": 3,
+      "element": "arcane",
+      "at": 111799.17720008246,
+      "duration": 2,
+      "x": 0.3722817490341218,
+      "y": 0.3735876893851544,
+      "voices": [
+        "189-100-e33",
+        "189-100-e34",
+        "189-100-e35"
+      ],
+      "radiusPx": 48
+    }
+  },
+  {
+    "response": "lateral",
+    "config": {
+      "id": "189-100-e33",
+      "key": "s",
+      "weaponReady": 111796.59560008248,
+      "enemyHP": 128,
+      "floor": 100,
+      "run": 189,
+      "hp": 108,
+      "corruption": 2080
+    },
+    "events": [
+      {
+        "kind": "windup",
+        "art": "doomVerse",
+        "time": 111797.15390008247,
+        "displacement": 0,
+        "stagger": 0,
+        "rootTime": 0,
+        "fear": 0,
+        "confusion": 0,
+        "dot": "status_burn",
+        "vigorChange": 0.28461999999433374,
+        "wearChange": 0
+      },
+      {
+        "kind": "release",
+        "art": "doomVerse",
+        "radius": 48,
+        "time": 111799.25580008246,
+        "displacement": 0,
+        "stagger": 0,
+        "rootTime": 0,
+        "fear": 0,
+        "confusion": 0,
+        "dot": "status_burn",
+        "vigorChange": 0.28575999998301427,
+        "wearChange": 0
+      }
+    ],
+    "last": {
+      "enemyHP": 128,
+      "hp": 105,
+      "x": 0.3722817490341218,
+      "y": 0.4142380175101547,
+      "clock": 111799.85370008249,
+      "pending": null,
+      "dot": "status_burn",
+      "corruption": 2080,
+      "shadowBlind": 0,
+      "weakness": 0,
+      "silenced": false
+    },
+    "target": {
+      "id": "doomVerse",
+      "form": 3,
+      "element": "arcane",
+      "at": 111799.15390008247,
+      "duration": 2,
+      "x": 0.3722817490341218,
+      "y": 0.3735876893851544,
+      "voices": [
+        "189-100-e33",
+        "189-100-e34",
+        "189-100-e35"
+      ],
+      "radiusPx": 48
+    }
+  }
+]

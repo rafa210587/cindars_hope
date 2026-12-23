@@ -1,0 +1,1402 @@
+[
+  {
+    "seed": 1,
+    "type": "enemy_rune_shard",
+    "affix": "Volatile",
+    "mode": "atacar",
+    "common": {
+      "floor": 65,
+      "seed": 1,
+      "type": "enemy_rune_shard",
+      "elite": false,
+      "weapon": "weapon_sword_steel",
+      "range0": 36,
+      "mode": "atacar",
+      "center": {
+        "x": 0.3450000000000001,
+        "y": 0.25
+      },
+      "id": "77-65-e5",
+      "affix": null,
+      "initialHP": 87,
+      "finalHP": 0,
+      "heroLoss": 0,
+      "postDeathLoss": 0,
+      "silence": null,
+      "defeated": false,
+      "elapsed": 0.45,
+      "firstDamage": 0.05,
+      "ttk": 0.4,
+      "firstWindup": 0.05,
+      "firstRelease": null,
+      "firstPlayerDamage": null,
+      "events": [
+        {
+          "t": 0.05,
+          "event": "dano-na-criatura",
+          "hp": 20
+        },
+        {
+          "t": 0.05,
+          "event": "preparo",
+          "action": "action_rune_sentry_mk2_melee",
+          "range": 36
+        },
+        {
+          "t": 0.45,
+          "event": "dano-na-criatura",
+          "hp": 0
+        }
+      ]
+    },
+    "elite": {
+      "floor": 65,
+      "seed": 1,
+      "type": "enemy_rune_shard",
+      "elite": false,
+      "weapon": "weapon_sword_steel",
+      "range0": 36,
+      "mode": "atacar",
+      "center": {
+        "x": 0.3450000000000001,
+        "y": 0.25
+      },
+      "id": "77-65-e9",
+      "affix": "Volatile",
+      "initialHP": 109,
+      "finalHP": 0,
+      "heroLoss": 4,
+      "postDeathLoss": 4,
+      "silence": null,
+      "defeated": false,
+      "elapsed": 0.45,
+      "firstDamage": 0.05,
+      "ttk": 0.4,
+      "firstWindup": 0.05,
+      "firstRelease": null,
+      "firstPlayerDamage": null,
+      "events": [
+        {
+          "t": 0.05,
+          "event": "dano-na-criatura",
+          "hp": 42
+        },
+        {
+          "t": 0.05,
+          "event": "preparo",
+          "action": "action_rune_sentry_mk2_melee",
+          "range": 36
+        },
+        {
+          "t": 0.45,
+          "event": "dano-na-criatura",
+          "hp": 0
+        }
+      ]
+    }
+  },
+  {
+    "seed": 1,
+    "type": "enemy_rune_shard",
+    "affix": "Volatile",
+    "mode": "esperar",
+    "common": {
+      "floor": 65,
+      "seed": 1,
+      "type": "enemy_rune_shard",
+      "elite": false,
+      "weapon": "weapon_sword_steel",
+      "range0": 36,
+      "mode": "esperar",
+      "center": {
+        "x": 0.3450000000000001,
+        "y": 0.25
+      },
+      "id": "77-65-e5",
+      "affix": null,
+      "initialHP": 87,
+      "finalHP": 87,
+      "heroLoss": 3,
+      "postDeathLoss": 0,
+      "silence": null,
+      "defeated": false,
+      "elapsed": 12,
+      "firstDamage": null,
+      "ttk": null,
+      "firstWindup": 0.05,
+      "firstRelease": 1.05,
+      "firstPlayerDamage": 1.05,
+      "events": [
+        {
+          "t": 0.05,
+          "event": "preparo",
+          "action": "action_rune_sentry_mk2_melee",
+          "range": 36
+        },
+        {
+          "t": 1.05,
+          "event": "liberacao",
+          "action": "action_rune_sentry_mk2_melee",
+          "range": 36
+        },
+        {
+          "t": 1.05,
+          "event": "dano-no-heroi",
+          "hp": 99
+        },
+        {
+          "t": 3.85,
+          "event": "preparo",
+          "action": "action_rune_sentry_mk2_ranged",
+          "range": 112.55
+        },
+        {
+          "t": 4.65,
+          "event": "liberacao",
+          "action": "action_rune_sentry_mk2_ranged",
+          "range": 112.55
+        },
+        {
+          "t": 4.95,
+          "event": "dano-no-heroi",
+          "hp": 98
+        },
+        {
+          "t": 7.45,
+          "event": "preparo",
+          "action": "action_rune_sentry_mk2_special",
+          "range": 114.57
+        },
+        {
+          "t": 8.25,
+          "event": "liberacao",
+          "action": "action_rune_sentry_mk2_special",
+          "range": 114.57
+        },
+        {
+          "t": 8.55,
+          "event": "dano-no-heroi",
+          "hp": 97
+        },
+        {
+          "t": 11.05,
+          "event": "preparo",
+          "action": "action_rune_sentry_mk2_melee",
+          "range": 41.54
+        }
+      ]
+    },
+    "elite": {
+      "floor": 65,
+      "seed": 1,
+      "type": "enemy_rune_shard",
+      "elite": false,
+      "weapon": "weapon_sword_steel",
+      "range0": 36,
+      "mode": "esperar",
+      "center": {
+        "x": 0.3450000000000001,
+        "y": 0.25
+      },
+      "id": "77-65-e9",
+      "affix": "Volatile",
+      "initialHP": 109,
+      "finalHP": 109,
+      "heroLoss": 10,
+      "postDeathLoss": 0,
+      "silence": null,
+      "defeated": false,
+      "elapsed": 12,
+      "firstDamage": null,
+      "ttk": null,
+      "firstWindup": 0.05,
+      "firstRelease": 1.05,
+      "firstPlayerDamage": 1.05,
+      "events": [
+        {
+          "t": 0.05,
+          "event": "preparo",
+          "action": "action_rune_sentry_mk2_melee",
+          "range": 36
+        },
+        {
+          "t": 1.05,
+          "event": "liberacao",
+          "action": "action_rune_sentry_mk2_melee",
+          "range": 36
+        },
+        {
+          "t": 1.05,
+          "event": "dano-no-heroi",
+          "hp": 99
+        },
+        {
+          "t": 3.85,
+          "event": "preparo",
+          "action": "action_rune_sentry_mk2_ranged",
+          "range": 112.55
+        },
+        {
+          "t": 4.65,
+          "event": "liberacao",
+          "action": "action_rune_sentry_mk2_ranged",
+          "range": 112.55
+        },
+        {
+          "t": 4.95,
+          "event": "dano-no-heroi",
+          "hp": 95
+        },
+        {
+          "t": 7.45,
+          "event": "preparo",
+          "action": "action_rune_sentry_mk2_special",
+          "range": 114.57
+        },
+        {
+          "t": 8.25,
+          "event": "liberacao",
+          "action": "action_rune_sentry_mk2_special",
+          "range": 114.57
+        },
+        {
+          "t": 8.55,
+          "event": "dano-no-heroi",
+          "hp": 90
+        },
+        {
+          "t": 11.05,
+          "event": "preparo",
+          "action": "action_rune_sentry_mk2_melee",
+          "range": 41.54
+        }
+      ]
+    }
+  },
+  {
+    "seed": 1,
+    "type": "enemy_runic_warbeast",
+    "affix": "Warded",
+    "mode": "atacar",
+    "common": {
+      "floor": 65,
+      "seed": 1,
+      "type": "enemy_runic_warbeast",
+      "elite": false,
+      "weapon": "weapon_sword_steel",
+      "range0": 36,
+      "mode": "atacar",
+      "center": {
+        "x": 0.3450000000000001,
+        "y": 0.25
+      },
+      "id": "77-65-e31",
+      "affix": null,
+      "initialHP": 96,
+      "finalHP": 0,
+      "heroLoss": 0,
+      "postDeathLoss": 0,
+      "silence": null,
+      "defeated": false,
+      "elapsed": 0.45,
+      "firstDamage": 0.05,
+      "ttk": 0.4,
+      "firstWindup": 0.05,
+      "firstRelease": null,
+      "firstPlayerDamage": null,
+      "events": [
+        {
+          "t": 0.05,
+          "event": "dano-na-criatura",
+          "hp": 30
+        },
+        {
+          "t": 0.05,
+          "event": "preparo",
+          "action": "action_runic_warbeast_melee",
+          "range": 36
+        },
+        {
+          "t": 0.45,
+          "event": "dano-na-criatura",
+          "hp": 0
+        }
+      ]
+    },
+    "elite": {
+      "floor": 65,
+      "seed": 1,
+      "type": "enemy_runic_warbeast",
+      "elite": false,
+      "weapon": "weapon_sword_steel",
+      "range0": 36,
+      "mode": "atacar",
+      "center": {
+        "x": 0.3450000000000001,
+        "y": 0.25
+      },
+      "id": "77-65-e32",
+      "affix": "Warded",
+      "initialHP": 120,
+      "finalHP": 0,
+      "heroLoss": 0,
+      "postDeathLoss": 0,
+      "silence": null,
+      "defeated": false,
+      "elapsed": 0.45,
+      "firstDamage": 0.05,
+      "ttk": 0.4,
+      "firstWindup": 0.05,
+      "firstRelease": null,
+      "firstPlayerDamage": null,
+      "events": [
+        {
+          "t": 0.05,
+          "event": "dano-na-criatura",
+          "hp": 54
+        },
+        {
+          "t": 0.05,
+          "event": "preparo",
+          "action": "action_runic_warbeast_melee",
+          "range": 36
+        },
+        {
+          "t": 0.45,
+          "event": "dano-na-criatura",
+          "hp": 0
+        }
+      ]
+    }
+  },
+  {
+    "seed": 1,
+    "type": "enemy_runic_warbeast",
+    "affix": "Warded",
+    "mode": "esperar",
+    "common": {
+      "floor": 65,
+      "seed": 1,
+      "type": "enemy_runic_warbeast",
+      "elite": false,
+      "weapon": "weapon_sword_steel",
+      "range0": 36,
+      "mode": "esperar",
+      "center": {
+        "x": 0.3450000000000001,
+        "y": 0.25
+      },
+      "id": "77-65-e31",
+      "affix": null,
+      "initialHP": 96,
+      "finalHP": 96,
+      "heroLoss": 15,
+      "postDeathLoss": 0,
+      "silence": null,
+      "defeated": false,
+      "elapsed": 12,
+      "firstDamage": null,
+      "ttk": null,
+      "firstWindup": 0.05,
+      "firstRelease": 1.05,
+      "firstPlayerDamage": 1.05,
+      "events": [
+        {
+          "t": 0.05,
+          "event": "preparo",
+          "action": "action_runic_warbeast_melee",
+          "range": 36
+        },
+        {
+          "t": 1.05,
+          "event": "liberacao",
+          "action": "action_runic_warbeast_melee",
+          "range": 36
+        },
+        {
+          "t": 1.05,
+          "event": "dano-no-heroi",
+          "hp": 96
+        },
+        {
+          "t": 3.85,
+          "event": "preparo",
+          "action": "action_runic_warbeast_special",
+          "range": 36
+        },
+        {
+          "t": 4.75,
+          "event": "liberacao",
+          "action": "action_runic_warbeast_special",
+          "range": 30.75
+        },
+        {
+          "t": 4.75,
+          "event": "dano-no-heroi",
+          "hp": 91
+        },
+        {
+          "t": 5.1,
+          "event": "dano-no-heroi",
+          "hp": 90
+        },
+        {
+          "t": 5.45,
+          "event": "dano-no-heroi",
+          "hp": 89
+        },
+        {
+          "t": 9.95,
+          "event": "preparo",
+          "action": "action_runic_warbeast_melee",
+          "range": 33.08
+        },
+        {
+          "t": 10.95,
+          "event": "liberacao",
+          "action": "action_runic_warbeast_melee",
+          "range": 33.08
+        },
+        {
+          "t": 10.95,
+          "event": "dano-no-heroi",
+          "hp": 85
+        }
+      ]
+    },
+    "elite": {
+      "floor": 65,
+      "seed": 1,
+      "type": "enemy_runic_warbeast",
+      "elite": false,
+      "weapon": "weapon_sword_steel",
+      "range0": 36,
+      "mode": "esperar",
+      "center": {
+        "x": 0.3450000000000001,
+        "y": 0.25
+      },
+      "id": "77-65-e32",
+      "affix": "Warded",
+      "initialHP": 120,
+      "finalHP": 120,
+      "heroLoss": 31,
+      "postDeathLoss": 0,
+      "silence": null,
+      "defeated": false,
+      "elapsed": 12,
+      "firstDamage": null,
+      "ttk": null,
+      "firstWindup": 0.05,
+      "firstRelease": 1.05,
+      "firstPlayerDamage": 1.05,
+      "events": [
+        {
+          "t": 0.05,
+          "event": "preparo",
+          "action": "action_runic_warbeast_melee",
+          "range": 36
+        },
+        {
+          "t": 1.05,
+          "event": "liberacao",
+          "action": "action_runic_warbeast_melee",
+          "range": 36
+        },
+        {
+          "t": 1.05,
+          "event": "dano-no-heroi",
+          "hp": 91
+        },
+        {
+          "t": 3.85,
+          "event": "preparo",
+          "action": "action_runic_warbeast_special",
+          "range": 36
+        },
+        {
+          "t": 4.75,
+          "event": "liberacao",
+          "action": "action_runic_warbeast_special",
+          "range": 30.75
+        },
+        {
+          "t": 4.75,
+          "event": "dano-no-heroi",
+          "hp": 80
+        },
+        {
+          "t": 5.1,
+          "event": "dano-no-heroi",
+          "hp": 79
+        },
+        {
+          "t": 5.45,
+          "event": "dano-no-heroi",
+          "hp": 78
+        },
+        {
+          "t": 9.95,
+          "event": "preparo",
+          "action": "action_runic_warbeast_melee",
+          "range": 33.08
+        },
+        {
+          "t": 10.95,
+          "event": "liberacao",
+          "action": "action_runic_warbeast_melee",
+          "range": 33.08
+        },
+        {
+          "t": 10.95,
+          "event": "dano-no-heroi",
+          "hp": 69
+        }
+      ]
+    }
+  },
+  {
+    "seed": 2,
+    "type": "enemy_gnomorin_rune_tinker",
+    "affix": "Vampiric",
+    "mode": "atacar",
+    "common": {
+      "floor": 65,
+      "seed": 2,
+      "type": "enemy_gnomorin_rune_tinker",
+      "elite": false,
+      "weapon": "weapon_sword_steel",
+      "range0": 36,
+      "mode": "atacar",
+      "center": {
+        "x": 0.3450000000000001,
+        "y": 0.25
+      },
+      "id": "77-65-e16",
+      "affix": null,
+      "initialHP": 87,
+      "finalHP": 0,
+      "heroLoss": 0,
+      "postDeathLoss": 0,
+      "silence": null,
+      "defeated": false,
+      "elapsed": 0.45,
+      "firstDamage": 0.05,
+      "ttk": 0.4,
+      "firstWindup": 0.05,
+      "firstRelease": null,
+      "firstPlayerDamage": null,
+      "events": [
+        {
+          "t": 0.05,
+          "event": "dano-na-criatura",
+          "hp": 20
+        },
+        {
+          "t": 0.05,
+          "event": "preparo",
+          "action": "action_gnome_tinkerer_melee",
+          "range": 36
+        },
+        {
+          "t": 0.45,
+          "event": "dano-na-criatura",
+          "hp": 0
+        }
+      ]
+    },
+    "elite": {
+      "floor": 65,
+      "seed": 2,
+      "type": "enemy_gnomorin_rune_tinker",
+      "elite": false,
+      "weapon": "weapon_sword_steel",
+      "range0": 36,
+      "mode": "atacar",
+      "center": {
+        "x": 0.3450000000000001,
+        "y": 0.25
+      },
+      "id": "77-65-e17",
+      "affix": "Vampiric",
+      "initialHP": 109,
+      "finalHP": 0,
+      "heroLoss": 0,
+      "postDeathLoss": 0,
+      "silence": null,
+      "defeated": false,
+      "elapsed": 0.45,
+      "firstDamage": 0.05,
+      "ttk": 0.4,
+      "firstWindup": 0.05,
+      "firstRelease": null,
+      "firstPlayerDamage": null,
+      "events": [
+        {
+          "t": 0.05,
+          "event": "dano-na-criatura",
+          "hp": 42
+        },
+        {
+          "t": 0.05,
+          "event": "preparo",
+          "action": "action_gnome_tinkerer_melee",
+          "range": 36
+        },
+        {
+          "t": 0.45,
+          "event": "dano-na-criatura",
+          "hp": 0
+        }
+      ]
+    }
+  },
+  {
+    "seed": 2,
+    "type": "enemy_gnomorin_rune_tinker",
+    "affix": "Vampiric",
+    "mode": "esperar",
+    "common": {
+      "floor": 65,
+      "seed": 2,
+      "type": "enemy_gnomorin_rune_tinker",
+      "elite": false,
+      "weapon": "weapon_sword_steel",
+      "range0": 36,
+      "mode": "esperar",
+      "center": {
+        "x": 0.3450000000000001,
+        "y": 0.25
+      },
+      "id": "77-65-e16",
+      "affix": null,
+      "initialHP": 87,
+      "finalHP": 87,
+      "heroLoss": 15,
+      "postDeathLoss": 0,
+      "silence": null,
+      "defeated": false,
+      "elapsed": 12,
+      "firstDamage": null,
+      "ttk": null,
+      "firstWindup": 0.05,
+      "firstRelease": 0.45,
+      "firstPlayerDamage": 0.45,
+      "events": [
+        {
+          "t": 0.05,
+          "event": "preparo",
+          "action": "action_gnome_tinkerer_melee",
+          "range": 36
+        },
+        {
+          "t": 0.45,
+          "event": "liberacao",
+          "action": "action_gnome_tinkerer_melee",
+          "range": 36
+        },
+        {
+          "t": 0.45,
+          "event": "dano-no-heroi",
+          "hp": 99
+        },
+        {
+          "t": 2.45,
+          "event": "preparo",
+          "action": "action_gnome_tinkerer_ranged",
+          "range": 97.69
+        },
+        {
+          "t": 2.95,
+          "event": "liberacao",
+          "action": "action_gnome_tinkerer_ranged",
+          "range": 97.69
+        },
+        {
+          "t": 3.2,
+          "event": "dano-no-heroi",
+          "hp": 95
+        },
+        {
+          "t": 5.25,
+          "event": "preparo",
+          "action": "action_gnome_tinkerer_special",
+          "range": 42.48
+        },
+        {
+          "t": 5.95,
+          "event": "liberacao",
+          "action": "action_gnome_tinkerer_special",
+          "range": 42.48
+        },
+        {
+          "t": 7.95,
+          "event": "dano-no-heroi",
+          "hp": 90
+        },
+        {
+          "t": 11.8,
+          "event": "dano-no-heroi",
+          "hp": 85
+        },
+        {
+          "t": 11.95,
+          "event": "preparo",
+          "action": "action_gnome_tinkerer_melee",
+          "range": 42.48
+        }
+      ]
+    },
+    "elite": {
+      "floor": 65,
+      "seed": 2,
+      "type": "enemy_gnomorin_rune_tinker",
+      "elite": false,
+      "weapon": "weapon_sword_steel",
+      "range0": 36,
+      "mode": "esperar",
+      "center": {
+        "x": 0.3450000000000001,
+        "y": 0.25
+      },
+      "id": "77-65-e17",
+      "affix": "Vampiric",
+      "initialHP": 109,
+      "finalHP": 109,
+      "heroLoss": 21,
+      "postDeathLoss": 0,
+      "silence": null,
+      "defeated": false,
+      "elapsed": 12,
+      "firstDamage": null,
+      "ttk": null,
+      "firstWindup": 0.05,
+      "firstRelease": 0.45,
+      "firstPlayerDamage": 0.45,
+      "events": [
+        {
+          "t": 0.05,
+          "event": "preparo",
+          "action": "action_gnome_tinkerer_melee",
+          "range": 36
+        },
+        {
+          "t": 0.45,
+          "event": "liberacao",
+          "action": "action_gnome_tinkerer_melee",
+          "range": 36
+        },
+        {
+          "t": 0.45,
+          "event": "dano-no-heroi",
+          "hp": 97
+        },
+        {
+          "t": 2.45,
+          "event": "preparo",
+          "action": "action_gnome_tinkerer_ranged",
+          "range": 97.69
+        },
+        {
+          "t": 2.95,
+          "event": "liberacao",
+          "action": "action_gnome_tinkerer_ranged",
+          "range": 97.69
+        },
+        {
+          "t": 3.2,
+          "event": "dano-no-heroi",
+          "hp": 89
+        },
+        {
+          "t": 5.25,
+          "event": "preparo",
+          "action": "action_gnome_tinkerer_special",
+          "range": 42.48
+        },
+        {
+          "t": 5.95,
+          "event": "liberacao",
+          "action": "action_gnome_tinkerer_special",
+          "range": 42.48
+        },
+        {
+          "t": 7.95,
+          "event": "dano-no-heroi",
+          "hp": 84
+        },
+        {
+          "t": 11.8,
+          "event": "dano-no-heroi",
+          "hp": 79
+        },
+        {
+          "t": 11.95,
+          "event": "preparo",
+          "action": "action_gnome_tinkerer_melee",
+          "range": 42.48
+        }
+      ]
+    }
+  },
+  {
+    "seed": 2,
+    "type": "enemy_oathless_shade",
+    "affix": "Armored",
+    "mode": "atacar",
+    "common": {
+      "floor": 65,
+      "seed": 2,
+      "type": "enemy_oathless_shade",
+      "elite": false,
+      "weapon": "weapon_sword_steel",
+      "range0": 36,
+      "mode": "atacar",
+      "center": {
+        "x": 0.3450000000000001,
+        "y": 0.25
+      },
+      "id": "77-65-e39",
+      "affix": null,
+      "initialHP": 87,
+      "finalHP": 0,
+      "heroLoss": 0,
+      "postDeathLoss": 0,
+      "silence": null,
+      "defeated": false,
+      "elapsed": 0.45,
+      "firstDamage": 0.05,
+      "ttk": 0.4,
+      "firstWindup": 0.05,
+      "firstRelease": null,
+      "firstPlayerDamage": null,
+      "events": [
+        {
+          "t": 0.05,
+          "event": "dano-na-criatura",
+          "hp": 20
+        },
+        {
+          "t": 0.05,
+          "event": "preparo",
+          "action": "action_night_haunt_melee",
+          "range": 36
+        },
+        {
+          "t": 0.45,
+          "event": "dano-na-criatura",
+          "hp": 0
+        }
+      ]
+    },
+    "elite": {
+      "floor": 65,
+      "seed": 2,
+      "type": "enemy_oathless_shade",
+      "elite": false,
+      "weapon": "weapon_sword_steel",
+      "range0": 36,
+      "mode": "atacar",
+      "center": {
+        "x": 0.3450000000000001,
+        "y": 0.25
+      },
+      "id": "77-65-e38",
+      "affix": "Armored",
+      "initialHP": 109,
+      "finalHP": 0,
+      "heroLoss": 0,
+      "postDeathLoss": 0,
+      "silence": null,
+      "defeated": false,
+      "elapsed": 0.45,
+      "firstDamage": 0.05,
+      "ttk": 0.4,
+      "firstWindup": 0.05,
+      "firstRelease": null,
+      "firstPlayerDamage": null,
+      "events": [
+        {
+          "t": 0.05,
+          "event": "dano-na-criatura",
+          "hp": 42
+        },
+        {
+          "t": 0.05,
+          "event": "preparo",
+          "action": "action_night_haunt_melee",
+          "range": 36
+        },
+        {
+          "t": 0.45,
+          "event": "dano-na-criatura",
+          "hp": 0
+        }
+      ]
+    }
+  },
+  {
+    "seed": 2,
+    "type": "enemy_oathless_shade",
+    "affix": "Armored",
+    "mode": "esperar",
+    "common": {
+      "floor": 65,
+      "seed": 2,
+      "type": "enemy_oathless_shade",
+      "elite": false,
+      "weapon": "weapon_sword_steel",
+      "range0": 36,
+      "mode": "esperar",
+      "center": {
+        "x": 0.3450000000000001,
+        "y": 0.25
+      },
+      "id": "77-65-e39",
+      "affix": null,
+      "initialHP": 87,
+      "finalHP": 87,
+      "heroLoss": 20,
+      "postDeathLoss": 0,
+      "silence": null,
+      "defeated": false,
+      "elapsed": 12,
+      "firstDamage": null,
+      "ttk": null,
+      "firstWindup": 0.05,
+      "firstRelease": 0.45,
+      "firstPlayerDamage": 0.45,
+      "events": [
+        {
+          "t": 0.05,
+          "event": "preparo",
+          "action": "action_night_haunt_melee",
+          "range": 36
+        },
+        {
+          "t": 0.45,
+          "event": "liberacao",
+          "action": "action_night_haunt_melee",
+          "range": 36
+        },
+        {
+          "t": 0.45,
+          "event": "dano-no-heroi",
+          "hp": 95
+        },
+        {
+          "t": 2.25,
+          "event": "preparo",
+          "action": "action_night_haunt_special",
+          "range": 36
+        },
+        {
+          "t": 2.85,
+          "event": "liberacao",
+          "action": "action_night_haunt_special",
+          "range": 36
+        },
+        {
+          "t": 2.85,
+          "event": "dano-no-heroi",
+          "hp": 90
+        },
+        {
+          "t": 7.85,
+          "event": "preparo",
+          "action": "action_night_haunt_melee",
+          "range": 36
+        },
+        {
+          "t": 8.25,
+          "event": "liberacao",
+          "action": "action_night_haunt_melee",
+          "range": 36
+        },
+        {
+          "t": 8.25,
+          "event": "dano-no-heroi",
+          "hp": 85
+        },
+        {
+          "t": 10.05,
+          "event": "preparo",
+          "action": "action_night_haunt_special",
+          "range": 36
+        },
+        {
+          "t": 10.65,
+          "event": "liberacao",
+          "action": "action_night_haunt_special",
+          "range": 36
+        },
+        {
+          "t": 10.65,
+          "event": "dano-no-heroi",
+          "hp": 80
+        }
+      ]
+    },
+    "elite": {
+      "floor": 65,
+      "seed": 2,
+      "type": "enemy_oathless_shade",
+      "elite": false,
+      "weapon": "weapon_sword_steel",
+      "range0": 36,
+      "mode": "esperar",
+      "center": {
+        "x": 0.3450000000000001,
+        "y": 0.25
+      },
+      "id": "77-65-e38",
+      "affix": "Armored",
+      "initialHP": 109,
+      "finalHP": 109,
+      "heroLoss": 44,
+      "postDeathLoss": 0,
+      "silence": null,
+      "defeated": false,
+      "elapsed": 12,
+      "firstDamage": null,
+      "ttk": null,
+      "firstWindup": 0.05,
+      "firstRelease": 0.45,
+      "firstPlayerDamage": 0.45,
+      "events": [
+        {
+          "t": 0.05,
+          "event": "preparo",
+          "action": "action_night_haunt_melee",
+          "range": 36
+        },
+        {
+          "t": 0.45,
+          "event": "liberacao",
+          "action": "action_night_haunt_melee",
+          "range": 36
+        },
+        {
+          "t": 0.45,
+          "event": "dano-no-heroi",
+          "hp": 89
+        },
+        {
+          "t": 2.25,
+          "event": "preparo",
+          "action": "action_night_haunt_special",
+          "range": 36
+        },
+        {
+          "t": 2.85,
+          "event": "liberacao",
+          "action": "action_night_haunt_special",
+          "range": 36
+        },
+        {
+          "t": 2.85,
+          "event": "dano-no-heroi",
+          "hp": 78
+        },
+        {
+          "t": 7.85,
+          "event": "preparo",
+          "action": "action_night_haunt_melee",
+          "range": 36
+        },
+        {
+          "t": 8.25,
+          "event": "liberacao",
+          "action": "action_night_haunt_melee",
+          "range": 36
+        },
+        {
+          "t": 8.25,
+          "event": "dano-no-heroi",
+          "hp": 67
+        },
+        {
+          "t": 10.05,
+          "event": "preparo",
+          "action": "action_night_haunt_special",
+          "range": 36
+        },
+        {
+          "t": 10.65,
+          "event": "liberacao",
+          "action": "action_night_haunt_special",
+          "range": 36
+        },
+        {
+          "t": 10.65,
+          "event": "dano-no-heroi",
+          "hp": 56
+        }
+      ]
+    }
+  },
+  {
+    "seed": 3,
+    "type": "enemy_mirror_adept",
+    "affix": "Frenzied",
+    "mode": "atacar",
+    "common": {
+      "floor": 65,
+      "seed": 3,
+      "type": "enemy_mirror_adept",
+      "elite": false,
+      "weapon": "weapon_sword_steel",
+      "range0": 36,
+      "mode": "atacar",
+      "center": {
+        "x": 0.3450000000000001,
+        "y": 0.25
+      },
+      "id": "77-65-e25",
+      "affix": null,
+      "initialHP": 87,
+      "finalHP": 0,
+      "heroLoss": 0,
+      "postDeathLoss": 0,
+      "silence": null,
+      "defeated": false,
+      "elapsed": 0.45,
+      "firstDamage": 0.05,
+      "ttk": 0.4,
+      "firstWindup": 0.05,
+      "firstRelease": null,
+      "firstPlayerDamage": null,
+      "events": [
+        {
+          "t": 0.05,
+          "event": "dano-na-criatura",
+          "hp": 20
+        },
+        {
+          "t": 0.05,
+          "event": "preparo",
+          "action": "action_mirror_adept_reflective_bolt",
+          "range": 36
+        },
+        {
+          "t": 0.45,
+          "event": "dano-na-criatura",
+          "hp": 0
+        }
+      ]
+    },
+    "elite": {
+      "floor": 65,
+      "seed": 3,
+      "type": "enemy_mirror_adept",
+      "elite": false,
+      "weapon": "weapon_sword_steel",
+      "range0": 36,
+      "mode": "atacar",
+      "center": {
+        "x": 0.3450000000000001,
+        "y": 0.25
+      },
+      "id": "77-65-e24",
+      "affix": "Frenzied",
+      "initialHP": 109,
+      "finalHP": 0,
+      "heroLoss": 0,
+      "postDeathLoss": 0,
+      "silence": null,
+      "defeated": false,
+      "elapsed": 0.45,
+      "firstDamage": 0.05,
+      "ttk": 0.4,
+      "firstWindup": 0.05,
+      "firstRelease": null,
+      "firstPlayerDamage": null,
+      "events": [
+        {
+          "t": 0.05,
+          "event": "dano-na-criatura",
+          "hp": 42
+        },
+        {
+          "t": 0.05,
+          "event": "preparo",
+          "action": "action_mirror_adept_reflective_bolt",
+          "range": 36
+        },
+        {
+          "t": 0.45,
+          "event": "dano-na-criatura",
+          "hp": 0
+        }
+      ]
+    }
+  },
+  {
+    "seed": 3,
+    "type": "enemy_mirror_adept",
+    "affix": "Frenzied",
+    "mode": "esperar",
+    "common": {
+      "floor": 65,
+      "seed": 3,
+      "type": "enemy_mirror_adept",
+      "elite": false,
+      "weapon": "weapon_sword_steel",
+      "range0": 36,
+      "mode": "esperar",
+      "center": {
+        "x": 0.3450000000000001,
+        "y": 0.25
+      },
+      "id": "77-65-e25",
+      "affix": null,
+      "initialHP": 87,
+      "finalHP": 87,
+      "heroLoss": 8,
+      "postDeathLoss": 0,
+      "silence": null,
+      "defeated": false,
+      "elapsed": 12,
+      "firstDamage": null,
+      "ttk": null,
+      "firstWindup": 0.05,
+      "firstRelease": 0.7,
+      "firstPlayerDamage": 0.8,
+      "events": [
+        {
+          "t": 0.05,
+          "event": "preparo",
+          "action": "action_mirror_adept_reflective_bolt",
+          "range": 36
+        },
+        {
+          "t": 0.7,
+          "event": "liberacao",
+          "action": "action_mirror_adept_reflective_bolt",
+          "range": 36
+        },
+        {
+          "t": 0.8,
+          "event": "dano-no-heroi",
+          "hp": 96
+        },
+        {
+          "t": 3.7,
+          "event": "preparo",
+          "action": "images",
+          "range": 36
+        },
+        {
+          "t": 4.5,
+          "event": "liberacao",
+          "action": "images",
+          "range": 36
+        },
+        {
+          "t": 8.5,
+          "event": "preparo",
+          "action": "action_mirror_adept_reflective_bolt",
+          "range": 36
+        },
+        {
+          "t": 9.15,
+          "event": "liberacao",
+          "action": "action_mirror_adept_reflective_bolt",
+          "range": 36
+        },
+        {
+          "t": 9.25,
+          "event": "dano-no-heroi",
+          "hp": 92
+        }
+      ]
+    },
+    "elite": {
+      "floor": 65,
+      "seed": 3,
+      "type": "enemy_mirror_adept",
+      "elite": false,
+      "weapon": "weapon_sword_steel",
+      "range0": 36,
+      "mode": "esperar",
+      "center": {
+        "x": 0.3450000000000001,
+        "y": 0.25
+      },
+      "id": "77-65-e24",
+      "affix": "Frenzied",
+      "initialHP": 109,
+      "finalHP": 109,
+      "heroLoss": 18,
+      "postDeathLoss": 0,
+      "silence": null,
+      "defeated": false,
+      "elapsed": 12,
+      "firstDamage": null,
+      "ttk": null,
+      "firstWindup": 0.05,
+      "firstRelease": 0.55,
+      "firstPlayerDamage": 0.65,
+      "events": [
+        {
+          "t": 0.05,
+          "event": "preparo",
+          "action": "action_mirror_adept_reflective_bolt",
+          "range": 36
+        },
+        {
+          "t": 0.55,
+          "event": "liberacao",
+          "action": "action_mirror_adept_reflective_bolt",
+          "range": 36
+        },
+        {
+          "t": 0.65,
+          "event": "dano-no-heroi",
+          "hp": 91
+        },
+        {
+          "t": 2.9,
+          "event": "preparo",
+          "action": "images",
+          "range": 36
+        },
+        {
+          "t": 3.55,
+          "event": "liberacao",
+          "action": "images",
+          "range": 36
+        },
+        {
+          "t": 6.65,
+          "event": "preparo",
+          "action": "action_mirror_adept_reflective_bolt",
+          "range": 36
+        },
+        {
+          "t": 7.15,
+          "event": "liberacao",
+          "action": "action_mirror_adept_reflective_bolt",
+          "range": 36
+        },
+        {
+          "t": 7.25,
+          "event": "dano-no-heroi",
+          "hp": 82
+        },
+        {
+          "t": 9.5,
+          "event": "preparo",
+          "action": "images",
+          "range": 36
+        },
+        {
+          "t": 10.15,
+          "event": "liberacao",
+          "action": "images",
+          "range": 36
+        }
+      ]
+    }
+  }
+]

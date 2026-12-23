@@ -1,0 +1,289 @@
+{
+  "journey": [
+    {
+      "timestamp": "2026-12-12T14:12:22.384Z",
+      "activeMs": 102507,
+      "action": "Frente de combate R38",
+      "key": "0/189/101",
+      "weapon": "weapon_sword_steel",
+      "spell": "spell_ice_nova",
+      "run": 189,
+      "floor": 101,
+      "hp": 104,
+      "kills": 9616,
+      "arrows": 67,
+      "potions": 8
+    },
+    {
+      "timestamp": "2026-12-12T14:12:41.801Z",
+      "activeMs": 119890,
+      "action": "Filão do epílogo visitado após o 101",
+      "before": {
+        "day": 2020,
+        "ending": "use",
+        "completed": true,
+        "alloy": 0,
+        "corruption": 2108,
+        "epilogueDay": 1466,
+        "water": 0
+      },
+      "after": {
+        "day": 2020,
+        "ending": "use",
+        "completed": true,
+        "alloy": 0,
+        "corruption": 2108,
+        "epilogueDay": 1466,
+        "water": 0
+      },
+      "feedback": "Chegada · Cindar’s Hope"
+    },
+    {
+      "timestamp": "2026-12-12T14:14:28.793Z",
+      "activeMs": 188711,
+      "action": "Remessa para acomodar vinho R38",
+      "name": "Glândula putrefata",
+      "n": 3
+    },
+    {
+      "timestamp": "2026-12-12T14:14:42.242Z",
+      "activeMs": 199171,
+      "action": "Barril iniciado R38",
+      "before": {
+        "day": 2023,
+        "annex": "wine",
+        "grapes": 19,
+        "wine": 0,
+        "room": 99,
+        "job": null
+      },
+      "after": {
+        "day": 2023,
+        "annex": "wine",
+        "grapes": 14,
+        "wine": 0,
+        "room": 99,
+        "job": {
+          "originLots": [
+            {
+              "kind": "earned",
+              "n": 3,
+              "basis": 0,
+              "cap": 0
+            }
+          ],
+          "ready": 2025
+        }
+      },
+      "choice": "Barril de vinho · Vinho do vale"
+    },
+    {
+      "timestamp": "2026-12-12T14:15:03.318Z",
+      "activeMs": 212294,
+      "action": "Filão do epílogo visitado após o 101",
+      "before": {
+        "day": 2023,
+        "ending": "use",
+        "completed": true,
+        "alloy": 0,
+        "corruption": 2116,
+        "epilogueDay": 1466,
+        "water": 0
+      },
+      "after": {
+        "day": 2023,
+        "ending": "use",
+        "completed": true,
+        "alloy": 0,
+        "corruption": 2116,
+        "epilogueDay": 1466,
+        "water": 0
+      },
+      "available": [
+        "Beber água viva",
+        "Encher frasco de água viva",
+        "Purificação menor",
+        "Purificação avançada",
+        "Redistribuir pontos",
+        "Explorar o filão bromeciano",
+        "Orar · Pedra de Juramento",
+        "Orar · Selo de Merithus",
+        "Orar · Mastro de Senya",
+        "Recordar · As Três Águas",
+        "Anotar esta situação"
+      ],
+      "feedback": "Inscrição feita. Plante cinco sementes de trigo Thandra"
+    },
+    {
+      "timestamp": "2026-12-12T14:17:06.040Z",
+      "activeMs": 303915,
+      "action": "Filão do epílogo visitado após o 101",
+      "before": {
+        "day": 2024,
+        "ending": "use",
+        "completed": true,
+        "alloy": 0,
+        "corruption": 2128,
+        "epilogueDay": 1466,
+        "water": 0
+      },
+      "after": {
+        "day": 2024,
+        "ending": "use",
+        "completed": true,
+        "alloy": 0,
+        "corruption": 2128,
+        "epilogueDay": 1466,
+        "water": 0
+      },
+      "available": [
+        "Beber água viva",
+        "Encher frasco de água viva",
+        "Purificação menor",
+        "Purificação avançada",
+        "Redistribuir pontos",
+        "Explorar o filão bromeciano",
+        "Orar · Pedra de Juramento",
+        "Orar · Selo de Merithus",
+        "Recordar · As Três Águas",
+        "Anotar esta situação"
+      ],
+      "feedback": "Chegada · Cindar’s Hope"
+    },
+    {
+      "timestamp": "2026-12-12T14:19:03.300Z",
+      "activeMs": 369732,
+      "action": "Remessa para acomodar vinho R38",
+      "name": "Escama de dragonete",
+      "n": 431
+    },
+    {
+      "timestamp": "2026-12-12T14:19:17.054Z",
+      "activeMs": 380487,
+      "action": "Vinho recolhido R38",
+      "before": {
+        "day": 2025,
+        "annex": "wine",
+        "grapes": 14,
+        "wine": 0,
+        "room": 99,
+        "job": {
+          "originLots": [
+            {
+              "kind": "earned",
+              "n": 3,
+              "basis": 0,
+              "cap": 0
+            }
+          ],
+          "ready": 2025
+        }
+      },
+      "after": {
+        "day": 2025,
+        "annex": "wine",
+        "grapes": 14,
+        "wine": 3,
+        "room": 96,
+        "job": null
+      },
+      "choice": "Recolher · Vinho do vale",
+      "ops": [
+        "Recolher · Vinho do vale",
+        "Anotar esta situação"
+      ]
+    },
+    {
+      "timestamp": "2026-12-12T14:19:32.409Z",
+      "activeMs": 390937,
+      "action": "Espaço para o filão do epílogo R38",
+      "name": "Cenoura",
+      "n": 2
+    },
+    {
+      "timestamp": "2026-12-12T14:19:40.720Z",
+      "activeMs": 397305,
+      "action": "Filão do epílogo visitado após o 101",
+      "before": {
+        "day": 2025,
+        "ending": "use",
+        "completed": true,
+        "alloy": 0,
+        "corruption": 2138,
+        "epilogueDay": 1466,
+        "water": 0
+      },
+      "after": {
+        "day": 2025,
+        "ending": "use",
+        "completed": true,
+        "alloy": 1,
+        "corruption": 2139,
+        "epilogueDay": 2025,
+        "water": 0
+      },
+      "available": [
+        "Beber água viva",
+        "Encher frasco de água viva",
+        "Purificação menor",
+        "Purificação avançada",
+        "Redistribuir pontos",
+        "Explorar o filão bromeciano",
+        "Orar · Pedra de Juramento",
+        "Orar · Selo de Merithus",
+        "Recordar · As Três Águas",
+        "Anotar esta situação"
+      ],
+      "extractionNotice": "Liga bromeciana extraída · corrupção 2139.",
+      "feedback": "Liga bromeciana extraída · corrupção 2139."
+    },
+    {
+      "timestamp": "2026-12-12T14:21:15.625Z",
+      "activeMs": 462742,
+      "action": "Vinho despachado R38",
+      "before": {
+        "day": 2026,
+        "grapes": 14,
+        "wine": 3,
+        "room": 96,
+        "job": null
+      },
+      "after": {
+        "day": 2026,
+        "grapes": 14,
+        "wine": 0,
+        "room": 99,
+        "job": null
+      },
+      "manifest": {
+        "item_consumable_food_vale_wine": 3
+      }
+    }
+  ],
+  "receipt": [
+    {
+      "timestamp": "2026-12-12T14:21:23.175Z",
+      "activeMs": 468851,
+      "action": "Dormir até amanhã",
+      "before": {
+        "gold": 317798,
+        "corpseGold": 0,
+        "xp": 6462,
+        "level": 81,
+        "day": 2026,
+        "scene": "farm",
+        "info": "3 × Vinho do vale na remessa."
+      },
+      "after": {
+        "gold": 318158,
+        "corpseGold": 0,
+        "xp": 6462,
+        "level": 81,
+        "day": 2027,
+        "scene": "farm",
+        "info": "Dia 2027 · Você descansou. A remessa rendeu 360 ouro."
+      },
+      "delta": 360
+    }
+  ]
+}

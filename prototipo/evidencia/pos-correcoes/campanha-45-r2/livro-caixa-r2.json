@@ -1,0 +1,2420 @@
+{
+  "openingGold": 32,
+  "closingGold": 78,
+  "rows": 1709,
+  "balanceSamples": 1697,
+  "groups": {
+    "goods": {
+      "changes": 187,
+      "net": 1630
+    },
+    "market": {
+      "changes": 1,
+      "net": -55
+    },
+    "dagger": {
+      "changes": 1,
+      "net": -90
+    },
+    "Resgate na Fonte": {
+      "changes": 1,
+      "net": 21
+    },
+    "seeds": {
+      "changes": 1,
+      "net": -10
+    },
+    "arrows": {
+      "changes": 62,
+      "net": -1240
+    },
+    "repair": {
+      "changes": 7,
+      "net": -110
+    },
+    "grimório": {
+      "changes": 4,
+      "net": -100
+    }
+  },
+  "fableNet": 399,
+  "difference": -353,
+  "ledger": [
+    {
+      "line": 5,
+      "group": "goods",
+      "action": "goods",
+      "feedback": "Venda concluída · +9 ouro.",
+      "before": 32,
+      "after": 41,
+      "delta": 9
+    },
+    {
+      "line": 6,
+      "group": "goods",
+      "action": "goods",
+      "feedback": "Venda concluída · +9 ouro.",
+      "before": 41,
+      "after": 50,
+      "delta": 9
+    },
+    {
+      "line": 7,
+      "group": "goods",
+      "action": "goods",
+      "feedback": "Venda concluída · +9 ouro.",
+      "before": 50,
+      "after": 59,
+      "delta": 9
+    },
+    {
+      "line": 8,
+      "group": "goods",
+      "action": "goods",
+      "feedback": "Venda concluída · +9 ouro.",
+      "before": 59,
+      "after": 68,
+      "delta": 9
+    },
+    {
+      "line": 9,
+      "group": "goods",
+      "action": "goods",
+      "feedback": "Venda concluída · +9 ouro.",
+      "before": 68,
+      "after": 77,
+      "delta": 9
+    },
+    {
+      "line": 10,
+      "group": "goods",
+      "action": "goods",
+      "feedback": "Venda concluída · +9 ouro.",
+      "before": 77,
+      "after": 86,
+      "delta": 9
+    },
+    {
+      "line": 11,
+      "group": "goods",
+      "action": "goods",
+      "feedback": "Venda concluída · +9 ouro.",
+      "before": 86,
+      "after": 95,
+      "delta": 9
+    },
+    {
+      "line": 12,
+      "group": "goods",
+      "action": "goods",
+      "feedback": "Venda concluída · +9 ouro.",
+      "before": 95,
+      "after": 104,
+      "delta": 9
+    },
+    {
+      "line": 13,
+      "group": "goods",
+      "action": "goods",
+      "feedback": "Venda concluída · +9 ouro.",
+      "before": 104,
+      "after": 113,
+      "delta": 9
+    },
+    {
+      "line": 14,
+      "group": "goods",
+      "action": "goods",
+      "feedback": "Venda concluída · +9 ouro.",
+      "before": 113,
+      "after": 122,
+      "delta": 9
+    },
+    {
+      "line": 15,
+      "group": "goods",
+      "action": "goods",
+      "feedback": "Venda concluída · +9 ouro.",
+      "before": 122,
+      "after": 131,
+      "delta": 9
+    },
+    {
+      "line": 16,
+      "group": "goods",
+      "action": "goods",
+      "feedback": "Venda concluída · +9 ouro.",
+      "before": 131,
+      "after": 140,
+      "delta": 9
+    },
+    {
+      "line": 17,
+      "group": "goods",
+      "action": "goods",
+      "feedback": "Venda concluída · +9 ouro.",
+      "before": 140,
+      "after": 149,
+      "delta": 9
+    },
+    {
+      "line": 18,
+      "group": "goods",
+      "action": "goods",
+      "feedback": "Venda concluída · +9 ouro.",
+      "before": 149,
+      "after": 158,
+      "delta": 9
+    },
+    {
+      "line": 19,
+      "group": "goods",
+      "action": "goods",
+      "feedback": "Venda concluída · +9 ouro.",
+      "before": 158,
+      "after": 167,
+      "delta": 9
+    },
+    {
+      "line": 20,
+      "group": "goods",
+      "action": "goods",
+      "feedback": "Venda concluída · +9 ouro.",
+      "before": 167,
+      "after": 176,
+      "delta": 9
+    },
+    {
+      "line": 21,
+      "group": "goods",
+      "action": "goods",
+      "feedback": "Venda concluída · +7 ouro.",
+      "before": 176,
+      "after": 183,
+      "delta": 7
+    },
+    {
+      "line": 22,
+      "group": "market",
+      "action": "market",
+      "feedback": "Arco básico na mão principal.",
+      "before": 183,
+      "after": 128,
+      "delta": -55
+    },
+    {
+      "line": 23,
+      "group": "dagger",
+      "action": "dagger",
+      "feedback": "Adaga de cobre na mão secundária.",
+      "before": 128,
+      "after": 38,
+      "delta": -90
+    },
+    {
+      "line": 24,
+      "group": "goods",
+      "action": "goods",
+      "feedback": "Venda concluída · +9 ouro.",
+      "before": 38,
+      "after": 47,
+      "delta": 9
+    },
+    {
+      "line": 25,
+      "group": "goods",
+      "action": "goods",
+      "feedback": "Venda concluída · +7 ouro.",
+      "before": 47,
+      "after": 54,
+      "delta": 7
+    },
+    {
+      "line": 26,
+      "group": "goods",
+      "action": "goods",
+      "feedback": "Venda concluída · +9 ouro.",
+      "before": 54,
+      "after": 63,
+      "delta": 9
+    },
+    {
+      "line": 27,
+      "group": "goods",
+      "action": "goods",
+      "feedback": "Venda concluída · +1 ouro.",
+      "before": 63,
+      "after": 64,
+      "delta": 1
+    },
+    {
+      "line": 28,
+      "group": "goods",
+      "action": "goods",
+      "feedback": "Venda concluída · +7 ouro.",
+      "before": 64,
+      "after": 71,
+      "delta": 7
+    },
+    {
+      "line": 29,
+      "group": "goods",
+      "action": "goods",
+      "feedback": "Venda concluída · +9 ouro.",
+      "before": 71,
+      "after": 80,
+      "delta": 9
+    },
+    {
+      "line": 30,
+      "group": "goods",
+      "action": "goods",
+      "feedback": "Venda concluída · +1 ouro.",
+      "before": 80,
+      "after": 81,
+      "delta": 1
+    },
+    {
+      "line": 31,
+      "group": "goods",
+      "action": "goods",
+      "feedback": "Venda concluída · +7 ouro.",
+      "before": 81,
+      "after": 88,
+      "delta": 7
+    },
+    {
+      "line": 32,
+      "group": "goods",
+      "action": "goods",
+      "feedback": "Venda concluída · +9 ouro.",
+      "before": 88,
+      "after": 97,
+      "delta": 9
+    },
+    {
+      "line": 33,
+      "group": "goods",
+      "action": "goods",
+      "feedback": "Venda concluída · +1 ouro.",
+      "before": 97,
+      "after": 98,
+      "delta": 1
+    },
+    {
+      "line": 34,
+      "group": "goods",
+      "action": "goods",
+      "feedback": "Venda concluída · +7 ouro.",
+      "before": 98,
+      "after": 105,
+      "delta": 7
+    },
+    {
+      "line": 35,
+      "group": "goods",
+      "action": "goods",
+      "feedback": "Venda concluída · +9 ouro.",
+      "before": 105,
+      "after": 114,
+      "delta": 9
+    },
+    {
+      "line": 36,
+      "group": "goods",
+      "action": "goods",
+      "feedback": "Venda concluída · +1 ouro.",
+      "before": 114,
+      "after": 115,
+      "delta": 1
+    },
+    {
+      "line": 37,
+      "group": "goods",
+      "action": "goods",
+      "feedback": "Venda concluída · +12 ouro.",
+      "before": 115,
+      "after": 127,
+      "delta": 12
+    },
+    {
+      "line": 38,
+      "group": "goods",
+      "action": "goods",
+      "feedback": "Venda concluída · +7 ouro.",
+      "before": 127,
+      "after": 134,
+      "delta": 7
+    },
+    {
+      "line": 39,
+      "group": "goods",
+      "action": "goods",
+      "feedback": "Venda concluída · +9 ouro.",
+      "before": 134,
+      "after": 143,
+      "delta": 9
+    },
+    {
+      "line": 40,
+      "group": "goods",
+      "action": "goods",
+      "feedback": "Venda concluída · +1 ouro.",
+      "before": 143,
+      "after": 144,
+      "delta": 1
+    },
+    {
+      "line": 41,
+      "group": "goods",
+      "action": "goods",
+      "feedback": "Venda concluída · +12 ouro.",
+      "before": 144,
+      "after": 156,
+      "delta": 12
+    },
+    {
+      "line": 42,
+      "group": "goods",
+      "action": "goods",
+      "feedback": "Venda concluída · +7 ouro.",
+      "before": 156,
+      "after": 163,
+      "delta": 7
+    },
+    {
+      "line": 43,
+      "group": "goods",
+      "action": "goods",
+      "feedback": "Venda concluída · +9 ouro.",
+      "before": 163,
+      "after": 172,
+      "delta": 9
+    },
+    {
+      "line": 44,
+      "group": "goods",
+      "action": "goods",
+      "feedback": "Venda concluída · +1 ouro.",
+      "before": 172,
+      "after": 173,
+      "delta": 1
+    },
+    {
+      "line": 45,
+      "group": "goods",
+      "action": "goods",
+      "feedback": "Venda concluída · +12 ouro.",
+      "before": 173,
+      "after": 185,
+      "delta": 12
+    },
+    {
+      "line": 85,
+      "group": "Resgate na Fonte",
+      "action": "Resgate na Fonte",
+      "feedback": "Pertences recuperados.",
+      "before": 185,
+      "after": 206,
+      "delta": 21
+    },
+    {
+      "line": 91,
+      "group": "seeds",
+      "action": "seeds",
+      "feedback": "Compra concluída · Semente de trigo.",
+      "before": 206,
+      "after": 196,
+      "delta": -10
+    },
+    {
+      "line": 160,
+      "group": "arrows",
+      "action": "arrows",
+      "feedback": "Compra concluída · Flecha de madeira.",
+      "before": 196,
+      "after": 176,
+      "delta": -20
+    },
+    {
+      "line": 161,
+      "group": "arrows",
+      "action": "arrows",
+      "feedback": "Compra concluída · Flecha de madeira.",
+      "before": 176,
+      "after": 156,
+      "delta": -20
+    },
+    {
+      "line": 162,
+      "group": "arrows",
+      "action": "arrows",
+      "feedback": "Compra concluída · Flecha de madeira.",
+      "before": 156,
+      "after": 136,
+      "delta": -20
+    },
+    {
+      "line": 163,
+      "group": "arrows",
+      "action": "arrows",
+      "feedback": "Compra concluída · Flecha de madeira.",
+      "before": 136,
+      "after": 116,
+      "delta": -20
+    },
+    {
+      "line": 164,
+      "group": "arrows",
+      "action": "arrows",
+      "feedback": "Arco básico na mão principal.",
+      "before": 116,
+      "after": 96,
+      "delta": -20
+    },
+    {
+      "line": 275,
+      "group": "arrows",
+      "action": "arrows",
+      "feedback": "Compra concluída · Flecha de madeira.",
+      "before": 96,
+      "after": 76,
+      "delta": -20
+    },
+    {
+      "line": 276,
+      "group": "arrows",
+      "action": "arrows",
+      "feedback": "Compra concluída · Flecha de madeira.",
+      "before": 76,
+      "after": 56,
+      "delta": -20
+    },
+    {
+      "line": 277,
+      "group": "arrows",
+      "action": "arrows",
+      "feedback": "Compra concluída · Flecha de madeira.",
+      "before": 56,
+      "after": 36,
+      "delta": -20
+    },
+    {
+      "line": 278,
+      "group": "arrows",
+      "action": "arrows",
+      "feedback": "Arco básico na mão principal.",
+      "before": 36,
+      "after": 16,
+      "delta": -20
+    },
+    {
+      "line": 280,
+      "group": "goods",
+      "action": "goods",
+      "feedback": "Venda concluída · +9 ouro.",
+      "before": 16,
+      "after": 25,
+      "delta": 9
+    },
+    {
+      "line": 281,
+      "group": "goods",
+      "action": "goods",
+      "feedback": "Venda concluída · +9 ouro.",
+      "before": 25,
+      "after": 34,
+      "delta": 9
+    },
+    {
+      "line": 282,
+      "group": "goods",
+      "action": "goods",
+      "feedback": "Venda concluída · +9 ouro.",
+      "before": 34,
+      "after": 43,
+      "delta": 9
+    },
+    {
+      "line": 283,
+      "group": "goods",
+      "action": "goods",
+      "feedback": "Venda concluída · +9 ouro.",
+      "before": 43,
+      "after": 52,
+      "delta": 9
+    },
+    {
+      "line": 284,
+      "group": "goods",
+      "action": "goods",
+      "feedback": "Venda concluída · +9 ouro.",
+      "before": 52,
+      "after": 61,
+      "delta": 9
+    },
+    {
+      "line": 285,
+      "group": "goods",
+      "action": "goods",
+      "feedback": "Venda concluída · +9 ouro.",
+      "before": 61,
+      "after": 70,
+      "delta": 9
+    },
+    {
+      "line": 286,
+      "group": "goods",
+      "action": "goods",
+      "feedback": "Venda concluída · +9 ouro.",
+      "before": 70,
+      "after": 79,
+      "delta": 9
+    },
+    {
+      "line": 287,
+      "group": "goods",
+      "action": "goods",
+      "feedback": "Venda concluída · +9 ouro.",
+      "before": 79,
+      "after": 88,
+      "delta": 9
+    },
+    {
+      "line": 288,
+      "group": "goods",
+      "action": "goods",
+      "feedback": "Venda concluída · +9 ouro.",
+      "before": 88,
+      "after": 97,
+      "delta": 9
+    },
+    {
+      "line": 289,
+      "group": "goods",
+      "action": "goods",
+      "feedback": "Venda concluída · +9 ouro.",
+      "before": 97,
+      "after": 106,
+      "delta": 9
+    },
+    {
+      "line": 290,
+      "group": "goods",
+      "action": "goods",
+      "feedback": "Venda concluída · +9 ouro.",
+      "before": 106,
+      "after": 115,
+      "delta": 9
+    },
+    {
+      "line": 291,
+      "group": "goods",
+      "action": "goods",
+      "feedback": "Venda concluída · +9 ouro.",
+      "before": 115,
+      "after": 124,
+      "delta": 9
+    },
+    {
+      "line": 292,
+      "group": "goods",
+      "action": "goods",
+      "feedback": "Venda concluída · +9 ouro.",
+      "before": 124,
+      "after": 133,
+      "delta": 9
+    },
+    {
+      "line": 293,
+      "group": "goods",
+      "action": "goods",
+      "feedback": "Venda concluída · +9 ouro.",
+      "before": 133,
+      "after": 142,
+      "delta": 9
+    },
+    {
+      "line": 294,
+      "group": "goods",
+      "action": "goods",
+      "feedback": "Venda concluída · +9 ouro.",
+      "before": 142,
+      "after": 151,
+      "delta": 9
+    },
+    {
+      "line": 295,
+      "group": "goods",
+      "action": "goods",
+      "feedback": "Venda concluída · +9 ouro.",
+      "before": 151,
+      "after": 160,
+      "delta": 9
+    },
+    {
+      "line": 296,
+      "group": "goods",
+      "action": "goods",
+      "feedback": "Venda concluída · +9 ouro.",
+      "before": 160,
+      "after": 169,
+      "delta": 9
+    },
+    {
+      "line": 297,
+      "group": "goods",
+      "action": "goods",
+      "feedback": "Venda concluída · +9 ouro.",
+      "before": 169,
+      "after": 178,
+      "delta": 9
+    },
+    {
+      "line": 298,
+      "group": "goods",
+      "action": "goods",
+      "feedback": "Venda concluída · +9 ouro.",
+      "before": 178,
+      "after": 187,
+      "delta": 9
+    },
+    {
+      "line": 353,
+      "group": "repair",
+      "action": "repair",
+      "feedback": "Espada de ferro na mão principal.",
+      "before": 187,
+      "after": 152,
+      "delta": -35
+    },
+    {
+      "line": 355,
+      "group": "grimório",
+      "action": "Aprendizado no Arquivo: Aprender Eco de Anya",
+      "feedback": "Eco de Anya adicionada ao grimório.",
+      "before": 152,
+      "after": 127,
+      "delta": -25
+    },
+    {
+      "line": 357,
+      "group": "grimório",
+      "action": "Aprendizado no Arquivo: Aprender Ruptura de Senya",
+      "feedback": "Ruptura de Senya adicionada ao grimório.",
+      "before": 127,
+      "after": 102,
+      "delta": -25
+    },
+    {
+      "line": 359,
+      "group": "grimório",
+      "action": "Aprendizado no Arquivo: Aprender Barreira Arcana",
+      "feedback": "Barreira Arcana adicionada ao grimório.",
+      "before": 102,
+      "after": 77,
+      "delta": -25
+    },
+    {
+      "line": 361,
+      "group": "grimório",
+      "action": "Aprendizado no Arquivo: Aprender Fireball",
+      "feedback": "Fireball adicionada ao grimório.",
+      "before": 77,
+      "after": 52,
+      "delta": -25
+    },
+    {
+      "line": 365,
+      "group": "goods",
+      "action": "goods",
+      "feedback": "Venda concluída · +9 ouro.",
+      "before": 52,
+      "after": 61,
+      "delta": 9
+    },
+    {
+      "line": 366,
+      "group": "goods",
+      "action": "goods",
+      "feedback": "Venda concluída · +9 ouro.",
+      "before": 61,
+      "after": 70,
+      "delta": 9
+    },
+    {
+      "line": 367,
+      "group": "goods",
+      "action": "goods",
+      "feedback": "Venda concluída · +9 ouro.",
+      "before": 70,
+      "after": 79,
+      "delta": 9
+    },
+    {
+      "line": 368,
+      "group": "goods",
+      "action": "goods",
+      "feedback": "Venda concluída · +9 ouro.",
+      "before": 79,
+      "after": 88,
+      "delta": 9
+    },
+    {
+      "line": 369,
+      "group": "goods",
+      "action": "goods",
+      "feedback": "Venda concluída · +9 ouro.",
+      "before": 88,
+      "after": 97,
+      "delta": 9
+    },
+    {
+      "line": 370,
+      "group": "goods",
+      "action": "goods",
+      "feedback": "Venda concluída · +9 ouro.",
+      "before": 97,
+      "after": 106,
+      "delta": 9
+    },
+    {
+      "line": 371,
+      "group": "goods",
+      "action": "goods",
+      "feedback": "Venda concluída · +9 ouro.",
+      "before": 106,
+      "after": 115,
+      "delta": 9
+    },
+    {
+      "line": 372,
+      "group": "goods",
+      "action": "goods",
+      "feedback": "Venda concluída · +9 ouro.",
+      "before": 115,
+      "after": 124,
+      "delta": 9
+    },
+    {
+      "line": 373,
+      "group": "goods",
+      "action": "goods",
+      "feedback": "Venda concluída · +9 ouro.",
+      "before": 124,
+      "after": 133,
+      "delta": 9
+    },
+    {
+      "line": 374,
+      "group": "goods",
+      "action": "goods",
+      "feedback": "Venda concluída · +9 ouro.",
+      "before": 133,
+      "after": 142,
+      "delta": 9
+    },
+    {
+      "line": 375,
+      "group": "goods",
+      "action": "goods",
+      "feedback": "Venda concluída · +9 ouro.",
+      "before": 142,
+      "after": 151,
+      "delta": 9
+    },
+    {
+      "line": 376,
+      "group": "goods",
+      "action": "goods",
+      "feedback": "Venda concluída · +9 ouro.",
+      "before": 151,
+      "after": 160,
+      "delta": 9
+    },
+    {
+      "line": 377,
+      "group": "goods",
+      "action": "goods",
+      "feedback": "Venda concluída · +9 ouro.",
+      "before": 160,
+      "after": 169,
+      "delta": 9
+    },
+    {
+      "line": 378,
+      "group": "goods",
+      "action": "goods",
+      "feedback": "Venda concluída · +9 ouro.",
+      "before": 169,
+      "after": 178,
+      "delta": 9
+    },
+    {
+      "line": 379,
+      "group": "goods",
+      "action": "goods",
+      "feedback": "Venda concluída · +9 ouro.",
+      "before": 178,
+      "after": 187,
+      "delta": 9
+    },
+    {
+      "line": 439,
+      "group": "arrows",
+      "action": "arrows",
+      "feedback": "Compra concluída · Flecha de madeira.",
+      "before": 187,
+      "after": 167,
+      "delta": -20
+    },
+    {
+      "line": 440,
+      "group": "arrows",
+      "action": "arrows",
+      "feedback": "Compra concluída · Flecha de madeira.",
+      "before": 167,
+      "after": 147,
+      "delta": -20
+    },
+    {
+      "line": 441,
+      "group": "arrows",
+      "action": "arrows",
+      "feedback": "Compra concluída · Flecha de madeira.",
+      "before": 147,
+      "after": 127,
+      "delta": -20
+    },
+    {
+      "line": 442,
+      "group": "arrows",
+      "action": "arrows",
+      "feedback": "Compra concluída · Flecha de madeira.",
+      "before": 127,
+      "after": 107,
+      "delta": -20
+    },
+    {
+      "line": 443,
+      "group": "arrows",
+      "action": "arrows",
+      "feedback": "Arco básico na mão principal.",
+      "before": 107,
+      "after": 87,
+      "delta": -20
+    },
+    {
+      "line": 567,
+      "group": "arrows",
+      "action": "arrows",
+      "feedback": "Compra concluída · Flecha de madeira.",
+      "before": 87,
+      "after": 67,
+      "delta": -20
+    },
+    {
+      "line": 568,
+      "group": "arrows",
+      "action": "arrows",
+      "feedback": "Compra concluída · Flecha de madeira.",
+      "before": 67,
+      "after": 47,
+      "delta": -20
+    },
+    {
+      "line": 569,
+      "group": "arrows",
+      "action": "arrows",
+      "feedback": "Compra concluída · Flecha de madeira.",
+      "before": 47,
+      "after": 27,
+      "delta": -20
+    },
+    {
+      "line": 570,
+      "group": "arrows",
+      "action": "arrows",
+      "feedback": "Arco básico na mão principal.",
+      "before": 27,
+      "after": 7,
+      "delta": -20
+    },
+    {
+      "line": 572,
+      "group": "goods",
+      "action": "goods",
+      "feedback": "Venda concluída · +9 ouro.",
+      "before": 7,
+      "after": 16,
+      "delta": 9
+    },
+    {
+      "line": 573,
+      "group": "goods",
+      "action": "goods",
+      "feedback": "Venda concluída · +9 ouro.",
+      "before": 16,
+      "after": 25,
+      "delta": 9
+    },
+    {
+      "line": 574,
+      "group": "goods",
+      "action": "goods",
+      "feedback": "Venda concluída · +9 ouro.",
+      "before": 25,
+      "after": 34,
+      "delta": 9
+    },
+    {
+      "line": 575,
+      "group": "goods",
+      "action": "goods",
+      "feedback": "Venda concluída · +9 ouro.",
+      "before": 34,
+      "after": 43,
+      "delta": 9
+    },
+    {
+      "line": 576,
+      "group": "goods",
+      "action": "goods",
+      "feedback": "Venda concluída · +9 ouro.",
+      "before": 43,
+      "after": 52,
+      "delta": 9
+    },
+    {
+      "line": 577,
+      "group": "goods",
+      "action": "goods",
+      "feedback": "Venda concluída · +9 ouro.",
+      "before": 52,
+      "after": 61,
+      "delta": 9
+    },
+    {
+      "line": 578,
+      "group": "goods",
+      "action": "goods",
+      "feedback": "Venda concluída · +9 ouro.",
+      "before": 61,
+      "after": 70,
+      "delta": 9
+    },
+    {
+      "line": 579,
+      "group": "goods",
+      "action": "goods",
+      "feedback": "Venda concluída · +9 ouro.",
+      "before": 70,
+      "after": 79,
+      "delta": 9
+    },
+    {
+      "line": 580,
+      "group": "goods",
+      "action": "goods",
+      "feedback": "Venda concluída · +9 ouro.",
+      "before": 79,
+      "after": 88,
+      "delta": 9
+    },
+    {
+      "line": 581,
+      "group": "goods",
+      "action": "goods",
+      "feedback": "Venda concluída · +9 ouro.",
+      "before": 88,
+      "after": 97,
+      "delta": 9
+    },
+    {
+      "line": 582,
+      "group": "goods",
+      "action": "goods",
+      "feedback": "Venda concluída · +9 ouro.",
+      "before": 97,
+      "after": 106,
+      "delta": 9
+    },
+    {
+      "line": 583,
+      "group": "goods",
+      "action": "goods",
+      "feedback": "Venda concluída · +9 ouro.",
+      "before": 106,
+      "after": 115,
+      "delta": 9
+    },
+    {
+      "line": 584,
+      "group": "goods",
+      "action": "goods",
+      "feedback": "Venda concluída · +9 ouro.",
+      "before": 115,
+      "after": 124,
+      "delta": 9
+    },
+    {
+      "line": 585,
+      "group": "goods",
+      "action": "goods",
+      "feedback": "Venda concluída · +9 ouro.",
+      "before": 124,
+      "after": 133,
+      "delta": 9
+    },
+    {
+      "line": 586,
+      "group": "goods",
+      "action": "goods",
+      "feedback": "Venda concluída · +9 ouro.",
+      "before": 133,
+      "after": 142,
+      "delta": 9
+    },
+    {
+      "line": 587,
+      "group": "goods",
+      "action": "goods",
+      "feedback": "Venda concluída · +9 ouro.",
+      "before": 142,
+      "after": 151,
+      "delta": 9
+    },
+    {
+      "line": 588,
+      "group": "goods",
+      "action": "goods",
+      "feedback": "Venda concluída · +9 ouro.",
+      "before": 151,
+      "after": 160,
+      "delta": 9
+    },
+    {
+      "line": 589,
+      "group": "goods",
+      "action": "goods",
+      "feedback": "Venda concluída · +9 ouro.",
+      "before": 160,
+      "after": 169,
+      "delta": 9
+    },
+    {
+      "line": 590,
+      "group": "goods",
+      "action": "goods",
+      "feedback": "Venda concluída · +9 ouro.",
+      "before": 169,
+      "after": 178,
+      "delta": 9
+    },
+    {
+      "line": 591,
+      "group": "goods",
+      "action": "goods",
+      "feedback": "Venda concluída · +9 ouro.",
+      "before": 178,
+      "after": 187,
+      "delta": 9
+    },
+    {
+      "line": 611,
+      "group": "repair",
+      "action": "repair",
+      "feedback": "Espada de ferro na mão principal.",
+      "before": 187,
+      "after": 170,
+      "delta": -17
+    },
+    {
+      "line": 721,
+      "group": "arrows",
+      "action": "arrows",
+      "feedback": "Compra concluída · Flecha de madeira.",
+      "before": 170,
+      "after": 150,
+      "delta": -20
+    },
+    {
+      "line": 722,
+      "group": "arrows",
+      "action": "arrows",
+      "feedback": "Compra concluída · Flecha de madeira.",
+      "before": 150,
+      "after": 130,
+      "delta": -20
+    },
+    {
+      "line": 723,
+      "group": "arrows",
+      "action": "arrows",
+      "feedback": "Compra concluída · Flecha de madeira.",
+      "before": 130,
+      "after": 110,
+      "delta": -20
+    },
+    {
+      "line": 724,
+      "group": "arrows",
+      "action": "arrows",
+      "feedback": "Compra concluída · Flecha de madeira.",
+      "before": 110,
+      "after": 90,
+      "delta": -20
+    },
+    {
+      "line": 725,
+      "group": "arrows",
+      "action": "arrows",
+      "feedback": "Arco básico na mão principal.",
+      "before": 90,
+      "after": 70,
+      "delta": -20
+    },
+    {
+      "line": 826,
+      "group": "arrows",
+      "action": "arrows",
+      "feedback": "Compra concluída · Flecha de madeira.",
+      "before": 70,
+      "after": 50,
+      "delta": -20
+    },
+    {
+      "line": 827,
+      "group": "arrows",
+      "action": "arrows",
+      "feedback": "Compra concluída · Flecha de madeira.",
+      "before": 50,
+      "after": 30,
+      "delta": -20
+    },
+    {
+      "line": 828,
+      "group": "arrows",
+      "action": "arrows",
+      "feedback": "Compra concluída · Flecha de madeira.",
+      "before": 30,
+      "after": 10,
+      "delta": -20
+    },
+    {
+      "line": 830,
+      "group": "goods",
+      "action": "goods",
+      "feedback": "Venda concluída · +9 ouro.",
+      "before": 10,
+      "after": 19,
+      "delta": 9
+    },
+    {
+      "line": 831,
+      "group": "goods",
+      "action": "goods",
+      "feedback": "Venda concluída · +9 ouro.",
+      "before": 19,
+      "after": 28,
+      "delta": 9
+    },
+    {
+      "line": 832,
+      "group": "goods",
+      "action": "goods",
+      "feedback": "Venda concluída · +9 ouro.",
+      "before": 28,
+      "after": 37,
+      "delta": 9
+    },
+    {
+      "line": 833,
+      "group": "goods",
+      "action": "goods",
+      "feedback": "Venda concluída · +9 ouro.",
+      "before": 37,
+      "after": 46,
+      "delta": 9
+    },
+    {
+      "line": 834,
+      "group": "goods",
+      "action": "goods",
+      "feedback": "Venda concluída · +9 ouro.",
+      "before": 46,
+      "after": 55,
+      "delta": 9
+    },
+    {
+      "line": 835,
+      "group": "goods",
+      "action": "goods",
+      "feedback": "Venda concluída · +9 ouro.",
+      "before": 55,
+      "after": 64,
+      "delta": 9
+    },
+    {
+      "line": 836,
+      "group": "goods",
+      "action": "goods",
+      "feedback": "Venda concluída · +9 ouro.",
+      "before": 64,
+      "after": 73,
+      "delta": 9
+    },
+    {
+      "line": 837,
+      "group": "goods",
+      "action": "goods",
+      "feedback": "Venda concluída · +9 ouro.",
+      "before": 73,
+      "after": 82,
+      "delta": 9
+    },
+    {
+      "line": 838,
+      "group": "goods",
+      "action": "goods",
+      "feedback": "Venda concluída · +9 ouro.",
+      "before": 82,
+      "after": 91,
+      "delta": 9
+    },
+    {
+      "line": 839,
+      "group": "goods",
+      "action": "goods",
+      "feedback": "Venda concluída · +9 ouro.",
+      "before": 91,
+      "after": 100,
+      "delta": 9
+    },
+    {
+      "line": 840,
+      "group": "goods",
+      "action": "goods",
+      "feedback": "Venda concluída · +9 ouro.",
+      "before": 100,
+      "after": 109,
+      "delta": 9
+    },
+    {
+      "line": 841,
+      "group": "goods",
+      "action": "goods",
+      "feedback": "Venda concluída · +9 ouro.",
+      "before": 109,
+      "after": 118,
+      "delta": 9
+    },
+    {
+      "line": 842,
+      "group": "goods",
+      "action": "goods",
+      "feedback": "Venda concluída · +9 ouro.",
+      "before": 118,
+      "after": 127,
+      "delta": 9
+    },
+    {
+      "line": 843,
+      "group": "goods",
+      "action": "goods",
+      "feedback": "Venda concluída · +9 ouro.",
+      "before": 127,
+      "after": 136,
+      "delta": 9
+    },
+    {
+      "line": 844,
+      "group": "goods",
+      "action": "goods",
+      "feedback": "Venda concluída · +9 ouro.",
+      "before": 136,
+      "after": 145,
+      "delta": 9
+    },
+    {
+      "line": 845,
+      "group": "goods",
+      "action": "goods",
+      "feedback": "Venda concluída · +9 ouro.",
+      "before": 145,
+      "after": 154,
+      "delta": 9
+    },
+    {
+      "line": 846,
+      "group": "goods",
+      "action": "goods",
+      "feedback": "Venda concluída · +9 ouro.",
+      "before": 154,
+      "after": 163,
+      "delta": 9
+    },
+    {
+      "line": 847,
+      "group": "goods",
+      "action": "goods",
+      "feedback": "Venda concluída · +9 ouro.",
+      "before": 163,
+      "after": 172,
+      "delta": 9
+    },
+    {
+      "line": 848,
+      "group": "goods",
+      "action": "goods",
+      "feedback": "Venda concluída · +9 ouro.",
+      "before": 172,
+      "after": 181,
+      "delta": 9
+    },
+    {
+      "line": 849,
+      "group": "repair",
+      "action": "repair",
+      "feedback": "Espada de ferro na mão principal.",
+      "before": 181,
+      "after": 159,
+      "delta": -22
+    },
+    {
+      "line": 896,
+      "group": "arrows",
+      "action": "arrows",
+      "feedback": "Compra concluída · Flecha de madeira.",
+      "before": 159,
+      "after": 139,
+      "delta": -20
+    },
+    {
+      "line": 897,
+      "group": "arrows",
+      "action": "arrows",
+      "feedback": "Compra concluída · Flecha de madeira.",
+      "before": 139,
+      "after": 119,
+      "delta": -20
+    },
+    {
+      "line": 898,
+      "group": "arrows",
+      "action": "arrows",
+      "feedback": "Compra concluída · Flecha de madeira.",
+      "before": 119,
+      "after": 99,
+      "delta": -20
+    },
+    {
+      "line": 899,
+      "group": "arrows",
+      "action": "arrows",
+      "feedback": "Compra concluída · Flecha de madeira.",
+      "before": 99,
+      "after": 79,
+      "delta": -20
+    },
+    {
+      "line": 900,
+      "group": "arrows",
+      "action": "arrows",
+      "feedback": "Compra concluída · Flecha de madeira.",
+      "before": 79,
+      "after": 59,
+      "delta": -20
+    },
+    {
+      "line": 986,
+      "group": "arrows",
+      "action": "arrows",
+      "feedback": "Compra concluída · Flecha de madeira.",
+      "before": 59,
+      "after": 39,
+      "delta": -20
+    },
+    {
+      "line": 987,
+      "group": "arrows",
+      "action": "arrows",
+      "feedback": "Compra concluída · Flecha de madeira.",
+      "before": 39,
+      "after": 19,
+      "delta": -20
+    },
+    {
+      "line": 989,
+      "group": "goods",
+      "action": "goods",
+      "feedback": "Venda concluída · +9 ouro.",
+      "before": 19,
+      "after": 28,
+      "delta": 9
+    },
+    {
+      "line": 990,
+      "group": "goods",
+      "action": "goods",
+      "feedback": "Venda concluída · +9 ouro.",
+      "before": 28,
+      "after": 37,
+      "delta": 9
+    },
+    {
+      "line": 991,
+      "group": "goods",
+      "action": "goods",
+      "feedback": "Venda concluída · +9 ouro.",
+      "before": 37,
+      "after": 46,
+      "delta": 9
+    },
+    {
+      "line": 992,
+      "group": "goods",
+      "action": "goods",
+      "feedback": "Venda concluída · +9 ouro.",
+      "before": 46,
+      "after": 55,
+      "delta": 9
+    },
+    {
+      "line": 993,
+      "group": "goods",
+      "action": "goods",
+      "feedback": "Venda concluída · +9 ouro.",
+      "before": 55,
+      "after": 64,
+      "delta": 9
+    },
+    {
+      "line": 994,
+      "group": "goods",
+      "action": "goods",
+      "feedback": "Venda concluída · +9 ouro.",
+      "before": 64,
+      "after": 73,
+      "delta": 9
+    },
+    {
+      "line": 995,
+      "group": "goods",
+      "action": "goods",
+      "feedback": "Venda concluída · +9 ouro.",
+      "before": 73,
+      "after": 82,
+      "delta": 9
+    },
+    {
+      "line": 996,
+      "group": "goods",
+      "action": "goods",
+      "feedback": "Venda concluída · +9 ouro.",
+      "before": 82,
+      "after": 91,
+      "delta": 9
+    },
+    {
+      "line": 997,
+      "group": "goods",
+      "action": "goods",
+      "feedback": "Venda concluída · +9 ouro.",
+      "before": 91,
+      "after": 100,
+      "delta": 9
+    },
+    {
+      "line": 998,
+      "group": "goods",
+      "action": "goods",
+      "feedback": "Venda concluída · +9 ouro.",
+      "before": 100,
+      "after": 109,
+      "delta": 9
+    },
+    {
+      "line": 999,
+      "group": "goods",
+      "action": "goods",
+      "feedback": "Venda concluída · +9 ouro.",
+      "before": 109,
+      "after": 118,
+      "delta": 9
+    },
+    {
+      "line": 1000,
+      "group": "goods",
+      "action": "goods",
+      "feedback": "Venda concluída · +9 ouro.",
+      "before": 118,
+      "after": 127,
+      "delta": 9
+    },
+    {
+      "line": 1001,
+      "group": "goods",
+      "action": "goods",
+      "feedback": "Venda concluída · +9 ouro.",
+      "before": 127,
+      "after": 136,
+      "delta": 9
+    },
+    {
+      "line": 1002,
+      "group": "goods",
+      "action": "goods",
+      "feedback": "Venda concluída · +9 ouro.",
+      "before": 136,
+      "after": 145,
+      "delta": 9
+    },
+    {
+      "line": 1003,
+      "group": "goods",
+      "action": "goods",
+      "feedback": "Venda concluída · +9 ouro.",
+      "before": 145,
+      "after": 154,
+      "delta": 9
+    },
+    {
+      "line": 1004,
+      "group": "goods",
+      "action": "goods",
+      "feedback": "Venda concluída · +9 ouro.",
+      "before": 154,
+      "after": 163,
+      "delta": 9
+    },
+    {
+      "line": 1005,
+      "group": "goods",
+      "action": "goods",
+      "feedback": "Venda concluída · +9 ouro.",
+      "before": 163,
+      "after": 172,
+      "delta": 9
+    },
+    {
+      "line": 1006,
+      "group": "goods",
+      "action": "goods",
+      "feedback": "Venda concluída · +9 ouro.",
+      "before": 172,
+      "after": 181,
+      "delta": 9
+    },
+    {
+      "line": 1007,
+      "group": "repair",
+      "action": "repair",
+      "feedback": "Espada de ferro na mão principal.",
+      "before": 181,
+      "after": 172,
+      "delta": -9
+    },
+    {
+      "line": 1039,
+      "group": "arrows",
+      "action": "arrows",
+      "feedback": "Compra concluída · Flecha de madeira.",
+      "before": 172,
+      "after": 152,
+      "delta": -20
+    },
+    {
+      "line": 1040,
+      "group": "arrows",
+      "action": "arrows",
+      "feedback": "Compra concluída · Flecha de madeira.",
+      "before": 152,
+      "after": 132,
+      "delta": -20
+    },
+    {
+      "line": 1041,
+      "group": "arrows",
+      "action": "arrows",
+      "feedback": "Compra concluída · Flecha de madeira.",
+      "before": 132,
+      "after": 112,
+      "delta": -20
+    },
+    {
+      "line": 1042,
+      "group": "arrows",
+      "action": "arrows",
+      "feedback": "Compra concluída · Flecha de madeira.",
+      "before": 112,
+      "after": 92,
+      "delta": -20
+    },
+    {
+      "line": 1043,
+      "group": "arrows",
+      "action": "arrows",
+      "feedback": "Compra concluída · Flecha de madeira.",
+      "before": 92,
+      "after": 72,
+      "delta": -20
+    },
+    {
+      "line": 1136,
+      "group": "arrows",
+      "action": "arrows",
+      "feedback": "Compra concluída · Flecha de madeira.",
+      "before": 72,
+      "after": 52,
+      "delta": -20
+    },
+    {
+      "line": 1137,
+      "group": "arrows",
+      "action": "arrows",
+      "feedback": "Compra concluída · Flecha de madeira.",
+      "before": 52,
+      "after": 32,
+      "delta": -20
+    },
+    {
+      "line": 1138,
+      "group": "arrows",
+      "action": "arrows",
+      "feedback": "Compra concluída · Flecha de madeira.",
+      "before": 32,
+      "after": 12,
+      "delta": -20
+    },
+    {
+      "line": 1140,
+      "group": "goods",
+      "action": "goods",
+      "feedback": "Venda concluída · +9 ouro.",
+      "before": 12,
+      "after": 21,
+      "delta": 9
+    },
+    {
+      "line": 1141,
+      "group": "goods",
+      "action": "goods",
+      "feedback": "Venda concluída · +9 ouro.",
+      "before": 21,
+      "after": 30,
+      "delta": 9
+    },
+    {
+      "line": 1142,
+      "group": "goods",
+      "action": "goods",
+      "feedback": "Venda concluída · +9 ouro.",
+      "before": 30,
+      "after": 39,
+      "delta": 9
+    },
+    {
+      "line": 1143,
+      "group": "goods",
+      "action": "goods",
+      "feedback": "Venda concluída · +9 ouro.",
+      "before": 39,
+      "after": 48,
+      "delta": 9
+    },
+    {
+      "line": 1144,
+      "group": "goods",
+      "action": "goods",
+      "feedback": "Venda concluída · +9 ouro.",
+      "before": 48,
+      "after": 57,
+      "delta": 9
+    },
+    {
+      "line": 1145,
+      "group": "goods",
+      "action": "goods",
+      "feedback": "Venda concluída · +9 ouro.",
+      "before": 57,
+      "after": 66,
+      "delta": 9
+    },
+    {
+      "line": 1146,
+      "group": "goods",
+      "action": "goods",
+      "feedback": "Venda concluída · +9 ouro.",
+      "before": 66,
+      "after": 75,
+      "delta": 9
+    },
+    {
+      "line": 1147,
+      "group": "goods",
+      "action": "goods",
+      "feedback": "Venda concluída · +9 ouro.",
+      "before": 75,
+      "after": 84,
+      "delta": 9
+    },
+    {
+      "line": 1148,
+      "group": "goods",
+      "action": "goods",
+      "feedback": "Venda concluída · +9 ouro.",
+      "before": 84,
+      "after": 93,
+      "delta": 9
+    },
+    {
+      "line": 1149,
+      "group": "goods",
+      "action": "goods",
+      "feedback": "Venda concluída · +9 ouro.",
+      "before": 93,
+      "after": 102,
+      "delta": 9
+    },
+    {
+      "line": 1150,
+      "group": "goods",
+      "action": "goods",
+      "feedback": "Venda concluída · +9 ouro.",
+      "before": 102,
+      "after": 111,
+      "delta": 9
+    },
+    {
+      "line": 1151,
+      "group": "goods",
+      "action": "goods",
+      "feedback": "Venda concluída · +9 ouro.",
+      "before": 111,
+      "after": 120,
+      "delta": 9
+    },
+    {
+      "line": 1152,
+      "group": "goods",
+      "action": "goods",
+      "feedback": "Venda concluída · +9 ouro.",
+      "before": 120,
+      "after": 129,
+      "delta": 9
+    },
+    {
+      "line": 1153,
+      "group": "goods",
+      "action": "goods",
+      "feedback": "Venda concluída · +9 ouro.",
+      "before": 129,
+      "after": 138,
+      "delta": 9
+    },
+    {
+      "line": 1154,
+      "group": "goods",
+      "action": "goods",
+      "feedback": "Venda concluída · +9 ouro.",
+      "before": 138,
+      "after": 147,
+      "delta": 9
+    },
+    {
+      "line": 1155,
+      "group": "goods",
+      "action": "goods",
+      "feedback": "Venda concluída · +9 ouro.",
+      "before": 147,
+      "after": 156,
+      "delta": 9
+    },
+    {
+      "line": 1156,
+      "group": "goods",
+      "action": "goods",
+      "feedback": "Venda concluída · +9 ouro.",
+      "before": 156,
+      "after": 165,
+      "delta": 9
+    },
+    {
+      "line": 1157,
+      "group": "goods",
+      "action": "goods",
+      "feedback": "Venda concluída · +9 ouro.",
+      "before": 165,
+      "after": 174,
+      "delta": 9
+    },
+    {
+      "line": 1158,
+      "group": "goods",
+      "action": "goods",
+      "feedback": "Venda concluída · +9 ouro.",
+      "before": 174,
+      "after": 183,
+      "delta": 9
+    },
+    {
+      "line": 1186,
+      "group": "repair",
+      "action": "repair",
+      "feedback": "Espada de ferro na mão principal.",
+      "before": 183,
+      "after": 174,
+      "delta": -9
+    },
+    {
+      "line": 1222,
+      "group": "arrows",
+      "action": "arrows",
+      "feedback": "Compra concluída · Flecha de madeira.",
+      "before": 174,
+      "after": 154,
+      "delta": -20
+    },
+    {
+      "line": 1223,
+      "group": "arrows",
+      "action": "arrows",
+      "feedback": "Compra concluída · Flecha de madeira.",
+      "before": 154,
+      "after": 134,
+      "delta": -20
+    },
+    {
+      "line": 1224,
+      "group": "arrows",
+      "action": "arrows",
+      "feedback": "Compra concluída · Flecha de madeira.",
+      "before": 134,
+      "after": 114,
+      "delta": -20
+    },
+    {
+      "line": 1225,
+      "group": "arrows",
+      "action": "arrows",
+      "feedback": "Compra concluída · Flecha de madeira.",
+      "before": 114,
+      "after": 94,
+      "delta": -20
+    },
+    {
+      "line": 1226,
+      "group": "arrows",
+      "action": "arrows",
+      "feedback": "Compra concluída · Flecha de madeira.",
+      "before": 94,
+      "after": 74,
+      "delta": -20
+    },
+    {
+      "line": 1350,
+      "group": "arrows",
+      "action": "arrows",
+      "feedback": "Compra concluída · Flecha de madeira.",
+      "before": 74,
+      "after": 54,
+      "delta": -20
+    },
+    {
+      "line": 1351,
+      "group": "arrows",
+      "action": "arrows",
+      "feedback": "Compra concluída · Flecha de madeira.",
+      "before": 54,
+      "after": 34,
+      "delta": -20
+    },
+    {
+      "line": 1352,
+      "group": "arrows",
+      "action": "arrows",
+      "feedback": "Compra concluída · Flecha de madeira.",
+      "before": 34,
+      "after": 14,
+      "delta": -20
+    },
+    {
+      "line": 1354,
+      "group": "goods",
+      "action": "goods",
+      "feedback": "Venda concluída · +9 ouro.",
+      "before": 14,
+      "after": 23,
+      "delta": 9
+    },
+    {
+      "line": 1355,
+      "group": "goods",
+      "action": "goods",
+      "feedback": "Venda concluída · +9 ouro.",
+      "before": 23,
+      "after": 32,
+      "delta": 9
+    },
+    {
+      "line": 1356,
+      "group": "goods",
+      "action": "goods",
+      "feedback": "Venda concluída · +9 ouro.",
+      "before": 32,
+      "after": 41,
+      "delta": 9
+    },
+    {
+      "line": 1357,
+      "group": "goods",
+      "action": "goods",
+      "feedback": "Venda concluída · +9 ouro.",
+      "before": 41,
+      "after": 50,
+      "delta": 9
+    },
+    {
+      "line": 1358,
+      "group": "goods",
+      "action": "goods",
+      "feedback": "Venda concluída · +9 ouro.",
+      "before": 50,
+      "after": 59,
+      "delta": 9
+    },
+    {
+      "line": 1359,
+      "group": "goods",
+      "action": "goods",
+      "feedback": "Venda concluída · +9 ouro.",
+      "before": 59,
+      "after": 68,
+      "delta": 9
+    },
+    {
+      "line": 1360,
+      "group": "goods",
+      "action": "goods",
+      "feedback": "Venda concluída · +9 ouro.",
+      "before": 68,
+      "after": 77,
+      "delta": 9
+    },
+    {
+      "line": 1361,
+      "group": "goods",
+      "action": "goods",
+      "feedback": "Venda concluída · +9 ouro.",
+      "before": 77,
+      "after": 86,
+      "delta": 9
+    },
+    {
+      "line": 1362,
+      "group": "goods",
+      "action": "goods",
+      "feedback": "Venda concluída · +9 ouro.",
+      "before": 86,
+      "after": 95,
+      "delta": 9
+    },
+    {
+      "line": 1363,
+      "group": "goods",
+      "action": "goods",
+      "feedback": "Venda concluída · +9 ouro.",
+      "before": 95,
+      "after": 104,
+      "delta": 9
+    },
+    {
+      "line": 1364,
+      "group": "goods",
+      "action": "goods",
+      "feedback": "Venda concluída · +9 ouro.",
+      "before": 104,
+      "after": 113,
+      "delta": 9
+    },
+    {
+      "line": 1365,
+      "group": "goods",
+      "action": "goods",
+      "feedback": "Venda concluída · +9 ouro.",
+      "before": 113,
+      "after": 122,
+      "delta": 9
+    },
+    {
+      "line": 1366,
+      "group": "goods",
+      "action": "goods",
+      "feedback": "Venda concluída · +9 ouro.",
+      "before": 122,
+      "after": 131,
+      "delta": 9
+    },
+    {
+      "line": 1367,
+      "group": "goods",
+      "action": "goods",
+      "feedback": "Venda concluída · +9 ouro.",
+      "before": 131,
+      "after": 140,
+      "delta": 9
+    },
+    {
+      "line": 1368,
+      "group": "goods",
+      "action": "goods",
+      "feedback": "Venda concluída · +9 ouro.",
+      "before": 140,
+      "after": 149,
+      "delta": 9
+    },
+    {
+      "line": 1369,
+      "group": "goods",
+      "action": "goods",
+      "feedback": "Venda concluída · +9 ouro.",
+      "before": 149,
+      "after": 158,
+      "delta": 9
+    },
+    {
+      "line": 1370,
+      "group": "goods",
+      "action": "goods",
+      "feedback": "Venda concluída · +9 ouro.",
+      "before": 158,
+      "after": 167,
+      "delta": 9
+    },
+    {
+      "line": 1371,
+      "group": "goods",
+      "action": "goods",
+      "feedback": "Venda concluída · +9 ouro.",
+      "before": 167,
+      "after": 176,
+      "delta": 9
+    },
+    {
+      "line": 1372,
+      "group": "goods",
+      "action": "goods",
+      "feedback": "Venda concluída · +9 ouro.",
+      "before": 176,
+      "after": 185,
+      "delta": 9
+    },
+    {
+      "line": 1391,
+      "group": "repair",
+      "action": "repair",
+      "feedback": "Espada de ferro na mão principal.",
+      "before": 185,
+      "after": 176,
+      "delta": -9
+    },
+    {
+      "line": 1437,
+      "group": "arrows",
+      "action": "arrows",
+      "feedback": "Compra concluída · Flecha de madeira.",
+      "before": 176,
+      "after": 156,
+      "delta": -20
+    },
+    {
+      "line": 1438,
+      "group": "arrows",
+      "action": "arrows",
+      "feedback": "Compra concluída · Flecha de madeira.",
+      "before": 156,
+      "after": 136,
+      "delta": -20
+    },
+    {
+      "line": 1439,
+      "group": "arrows",
+      "action": "arrows",
+      "feedback": "Compra concluída · Flecha de madeira.",
+      "before": 136,
+      "after": 116,
+      "delta": -20
+    },
+    {
+      "line": 1440,
+      "group": "arrows",
+      "action": "arrows",
+      "feedback": "Compra concluída · Flecha de madeira.",
+      "before": 116,
+      "after": 96,
+      "delta": -20
+    },
+    {
+      "line": 1441,
+      "group": "arrows",
+      "action": "arrows",
+      "feedback": "Compra concluída · Flecha de madeira.",
+      "before": 96,
+      "after": 76,
+      "delta": -20
+    },
+    {
+      "line": 1523,
+      "group": "arrows",
+      "action": "arrows",
+      "feedback": "Compra concluída · Flecha de madeira.",
+      "before": 76,
+      "after": 56,
+      "delta": -20
+    },
+    {
+      "line": 1524,
+      "group": "arrows",
+      "action": "arrows",
+      "feedback": "Compra concluída · Flecha de madeira.",
+      "before": 56,
+      "after": 36,
+      "delta": -20
+    },
+    {
+      "line": 1525,
+      "group": "arrows",
+      "action": "arrows",
+      "feedback": "Compra concluída · Flecha de madeira.",
+      "before": 36,
+      "after": 16,
+      "delta": -20
+    },
+    {
+      "line": 1527,
+      "group": "goods",
+      "action": "goods",
+      "feedback": "Venda concluída · +9 ouro.",
+      "before": 16,
+      "after": 25,
+      "delta": 9
+    },
+    {
+      "line": 1528,
+      "group": "goods",
+      "action": "goods",
+      "feedback": "Venda concluída · +9 ouro.",
+      "before": 25,
+      "after": 34,
+      "delta": 9
+    },
+    {
+      "line": 1529,
+      "group": "goods",
+      "action": "goods",
+      "feedback": "Venda concluída · +9 ouro.",
+      "before": 34,
+      "after": 43,
+      "delta": 9
+    },
+    {
+      "line": 1530,
+      "group": "goods",
+      "action": "goods",
+      "feedback": "Venda concluída · +9 ouro.",
+      "before": 43,
+      "after": 52,
+      "delta": 9
+    },
+    {
+      "line": 1531,
+      "group": "goods",
+      "action": "goods",
+      "feedback": "Venda concluída · +9 ouro.",
+      "before": 52,
+      "after": 61,
+      "delta": 9
+    },
+    {
+      "line": 1532,
+      "group": "goods",
+      "action": "goods",
+      "feedback": "Venda concluída · +9 ouro.",
+      "before": 61,
+      "after": 70,
+      "delta": 9
+    },
+    {
+      "line": 1533,
+      "group": "goods",
+      "action": "goods",
+      "feedback": "Venda concluída · +9 ouro.",
+      "before": 70,
+      "after": 79,
+      "delta": 9
+    },
+    {
+      "line": 1534,
+      "group": "goods",
+      "action": "goods",
+      "feedback": "Venda concluída · +9 ouro.",
+      "before": 79,
+      "after": 88,
+      "delta": 9
+    },
+    {
+      "line": 1535,
+      "group": "goods",
+      "action": "goods",
+      "feedback": "Venda concluída · +9 ouro.",
+      "before": 88,
+      "after": 97,
+      "delta": 9
+    },
+    {
+      "line": 1536,
+      "group": "goods",
+      "action": "goods",
+      "feedback": "Venda concluída · +9 ouro.",
+      "before": 97,
+      "after": 106,
+      "delta": 9
+    },
+    {
+      "line": 1537,
+      "group": "goods",
+      "action": "goods",
+      "feedback": "Venda concluída · +9 ouro.",
+      "before": 106,
+      "after": 115,
+      "delta": 9
+    },
+    {
+      "line": 1538,
+      "group": "goods",
+      "action": "goods",
+      "feedback": "Venda concluída · +9 ouro.",
+      "before": 115,
+      "after": 124,
+      "delta": 9
+    },
+    {
+      "line": 1539,
+      "group": "goods",
+      "action": "goods",
+      "feedback": "Venda concluída · +9 ouro.",
+      "before": 124,
+      "after": 133,
+      "delta": 9
+    },
+    {
+      "line": 1540,
+      "group": "goods",
+      "action": "goods",
+      "feedback": "Venda concluída · +9 ouro.",
+      "before": 133,
+      "after": 142,
+      "delta": 9
+    },
+    {
+      "line": 1541,
+      "group": "goods",
+      "action": "goods",
+      "feedback": "Venda concluída · +9 ouro.",
+      "before": 142,
+      "after": 151,
+      "delta": 9
+    },
+    {
+      "line": 1542,
+      "group": "goods",
+      "action": "goods",
+      "feedback": "Venda concluída · +9 ouro.",
+      "before": 151,
+      "after": 160,
+      "delta": 9
+    },
+    {
+      "line": 1543,
+      "group": "goods",
+      "action": "goods",
+      "feedback": "Venda concluída · +9 ouro.",
+      "before": 160,
+      "after": 169,
+      "delta": 9
+    },
+    {
+      "line": 1544,
+      "group": "goods",
+      "action": "goods",
+      "feedback": "Venda concluída · +9 ouro.",
+      "before": 169,
+      "after": 178,
+      "delta": 9
+    },
+    {
+      "line": 1545,
+      "group": "goods",
+      "action": "goods",
+      "feedback": "Venda concluída · +9 ouro.",
+      "before": 178,
+      "after": 187,
+      "delta": 9
+    },
+    {
+      "line": 1575,
+      "group": "repair",
+      "action": "repair",
+      "feedback": "Espada de ferro na mão principal.",
+      "before": 187,
+      "after": 178,
+      "delta": -9
+    },
+    {
+      "line": 1609,
+      "group": "arrows",
+      "action": "arrows",
+      "feedback": "Compra concluída · Flecha de madeira.",
+      "before": 178,
+      "after": 158,
+      "delta": -20
+    },
+    {
+      "line": 1610,
+      "group": "arrows",
+      "action": "arrows",
+      "feedback": "Compra concluída · Flecha de madeira.",
+      "before": 158,
+      "after": 138,
+      "delta": -20
+    },
+    {
+      "line": 1611,
+      "group": "arrows",
+      "action": "arrows",
+      "feedback": "Compra concluída · Flecha de madeira.",
+      "before": 138,
+      "after": 118,
+      "delta": -20
+    },
+    {
+      "line": 1612,
+      "group": "arrows",
+      "action": "arrows",
+      "feedback": "Compra concluída · Flecha de madeira.",
+      "before": 118,
+      "after": 98,
+      "delta": -20
+    },
+    {
+      "line": 1613,
+      "group": "arrows",
+      "action": "arrows",
+      "feedback": "Compra concluída · Flecha de madeira.",
+      "before": 98,
+      "after": 78,
+      "delta": -20
+    }
+  ]
+}

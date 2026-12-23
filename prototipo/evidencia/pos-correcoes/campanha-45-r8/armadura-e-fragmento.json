@@ -1,0 +1,140 @@
+{
+  "segment": "retomada-mochila",
+  "creditBeforeSegmentMs": 2342016,
+  "choices": [
+    {
+      "timestamp": "2026-12-07T08:29:34.757Z",
+      "activeMs": 191853,
+      "action": "Integrar Fragmento da Vida",
+      "run": 18,
+      "floor": 75,
+      "points": 1,
+      "carried": [],
+      "fragments": [
+        "water",
+        "memory",
+        "life"
+      ]
+    },
+    {
+      "timestamp": "2026-12-07T08:29:41.889Z",
+      "activeMs": 198020,
+      "action": "Fabricação de armadura bromeciana",
+      "run": 18,
+      "floor": 75,
+      "alloyBefore": 86,
+      "alloyAfter": 81,
+      "job": {
+        "id": "recipe_forge_bromecian_medium_armor",
+        "station": 2,
+        "key": 2,
+        "qty": 1,
+        "output": "item_armor_medium_bromecian",
+        "ready": 1796632187882
+      },
+      "choice": "Fabricar · Armadura média de liga bromeciana"
+    },
+    {
+      "timestamp": "2026-12-07T08:29:48.119Z",
+      "activeMs": 198720,
+      "action": "Armadura bromeciana recolhida",
+      "floor": 75,
+      "run": 18,
+      "before": 0,
+      "after": 1
+    },
+    {
+      "timestamp": "2026-12-07T08:29:48.483Z",
+      "activeMs": 199042,
+      "action": "Armadura bromeciana equipada",
+      "floor": 75,
+      "run": 18,
+      "before": "item_shop_armor_leather",
+      "after": "item_armor_medium_bromecian",
+      "statsBefore": [
+        {
+          "id": "vigorRegen",
+          "label": "Recuperação de vigor na caverna",
+          "group": "Vitais",
+          "value": 2,
+          "unit": "/s",
+          "lowerBetter": false
+        },
+        {
+          "id": "defense",
+          "label": "Proteção fixa",
+          "group": "Defesa",
+          "value": 6,
+          "unit": "",
+          "lowerBetter": false
+        },
+        {
+          "id": "physicalResist",
+          "label": "Resistência física",
+          "group": "Defesa",
+          "value": 3,
+          "unit": "%",
+          "lowerBetter": false
+        },
+        {
+          "id": "dodgeDistance",
+          "label": "Distância da esquiva",
+          "group": "Mobilidade",
+          "value": 54,
+          "unit": "px",
+          "lowerBetter": false
+        },
+        {
+          "id": "speed",
+          "label": "Velocidade de caminhada",
+          "group": "Mobilidade",
+          "value": 100,
+          "unit": "%",
+          "lowerBetter": false
+        }
+      ],
+      "statsAfter": [
+        {
+          "id": "vigorRegen",
+          "label": "Recuperação de vigor na caverna",
+          "group": "Vitais",
+          "value": 1.9,
+          "unit": "/s",
+          "lowerBetter": false
+        },
+        {
+          "id": "defense",
+          "label": "Proteção fixa",
+          "group": "Defesa",
+          "value": 17,
+          "unit": "",
+          "lowerBetter": false
+        },
+        {
+          "id": "physicalResist",
+          "label": "Resistência física",
+          "group": "Defesa",
+          "value": 6,
+          "unit": "%",
+          "lowerBetter": false
+        },
+        {
+          "id": "dodgeDistance",
+          "label": "Distância da esquiva",
+          "group": "Mobilidade",
+          "value": 51.3,
+          "unit": "px",
+          "lowerBetter": false
+        },
+        {
+          "id": "speed",
+          "label": "Velocidade de caminhada",
+          "group": "Mobilidade",
+          "value": 96,
+          "unit": "%",
+          "lowerBetter": false
+        }
+      ]
+    }
+  ]
+}

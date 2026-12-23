@@ -1,0 +1,234 @@
+[
+  {
+    "response": "parado",
+    "config": {
+      "id": "190-100-boss-add3-0",
+      "key": "s",
+      "toward": "a",
+      "weaponReady": 115271.00196675048,
+      "enemyHP": 102,
+      "floor": 100,
+      "run": 190,
+      "hp": 100,
+      "corruption": 2189
+    },
+    "events": [
+      {
+        "kind": "windup",
+        "art": "sparkBreath",
+        "time": 115274.8766000838,
+        "displacement": 0,
+        "stagger": 0,
+        "rootTime": 0,
+        "fear": 0,
+        "confusion": 0,
+        "dot": "status_burn",
+        "vigorChange": 0,
+        "wearChange": 0
+      },
+      {
+        "kind": "release",
+        "art": "sparkBreath",
+        "time": 115275.9264000838,
+        "displacement": 0,
+        "stagger": 0,
+        "rootTime": 0,
+        "fear": 0,
+        "confusion": 0,
+        "dot": "status_burn",
+        "vigorChange": 0,
+        "wearChange": 0
+      },
+      {
+        "kind": "impact",
+        "art": "sparkBreath",
+        "amount": 45,
+        "time": 115275.9264000838,
+        "displacement": 0,
+        "stagger": 0,
+        "rootTime": 0,
+        "fear": 0,
+        "confusion": 0,
+        "dot": "status_burn",
+        "vigorChange": 0,
+        "wearChange": 0
+      },
+      {
+        "kind": "hit",
+        "art": "sparkBreath",
+        "time": 115275.9264000838,
+        "displacement": 0,
+        "stagger": 0,
+        "rootTime": 0,
+        "fear": 0,
+        "confusion": 0,
+        "dot": "status_burn",
+        "vigorChange": 0,
+        "wearChange": 0
+      }
+    ],
+    "last": {
+      "enemyHP": 102,
+      "hp": 55,
+      "x": 0.7526431477924219,
+      "y": 0.4020013358043987,
+      "clock": 115276.52730008379,
+      "pending": null,
+      "breathRestUntil": 115277.9264000838,
+      "dot": "status_burn",
+      "corruption": 2189,
+      "shadowBlind": 0,
+      "weakness": 0,
+      "silenced": false
+    },
+    "target": {
+      "id": "sparkBreath",
+      "form": 3,
+      "element": "fire",
+      "at": 115275.82660008379,
+      "duration": 0.95,
+      "x": 0.7526431477924219,
+      "y": 0.4020013358043987,
+      "conePx": 64
+    },
+    "breathHP": 102
+  },
+  {
+    "response": "lateral",
+    "config": {
+      "id": "190-100-boss-add3-0",
+      "key": "s",
+      "toward": "a",
+      "weaponReady": 115271.00196675048,
+      "enemyHP": 102,
+      "floor": 100,
+      "run": 190,
+      "hp": 100,
+      "corruption": 2189
+    },
+    "events": [
+      {
+        "kind": "windup",
+        "art": "sparkBreath",
+        "time": 115274.88720008379,
+        "displacement": 0,
+        "stagger": 0,
+        "rootTime": 0,
+        "fear": 0,
+        "confusion": 0,
+        "dot": "status_burn",
+        "vigorChange": 0,
+        "wearChange": 0
+      },
+      {
+        "kind": "release",
+        "art": "sparkBreath",
+        "time": 115275.95100008378,
+        "displacement": 0,
+        "stagger": 0,
+        "rootTime": 0,
+        "fear": 0,
+        "confusion": 0,
+        "dot": "status_burn",
+        "vigorChange": 0,
+        "wearChange": 0
+      }
+    ],
+    "last": {
+      "enemyHP": 102,
+      "hp": 100,
+      "x": 0.7526431477924219,
+      "y": 0.4236608084606489,
+      "clock": 115276.68600008378,
+      "pending": null,
+      "breathRestUntil": 115277.95100008378,
+      "dot": "status_burn",
+      "corruption": 2189,
+      "shadowBlind": 0,
+      "weakness": 0,
+      "silenced": false
+    },
+    "target": {
+      "id": "sparkBreath",
+      "form": 3,
+      "element": "fire",
+      "at": 115275.83720008378,
+      "duration": 0.95,
+      "x": 0.7526431477924219,
+      "y": 0.4020013358043987,
+      "conePx": 64
+    },
+    "breathHP": 102
+  },
+  {
+    "response": "contra-ataque",
+    "config": {
+      "id": "190-100-boss-add3-0",
+      "key": "s",
+      "toward": "a",
+      "weaponReady": 115271.00196675048,
+      "enemyHP": 102,
+      "floor": 100,
+      "run": 190,
+      "hp": 100,
+      "corruption": 2189
+    },
+    "events": [
+      {
+        "kind": "windup",
+        "art": "sparkBreath",
+        "time": 115274.8831000838,
+        "displacement": 0,
+        "stagger": 0,
+        "rootTime": 0,
+        "fear": 0,
+        "confusion": 0,
+        "dot": "status_burn",
+        "vigorChange": 0,
+        "wearChange": 0
+      },
+      {
+        "kind": "release",
+        "art": "sparkBreath",
+        "time": 115275.9439000838,
+        "displacement": 0,
+        "stagger": 0,
+        "rootTime": 0,
+        "fear": 0,
+        "confusion": 0,
+        "dot": "status_burn",
+        "vigorChange": 0,
+        "wearChange": 0
+      }
+    ],
+    "last": {
+      "enemyHP": 40,
+      "hp": 100,
+      "x": 0.7460771647195049,
+      "y": 0.40200724400752363,
+      "clock": 115277.29480008378,
+      "pending": null,
+      "breathRestUntil": 115277.9439000838,
+      "dot": "status_burn",
+      "corruption": 2189,
+      "shadowBlind": 0,
+      "weakness": 0,
+      "silenced": false
+    },
+    "target": {
+      "id": "sparkBreath",
+      "form": 3,
+      "element": "fire",
+      "at": 115275.8331000838,
+      "duration": 0.95,
+      "x": 0.7526431477924219,
+      "y": 0.4020013358043987,
+      "conePx": 64
+    },
+    "breathHP": 102,
+    "counter": {
+      "damage": 62,
+      "remaining": 1.2580000000016298
+    }
+  }
+]

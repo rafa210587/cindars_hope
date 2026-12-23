@@ -1,0 +1,103 @@
+{
+  "charge": [
+    {
+      "seconds": 0.1,
+      "energy": 100,
+      "billed": 0,
+      "arrows": 0,
+      "feedback": "Disparo cancelado antes da tensão mínima.",
+      "held": false,
+      "reach": null,
+      "damage": 0,
+      "cooldown": false
+    },
+    {
+      "seconds": 0.2,
+      "energy": 100,
+      "billed": 12,
+      "arrows": 1,
+      "feedback": "Disparo Carregado · Kobold Sentry · −10 PV",
+      "held": false,
+      "reach": 160,
+      "damage": 10,
+      "cooldown": true
+    },
+    {
+      "seconds": 0.65,
+      "energy": 100,
+      "billed": 19,
+      "arrows": 1,
+      "feedback": "Disparo Carregado · Kobold Sentry · −16 PV",
+      "held": false,
+      "reach": 224.00000000000003,
+      "damage": 16,
+      "cooldown": true
+    },
+    {
+      "seconds": 1.1,
+      "energy": 100,
+      "billed": 26,
+      "arrows": 1,
+      "feedback": "Disparo Carregado · Kobold Sentry · −22 PV",
+      "held": false,
+      "reach": 288,
+      "damage": 22,
+      "cooldown": true
+    },
+    {
+      "seconds": 1.1,
+      "energy": 18,
+      "billed": 0,
+      "arrows": 0,
+      "feedback": "Disparo cancelado · vigor insuficiente para essa tensão.",
+      "held": false,
+      "reach": null,
+      "damage": 0,
+      "cooldown": false
+    }
+  ],
+  "marks": [
+    {
+      "rank": 1,
+      "first": [
+        "perto"
+      ],
+      "after": [
+        "longe"
+      ],
+      "duration": 6,
+      "shots": {
+        "control": 30,
+        "marked": 32
+      }
+    },
+    {
+      "rank": 2,
+      "first": [
+        "perto"
+      ],
+      "after": [
+        "longe"
+      ],
+      "duration": 8,
+      "shots": {
+        "control": 30,
+        "marked": 34
+      }
+    },
+    {
+      "rank": 3,
+      "first": [
+        "perto"
+      ],
+      "after": [
+        "longe"
+      ],
+      "duration": 10,
+      "shots": {
+        "control": 30,
+        "marked": 35
+      }
+    }
+  ]
+}

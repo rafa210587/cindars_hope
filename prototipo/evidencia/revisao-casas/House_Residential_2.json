@@ -1,0 +1,24 @@
+{
+  "id": "House_Residential_2",
+  "interactions": [
+    {
+      "route": "interior",
+      "panel": "interior",
+      "title": "Interior"
+    },
+    {
+      "route": "furniture:counter_npc_renko",
+      "panel": "market",
+      "title": "Mercado",
+      "use": {
+        "name": "counter_npc_renko",
+        "px": 5
+      }
+    }
+  ],
+  "failures": [],
+  "entered": true,
+  "walkPx": 50,
+  "returnPx": 0,
+  "exited": true
+}

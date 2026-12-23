@@ -1,0 +1,8440 @@
+[
+  {
+    "boss": "enemy_draconic_elder",
+    "family": "staff",
+    "seed": 1492271417,
+    "defend": "conjurador",
+    "guards": 14,
+    "dodges": 14,
+    "potions": 0,
+    "level": 63,
+    "initialLevel": 63,
+    "maxHp": 830,
+    "limits": {
+      "hp": 100,
+      "energy": 100,
+      "mana": 110
+    },
+    "firstDamage": 0.05,
+    "elapsed": 300,
+    "ttk": null,
+    "remainingHp": 469,
+    "dead": false,
+    "damageTaken": 4,
+    "casts": 93,
+    "blows": 0,
+    "charged": 0,
+    "breaths": 60,
+    "phases": [
+      1,
+      2
+    ],
+    "actions": [
+      {
+        "release": "action_draconic_elder_melee",
+        "phase": 1,
+        "t": 0.55
+      },
+      {
+        "release": "action_draconic_elder_kin_elder_breath",
+        "phase": 1,
+        "t": 3.15
+      },
+      {
+        "release": "action_draconic_elder_kin_elder_breath",
+        "phase": 1,
+        "t": 8.95
+      },
+      {
+        "release": "action_draconic_elder_kin_elder_breath",
+        "phase": 1,
+        "t": 14.75
+      },
+      {
+        "release": "action_draconic_elder_kin_elder_breath",
+        "phase": 1,
+        "t": 20.55
+      },
+      {
+        "release": "action_draconic_elder_kin_elder_breath",
+        "phase": 1,
+        "t": 26.35
+      },
+      {
+        "release": "action_draconic_elder_kin_elder_breath",
+        "phase": 1,
+        "t": 32.15
+      },
+      {
+        "release": "pounce",
+        "phase": 2,
+        "t": 34.3
+      },
+      {
+        "release": "pounce",
+        "phase": 2,
+        "t": 37.75
+      },
+      {
+        "release": "pounce",
+        "phase": 2,
+        "t": 41.2
+      },
+      {
+        "release": "pounce",
+        "phase": 2,
+        "t": 44.65
+      },
+      {
+        "release": "pounce",
+        "phase": 2,
+        "t": 48.1
+      },
+      {
+        "release": "pounce",
+        "phase": 2,
+        "t": 51.55
+      },
+      {
+        "release": "pounce",
+        "phase": 2,
+        "t": 55.2
+      }
+    ],
+    "interrupted": 0,
+    "initialIntegrity": 100,
+    "finalIntegrity": 100
+  },
+  {
+    "boss": "enemy_draconic_elder",
+    "family": "staff",
+    "seed": 1492271417,
+    "defend": "conjurador-abastecido",
+    "guards": 8,
+    "dodges": 8,
+    "potions": 2,
+    "level": 63,
+    "initialLevel": 63,
+    "maxHp": 830,
+    "limits": {
+      "hp": 100,
+      "energy": 100,
+      "mana": 110
+    },
+    "firstDamage": 0.05,
+    "elapsed": 300,
+    "ttk": null,
+    "remainingHp": 406,
+    "dead": false,
+    "damageTaken": 4,
+    "casts": 103,
+    "blows": 0,
+    "charged": 0,
+    "breaths": 60,
+    "phases": [
+      1,
+      2
+    ],
+    "actions": [
+      {
+        "release": "action_draconic_elder_melee",
+        "phase": 1,
+        "t": 0.55
+      },
+      {
+        "release": "action_draconic_elder_kin_elder_breath",
+        "phase": 1,
+        "t": 3.15
+      },
+      {
+        "release": "action_draconic_elder_kin_elder_breath",
+        "phase": 1,
+        "t": 8.95
+      },
+      {
+        "release": "action_draconic_elder_kin_elder_breath",
+        "phase": 1,
+        "t": 14.75
+      },
+      {
+        "release": "pounce",
+        "phase": 2,
+        "t": 17.85
+      },
+      {
+        "release": "pounce",
+        "phase": 2,
+        "t": 21.3
+      },
+      {
+        "release": "pounce",
+        "phase": 2,
+        "t": 24.75
+      },
+      {
+        "release": "pounce",
+        "phase": 2,
+        "t": 28.2
+      }
+    ],
+    "interrupted": 0,
+    "initialIntegrity": 100,
+    "finalIntegrity": 100
+  },
+  {
+    "boss": "boss_vel_karaum",
+    "family": "staff",
+    "seed": 1492271417,
+    "defend": "conjurador",
+    "guards": 84,
+    "dodges": 84,
+    "potions": 0,
+    "level": 63,
+    "initialLevel": 63,
+    "maxHp": 1100,
+    "limits": {
+      "hp": 100,
+      "energy": 100,
+      "mana": 110
+    },
+    "firstDamage": 0.05,
+    "elapsed": 300,
+    "ttk": null,
+    "remainingHp": 71,
+    "dead": false,
+    "damageTaken": 0,
+    "casts": 90,
+    "blows": 0,
+    "charged": 0,
+    "breaths": 56,
+    "phases": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "actions": [
+      {
+        "release": "beam",
+        "phase": 1,
+        "t": 1.15
+      },
+      {
+        "release": "beam",
+        "phase": 1,
+        "t": 4.75
+      },
+      {
+        "release": "beam",
+        "phase": 1,
+        "t": 8.35
+      },
+      {
+        "release": "beam",
+        "phase": 1,
+        "t": 11.95
+      },
+      {
+        "release": "beam",
+        "phase": 1,
+        "t": 15.55
+      },
+      {
+        "release": "beam",
+        "phase": 1,
+        "t": 19.15
+      },
+      {
+        "release": "beam",
+        "phase": 1,
+        "t": 22.75
+      },
+      {
+        "release": "beam",
+        "phase": 1,
+        "t": 26.35
+      },
+      {
+        "release": "beam",
+        "phase": 2,
+        "t": 29.95
+      },
+      {
+        "release": "beam",
+        "phase": 2,
+        "t": 33.55
+      },
+      {
+        "release": "beam",
+        "phase": 2,
+        "t": 37.15
+      },
+      {
+        "release": "beam",
+        "phase": 2,
+        "t": 40.75
+      },
+      {
+        "release": "beam",
+        "phase": 2,
+        "t": 44.35
+      },
+      {
+        "release": "beam",
+        "phase": 2,
+        "t": 47.95
+      },
+      {
+        "release": "beam",
+        "phase": 2,
+        "t": 51.55
+      },
+      {
+        "release": "beam",
+        "phase": 2,
+        "t": 55.15
+      },
+      {
+        "release": "beam",
+        "phase": 2,
+        "t": 58.75
+      },
+      {
+        "release": "beam",
+        "phase": 2,
+        "t": 62.35
+      },
+      {
+        "release": "beam",
+        "phase": 2,
+        "t": 65.95
+      },
+      {
+        "release": "beam",
+        "phase": 2,
+        "t": 69.55
+      },
+      {
+        "release": "beam",
+        "phase": 2,
+        "t": 73.15
+      },
+      {
+        "release": "beam",
+        "phase": 2,
+        "t": 76.75
+      },
+      {
+        "release": "beam",
+        "phase": 2,
+        "t": 80.35
+      },
+      {
+        "release": "beam",
+        "phase": 2,
+        "t": 83.95
+      },
+      {
+        "release": "beam",
+        "phase": 2,
+        "t": 87.55
+      },
+      {
+        "release": "beam",
+        "phase": 2,
+        "t": 91.15
+      },
+      {
+        "release": "beam",
+        "phase": 2,
+        "t": 94.75
+      },
+      {
+        "release": "beam",
+        "phase": 2,
+        "t": 98.35
+      },
+      {
+        "release": "beam",
+        "phase": 2,
+        "t": 101.95
+      },
+      {
+        "release": "beam",
+        "phase": 2,
+        "t": 105.55
+      },
+      {
+        "release": "beam",
+        "phase": 2,
+        "t": 109.15
+      },
+      {
+        "release": "beam",
+        "phase": 2,
+        "t": 112.75
+      },
+      {
+        "release": "beam",
+        "phase": 2,
+        "t": 116.35
+      },
+      {
+        "release": "beam",
+        "phase": 2,
+        "t": 119.95
+      },
+      {
+        "release": "beam",
+        "phase": 2,
+        "t": 123.55
+      },
+      {
+        "release": "beam",
+        "phase": 2,
+        "t": 127.15
+      },
+      {
+        "release": "beam",
+        "phase": 3,
+        "t": 130.75
+      },
+      {
+        "release": "beam",
+        "phase": 3,
+        "t": 134.35
+      },
+      {
+        "release": "beam",
+        "phase": 3,
+        "t": 137.95
+      },
+      {
+        "release": "beam",
+        "phase": 3,
+        "t": 141.55
+      },
+      {
+        "release": "beam",
+        "phase": 3,
+        "t": 145.15
+      },
+      {
+        "release": "beam",
+        "phase": 3,
+        "t": 148.75
+      },
+      {
+        "release": "beam",
+        "phase": 3,
+        "t": 152.35
+      },
+      {
+        "release": "beam",
+        "phase": 3,
+        "t": 155.95
+      },
+      {
+        "release": "beam",
+        "phase": 3,
+        "t": 159.55
+      },
+      {
+        "release": "beam",
+        "phase": 3,
+        "t": 163.15
+      },
+      {
+        "release": "beam",
+        "phase": 3,
+        "t": 166.75
+      },
+      {
+        "release": "beam",
+        "phase": 3,
+        "t": 170.35
+      },
+      {
+        "release": "beam",
+        "phase": 3,
+        "t": 173.95
+      },
+      {
+        "release": "beam",
+        "phase": 3,
+        "t": 177.55
+      },
+      {
+        "release": "beam",
+        "phase": 3,
+        "t": 181.15
+      },
+      {
+        "release": "beam",
+        "phase": 3,
+        "t": 184.75
+      },
+      {
+        "release": "beam",
+        "phase": 3,
+        "t": 188.35
+      },
+      {
+        "release": "beam",
+        "phase": 3,
+        "t": 191.95
+      },
+      {
+        "release": "beam",
+        "phase": 3,
+        "t": 195.55
+      },
+      {
+        "release": "beam",
+        "phase": 3,
+        "t": 199.15
+      },
+      {
+        "release": "beam",
+        "phase": 3,
+        "t": 202.75
+      },
+      {
+        "release": "beam",
+        "phase": 3,
+        "t": 206.35
+      },
+      {
+        "release": "beam",
+        "phase": 3,
+        "t": 209.95
+      },
+      {
+        "release": "beam",
+        "phase": 3,
+        "t": 213.55
+      },
+      {
+        "release": "beam",
+        "phase": 3,
+        "t": 217.15
+      },
+      {
+        "release": "beam",
+        "phase": 3,
+        "t": 220.75
+      },
+      {
+        "release": "beam",
+        "phase": 3,
+        "t": 224.35
+      },
+      {
+        "release": "beam",
+        "phase": 3,
+        "t": 227.95
+      },
+      {
+        "release": "beam",
+        "phase": 4,
+        "t": 231.55
+      },
+      {
+        "release": "beam",
+        "phase": 4,
+        "t": 235.15
+      },
+      {
+        "release": "beam",
+        "phase": 4,
+        "t": 238.75
+      },
+      {
+        "release": "beam",
+        "phase": 4,
+        "t": 242.35
+      },
+      {
+        "release": "beam",
+        "phase": 4,
+        "t": 245.95
+      },
+      {
+        "release": "beam",
+        "phase": 4,
+        "t": 249.55
+      },
+      {
+        "release": "beam",
+        "phase": 4,
+        "t": 253.15
+      },
+      {
+        "release": "beam",
+        "phase": 4,
+        "t": 256.75
+      },
+      {
+        "release": "beam",
+        "phase": 4,
+        "t": 260.35
+      },
+      {
+        "release": "beam",
+        "phase": 4,
+        "t": 263.95
+      },
+      {
+        "release": "beam",
+        "phase": 4,
+        "t": 267.55
+      },
+      {
+        "release": "beam",
+        "phase": 4,
+        "t": 271.15
+      },
+      {
+        "release": "beam",
+        "phase": 4,
+        "t": 274.75
+      },
+      {
+        "release": "beam",
+        "phase": 4,
+        "t": 278.35
+      },
+      {
+        "release": "beam",
+        "phase": 4,
+        "t": 281.95
+      },
+      {
+        "release": "beam",
+        "phase": 4,
+        "t": 285.55
+      },
+      {
+        "release": "beam",
+        "phase": 4,
+        "t": 289.15
+      },
+      {
+        "release": "beam",
+        "phase": 4,
+        "t": 292.75
+      },
+      {
+        "release": "beam",
+        "phase": 4,
+        "t": 296.35
+      },
+      {
+        "release": "beam",
+        "phase": 4,
+        "t": 299.95
+      }
+    ],
+    "interrupted": 0,
+    "initialIntegrity": 100,
+    "finalIntegrity": 100
+  },
+  {
+    "boss": "boss_vel_karaum",
+    "family": "staff",
+    "seed": 1492271417,
+    "defend": "conjurador-abastecido",
+    "guards": 77,
+    "dodges": 77,
+    "potions": 2,
+    "level": 63,
+    "initialLevel": 63,
+    "maxHp": 1100,
+    "limits": {
+      "hp": 100,
+      "energy": 100,
+      "mana": 110
+    },
+    "firstDamage": 0.05,
+    "elapsed": 276.45,
+    "ttk": 276.4,
+    "remainingHp": 0,
+    "dead": false,
+    "damageTaken": 0,
+    "casts": 94,
+    "blows": 0,
+    "charged": 0,
+    "breaths": 52,
+    "phases": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "actions": [
+      {
+        "release": "beam",
+        "phase": 1,
+        "t": 1.15
+      },
+      {
+        "release": "beam",
+        "phase": 1,
+        "t": 4.75
+      },
+      {
+        "release": "beam",
+        "phase": 1,
+        "t": 8.35
+      },
+      {
+        "release": "beam",
+        "phase": 1,
+        "t": 11.95
+      },
+      {
+        "release": "beam",
+        "phase": 1,
+        "t": 15.55
+      },
+      {
+        "release": "beam",
+        "phase": 2,
+        "t": 19.15
+      },
+      {
+        "release": "beam",
+        "phase": 2,
+        "t": 22.75
+      },
+      {
+        "release": "beam",
+        "phase": 2,
+        "t": 26.35
+      },
+      {
+        "release": "beam",
+        "phase": 2,
+        "t": 29.95
+      },
+      {
+        "release": "beam",
+        "phase": 2,
+        "t": 33.55
+      },
+      {
+        "release": "beam",
+        "phase": 2,
+        "t": 37.15
+      },
+      {
+        "release": "beam",
+        "phase": 2,
+        "t": 40.75
+      },
+      {
+        "release": "beam",
+        "phase": 2,
+        "t": 44.35
+      },
+      {
+        "release": "beam",
+        "phase": 2,
+        "t": 47.95
+      },
+      {
+        "release": "beam",
+        "phase": 2,
+        "t": 51.55
+      },
+      {
+        "release": "beam",
+        "phase": 2,
+        "t": 55.15
+      },
+      {
+        "release": "beam",
+        "phase": 2,
+        "t": 58.75
+      },
+      {
+        "release": "beam",
+        "phase": 2,
+        "t": 62.35
+      },
+      {
+        "release": "beam",
+        "phase": 2,
+        "t": 65.95
+      },
+      {
+        "release": "beam",
+        "phase": 2,
+        "t": 69.55
+      },
+      {
+        "release": "beam",
+        "phase": 2,
+        "t": 73.15
+      },
+      {
+        "release": "beam",
+        "phase": 2,
+        "t": 76.75
+      },
+      {
+        "release": "beam",
+        "phase": 3,
+        "t": 80.35
+      },
+      {
+        "release": "beam",
+        "phase": 3,
+        "t": 83.95
+      },
+      {
+        "release": "beam",
+        "phase": 3,
+        "t": 87.55
+      },
+      {
+        "release": "beam",
+        "phase": 3,
+        "t": 91.15
+      },
+      {
+        "release": "beam",
+        "phase": 3,
+        "t": 94.75
+      },
+      {
+        "release": "beam",
+        "phase": 3,
+        "t": 98.35
+      },
+      {
+        "release": "beam",
+        "phase": 3,
+        "t": 101.95
+      },
+      {
+        "release": "beam",
+        "phase": 3,
+        "t": 105.55
+      },
+      {
+        "release": "beam",
+        "phase": 3,
+        "t": 109.15
+      },
+      {
+        "release": "beam",
+        "phase": 3,
+        "t": 112.75
+      },
+      {
+        "release": "beam",
+        "phase": 3,
+        "t": 116.35
+      },
+      {
+        "release": "beam",
+        "phase": 3,
+        "t": 119.95
+      },
+      {
+        "release": "beam",
+        "phase": 3,
+        "t": 123.55
+      },
+      {
+        "release": "beam",
+        "phase": 3,
+        "t": 127.15
+      },
+      {
+        "release": "beam",
+        "phase": 3,
+        "t": 130.75
+      },
+      {
+        "release": "beam",
+        "phase": 3,
+        "t": 134.35
+      },
+      {
+        "release": "beam",
+        "phase": 3,
+        "t": 137.95
+      },
+      {
+        "release": "beam",
+        "phase": 3,
+        "t": 141.55
+      },
+      {
+        "release": "beam",
+        "phase": 3,
+        "t": 145.15
+      },
+      {
+        "release": "beam",
+        "phase": 3,
+        "t": 148.75
+      },
+      {
+        "release": "beam",
+        "phase": 3,
+        "t": 152.35
+      },
+      {
+        "release": "beam",
+        "phase": 3,
+        "t": 155.95
+      },
+      {
+        "release": "beam",
+        "phase": 3,
+        "t": 159.55
+      },
+      {
+        "release": "beam",
+        "phase": 3,
+        "t": 163.15
+      },
+      {
+        "release": "beam",
+        "phase": 3,
+        "t": 166.75
+      },
+      {
+        "release": "beam",
+        "phase": 3,
+        "t": 170.35
+      },
+      {
+        "release": "beam",
+        "phase": 3,
+        "t": 173.95
+      },
+      {
+        "release": "beam",
+        "phase": 3,
+        "t": 177.55
+      },
+      {
+        "release": "beam",
+        "phase": 4,
+        "t": 181.15
+      },
+      {
+        "release": "beam",
+        "phase": 4,
+        "t": 184.75
+      },
+      {
+        "release": "beam",
+        "phase": 4,
+        "t": 188.35
+      },
+      {
+        "release": "beam",
+        "phase": 4,
+        "t": 191.95
+      },
+      {
+        "release": "beam",
+        "phase": 4,
+        "t": 195.55
+      },
+      {
+        "release": "beam",
+        "phase": 4,
+        "t": 199.15
+      },
+      {
+        "release": "beam",
+        "phase": 4,
+        "t": 202.75
+      },
+      {
+        "release": "beam",
+        "phase": 4,
+        "t": 206.35
+      },
+      {
+        "release": "beam",
+        "phase": 4,
+        "t": 209.95
+      },
+      {
+        "release": "beam",
+        "phase": 4,
+        "t": 213.55
+      },
+      {
+        "release": "beam",
+        "phase": 4,
+        "t": 217.15
+      },
+      {
+        "release": "beam",
+        "phase": 4,
+        "t": 220.75
+      },
+      {
+        "release": "beam",
+        "phase": 4,
+        "t": 224.35
+      },
+      {
+        "release": "beam",
+        "phase": 4,
+        "t": 227.95
+      },
+      {
+        "release": "beam",
+        "phase": 4,
+        "t": 231.55
+      },
+      {
+        "release": "beam",
+        "phase": 4,
+        "t": 235.15
+      },
+      {
+        "release": "beam",
+        "phase": 4,
+        "t": 238.75
+      },
+      {
+        "release": "beam",
+        "phase": 4,
+        "t": 242.35
+      },
+      {
+        "release": "beam",
+        "phase": 4,
+        "t": 245.95
+      },
+      {
+        "release": "beam",
+        "phase": 4,
+        "t": 249.55
+      },
+      {
+        "release": "beam",
+        "phase": 4,
+        "t": 253.15
+      },
+      {
+        "release": "beam",
+        "phase": 4,
+        "t": 256.75
+      },
+      {
+        "release": "beam",
+        "phase": 4,
+        "t": 260.35
+      },
+      {
+        "release": "beam",
+        "phase": 4,
+        "t": 263.95
+      },
+      {
+        "release": "beam",
+        "phase": 4,
+        "t": 267.55
+      },
+      {
+        "release": "beam",
+        "phase": 4,
+        "t": 271.15
+      },
+      {
+        "release": "beam",
+        "phase": 4,
+        "t": 274.75
+      }
+    ],
+    "interrupted": 0,
+    "initialIntegrity": 100,
+    "finalIntegrity": 100
+  },
+  {
+    "boss": "boss_cindrathel",
+    "family": "staff",
+    "seed": 1492271417,
+    "defend": "conjurador",
+    "guards": 100,
+    "dodges": 100,
+    "potions": 0,
+    "level": 63,
+    "initialLevel": 63,
+    "maxHp": 1150,
+    "limits": {
+      "hp": 100,
+      "energy": 100,
+      "mana": 110
+    },
+    "firstDamage": 0.05,
+    "elapsed": 290.2,
+    "ttk": 290.15,
+    "remainingHp": 0,
+    "dead": false,
+    "damageTaken": 6,
+    "casts": 85,
+    "blows": 0,
+    "charged": 0,
+    "breaths": 51,
+    "phases": [
+      1,
+      2
+    ],
+    "actions": [
+      {
+        "release": "echoSpell",
+        "phase": 1,
+        "t": 2.9
+      },
+      {
+        "release": "echoSpell",
+        "phase": 1,
+        "t": 5.8
+      },
+      {
+        "release": "echoSpell",
+        "phase": 1,
+        "t": 8.7
+      },
+      {
+        "release": "echoSpell",
+        "phase": 1,
+        "t": 11.6
+      },
+      {
+        "release": "echoSpell",
+        "phase": 1,
+        "t": 14.5
+      },
+      {
+        "release": "echoSpell",
+        "phase": 1,
+        "t": 17.4
+      },
+      {
+        "release": "echoSpell",
+        "phase": 1,
+        "t": 20.3
+      },
+      {
+        "release": "echoSpell",
+        "phase": 1,
+        "t": 23.2
+      },
+      {
+        "release": "echoSpell",
+        "phase": 1,
+        "t": 26.1
+      },
+      {
+        "release": "echoSpell",
+        "phase": 1,
+        "t": 29
+      },
+      {
+        "release": "echoSpell",
+        "phase": 1,
+        "t": 31.9
+      },
+      {
+        "release": "echoSpell",
+        "phase": 1,
+        "t": 34.8
+      },
+      {
+        "release": "echoSpell",
+        "phase": 1,
+        "t": 37.7
+      },
+      {
+        "release": "echoSpell",
+        "phase": 1,
+        "t": 40.6
+      },
+      {
+        "release": "echoSpell",
+        "phase": 1,
+        "t": 43.5
+      },
+      {
+        "release": "echoSpell",
+        "phase": 1,
+        "t": 46.4
+      },
+      {
+        "release": "echoSpell",
+        "phase": 1,
+        "t": 49.3
+      },
+      {
+        "release": "echoSpell",
+        "phase": 1,
+        "t": 52.2
+      },
+      {
+        "release": "echoSpell",
+        "phase": 1,
+        "t": 55.1
+      },
+      {
+        "release": "echoSpell",
+        "phase": 1,
+        "t": 58
+      },
+      {
+        "release": "echoSpell",
+        "phase": 1,
+        "t": 60.9
+      },
+      {
+        "release": "echoSpell",
+        "phase": 1,
+        "t": 63.8
+      },
+      {
+        "release": "echoSpell",
+        "phase": 1,
+        "t": 66.7
+      },
+      {
+        "release": "echoSpell",
+        "phase": 1,
+        "t": 69.6
+      },
+      {
+        "release": "echoSpell",
+        "phase": 1,
+        "t": 72.5
+      },
+      {
+        "release": "echoSpell",
+        "phase": 1,
+        "t": 75.4
+      },
+      {
+        "release": "echoSpell",
+        "phase": 1,
+        "t": 78.3
+      },
+      {
+        "release": "echoSpell",
+        "phase": 1,
+        "t": 81.2
+      },
+      {
+        "release": "echoSpell",
+        "phase": 1,
+        "t": 84.1
+      },
+      {
+        "release": "echoSpell",
+        "phase": 1,
+        "t": 87
+      },
+      {
+        "release": "echoSpell",
+        "phase": 1,
+        "t": 89.9
+      },
+      {
+        "release": "echoSpell",
+        "phase": 1,
+        "t": 92.8
+      },
+      {
+        "release": "echoSpell",
+        "phase": 1,
+        "t": 95.7
+      },
+      {
+        "release": "echoSpell",
+        "phase": 1,
+        "t": 98.6
+      },
+      {
+        "release": "echoSpell",
+        "phase": 1,
+        "t": 101.5
+      },
+      {
+        "release": "echoSpell",
+        "phase": 1,
+        "t": 104.4
+      },
+      {
+        "release": "echoSpell",
+        "phase": 1,
+        "t": 107.3
+      },
+      {
+        "release": "echoSpell",
+        "phase": 1,
+        "t": 110.2
+      },
+      {
+        "release": "echoSpell",
+        "phase": 2,
+        "t": 113.1
+      },
+      {
+        "release": "echoSpell",
+        "phase": 2,
+        "t": 116
+      },
+      {
+        "release": "echoSpell",
+        "phase": 2,
+        "t": 118.9
+      },
+      {
+        "release": "echoSpell",
+        "phase": 2,
+        "t": 121.8
+      },
+      {
+        "release": "echoSpell",
+        "phase": 2,
+        "t": 124.7
+      },
+      {
+        "release": "echoSpell",
+        "phase": 2,
+        "t": 127.6
+      },
+      {
+        "release": "echoSpell",
+        "phase": 2,
+        "t": 130.5
+      },
+      {
+        "release": "echoSpell",
+        "phase": 2,
+        "t": 133.4
+      },
+      {
+        "release": "echoSpell",
+        "phase": 2,
+        "t": 136.3
+      },
+      {
+        "release": "echoSpell",
+        "phase": 2,
+        "t": 139.2
+      },
+      {
+        "release": "echoSpell",
+        "phase": 2,
+        "t": 142.1
+      },
+      {
+        "release": "echoSpell",
+        "phase": 2,
+        "t": 145
+      },
+      {
+        "release": "echoSpell",
+        "phase": 2,
+        "t": 147.9
+      },
+      {
+        "release": "echoSpell",
+        "phase": 2,
+        "t": 150.8
+      },
+      {
+        "release": "echoSpell",
+        "phase": 2,
+        "t": 153.7
+      },
+      {
+        "release": "echoSpell",
+        "phase": 2,
+        "t": 156.6
+      },
+      {
+        "release": "echoSpell",
+        "phase": 2,
+        "t": 159.5
+      },
+      {
+        "release": "echoSpell",
+        "phase": 2,
+        "t": 162.4
+      },
+      {
+        "release": "echoSpell",
+        "phase": 2,
+        "t": 165.3
+      },
+      {
+        "release": "echoSpell",
+        "phase": 2,
+        "t": 168.2
+      },
+      {
+        "release": "echoSpell",
+        "phase": 2,
+        "t": 171.1
+      },
+      {
+        "release": "echoSpell",
+        "phase": 2,
+        "t": 174
+      },
+      {
+        "release": "echoSpell",
+        "phase": 2,
+        "t": 176.9
+      },
+      {
+        "release": "echoSpell",
+        "phase": 2,
+        "t": 179.8
+      },
+      {
+        "release": "echoSpell",
+        "phase": 2,
+        "t": 182.7
+      },
+      {
+        "release": "echoSpell",
+        "phase": 2,
+        "t": 185.6
+      },
+      {
+        "release": "echoSpell",
+        "phase": 2,
+        "t": 188.5
+      },
+      {
+        "release": "echoSpell",
+        "phase": 2,
+        "t": 191.4
+      },
+      {
+        "release": "echoSpell",
+        "phase": 2,
+        "t": 194.3
+      },
+      {
+        "release": "echoSpell",
+        "phase": 2,
+        "t": 197.2
+      },
+      {
+        "release": "echoSpell",
+        "phase": 2,
+        "t": 200.1
+      },
+      {
+        "release": "echoSpell",
+        "phase": 2,
+        "t": 203
+      },
+      {
+        "release": "echoSpell",
+        "phase": 2,
+        "t": 205.9
+      },
+      {
+        "release": "echoSpell",
+        "phase": 2,
+        "t": 208.8
+      },
+      {
+        "release": "echoSpell",
+        "phase": 2,
+        "t": 211.7
+      },
+      {
+        "release": "echoSpell",
+        "phase": 2,
+        "t": 214.6
+      },
+      {
+        "release": "echoSpell",
+        "phase": 2,
+        "t": 217.5
+      },
+      {
+        "release": "echoSpell",
+        "phase": 2,
+        "t": 220.4
+      },
+      {
+        "release": "echoSpell",
+        "phase": 2,
+        "t": 223.3
+      },
+      {
+        "release": "echoSpell",
+        "phase": 2,
+        "t": 226.2
+      },
+      {
+        "release": "echoSpell",
+        "phase": 2,
+        "t": 229.1
+      },
+      {
+        "release": "echoSpell",
+        "phase": 2,
+        "t": 232
+      },
+      {
+        "release": "echoSpell",
+        "phase": 2,
+        "t": 234.9
+      },
+      {
+        "release": "echoSpell",
+        "phase": 2,
+        "t": 237.8
+      },
+      {
+        "release": "echoSpell",
+        "phase": 2,
+        "t": 240.7
+      },
+      {
+        "release": "echoSpell",
+        "phase": 2,
+        "t": 243.6
+      },
+      {
+        "release": "echoSpell",
+        "phase": 2,
+        "t": 246.5
+      },
+      {
+        "release": "echoSpell",
+        "phase": 2,
+        "t": 249.4
+      },
+      {
+        "release": "echoSpell",
+        "phase": 2,
+        "t": 252.3
+      },
+      {
+        "release": "echoSpell",
+        "phase": 2,
+        "t": 255.2
+      },
+      {
+        "release": "echoSpell",
+        "phase": 2,
+        "t": 258.1
+      },
+      {
+        "release": "echoSpell",
+        "phase": 2,
+        "t": 261
+      },
+      {
+        "release": "echoSpell",
+        "phase": 2,
+        "t": 263.9
+      },
+      {
+        "release": "echoSpell",
+        "phase": 2,
+        "t": 266.8
+      },
+      {
+        "release": "echoSpell",
+        "phase": 2,
+        "t": 269.7
+      },
+      {
+        "release": "echoSpell",
+        "phase": 2,
+        "t": 272.6
+      },
+      {
+        "release": "echoSpell",
+        "phase": 2,
+        "t": 275.5
+      },
+      {
+        "release": "echoSpell",
+        "phase": 2,
+        "t": 278.4
+      },
+      {
+        "release": "echoSpell",
+        "phase": 2,
+        "t": 281.3
+      },
+      {
+        "release": "echoSpell",
+        "phase": 2,
+        "t": 284.2
+      },
+      {
+        "release": "echoSpell",
+        "phase": 2,
+        "t": 287.1
+      },
+      {
+        "release": "echoSpell",
+        "phase": 2,
+        "t": 290
+      }
+    ],
+    "interrupted": 0,
+    "initialIntegrity": 100,
+    "finalIntegrity": 100
+  },
+  {
+    "boss": "boss_cindrathel",
+    "family": "staff",
+    "seed": 1492271417,
+    "defend": "conjurador-abastecido",
+    "guards": 85,
+    "dodges": 85,
+    "potions": 2,
+    "level": 63,
+    "initialLevel": 63,
+    "maxHp": 1150,
+    "limits": {
+      "hp": 100,
+      "energy": 100,
+      "mana": 110
+    },
+    "firstDamage": 0.05,
+    "elapsed": 249.2,
+    "ttk": 249.15,
+    "remainingHp": 0,
+    "dead": false,
+    "damageTaken": 6,
+    "casts": 84,
+    "blows": 0,
+    "charged": 0,
+    "breaths": 43,
+    "phases": [
+      1,
+      2
+    ],
+    "actions": [
+      {
+        "release": "echoSpell",
+        "phase": 1,
+        "t": 2.9
+      },
+      {
+        "release": "echoSpell",
+        "phase": 1,
+        "t": 5.8
+      },
+      {
+        "release": "echoSpell",
+        "phase": 1,
+        "t": 8.7
+      },
+      {
+        "release": "echoSpell",
+        "phase": 1,
+        "t": 11.6
+      },
+      {
+        "release": "echoSpell",
+        "phase": 1,
+        "t": 14.5
+      },
+      {
+        "release": "echoSpell",
+        "phase": 1,
+        "t": 17.4
+      },
+      {
+        "release": "echoSpell",
+        "phase": 1,
+        "t": 20.3
+      },
+      {
+        "release": "echoSpell",
+        "phase": 1,
+        "t": 23.2
+      },
+      {
+        "release": "echoSpell",
+        "phase": 1,
+        "t": 26.1
+      },
+      {
+        "release": "echoSpell",
+        "phase": 1,
+        "t": 29
+      },
+      {
+        "release": "echoSpell",
+        "phase": 1,
+        "t": 31.9
+      },
+      {
+        "release": "echoSpell",
+        "phase": 1,
+        "t": 34.8
+      },
+      {
+        "release": "echoSpell",
+        "phase": 1,
+        "t": 37.7
+      },
+      {
+        "release": "echoSpell",
+        "phase": 1,
+        "t": 40.6
+      },
+      {
+        "release": "echoSpell",
+        "phase": 1,
+        "t": 43.5
+      },
+      {
+        "release": "echoSpell",
+        "phase": 1,
+        "t": 46.4
+      },
+      {
+        "release": "echoSpell",
+        "phase": 1,
+        "t": 49.3
+      },
+      {
+        "release": "echoSpell",
+        "phase": 1,
+        "t": 52.2
+      },
+      {
+        "release": "echoSpell",
+        "phase": 1,
+        "t": 55.1
+      },
+      {
+        "release": "echoSpell",
+        "phase": 1,
+        "t": 58
+      },
+      {
+        "release": "echoSpell",
+        "phase": 1,
+        "t": 60.9
+      },
+      {
+        "release": "echoSpell",
+        "phase": 1,
+        "t": 63.8
+      },
+      {
+        "release": "echoSpell",
+        "phase": 1,
+        "t": 66.7
+      },
+      {
+        "release": "echoSpell",
+        "phase": 1,
+        "t": 69.6
+      },
+      {
+        "release": "echoSpell",
+        "phase": 2,
+        "t": 72.5
+      },
+      {
+        "release": "echoSpell",
+        "phase": 2,
+        "t": 75.4
+      },
+      {
+        "release": "echoSpell",
+        "phase": 2,
+        "t": 78.3
+      },
+      {
+        "release": "echoSpell",
+        "phase": 2,
+        "t": 81.2
+      },
+      {
+        "release": "echoSpell",
+        "phase": 2,
+        "t": 84.1
+      },
+      {
+        "release": "echoSpell",
+        "phase": 2,
+        "t": 87
+      },
+      {
+        "release": "echoSpell",
+        "phase": 2,
+        "t": 89.9
+      },
+      {
+        "release": "echoSpell",
+        "phase": 2,
+        "t": 92.8
+      },
+      {
+        "release": "echoSpell",
+        "phase": 2,
+        "t": 95.7
+      },
+      {
+        "release": "echoSpell",
+        "phase": 2,
+        "t": 98.6
+      },
+      {
+        "release": "echoSpell",
+        "phase": 2,
+        "t": 101.5
+      },
+      {
+        "release": "echoSpell",
+        "phase": 2,
+        "t": 104.4
+      },
+      {
+        "release": "echoSpell",
+        "phase": 2,
+        "t": 107.3
+      },
+      {
+        "release": "echoSpell",
+        "phase": 2,
+        "t": 110.2
+      },
+      {
+        "release": "echoSpell",
+        "phase": 2,
+        "t": 113.1
+      },
+      {
+        "release": "echoSpell",
+        "phase": 2,
+        "t": 116
+      },
+      {
+        "release": "echoSpell",
+        "phase": 2,
+        "t": 118.9
+      },
+      {
+        "release": "echoSpell",
+        "phase": 2,
+        "t": 121.8
+      },
+      {
+        "release": "echoSpell",
+        "phase": 2,
+        "t": 124.7
+      },
+      {
+        "release": "echoSpell",
+        "phase": 2,
+        "t": 127.6
+      },
+      {
+        "release": "echoSpell",
+        "phase": 2,
+        "t": 130.5
+      },
+      {
+        "release": "echoSpell",
+        "phase": 2,
+        "t": 133.4
+      },
+      {
+        "release": "echoSpell",
+        "phase": 2,
+        "t": 136.3
+      },
+      {
+        "release": "echoSpell",
+        "phase": 2,
+        "t": 139.2
+      },
+      {
+        "release": "echoSpell",
+        "phase": 2,
+        "t": 142.1
+      },
+      {
+        "release": "echoSpell",
+        "phase": 2,
+        "t": 145
+      },
+      {
+        "release": "echoSpell",
+        "phase": 2,
+        "t": 147.9
+      },
+      {
+        "release": "echoSpell",
+        "phase": 2,
+        "t": 150.8
+      },
+      {
+        "release": "echoSpell",
+        "phase": 2,
+        "t": 153.7
+      },
+      {
+        "release": "echoSpell",
+        "phase": 2,
+        "t": 156.6
+      },
+      {
+        "release": "echoSpell",
+        "phase": 2,
+        "t": 159.5
+      },
+      {
+        "release": "echoSpell",
+        "phase": 2,
+        "t": 162.4
+      },
+      {
+        "release": "echoSpell",
+        "phase": 2,
+        "t": 165.3
+      },
+      {
+        "release": "echoSpell",
+        "phase": 2,
+        "t": 168.2
+      },
+      {
+        "release": "echoSpell",
+        "phase": 2,
+        "t": 171.1
+      },
+      {
+        "release": "echoSpell",
+        "phase": 2,
+        "t": 174
+      },
+      {
+        "release": "echoSpell",
+        "phase": 2,
+        "t": 176.9
+      },
+      {
+        "release": "echoSpell",
+        "phase": 2,
+        "t": 179.8
+      },
+      {
+        "release": "echoSpell",
+        "phase": 2,
+        "t": 182.7
+      },
+      {
+        "release": "echoSpell",
+        "phase": 2,
+        "t": 185.6
+      },
+      {
+        "release": "echoSpell",
+        "phase": 2,
+        "t": 188.5
+      },
+      {
+        "release": "echoSpell",
+        "phase": 2,
+        "t": 191.4
+      },
+      {
+        "release": "echoSpell",
+        "phase": 2,
+        "t": 194.3
+      },
+      {
+        "release": "echoSpell",
+        "phase": 2,
+        "t": 197.2
+      },
+      {
+        "release": "echoSpell",
+        "phase": 2,
+        "t": 200.1
+      },
+      {
+        "release": "echoSpell",
+        "phase": 2,
+        "t": 203
+      },
+      {
+        "release": "echoSpell",
+        "phase": 2,
+        "t": 205.9
+      },
+      {
+        "release": "echoSpell",
+        "phase": 2,
+        "t": 208.8
+      },
+      {
+        "release": "echoSpell",
+        "phase": 2,
+        "t": 211.7
+      },
+      {
+        "release": "echoSpell",
+        "phase": 2,
+        "t": 214.6
+      },
+      {
+        "release": "echoSpell",
+        "phase": 2,
+        "t": 217.5
+      },
+      {
+        "release": "echoSpell",
+        "phase": 2,
+        "t": 220.4
+      },
+      {
+        "release": "echoSpell",
+        "phase": 2,
+        "t": 223.3
+      },
+      {
+        "release": "echoSpell",
+        "phase": 2,
+        "t": 226.2
+      },
+      {
+        "release": "echoSpell",
+        "phase": 2,
+        "t": 229.1
+      },
+      {
+        "release": "echoSpell",
+        "phase": 2,
+        "t": 232
+      },
+      {
+        "release": "echoSpell",
+        "phase": 2,
+        "t": 234.9
+      },
+      {
+        "release": "echoSpell",
+        "phase": 2,
+        "t": 237.8
+      },
+      {
+        "release": "echoSpell",
+        "phase": 2,
+        "t": 240.7
+      },
+      {
+        "release": "echoSpell",
+        "phase": 2,
+        "t": 243.6
+      },
+      {
+        "release": "echoSpell",
+        "phase": 2,
+        "t": 246.5
+      }
+    ],
+    "interrupted": 0,
+    "initialIntegrity": 100,
+    "finalIntegrity": 100
+  },
+  {
+    "boss": "boss_archivist_of_silence",
+    "family": "staff",
+    "seed": 1492271417,
+    "defend": "conjurador",
+    "guards": 57,
+    "dodges": 57,
+    "potions": 0,
+    "level": 63,
+    "initialLevel": 63,
+    "maxHp": 1040,
+    "limits": {
+      "hp": 100,
+      "energy": 100,
+      "mana": 110
+    },
+    "firstDamage": 0.05,
+    "elapsed": 300,
+    "ttk": null,
+    "remainingHp": 97,
+    "dead": false,
+    "damageTaken": 8,
+    "casts": 91,
+    "blows": 0,
+    "charged": 0,
+    "breaths": 58,
+    "phases": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "actions": [
+      {
+        "release": "litany",
+        "phase": 1,
+        "t": 3.45
+      },
+      {
+        "release": "litany",
+        "phase": 1,
+        "t": 8.7
+      },
+      {
+        "release": "litany",
+        "phase": 1,
+        "t": 13.95
+      },
+      {
+        "release": "litany",
+        "phase": 1,
+        "t": 19.2
+      },
+      {
+        "release": "litany",
+        "phase": 1,
+        "t": 24.45
+      },
+      {
+        "release": "litany",
+        "phase": 1,
+        "t": 29.7
+      },
+      {
+        "release": "litany",
+        "phase": 1,
+        "t": 34.95
+      },
+      {
+        "release": "litany",
+        "phase": 1,
+        "t": 40.2
+      },
+      {
+        "release": "litany",
+        "phase": 2,
+        "t": 45.45
+      },
+      {
+        "release": "litany",
+        "phase": 2,
+        "t": 50.7
+      },
+      {
+        "release": "litany",
+        "phase": 2,
+        "t": 55.95
+      },
+      {
+        "release": "litany",
+        "phase": 2,
+        "t": 61.2
+      },
+      {
+        "release": "litany",
+        "phase": 2,
+        "t": 66.45
+      },
+      {
+        "release": "litany",
+        "phase": 2,
+        "t": 71.7
+      },
+      {
+        "release": "litany",
+        "phase": 2,
+        "t": 76.95
+      },
+      {
+        "release": "litany",
+        "phase": 2,
+        "t": 82.2
+      },
+      {
+        "release": "litany",
+        "phase": 2,
+        "t": 87.45
+      },
+      {
+        "release": "litany",
+        "phase": 2,
+        "t": 92.7
+      },
+      {
+        "release": "litany",
+        "phase": 2,
+        "t": 97.95
+      },
+      {
+        "release": "litany",
+        "phase": 2,
+        "t": 103.2
+      },
+      {
+        "release": "litany",
+        "phase": 2,
+        "t": 108.45
+      },
+      {
+        "release": "litany",
+        "phase": 2,
+        "t": 113.7
+      },
+      {
+        "release": "litany",
+        "phase": 2,
+        "t": 118.95
+      },
+      {
+        "release": "litany",
+        "phase": 2,
+        "t": 124.2
+      },
+      {
+        "release": "litany",
+        "phase": 2,
+        "t": 129.45
+      },
+      {
+        "release": "litany",
+        "phase": 2,
+        "t": 134.7
+      },
+      {
+        "release": "litany",
+        "phase": 2,
+        "t": 139.95
+      },
+      {
+        "release": "litany",
+        "phase": 3,
+        "t": 145.2
+      },
+      {
+        "release": "litany",
+        "phase": 3,
+        "t": 150.45
+      },
+      {
+        "release": "litany",
+        "phase": 3,
+        "t": 155.7
+      },
+      {
+        "release": "litany",
+        "phase": 3,
+        "t": 160.95
+      },
+      {
+        "release": "litany",
+        "phase": 3,
+        "t": 166.2
+      },
+      {
+        "release": "litany",
+        "phase": 3,
+        "t": 171.45
+      },
+      {
+        "release": "litany",
+        "phase": 3,
+        "t": 176.7
+      },
+      {
+        "release": "litany",
+        "phase": 3,
+        "t": 181.95
+      },
+      {
+        "release": "litany",
+        "phase": 3,
+        "t": 187.2
+      },
+      {
+        "release": "litany",
+        "phase": 3,
+        "t": 192.45
+      },
+      {
+        "release": "litany",
+        "phase": 3,
+        "t": 197.7
+      },
+      {
+        "release": "litany",
+        "phase": 3,
+        "t": 202.95
+      },
+      {
+        "release": "litany",
+        "phase": 3,
+        "t": 208.2
+      },
+      {
+        "release": "litany",
+        "phase": 3,
+        "t": 213.45
+      },
+      {
+        "release": "litany",
+        "phase": 3,
+        "t": 218.7
+      },
+      {
+        "release": "litany",
+        "phase": 3,
+        "t": 223.95
+      },
+      {
+        "release": "litany",
+        "phase": 3,
+        "t": 229.2
+      },
+      {
+        "release": "litany",
+        "phase": 3,
+        "t": 234.45
+      },
+      {
+        "release": "litany",
+        "phase": 3,
+        "t": 239.7
+      },
+      {
+        "release": "litany",
+        "phase": 4,
+        "t": 244.95
+      },
+      {
+        "release": "litany",
+        "phase": 4,
+        "t": 250.2
+      },
+      {
+        "release": "litany",
+        "phase": 4,
+        "t": 255.45
+      },
+      {
+        "release": "litany",
+        "phase": 4,
+        "t": 260.7
+      },
+      {
+        "release": "litany",
+        "phase": 4,
+        "t": 265.95
+      },
+      {
+        "release": "litany",
+        "phase": 4,
+        "t": 271.2
+      },
+      {
+        "release": "litany",
+        "phase": 4,
+        "t": 276.45
+      },
+      {
+        "release": "litany",
+        "phase": 4,
+        "t": 281.7
+      },
+      {
+        "release": "litany",
+        "phase": 4,
+        "t": 286.95
+      },
+      {
+        "release": "litany",
+        "phase": 4,
+        "t": 292.2
+      },
+      {
+        "release": "litany",
+        "phase": 4,
+        "t": 297.45
+      }
+    ],
+    "interrupted": 0,
+    "initialIntegrity": 100,
+    "finalIntegrity": 100
+  },
+  {
+    "boss": "boss_archivist_of_silence",
+    "family": "staff",
+    "seed": 1492271417,
+    "defend": "conjurador-abastecido",
+    "guards": 57,
+    "dodges": 57,
+    "potions": 2,
+    "level": 63,
+    "initialLevel": 63,
+    "maxHp": 1040,
+    "limits": {
+      "hp": 100,
+      "energy": 100,
+      "mana": 110
+    },
+    "firstDamage": 0.05,
+    "elapsed": 300,
+    "ttk": null,
+    "remainingHp": 3,
+    "dead": false,
+    "damageTaken": 8,
+    "casts": 101,
+    "blows": 0,
+    "charged": 0,
+    "breaths": 58,
+    "phases": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "actions": [
+      {
+        "release": "litany",
+        "phase": 1,
+        "t": 3.45
+      },
+      {
+        "release": "litany",
+        "phase": 1,
+        "t": 8.7
+      },
+      {
+        "release": "litany",
+        "phase": 1,
+        "t": 13.95
+      },
+      {
+        "release": "litany",
+        "phase": 2,
+        "t": 19.2
+      },
+      {
+        "release": "litany",
+        "phase": 2,
+        "t": 24.45
+      },
+      {
+        "release": "litany",
+        "phase": 2,
+        "t": 29.7
+      },
+      {
+        "release": "litany",
+        "phase": 2,
+        "t": 34.95
+      },
+      {
+        "release": "litany",
+        "phase": 2,
+        "t": 40.2
+      },
+      {
+        "release": "litany",
+        "phase": 2,
+        "t": 45.45
+      },
+      {
+        "release": "litany",
+        "phase": 2,
+        "t": 50.7
+      },
+      {
+        "release": "litany",
+        "phase": 2,
+        "t": 55.95
+      },
+      {
+        "release": "litany",
+        "phase": 2,
+        "t": 61.2
+      },
+      {
+        "release": "litany",
+        "phase": 2,
+        "t": 66.45
+      },
+      {
+        "release": "litany",
+        "phase": 2,
+        "t": 71.7
+      },
+      {
+        "release": "litany",
+        "phase": 2,
+        "t": 76.95
+      },
+      {
+        "release": "litany",
+        "phase": 2,
+        "t": 82.2
+      },
+      {
+        "release": "litany",
+        "phase": 2,
+        "t": 87.45
+      },
+      {
+        "release": "litany",
+        "phase": 2,
+        "t": 92.7
+      },
+      {
+        "release": "litany",
+        "phase": 2,
+        "t": 97.95
+      },
+      {
+        "release": "litany",
+        "phase": 2,
+        "t": 103.2
+      },
+      {
+        "release": "litany",
+        "phase": 3,
+        "t": 108.45
+      },
+      {
+        "release": "litany",
+        "phase": 3,
+        "t": 113.7
+      },
+      {
+        "release": "litany",
+        "phase": 3,
+        "t": 118.95
+      },
+      {
+        "release": "litany",
+        "phase": 3,
+        "t": 124.2
+      },
+      {
+        "release": "litany",
+        "phase": 3,
+        "t": 129.45
+      },
+      {
+        "release": "litany",
+        "phase": 3,
+        "t": 134.7
+      },
+      {
+        "release": "litany",
+        "phase": 3,
+        "t": 139.95
+      },
+      {
+        "release": "litany",
+        "phase": 3,
+        "t": 145.2
+      },
+      {
+        "release": "litany",
+        "phase": 3,
+        "t": 150.45
+      },
+      {
+        "release": "litany",
+        "phase": 3,
+        "t": 155.7
+      },
+      {
+        "release": "litany",
+        "phase": 3,
+        "t": 160.95
+      },
+      {
+        "release": "litany",
+        "phase": 3,
+        "t": 166.2
+      },
+      {
+        "release": "litany",
+        "phase": 3,
+        "t": 171.45
+      },
+      {
+        "release": "litany",
+        "phase": 3,
+        "t": 176.7
+      },
+      {
+        "release": "litany",
+        "phase": 3,
+        "t": 181.95
+      },
+      {
+        "release": "litany",
+        "phase": 3,
+        "t": 187.2
+      },
+      {
+        "release": "litany",
+        "phase": 3,
+        "t": 192.45
+      },
+      {
+        "release": "litany",
+        "phase": 3,
+        "t": 197.7
+      },
+      {
+        "release": "litany",
+        "phase": 3,
+        "t": 202.95
+      },
+      {
+        "release": "litany",
+        "phase": 4,
+        "t": 208.2
+      },
+      {
+        "release": "litany",
+        "phase": 4,
+        "t": 213.45
+      },
+      {
+        "release": "litany",
+        "phase": 4,
+        "t": 218.7
+      },
+      {
+        "release": "litany",
+        "phase": 4,
+        "t": 223.95
+      },
+      {
+        "release": "litany",
+        "phase": 4,
+        "t": 229.2
+      },
+      {
+        "release": "litany",
+        "phase": 4,
+        "t": 234.45
+      },
+      {
+        "release": "litany",
+        "phase": 4,
+        "t": 239.7
+      },
+      {
+        "release": "litany",
+        "phase": 4,
+        "t": 244.95
+      },
+      {
+        "release": "litany",
+        "phase": 4,
+        "t": 250.2
+      },
+      {
+        "release": "litany",
+        "phase": 4,
+        "t": 255.45
+      },
+      {
+        "release": "litany",
+        "phase": 4,
+        "t": 260.7
+      },
+      {
+        "release": "litany",
+        "phase": 4,
+        "t": 265.95
+      },
+      {
+        "release": "litany",
+        "phase": 4,
+        "t": 271.2
+      },
+      {
+        "release": "litany",
+        "phase": 4,
+        "t": 276.45
+      },
+      {
+        "release": "litany",
+        "phase": 4,
+        "t": 281.7
+      },
+      {
+        "release": "litany",
+        "phase": 4,
+        "t": 286.95
+      },
+      {
+        "release": "litany",
+        "phase": 4,
+        "t": 292.2
+      },
+      {
+        "release": "litany",
+        "phase": 4,
+        "t": 297.45
+      }
+    ],
+    "interrupted": 0,
+    "initialIntegrity": 100,
+    "finalIntegrity": 100
+  },
+  {
+    "boss": "enemy_draconic_elder",
+    "family": "staff",
+    "seed": 1377371928,
+    "defend": "conjurador",
+    "guards": 36,
+    "dodges": 36,
+    "potions": 0,
+    "level": 63,
+    "initialLevel": 63,
+    "maxHp": 830,
+    "limits": {
+      "hp": 100,
+      "energy": 100,
+      "mana": 110
+    },
+    "firstDamage": 0.05,
+    "elapsed": 138,
+    "ttk": null,
+    "remainingHp": 215,
+    "dead": true,
+    "damageTaken": 100,
+    "casts": 48,
+    "blows": 0,
+    "charged": 0,
+    "breaths": 27,
+    "phases": [
+      1,
+      2,
+      3
+    ],
+    "actions": [
+      {
+        "release": "action_draconic_elder_melee",
+        "phase": 1,
+        "t": 0.55
+      },
+      {
+        "release": "action_draconic_elder_kin_elder_breath",
+        "phase": 1,
+        "t": 3.15
+      },
+      {
+        "release": "action_draconic_elder_kin_elder_breath",
+        "phase": 1,
+        "t": 8.95
+      },
+      {
+        "release": "action_draconic_elder_kin_elder_breath",
+        "phase": 1,
+        "t": 14.75
+      },
+      {
+        "release": "action_draconic_elder_kin_elder_breath",
+        "phase": 1,
+        "t": 20.55
+      },
+      {
+        "release": "action_draconic_elder_kin_elder_breath",
+        "phase": 1,
+        "t": 26.35
+      },
+      {
+        "release": "action_draconic_elder_kin_elder_breath",
+        "phase": 1,
+        "t": 32.15
+      },
+      {
+        "release": "pounce",
+        "phase": 2,
+        "t": 34.3
+      },
+      {
+        "release": "pounce",
+        "phase": 2,
+        "t": 37.75
+      },
+      {
+        "release": "pounce",
+        "phase": 2,
+        "t": 41.2
+      },
+      {
+        "release": "pounce",
+        "phase": 2,
+        "t": 44.65
+      },
+      {
+        "release": "pounce",
+        "phase": 2,
+        "t": 48.1
+      },
+      {
+        "release": "pounce",
+        "phase": 2,
+        "t": 51.55
+      },
+      {
+        "release": "pounce",
+        "phase": 2,
+        "t": 55
+      },
+      {
+        "release": "pounce",
+        "phase": 2,
+        "t": 58.45
+      },
+      {
+        "release": "pounce",
+        "phase": 2,
+        "t": 61.9
+      },
+      {
+        "release": "pounce",
+        "phase": 2,
+        "t": 65.35
+      },
+      {
+        "release": "pounce",
+        "phase": 2,
+        "t": 68.8
+      },
+      {
+        "release": "pounce",
+        "phase": 2,
+        "t": 72.25
+      },
+      {
+        "release": "pounce",
+        "phase": 2,
+        "t": 75.7
+      },
+      {
+        "release": "pounce",
+        "phase": 2,
+        "t": 79.15
+      },
+      {
+        "release": "pounce",
+        "phase": 2,
+        "t": 82.6
+      },
+      {
+        "release": "pounce",
+        "phase": 2,
+        "t": 86.05
+      },
+      {
+        "release": "pounce",
+        "phase": 2,
+        "t": 89.5
+      },
+      {
+        "release": "pounce",
+        "phase": 2,
+        "t": 92.95
+      },
+      {
+        "release": "pounce",
+        "phase": 2,
+        "t": 96.4
+      },
+      {
+        "release": "pounce",
+        "phase": 2,
+        "t": 99.85
+      },
+      {
+        "release": "pounce",
+        "phase": 2,
+        "t": 103.3
+      },
+      {
+        "release": "pounce",
+        "phase": 2,
+        "t": 106.75
+      },
+      {
+        "release": "pounce",
+        "phase": 2,
+        "t": 110.2
+      },
+      {
+        "release": "pounce",
+        "phase": 2,
+        "t": 113.65
+      },
+      {
+        "release": "pounce",
+        "phase": 2,
+        "t": 117.1
+      },
+      {
+        "release": "pounce",
+        "phase": 2,
+        "t": 120.55
+      },
+      {
+        "release": "action_draconic_elder_special",
+        "phase": 3,
+        "t": 122.75
+      },
+      {
+        "release": "action_draconic_elder_special",
+        "phase": 3,
+        "t": 129.55
+      },
+      {
+        "release": "action_draconic_elder_special",
+        "phase": 3,
+        "t": 136.35
+      }
+    ],
+    "interrupted": 0,
+    "initialIntegrity": 100
+  },
+  {
+    "boss": "enemy_draconic_elder",
+    "family": "staff",
+    "seed": 1377371928,
+    "defend": "conjurador-abastecido",
+    "guards": 11,
+    "dodges": 11,
+    "potions": 2,
+    "level": 63,
+    "initialLevel": 63,
+    "maxHp": 830,
+    "limits": {
+      "hp": 100,
+      "energy": 100,
+      "mana": 110
+    },
+    "firstDamage": 0.05,
+    "elapsed": 300,
+    "ttk": null,
+    "remainingHp": 388,
+    "dead": false,
+    "damageTaken": 4,
+    "casts": 103,
+    "blows": 0,
+    "charged": 0,
+    "breaths": 60,
+    "phases": [
+      1,
+      2
+    ],
+    "actions": [
+      {
+        "release": "action_draconic_elder_melee",
+        "phase": 1,
+        "t": 0.55
+      },
+      {
+        "release": "action_draconic_elder_kin_elder_breath",
+        "phase": 1,
+        "t": 3.15
+      },
+      {
+        "release": "action_draconic_elder_kin_elder_breath",
+        "phase": 1,
+        "t": 8.95
+      },
+      {
+        "release": "action_draconic_elder_kin_elder_breath",
+        "phase": 1,
+        "t": 14.75
+      },
+      {
+        "release": "pounce",
+        "phase": 2,
+        "t": 17.85
+      },
+      {
+        "release": "pounce",
+        "phase": 2,
+        "t": 21.3
+      },
+      {
+        "release": "pounce",
+        "phase": 2,
+        "t": 24.75
+      },
+      {
+        "release": "pounce",
+        "phase": 2,
+        "t": 28.2
+      },
+      {
+        "release": "pounce",
+        "phase": 2,
+        "t": 31.65
+      },
+      {
+        "release": "pounce",
+        "phase": 2,
+        "t": 35.1
+      },
+      {
+        "release": "pounce",
+        "phase": 2,
+        "t": 38.55
+      }
+    ],
+    "interrupted": 0,
+    "initialIntegrity": 100,
+    "finalIntegrity": 100
+  },
+  {
+    "boss": "boss_vel_karaum",
+    "family": "staff",
+    "seed": 1377371928,
+    "defend": "conjurador",
+    "guards": 84,
+    "dodges": 84,
+    "potions": 0,
+    "level": 63,
+    "initialLevel": 63,
+    "maxHp": 1100,
+    "limits": {
+      "hp": 100,
+      "energy": 100,
+      "mana": 110
+    },
+    "firstDamage": 0.05,
+    "elapsed": 300,
+    "ttk": null,
+    "remainingHp": 71,
+    "dead": false,
+    "damageTaken": 0,
+    "casts": 90,
+    "blows": 0,
+    "charged": 0,
+    "breaths": 56,
+    "phases": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "actions": [
+      {
+        "release": "beam",
+        "phase": 1,
+        "t": 1.15
+      },
+      {
+        "release": "beam",
+        "phase": 1,
+        "t": 4.75
+      },
+      {
+        "release": "beam",
+        "phase": 1,
+        "t": 8.35
+      },
+      {
+        "release": "beam",
+        "phase": 1,
+        "t": 11.95
+      },
+      {
+        "release": "beam",
+        "phase": 1,
+        "t": 15.55
+      },
+      {
+        "release": "beam",
+        "phase": 1,
+        "t": 19.15
+      },
+      {
+        "release": "beam",
+        "phase": 1,
+        "t": 22.75
+      },
+      {
+        "release": "beam",
+        "phase": 1,
+        "t": 26.35
+      },
+      {
+        "release": "beam",
+        "phase": 2,
+        "t": 29.95
+      },
+      {
+        "release": "beam",
+        "phase": 2,
+        "t": 33.55
+      },
+      {
+        "release": "beam",
+        "phase": 2,
+        "t": 37.15
+      },
+      {
+        "release": "beam",
+        "phase": 2,
+        "t": 40.75
+      },
+      {
+        "release": "beam",
+        "phase": 2,
+        "t": 44.35
+      },
+      {
+        "release": "beam",
+        "phase": 2,
+        "t": 47.95
+      },
+      {
+        "release": "beam",
+        "phase": 2,
+        "t": 51.55
+      },
+      {
+        "release": "beam",
+        "phase": 2,
+        "t": 55.15
+      },
+      {
+        "release": "beam",
+        "phase": 2,
+        "t": 58.75
+      },
+      {
+        "release": "beam",
+        "phase": 2,
+        "t": 62.35
+      },
+      {
+        "release": "beam",
+        "phase": 2,
+        "t": 65.95
+      },
+      {
+        "release": "beam",
+        "phase": 2,
+        "t": 69.55
+      },
+      {
+        "release": "beam",
+        "phase": 2,
+        "t": 73.15
+      },
+      {
+        "release": "beam",
+        "phase": 2,
+        "t": 76.75
+      },
+      {
+        "release": "beam",
+        "phase": 2,
+        "t": 80.35
+      },
+      {
+        "release": "beam",
+        "phase": 2,
+        "t": 83.95
+      },
+      {
+        "release": "beam",
+        "phase": 2,
+        "t": 87.55
+      },
+      {
+        "release": "beam",
+        "phase": 2,
+        "t": 91.15
+      },
+      {
+        "release": "beam",
+        "phase": 2,
+        "t": 94.75
+      },
+      {
+        "release": "beam",
+        "phase": 2,
+        "t": 98.35
+      },
+      {
+        "release": "beam",
+        "phase": 2,
+        "t": 101.95
+      },
+      {
+        "release": "beam",
+        "phase": 2,
+        "t": 105.55
+      },
+      {
+        "release": "beam",
+        "phase": 2,
+        "t": 109.15
+      },
+      {
+        "release": "beam",
+        "phase": 2,
+        "t": 112.75
+      },
+      {
+        "release": "beam",
+        "phase": 2,
+        "t": 116.35
+      },
+      {
+        "release": "beam",
+        "phase": 2,
+        "t": 119.95
+      },
+      {
+        "release": "beam",
+        "phase": 2,
+        "t": 123.55
+      },
+      {
+        "release": "beam",
+        "phase": 2,
+        "t": 127.15
+      },
+      {
+        "release": "beam",
+        "phase": 3,
+        "t": 130.75
+      },
+      {
+        "release": "beam",
+        "phase": 3,
+        "t": 134.35
+      },
+      {
+        "release": "beam",
+        "phase": 3,
+        "t": 137.95
+      },
+      {
+        "release": "beam",
+        "phase": 3,
+        "t": 141.55
+      },
+      {
+        "release": "beam",
+        "phase": 3,
+        "t": 145.15
+      },
+      {
+        "release": "beam",
+        "phase": 3,
+        "t": 148.75
+      },
+      {
+        "release": "beam",
+        "phase": 3,
+        "t": 152.35
+      },
+      {
+        "release": "beam",
+        "phase": 3,
+        "t": 155.95
+      },
+      {
+        "release": "beam",
+        "phase": 3,
+        "t": 159.55
+      },
+      {
+        "release": "beam",
+        "phase": 3,
+        "t": 163.15
+      },
+      {
+        "release": "beam",
+        "phase": 3,
+        "t": 166.75
+      },
+      {
+        "release": "beam",
+        "phase": 3,
+        "t": 170.35
+      },
+      {
+        "release": "beam",
+        "phase": 3,
+        "t": 173.95
+      },
+      {
+        "release": "beam",
+        "phase": 3,
+        "t": 177.55
+      },
+      {
+        "release": "beam",
+        "phase": 3,
+        "t": 181.15
+      },
+      {
+        "release": "beam",
+        "phase": 3,
+        "t": 184.75
+      },
+      {
+        "release": "beam",
+        "phase": 3,
+        "t": 188.35
+      },
+      {
+        "release": "beam",
+        "phase": 3,
+        "t": 191.95
+      },
+      {
+        "release": "beam",
+        "phase": 3,
+        "t": 195.55
+      },
+      {
+        "release": "beam",
+        "phase": 3,
+        "t": 199.15
+      },
+      {
+        "release": "beam",
+        "phase": 3,
+        "t": 202.75
+      },
+      {
+        "release": "beam",
+        "phase": 3,
+        "t": 206.35
+      },
+      {
+        "release": "beam",
+        "phase": 3,
+        "t": 209.95
+      },
+      {
+        "release": "beam",
+        "phase": 3,
+        "t": 213.55
+      },
+      {
+        "release": "beam",
+        "phase": 3,
+        "t": 217.15
+      },
+      {
+        "release": "beam",
+        "phase": 3,
+        "t": 220.75
+      },
+      {
+        "release": "beam",
+        "phase": 3,
+        "t": 224.35
+      },
+      {
+        "release": "beam",
+        "phase": 3,
+        "t": 227.95
+      },
+      {
+        "release": "beam",
+        "phase": 4,
+        "t": 231.55
+      },
+      {
+        "release": "beam",
+        "phase": 4,
+        "t": 235.15
+      },
+      {
+        "release": "beam",
+        "phase": 4,
+        "t": 238.75
+      },
+      {
+        "release": "beam",
+        "phase": 4,
+        "t": 242.35
+      },
+      {
+        "release": "beam",
+        "phase": 4,
+        "t": 245.95
+      },
+      {
+        "release": "beam",
+        "phase": 4,
+        "t": 249.55
+      },
+      {
+        "release": "beam",
+        "phase": 4,
+        "t": 253.15
+      },
+      {
+        "release": "beam",
+        "phase": 4,
+        "t": 256.75
+      },
+      {
+        "release": "beam",
+        "phase": 4,
+        "t": 260.35
+      },
+      {
+        "release": "beam",
+        "phase": 4,
+        "t": 263.95
+      },
+      {
+        "release": "beam",
+        "phase": 4,
+        "t": 267.55
+      },
+      {
+        "release": "beam",
+        "phase": 4,
+        "t": 271.15
+      },
+      {
+        "release": "beam",
+        "phase": 4,
+        "t": 274.75
+      },
+      {
+        "release": "beam",
+        "phase": 4,
+        "t": 278.35
+      },
+      {
+        "release": "beam",
+        "phase": 4,
+        "t": 281.95
+      },
+      {
+        "release": "beam",
+        "phase": 4,
+        "t": 285.55
+      },
+      {
+        "release": "beam",
+        "phase": 4,
+        "t": 289.15
+      },
+      {
+        "release": "beam",
+        "phase": 4,
+        "t": 292.75
+      },
+      {
+        "release": "beam",
+        "phase": 4,
+        "t": 296.35
+      },
+      {
+        "release": "beam",
+        "phase": 4,
+        "t": 299.95
+      }
+    ],
+    "interrupted": 0,
+    "initialIntegrity": 100,
+    "finalIntegrity": 100
+  },
+  {
+    "boss": "boss_vel_karaum",
+    "family": "staff",
+    "seed": 1377371928,
+    "defend": "conjurador-abastecido",
+    "guards": 77,
+    "dodges": 77,
+    "potions": 2,
+    "level": 63,
+    "initialLevel": 63,
+    "maxHp": 1100,
+    "limits": {
+      "hp": 100,
+      "energy": 100,
+      "mana": 110
+    },
+    "firstDamage": 0.05,
+    "elapsed": 276.45,
+    "ttk": 276.4,
+    "remainingHp": 0,
+    "dead": false,
+    "damageTaken": 0,
+    "casts": 94,
+    "blows": 0,
+    "charged": 0,
+    "breaths": 52,
+    "phases": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "actions": [
+      {
+        "release": "beam",
+        "phase": 1,
+        "t": 1.15
+      },
+      {
+        "release": "beam",
+        "phase": 1,
+        "t": 4.75
+      },
+      {
+        "release": "beam",
+        "phase": 1,
+        "t": 8.35
+      },
+      {
+        "release": "beam",
+        "phase": 1,
+        "t": 11.95
+      },
+      {
+        "release": "beam",
+        "phase": 1,
+        "t": 15.55
+      },
+      {
+        "release": "beam",
+        "phase": 2,
+        "t": 19.15
+      },
+      {
+        "release": "beam",
+        "phase": 2,
+        "t": 22.75
+      },
+      {
+        "release": "beam",
+        "phase": 2,
+        "t": 26.35
+      },
+      {
+        "release": "beam",
+        "phase": 2,
+        "t": 29.95
+      },
+      {
+        "release": "beam",
+        "phase": 2,
+        "t": 33.55
+      },
+      {
+        "release": "beam",
+        "phase": 2,
+        "t": 37.15
+      },
+      {
+        "release": "beam",
+        "phase": 2,
+        "t": 40.75
+      },
+      {
+        "release": "beam",
+        "phase": 2,
+        "t": 44.35
+      },
+      {
+        "release": "beam",
+        "phase": 2,
+        "t": 47.95
+      },
+      {
+        "release": "beam",
+        "phase": 2,
+        "t": 51.55
+      },
+      {
+        "release": "beam",
+        "phase": 2,
+        "t": 55.15
+      },
+      {
+        "release": "beam",
+        "phase": 2,
+        "t": 58.75
+      },
+      {
+        "release": "beam",
+        "phase": 2,
+        "t": 62.35
+      },
+      {
+        "release": "beam",
+        "phase": 2,
+        "t": 65.95
+      },
+      {
+        "release": "beam",
+        "phase": 2,
+        "t": 69.55
+      },
+      {
+        "release": "beam",
+        "phase": 2,
+        "t": 73.15
+      },
+      {
+        "release": "beam",
+        "phase": 2,
+        "t": 76.75
+      },
+      {
+        "release": "beam",
+        "phase": 3,
+        "t": 80.35
+      },
+      {
+        "release": "beam",
+        "phase": 3,
+        "t": 83.95
+      },
+      {
+        "release": "beam",
+        "phase": 3,
+        "t": 87.55
+      },
+      {
+        "release": "beam",
+        "phase": 3,
+        "t": 91.15
+      },
+      {
+        "release": "beam",
+        "phase": 3,
+        "t": 94.75
+      },
+      {
+        "release": "beam",
+        "phase": 3,
+        "t": 98.35
+      },
+      {
+        "release": "beam",
+        "phase": 3,
+        "t": 101.95
+      },
+      {
+        "release": "beam",
+        "phase": 3,
+        "t": 105.55
+      },
+      {
+        "release": "beam",
+        "phase": 3,
+        "t": 109.15
+      },
+      {
+        "release": "beam",
+        "phase": 3,
+        "t": 112.75
+      },
+      {
+        "release": "beam",
+        "phase": 3,
+        "t": 116.35
+      },
+      {
+        "release": "beam",
+        "phase": 3,
+        "t": 119.95
+      },
+      {
+        "release": "beam",
+        "phase": 3,
+        "t": 123.55
+      },
+      {
+        "release": "beam",
+        "phase": 3,
+        "t": 127.15
+      },
+      {
+        "release": "beam",
+        "phase": 3,
+        "t": 130.75
+      },
+      {
+        "release": "beam",
+        "phase": 3,
+        "t": 134.35
+      },
+      {
+        "release": "beam",
+        "phase": 3,
+        "t": 137.95
+      },
+      {
+        "release": "beam",
+        "phase": 3,
+        "t": 141.55
+      },
+      {
+        "release": "beam",
+        "phase": 3,
+        "t": 145.15
+      },
+      {
+        "release": "beam",
+        "phase": 3,
+        "t": 148.75
+      },
+      {
+        "release": "beam",
+        "phase": 3,
+        "t": 152.35
+      },
+      {
+        "release": "beam",
+        "phase": 3,
+        "t": 155.95
+      },
+      {
+        "release": "beam",
+        "phase": 3,
+        "t": 159.55
+      },
+      {
+        "release": "beam",
+        "phase": 3,
+        "t": 163.15
+      },
+      {
+        "release": "beam",
+        "phase": 3,
+        "t": 166.75
+      },
+      {
+        "release": "beam",
+        "phase": 3,
+        "t": 170.35
+      },
+      {
+        "release": "beam",
+        "phase": 3,
+        "t": 173.95
+      },
+      {
+        "release": "beam",
+        "phase": 3,
+        "t": 177.55
+      },
+      {
+        "release": "beam",
+        "phase": 4,
+        "t": 181.15
+      },
+      {
+        "release": "beam",
+        "phase": 4,
+        "t": 184.75
+      },
+      {
+        "release": "beam",
+        "phase": 4,
+        "t": 188.35
+      },
+      {
+        "release": "beam",
+        "phase": 4,
+        "t": 191.95
+      },
+      {
+        "release": "beam",
+        "phase": 4,
+        "t": 195.55
+      },
+      {
+        "release": "beam",
+        "phase": 4,
+        "t": 199.15
+      },
+      {
+        "release": "beam",
+        "phase": 4,
+        "t": 202.75
+      },
+      {
+        "release": "beam",
+        "phase": 4,
+        "t": 206.35
+      },
+      {
+        "release": "beam",
+        "phase": 4,
+        "t": 209.95
+      },
+      {
+        "release": "beam",
+        "phase": 4,
+        "t": 213.55
+      },
+      {
+        "release": "beam",
+        "phase": 4,
+        "t": 217.15
+      },
+      {
+        "release": "beam",
+        "phase": 4,
+        "t": 220.75
+      },
+      {
+        "release": "beam",
+        "phase": 4,
+        "t": 224.35
+      },
+      {
+        "release": "beam",
+        "phase": 4,
+        "t": 227.95
+      },
+      {
+        "release": "beam",
+        "phase": 4,
+        "t": 231.55
+      },
+      {
+        "release": "beam",
+        "phase": 4,
+        "t": 235.15
+      },
+      {
+        "release": "beam",
+        "phase": 4,
+        "t": 238.75
+      },
+      {
+        "release": "beam",
+        "phase": 4,
+        "t": 242.35
+      },
+      {
+        "release": "beam",
+        "phase": 4,
+        "t": 245.95
+      },
+      {
+        "release": "beam",
+        "phase": 4,
+        "t": 249.55
+      },
+      {
+        "release": "beam",
+        "phase": 4,
+        "t": 253.15
+      },
+      {
+        "release": "beam",
+        "phase": 4,
+        "t": 256.75
+      },
+      {
+        "release": "beam",
+        "phase": 4,
+        "t": 260.35
+      },
+      {
+        "release": "beam",
+        "phase": 4,
+        "t": 263.95
+      },
+      {
+        "release": "beam",
+        "phase": 4,
+        "t": 267.55
+      },
+      {
+        "release": "beam",
+        "phase": 4,
+        "t": 271.15
+      },
+      {
+        "release": "beam",
+        "phase": 4,
+        "t": 274.75
+      }
+    ],
+    "interrupted": 0,
+    "initialIntegrity": 100,
+    "finalIntegrity": 100
+  },
+  {
+    "boss": "boss_cindrathel",
+    "family": "staff",
+    "seed": 1377371928,
+    "defend": "conjurador",
+    "guards": 100,
+    "dodges": 100,
+    "potions": 0,
+    "level": 63,
+    "initialLevel": 63,
+    "maxHp": 1150,
+    "limits": {
+      "hp": 100,
+      "energy": 100,
+      "mana": 110
+    },
+    "firstDamage": 0.05,
+    "elapsed": 290.2,
+    "ttk": 290.15,
+    "remainingHp": 0,
+    "dead": false,
+    "damageTaken": 6,
+    "casts": 85,
+    "blows": 0,
+    "charged": 0,
+    "breaths": 51,
+    "phases": [
+      1,
+      2
+    ],
+    "actions": [
+      {
+        "release": "echoSpell",
+        "phase": 1,
+        "t": 2.9
+      },
+      {
+        "release": "echoSpell",
+        "phase": 1,
+        "t": 5.8
+      },
+      {
+        "release": "echoSpell",
+        "phase": 1,
+        "t": 8.7
+      },
+      {
+        "release": "echoSpell",
+        "phase": 1,
+        "t": 11.6
+      },
+      {
+        "release": "echoSpell",
+        "phase": 1,
+        "t": 14.5
+      },
+      {
+        "release": "echoSpell",
+        "phase": 1,
+        "t": 17.4
+      },
+      {
+        "release": "echoSpell",
+        "phase": 1,
+        "t": 20.3
+      },
+      {
+        "release": "echoSpell",
+        "phase": 1,
+        "t": 23.2
+      },
+      {
+        "release": "echoSpell",
+        "phase": 1,
+        "t": 26.1
+      },
+      {
+        "release": "echoSpell",
+        "phase": 1,
+        "t": 29
+      },
+      {
+        "release": "echoSpell",
+        "phase": 1,
+        "t": 31.9
+      },
+      {
+        "release": "echoSpell",
+        "phase": 1,
+        "t": 34.8
+      },
+      {
+        "release": "echoSpell",
+        "phase": 1,
+        "t": 37.7
+      },
+      {
+        "release": "echoSpell",
+        "phase": 1,
+        "t": 40.6
+      },
+      {
+        "release": "echoSpell",
+        "phase": 1,
+        "t": 43.5
+      },
+      {
+        "release": "echoSpell",
+        "phase": 1,
+        "t": 46.4
+      },
+      {
+        "release": "echoSpell",
+        "phase": 1,
+        "t": 49.3
+      },
+      {
+        "release": "echoSpell",
+        "phase": 1,
+        "t": 52.2
+      },
+      {
+        "release": "echoSpell",
+        "phase": 1,
+        "t": 55.1
+      },
+      {
+        "release": "echoSpell",
+        "phase": 1,
+        "t": 58
+      },
+      {
+        "release": "echoSpell",
+        "phase": 1,
+        "t": 60.9
+      },
+      {
+        "release": "echoSpell",
+        "phase": 1,
+        "t": 63.8
+      },
+      {
+        "release": "echoSpell",
+        "phase": 1,
+        "t": 66.7
+      },
+      {
+        "release": "echoSpell",
+        "phase": 1,
+        "t": 69.6
+      },
+      {
+        "release": "echoSpell",
+        "phase": 1,
+        "t": 72.5
+      },
+      {
+        "release": "echoSpell",
+        "phase": 1,
+        "t": 75.4
+      },
+      {
+        "release": "echoSpell",
+        "phase": 1,
+        "t": 78.3
+      },
+      {
+        "release": "echoSpell",
+        "phase": 1,
+        "t": 81.2
+      },
+      {
+        "release": "echoSpell",
+        "phase": 1,
+        "t": 84.1
+      },
+      {
+        "release": "echoSpell",
+        "phase": 1,
+        "t": 87
+      },
+      {
+        "release": "echoSpell",
+        "phase": 1,
+        "t": 89.9
+      },
+      {
+        "release": "echoSpell",
+        "phase": 1,
+        "t": 92.8
+      },
+      {
+        "release": "echoSpell",
+        "phase": 1,
+        "t": 95.7
+      },
+      {
+        "release": "echoSpell",
+        "phase": 1,
+        "t": 98.6
+      },
+      {
+        "release": "echoSpell",
+        "phase": 1,
+        "t": 101.5
+      },
+      {
+        "release": "echoSpell",
+        "phase": 1,
+        "t": 104.4
+      },
+      {
+        "release": "echoSpell",
+        "phase": 1,
+        "t": 107.3
+      },
+      {
+        "release": "echoSpell",
+        "phase": 1,
+        "t": 110.2
+      },
+      {
+        "release": "echoSpell",
+        "phase": 2,
+        "t": 113.1
+      },
+      {
+        "release": "echoSpell",
+        "phase": 2,
+        "t": 116
+      },
+      {
+        "release": "echoSpell",
+        "phase": 2,
+        "t": 118.9
+      },
+      {
+        "release": "echoSpell",
+        "phase": 2,
+        "t": 121.8
+      },
+      {
+        "release": "echoSpell",
+        "phase": 2,
+        "t": 124.7
+      },
+      {
+        "release": "echoSpell",
+        "phase": 2,
+        "t": 127.6
+      },
+      {
+        "release": "echoSpell",
+        "phase": 2,
+        "t": 130.5
+      },
+      {
+        "release": "echoSpell",
+        "phase": 2,
+        "t": 133.4
+      },
+      {
+        "release": "echoSpell",
+        "phase": 2,
+        "t": 136.3
+      },
+      {
+        "release": "echoSpell",
+        "phase": 2,
+        "t": 139.2
+      },
+      {
+        "release": "echoSpell",
+        "phase": 2,
+        "t": 142.1
+      },
+      {
+        "release": "echoSpell",
+        "phase": 2,
+        "t": 145
+      },
+      {
+        "release": "echoSpell",
+        "phase": 2,
+        "t": 147.9
+      },
+      {
+        "release": "echoSpell",
+        "phase": 2,
+        "t": 150.8
+      },
+      {
+        "release": "echoSpell",
+        "phase": 2,
+        "t": 153.7
+      },
+      {
+        "release": "echoSpell",
+        "phase": 2,
+        "t": 156.6
+      },
+      {
+        "release": "echoSpell",
+        "phase": 2,
+        "t": 159.5
+      },
+      {
+        "release": "echoSpell",
+        "phase": 2,
+        "t": 162.4
+      },
+      {
+        "release": "echoSpell",
+        "phase": 2,
+        "t": 165.3
+      },
+      {
+        "release": "echoSpell",
+        "phase": 2,
+        "t": 168.2
+      },
+      {
+        "release": "echoSpell",
+        "phase": 2,
+        "t": 171.1
+      },
+      {
+        "release": "echoSpell",
+        "phase": 2,
+        "t": 174
+      },
+      {
+        "release": "echoSpell",
+        "phase": 2,
+        "t": 176.9
+      },
+      {
+        "release": "echoSpell",
+        "phase": 2,
+        "t": 179.8
+      },
+      {
+        "release": "echoSpell",
+        "phase": 2,
+        "t": 182.7
+      },
+      {
+        "release": "echoSpell",
+        "phase": 2,
+        "t": 185.6
+      },
+      {
+        "release": "echoSpell",
+        "phase": 2,
+        "t": 188.5
+      },
+      {
+        "release": "echoSpell",
+        "phase": 2,
+        "t": 191.4
+      },
+      {
+        "release": "echoSpell",
+        "phase": 2,
+        "t": 194.3
+      },
+      {
+        "release": "echoSpell",
+        "phase": 2,
+        "t": 197.2
+      },
+      {
+        "release": "echoSpell",
+        "phase": 2,
+        "t": 200.1
+      },
+      {
+        "release": "echoSpell",
+        "phase": 2,
+        "t": 203
+      },
+      {
+        "release": "echoSpell",
+        "phase": 2,
+        "t": 205.9
+      },
+      {
+        "release": "echoSpell",
+        "phase": 2,
+        "t": 208.8
+      },
+      {
+        "release": "echoSpell",
+        "phase": 2,
+        "t": 211.7
+      },
+      {
+        "release": "echoSpell",
+        "phase": 2,
+        "t": 214.6
+      },
+      {
+        "release": "echoSpell",
+        "phase": 2,
+        "t": 217.5
+      },
+      {
+        "release": "echoSpell",
+        "phase": 2,
+        "t": 220.4
+      },
+      {
+        "release": "echoSpell",
+        "phase": 2,
+        "t": 223.3
+      },
+      {
+        "release": "echoSpell",
+        "phase": 2,
+        "t": 226.2
+      },
+      {
+        "release": "echoSpell",
+        "phase": 2,
+        "t": 229.1
+      },
+      {
+        "release": "echoSpell",
+        "phase": 2,
+        "t": 232
+      },
+      {
+        "release": "echoSpell",
+        "phase": 2,
+        "t": 234.9
+      },
+      {
+        "release": "echoSpell",
+        "phase": 2,
+        "t": 237.8
+      },
+      {
+        "release": "echoSpell",
+        "phase": 2,
+        "t": 240.7
+      },
+      {
+        "release": "echoSpell",
+        "phase": 2,
+        "t": 243.6
+      },
+      {
+        "release": "echoSpell",
+        "phase": 2,
+        "t": 246.5
+      },
+      {
+        "release": "echoSpell",
+        "phase": 2,
+        "t": 249.4
+      },
+      {
+        "release": "echoSpell",
+        "phase": 2,
+        "t": 252.3
+      },
+      {
+        "release": "echoSpell",
+        "phase": 2,
+        "t": 255.2
+      },
+      {
+        "release": "echoSpell",
+        "phase": 2,
+        "t": 258.1
+      },
+      {
+        "release": "echoSpell",
+        "phase": 2,
+        "t": 261
+      },
+      {
+        "release": "echoSpell",
+        "phase": 2,
+        "t": 263.9
+      },
+      {
+        "release": "echoSpell",
+        "phase": 2,
+        "t": 266.8
+      },
+      {
+        "release": "echoSpell",
+        "phase": 2,
+        "t": 269.7
+      },
+      {
+        "release": "echoSpell",
+        "phase": 2,
+        "t": 272.6
+      },
+      {
+        "release": "echoSpell",
+        "phase": 2,
+        "t": 275.5
+      },
+      {
+        "release": "echoSpell",
+        "phase": 2,
+        "t": 278.4
+      },
+      {
+        "release": "echoSpell",
+        "phase": 2,
+        "t": 281.3
+      },
+      {
+        "release": "echoSpell",
+        "phase": 2,
+        "t": 284.2
+      },
+      {
+        "release": "echoSpell",
+        "phase": 2,
+        "t": 287.1
+      },
+      {
+        "release": "echoSpell",
+        "phase": 2,
+        "t": 290
+      }
+    ],
+    "interrupted": 0,
+    "initialIntegrity": 100,
+    "finalIntegrity": 100
+  },
+  {
+    "boss": "boss_cindrathel",
+    "family": "staff",
+    "seed": 1377371928,
+    "defend": "conjurador-abastecido",
+    "guards": 85,
+    "dodges": 85,
+    "potions": 2,
+    "level": 63,
+    "initialLevel": 63,
+    "maxHp": 1150,
+    "limits": {
+      "hp": 100,
+      "energy": 100,
+      "mana": 110
+    },
+    "firstDamage": 0.05,
+    "elapsed": 249.2,
+    "ttk": 249.15,
+    "remainingHp": 0,
+    "dead": false,
+    "damageTaken": 6,
+    "casts": 84,
+    "blows": 0,
+    "charged": 0,
+    "breaths": 43,
+    "phases": [
+      1,
+      2
+    ],
+    "actions": [
+      {
+        "release": "echoSpell",
+        "phase": 1,
+        "t": 2.9
+      },
+      {
+        "release": "echoSpell",
+        "phase": 1,
+        "t": 5.8
+      },
+      {
+        "release": "echoSpell",
+        "phase": 1,
+        "t": 8.7
+      },
+      {
+        "release": "echoSpell",
+        "phase": 1,
+        "t": 11.6
+      },
+      {
+        "release": "echoSpell",
+        "phase": 1,
+        "t": 14.5
+      },
+      {
+        "release": "echoSpell",
+        "phase": 1,
+        "t": 17.4
+      },
+      {
+        "release": "echoSpell",
+        "phase": 1,
+        "t": 20.3
+      },
+      {
+        "release": "echoSpell",
+        "phase": 1,
+        "t": 23.2
+      },
+      {
+        "release": "echoSpell",
+        "phase": 1,
+        "t": 26.1
+      },
+      {
+        "release": "echoSpell",
+        "phase": 1,
+        "t": 29
+      },
+      {
+        "release": "echoSpell",
+        "phase": 1,
+        "t": 31.9
+      },
+      {
+        "release": "echoSpell",
+        "phase": 1,
+        "t": 34.8
+      },
+      {
+        "release": "echoSpell",
+        "phase": 1,
+        "t": 37.7
+      },
+      {
+        "release": "echoSpell",
+        "phase": 1,
+        "t": 40.6
+      },
+      {
+        "release": "echoSpell",
+        "phase": 1,
+        "t": 43.5
+      },
+      {
+        "release": "echoSpell",
+        "phase": 1,
+        "t": 46.4
+      },
+      {
+        "release": "echoSpell",
+        "phase": 1,
+        "t": 49.3
+      },
+      {
+        "release": "echoSpell",
+        "phase": 1,
+        "t": 52.2
+      },
+      {
+        "release": "echoSpell",
+        "phase": 1,
+        "t": 55.1
+      },
+      {
+        "release": "echoSpell",
+        "phase": 1,
+        "t": 58
+      },
+      {
+        "release": "echoSpell",
+        "phase": 1,
+        "t": 60.9
+      },
+      {
+        "release": "echoSpell",
+        "phase": 1,
+        "t": 63.8
+      },
+      {
+        "release": "echoSpell",
+        "phase": 1,
+        "t": 66.7
+      },
+      {
+        "release": "echoSpell",
+        "phase": 1,
+        "t": 69.6
+      },
+      {
+        "release": "echoSpell",
+        "phase": 2,
+        "t": 72.5
+      },
+      {
+        "release": "echoSpell",
+        "phase": 2,
+        "t": 75.4
+      },
+      {
+        "release": "echoSpell",
+        "phase": 2,
+        "t": 78.3
+      },
+      {
+        "release": "echoSpell",
+        "phase": 2,
+        "t": 81.2
+      },
+      {
+        "release": "echoSpell",
+        "phase": 2,
+        "t": 84.1
+      },
+      {
+        "release": "echoSpell",
+        "phase": 2,
+        "t": 87
+      },
+      {
+        "release": "echoSpell",
+        "phase": 2,
+        "t": 89.9
+      },
+      {
+        "release": "echoSpell",
+        "phase": 2,
+        "t": 92.8
+      },
+      {
+        "release": "echoSpell",
+        "phase": 2,
+        "t": 95.7
+      },
+      {
+        "release": "echoSpell",
+        "phase": 2,
+        "t": 98.6
+      },
+      {
+        "release": "echoSpell",
+        "phase": 2,
+        "t": 101.5
+      },
+      {
+        "release": "echoSpell",
+        "phase": 2,
+        "t": 104.4
+      },
+      {
+        "release": "echoSpell",
+        "phase": 2,
+        "t": 107.3
+      },
+      {
+        "release": "echoSpell",
+        "phase": 2,
+        "t": 110.2
+      },
+      {
+        "release": "echoSpell",
+        "phase": 2,
+        "t": 113.1
+      },
+      {
+        "release": "echoSpell",
+        "phase": 2,
+        "t": 116
+      },
+      {
+        "release": "echoSpell",
+        "phase": 2,
+        "t": 118.9
+      },
+      {
+        "release": "echoSpell",
+        "phase": 2,
+        "t": 121.8
+      },
+      {
+        "release": "echoSpell",
+        "phase": 2,
+        "t": 124.7
+      },
+      {
+        "release": "echoSpell",
+        "phase": 2,
+        "t": 127.6
+      },
+      {
+        "release": "echoSpell",
+        "phase": 2,
+        "t": 130.5
+      },
+      {
+        "release": "echoSpell",
+        "phase": 2,
+        "t": 133.4
+      },
+      {
+        "release": "echoSpell",
+        "phase": 2,
+        "t": 136.3
+      },
+      {
+        "release": "echoSpell",
+        "phase": 2,
+        "t": 139.2
+      },
+      {
+        "release": "echoSpell",
+        "phase": 2,
+        "t": 142.1
+      },
+      {
+        "release": "echoSpell",
+        "phase": 2,
+        "t": 145
+      },
+      {
+        "release": "echoSpell",
+        "phase": 2,
+        "t": 147.9
+      },
+      {
+        "release": "echoSpell",
+        "phase": 2,
+        "t": 150.8
+      },
+      {
+        "release": "echoSpell",
+        "phase": 2,
+        "t": 153.7
+      },
+      {
+        "release": "echoSpell",
+        "phase": 2,
+        "t": 156.6
+      },
+      {
+        "release": "echoSpell",
+        "phase": 2,
+        "t": 159.5
+      },
+      {
+        "release": "echoSpell",
+        "phase": 2,
+        "t": 162.4
+      },
+      {
+        "release": "echoSpell",
+        "phase": 2,
+        "t": 165.3
+      },
+      {
+        "release": "echoSpell",
+        "phase": 2,
+        "t": 168.2
+      },
+      {
+        "release": "echoSpell",
+        "phase": 2,
+        "t": 171.1
+      },
+      {
+        "release": "echoSpell",
+        "phase": 2,
+        "t": 174
+      },
+      {
+        "release": "echoSpell",
+        "phase": 2,
+        "t": 176.9
+      },
+      {
+        "release": "echoSpell",
+        "phase": 2,
+        "t": 179.8
+      },
+      {
+        "release": "echoSpell",
+        "phase": 2,
+        "t": 182.7
+      },
+      {
+        "release": "echoSpell",
+        "phase": 2,
+        "t": 185.6
+      },
+      {
+        "release": "echoSpell",
+        "phase": 2,
+        "t": 188.5
+      },
+      {
+        "release": "echoSpell",
+        "phase": 2,
+        "t": 191.4
+      },
+      {
+        "release": "echoSpell",
+        "phase": 2,
+        "t": 194.3
+      },
+      {
+        "release": "echoSpell",
+        "phase": 2,
+        "t": 197.2
+      },
+      {
+        "release": "echoSpell",
+        "phase": 2,
+        "t": 200.1
+      },
+      {
+        "release": "echoSpell",
+        "phase": 2,
+        "t": 203
+      },
+      {
+        "release": "echoSpell",
+        "phase": 2,
+        "t": 205.9
+      },
+      {
+        "release": "echoSpell",
+        "phase": 2,
+        "t": 208.8
+      },
+      {
+        "release": "echoSpell",
+        "phase": 2,
+        "t": 211.7
+      },
+      {
+        "release": "echoSpell",
+        "phase": 2,
+        "t": 214.6
+      },
+      {
+        "release": "echoSpell",
+        "phase": 2,
+        "t": 217.5
+      },
+      {
+        "release": "echoSpell",
+        "phase": 2,
+        "t": 220.4
+      },
+      {
+        "release": "echoSpell",
+        "phase": 2,
+        "t": 223.3
+      },
+      {
+        "release": "echoSpell",
+        "phase": 2,
+        "t": 226.2
+      },
+      {
+        "release": "echoSpell",
+        "phase": 2,
+        "t": 229.1
+      },
+      {
+        "release": "echoSpell",
+        "phase": 2,
+        "t": 232
+      },
+      {
+        "release": "echoSpell",
+        "phase": 2,
+        "t": 234.9
+      },
+      {
+        "release": "echoSpell",
+        "phase": 2,
+        "t": 237.8
+      },
+      {
+        "release": "echoSpell",
+        "phase": 2,
+        "t": 240.7
+      },
+      {
+        "release": "echoSpell",
+        "phase": 2,
+        "t": 243.6
+      },
+      {
+        "release": "echoSpell",
+        "phase": 2,
+        "t": 246.5
+      }
+    ],
+    "interrupted": 0,
+    "initialIntegrity": 100,
+    "finalIntegrity": 100
+  },
+  {
+    "boss": "boss_archivist_of_silence",
+    "family": "staff",
+    "seed": 1377371928,
+    "defend": "conjurador",
+    "guards": 57,
+    "dodges": 57,
+    "potions": 0,
+    "level": 63,
+    "initialLevel": 63,
+    "maxHp": 1040,
+    "limits": {
+      "hp": 100,
+      "energy": 100,
+      "mana": 110
+    },
+    "firstDamage": 0.05,
+    "elapsed": 300,
+    "ttk": null,
+    "remainingHp": 97,
+    "dead": false,
+    "damageTaken": 8,
+    "casts": 91,
+    "blows": 0,
+    "charged": 0,
+    "breaths": 58,
+    "phases": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "actions": [
+      {
+        "release": "litany",
+        "phase": 1,
+        "t": 3.45
+      },
+      {
+        "release": "litany",
+        "phase": 1,
+        "t": 8.7
+      },
+      {
+        "release": "litany",
+        "phase": 1,
+        "t": 13.95
+      },
+      {
+        "release": "litany",
+        "phase": 1,
+        "t": 19.2
+      },
+      {
+        "release": "litany",
+        "phase": 1,
+        "t": 24.45
+      },
+      {
+        "release": "litany",
+        "phase": 1,
+        "t": 29.7
+      },
+      {
+        "release": "litany",
+        "phase": 1,
+        "t": 34.95
+      },
+      {
+        "release": "litany",
+        "phase": 1,
+        "t": 40.2
+      },
+      {
+        "release": "litany",
+        "phase": 2,
+        "t": 45.45
+      },
+      {
+        "release": "litany",
+        "phase": 2,
+        "t": 50.7
+      },
+      {
+        "release": "litany",
+        "phase": 2,
+        "t": 55.95
+      },
+      {
+        "release": "litany",
+        "phase": 2,
+        "t": 61.2
+      },
+      {
+        "release": "litany",
+        "phase": 2,
+        "t": 66.45
+      },
+      {
+        "release": "litany",
+        "phase": 2,
+        "t": 71.7
+      },
+      {
+        "release": "litany",
+        "phase": 2,
+        "t": 76.95
+      },
+      {
+        "release": "litany",
+        "phase": 2,
+        "t": 82.2
+      },
+      {
+        "release": "litany",
+        "phase": 2,
+        "t": 87.45
+      },
+      {
+        "release": "litany",
+        "phase": 2,
+        "t": 92.7
+      },
+      {
+        "release": "litany",
+        "phase": 2,
+        "t": 97.95
+      },
+      {
+        "release": "litany",
+        "phase": 2,
+        "t": 103.2
+      },
+      {
+        "release": "litany",
+        "phase": 2,
+        "t": 108.45
+      },
+      {
+        "release": "litany",
+        "phase": 2,
+        "t": 113.7
+      },
+      {
+        "release": "litany",
+        "phase": 2,
+        "t": 118.95
+      },
+      {
+        "release": "litany",
+        "phase": 2,
+        "t": 124.2
+      },
+      {
+        "release": "litany",
+        "phase": 2,
+        "t": 129.45
+      },
+      {
+        "release": "litany",
+        "phase": 2,
+        "t": 134.7
+      },
+      {
+        "release": "litany",
+        "phase": 2,
+        "t": 139.95
+      },
+      {
+        "release": "litany",
+        "phase": 3,
+        "t": 145.2
+      },
+      {
+        "release": "litany",
+        "phase": 3,
+        "t": 150.45
+      },
+      {
+        "release": "litany",
+        "phase": 3,
+        "t": 155.7
+      },
+      {
+        "release": "litany",
+        "phase": 3,
+        "t": 160.95
+      },
+      {
+        "release": "litany",
+        "phase": 3,
+        "t": 166.2
+      },
+      {
+        "release": "litany",
+        "phase": 3,
+        "t": 171.45
+      },
+      {
+        "release": "litany",
+        "phase": 3,
+        "t": 176.7
+      },
+      {
+        "release": "litany",
+        "phase": 3,
+        "t": 181.95
+      },
+      {
+        "release": "litany",
+        "phase": 3,
+        "t": 187.2
+      },
+      {
+        "release": "litany",
+        "phase": 3,
+        "t": 192.45
+      },
+      {
+        "release": "litany",
+        "phase": 3,
+        "t": 197.7
+      },
+      {
+        "release": "litany",
+        "phase": 3,
+        "t": 202.95
+      },
+      {
+        "release": "litany",
+        "phase": 3,
+        "t": 208.2
+      },
+      {
+        "release": "litany",
+        "phase": 3,
+        "t": 213.45
+      },
+      {
+        "release": "litany",
+        "phase": 3,
+        "t": 218.7
+      },
+      {
+        "release": "litany",
+        "phase": 3,
+        "t": 223.95
+      },
+      {
+        "release": "litany",
+        "phase": 3,
+        "t": 229.2
+      },
+      {
+        "release": "litany",
+        "phase": 3,
+        "t": 234.45
+      },
+      {
+        "release": "litany",
+        "phase": 3,
+        "t": 239.7
+      },
+      {
+        "release": "litany",
+        "phase": 4,
+        "t": 244.95
+      },
+      {
+        "release": "litany",
+        "phase": 4,
+        "t": 250.2
+      },
+      {
+        "release": "litany",
+        "phase": 4,
+        "t": 255.45
+      },
+      {
+        "release": "litany",
+        "phase": 4,
+        "t": 260.7
+      },
+      {
+        "release": "litany",
+        "phase": 4,
+        "t": 265.95
+      },
+      {
+        "release": "litany",
+        "phase": 4,
+        "t": 271.2
+      },
+      {
+        "release": "litany",
+        "phase": 4,
+        "t": 276.45
+      },
+      {
+        "release": "litany",
+        "phase": 4,
+        "t": 281.7
+      },
+      {
+        "release": "litany",
+        "phase": 4,
+        "t": 286.95
+      },
+      {
+        "release": "litany",
+        "phase": 4,
+        "t": 292.2
+      },
+      {
+        "release": "litany",
+        "phase": 4,
+        "t": 297.45
+      }
+    ],
+    "interrupted": 0,
+    "initialIntegrity": 100,
+    "finalIntegrity": 100
+  },
+  {
+    "boss": "boss_archivist_of_silence",
+    "family": "staff",
+    "seed": 1377371928,
+    "defend": "conjurador-abastecido",
+    "guards": 57,
+    "dodges": 57,
+    "potions": 2,
+    "level": 63,
+    "initialLevel": 63,
+    "maxHp": 1040,
+    "limits": {
+      "hp": 100,
+      "energy": 100,
+      "mana": 110
+    },
+    "firstDamage": 0.05,
+    "elapsed": 300,
+    "ttk": null,
+    "remainingHp": 3,
+    "dead": false,
+    "damageTaken": 8,
+    "casts": 101,
+    "blows": 0,
+    "charged": 0,
+    "breaths": 58,
+    "phases": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "actions": [
+      {
+        "release": "litany",
+        "phase": 1,
+        "t": 3.45
+      },
+      {
+        "release": "litany",
+        "phase": 1,
+        "t": 8.7
+      },
+      {
+        "release": "litany",
+        "phase": 1,
+        "t": 13.95
+      },
+      {
+        "release": "litany",
+        "phase": 2,
+        "t": 19.2
+      },
+      {
+        "release": "litany",
+        "phase": 2,
+        "t": 24.45
+      },
+      {
+        "release": "litany",
+        "phase": 2,
+        "t": 29.7
+      },
+      {
+        "release": "litany",
+        "phase": 2,
+        "t": 34.95
+      },
+      {
+        "release": "litany",
+        "phase": 2,
+        "t": 40.2
+      },
+      {
+        "release": "litany",
+        "phase": 2,
+        "t": 45.45
+      },
+      {
+        "release": "litany",
+        "phase": 2,
+        "t": 50.7
+      },
+      {
+        "release": "litany",
+        "phase": 2,
+        "t": 55.95
+      },
+      {
+        "release": "litany",
+        "phase": 2,
+        "t": 61.2
+      },
+      {
+        "release": "litany",
+        "phase": 2,
+        "t": 66.45
+      },
+      {
+        "release": "litany",
+        "phase": 2,
+        "t": 71.7
+      },
+      {
+        "release": "litany",
+        "phase": 2,
+        "t": 76.95
+      },
+      {
+        "release": "litany",
+        "phase": 2,
+        "t": 82.2
+      },
+      {
+        "release": "litany",
+        "phase": 2,
+        "t": 87.45
+      },
+      {
+        "release": "litany",
+        "phase": 2,
+        "t": 92.7
+      },
+      {
+        "release": "litany",
+        "phase": 2,
+        "t": 97.95
+      },
+      {
+        "release": "litany",
+        "phase": 2,
+        "t": 103.2
+      },
+      {
+        "release": "litany",
+        "phase": 3,
+        "t": 108.45
+      },
+      {
+        "release": "litany",
+        "phase": 3,
+        "t": 113.7
+      },
+      {
+        "release": "litany",
+        "phase": 3,
+        "t": 118.95
+      },
+      {
+        "release": "litany",
+        "phase": 3,
+        "t": 124.2
+      },
+      {
+        "release": "litany",
+        "phase": 3,
+        "t": 129.45
+      },
+      {
+        "release": "litany",
+        "phase": 3,
+        "t": 134.7
+      },
+      {
+        "release": "litany",
+        "phase": 3,
+        "t": 139.95
+      },
+      {
+        "release": "litany",
+        "phase": 3,
+        "t": 145.2
+      },
+      {
+        "release": "litany",
+        "phase": 3,
+        "t": 150.45
+      },
+      {
+        "release": "litany",
+        "phase": 3,
+        "t": 155.7
+      },
+      {
+        "release": "litany",
+        "phase": 3,
+        "t": 160.95
+      },
+      {
+        "release": "litany",
+        "phase": 3,
+        "t": 166.2
+      },
+      {
+        "release": "litany",
+        "phase": 3,
+        "t": 171.45
+      },
+      {
+        "release": "litany",
+        "phase": 3,
+        "t": 176.7
+      },
+      {
+        "release": "litany",
+        "phase": 3,
+        "t": 181.95
+      },
+      {
+        "release": "litany",
+        "phase": 3,
+        "t": 187.2
+      },
+      {
+        "release": "litany",
+        "phase": 3,
+        "t": 192.45
+      },
+      {
+        "release": "litany",
+        "phase": 3,
+        "t": 197.7
+      },
+      {
+        "release": "litany",
+        "phase": 3,
+        "t": 202.95
+      },
+      {
+        "release": "litany",
+        "phase": 4,
+        "t": 208.2
+      },
+      {
+        "release": "litany",
+        "phase": 4,
+        "t": 213.45
+      },
+      {
+        "release": "litany",
+        "phase": 4,
+        "t": 218.7
+      },
+      {
+        "release": "litany",
+        "phase": 4,
+        "t": 223.95
+      },
+      {
+        "release": "litany",
+        "phase": 4,
+        "t": 229.2
+      },
+      {
+        "release": "litany",
+        "phase": 4,
+        "t": 234.45
+      },
+      {
+        "release": "litany",
+        "phase": 4,
+        "t": 239.7
+      },
+      {
+        "release": "litany",
+        "phase": 4,
+        "t": 244.95
+      },
+      {
+        "release": "litany",
+        "phase": 4,
+        "t": 250.2
+      },
+      {
+        "release": "litany",
+        "phase": 4,
+        "t": 255.45
+      },
+      {
+        "release": "litany",
+        "phase": 4,
+        "t": 260.7
+      },
+      {
+        "release": "litany",
+        "phase": 4,
+        "t": 265.95
+      },
+      {
+        "release": "litany",
+        "phase": 4,
+        "t": 271.2
+      },
+      {
+        "release": "litany",
+        "phase": 4,
+        "t": 276.45
+      },
+      {
+        "release": "litany",
+        "phase": 4,
+        "t": 281.7
+      },
+      {
+        "release": "litany",
+        "phase": 4,
+        "t": 286.95
+      },
+      {
+        "release": "litany",
+        "phase": 4,
+        "t": 292.2
+      },
+      {
+        "release": "litany",
+        "phase": 4,
+        "t": 297.45
+      }
+    ],
+    "interrupted": 0,
+    "initialIntegrity": 100,
+    "finalIntegrity": 100
+  },
+  {
+    "boss": "enemy_draconic_elder",
+    "family": "staff",
+    "seed": 1933287346,
+    "defend": "conjurador",
+    "guards": 36,
+    "dodges": 36,
+    "potions": 0,
+    "level": 63,
+    "initialLevel": 63,
+    "maxHp": 830,
+    "limits": {
+      "hp": 100,
+      "energy": 100,
+      "mana": 110
+    },
+    "firstDamage": 0.05,
+    "elapsed": 138.5,
+    "ttk": null,
+    "remainingHp": 215,
+    "dead": true,
+    "damageTaken": 100,
+    "casts": 48,
+    "blows": 0,
+    "charged": 0,
+    "breaths": 27,
+    "phases": [
+      1,
+      2,
+      3
+    ],
+    "actions": [
+      {
+        "release": "action_draconic_elder_melee",
+        "phase": 1,
+        "t": 0.55
+      },
+      {
+        "release": "action_draconic_elder_kin_elder_breath",
+        "phase": 1,
+        "t": 3.15
+      },
+      {
+        "release": "action_draconic_elder_kin_elder_breath",
+        "phase": 1,
+        "t": 8.95
+      },
+      {
+        "release": "action_draconic_elder_kin_elder_breath",
+        "phase": 1,
+        "t": 14.75
+      },
+      {
+        "release": "action_draconic_elder_kin_elder_breath",
+        "phase": 1,
+        "t": 20.55
+      },
+      {
+        "release": "action_draconic_elder_kin_elder_breath",
+        "phase": 1,
+        "t": 26.35
+      },
+      {
+        "release": "action_draconic_elder_kin_elder_breath",
+        "phase": 1,
+        "t": 32.15
+      },
+      {
+        "release": "pounce",
+        "phase": 2,
+        "t": 34.3
+      },
+      {
+        "release": "pounce",
+        "phase": 2,
+        "t": 37.75
+      },
+      {
+        "release": "pounce",
+        "phase": 2,
+        "t": 41.2
+      },
+      {
+        "release": "pounce",
+        "phase": 2,
+        "t": 44.65
+      },
+      {
+        "release": "pounce",
+        "phase": 2,
+        "t": 48.1
+      },
+      {
+        "release": "pounce",
+        "phase": 2,
+        "t": 51.55
+      },
+      {
+        "release": "pounce",
+        "phase": 2,
+        "t": 55
+      },
+      {
+        "release": "pounce",
+        "phase": 2,
+        "t": 58.45
+      },
+      {
+        "release": "pounce",
+        "phase": 2,
+        "t": 61.9
+      },
+      {
+        "release": "pounce",
+        "phase": 2,
+        "t": 65.35
+      },
+      {
+        "release": "pounce",
+        "phase": 2,
+        "t": 68.8
+      },
+      {
+        "release": "pounce",
+        "phase": 2,
+        "t": 72.25
+      },
+      {
+        "release": "pounce",
+        "phase": 2,
+        "t": 75.7
+      },
+      {
+        "release": "pounce",
+        "phase": 2,
+        "t": 79.15
+      },
+      {
+        "release": "pounce",
+        "phase": 2,
+        "t": 82.6
+      },
+      {
+        "release": "pounce",
+        "phase": 2,
+        "t": 86.05
+      },
+      {
+        "release": "pounce",
+        "phase": 2,
+        "t": 89.5
+      },
+      {
+        "release": "pounce",
+        "phase": 2,
+        "t": 92.95
+      },
+      {
+        "release": "pounce",
+        "phase": 2,
+        "t": 96.4
+      },
+      {
+        "release": "pounce",
+        "phase": 2,
+        "t": 99.85
+      },
+      {
+        "release": "pounce",
+        "phase": 2,
+        "t": 103.3
+      },
+      {
+        "release": "pounce",
+        "phase": 2,
+        "t": 106.75
+      },
+      {
+        "release": "pounce",
+        "phase": 2,
+        "t": 110.2
+      },
+      {
+        "release": "pounce",
+        "phase": 2,
+        "t": 113.65
+      },
+      {
+        "release": "pounce",
+        "phase": 2,
+        "t": 117.1
+      },
+      {
+        "release": "pounce",
+        "phase": 2,
+        "t": 120.55
+      },
+      {
+        "release": "action_draconic_elder_special",
+        "phase": 3,
+        "t": 122.75
+      },
+      {
+        "release": "action_draconic_elder_special",
+        "phase": 3,
+        "t": 129.55
+      },
+      {
+        "release": "action_draconic_elder_special",
+        "phase": 3,
+        "t": 136.35
+      }
+    ],
+    "interrupted": 0,
+    "initialIntegrity": 100
+  },
+  {
+    "boss": "enemy_draconic_elder",
+    "family": "staff",
+    "seed": 1933287346,
+    "defend": "conjurador-abastecido",
+    "guards": 25,
+    "dodges": 25,
+    "potions": 2,
+    "level": 63,
+    "initialLevel": 63,
+    "maxHp": 830,
+    "limits": {
+      "hp": 100,
+      "energy": 100,
+      "mana": 110
+    },
+    "firstDamage": 0.05,
+    "elapsed": 97.4,
+    "ttk": null,
+    "remainingHp": 196,
+    "dead": true,
+    "damageTaken": 100,
+    "casts": 47,
+    "blows": 0,
+    "charged": 0,
+    "breaths": 19,
+    "phases": [
+      1,
+      2,
+      3
+    ],
+    "actions": [
+      {
+        "release": "action_draconic_elder_melee",
+        "phase": 1,
+        "t": 0.55
+      },
+      {
+        "release": "action_draconic_elder_kin_elder_breath",
+        "phase": 1,
+        "t": 3.15
+      },
+      {
+        "release": "action_draconic_elder_kin_elder_breath",
+        "phase": 1,
+        "t": 8.95
+      },
+      {
+        "release": "action_draconic_elder_kin_elder_breath",
+        "phase": 1,
+        "t": 14.75
+      },
+      {
+        "release": "pounce",
+        "phase": 2,
+        "t": 17.85
+      },
+      {
+        "release": "pounce",
+        "phase": 2,
+        "t": 21.3
+      },
+      {
+        "release": "pounce",
+        "phase": 2,
+        "t": 24.75
+      },
+      {
+        "release": "pounce",
+        "phase": 2,
+        "t": 28.2
+      },
+      {
+        "release": "pounce",
+        "phase": 2,
+        "t": 31.65
+      },
+      {
+        "release": "pounce",
+        "phase": 2,
+        "t": 35.1
+      },
+      {
+        "release": "pounce",
+        "phase": 2,
+        "t": 38.55
+      },
+      {
+        "release": "pounce",
+        "phase": 2,
+        "t": 42
+      },
+      {
+        "release": "pounce",
+        "phase": 2,
+        "t": 45.45
+      },
+      {
+        "release": "pounce",
+        "phase": 2,
+        "t": 48.9
+      },
+      {
+        "release": "pounce",
+        "phase": 2,
+        "t": 52.35
+      },
+      {
+        "release": "pounce",
+        "phase": 2,
+        "t": 55.8
+      },
+      {
+        "release": "pounce",
+        "phase": 2,
+        "t": 59.25
+      },
+      {
+        "release": "pounce",
+        "phase": 2,
+        "t": 62.7
+      },
+      {
+        "release": "pounce",
+        "phase": 2,
+        "t": 66.15
+      },
+      {
+        "release": "pounce",
+        "phase": 2,
+        "t": 69.6
+      },
+      {
+        "release": "pounce",
+        "phase": 2,
+        "t": 73.05
+      },
+      {
+        "release": "pounce",
+        "phase": 2,
+        "t": 76.5
+      },
+      {
+        "release": "action_draconic_elder_special",
+        "phase": 3,
+        "t": 80.25
+      },
+      {
+        "release": "action_draconic_elder_special",
+        "phase": 3,
+        "t": 87.05
+      },
+      {
+        "release": "action_draconic_elder_special",
+        "phase": 3,
+        "t": 93.85
+      }
+    ],
+    "interrupted": 0,
+    "initialIntegrity": 100
+  },
+  {
+    "boss": "boss_vel_karaum",
+    "family": "staff",
+    "seed": 1933287346,
+    "defend": "conjurador",
+    "guards": 84,
+    "dodges": 84,
+    "potions": 0,
+    "level": 63,
+    "initialLevel": 63,
+    "maxHp": 1100,
+    "limits": {
+      "hp": 100,
+      "energy": 100,
+      "mana": 110
+    },
+    "firstDamage": 0.05,
+    "elapsed": 300,
+    "ttk": null,
+    "remainingHp": 71,
+    "dead": false,
+    "damageTaken": 0,
+    "casts": 90,
+    "blows": 0,
+    "charged": 0,
+    "breaths": 56,
+    "phases": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "actions": [
+      {
+        "release": "beam",
+        "phase": 1,
+        "t": 1.15
+      },
+      {
+        "release": "beam",
+        "phase": 1,
+        "t": 4.75
+      },
+      {
+        "release": "beam",
+        "phase": 1,
+        "t": 8.35
+      },
+      {
+        "release": "beam",
+        "phase": 1,
+        "t": 11.95
+      },
+      {
+        "release": "beam",
+        "phase": 1,
+        "t": 15.55
+      },
+      {
+        "release": "beam",
+        "phase": 1,
+        "t": 19.15
+      },
+      {
+        "release": "beam",
+        "phase": 1,
+        "t": 22.75
+      },
+      {
+        "release": "beam",
+        "phase": 1,
+        "t": 26.35
+      },
+      {
+        "release": "beam",
+        "phase": 2,
+        "t": 29.95
+      },
+      {
+        "release": "beam",
+        "phase": 2,
+        "t": 33.55
+      },
+      {
+        "release": "beam",
+        "phase": 2,
+        "t": 37.15
+      },
+      {
+        "release": "beam",
+        "phase": 2,
+        "t": 40.75
+      },
+      {
+        "release": "beam",
+        "phase": 2,
+        "t": 44.35
+      },
+      {
+        "release": "beam",
+        "phase": 2,
+        "t": 47.95
+      },
+      {
+        "release": "beam",
+        "phase": 2,
+        "t": 51.55
+      },
+      {
+        "release": "beam",
+        "phase": 2,
+        "t": 55.15
+      },
+      {
+        "release": "beam",
+        "phase": 2,
+        "t": 58.75
+      },
+      {
+        "release": "beam",
+        "phase": 2,
+        "t": 62.35
+      },
+      {
+        "release": "beam",
+        "phase": 2,
+        "t": 65.95
+      },
+      {
+        "release": "beam",
+        "phase": 2,
+        "t": 69.55
+      },
+      {
+        "release": "beam",
+        "phase": 2,
+        "t": 73.15
+      },
+      {
+        "release": "beam",
+        "phase": 2,
+        "t": 76.75
+      },
+      {
+        "release": "beam",
+        "phase": 2,
+        "t": 80.35
+      },
+      {
+        "release": "beam",
+        "phase": 2,
+        "t": 83.95
+      },
+      {
+        "release": "beam",
+        "phase": 2,
+        "t": 87.55
+      },
+      {
+        "release": "beam",
+        "phase": 2,
+        "t": 91.15
+      },
+      {
+        "release": "beam",
+        "phase": 2,
+        "t": 94.75
+      },
+      {
+        "release": "beam",
+        "phase": 2,
+        "t": 98.35
+      },
+      {
+        "release": "beam",
+        "phase": 2,
+        "t": 101.95
+      },
+      {
+        "release": "beam",
+        "phase": 2,
+        "t": 105.55
+      },
+      {
+        "release": "beam",
+        "phase": 2,
+        "t": 109.15
+      },
+      {
+        "release": "beam",
+        "phase": 2,
+        "t": 112.75
+      },
+      {
+        "release": "beam",
+        "phase": 2,
+        "t": 116.35
+      },
+      {
+        "release": "beam",
+        "phase": 2,
+        "t": 119.95
+      },
+      {
+        "release": "beam",
+        "phase": 2,
+        "t": 123.55
+      },
+      {
+        "release": "beam",
+        "phase": 2,
+        "t": 127.15
+      },
+      {
+        "release": "beam",
+        "phase": 3,
+        "t": 130.75
+      },
+      {
+        "release": "beam",
+        "phase": 3,
+        "t": 134.35
+      },
+      {
+        "release": "beam",
+        "phase": 3,
+        "t": 137.95
+      },
+      {
+        "release": "beam",
+        "phase": 3,
+        "t": 141.55
+      },
+      {
+        "release": "beam",
+        "phase": 3,
+        "t": 145.15
+      },
+      {
+        "release": "beam",
+        "phase": 3,
+        "t": 148.75
+      },
+      {
+        "release": "beam",
+        "phase": 3,
+        "t": 152.35
+      },
+      {
+        "release": "beam",
+        "phase": 3,
+        "t": 155.95
+      },
+      {
+        "release": "beam",
+        "phase": 3,
+        "t": 159.55
+      },
+      {
+        "release": "beam",
+        "phase": 3,
+        "t": 163.15
+      },
+      {
+        "release": "beam",
+        "phase": 3,
+        "t": 166.75
+      },
+      {
+        "release": "beam",
+        "phase": 3,
+        "t": 170.35
+      },
+      {
+        "release": "beam",
+        "phase": 3,
+        "t": 173.95
+      },
+      {
+        "release": "beam",
+        "phase": 3,
+        "t": 177.55
+      },
+      {
+        "release": "beam",
+        "phase": 3,
+        "t": 181.15
+      },
+      {
+        "release": "beam",
+        "phase": 3,
+        "t": 184.75
+      },
+      {
+        "release": "beam",
+        "phase": 3,
+        "t": 188.35
+      },
+      {
+        "release": "beam",
+        "phase": 3,
+        "t": 191.95
+      },
+      {
+        "release": "beam",
+        "phase": 3,
+        "t": 195.55
+      },
+      {
+        "release": "beam",
+        "phase": 3,
+        "t": 199.15
+      },
+      {
+        "release": "beam",
+        "phase": 3,
+        "t": 202.75
+      },
+      {
+        "release": "beam",
+        "phase": 3,
+        "t": 206.35
+      },
+      {
+        "release": "beam",
+        "phase": 3,
+        "t": 209.95
+      },
+      {
+        "release": "beam",
+        "phase": 3,
+        "t": 213.55
+      },
+      {
+        "release": "beam",
+        "phase": 3,
+        "t": 217.15
+      },
+      {
+        "release": "beam",
+        "phase": 3,
+        "t": 220.75
+      },
+      {
+        "release": "beam",
+        "phase": 3,
+        "t": 224.35
+      },
+      {
+        "release": "beam",
+        "phase": 3,
+        "t": 227.95
+      },
+      {
+        "release": "beam",
+        "phase": 4,
+        "t": 231.55
+      },
+      {
+        "release": "beam",
+        "phase": 4,
+        "t": 235.15
+      },
+      {
+        "release": "beam",
+        "phase": 4,
+        "t": 238.75
+      },
+      {
+        "release": "beam",
+        "phase": 4,
+        "t": 242.35
+      },
+      {
+        "release": "beam",
+        "phase": 4,
+        "t": 245.95
+      },
+      {
+        "release": "beam",
+        "phase": 4,
+        "t": 249.55
+      },
+      {
+        "release": "beam",
+        "phase": 4,
+        "t": 253.15
+      },
+      {
+        "release": "beam",
+        "phase": 4,
+        "t": 256.75
+      },
+      {
+        "release": "beam",
+        "phase": 4,
+        "t": 260.35
+      },
+      {
+        "release": "beam",
+        "phase": 4,
+        "t": 263.95
+      },
+      {
+        "release": "beam",
+        "phase": 4,
+        "t": 267.55
+      },
+      {
+        "release": "beam",
+        "phase": 4,
+        "t": 271.15
+      },
+      {
+        "release": "beam",
+        "phase": 4,
+        "t": 274.75
+      },
+      {
+        "release": "beam",
+        "phase": 4,
+        "t": 278.35
+      },
+      {
+        "release": "beam",
+        "phase": 4,
+        "t": 281.95
+      },
+      {
+        "release": "beam",
+        "phase": 4,
+        "t": 285.55
+      },
+      {
+        "release": "beam",
+        "phase": 4,
+        "t": 289.15
+      },
+      {
+        "release": "beam",
+        "phase": 4,
+        "t": 292.75
+      },
+      {
+        "release": "beam",
+        "phase": 4,
+        "t": 296.35
+      },
+      {
+        "release": "beam",
+        "phase": 4,
+        "t": 299.95
+      }
+    ],
+    "interrupted": 0,
+    "initialIntegrity": 100,
+    "finalIntegrity": 100
+  },
+  {
+    "boss": "boss_vel_karaum",
+    "family": "staff",
+    "seed": 1933287346,
+    "defend": "conjurador-abastecido",
+    "guards": 77,
+    "dodges": 77,
+    "potions": 2,
+    "level": 63,
+    "initialLevel": 63,
+    "maxHp": 1100,
+    "limits": {
+      "hp": 100,
+      "energy": 100,
+      "mana": 110
+    },
+    "firstDamage": 0.05,
+    "elapsed": 276.45,
+    "ttk": 276.4,
+    "remainingHp": 0,
+    "dead": false,
+    "damageTaken": 0,
+    "casts": 94,
+    "blows": 0,
+    "charged": 0,
+    "breaths": 52,
+    "phases": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "actions": [
+      {
+        "release": "beam",
+        "phase": 1,
+        "t": 1.15
+      },
+      {
+        "release": "beam",
+        "phase": 1,
+        "t": 4.75
+      },
+      {
+        "release": "beam",
+        "phase": 1,
+        "t": 8.35
+      },
+      {
+        "release": "beam",
+        "phase": 1,
+        "t": 11.95
+      },
+      {
+        "release": "beam",
+        "phase": 1,
+        "t": 15.55
+      },
+      {
+        "release": "beam",
+        "phase": 2,
+        "t": 19.15
+      },
+      {
+        "release": "beam",
+        "phase": 2,
+        "t": 22.75
+      },
+      {
+        "release": "beam",
+        "phase": 2,
+        "t": 26.35
+      },
+      {
+        "release": "beam",
+        "phase": 2,
+        "t": 29.95
+      },
+      {
+        "release": "beam",
+        "phase": 2,
+        "t": 33.55
+      },
+      {
+        "release": "beam",
+        "phase": 2,
+        "t": 37.15
+      },
+      {
+        "release": "beam",
+        "phase": 2,
+        "t": 40.75
+      },
+      {
+        "release": "beam",
+        "phase": 2,
+        "t": 44.35
+      },
+      {
+        "release": "beam",
+        "phase": 2,
+        "t": 47.95
+      },
+      {
+        "release": "beam",
+        "phase": 2,
+        "t": 51.55
+      },
+      {
+        "release": "beam",
+        "phase": 2,
+        "t": 55.15
+      },
+      {
+        "release": "beam",
+        "phase": 2,
+        "t": 58.75
+      },
+      {
+        "release": "beam",
+        "phase": 2,
+        "t": 62.35
+      },
+      {
+        "release": "beam",
+        "phase": 2,
+        "t": 65.95
+      },
+      {
+        "release": "beam",
+        "phase": 2,
+        "t": 69.55
+      },
+      {
+        "release": "beam",
+        "phase": 2,
+        "t": 73.15
+      },
+      {
+        "release": "beam",
+        "phase": 2,
+        "t": 76.75
+      },
+      {
+        "release": "beam",
+        "phase": 3,
+        "t": 80.35
+      },
+      {
+        "release": "beam",
+        "phase": 3,
+        "t": 83.95
+      },
+      {
+        "release": "beam",
+        "phase": 3,
+        "t": 87.55
+      },
+      {
+        "release": "beam",
+        "phase": 3,
+        "t": 91.15
+      },
+      {
+        "release": "beam",
+        "phase": 3,
+        "t": 94.75
+      },
+      {
+        "release": "beam",
+        "phase": 3,
+        "t": 98.35
+      },
+      {
+        "release": "beam",
+        "phase": 3,
+        "t": 101.95
+      },
+      {
+        "release": "beam",
+        "phase": 3,
+        "t": 105.55
+      },
+      {
+        "release": "beam",
+        "phase": 3,
+        "t": 109.15
+      },
+      {
+        "release": "beam",
+        "phase": 3,
+        "t": 112.75
+      },
+      {
+        "release": "beam",
+        "phase": 3,
+        "t": 116.35
+      },
+      {
+        "release": "beam",
+        "phase": 3,
+        "t": 119.95
+      },
+      {
+        "release": "beam",
+        "phase": 3,
+        "t": 123.55
+      },
+      {
+        "release": "beam",
+        "phase": 3,
+        "t": 127.15
+      },
+      {
+        "release": "beam",
+        "phase": 3,
+        "t": 130.75
+      },
+      {
+        "release": "beam",
+        "phase": 3,
+        "t": 134.35
+      },
+      {
+        "release": "beam",
+        "phase": 3,
+        "t": 137.95
+      },
+      {
+        "release": "beam",
+        "phase": 3,
+        "t": 141.55
+      },
+      {
+        "release": "beam",
+        "phase": 3,
+        "t": 145.15
+      },
+      {
+        "release": "beam",
+        "phase": 3,
+        "t": 148.75
+      },
+      {
+        "release": "beam",
+        "phase": 3,
+        "t": 152.35
+      },
+      {
+        "release": "beam",
+        "phase": 3,
+        "t": 155.95
+      },
+      {
+        "release": "beam",
+        "phase": 3,
+        "t": 159.55
+      },
+      {
+        "release": "beam",
+        "phase": 3,
+        "t": 163.15
+      },
+      {
+        "release": "beam",
+        "phase": 3,
+        "t": 166.75
+      },
+      {
+        "release": "beam",
+        "phase": 3,
+        "t": 170.35
+      },
+      {
+        "release": "beam",
+        "phase": 3,
+        "t": 173.95
+      },
+      {
+        "release": "beam",
+        "phase": 3,
+        "t": 177.55
+      },
+      {
+        "release": "beam",
+        "phase": 4,
+        "t": 181.15
+      },
+      {
+        "release": "beam",
+        "phase": 4,
+        "t": 184.75
+      },
+      {
+        "release": "beam",
+        "phase": 4,
+        "t": 188.35
+      },
+      {
+        "release": "beam",
+        "phase": 4,
+        "t": 191.95
+      },
+      {
+        "release": "beam",
+        "phase": 4,
+        "t": 195.55
+      },
+      {
+        "release": "beam",
+        "phase": 4,
+        "t": 199.15
+      },
+      {
+        "release": "beam",
+        "phase": 4,
+        "t": 202.75
+      },
+      {
+        "release": "beam",
+        "phase": 4,
+        "t": 206.35
+      },
+      {
+        "release": "beam",
+        "phase": 4,
+        "t": 209.95
+      },
+      {
+        "release": "beam",
+        "phase": 4,
+        "t": 213.55
+      },
+      {
+        "release": "beam",
+        "phase": 4,
+        "t": 217.15
+      },
+      {
+        "release": "beam",
+        "phase": 4,
+        "t": 220.75
+      },
+      {
+        "release": "beam",
+        "phase": 4,
+        "t": 224.35
+      },
+      {
+        "release": "beam",
+        "phase": 4,
+        "t": 227.95
+      },
+      {
+        "release": "beam",
+        "phase": 4,
+        "t": 231.55
+      },
+      {
+        "release": "beam",
+        "phase": 4,
+        "t": 235.15
+      },
+      {
+        "release": "beam",
+        "phase": 4,
+        "t": 238.75
+      },
+      {
+        "release": "beam",
+        "phase": 4,
+        "t": 242.35
+      },
+      {
+        "release": "beam",
+        "phase": 4,
+        "t": 245.95
+      },
+      {
+        "release": "beam",
+        "phase": 4,
+        "t": 249.55
+      },
+      {
+        "release": "beam",
+        "phase": 4,
+        "t": 253.15
+      },
+      {
+        "release": "beam",
+        "phase": 4,
+        "t": 256.75
+      },
+      {
+        "release": "beam",
+        "phase": 4,
+        "t": 260.35
+      },
+      {
+        "release": "beam",
+        "phase": 4,
+        "t": 263.95
+      },
+      {
+        "release": "beam",
+        "phase": 4,
+        "t": 267.55
+      },
+      {
+        "release": "beam",
+        "phase": 4,
+        "t": 271.15
+      },
+      {
+        "release": "beam",
+        "phase": 4,
+        "t": 274.75
+      }
+    ],
+    "interrupted": 0,
+    "initialIntegrity": 100,
+    "finalIntegrity": 100
+  },
+  {
+    "boss": "boss_cindrathel",
+    "family": "staff",
+    "seed": 1933287346,
+    "defend": "conjurador",
+    "guards": 100,
+    "dodges": 100,
+    "potions": 0,
+    "level": 63,
+    "initialLevel": 63,
+    "maxHp": 1150,
+    "limits": {
+      "hp": 100,
+      "energy": 100,
+      "mana": 110
+    },
+    "firstDamage": 0.05,
+    "elapsed": 290.2,
+    "ttk": 290.15,
+    "remainingHp": 0,
+    "dead": false,
+    "damageTaken": 6,
+    "casts": 85,
+    "blows": 0,
+    "charged": 0,
+    "breaths": 51,
+    "phases": [
+      1,
+      2
+    ],
+    "actions": [
+      {
+        "release": "echoSpell",
+        "phase": 1,
+        "t": 2.9
+      },
+      {
+        "release": "echoSpell",
+        "phase": 1,
+        "t": 5.8
+      },
+      {
+        "release": "echoSpell",
+        "phase": 1,
+        "t": 8.7
+      },
+      {
+        "release": "echoSpell",
+        "phase": 1,
+        "t": 11.6
+      },
+      {
+        "release": "echoSpell",
+        "phase": 1,
+        "t": 14.5
+      },
+      {
+        "release": "echoSpell",
+        "phase": 1,
+        "t": 17.4
+      },
+      {
+        "release": "echoSpell",
+        "phase": 1,
+        "t": 20.3
+      },
+      {
+        "release": "echoSpell",
+        "phase": 1,
+        "t": 23.2
+      },
+      {
+        "release": "echoSpell",
+        "phase": 1,
+        "t": 26.1
+      },
+      {
+        "release": "echoSpell",
+        "phase": 1,
+        "t": 29
+      },
+      {
+        "release": "echoSpell",
+        "phase": 1,
+        "t": 31.9
+      },
+      {
+        "release": "echoSpell",
+        "phase": 1,
+        "t": 34.8
+      },
+      {
+        "release": "echoSpell",
+        "phase": 1,
+        "t": 37.7
+      },
+      {
+        "release": "echoSpell",
+        "phase": 1,
+        "t": 40.6
+      },
+      {
+        "release": "echoSpell",
+        "phase": 1,
+        "t": 43.5
+      },
+      {
+        "release": "echoSpell",
+        "phase": 1,
+        "t": 46.4
+      },
+      {
+        "release": "echoSpell",
+        "phase": 1,
+        "t": 49.3
+      },
+      {
+        "release": "echoSpell",
+        "phase": 1,
+        "t": 52.2
+      },
+      {
+        "release": "echoSpell",
+        "phase": 1,
+        "t": 55.1
+      },
+      {
+        "release": "echoSpell",
+        "phase": 1,
+        "t": 58
+      },
+      {
+        "release": "echoSpell",
+        "phase": 1,
+        "t": 60.9
+      },
+      {
+        "release": "echoSpell",
+        "phase": 1,
+        "t": 63.8
+      },
+      {
+        "release": "echoSpell",
+        "phase": 1,
+        "t": 66.7
+      },
+      {
+        "release": "echoSpell",
+        "phase": 1,
+        "t": 69.6
+      },
+      {
+        "release": "echoSpell",
+        "phase": 1,
+        "t": 72.5
+      },
+      {
+        "release": "echoSpell",
+        "phase": 1,
+        "t": 75.4
+      },
+      {
+        "release": "echoSpell",
+        "phase": 1,
+        "t": 78.3
+      },
+      {
+        "release": "echoSpell",
+        "phase": 1,
+        "t": 81.2
+      },
+      {
+        "release": "echoSpell",
+        "phase": 1,
+        "t": 84.1
+      },
+      {
+        "release": "echoSpell",
+        "phase": 1,
+        "t": 87
+      },
+      {
+        "release": "echoSpell",
+        "phase": 1,
+        "t": 89.9
+      },
+      {
+        "release": "echoSpell",
+        "phase": 1,
+        "t": 92.8
+      },
+      {
+        "release": "echoSpell",
+        "phase": 1,
+        "t": 95.7
+      },
+      {
+        "release": "echoSpell",
+        "phase": 1,
+        "t": 98.6
+      },
+      {
+        "release": "echoSpell",
+        "phase": 1,
+        "t": 101.5
+      },
+      {
+        "release": "echoSpell",
+        "phase": 1,
+        "t": 104.4
+      },
+      {
+        "release": "echoSpell",
+        "phase": 1,
+        "t": 107.3
+      },
+      {
+        "release": "echoSpell",
+        "phase": 1,
+        "t": 110.2
+      },
+      {
+        "release": "echoSpell",
+        "phase": 2,
+        "t": 113.1
+      },
+      {
+        "release": "echoSpell",
+        "phase": 2,
+        "t": 116
+      },
+      {
+        "release": "echoSpell",
+        "phase": 2,
+        "t": 118.9
+      },
+      {
+        "release": "echoSpell",
+        "phase": 2,
+        "t": 121.8
+      },
+      {
+        "release": "echoSpell",
+        "phase": 2,
+        "t": 124.7
+      },
+      {
+        "release": "echoSpell",
+        "phase": 2,
+        "t": 127.6
+      },
+      {
+        "release": "echoSpell",
+        "phase": 2,
+        "t": 130.5
+      },
+      {
+        "release": "echoSpell",
+        "phase": 2,
+        "t": 133.4
+      },
+      {
+        "release": "echoSpell",
+        "phase": 2,
+        "t": 136.3
+      },
+      {
+        "release": "echoSpell",
+        "phase": 2,
+        "t": 139.2
+      },
+      {
+        "release": "echoSpell",
+        "phase": 2,
+        "t": 142.1
+      },
+      {
+        "release": "echoSpell",
+        "phase": 2,
+        "t": 145
+      },
+      {
+        "release": "echoSpell",
+        "phase": 2,
+        "t": 147.9
+      },
+      {
+        "release": "echoSpell",
+        "phase": 2,
+        "t": 150.8
+      },
+      {
+        "release": "echoSpell",
+        "phase": 2,
+        "t": 153.7
+      },
+      {
+        "release": "echoSpell",
+        "phase": 2,
+        "t": 156.6
+      },
+      {
+        "release": "echoSpell",
+        "phase": 2,
+        "t": 159.5
+      },
+      {
+        "release": "echoSpell",
+        "phase": 2,
+        "t": 162.4
+      },
+      {
+        "release": "echoSpell",
+        "phase": 2,
+        "t": 165.3
+      },
+      {
+        "release": "echoSpell",
+        "phase": 2,
+        "t": 168.2
+      },
+      {
+        "release": "echoSpell",
+        "phase": 2,
+        "t": 171.1
+      },
+      {
+        "release": "echoSpell",
+        "phase": 2,
+        "t": 174
+      },
+      {
+        "release": "echoSpell",
+        "phase": 2,
+        "t": 176.9
+      },
+      {
+        "release": "echoSpell",
+        "phase": 2,
+        "t": 179.8
+      },
+      {
+        "release": "echoSpell",
+        "phase": 2,
+        "t": 182.7
+      },
+      {
+        "release": "echoSpell",
+        "phase": 2,
+        "t": 185.6
+      },
+      {
+        "release": "echoSpell",
+        "phase": 2,
+        "t": 188.5
+      },
+      {
+        "release": "echoSpell",
+        "phase": 2,
+        "t": 191.4
+      },
+      {
+        "release": "echoSpell",
+        "phase": 2,
+        "t": 194.3
+      },
+      {
+        "release": "echoSpell",
+        "phase": 2,
+        "t": 197.2
+      },
+      {
+        "release": "echoSpell",
+        "phase": 2,
+        "t": 200.1
+      },
+      {
+        "release": "echoSpell",
+        "phase": 2,
+        "t": 203
+      },
+      {
+        "release": "echoSpell",
+        "phase": 2,
+        "t": 205.9
+      },
+      {
+        "release": "echoSpell",
+        "phase": 2,
+        "t": 208.8
+      },
+      {
+        "release": "echoSpell",
+        "phase": 2,
+        "t": 211.7
+      },
+      {
+        "release": "echoSpell",
+        "phase": 2,
+        "t": 214.6
+      },
+      {
+        "release": "echoSpell",
+        "phase": 2,
+        "t": 217.5
+      },
+      {
+        "release": "echoSpell",
+        "phase": 2,
+        "t": 220.4
+      },
+      {
+        "release": "echoSpell",
+        "phase": 2,
+        "t": 223.3
+      },
+      {
+        "release": "echoSpell",
+        "phase": 2,
+        "t": 226.2
+      },
+      {
+        "release": "echoSpell",
+        "phase": 2,
+        "t": 229.1
+      },
+      {
+        "release": "echoSpell",
+        "phase": 2,
+        "t": 232
+      },
+      {
+        "release": "echoSpell",
+        "phase": 2,
+        "t": 234.9
+      },
+      {
+        "release": "echoSpell",
+        "phase": 2,
+        "t": 237.8
+      },
+      {
+        "release": "echoSpell",
+        "phase": 2,
+        "t": 240.7
+      },
+      {
+        "release": "echoSpell",
+        "phase": 2,
+        "t": 243.6
+      },
+      {
+        "release": "echoSpell",
+        "phase": 2,
+        "t": 246.5
+      },
+      {
+        "release": "echoSpell",
+        "phase": 2,
+        "t": 249.4
+      },
+      {
+        "release": "echoSpell",
+        "phase": 2,
+        "t": 252.3
+      },
+      {
+        "release": "echoSpell",
+        "phase": 2,
+        "t": 255.2
+      },
+      {
+        "release": "echoSpell",
+        "phase": 2,
+        "t": 258.1
+      },
+      {
+        "release": "echoSpell",
+        "phase": 2,
+        "t": 261
+      },
+      {
+        "release": "echoSpell",
+        "phase": 2,
+        "t": 263.9
+      },
+      {
+        "release": "echoSpell",
+        "phase": 2,
+        "t": 266.8
+      },
+      {
+        "release": "echoSpell",
+        "phase": 2,
+        "t": 269.7
+      },
+      {
+        "release": "echoSpell",
+        "phase": 2,
+        "t": 272.6
+      },
+      {
+        "release": "echoSpell",
+        "phase": 2,
+        "t": 275.5
+      },
+      {
+        "release": "echoSpell",
+        "phase": 2,
+        "t": 278.4
+      },
+      {
+        "release": "echoSpell",
+        "phase": 2,
+        "t": 281.3
+      },
+      {
+        "release": "echoSpell",
+        "phase": 2,
+        "t": 284.2
+      },
+      {
+        "release": "echoSpell",
+        "phase": 2,
+        "t": 287.1
+      },
+      {
+        "release": "echoSpell",
+        "phase": 2,
+        "t": 290
+      }
+    ],
+    "interrupted": 0,
+    "initialIntegrity": 100,
+    "finalIntegrity": 100
+  },
+  {
+    "boss": "boss_cindrathel",
+    "family": "staff",
+    "seed": 1933287346,
+    "defend": "conjurador-abastecido",
+    "guards": 85,
+    "dodges": 85,
+    "potions": 2,
+    "level": 63,
+    "initialLevel": 63,
+    "maxHp": 1150,
+    "limits": {
+      "hp": 100,
+      "energy": 100,
+      "mana": 110
+    },
+    "firstDamage": 0.05,
+    "elapsed": 249.2,
+    "ttk": 249.15,
+    "remainingHp": 0,
+    "dead": false,
+    "damageTaken": 6,
+    "casts": 84,
+    "blows": 0,
+    "charged": 0,
+    "breaths": 43,
+    "phases": [
+      1,
+      2
+    ],
+    "actions": [
+      {
+        "release": "echoSpell",
+        "phase": 1,
+        "t": 2.9
+      },
+      {
+        "release": "echoSpell",
+        "phase": 1,
+        "t": 5.8
+      },
+      {
+        "release": "echoSpell",
+        "phase": 1,
+        "t": 8.7
+      },
+      {
+        "release": "echoSpell",
+        "phase": 1,
+        "t": 11.6
+      },
+      {
+        "release": "echoSpell",
+        "phase": 1,
+        "t": 14.5
+      },
+      {
+        "release": "echoSpell",
+        "phase": 1,
+        "t": 17.4
+      },
+      {
+        "release": "echoSpell",
+        "phase": 1,
+        "t": 20.3
+      },
+      {
+        "release": "echoSpell",
+        "phase": 1,
+        "t": 23.2
+      },
+      {
+        "release": "echoSpell",
+        "phase": 1,
+        "t": 26.1
+      },
+      {
+        "release": "echoSpell",
+        "phase": 1,
+        "t": 29
+      },
+      {
+        "release": "echoSpell",
+        "phase": 1,
+        "t": 31.9
+      },
+      {
+        "release": "echoSpell",
+        "phase": 1,
+        "t": 34.8
+      },
+      {
+        "release": "echoSpell",
+        "phase": 1,
+        "t": 37.7
+      },
+      {
+        "release": "echoSpell",
+        "phase": 1,
+        "t": 40.6
+      },
+      {
+        "release": "echoSpell",
+        "phase": 1,
+        "t": 43.5
+      },
+      {
+        "release": "echoSpell",
+        "phase": 1,
+        "t": 46.4
+      },
+      {
+        "release": "echoSpell",
+        "phase": 1,
+        "t": 49.3
+      },
+      {
+        "release": "echoSpell",
+        "phase": 1,
+        "t": 52.2
+      },
+      {
+        "release": "echoSpell",
+        "phase": 1,
+        "t": 55.1
+      },
+      {
+        "release": "echoSpell",
+        "phase": 1,
+        "t": 58
+      },
+      {
+        "release": "echoSpell",
+        "phase": 1,
+        "t": 60.9
+      },
+      {
+        "release": "echoSpell",
+        "phase": 1,
+        "t": 63.8
+      },
+      {
+        "release": "echoSpell",
+        "phase": 1,
+        "t": 66.7
+      },
+      {
+        "release": "echoSpell",
+        "phase": 1,
+        "t": 69.6
+      },
+      {
+        "release": "echoSpell",
+        "phase": 2,
+        "t": 72.5
+      },
+      {
+        "release": "echoSpell",
+        "phase": 2,
+        "t": 75.4
+      },
+      {
+        "release": "echoSpell",
+        "phase": 2,
+        "t": 78.3
+      },
+      {
+        "release": "echoSpell",
+        "phase": 2,
+        "t": 81.2
+      },
+      {
+        "release": "echoSpell",
+        "phase": 2,
+        "t": 84.1
+      },
+      {
+        "release": "echoSpell",
+        "phase": 2,
+        "t": 87
+      },
+      {
+        "release": "echoSpell",
+        "phase": 2,
+        "t": 89.9
+      },
+      {
+        "release": "echoSpell",
+        "phase": 2,
+        "t": 92.8
+      },
+      {
+        "release": "echoSpell",
+        "phase": 2,
+        "t": 95.7
+      },
+      {
+        "release": "echoSpell",
+        "phase": 2,
+        "t": 98.6
+      },
+      {
+        "release": "echoSpell",
+        "phase": 2,
+        "t": 101.5
+      },
+      {
+        "release": "echoSpell",
+        "phase": 2,
+        "t": 104.4
+      },
+      {
+        "release": "echoSpell",
+        "phase": 2,
+        "t": 107.3
+      },
+      {
+        "release": "echoSpell",
+        "phase": 2,
+        "t": 110.2
+      },
+      {
+        "release": "echoSpell",
+        "phase": 2,
+        "t": 113.1
+      },
+      {
+        "release": "echoSpell",
+        "phase": 2,
+        "t": 116
+      },
+      {
+        "release": "echoSpell",
+        "phase": 2,
+        "t": 118.9
+      },
+      {
+        "release": "echoSpell",
+        "phase": 2,
+        "t": 121.8
+      },
+      {
+        "release": "echoSpell",
+        "phase": 2,
+        "t": 124.7
+      },
+      {
+        "release": "echoSpell",
+        "phase": 2,
+        "t": 127.6
+      },
+      {
+        "release": "echoSpell",
+        "phase": 2,
+        "t": 130.5
+      },
+      {
+        "release": "echoSpell",
+        "phase": 2,
+        "t": 133.4
+      },
+      {
+        "release": "echoSpell",
+        "phase": 2,
+        "t": 136.3
+      },
+      {
+        "release": "echoSpell",
+        "phase": 2,
+        "t": 139.2
+      },
+      {
+        "release": "echoSpell",
+        "phase": 2,
+        "t": 142.1
+      },
+      {
+        "release": "echoSpell",
+        "phase": 2,
+        "t": 145
+      },
+      {
+        "release": "echoSpell",
+        "phase": 2,
+        "t": 147.9
+      },
+      {
+        "release": "echoSpell",
+        "phase": 2,
+        "t": 150.8
+      },
+      {
+        "release": "echoSpell",
+        "phase": 2,
+        "t": 153.7
+      },
+      {
+        "release": "echoSpell",
+        "phase": 2,
+        "t": 156.6
+      },
+      {
+        "release": "echoSpell",
+        "phase": 2,
+        "t": 159.5
+      },
+      {
+        "release": "echoSpell",
+        "phase": 2,
+        "t": 162.4
+      },
+      {
+        "release": "echoSpell",
+        "phase": 2,
+        "t": 165.3
+      },
+      {
+        "release": "echoSpell",
+        "phase": 2,
+        "t": 168.2
+      },
+      {
+        "release": "echoSpell",
+        "phase": 2,
+        "t": 171.1
+      },
+      {
+        "release": "echoSpell",
+        "phase": 2,
+        "t": 174
+      },
+      {
+        "release": "echoSpell",
+        "phase": 2,
+        "t": 176.9
+      },
+      {
+        "release": "echoSpell",
+        "phase": 2,
+        "t": 179.8
+      },
+      {
+        "release": "echoSpell",
+        "phase": 2,
+        "t": 182.7
+      },
+      {
+        "release": "echoSpell",
+        "phase": 2,
+        "t": 185.6
+      },
+      {
+        "release": "echoSpell",
+        "phase": 2,
+        "t": 188.5
+      },
+      {
+        "release": "echoSpell",
+        "phase": 2,
+        "t": 191.4
+      },
+      {
+        "release": "echoSpell",
+        "phase": 2,
+        "t": 194.3
+      },
+      {
+        "release": "echoSpell",
+        "phase": 2,
+        "t": 197.2
+      },
+      {
+        "release": "echoSpell",
+        "phase": 2,
+        "t": 200.1
+      },
+      {
+        "release": "echoSpell",
+        "phase": 2,
+        "t": 203
+      },
+      {
+        "release": "echoSpell",
+        "phase": 2,
+        "t": 205.9
+      },
+      {
+        "release": "echoSpell",
+        "phase": 2,
+        "t": 208.8
+      },
+      {
+        "release": "echoSpell",
+        "phase": 2,
+        "t": 211.7
+      },
+      {
+        "release": "echoSpell",
+        "phase": 2,
+        "t": 214.6
+      },
+      {
+        "release": "echoSpell",
+        "phase": 2,
+        "t": 217.5
+      },
+      {
+        "release": "echoSpell",
+        "phase": 2,
+        "t": 220.4
+      },
+      {
+        "release": "echoSpell",
+        "phase": 2,
+        "t": 223.3
+      },
+      {
+        "release": "echoSpell",
+        "phase": 2,
+        "t": 226.2
+      },
+      {
+        "release": "echoSpell",
+        "phase": 2,
+        "t": 229.1
+      },
+      {
+        "release": "echoSpell",
+        "phase": 2,
+        "t": 232
+      },
+      {
+        "release": "echoSpell",
+        "phase": 2,
+        "t": 234.9
+      },
+      {
+        "release": "echoSpell",
+        "phase": 2,
+        "t": 237.8
+      },
+      {
+        "release": "echoSpell",
+        "phase": 2,
+        "t": 240.7
+      },
+      {
+        "release": "echoSpell",
+        "phase": 2,
+        "t": 243.6
+      },
+      {
+        "release": "echoSpell",
+        "phase": 2,
+        "t": 246.5
+      }
+    ],
+    "interrupted": 0,
+    "initialIntegrity": 100,
+    "finalIntegrity": 100
+  },
+  {
+    "boss": "boss_archivist_of_silence",
+    "family": "staff",
+    "seed": 1933287346,
+    "defend": "conjurador",
+    "guards": 57,
+    "dodges": 57,
+    "potions": 0,
+    "level": 63,
+    "initialLevel": 63,
+    "maxHp": 1040,
+    "limits": {
+      "hp": 100,
+      "energy": 100,
+      "mana": 110
+    },
+    "firstDamage": 0.05,
+    "elapsed": 300,
+    "ttk": null,
+    "remainingHp": 97,
+    "dead": false,
+    "damageTaken": 8,
+    "casts": 91,
+    "blows": 0,
+    "charged": 0,
+    "breaths": 58,
+    "phases": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "actions": [
+      {
+        "release": "litany",
+        "phase": 1,
+        "t": 3.45
+      },
+      {
+        "release": "litany",
+        "phase": 1,
+        "t": 8.7
+      },
+      {
+        "release": "litany",
+        "phase": 1,
+        "t": 13.95
+      },
+      {
+        "release": "litany",
+        "phase": 1,
+        "t": 19.2
+      },
+      {
+        "release": "litany",
+        "phase": 1,
+        "t": 24.45
+      },
+      {
+        "release": "litany",
+        "phase": 1,
+        "t": 29.7
+      },
+      {
+        "release": "litany",
+        "phase": 1,
+        "t": 34.95
+      },
+      {
+        "release": "litany",
+        "phase": 1,
+        "t": 40.2
+      },
+      {
+        "release": "litany",
+        "phase": 2,
+        "t": 45.45
+      },
+      {
+        "release": "litany",
+        "phase": 2,
+        "t": 50.7
+      },
+      {
+        "release": "litany",
+        "phase": 2,
+        "t": 55.95
+      },
+      {
+        "release": "litany",
+        "phase": 2,
+        "t": 61.2
+      },
+      {
+        "release": "litany",
+        "phase": 2,
+        "t": 66.45
+      },
+      {
+        "release": "litany",
+        "phase": 2,
+        "t": 71.7
+      },
+      {
+        "release": "litany",
+        "phase": 2,
+        "t": 76.95
+      },
+      {
+        "release": "litany",
+        "phase": 2,
+        "t": 82.2
+      },
+      {
+        "release": "litany",
+        "phase": 2,
+        "t": 87.45
+      },
+      {
+        "release": "litany",
+        "phase": 2,
+        "t": 92.7
+      },
+      {
+        "release": "litany",
+        "phase": 2,
+        "t": 97.95
+      },
+      {
+        "release": "litany",
+        "phase": 2,
+        "t": 103.2
+      },
+      {
+        "release": "litany",
+        "phase": 2,
+        "t": 108.45
+      },
+      {
+        "release": "litany",
+        "phase": 2,
+        "t": 113.7
+      },
+      {
+        "release": "litany",
+        "phase": 2,
+        "t": 118.95
+      },
+      {
+        "release": "litany",
+        "phase": 2,
+        "t": 124.2
+      },
+      {
+        "release": "litany",
+        "phase": 2,
+        "t": 129.45
+      },
+      {
+        "release": "litany",
+        "phase": 2,
+        "t": 134.7
+      },
+      {
+        "release": "litany",
+        "phase": 2,
+        "t": 139.95
+      },
+      {
+        "release": "litany",
+        "phase": 3,
+        "t": 145.2
+      },
+      {
+        "release": "litany",
+        "phase": 3,
+        "t": 150.45
+      },
+      {
+        "release": "litany",
+        "phase": 3,
+        "t": 155.7
+      },
+      {
+        "release": "litany",
+        "phase": 3,
+        "t": 160.95
+      },
+      {
+        "release": "litany",
+        "phase": 3,
+        "t": 166.2
+      },
+      {
+        "release": "litany",
+        "phase": 3,
+        "t": 171.45
+      },
+      {
+        "release": "litany",
+        "phase": 3,
+        "t": 176.7
+      },
+      {
+        "release": "litany",
+        "phase": 3,
+        "t": 181.95
+      },
+      {
+        "release": "litany",
+        "phase": 3,
+        "t": 187.2
+      },
+      {
+        "release": "litany",
+        "phase": 3,
+        "t": 192.45
+      },
+      {
+        "release": "litany",
+        "phase": 3,
+        "t": 197.7
+      },
+      {
+        "release": "litany",
+        "phase": 3,
+        "t": 202.95
+      },
+      {
+        "release": "litany",
+        "phase": 3,
+        "t": 208.2
+      },
+      {
+        "release": "litany",
+        "phase": 3,
+        "t": 213.45
+      },
+      {
+        "release": "litany",
+        "phase": 3,
+        "t": 218.7
+      },
+      {
+        "release": "litany",
+        "phase": 3,
+        "t": 223.95
+      },
+      {
+        "release": "litany",
+        "phase": 3,
+        "t": 229.2
+      },
+      {
+        "release": "litany",
+        "phase": 3,
+        "t": 234.45
+      },
+      {
+        "release": "litany",
+        "phase": 3,
+        "t": 239.7
+      },
+      {
+        "release": "litany",
+        "phase": 4,
+        "t": 244.95
+      },
+      {
+        "release": "litany",
+        "phase": 4,
+        "t": 250.2
+      },
+      {
+        "release": "litany",
+        "phase": 4,
+        "t": 255.45
+      },
+      {
+        "release": "litany",
+        "phase": 4,
+        "t": 260.7
+      },
+      {
+        "release": "litany",
+        "phase": 4,
+        "t": 265.95
+      },
+      {
+        "release": "litany",
+        "phase": 4,
+        "t": 271.2
+      },
+      {
+        "release": "litany",
+        "phase": 4,
+        "t": 276.45
+      },
+      {
+        "release": "litany",
+        "phase": 4,
+        "t": 281.7
+      },
+      {
+        "release": "litany",
+        "phase": 4,
+        "t": 286.95
+      },
+      {
+        "release": "litany",
+        "phase": 4,
+        "t": 292.2
+      },
+      {
+        "release": "litany",
+        "phase": 4,
+        "t": 297.45
+      }
+    ],
+    "interrupted": 0,
+    "initialIntegrity": 100,
+    "finalIntegrity": 100
+  },
+  {
+    "boss": "boss_archivist_of_silence",
+    "family": "staff",
+    "seed": 1933287346,
+    "defend": "conjurador-abastecido",
+    "guards": 57,
+    "dodges": 57,
+    "potions": 2,
+    "level": 63,
+    "initialLevel": 63,
+    "maxHp": 1040,
+    "limits": {
+      "hp": 100,
+      "energy": 100,
+      "mana": 110
+    },
+    "firstDamage": 0.05,
+    "elapsed": 300,
+    "ttk": null,
+    "remainingHp": 3,
+    "dead": false,
+    "damageTaken": 8,
+    "casts": 101,
+    "blows": 0,
+    "charged": 0,
+    "breaths": 58,
+    "phases": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "actions": [
+      {
+        "release": "litany",
+        "phase": 1,
+        "t": 3.45
+      },
+      {
+        "release": "litany",
+        "phase": 1,
+        "t": 8.7
+      },
+      {
+        "release": "litany",
+        "phase": 1,
+        "t": 13.95
+      },
+      {
+        "release": "litany",
+        "phase": 2,
+        "t": 19.2
+      },
+      {
+        "release": "litany",
+        "phase": 2,
+        "t": 24.45
+      },
+      {
+        "release": "litany",
+        "phase": 2,
+        "t": 29.7
+      },
+      {
+        "release": "litany",
+        "phase": 2,
+        "t": 34.95
+      },
+      {
+        "release": "litany",
+        "phase": 2,
+        "t": 40.2
+      },
+      {
+        "release": "litany",
+        "phase": 2,
+        "t": 45.45
+      },
+      {
+        "release": "litany",
+        "phase": 2,
+        "t": 50.7
+      },
+      {
+        "release": "litany",
+        "phase": 2,
+        "t": 55.95
+      },
+      {
+        "release": "litany",
+        "phase": 2,
+        "t": 61.2
+      },
+      {
+        "release": "litany",
+        "phase": 2,
+        "t": 66.45
+      },
+      {
+        "release": "litany",
+        "phase": 2,
+        "t": 71.7
+      },
+      {
+        "release": "litany",
+        "phase": 2,
+        "t": 76.95
+      },
+      {
+        "release": "litany",
+        "phase": 2,
+        "t": 82.2
+      },
+      {
+        "release": "litany",
+        "phase": 2,
+        "t": 87.45
+      },
+      {
+        "release": "litany",
+        "phase": 2,
+        "t": 92.7
+      },
+      {
+        "release": "litany",
+        "phase": 2,
+        "t": 97.95
+      },
+      {
+        "release": "litany",
+        "phase": 2,
+        "t": 103.2
+      },
+      {
+        "release": "litany",
+        "phase": 3,
+        "t": 108.45
+      },
+      {
+        "release": "litany",
+        "phase": 3,
+        "t": 113.7
+      },
+      {
+        "release": "litany",
+        "phase": 3,
+        "t": 118.95
+      },
+      {
+        "release": "litany",
+        "phase": 3,
+        "t": 124.2
+      },
+      {
+        "release": "litany",
+        "phase": 3,
+        "t": 129.45
+      },
+      {
+        "release": "litany",
+        "phase": 3,
+        "t": 134.7
+      },
+      {
+        "release": "litany",
+        "phase": 3,
+        "t": 139.95
+      },
+      {
+        "release": "litany",
+        "phase": 3,
+        "t": 145.2
+      },
+      {
+        "release": "litany",
+        "phase": 3,
+        "t": 150.45
+      },
+      {
+        "release": "litany",
+        "phase": 3,
+        "t": 155.7
+      },
+      {
+        "release": "litany",
+        "phase": 3,
+        "t": 160.95
+      },
+      {
+        "release": "litany",
+        "phase": 3,
+        "t": 166.2
+      },
+      {
+        "release": "litany",
+        "phase": 3,
+        "t": 171.45
+      },
+      {
+        "release": "litany",
+        "phase": 3,
+        "t": 176.7
+      },
+      {
+        "release": "litany",
+        "phase": 3,
+        "t": 181.95
+      },
+      {
+        "release": "litany",
+        "phase": 3,
+        "t": 187.2
+      },
+      {
+        "release": "litany",
+        "phase": 3,
+        "t": 192.45
+      },
+      {
+        "release": "litany",
+        "phase": 3,
+        "t": 197.7
+      },
+      {
+        "release": "litany",
+        "phase": 3,
+        "t": 202.95
+      },
+      {
+        "release": "litany",
+        "phase": 4,
+        "t": 208.2
+      },
+      {
+        "release": "litany",
+        "phase": 4,
+        "t": 213.45
+      },
+      {
+        "release": "litany",
+        "phase": 4,
+        "t": 218.7
+      },
+      {
+        "release": "litany",
+        "phase": 4,
+        "t": 223.95
+      },
+      {
+        "release": "litany",
+        "phase": 4,
+        "t": 229.2
+      },
+      {
+        "release": "litany",
+        "phase": 4,
+        "t": 234.45
+      },
+      {
+        "release": "litany",
+        "phase": 4,
+        "t": 239.7
+      },
+      {
+        "release": "litany",
+        "phase": 4,
+        "t": 244.95
+      },
+      {
+        "release": "litany",
+        "phase": 4,
+        "t": 250.2
+      },
+      {
+        "release": "litany",
+        "phase": 4,
+        "t": 255.45
+      },
+      {
+        "release": "litany",
+        "phase": 4,
+        "t": 260.7
+      },
+      {
+        "release": "litany",
+        "phase": 4,
+        "t": 265.95
+      },
+      {
+        "release": "litany",
+        "phase": 4,
+        "t": 271.2
+      },
+      {
+        "release": "litany",
+        "phase": 4,
+        "t": 276.45
+      },
+      {
+        "release": "litany",
+        "phase": 4,
+        "t": 281.7
+      },
+      {
+        "release": "litany",
+        "phase": 4,
+        "t": 286.95
+      },
+      {
+        "release": "litany",
+        "phase": 4,
+        "t": 292.2
+      },
+      {
+        "release": "litany",
+        "phase": 4,
+        "t": 297.45
+      }
+    ],
+    "interrupted": 0,
+    "initialIntegrity": 100,
+    "finalIntegrity": 100
+  }
+]

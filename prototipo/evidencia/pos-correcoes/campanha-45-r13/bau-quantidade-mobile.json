@@ -1,0 +1,69 @@
+{
+  "source": "base-bau.json",
+  "viewport": [
+    390,
+    844
+  ],
+  "rows": [
+    {
+      "action": "Retomada",
+      "day": 602,
+      "gold": 4626,
+      "bag": 153,
+      "chest": 33,
+      "places": 24,
+      "deliveries": 0,
+      "payout": 186000
+    },
+    {
+      "action": "Mochila → Baú · 7 de 153 un.",
+      "day": 602,
+      "gold": 4626,
+      "bag": 146,
+      "chest": 40,
+      "places": 24,
+      "deliveries": 0,
+      "payout": 186000
+    },
+    {
+      "action": "Mochila → Baú · 146 de 146 un.",
+      "day": 602,
+      "gold": 4626,
+      "bag": 0,
+      "chest": 186,
+      "places": 24,
+      "deliveries": 0,
+      "payout": 186000
+    },
+    {
+      "action": "Baú → Mochila · 33 de 186 un.",
+      "day": 602,
+      "gold": 4626,
+      "bag": 33,
+      "chest": 153,
+      "places": 24,
+      "deliveries": 0,
+      "payout": 186000
+    },
+    {
+      "action": "Baú → Mochila · 153 de 153 un.",
+      "day": 602,
+      "gold": 4626,
+      "bag": 186,
+      "chest": 0,
+      "places": 23,
+      "deliveries": 0,
+      "payout": 186000
+    },
+    {
+      "action": "Segunda recarga",
+      "day": 602,
+      "gold": 4626,
+      "bag": 186,
+      "chest": 0,
+      "places": 23,
+      "deliveries": 0,
+      "payout": 186000
+    }
+  ]
+}

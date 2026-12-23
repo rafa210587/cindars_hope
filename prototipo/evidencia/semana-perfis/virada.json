@@ -1,0 +1,7675 @@
+[
+ {
+  "seed": 17,
+  "profile": "misto",
+  "mode": "normal",
+  "start": "2026-12-21T03:58:49.212Z",
+  "finish": "2026-12-21T03:58:58.519Z",
+  "visits": 18,
+  "harvests": 35,
+  "contacts": 10,
+  "requests": [
+   "sq_pip_1",
+   "sq_sylveth_1",
+   "sq_renko_1"
+  ],
+  "buys": 38,
+  "peak28": 19,
+  "first19": 27,
+  "first20": 30,
+  "boss": 32,
+  "water": 32,
+  "response": "Ouça. Deixei o sino quieto pra cidade ouvir a Fonte. Você trouxe a Água de volta. Quer ficar aqui um pouco?",
+  "complete": 32,
+  "firstKO": null,
+  "rescue": null,
+  "upgrades": [],
+  "silver": null,
+  "records": null,
+  "peak": 22,
+  "level": 13,
+  "gold": 1182,
+  "ko": 0,
+  "main": 6,
+  "lastQuest": "BLOQUEIO Minério de prata",
+  "talks": [
+   [
+    22,
+    "npc_pip",
+    "Tô mudando a rota pra Brasa. Se eu correr por aqui, só pego sol em uma orelha."
+   ],
+   [
+    22,
+    "npc_dagna",
+    "Passei a mão no cabo da pá. Mais dois dias desse sol e eu frito um ovo nele."
+   ],
+   [
+    22,
+    "npc_corvus",
+    "Antes de Brasa eu viro os bancos do templo. A sombra da tarde muda de fileira."
+   ],
+   [
+    23,
+    "npc_pip",
+    "Aposto que chego lá antes do meu assobio. Quer ver?"
+   ],
+   [
+    23,
+    "npc_gruta",
+    "Último caldo grosso de Semeio. Raspa bem a tigela que vou testar uma coisa amanhã."
+   ],
+   [
+    23,
+    "npc_corvus",
+    "Hoje eu agradeceria se você me contasse uma bobagem. Ando precisando rir."
+   ],
+   [
+    24,
+    "npc_sylveth",
+    "Se ainda tem cenoura no chão, dá uma olhada nela antes da virada. Brasa é tempo de trigo."
+   ],
+   [
+    24,
+    "npc_pip",
+    "Tem um cachorro que já sabe a minha rota. Ele faz ao contrário pra me ver duas vezes."
+   ],
+   [
+    24,
+    "npc_renko",
+    "Comprei um toldo. Caro? Imagina. Vou pôr a banca dois passos mais pra frente e vender na sombra."
+   ],
+   [
+    24,
+    "npc_corvus",
+    "Gosto de ouvir a praça antes de abrir as portas do templo."
+   ],
+   [
+    25,
+    "npc_pip",
+    "Já tentou dobrar uma carta de luva? Fica parecendo um bolinho."
+   ],
+   [
+    25,
+    "npc_liora",
+    "Vou cantar mais cedo em Brasa. Quero pegar a hora em que o povo abre as janelas."
+   ],
+   [
+    25,
+    "npc_corvus",
+    "Dois pardais disputam o beiral. Já tentei mediar."
+   ],
+   [
+    26,
+    "npc_sylveth",
+    "Tenho um vaso só de mato. Quero ver quem ganha."
+   ],
+   [
+    26,
+    "npc_pip",
+    "Por baixo da camisa as cartas ficam sequinhas. Eu é que fico com as letras na barriga."
+   ],
+   [
+    26,
+    "npc_sylveth",
+    "Tenho um vaso só de mato. Quero ver quem ganha."
+   ],
+   [
+    26,
+    "npc_corvus",
+    "Que coisa pequena lhe deu alegria hoje? A minha foi uma pera madura."
+   ],
+   [
+    27,
+    "npc_pip",
+    "Descobri um atalho! Demora um pouco mais, mas tem amoras."
+   ],
+   [
+    27,
+    "npc_dagna",
+    "Barro vermelho. Vou ter que lavar a bota antes de descobrir de que cor ela era."
+   ],
+   [
+    27,
+    "npc_corvus",
+    "Às vezes ensaio um sermão inteiro e acabo dizendo só a última frase."
+   ],
+   [
+    28,
+    "npc_sylveth",
+    "Separei o melhor da colheita pra última feira. As especialidades valem mais hoje."
+   ],
+   [
+    28,
+    "npc_pip",
+    "Qual pé você põe no chão primeiro quando dispara? Agora eu esqueci o meu."
+   ],
+   [
+    28,
+    "npc_gruta",
+    "Descobri quanto é pouco alho. É o que cabe na mão de quem pede."
+   ],
+   [
+    28,
+    "npc_corvus",
+    "Quando recolho as velas, gosto de deixar a menor queimar até o fim."
+   ],
+   [
+    29,
+    "npc_sylveth",
+    "Separei os envelopes de trigo pela sua letra. O mais tortinho ficou pra minha horta."
+   ],
+   [
+    29,
+    "npc_pip",
+    "Na rota de Brasa tem uma caixa baixa. Quando entrego uma ficha, viro pra baixo. Igual você fez."
+   ],
+   [
+    29,
+    "npc_renko",
+    "Com o toldo novo dá pra ver o fundo da banca. Sim, já tirei o pote de lá."
+   ],
+   [
+    29,
+    "npc_corvus",
+    "A porta do templo fica aberta no calor. Pode entrar só pra descansar os pés."
+   ],
+   [
+    30,
+    "npc_pip",
+    "A melhor parte da entrega é ouvir alguém gritar “chegou!” lá pra dentro."
+   ],
+   [
+    30,
+    "npc_liora",
+    "Abri a boca pra cantar e ouvi seis venezianas rangendo no mesmo tom. Que entrada!"
+   ],
+   [
+    30,
+    "npc_corvus",
+    "Maelor sabe de cor as minhas orações. Descobri quando ele me corrigiu lá do fundo."
+   ],
+   [
+    31,
+    "npc_sylveth",
+    "No vaso de mato ganhou uma florzinha azul. Ia arrancar o resto, mas tem outra vindo."
+   ],
+   [
+    31,
+    "npc_pip",
+    "Tô treinando bater na porta com o cotovelo. O joelho assusta."
+   ],
+   [
+    31,
+    "npc_sylveth",
+    "No vaso de mato ganhou uma florzinha azul. Ia arrancar o resto, mas tem outra vindo."
+   ],
+   [
+    31,
+    "npc_corvus",
+    "Uma criança perguntou se Kanthor pesa os sonhos. Pedi até amanhã pra pensar."
+   ],
+   [
+    32,
+    "npc_sylveth",
+    "Prefere a cenoura bem doce ou com aquele gostinho de terra?"
+   ],
+   [
+    32,
+    "npc_pip",
+    "Se eu parar quieto, dá pra ouvir o trigo chacoalhando no bolso. Ó!"
+   ],
+   [
+    32,
+    "npc_dagna",
+    "Enrolei o cabo da pá em pano molhado. Pode rir. Minha mão tá inteira."
+   ],
+   [
+    32,
+    "npc_brumdar",
+    "Uma batida por ano? Vai cansar o braço."
+   ],
+   [
+    32,
+    "npc_corvus",
+    "Ouça. Deixei o sino quieto pra cidade ouvir a Fonte. Você trouxe a Água de volta. Quer ficar aqui um pouco?"
+   ],
+   [
+    33,
+    "npc_pip",
+    "Quando você tava lá embaixo, dava pra ver o fundo? É que eu queria saber se tinha fila."
+   ],
+   [
+    33,
+    "npc_gruta",
+    "Provei a água da Fonte pura. Agora sei que o gosto de ferro era da panela."
+   ],
+   [
+    33,
+    "npc_thalindra",
+    "Desde que a Fonte voltou, há um brilho de prata no registro. Preciso de uma amostra. Procure nas galerias de gelo, depois do andar 25."
+   ],
+   [
+    34,
+    "npc_sylveth",
+    "Deixei um pires com água da Fonte e pedrinhas pras abelhas pousarem."
+   ],
+   [
+    34,
+    "npc_pip",
+    "Cronometrei a volta da Fonte. Uma volta dá dois baldes e meio!"
+   ],
+   [
+    34,
+    "npc_renko",
+    "Fiquei vendo as moedas no fundo da Fonte. Cada uma vale um pedido inteiro."
+   ],
+   [
+    34,
+    "npc_thalindra",
+    "Anotei o alcance dos respingos da Fonte. Uma página de anotações bastou, infelizmente."
+   ],
+   [
+    35,
+    "npc_sylveth",
+    "Vou terminar a rega antes das seis. Quero ver o espelho de Alihana no lago."
+   ],
+   [
+    35,
+    "npc_pip",
+    "Tem gente que escreve “urgente” até em convite pra daqui a um mês."
+   ],
+   [
+    35,
+    "npc_liora",
+    "Cantei junto com a Fonte até ficar sem fôlego. Ela ganhou fácil."
+   ],
+   [
+    35,
+    "npc_thalindra",
+    "Os títulos estão salvos. Agora preciso descobrir onde pus a escada."
+   ],
+   [
+    36,
+    "npc_pip",
+    "Passei tão rápido por uma galinha que ela saiu correndo junto. Ganhou."
+   ],
+   [
+    36,
+    "npc_sylveth",
+    "Deixei as duas azuis darem semente. Agora tenho um vaso de mato e seis de esperança."
+   ],
+   [
+    36,
+    "npc_thalindra",
+    "Quando começo a confundir seis com oito, é hora de fechar o livro."
+   ],
+   [
+    37,
+    "npc_sylveth",
+    "Uma abelha dormiu dentro da flor que eu ia cortar. Deixei as duas em paz."
+   ],
+   [
+    37,
+    "npc_pip",
+    "Posso andar um pouco com você? Sem entrega nem nada. Só pra ir junto."
+   ],
+   [
+    37,
+    "npc_dagna",
+    "Enchi o cantil na Fonte. Ainda levanto ele contra a luz por hábito."
+   ],
+   [
+    37,
+    "npc_thalindra",
+    "A letra mais bonita do arquivo está numa reclamação sobre porcos."
+   ],
+   [
+    38,
+    "npc_sylveth",
+    "A hortelã passou por baixo da cerca. Agora o vizinho também toma chá."
+   ],
+   [
+    38,
+    "npc_pip",
+    "A Sylveth adivinha a semente pelo barulho do pacote. Vou misturar duas."
+   ],
+   [
+    38,
+    "npc_gruta",
+    "O freguês do alho voltou com as duas mãos em concha. Tá aprendendo."
+   ],
+   [
+    38,
+    "npc_thalindra",
+    "Tempo úmido. As folhas incham e de repente já não há espaço na estante."
+   ],
+   [
+    39,
+    "npc_sylveth",
+    "Depois do susto, o solo parece mais firme. Ou é impressão de quem só quer ver tudo brotar de novo e esquecer o que tremeu lá embaixo."
+   ],
+   [
+    39,
+    "npc_pip",
+    "Aposto que chego lá antes do meu assobio. Quer ver?"
+   ],
+   [
+    39,
+    "npc_renko",
+    "Depois daquilo, as caravanas ficaram nervosas. Mercadoria sobe de preço. Mas para você eu seguro o que der — amizade tem desconto."
+   ],
+   [
+    39,
+    "npc_thalindra",
+    "Você marca a página com o quê? Já encontrei até uma meia."
+   ],
+   [
+    40,
+    "npc_pip",
+    "Tem um cachorro que já sabe a minha rota. Ele faz ao contrário pra me ver duas vezes."
+   ],
+   [
+    40,
+    "npc_liora",
+    "Acordo com música na cabeça faz anos. Hoje perguntei à Savra quanto tempo eu dormi de verdade."
+   ],
+   [
+    40,
+    "npc_thalindra",
+    "Tenho uma gaveta de chaves sem etiqueta. É uma vergonha particular."
+   ],
+   [
+    41,
+    "npc_sylveth",
+    "Quando a muda se inclina, eu me abaixo pra ver de onde vem a luz."
+   ],
+   [
+    41,
+    "npc_pip",
+    "Já tentou dobrar uma carta de luva? Fica parecendo um bolinho."
+   ],
+   [
+    41,
+    "npc_sylveth",
+    "Quando a muda se inclina, eu me abaixo pra ver de onde vem a luz."
+   ],
+   [
+    41,
+    "npc_thalindra",
+    "Gosto de ler as dedicatórias antes de decidir se levo o livro pra casa."
+   ],
+   [
+    42,
+    "npc_sylveth",
+    "Vira as folhas com cuidado. Sob Senya pode ter uma abóbora rubra escondida ali."
+   ],
+   [
+    42,
+    "npc_pip",
+    "Descobri um atalho! Demora um pouco mais, mas tem amoras."
+   ],
+   [
+    42,
+    "npc_dagna",
+    "Depois daquilo, achei tijolo ANTIGO escavando fundação. Mais antigo que a cidade. Quem cavou aqui antes de nós? E por quê?"
+   ],
+   [
+    42,
+    "npc_thalindra",
+    "Festival? O arquivo continua aberto. Festa passa; registro fica. Mas confesso que anoto até as datas das festas. Tudo é fonte, um dia."
+   ]
+  ]
+ },
+ {
+  "seed": 17,
+  "profile": "explorador",
+  "mode": "normal",
+  "start": "2026-12-21T03:58:58.540Z",
+  "finish": "2026-12-21T03:59:06.175Z",
+  "visits": 42,
+  "harvests": 15,
+  "contacts": 5,
+  "requests": [],
+  "buys": 16,
+  "peak28": 19,
+  "first19": 11,
+  "first20": 29,
+  "boss": 29,
+  "water": 29,
+  "response": "Ouça. Deixei o sino quieto pra cidade ouvir a Fonte. Você trouxe a Água de volta. Quer ficar aqui um pouco?",
+  "complete": 29,
+  "firstKO": null,
+  "rescue": null,
+  "upgrades": [],
+  "silver": null,
+  "records": null,
+  "peak": 25,
+  "level": 16,
+  "gold": 650,
+  "ko": 0,
+  "main": 6,
+  "lastQuest": "BLOQUEIO Minério de prata",
+  "talks": [
+   [
+    22,
+    "npc_corvus",
+    "Antes de Brasa eu viro os bancos do templo. A sombra da tarde muda de fileira."
+   ],
+   [
+    23,
+    "npc_corvus",
+    "Quando recolho as velas, gosto de deixar a menor queimar até o fim."
+   ],
+   [
+    24,
+    "npc_corvus",
+    "Maelor sabe de cor as minhas orações. Descobri quando ele me corrigiu lá do fundo."
+   ],
+   [
+    25,
+    "npc_brumdar",
+    "Vou adiantar a forja. Em Brasa, ao meio-dia, até o ferro quer sair daqui."
+   ],
+   [
+    25,
+    "npc_corvus",
+    "Uma criança perguntou se Kanthor pesa os sonhos. Pedi até amanhã pra pensar."
+   ],
+   [
+    26,
+    "npc_sylveth",
+    "Se ainda tem cenoura no chão, dá uma olhada nela antes da virada. Brasa é tempo de trigo."
+   ],
+   [
+    26,
+    "npc_corvus",
+    "Deixo panos na entrada do templo. Já vi gente rezar na chuva por medo de sujar o chão."
+   ],
+   [
+    27,
+    "npc_corvus",
+    "O banco mais procurado do templo é o que pega sol nos pés."
+   ],
+   [
+    28,
+    "npc_sylveth",
+    "Separei o melhor da colheita pra última feira. As especialidades valem mais hoje."
+   ],
+   [
+    28,
+    "npc_corvus",
+    "Já comecei uma oração com a lista das compras. Pelo menos lembrei do sal."
+   ],
+   [
+    29,
+    "npc_sylveth",
+    "Plantei trigo bem cedinho. Agora vou sentar aqui e esperar a sombra me alcançar."
+   ],
+   [
+    29,
+    "npc_corvus",
+    "Ouça. Deixei o sino quieto pra cidade ouvir a Fonte. Você trouxe a Água de volta. Quer ficar aqui um pouco?"
+   ],
+   [
+    30,
+    "npc_thalindra",
+    "Desde que a Fonte voltou, há um brilho de prata no registro. Preciso de uma amostra. Procure nas galerias de gelo, depois do andar 25."
+   ],
+   [
+    31,
+    "npc_sylveth",
+    "Deixei um pires com água da Fonte e pedrinhas pras abelhas pousarem."
+   ],
+   [
+    31,
+    "npc_thalindra",
+    "Anotei o alcance dos respingos da Fonte. Uma página de anotações bastou, infelizmente."
+   ],
+   [
+    32,
+    "npc_sylveth",
+    "No vaso de mato ganhou uma florzinha azul. Ia arrancar o resto, mas tem outra vindo."
+   ],
+   [
+    32,
+    "npc_brumdar",
+    "Até o forno da padaria entrou no ritmo. Ouvi daqui."
+   ],
+   [
+    32,
+    "npc_thalindra",
+    "Os títulos estão salvos. Agora preciso descobrir onde pus a escada."
+   ],
+   [
+    33,
+    "npc_thalindra",
+    "Quando começo a confundir seis com oito, é hora de fechar o livro."
+   ],
+   [
+    34,
+    "npc_sylveth",
+    "Deixei as duas azuis darem semente. Agora tenho um vaso de mato e seis de esperança."
+   ],
+   [
+    34,
+    "npc_thalindra",
+    "A letra mais bonita do arquivo está numa reclamação sobre porcos."
+   ],
+   [
+    35,
+    "npc_sylveth",
+    "Vou terminar a rega antes das seis. Quero ver o espelho de Alihana no lago."
+   ],
+   [
+    35,
+    "npc_thalindra",
+    "Você marca a página com o quê? Já encontrei até uma meia."
+   ],
+   [
+    36,
+    "npc_thalindra",
+    "Tenho uma gaveta de chaves sem etiqueta. É uma vergonha particular."
+   ],
+   [
+    37,
+    "npc_sylveth",
+    "Depois do susto, o solo parece mais firme. Ou é impressão de quem só quer ver tudo brotar de novo e esquecer o que tremeu lá embaixo."
+   ],
+   [
+    37,
+    "npc_thalindra",
+    "Gosto de ler as dedicatórias antes de decidir se levo o livro pra casa."
+   ],
+   [
+    38,
+    "npc_sylveth",
+    "Se eu te der uma muda e ela morrer, pode me contar. Já perdi até hortelã."
+   ],
+   [
+    38,
+    "npc_thalindra",
+    "Tempo úmido. As folhas incham e de repente já não há espaço na estante."
+   ],
+   [
+    39,
+    "npc_sylveth",
+    "Prefere a cenoura bem doce ou com aquele gostinho de terra?"
+   ],
+   [
+    39,
+    "npc_thalindra",
+    "Posso te mostrar um rascunho qualquer dia? Ainda tem mais perguntas que respostas."
+   ],
+   [
+    40,
+    "npc_thalindra",
+    "Quem inventou a letra miúda tinha olhos excelentes e pouca consideração."
+   ],
+   [
+    41,
+    "npc_sylveth",
+    "Uma abelha dormiu dentro da flor que eu ia cortar. Deixei as duas em paz."
+   ],
+   [
+    41,
+    "npc_thalindra",
+    "Copiei uma receita com tanto cuidado que copiei até a mancha de molho."
+   ],
+   [
+    42,
+    "npc_sylveth",
+    "Vira as folhas com cuidado. Sob Senya pode ter uma abóbora rubra escondida ali."
+   ],
+   [
+    42,
+    "npc_thalindra",
+    "Festival? O arquivo continua aberto. Festa passa; registro fica. Mas confesso que anoto até as datas das festas. Tudo é fonte, um dia."
+   ]
+  ]
+ },
+ {
+  "seed": 17,
+  "profile": "altruista",
+  "mode": "normal",
+  "start": "2026-12-21T03:59:06.179Z",
+  "finish": "2026-12-21T03:59:07.624Z",
+  "visits": 1,
+  "harvests": 35,
+  "contacts": 9,
+  "requests": [
+   "sq_pip_1",
+   "sq_sylveth_1",
+   "sq_dagna_1",
+   "sq_renko_1",
+   "sq_liora_1"
+  ],
+  "buys": 38,
+  "peak28": 1,
+  "first19": null,
+  "first20": null,
+  "boss": null,
+  "water": null,
+  "complete": null,
+  "firstKO": null,
+  "rescue": null,
+  "upgrades": [],
+  "silver": null,
+  "records": null,
+  "peak": 1,
+  "level": 3,
+  "gold": 1023,
+  "ko": 0,
+  "main": 3,
+  "lastQuest": "BLOQUEIO Alcance o andar 5 · 1/5",
+  "talks": [
+   [
+    22,
+    "npc_pip",
+    "Tô mudando a rota pra Brasa. Se eu correr por aqui, só pego sol em uma orelha."
+   ],
+   [
+    22,
+    "npc_sylveth",
+    "Se ainda tem cenoura no chão, dá uma olhada nela antes da virada. Brasa é tempo de trigo."
+   ],
+   [
+    22,
+    "npc_dagna",
+    "Passei a mão no cabo da pá. Mais dois dias desse sol e eu frito um ovo nele."
+   ],
+   [
+    22,
+    "npc_gruta",
+    "Último caldo grosso de Semeio. Raspa bem a tigela que vou testar uma coisa amanhã."
+   ],
+   [
+    22,
+    "npc_renko",
+    "Comprei um toldo. Caro? Imagina. Vou pôr a banca dois passos mais pra frente e vender na sombra."
+   ],
+   [
+    22,
+    "npc_liora",
+    "Vou cantar mais cedo em Brasa. Quero pegar a hora em que o povo abre as janelas."
+   ],
+   [
+    23,
+    "npc_pip",
+    "Aposto que chego lá antes do meu assobio. Quer ver?"
+   ],
+   [
+    23,
+    "npc_sylveth",
+    "Guardo os cabos das enxadas quebradas. Dão ótimas estacas."
+   ],
+   [
+    23,
+    "npc_dagna",
+    "Olha a risca branca nessa pedra. Dá a volta inteira."
+   ],
+   [
+    23,
+    "npc_gruta",
+    "Tem dia que eu queria chegar e ver a mesa posta pra mim. Até prato lascado servia."
+   ],
+   [
+    23,
+    "npc_renko",
+    "Um freguês pediu desconto por levar a caixa toda. Só tinha uma maçã."
+   ],
+   [
+    23,
+    "npc_liora",
+    "Hoje é minha vez de desafinar nos parabéns. Você começa?"
+   ],
+   [
+    24,
+    "npc_sylveth",
+    "O Pip me trouxe uma semente presa na meia. Veio perguntar se precisava voltar a pé pra plantar."
+   ],
+   [
+    24,
+    "npc_pip",
+    "Tem um cachorro que já sabe a minha rota. Ele faz ao contrário pra me ver duas vezes."
+   ],
+   [
+    24,
+    "npc_sylveth",
+    "O Pip me trouxe uma semente presa na meia. Veio perguntar se precisava voltar a pé pra plantar."
+   ],
+   [
+    24,
+    "npc_dagna",
+    "Depois de um turno comprido, até colher de sopa pesa."
+   ],
+   [
+    24,
+    "npc_gruta",
+    "A mesa do canto manca de novo. Alguém leu o calço."
+   ],
+   [
+    24,
+    "npc_renko",
+    "Gosto de moeda velha. Já passou por muita mão pra ter tanta vergonha de sair da sua."
+   ],
+   [
+    24,
+    "npc_liora",
+    "Ouvi uma roda de carroça desafinar na curva. Deu uma valsa linda."
+   ],
+   [
+    25,
+    "npc_pip",
+    "Já tentou dobrar uma carta de luva? Fica parecendo um bolinho."
+   ],
+   [
+    25,
+    "npc_sylveth",
+    "Cheire os dedos depois de colher tomate. Até de olhos fechados dá pra ver o verão."
+   ],
+   [
+    25,
+    "npc_dagna",
+    "Ganhei um pente fino. Ótimo pra tirar areia das juntas da lanterna."
+   ],
+   [
+    25,
+    "npc_gruta",
+    "Me conta uma coisa. Você também abre a tampa toda vez que passa pela panela?"
+   ],
+   [
+    25,
+    "npc_renko",
+    "Sabe o que mais me custa na loja? O barbante. Faço laço demais."
+   ],
+   [
+    25,
+    "npc_liora",
+    "Tem gente que canta de olho fechado e acerta cada mesa com o quadril. Eu."
+   ],
+   [
+    26,
+    "npc_sylveth",
+    "Que chuva boa. Dá tempo de a terra beber entre uma gota e outra."
+   ],
+   [
+    26,
+    "npc_pip",
+    "Por baixo da camisa as cartas ficam sequinhas. Eu é que fico com as letras na barriga."
+   ],
+   [
+    26,
+    "npc_sylveth",
+    "Que chuva boa. Dá tempo de a terra beber entre uma gota e outra."
+   ],
+   [
+    26,
+    "npc_dagna",
+    "Barro vermelho. Vou ter que lavar a bota antes de descobrir de que cor ela era."
+   ],
+   [
+    26,
+    "npc_gruta",
+    "Dia de chuva todo mundo quer o lugar perto do fogo. Eu queria cinco minutos longe dele."
+   ],
+   [
+    26,
+    "npc_renko",
+    "Devia vender capa na porta e toalha no fundo da loja."
+   ],
+   [
+    26,
+    "npc_liora",
+    "Cada telhado toca uma parte. O de lata quer fazer o solo."
+   ],
+   [
+    27,
+    "npc_pip",
+    "Descobri um atalho! Demora um pouco mais, mas tem amoras."
+   ],
+   [
+    27,
+    "npc_sylveth",
+    "Tenho um vaso só de mato. Quero ver quem ganha."
+   ],
+   [
+    27,
+    "npc_dagna",
+    "Qual é a primeira coisa que você tira quando chega em casa? Eu solto o cinto na rua mesmo."
+   ],
+   [
+    27,
+    "npc_gruta",
+    "Fui ensinar uma receita e me pediram medida. Tive que emprestar minha caneca."
+   ],
+   [
+    27,
+    "npc_renko",
+    "Tenho uma prateleira só pra coisas que alguém jurou que ia voltar pra buscar."
+   ],
+   [
+    27,
+    "npc_liora",
+    "Gosto quando alguém puxa o refrão cedo demais. Dá pra ouvir a vontade."
+   ],
+   [
+    28,
+    "npc_sylveth",
+    "Separei o melhor da colheita pra última feira. As especialidades valem mais hoje."
+   ],
+   [
+    28,
+    "npc_pip",
+    "Qual pé você põe no chão primeiro quando dispara? Agora eu esqueci o meu."
+   ],
+   [
+    28,
+    "npc_sylveth",
+    "Separei o melhor da colheita pra última feira. As especialidades valem mais hoje."
+   ],
+   [
+    28,
+    "npc_dagna",
+    "Levo duas meias a mais pra mina. Uma pra cada pé, antes que pergunte."
+   ],
+   [
+    28,
+    "npc_gruta",
+    "Já vi briga acabar porque chegou a sobremesa. Faço duas por garantia."
+   ],
+   [
+    28,
+    "npc_renko",
+    "Última feira! Hoje pago mais pelas especialidades daqui. Aproveita antes que eu faça as contas."
+   ],
+   [
+    28,
+    "npc_liora",
+    "Fiz uma cantiga pra espantar mosquitos. Eles sabem a segunda voz."
+   ],
+   [
+    29,
+    "npc_sylveth",
+    "Separei os envelopes de trigo pela sua letra. O mais tortinho ficou pra minha horta."
+   ],
+   [
+    29,
+    "npc_pip",
+    "Na rota de Brasa tem uma caixa baixa. Quando entrego uma ficha, viro pra baixo. Igual você fez."
+   ],
+   [
+    29,
+    "npc_sylveth",
+    "Separei os envelopes de trigo pela sua letra. O mais tortinho ficou pra minha horta."
+   ],
+   [
+    29,
+    "npc_dagna",
+    "Enrolei o cabo da pá em pano molhado. Pode rir. Minha mão tá inteira."
+   ],
+   [
+    29,
+    "npc_gruta",
+    "A Liora acordou a rua cantando. Servi sopa fria no desjejum e ainda pediram bis."
+   ],
+   [
+    29,
+    "npc_renko",
+    "Com o toldo novo dá pra ver o fundo da banca. Sim, já tirei o pote de lá."
+   ],
+   [
+    29,
+    "npc_liora",
+    "Cantei nosso verso na primeira manhã de Brasa. Alguém na janela inventou outro pior. Perdemos!"
+   ],
+   [
+    30,
+    "npc_pip",
+    "A melhor parte da entrega é ouvir alguém gritar “chegou!” lá pra dentro."
+   ],
+   [
+    30,
+    "npc_sylveth",
+    "Prefere a cenoura bem doce ou com aquele gostinho de terra?"
+   ],
+   [
+    30,
+    "npc_dagna",
+    "Marquei minha caneca com um prego. Agora todo mundo quer uma igual."
+   ],
+   [
+    30,
+    "npc_gruta",
+    "O primeiro bolinho sai torto. Esse é meu."
+   ],
+   [
+    30,
+    "npc_renko",
+    "Já reparou que o preço parece menor escrito a lápis?"
+   ],
+   [
+    30,
+    "npc_liora",
+    "Você bate o ritmo com a ponta do pé ou com o calcanhar?"
+   ],
+   [
+    31,
+    "npc_sylveth",
+    "Uma abelha dormiu dentro da flor que eu ia cortar. Deixei as duas em paz."
+   ],
+   [
+    31,
+    "npc_pip",
+    "Tô treinando bater na porta com o cotovelo. O joelho assusta."
+   ],
+   [
+    31,
+    "npc_sylveth",
+    "Uma abelha dormiu dentro da flor que eu ia cortar. Deixei as duas em paz."
+   ],
+   [
+    31,
+    "npc_dagna",
+    "O cobre mais bonito que achei cabe debaixo da unha."
+   ],
+   [
+    31,
+    "npc_gruta",
+    "Gosto de mesa cheia. Só não gosto de cotovelo dentro da travessa."
+   ],
+   [
+    31,
+    "npc_renko",
+    "O melhor negócio que fiz foi comprar um banco alto. Meus joelhos agradecem."
+   ],
+   [
+    31,
+    "npc_liora",
+    "Uma vez pediram bis do intervalo. Até hoje eu rio."
+   ],
+   [
+    32,
+    "npc_sylveth",
+    "Se eu te der uma muda e ela morrer, pode me contar. Já perdi até hortelã."
+   ],
+   [
+    32,
+    "npc_pip",
+    "Se eu parar quieto, dá pra ouvir o trigo chacoalhando no bolso. Ó!"
+   ],
+   [
+    32,
+    "npc_sylveth",
+    "Se eu te der uma muda e ela morrer, pode me contar. Já perdi até hortelã."
+   ],
+   [
+    32,
+    "npc_dagna",
+    "Gosto de pegar o primeiro turno. Ainda tem estrela quando eu saio de casa."
+   ],
+   [
+    32,
+    "npc_gruta",
+    "Uma pitada de sal no doce e todo mundo pergunta que fruta é."
+   ],
+   [
+    32,
+    "npc_renko",
+    "Quanto vale uma tarde de folga? Ainda tô juntando."
+   ],
+   [
+    32,
+    "npc_liora",
+    "Tem palavra que só cabe na música se eu engolir metade."
+   ],
+   [
+    33,
+    "npc_pip",
+    "Tem gente que escreve “urgente” até em convite pra daqui a um mês."
+   ],
+   [
+    33,
+    "npc_sylveth",
+    "A hortelã passou por baixo da cerca. Agora o vizinho também toma chá."
+   ],
+   [
+    33,
+    "npc_dagna",
+    "Dá pra saber quem usou a minha pá pela altura da lama no cabo."
+   ],
+   [
+    33,
+    "npc_gruta",
+    "Se a Liora esticar mais uma nota, dá tempo de virar a fornada antes do aplauso."
+   ],
+   [
+    33,
+    "npc_renko",
+    "Meu lápis sumiu de novo. Olha atrás da minha orelha pra mim?"
+   ],
+   [
+    33,
+    "npc_liora",
+    "Quando esqueço a rima, aponto pra plateia. Sempre sai alguma coisa."
+   ],
+   [
+    34,
+    "npc_sylveth",
+    "Quando a muda se inclina, eu me abaixo pra ver de onde vem a luz."
+   ],
+   [
+    34,
+    "npc_pip",
+    "Passei tão rápido por uma galinha que ela saiu correndo junto. Ganhou."
+   ],
+   [
+    34,
+    "npc_sylveth",
+    "Quando a muda se inclina, eu me abaixo pra ver de onde vem a luz."
+   ],
+   [
+    34,
+    "npc_dagna",
+    "Se eu cochilar no meio da conversa, continua. Gosto da sua voz."
+   ],
+   [
+    34,
+    "npc_gruta",
+    "Se for elogiar a sopa, raspa o fundo. Da cozinha eu ouço."
+   ],
+   [
+    34,
+    "npc_renko",
+    "Aceito conselho de graça. Se for bom, a gente discute o preço do próximo."
+   ],
+   [
+    34,
+    "npc_liora",
+    "Já tentou cantar sorrindo? O som fica mais claro. Até em canção triste."
+   ],
+   [
+    35,
+    "npc_sylveth",
+    "Vou terminar a rega antes das seis. Quero ver o espelho de Alihana no lago."
+   ],
+   [
+    35,
+    "npc_pip",
+    "Posso andar um pouco com você? Sem entrega nem nada. Só pra ir junto."
+   ],
+   [
+    35,
+    "npc_sylveth",
+    "Vou terminar a rega antes das seis. Quero ver o espelho de Alihana no lago."
+   ],
+   [
+    35,
+    "npc_dagna",
+    "Odeio bolso raso. A gente abaixa e lá se vai a coleção."
+   ],
+   [
+    35,
+    "npc_gruta",
+    "Tem quem peça pouco alho. Nunca entendi quanto é isso."
+   ],
+   [
+    35,
+    "npc_renko",
+    "Espelho de Alihana, no lago depois das seis. Entrada franca. Já me perguntaram três vezes."
+   ],
+   [
+    35,
+    "npc_liora",
+    "Com você eu posso parar no meio da música e contar por que escolhi uma palavra."
+   ],
+   [
+    36,
+    "npc_pip",
+    "A Sylveth adivinha a semente pelo barulho do pacote. Vou misturar duas."
+   ],
+   [
+    36,
+    "npc_sylveth",
+    "Toda vez que compro uma cesta bonita acabo plantando alguma coisa nela."
+   ],
+   [
+    36,
+    "npc_dagna",
+    "Olha a risca branca nessa pedra. Dá a volta inteira."
+   ],
+   [
+    36,
+    "npc_gruta",
+    "Pão amanhecido com manteiga na chapa. Quem foi que disse que ontem não presta?"
+   ],
+   [
+    36,
+    "npc_renko",
+    "Quando você passa só pra conversar, até esqueço de oferecer alguma coisa. Quase."
+   ],
+   [
+    36,
+    "npc_liora",
+    "A Gruta diz que não canta. Escuta quando ela amassa o pão."
+   ],
+   [
+    37,
+    "npc_sylveth",
+    "Quem deu nome à erva-cidreira devia ter provado o talo também."
+   ],
+   [
+    37,
+    "npc_pip",
+    "Aposto que chego lá antes do meu assobio. Quer ver?"
+   ],
+   [
+    37,
+    "npc_sylveth",
+    "Quem deu nome à erva-cidreira devia ter provado o talo também."
+   ],
+   [
+    37,
+    "npc_dagna",
+    "Depois de um turno comprido, até colher de sopa pesa."
+   ],
+   [
+    37,
+    "npc_gruta",
+    "Tem dia que eu queria chegar e ver a mesa posta pra mim. Até prato lascado servia."
+   ],
+   [
+    37,
+    "npc_renko",
+    "Hoje aceito elogios em vez de troco. Capriche."
+   ],
+   [
+    37,
+    "npc_liora",
+    "Que palavra você gosta de dizer só pelo som? A minha é “redemoinho”."
+   ],
+   [
+    38,
+    "npc_sylveth",
+    "Ainda me custa arrancar os brotos que nascem juntos demais."
+   ],
+   [
+    38,
+    "npc_pip",
+    "Tem um cachorro que já sabe a minha rota. Ele faz ao contrário pra me ver duas vezes."
+   ],
+   [
+    38,
+    "npc_sylveth",
+    "Ainda me custa arrancar os brotos que nascem juntos demais."
+   ],
+   [
+    38,
+    "npc_dagna",
+    "Ganhei um pente fino. Ótimo pra tirar areia das juntas da lanterna."
+   ],
+   [
+    38,
+    "npc_gruta",
+    "A mesa do canto manca de novo. Alguém leu o calço."
+   ],
+   [
+    38,
+    "npc_renko",
+    "Qual dos três sorrisos eu uso pra pedir um favor? É pra um amigo."
+   ],
+   [
+    38,
+    "npc_liora",
+    "Ouvi uma roda de carroça desafinar na curva. Deu uma valsa linda."
+   ],
+   [
+    39,
+    "npc_sylveth",
+    "Guardo os cabos das enxadas quebradas. Dão ótimas estacas."
+   ],
+   [
+    39,
+    "npc_pip",
+    "Já tentou dobrar uma carta de luva? Fica parecendo um bolinho."
+   ],
+   [
+    39,
+    "npc_sylveth",
+    "Guardo os cabos das enxadas quebradas. Dão ótimas estacas."
+   ],
+   [
+    39,
+    "npc_dagna",
+    "Qual é a primeira coisa que você tira quando chega em casa? Eu solto o cinto na rua mesmo."
+   ],
+   [
+    39,
+    "npc_gruta",
+    "Me conta uma coisa. Você também abre a tampa toda vez que passa pela panela?"
+   ],
+   [
+    39,
+    "npc_renko",
+    "Um freguês pediu desconto por levar a caixa toda. Só tinha uma maçã."
+   ],
+   [
+    39,
+    "npc_liora",
+    "Tem gente que canta de olho fechado e acerta cada mesa com o quadril. Eu."
+   ],
+   [
+    40,
+    "npc_pip",
+    "Descobri um atalho! Demora um pouco mais, mas tem amoras."
+   ],
+   [
+    40,
+    "npc_sylveth",
+    "O Pip me trouxe uma semente presa na meia. Veio perguntar se precisava voltar a pé pra plantar."
+   ],
+   [
+    40,
+    "npc_dagna",
+    "Levo duas meias a mais pra mina. Uma pra cada pé, antes que pergunte."
+   ],
+   [
+    40,
+    "npc_gruta",
+    "Fui ensinar uma receita e me pediram medida. Tive que emprestar minha caneca."
+   ],
+   [
+    40,
+    "npc_renko",
+    "Gosto de moeda velha. Já passou por muita mão pra ter tanta vergonha de sair da sua."
+   ],
+   [
+    40,
+    "npc_liora",
+    "Gosto quando alguém puxa o refrão cedo demais. Dá pra ouvir a vontade."
+   ],
+   [
+    41,
+    "npc_sylveth",
+    "Cheire os dedos depois de colher tomate. Até de olhos fechados dá pra ver o verão."
+   ],
+   [
+    41,
+    "npc_pip",
+    "Qual pé você põe no chão primeiro quando dispara? Agora eu esqueci o meu."
+   ],
+   [
+    41,
+    "npc_sylveth",
+    "Cheire os dedos depois de colher tomate. Até de olhos fechados dá pra ver o verão."
+   ],
+   [
+    41,
+    "npc_dagna",
+    "Marquei minha caneca com um prego. Agora todo mundo quer uma igual."
+   ],
+   [
+    41,
+    "npc_gruta",
+    "Já vi briga acabar porque chegou a sobremesa. Faço duas por garantia."
+   ],
+   [
+    41,
+    "npc_renko",
+    "Sabe o que mais me custa na loja? O barbante. Faço laço demais."
+   ],
+   [
+    41,
+    "npc_liora",
+    "Fiz uma cantiga pra espantar mosquitos. Eles sabem a segunda voz."
+   ],
+   [
+    42,
+    "npc_sylveth",
+    "Vira as folhas com cuidado. Sob Senya pode ter uma abóbora rubra escondida ali."
+   ],
+   [
+    42,
+    "npc_pip",
+    "A melhor parte da entrega é ouvir alguém gritar “chegou!” lá pra dentro."
+   ],
+   [
+    42,
+    "npc_sylveth",
+    "Vira as folhas com cuidado. Sob Senya pode ter uma abóbora rubra escondida ali."
+   ],
+   [
+    42,
+    "npc_dagna",
+    "O cobre mais bonito que achei cabe debaixo da unha."
+   ],
+   [
+    42,
+    "npc_gruta",
+    "O primeiro bolinho sai torto. Esse é meu."
+   ],
+   [
+    42,
+    "npc_renko",
+    "Antes de vender a colheita, confere a cor. Senya já me rendeu uma abóbora rubra."
+   ],
+   [
+    42,
+    "npc_liora",
+    "Você bate o ritmo com a ponta do pé ou com o calcanhar?"
+   ]
+  ]
+ },
+ {
+  "seed": 17,
+  "profile": "oportunista",
+  "mode": "normal",
+  "start": "2026-12-21T03:59:07.628Z",
+  "finish": "2026-12-21T03:59:08.622Z",
+  "visits": 1,
+  "harvests": 77,
+  "contacts": 5,
+  "requests": [
+   "sq_pip_1"
+  ],
+  "buys": 86,
+  "peak28": 1,
+  "first19": null,
+  "first20": null,
+  "boss": null,
+  "water": null,
+  "complete": null,
+  "firstKO": null,
+  "rescue": null,
+  "upgrades": [],
+  "silver": null,
+  "records": null,
+  "peak": 1,
+  "level": 2,
+  "gold": 2119,
+  "ko": 0,
+  "main": 3,
+  "lastQuest": "BLOQUEIO Alcance o andar 5 · 1/5",
+  "talks": [
+   [
+    22,
+    "npc_pip",
+    "Tô mudando a rota pra Brasa. Se eu correr por aqui, só pego sol em uma orelha."
+   ],
+   [
+    23,
+    "npc_sylveth",
+    "Se ainda tem cenoura no chão, dá uma olhada nela antes da virada. Brasa é tempo de trigo."
+   ],
+   [
+    23,
+    "npc_pip",
+    "Qual pé você põe no chão primeiro quando dispara? Agora eu esqueci o meu."
+   ],
+   [
+    24,
+    "npc_sylveth",
+    "A hortelã passou por baixo da cerca. Agora o vizinho também toma chá."
+   ],
+   [
+    24,
+    "npc_pip",
+    "A melhor parte da entrega é ouvir alguém gritar “chegou!” lá pra dentro."
+   ],
+   [
+    25,
+    "npc_pip",
+    "Tô treinando bater na porta com o cotovelo. O joelho assusta."
+   ],
+   [
+    26,
+    "npc_sylveth",
+    "Quando a muda se inclina, eu me abaixo pra ver de onde vem a luz."
+   ],
+   [
+    26,
+    "npc_pip",
+    "Por baixo da camisa as cartas ficam sequinhas. Eu é que fico com as letras na barriga."
+   ],
+   [
+    27,
+    "npc_pip",
+    "Se eu parar quieto, dá pra ouvir o trigo chacoalhando no bolso. Ó!"
+   ],
+   [
+    28,
+    "npc_sylveth",
+    "Separei o melhor da colheita pra última feira. As especialidades valem mais hoje."
+   ],
+   [
+    28,
+    "npc_pip",
+    "Tem gente que escreve “urgente” até em convite pra daqui a um mês."
+   ],
+   [
+    29,
+    "npc_sylveth",
+    "Plantei girassóis na rota nova do Pip. Até crescerem, dei um chapéu pra ele."
+   ],
+   [
+    29,
+    "npc_pip",
+    "Com esse vento de Brasa eu prendo a ficha por dentro. Se cair, deixa que eu leio o endereço."
+   ],
+   [
+    30,
+    "npc_sylveth",
+    "Toda vez que compro uma cesta bonita acabo plantando alguma coisa nela."
+   ],
+   [
+    30,
+    "npc_pip",
+    "Passei tão rápido por uma galinha que ela saiu correndo junto. Ganhou."
+   ],
+   [
+    31,
+    "npc_sylveth",
+    "Quem deu nome à erva-cidreira devia ter provado o talo também."
+   ],
+   [
+    31,
+    "npc_pip",
+    "A Sylveth adivinha a semente pelo barulho do pacote. Vou misturar duas."
+   ],
+   [
+    32,
+    "npc_sylveth",
+    "Ainda me custa arrancar os brotos que nascem juntos demais."
+   ],
+   [
+    32,
+    "npc_pip",
+    "Aposto que chego lá antes do meu assobio. Quer ver?"
+   ],
+   [
+    33,
+    "npc_sylveth",
+    "Guardo os cabos das enxadas quebradas. Dão ótimas estacas."
+   ],
+   [
+    33,
+    "npc_pip",
+    "Tem um cachorro que já sabe a minha rota. Ele faz ao contrário pra me ver duas vezes."
+   ],
+   [
+    34,
+    "npc_sylveth",
+    "O Pip me trouxe uma semente presa na meia. Veio perguntar se precisava voltar a pé pra plantar."
+   ],
+   [
+    34,
+    "npc_pip",
+    "Já tentou dobrar uma carta de luva? Fica parecendo um bolinho."
+   ],
+   [
+    35,
+    "npc_sylveth",
+    "Vou terminar a rega antes das seis. Quero ver o espelho de Alihana no lago."
+   ],
+   [
+    35,
+    "npc_pip",
+    "Descobri um atalho! Demora um pouco mais, mas tem amoras."
+   ],
+   [
+    36,
+    "npc_sylveth",
+    "Cheire os dedos depois de colher tomate. Até de olhos fechados dá pra ver o verão."
+   ],
+   [
+    36,
+    "npc_pip",
+    "Qual pé você põe no chão primeiro quando dispara? Agora eu esqueci o meu."
+   ],
+   [
+    37,
+    "npc_sylveth",
+    "Tenho um vaso só de mato. Quero ver quem ganha."
+   ],
+   [
+    37,
+    "npc_pip",
+    "A melhor parte da entrega é ouvir alguém gritar “chegou!” lá pra dentro."
+   ],
+   [
+    38,
+    "npc_sylveth",
+    "Que chuva boa. Dá tempo de a terra beber entre uma gota e outra."
+   ],
+   [
+    38,
+    "npc_pip",
+    "Tô treinando bater na porta com o cotovelo. O joelho assusta."
+   ],
+   [
+    39,
+    "npc_sylveth",
+    "Prefere a cenoura bem doce ou com aquele gostinho de terra?"
+   ],
+   [
+    39,
+    "npc_pip",
+    "Se eu parar quieto, dá pra ouvir o trigo chacoalhando no bolso. Ó!"
+   ],
+   [
+    40,
+    "npc_pip",
+    "Tem gente que escreve “urgente” até em convite pra daqui a um mês."
+   ],
+   [
+    41,
+    "npc_sylveth",
+    "Uma abelha dormiu dentro da flor que eu ia cortar. Deixei as duas em paz."
+   ],
+   [
+    41,
+    "npc_pip",
+    "Passei tão rápido por uma galinha que ela saiu correndo junto. Ganhou."
+   ],
+   [
+    42,
+    "npc_sylveth",
+    "Vira as folhas com cuidado. Sob Senya pode ter uma abóbora rubra escondida ali."
+   ],
+   [
+    42,
+    "npc_pip",
+    "A Sylveth adivinha a semente pelo barulho do pacote. Vou misturar duas."
+   ]
+  ]
+ },
+ {
+  "seed": 108,
+  "profile": "misto",
+  "mode": "normal",
+  "start": "2026-12-21T03:59:08.626Z",
+  "finish": "2026-12-21T03:59:18.190Z",
+  "visits": 18,
+  "harvests": 35,
+  "contacts": 10,
+  "requests": [
+   "sq_pip_1",
+   "sq_sylveth_1",
+   "sq_renko_1"
+  ],
+  "buys": 37,
+  "peak28": 19,
+  "first19": 25,
+  "first20": 30,
+  "boss": 30,
+  "water": 30,
+  "response": "Ouça. Deixei o sino quieto pra cidade ouvir a Fonte. Você trouxe a Água de volta. Quer ficar aqui um pouco?",
+  "complete": 30,
+  "firstKO": null,
+  "rescue": null,
+  "upgrades": [],
+  "silver": null,
+  "records": null,
+  "peak": 25,
+  "level": 15,
+  "gold": 1193,
+  "ko": 0,
+  "main": 6,
+  "lastQuest": "BLOQUEIO Minério de prata",
+  "talks": [
+   [
+    22,
+    "npc_pip",
+    "Tô mudando a rota pra Brasa. Se eu correr por aqui, só pego sol em uma orelha."
+   ],
+   [
+    22,
+    "npc_dagna",
+    "Passei a mão no cabo da pá. Mais dois dias desse sol e eu frito um ovo nele."
+   ],
+   [
+    22,
+    "npc_corvus",
+    "Antes de Brasa eu viro os bancos do templo. A sombra da tarde muda de fileira."
+   ],
+   [
+    23,
+    "npc_pip",
+    "Aposto que chego lá antes do meu assobio. Quer ver?"
+   ],
+   [
+    23,
+    "npc_gruta",
+    "Último caldo grosso de Semeio. Raspa bem a tigela que vou testar uma coisa amanhã."
+   ],
+   [
+    23,
+    "npc_corvus",
+    "Hoje eu agradeceria se você me contasse uma bobagem. Ando precisando rir."
+   ],
+   [
+    24,
+    "npc_sylveth",
+    "Se ainda tem cenoura no chão, dá uma olhada nela antes da virada. Brasa é tempo de trigo."
+   ],
+   [
+    24,
+    "npc_pip",
+    "Tem um cachorro que já sabe a minha rota. Ele faz ao contrário pra me ver duas vezes."
+   ],
+   [
+    24,
+    "npc_renko",
+    "Comprei um toldo. Caro? Imagina. Vou pôr a banca dois passos mais pra frente e vender na sombra."
+   ],
+   [
+    24,
+    "npc_corvus",
+    "Gosto de ouvir a praça antes de abrir as portas do templo."
+   ],
+   [
+    25,
+    "npc_pip",
+    "Já tentou dobrar uma carta de luva? Fica parecendo um bolinho."
+   ],
+   [
+    25,
+    "npc_liora",
+    "Vou cantar mais cedo em Brasa. Quero pegar a hora em que o povo abre as janelas."
+   ],
+   [
+    25,
+    "npc_brumdar",
+    "Vou adiantar a forja. Em Brasa, ao meio-dia, até o ferro quer sair daqui."
+   ],
+   [
+    25,
+    "npc_corvus",
+    "Dois pardais disputam o beiral. Já tentei mediar."
+   ],
+   [
+    26,
+    "npc_sylveth",
+    "Tenho um vaso só de mato. Quero ver quem ganha."
+   ],
+   [
+    26,
+    "npc_pip",
+    "Por baixo da camisa as cartas ficam sequinhas. Eu é que fico com as letras na barriga."
+   ],
+   [
+    26,
+    "npc_sylveth",
+    "Tenho um vaso só de mato. Quero ver quem ganha."
+   ],
+   [
+    26,
+    "npc_corvus",
+    "Que coisa pequena lhe deu alegria hoje? A minha foi uma pera madura."
+   ],
+   [
+    27,
+    "npc_pip",
+    "Descobri um atalho! Demora um pouco mais, mas tem amoras."
+   ],
+   [
+    27,
+    "npc_dagna",
+    "A passagem pro vinte ainda tá fechada. Volta em Brasa. Dá tempo de revisar a picareta e guardar três minérios de ferro."
+   ],
+   [
+    27,
+    "npc_corvus",
+    "Às vezes ensaio um sermão inteiro e acabo dizendo só a última frase."
+   ],
+   [
+    28,
+    "npc_pip",
+    "Qual pé você põe no chão primeiro quando dispara? Agora eu esqueci o meu."
+   ],
+   [
+    28,
+    "npc_gruta",
+    "Descobri quanto é pouco alho. É o que cabe na mão de quem pede."
+   ],
+   [
+    28,
+    "npc_corvus",
+    "Quando recolho as velas, gosto de deixar a menor queimar até o fim."
+   ],
+   [
+    29,
+    "npc_sylveth",
+    "Separei os envelopes de trigo pela sua letra. O mais tortinho ficou pra minha horta."
+   ],
+   [
+    29,
+    "npc_pip",
+    "Na rota de Brasa tem uma caixa baixa. Quando entrego uma ficha, viro pra baixo. Igual você fez."
+   ],
+   [
+    29,
+    "npc_renko",
+    "Com o toldo novo dá pra ver o fundo da banca. Sim, já tirei o pote de lá."
+   ],
+   [
+    29,
+    "npc_corvus",
+    "A porta do templo fica aberta no calor. Pode entrar só pra descansar os pés."
+   ],
+   [
+    30,
+    "npc_pip",
+    "A melhor parte da entrega é ouvir alguém gritar “chegou!” lá pra dentro."
+   ],
+   [
+    30,
+    "npc_liora",
+    "Abri a boca pra cantar e ouvi seis venezianas rangendo no mesmo tom. Que entrada!"
+   ],
+   [
+    30,
+    "npc_corvus",
+    "Ouça. Deixei o sino quieto pra cidade ouvir a Fonte. Você trouxe a Água de volta. Quer ficar aqui um pouco?"
+   ],
+   [
+    31,
+    "npc_pip",
+    "Quando você tava lá embaixo, dava pra ver o fundo? É que eu queria saber se tinha fila."
+   ],
+   [
+    31,
+    "npc_sylveth",
+    "Deixei um pires com água da Fonte e pedrinhas pras abelhas pousarem."
+   ],
+   [
+    31,
+    "npc_thalindra",
+    "Desde que a Fonte voltou, há um brilho de prata no registro. Preciso de uma amostra. Procure nas galerias de gelo, depois do andar 25."
+   ],
+   [
+    32,
+    "npc_sylveth",
+    "No vaso de mato ganhou uma florzinha azul. Ia arrancar o resto, mas tem outra vindo."
+   ],
+   [
+    32,
+    "npc_pip",
+    "Cronometrei a volta da Fonte. Uma volta dá dois baldes e meio!"
+   ],
+   [
+    32,
+    "npc_dagna",
+    "Enchi o cantil na Fonte. Ainda levanto ele contra a luz por hábito."
+   ],
+   [
+    32,
+    "npc_thalindra",
+    "Anotei o alcance dos respingos da Fonte. Uma página de anotações bastou, infelizmente."
+   ],
+   [
+    33,
+    "npc_pip",
+    "Tô treinando bater na porta com o cotovelo. O joelho assusta."
+   ],
+   [
+    33,
+    "npc_gruta",
+    "Provei a água da Fonte pura. Agora sei que o gosto de ferro era da panela."
+   ],
+   [
+    33,
+    "npc_thalindra",
+    "Os títulos estão salvos. Agora preciso descobrir onde pus a escada."
+   ],
+   [
+    34,
+    "npc_pip",
+    "Se eu parar quieto, dá pra ouvir o trigo chacoalhando no bolso. Ó!"
+   ],
+   [
+    34,
+    "npc_renko",
+    "Fiquei vendo as moedas no fundo da Fonte. Cada uma vale um pedido inteiro."
+   ],
+   [
+    34,
+    "npc_thalindra",
+    "Quando começo a confundir seis com oito, é hora de fechar o livro."
+   ],
+   [
+    35,
+    "npc_sylveth",
+    "Vou terminar a rega antes das seis. Quero ver o espelho de Alihana no lago."
+   ],
+   [
+    35,
+    "npc_pip",
+    "Tem gente que escreve “urgente” até em convite pra daqui a um mês."
+   ],
+   [
+    35,
+    "npc_liora",
+    "Cantei junto com a Fonte até ficar sem fôlego. Ela ganhou fácil."
+   ],
+   [
+    35,
+    "npc_thalindra",
+    "A letra mais bonita do arquivo está numa reclamação sobre porcos."
+   ],
+   [
+    36,
+    "npc_pip",
+    "Passei tão rápido por uma galinha que ela saiu correndo junto. Ganhou."
+   ],
+   [
+    36,
+    "npc_sylveth",
+    "Deixei as duas azuis darem semente. Agora tenho um vaso de mato e seis de esperança."
+   ],
+   [
+    36,
+    "npc_thalindra",
+    "Você marca a página com o quê? Já encontrei até uma meia."
+   ],
+   [
+    37,
+    "npc_pip",
+    "Posso andar um pouco com você? Sem entrega nem nada. Só pra ir junto."
+   ],
+   [
+    37,
+    "npc_dagna",
+    "Depois daquilo, achei tijolo ANTIGO escavando fundação. Mais antigo que a cidade. Quem cavou aqui antes de nós? E por quê?"
+   ],
+   [
+    37,
+    "npc_thalindra",
+    "Tenho uma gaveta de chaves sem etiqueta. É uma vergonha particular."
+   ],
+   [
+    38,
+    "npc_sylveth",
+    "Depois do susto, o solo parece mais firme. Ou é impressão de quem só quer ver tudo brotar de novo e esquecer o que tremeu lá embaixo."
+   ],
+   [
+    38,
+    "npc_pip",
+    "A Sylveth adivinha a semente pelo barulho do pacote. Vou misturar duas."
+   ],
+   [
+    38,
+    "npc_gruta",
+    "O Orlan agora ferve toda a água da hospedaria. Eu fervo a sopa. Algum de nós tá certo."
+   ],
+   [
+    38,
+    "npc_thalindra",
+    "Tempo úmido. As folhas incham e de repente já não há espaço na estante."
+   ],
+   [
+    39,
+    "npc_pip",
+    "Aposto que chego lá antes do meu assobio. Quer ver?"
+   ],
+   [
+    39,
+    "npc_renko",
+    "Depois daquilo, as caravanas ficaram nervosas. Mercadoria sobe de preço. Mas para você eu seguro o que der — amizade tem desconto."
+   ],
+   [
+    39,
+    "npc_brumdar",
+    "Depois daquilo, recebi minério estranho da caverna que CANTA no fogo. Guardei. Metal que canta conta história ruim."
+   ],
+   [
+    39,
+    "npc_thalindra",
+    "Gosto de ler as dedicatórias antes de decidir se levo o livro pra casa."
+   ],
+   [
+    40,
+    "npc_pip",
+    "Tem um cachorro que já sabe a minha rota. Ele faz ao contrário pra me ver duas vezes."
+   ],
+   [
+    40,
+    "npc_liora",
+    "Acordo com música na cabeça faz anos. Hoje perguntei à Savra quanto tempo eu dormi de verdade."
+   ],
+   [
+    40,
+    "npc_thalindra",
+    "Posso te mostrar um rascunho qualquer dia? Ainda tem mais perguntas que respostas."
+   ],
+   [
+    41,
+    "npc_sylveth",
+    "Prefere a cenoura bem doce ou com aquele gostinho de terra?"
+   ],
+   [
+    41,
+    "npc_pip",
+    "Já tentou dobrar uma carta de luva? Fica parecendo um bolinho."
+   ],
+   [
+    41,
+    "npc_sylveth",
+    "Prefere a cenoura bem doce ou com aquele gostinho de terra?"
+   ],
+   [
+    41,
+    "npc_thalindra",
+    "Quem inventou a letra miúda tinha olhos excelentes e pouca consideração."
+   ],
+   [
+    42,
+    "npc_pip",
+    "Descobri um atalho! Demora um pouco mais, mas tem amoras."
+   ],
+   [
+    42,
+    "npc_dagna",
+    "Odeio bolso raso. A gente abaixa e lá se vai a coleção."
+   ],
+   [
+    42,
+    "npc_thalindra",
+    "Festival? O arquivo continua aberto. Festa passa; registro fica. Mas confesso que anoto até as datas das festas. Tudo é fonte, um dia."
+   ]
+  ]
+ },
+ {
+  "seed": 108,
+  "profile": "explorador",
+  "mode": "normal",
+  "start": "2026-12-21T03:59:18.198Z",
+  "finish": "2026-12-21T03:59:29.346Z",
+  "visits": 42,
+  "harvests": 15,
+  "contacts": 5,
+  "requests": [],
+  "buys": 21,
+  "peak28": 19,
+  "first19": 13,
+  "first20": 29,
+  "boss": 29,
+  "water": 29,
+  "response": "Ouça. Deixei o sino quieto pra cidade ouvir a Fonte. Você trouxe a Água de volta. Quer ficar aqui um pouco?",
+  "complete": 29,
+  "firstKO": 33,
+  "rescue": null,
+  "upgrades": [],
+  "silver": null,
+  "records": null,
+  "peak": 22,
+  "level": 15,
+  "gold": 27,
+  "ko": 1,
+  "main": 6,
+  "lastQuest": "BLOQUEIO Minério de prata",
+  "talks": [
+   [
+    22,
+    "npc_brumdar",
+    "Vou adiantar a forja. Em Brasa, ao meio-dia, até o ferro quer sair daqui."
+   ],
+   [
+    22,
+    "npc_corvus",
+    "Antes de Brasa eu viro os bancos do templo. A sombra da tarde muda de fileira."
+   ],
+   [
+    23,
+    "npc_corvus",
+    "Maelor sabe de cor as minhas orações. Descobri quando ele me corrigiu lá do fundo."
+   ],
+   [
+    24,
+    "npc_corvus",
+    "Uma criança perguntou se Kanthor pesa os sonhos. Pedi até amanhã pra pensar."
+   ],
+   [
+    25,
+    "npc_corvus",
+    "O banco mais procurado do templo é o que pega sol nos pés."
+   ],
+   [
+    26,
+    "npc_sylveth",
+    "Se ainda tem cenoura no chão, dá uma olhada nela antes da virada. Brasa é tempo de trigo."
+   ],
+   [
+    26,
+    "npc_corvus",
+    "Deixo panos na entrada do templo. Já vi gente rezar na chuva por medo de sujar o chão."
+   ],
+   [
+    27,
+    "npc_corvus",
+    "Já comecei uma oração com a lista das compras. Pelo menos lembrei do sal."
+   ],
+   [
+    28,
+    "npc_corvus",
+    "Há quem peça perdão por chorar. Deixo um lenço à vista."
+   ],
+   [
+    29,
+    "npc_sylveth",
+    "Plantei trigo bem cedinho. Agora vou sentar aqui e esperar a sombra me alcançar."
+   ],
+   [
+    29,
+    "npc_corvus",
+    "Ouça. Deixei o sino quieto pra cidade ouvir a Fonte. Você trouxe a Água de volta. Quer ficar aqui um pouco?"
+   ],
+   [
+    30,
+    "npc_brumdar",
+    "Fui ouvir a Fonte. Dá pra ouvir até de costas pra praça."
+   ],
+   [
+    30,
+    "npc_thalindra",
+    "Desde que a Fonte voltou, há um brilho de prata no registro. Preciso de uma amostra. Procure nas galerias de gelo, depois do andar 25."
+   ],
+   [
+    31,
+    "npc_thalindra",
+    "Anotei o alcance dos respingos da Fonte. Uma página de anotações bastou, infelizmente."
+   ],
+   [
+    32,
+    "npc_sylveth",
+    "Deixei um pires com água da Fonte e pedrinhas pras abelhas pousarem."
+   ],
+   [
+    32,
+    "npc_thalindra",
+    "Os títulos estão salvos. Agora preciso descobrir onde pus a escada."
+   ],
+   [
+    33,
+    "npc_thalindra",
+    "Quando começo a confundir seis com oito, é hora de fechar o livro."
+   ],
+   [
+    34,
+    "npc_thalindra",
+    "A letra mais bonita do arquivo está numa reclamação sobre porcos."
+   ],
+   [
+    35,
+    "npc_sylveth",
+    "Vou terminar a rega antes das seis. Quero ver o espelho de Alihana no lago."
+   ],
+   [
+    35,
+    "npc_thalindra",
+    "Você marca a página com o quê? Já encontrei até uma meia."
+   ],
+   [
+    36,
+    "npc_sylveth",
+    "Depois do susto, o solo parece mais firme. Ou é impressão de quem só quer ver tudo brotar de novo e esquecer o que tremeu lá embaixo."
+   ],
+   [
+    36,
+    "npc_thalindra",
+    "Tenho uma gaveta de chaves sem etiqueta. É uma vergonha particular."
+   ],
+   [
+    37,
+    "npc_sylveth",
+    "No vaso de mato ganhou uma florzinha azul. Ia arrancar o resto, mas tem outra vindo."
+   ],
+   [
+    37,
+    "npc_thalindra",
+    "Gosto de ler as dedicatórias antes de decidir se levo o livro pra casa."
+   ],
+   [
+    38,
+    "npc_sylveth",
+    "Que chuva boa. Dá tempo de a terra beber entre uma gota e outra."
+   ],
+   [
+    38,
+    "npc_thalindra",
+    "Tempo úmido. As folhas incham e de repente já não há espaço na estante."
+   ],
+   [
+    39,
+    "npc_sylveth",
+    "Deixei as duas azuis darem semente. Agora tenho um vaso de mato e seis de esperança."
+   ],
+   [
+    39,
+    "npc_thalindra",
+    "Posso te mostrar um rascunho qualquer dia? Ainda tem mais perguntas que respostas."
+   ],
+   [
+    40,
+    "npc_sylveth",
+    "Se eu te der uma muda e ela morrer, pode me contar. Já perdi até hortelã."
+   ],
+   [
+    40,
+    "npc_thalindra",
+    "Quem inventou a letra miúda tinha olhos excelentes e pouca consideração."
+   ],
+   [
+    41,
+    "npc_sylveth",
+    "Prefere a cenoura bem doce ou com aquele gostinho de terra?"
+   ],
+   [
+    41,
+    "npc_thalindra",
+    "Copiei uma receita com tanto cuidado que copiei até a mancha de molho."
+   ],
+   [
+    42,
+    "npc_sylveth",
+    "Vira as folhas com cuidado. Sob Senya pode ter uma abóbora rubra escondida ali."
+   ],
+   [
+    42,
+    "npc_thalindra",
+    "Festival? O arquivo continua aberto. Festa passa; registro fica. Mas confesso que anoto até as datas das festas. Tudo é fonte, um dia."
+   ]
+  ]
+ },
+ {
+  "seed": 108,
+  "profile": "altruista",
+  "mode": "normal",
+  "start": "2026-12-21T03:59:29.350Z",
+  "finish": "2026-12-21T03:59:31.207Z",
+  "visits": 1,
+  "harvests": 35,
+  "contacts": 9,
+  "requests": [
+   "sq_pip_1",
+   "sq_sylveth_1",
+   "sq_dagna_1",
+   "sq_renko_1",
+   "sq_liora_1"
+  ],
+  "buys": 37,
+  "peak28": 1,
+  "first19": null,
+  "first20": null,
+  "boss": null,
+  "water": null,
+  "complete": null,
+  "firstKO": null,
+  "rescue": null,
+  "upgrades": [],
+  "silver": null,
+  "records": null,
+  "peak": 1,
+  "level": 3,
+  "gold": 1053,
+  "ko": 0,
+  "main": 3,
+  "lastQuest": "BLOQUEIO Alcance o andar 5 · 1/5",
+  "talks": [
+   [
+    22,
+    "npc_pip",
+    "Tô mudando a rota pra Brasa. Se eu correr por aqui, só pego sol em uma orelha."
+   ],
+   [
+    22,
+    "npc_sylveth",
+    "Se ainda tem cenoura no chão, dá uma olhada nela antes da virada. Brasa é tempo de trigo."
+   ],
+   [
+    22,
+    "npc_dagna",
+    "Passei a mão no cabo da pá. Mais dois dias desse sol e eu frito um ovo nele."
+   ],
+   [
+    22,
+    "npc_gruta",
+    "Último caldo grosso de Semeio. Raspa bem a tigela que vou testar uma coisa amanhã."
+   ],
+   [
+    22,
+    "npc_renko",
+    "Comprei um toldo. Caro? Imagina. Vou pôr a banca dois passos mais pra frente e vender na sombra."
+   ],
+   [
+    22,
+    "npc_liora",
+    "Vou cantar mais cedo em Brasa. Quero pegar a hora em que o povo abre as janelas."
+   ],
+   [
+    23,
+    "npc_pip",
+    "Aposto que chego lá antes do meu assobio. Quer ver?"
+   ],
+   [
+    23,
+    "npc_sylveth",
+    "Guardo os cabos das enxadas quebradas. Dão ótimas estacas."
+   ],
+   [
+    23,
+    "npc_dagna",
+    "Olha a risca branca nessa pedra. Dá a volta inteira."
+   ],
+   [
+    23,
+    "npc_gruta",
+    "Tem dia que eu queria chegar e ver a mesa posta pra mim. Até prato lascado servia."
+   ],
+   [
+    23,
+    "npc_renko",
+    "Um freguês pediu desconto por levar a caixa toda. Só tinha uma maçã."
+   ],
+   [
+    23,
+    "npc_liora",
+    "Hoje é minha vez de desafinar nos parabéns. Você começa?"
+   ],
+   [
+    24,
+    "npc_sylveth",
+    "O Pip me trouxe uma semente presa na meia. Veio perguntar se precisava voltar a pé pra plantar."
+   ],
+   [
+    24,
+    "npc_pip",
+    "Tem um cachorro que já sabe a minha rota. Ele faz ao contrário pra me ver duas vezes."
+   ],
+   [
+    24,
+    "npc_sylveth",
+    "O Pip me trouxe uma semente presa na meia. Veio perguntar se precisava voltar a pé pra plantar."
+   ],
+   [
+    24,
+    "npc_dagna",
+    "Depois de um turno comprido, até colher de sopa pesa."
+   ],
+   [
+    24,
+    "npc_gruta",
+    "A mesa do canto manca de novo. Alguém leu o calço."
+   ],
+   [
+    24,
+    "npc_renko",
+    "Gosto de moeda velha. Já passou por muita mão pra ter tanta vergonha de sair da sua."
+   ],
+   [
+    24,
+    "npc_liora",
+    "Ouvi uma roda de carroça desafinar na curva. Deu uma valsa linda."
+   ],
+   [
+    25,
+    "npc_pip",
+    "Já tentou dobrar uma carta de luva? Fica parecendo um bolinho."
+   ],
+   [
+    25,
+    "npc_sylveth",
+    "Cheire os dedos depois de colher tomate. Até de olhos fechados dá pra ver o verão."
+   ],
+   [
+    25,
+    "npc_dagna",
+    "Ganhei um pente fino. Ótimo pra tirar areia das juntas da lanterna."
+   ],
+   [
+    25,
+    "npc_gruta",
+    "Me conta uma coisa. Você também abre a tampa toda vez que passa pela panela?"
+   ],
+   [
+    25,
+    "npc_renko",
+    "Sabe o que mais me custa na loja? O barbante. Faço laço demais."
+   ],
+   [
+    25,
+    "npc_liora",
+    "Tem gente que canta de olho fechado e acerta cada mesa com o quadril. Eu."
+   ],
+   [
+    26,
+    "npc_sylveth",
+    "Que chuva boa. Dá tempo de a terra beber entre uma gota e outra."
+   ],
+   [
+    26,
+    "npc_pip",
+    "Por baixo da camisa as cartas ficam sequinhas. Eu é que fico com as letras na barriga."
+   ],
+   [
+    26,
+    "npc_sylveth",
+    "Que chuva boa. Dá tempo de a terra beber entre uma gota e outra."
+   ],
+   [
+    26,
+    "npc_dagna",
+    "Barro vermelho. Vou ter que lavar a bota antes de descobrir de que cor ela era."
+   ],
+   [
+    26,
+    "npc_gruta",
+    "Dia de chuva todo mundo quer o lugar perto do fogo. Eu queria cinco minutos longe dele."
+   ],
+   [
+    26,
+    "npc_renko",
+    "Devia vender capa na porta e toalha no fundo da loja."
+   ],
+   [
+    26,
+    "npc_liora",
+    "Cada telhado toca uma parte. O de lata quer fazer o solo."
+   ],
+   [
+    27,
+    "npc_pip",
+    "Descobri um atalho! Demora um pouco mais, mas tem amoras."
+   ],
+   [
+    27,
+    "npc_sylveth",
+    "Tenho um vaso só de mato. Quero ver quem ganha."
+   ],
+   [
+    27,
+    "npc_dagna",
+    "Qual é a primeira coisa que você tira quando chega em casa? Eu solto o cinto na rua mesmo."
+   ],
+   [
+    27,
+    "npc_gruta",
+    "Fui ensinar uma receita e me pediram medida. Tive que emprestar minha caneca."
+   ],
+   [
+    27,
+    "npc_renko",
+    "Tenho uma prateleira só pra coisas que alguém jurou que ia voltar pra buscar."
+   ],
+   [
+    27,
+    "npc_liora",
+    "Gosto quando alguém puxa o refrão cedo demais. Dá pra ouvir a vontade."
+   ],
+   [
+    28,
+    "npc_pip",
+    "Qual pé você põe no chão primeiro quando dispara? Agora eu esqueci o meu."
+   ],
+   [
+    28,
+    "npc_sylveth",
+    "Separei o melhor da colheita pra última feira. As especialidades valem mais hoje."
+   ],
+   [
+    28,
+    "npc_dagna",
+    "Levo duas meias a mais pra mina. Uma pra cada pé, antes que pergunte."
+   ],
+   [
+    28,
+    "npc_gruta",
+    "Já vi briga acabar porque chegou a sobremesa. Faço duas por garantia."
+   ],
+   [
+    28,
+    "npc_renko",
+    "Última feira! Hoje pago mais pelas especialidades daqui. Aproveita antes que eu faça as contas."
+   ],
+   [
+    28,
+    "npc_liora",
+    "Fiz uma cantiga pra espantar mosquitos. Eles sabem a segunda voz."
+   ],
+   [
+    29,
+    "npc_sylveth",
+    "Separei os envelopes de trigo pela sua letra. O mais tortinho ficou pra minha horta."
+   ],
+   [
+    29,
+    "npc_pip",
+    "Na rota de Brasa tem uma caixa baixa. Quando entrego uma ficha, viro pra baixo. Igual você fez."
+   ],
+   [
+    29,
+    "npc_sylveth",
+    "Separei os envelopes de trigo pela sua letra. O mais tortinho ficou pra minha horta."
+   ],
+   [
+    29,
+    "npc_dagna",
+    "Enrolei o cabo da pá em pano molhado. Pode rir. Minha mão tá inteira."
+   ],
+   [
+    29,
+    "npc_gruta",
+    "A Liora acordou a rua cantando. Servi sopa fria no desjejum e ainda pediram bis."
+   ],
+   [
+    29,
+    "npc_renko",
+    "Com o toldo novo dá pra ver o fundo da banca. Sim, já tirei o pote de lá."
+   ],
+   [
+    29,
+    "npc_liora",
+    "Cantei nosso verso na primeira manhã de Brasa. Alguém na janela inventou outro pior. Perdemos!"
+   ],
+   [
+    30,
+    "npc_pip",
+    "A melhor parte da entrega é ouvir alguém gritar “chegou!” lá pra dentro."
+   ],
+   [
+    30,
+    "npc_sylveth",
+    "Prefere a cenoura bem doce ou com aquele gostinho de terra?"
+   ],
+   [
+    30,
+    "npc_dagna",
+    "Marquei minha caneca com um prego. Agora todo mundo quer uma igual."
+   ],
+   [
+    30,
+    "npc_gruta",
+    "O primeiro bolinho sai torto. Esse é meu."
+   ],
+   [
+    30,
+    "npc_renko",
+    "Já reparou que o preço parece menor escrito a lápis?"
+   ],
+   [
+    30,
+    "npc_liora",
+    "Você bate o ritmo com a ponta do pé ou com o calcanhar?"
+   ],
+   [
+    31,
+    "npc_pip",
+    "Tô treinando bater na porta com o cotovelo. O joelho assusta."
+   ],
+   [
+    31,
+    "npc_sylveth",
+    "Uma abelha dormiu dentro da flor que eu ia cortar. Deixei as duas em paz."
+   ],
+   [
+    31,
+    "npc_dagna",
+    "O cobre mais bonito que achei cabe debaixo da unha."
+   ],
+   [
+    31,
+    "npc_gruta",
+    "Gosto de mesa cheia. Só não gosto de cotovelo dentro da travessa."
+   ],
+   [
+    31,
+    "npc_renko",
+    "O melhor negócio que fiz foi comprar um banco alto. Meus joelhos agradecem."
+   ],
+   [
+    31,
+    "npc_liora",
+    "Uma vez pediram bis do intervalo. Até hoje eu rio."
+   ],
+   [
+    32,
+    "npc_sylveth",
+    "Se eu te der uma muda e ela morrer, pode me contar. Já perdi até hortelã."
+   ],
+   [
+    32,
+    "npc_pip",
+    "Se eu parar quieto, dá pra ouvir o trigo chacoalhando no bolso. Ó!"
+   ],
+   [
+    32,
+    "npc_sylveth",
+    "Se eu te der uma muda e ela morrer, pode me contar. Já perdi até hortelã."
+   ],
+   [
+    32,
+    "npc_dagna",
+    "Gosto de pegar o primeiro turno. Ainda tem estrela quando eu saio de casa."
+   ],
+   [
+    32,
+    "npc_gruta",
+    "Uma pitada de sal no doce e todo mundo pergunta que fruta é."
+   ],
+   [
+    32,
+    "npc_renko",
+    "Quanto vale uma tarde de folga? Ainda tô juntando."
+   ],
+   [
+    32,
+    "npc_liora",
+    "Tem palavra que só cabe na música se eu engolir metade."
+   ],
+   [
+    33,
+    "npc_pip",
+    "Tem gente que escreve “urgente” até em convite pra daqui a um mês."
+   ],
+   [
+    33,
+    "npc_sylveth",
+    "A hortelã passou por baixo da cerca. Agora o vizinho também toma chá."
+   ],
+   [
+    33,
+    "npc_dagna",
+    "Dá pra saber quem usou a minha pá pela altura da lama no cabo."
+   ],
+   [
+    33,
+    "npc_gruta",
+    "Se a Liora esticar mais uma nota, dá tempo de virar a fornada antes do aplauso."
+   ],
+   [
+    33,
+    "npc_renko",
+    "Meu lápis sumiu de novo. Olha atrás da minha orelha pra mim?"
+   ],
+   [
+    33,
+    "npc_liora",
+    "Quando esqueço a rima, aponto pra plateia. Sempre sai alguma coisa."
+   ],
+   [
+    34,
+    "npc_pip",
+    "Passei tão rápido por uma galinha que ela saiu correndo junto. Ganhou."
+   ],
+   [
+    34,
+    "npc_sylveth",
+    "Quando a muda se inclina, eu me abaixo pra ver de onde vem a luz."
+   ],
+   [
+    34,
+    "npc_dagna",
+    "Se eu cochilar no meio da conversa, continua. Gosto da sua voz."
+   ],
+   [
+    34,
+    "npc_gruta",
+    "Se for elogiar a sopa, raspa o fundo. Da cozinha eu ouço."
+   ],
+   [
+    34,
+    "npc_renko",
+    "Aceito conselho de graça. Se for bom, a gente discute o preço do próximo."
+   ],
+   [
+    34,
+    "npc_liora",
+    "Já tentou cantar sorrindo? O som fica mais claro. Até em canção triste."
+   ],
+   [
+    35,
+    "npc_sylveth",
+    "Vou terminar a rega antes das seis. Quero ver o espelho de Alihana no lago."
+   ],
+   [
+    35,
+    "npc_pip",
+    "Posso andar um pouco com você? Sem entrega nem nada. Só pra ir junto."
+   ],
+   [
+    35,
+    "npc_sylveth",
+    "Vou terminar a rega antes das seis. Quero ver o espelho de Alihana no lago."
+   ],
+   [
+    35,
+    "npc_dagna",
+    "Odeio bolso raso. A gente abaixa e lá se vai a coleção."
+   ],
+   [
+    35,
+    "npc_gruta",
+    "Tem quem peça pouco alho. Nunca entendi quanto é isso."
+   ],
+   [
+    35,
+    "npc_renko",
+    "Espelho de Alihana, no lago depois das seis. Entrada franca. Já me perguntaram três vezes."
+   ],
+   [
+    35,
+    "npc_liora",
+    "Com você eu posso parar no meio da música e contar por que escolhi uma palavra."
+   ],
+   [
+    36,
+    "npc_pip",
+    "A Sylveth adivinha a semente pelo barulho do pacote. Vou misturar duas."
+   ],
+   [
+    36,
+    "npc_sylveth",
+    "Toda vez que compro uma cesta bonita acabo plantando alguma coisa nela."
+   ],
+   [
+    36,
+    "npc_dagna",
+    "Olha a risca branca nessa pedra. Dá a volta inteira."
+   ],
+   [
+    36,
+    "npc_gruta",
+    "Pão amanhecido com manteiga na chapa. Quem foi que disse que ontem não presta?"
+   ],
+   [
+    36,
+    "npc_renko",
+    "Quando você passa só pra conversar, até esqueço de oferecer alguma coisa. Quase."
+   ],
+   [
+    36,
+    "npc_liora",
+    "A Gruta diz que não canta. Escuta quando ela amassa o pão."
+   ],
+   [
+    37,
+    "npc_pip",
+    "Aposto que chego lá antes do meu assobio. Quer ver?"
+   ],
+   [
+    37,
+    "npc_sylveth",
+    "Quem deu nome à erva-cidreira devia ter provado o talo também."
+   ],
+   [
+    37,
+    "npc_dagna",
+    "Depois de um turno comprido, até colher de sopa pesa."
+   ],
+   [
+    37,
+    "npc_gruta",
+    "Tem dia que eu queria chegar e ver a mesa posta pra mim. Até prato lascado servia."
+   ],
+   [
+    37,
+    "npc_renko",
+    "Hoje aceito elogios em vez de troco. Capriche."
+   ],
+   [
+    37,
+    "npc_liora",
+    "Que palavra você gosta de dizer só pelo som? A minha é “redemoinho”."
+   ],
+   [
+    38,
+    "npc_sylveth",
+    "Ainda me custa arrancar os brotos que nascem juntos demais."
+   ],
+   [
+    38,
+    "npc_pip",
+    "Tem um cachorro que já sabe a minha rota. Ele faz ao contrário pra me ver duas vezes."
+   ],
+   [
+    38,
+    "npc_sylveth",
+    "Ainda me custa arrancar os brotos que nascem juntos demais."
+   ],
+   [
+    38,
+    "npc_dagna",
+    "Ganhei um pente fino. Ótimo pra tirar areia das juntas da lanterna."
+   ],
+   [
+    38,
+    "npc_gruta",
+    "A mesa do canto manca de novo. Alguém leu o calço."
+   ],
+   [
+    38,
+    "npc_renko",
+    "Qual dos três sorrisos eu uso pra pedir um favor? É pra um amigo."
+   ],
+   [
+    38,
+    "npc_liora",
+    "Ouvi uma roda de carroça desafinar na curva. Deu uma valsa linda."
+   ],
+   [
+    39,
+    "npc_pip",
+    "Já tentou dobrar uma carta de luva? Fica parecendo um bolinho."
+   ],
+   [
+    39,
+    "npc_sylveth",
+    "Guardo os cabos das enxadas quebradas. Dão ótimas estacas."
+   ],
+   [
+    39,
+    "npc_dagna",
+    "Qual é a primeira coisa que você tira quando chega em casa? Eu solto o cinto na rua mesmo."
+   ],
+   [
+    39,
+    "npc_gruta",
+    "Me conta uma coisa. Você também abre a tampa toda vez que passa pela panela?"
+   ],
+   [
+    39,
+    "npc_renko",
+    "Um freguês pediu desconto por levar a caixa toda. Só tinha uma maçã."
+   ],
+   [
+    39,
+    "npc_liora",
+    "Tem gente que canta de olho fechado e acerta cada mesa com o quadril. Eu."
+   ],
+   [
+    40,
+    "npc_pip",
+    "Descobri um atalho! Demora um pouco mais, mas tem amoras."
+   ],
+   [
+    40,
+    "npc_sylveth",
+    "O Pip me trouxe uma semente presa na meia. Veio perguntar se precisava voltar a pé pra plantar."
+   ],
+   [
+    40,
+    "npc_dagna",
+    "Levo duas meias a mais pra mina. Uma pra cada pé, antes que pergunte."
+   ],
+   [
+    40,
+    "npc_gruta",
+    "Fui ensinar uma receita e me pediram medida. Tive que emprestar minha caneca."
+   ],
+   [
+    40,
+    "npc_renko",
+    "Gosto de moeda velha. Já passou por muita mão pra ter tanta vergonha de sair da sua."
+   ],
+   [
+    40,
+    "npc_liora",
+    "Gosto quando alguém puxa o refrão cedo demais. Dá pra ouvir a vontade."
+   ],
+   [
+    41,
+    "npc_sylveth",
+    "Cheire os dedos depois de colher tomate. Até de olhos fechados dá pra ver o verão."
+   ],
+   [
+    41,
+    "npc_pip",
+    "Qual pé você põe no chão primeiro quando dispara? Agora eu esqueci o meu."
+   ],
+   [
+    41,
+    "npc_sylveth",
+    "Cheire os dedos depois de colher tomate. Até de olhos fechados dá pra ver o verão."
+   ],
+   [
+    41,
+    "npc_dagna",
+    "Marquei minha caneca com um prego. Agora todo mundo quer uma igual."
+   ],
+   [
+    41,
+    "npc_gruta",
+    "Já vi briga acabar porque chegou a sobremesa. Faço duas por garantia."
+   ],
+   [
+    41,
+    "npc_renko",
+    "Sabe o que mais me custa na loja? O barbante. Faço laço demais."
+   ],
+   [
+    41,
+    "npc_liora",
+    "Fiz uma cantiga pra espantar mosquitos. Eles sabem a segunda voz."
+   ],
+   [
+    42,
+    "npc_pip",
+    "A melhor parte da entrega é ouvir alguém gritar “chegou!” lá pra dentro."
+   ],
+   [
+    42,
+    "npc_sylveth",
+    "Vira as folhas com cuidado. Sob Senya pode ter uma abóbora rubra escondida ali."
+   ],
+   [
+    42,
+    "npc_dagna",
+    "O cobre mais bonito que achei cabe debaixo da unha."
+   ],
+   [
+    42,
+    "npc_gruta",
+    "O primeiro bolinho sai torto. Esse é meu."
+   ],
+   [
+    42,
+    "npc_renko",
+    "Antes de vender a colheita, confere a cor. Senya já me rendeu uma abóbora rubra."
+   ],
+   [
+    42,
+    "npc_liora",
+    "Você bate o ritmo com a ponta do pé ou com o calcanhar?"
+   ]
+  ]
+ },
+ {
+  "seed": 108,
+  "profile": "oportunista",
+  "mode": "normal",
+  "start": "2026-12-21T03:59:31.213Z",
+  "finish": "2026-12-21T03:59:32.576Z",
+  "visits": 1,
+  "harvests": 77,
+  "contacts": 5,
+  "requests": [
+   "sq_pip_1"
+  ],
+  "buys": 85,
+  "peak28": 1,
+  "first19": null,
+  "first20": null,
+  "boss": null,
+  "water": null,
+  "complete": null,
+  "firstKO": null,
+  "rescue": null,
+  "upgrades": [],
+  "silver": null,
+  "records": null,
+  "peak": 1,
+  "level": 2,
+  "gold": 2149,
+  "ko": 0,
+  "main": 3,
+  "lastQuest": "BLOQUEIO Alcance o andar 5 · 1/5",
+  "talks": [
+   [
+    22,
+    "npc_pip",
+    "Tô mudando a rota pra Brasa. Se eu correr por aqui, só pego sol em uma orelha."
+   ],
+   [
+    23,
+    "npc_sylveth",
+    "Se ainda tem cenoura no chão, dá uma olhada nela antes da virada. Brasa é tempo de trigo."
+   ],
+   [
+    23,
+    "npc_pip",
+    "Qual pé você põe no chão primeiro quando dispara? Agora eu esqueci o meu."
+   ],
+   [
+    24,
+    "npc_sylveth",
+    "Deixei as duas azuis darem semente. Agora tenho um vaso de mato e seis de esperança."
+   ],
+   [
+    24,
+    "npc_pip",
+    "A melhor parte da entrega é ouvir alguém gritar “chegou!” lá pra dentro."
+   ],
+   [
+    25,
+    "npc_pip",
+    "Tô treinando bater na porta com o cotovelo. O joelho assusta."
+   ],
+   [
+    26,
+    "npc_sylveth",
+    "Se eu te der uma muda e ela morrer, pode me contar. Já perdi até hortelã."
+   ],
+   [
+    26,
+    "npc_pip",
+    "Por baixo da camisa as cartas ficam sequinhas. Eu é que fico com as letras na barriga."
+   ],
+   [
+    27,
+    "npc_pip",
+    "Se eu parar quieto, dá pra ouvir o trigo chacoalhando no bolso. Ó!"
+   ],
+   [
+    28,
+    "npc_pip",
+    "Tem gente que escreve “urgente” até em convite pra daqui a um mês."
+   ],
+   [
+    29,
+    "npc_sylveth",
+    "Plantei girassóis na rota nova do Pip. Até crescerem, dei um chapéu pra ele."
+   ],
+   [
+    29,
+    "npc_pip",
+    "Com esse vento de Brasa eu prendo a ficha por dentro. Se cair, deixa que eu leio o endereço."
+   ],
+   [
+    30,
+    "npc_sylveth",
+    "A hortelã passou por baixo da cerca. Agora o vizinho também toma chá."
+   ],
+   [
+    30,
+    "npc_pip",
+    "Passei tão rápido por uma galinha que ela saiu correndo junto. Ganhou."
+   ],
+   [
+    31,
+    "npc_pip",
+    "A Sylveth adivinha a semente pelo barulho do pacote. Vou misturar duas."
+   ],
+   [
+    32,
+    "npc_sylveth",
+    "Quando a muda se inclina, eu me abaixo pra ver de onde vem a luz."
+   ],
+   [
+    32,
+    "npc_pip",
+    "Aposto que chego lá antes do meu assobio. Quer ver?"
+   ],
+   [
+    33,
+    "npc_sylveth",
+    "Toda vez que compro uma cesta bonita acabo plantando alguma coisa nela."
+   ],
+   [
+    33,
+    "npc_pip",
+    "Tem um cachorro que já sabe a minha rota. Ele faz ao contrário pra me ver duas vezes."
+   ],
+   [
+    34,
+    "npc_pip",
+    "Já tentou dobrar uma carta de luva? Fica parecendo um bolinho."
+   ],
+   [
+    35,
+    "npc_sylveth",
+    "Vou terminar a rega antes das seis. Quero ver o espelho de Alihana no lago."
+   ],
+   [
+    35,
+    "npc_pip",
+    "Descobri um atalho! Demora um pouco mais, mas tem amoras."
+   ],
+   [
+    36,
+    "npc_sylveth",
+    "Quem deu nome à erva-cidreira devia ter provado o talo também."
+   ],
+   [
+    36,
+    "npc_pip",
+    "Qual pé você põe no chão primeiro quando dispara? Agora eu esqueci o meu."
+   ],
+   [
+    37,
+    "npc_pip",
+    "A melhor parte da entrega é ouvir alguém gritar “chegou!” lá pra dentro."
+   ],
+   [
+    38,
+    "npc_sylveth",
+    "Ainda me custa arrancar os brotos que nascem juntos demais."
+   ],
+   [
+    38,
+    "npc_pip",
+    "Tô treinando bater na porta com o cotovelo. O joelho assusta."
+   ],
+   [
+    39,
+    "npc_sylveth",
+    "Guardo os cabos das enxadas quebradas. Dão ótimas estacas."
+   ],
+   [
+    39,
+    "npc_pip",
+    "Se eu parar quieto, dá pra ouvir o trigo chacoalhando no bolso. Ó!"
+   ],
+   [
+    40,
+    "npc_pip",
+    "Tem gente que escreve “urgente” até em convite pra daqui a um mês."
+   ],
+   [
+    41,
+    "npc_sylveth",
+    "O Pip me trouxe uma semente presa na meia. Veio perguntar se precisava voltar a pé pra plantar."
+   ],
+   [
+    41,
+    "npc_pip",
+    "Passei tão rápido por uma galinha que ela saiu correndo junto. Ganhou."
+   ],
+   [
+    42,
+    "npc_sylveth",
+    "Vira as folhas com cuidado. Sob Senya pode ter uma abóbora rubra escondida ali."
+   ],
+   [
+    42,
+    "npc_pip",
+    "A Sylveth adivinha a semente pelo barulho do pacote. Vou misturar duas."
+   ]
+  ]
+ },
+ {
+  "seed": 257,
+  "profile": "misto",
+  "mode": "normal",
+  "start": "2026-12-21T03:59:32.580Z",
+  "finish": "2026-12-21T03:59:43.513Z",
+  "visits": 18,
+  "harvests": 35,
+  "contacts": 10,
+  "requests": [
+   "sq_pip_1",
+   "sq_sylveth_1",
+   "sq_renko_1"
+  ],
+  "buys": 37,
+  "peak28": 19,
+  "first19": 23,
+  "first20": 32,
+  "boss": 32,
+  "water": 32,
+  "response": "Ouça. Deixei o sino quieto pra cidade ouvir a Fonte. Você trouxe a Água de volta. Quer ficar aqui um pouco?",
+  "complete": 32,
+  "firstKO": null,
+  "rescue": null,
+  "upgrades": [],
+  "silver": null,
+  "records": null,
+  "peak": 24,
+  "level": 14,
+  "gold": 1197,
+  "ko": 0,
+  "main": 6,
+  "lastQuest": "BLOQUEIO Minério de prata",
+  "talks": [
+   [
+    22,
+    "npc_pip",
+    "Tô mudando a rota pra Brasa. Se eu correr por aqui, só pego sol em uma orelha."
+   ],
+   [
+    22,
+    "npc_dagna",
+    "Passei a mão no cabo da pá. Mais dois dias desse sol e eu frito um ovo nele."
+   ],
+   [
+    22,
+    "npc_corvus",
+    "Antes de Brasa eu viro os bancos do templo. A sombra da tarde muda de fileira."
+   ],
+   [
+    23,
+    "npc_pip",
+    "Aposto que chego lá antes do meu assobio. Quer ver?"
+   ],
+   [
+    23,
+    "npc_gruta",
+    "Último caldo grosso de Semeio. Raspa bem a tigela que vou testar uma coisa amanhã."
+   ],
+   [
+    23,
+    "npc_corvus",
+    "Hoje eu agradeceria se você me contasse uma bobagem. Ando precisando rir."
+   ],
+   [
+    24,
+    "npc_sylveth",
+    "Se ainda tem cenoura no chão, dá uma olhada nela antes da virada. Brasa é tempo de trigo."
+   ],
+   [
+    24,
+    "npc_pip",
+    "Tem um cachorro que já sabe a minha rota. Ele faz ao contrário pra me ver duas vezes."
+   ],
+   [
+    24,
+    "npc_renko",
+    "Comprei um toldo. Caro? Imagina. Vou pôr a banca dois passos mais pra frente e vender na sombra."
+   ],
+   [
+    24,
+    "npc_corvus",
+    "Gosto de ouvir a praça antes de abrir as portas do templo."
+   ],
+   [
+    25,
+    "npc_pip",
+    "Já tentou dobrar uma carta de luva? Fica parecendo um bolinho."
+   ],
+   [
+    25,
+    "npc_liora",
+    "Vou cantar mais cedo em Brasa. Quero pegar a hora em que o povo abre as janelas."
+   ],
+   [
+    25,
+    "npc_brumdar",
+    "Vou adiantar a forja. Em Brasa, ao meio-dia, até o ferro quer sair daqui."
+   ],
+   [
+    25,
+    "npc_corvus",
+    "Dois pardais disputam o beiral. Já tentei mediar."
+   ],
+   [
+    26,
+    "npc_sylveth",
+    "Tenho um vaso só de mato. Quero ver quem ganha."
+   ],
+   [
+    26,
+    "npc_pip",
+    "Por baixo da camisa as cartas ficam sequinhas. Eu é que fico com as letras na barriga."
+   ],
+   [
+    26,
+    "npc_sylveth",
+    "Tenho um vaso só de mato. Quero ver quem ganha."
+   ],
+   [
+    26,
+    "npc_corvus",
+    "Que coisa pequena lhe deu alegria hoje? A minha foi uma pera madura."
+   ],
+   [
+    27,
+    "npc_pip",
+    "Descobri um atalho! Demora um pouco mais, mas tem amoras."
+   ],
+   [
+    27,
+    "npc_dagna",
+    "A passagem pro vinte ainda tá fechada. Volta em Brasa. Dá tempo de revisar a picareta e guardar três minérios de ferro."
+   ],
+   [
+    27,
+    "npc_corvus",
+    "Às vezes ensaio um sermão inteiro e acabo dizendo só a última frase."
+   ],
+   [
+    28,
+    "npc_sylveth",
+    "Separei o melhor da colheita pra última feira. As especialidades valem mais hoje."
+   ],
+   [
+    28,
+    "npc_pip",
+    "Qual pé você põe no chão primeiro quando dispara? Agora eu esqueci o meu."
+   ],
+   [
+    28,
+    "npc_gruta",
+    "Descobri quanto é pouco alho. É o que cabe na mão de quem pede."
+   ],
+   [
+    28,
+    "npc_corvus",
+    "Quando recolho as velas, gosto de deixar a menor queimar até o fim."
+   ],
+   [
+    29,
+    "npc_sylveth",
+    "Separei os envelopes de trigo pela sua letra. O mais tortinho ficou pra minha horta."
+   ],
+   [
+    29,
+    "npc_pip",
+    "Na rota de Brasa tem uma caixa baixa. Quando entrego uma ficha, viro pra baixo. Igual você fez."
+   ],
+   [
+    29,
+    "npc_renko",
+    "Com o toldo novo dá pra ver o fundo da banca. Sim, já tirei o pote de lá."
+   ],
+   [
+    29,
+    "npc_corvus",
+    "A porta do templo fica aberta no calor. Pode entrar só pra descansar os pés."
+   ],
+   [
+    30,
+    "npc_pip",
+    "A melhor parte da entrega é ouvir alguém gritar “chegou!” lá pra dentro."
+   ],
+   [
+    30,
+    "npc_liora",
+    "Abri a boca pra cantar e ouvi seis venezianas rangendo no mesmo tom. Que entrada!"
+   ],
+   [
+    30,
+    "npc_corvus",
+    "Maelor sabe de cor as minhas orações. Descobri quando ele me corrigiu lá do fundo."
+   ],
+   [
+    31,
+    "npc_sylveth",
+    "No vaso de mato ganhou uma florzinha azul. Ia arrancar o resto, mas tem outra vindo."
+   ],
+   [
+    31,
+    "npc_pip",
+    "Tô treinando bater na porta com o cotovelo. O joelho assusta."
+   ],
+   [
+    31,
+    "npc_sylveth",
+    "No vaso de mato ganhou uma florzinha azul. Ia arrancar o resto, mas tem outra vindo."
+   ],
+   [
+    31,
+    "npc_corvus",
+    "Uma criança perguntou se Kanthor pesa os sonhos. Pedi até amanhã pra pensar."
+   ],
+   [
+    32,
+    "npc_sylveth",
+    "Prefere a cenoura bem doce ou com aquele gostinho de terra?"
+   ],
+   [
+    32,
+    "npc_pip",
+    "Se eu parar quieto, dá pra ouvir o trigo chacoalhando no bolso. Ó!"
+   ],
+   [
+    32,
+    "npc_dagna",
+    "Enrolei o cabo da pá em pano molhado. Pode rir. Minha mão tá inteira."
+   ],
+   [
+    32,
+    "npc_corvus",
+    "Ouça. Deixei o sino quieto pra cidade ouvir a Fonte. Você trouxe a Água de volta. Quer ficar aqui um pouco?"
+   ],
+   [
+    33,
+    "npc_pip",
+    "Quando você tava lá embaixo, dava pra ver o fundo? É que eu queria saber se tinha fila."
+   ],
+   [
+    33,
+    "npc_gruta",
+    "Provei a água da Fonte pura. Agora sei que o gosto de ferro era da panela."
+   ],
+   [
+    33,
+    "npc_thalindra",
+    "Desde que a Fonte voltou, há um brilho de prata no registro. Preciso de uma amostra. Procure nas galerias de gelo, depois do andar 25."
+   ],
+   [
+    34,
+    "npc_sylveth",
+    "Deixei um pires com água da Fonte e pedrinhas pras abelhas pousarem."
+   ],
+   [
+    34,
+    "npc_pip",
+    "Cronometrei a volta da Fonte. Uma volta dá dois baldes e meio!"
+   ],
+   [
+    34,
+    "npc_renko",
+    "Fiquei vendo as moedas no fundo da Fonte. Cada uma vale um pedido inteiro."
+   ],
+   [
+    34,
+    "npc_thalindra",
+    "Anotei o alcance dos respingos da Fonte. Uma página de anotações bastou, infelizmente."
+   ],
+   [
+    35,
+    "npc_sylveth",
+    "Vou terminar a rega antes das seis. Quero ver o espelho de Alihana no lago."
+   ],
+   [
+    35,
+    "npc_pip",
+    "Tem gente que escreve “urgente” até em convite pra daqui a um mês."
+   ],
+   [
+    35,
+    "npc_liora",
+    "Cantei junto com a Fonte até ficar sem fôlego. Ela ganhou fácil."
+   ],
+   [
+    35,
+    "npc_thalindra",
+    "Os títulos estão salvos. Agora preciso descobrir onde pus a escada."
+   ],
+   [
+    36,
+    "npc_pip",
+    "Passei tão rápido por uma galinha que ela saiu correndo junto. Ganhou."
+   ],
+   [
+    36,
+    "npc_sylveth",
+    "Deixei as duas azuis darem semente. Agora tenho um vaso de mato e seis de esperança."
+   ],
+   [
+    36,
+    "npc_thalindra",
+    "Quando começo a confundir seis com oito, é hora de fechar o livro."
+   ],
+   [
+    37,
+    "npc_sylveth",
+    "Uma abelha dormiu dentro da flor que eu ia cortar. Deixei as duas em paz."
+   ],
+   [
+    37,
+    "npc_pip",
+    "Posso andar um pouco com você? Sem entrega nem nada. Só pra ir junto."
+   ],
+   [
+    37,
+    "npc_dagna",
+    "Enchi o cantil na Fonte. Ainda levanto ele contra a luz por hábito."
+   ],
+   [
+    37,
+    "npc_thalindra",
+    "A letra mais bonita do arquivo está numa reclamação sobre porcos."
+   ],
+   [
+    38,
+    "npc_sylveth",
+    "A hortelã passou por baixo da cerca. Agora o vizinho também toma chá."
+   ],
+   [
+    38,
+    "npc_pip",
+    "A Sylveth adivinha a semente pelo barulho do pacote. Vou misturar duas."
+   ],
+   [
+    38,
+    "npc_gruta",
+    "O freguês do alho voltou com as duas mãos em concha. Tá aprendendo."
+   ],
+   [
+    38,
+    "npc_thalindra",
+    "Tempo úmido. As folhas incham e de repente já não há espaço na estante."
+   ],
+   [
+    39,
+    "npc_pip",
+    "Aposto que chego lá antes do meu assobio. Quer ver?"
+   ],
+   [
+    39,
+    "npc_renko",
+    "Depois daquilo, as caravanas ficaram nervosas. Mercadoria sobe de preço. Mas para você eu seguro o que der — amizade tem desconto."
+   ],
+   [
+    39,
+    "npc_thalindra",
+    "Você marca a página com o quê? Já encontrei até uma meia."
+   ],
+   [
+    40,
+    "npc_sylveth",
+    "Depois do susto, o solo parece mais firme. Ou é impressão de quem só quer ver tudo brotar de novo e esquecer o que tremeu lá embaixo."
+   ],
+   [
+    40,
+    "npc_pip",
+    "Tem um cachorro que já sabe a minha rota. Ele faz ao contrário pra me ver duas vezes."
+   ],
+   [
+    40,
+    "npc_liora",
+    "Acordo com música na cabeça faz anos. Hoje perguntei à Savra quanto tempo eu dormi de verdade."
+   ],
+   [
+    40,
+    "npc_thalindra",
+    "Tenho uma gaveta de chaves sem etiqueta. É uma vergonha particular."
+   ],
+   [
+    41,
+    "npc_sylveth",
+    "Quando a muda se inclina, eu me abaixo pra ver de onde vem a luz."
+   ],
+   [
+    41,
+    "npc_pip",
+    "Já tentou dobrar uma carta de luva? Fica parecendo um bolinho."
+   ],
+   [
+    41,
+    "npc_sylveth",
+    "Quando a muda se inclina, eu me abaixo pra ver de onde vem a luz."
+   ],
+   [
+    41,
+    "npc_brumdar",
+    "Depois daquilo, recebi minério estranho da caverna que CANTA no fogo. Guardei. Metal que canta conta história ruim."
+   ],
+   [
+    41,
+    "npc_thalindra",
+    "Gosto de ler as dedicatórias antes de decidir se levo o livro pra casa."
+   ],
+   [
+    42,
+    "npc_pip",
+    "Descobri um atalho! Demora um pouco mais, mas tem amoras."
+   ],
+   [
+    42,
+    "npc_dagna",
+    "Depois daquilo, achei tijolo ANTIGO escavando fundação. Mais antigo que a cidade. Quem cavou aqui antes de nós? E por quê?"
+   ],
+   [
+    42,
+    "npc_thalindra",
+    "Festival? O arquivo continua aberto. Festa passa; registro fica. Mas confesso que anoto até as datas das festas. Tudo é fonte, um dia."
+   ]
+  ]
+ },
+ {
+  "seed": 257,
+  "profile": "explorador",
+  "mode": "normal",
+  "start": "2026-12-21T03:59:43.522Z",
+  "finish": "2026-12-21T03:59:59.057Z",
+  "visits": 42,
+  "harvests": 15,
+  "contacts": 5,
+  "requests": [],
+  "buys": 15,
+  "peak28": 19,
+  "first19": 11,
+  "first20": 29,
+  "boss": 29,
+  "water": 29,
+  "response": "Ouça. Deixei o sino quieto pra cidade ouvir a Fonte. Você trouxe a Água de volta. Quer ficar aqui um pouco?",
+  "complete": 29,
+  "firstKO": null,
+  "rescue": null,
+  "upgrades": [],
+  "silver": null,
+  "records": null,
+  "peak": 25,
+  "level": 16,
+  "gold": 685,
+  "ko": 0,
+  "main": 6,
+  "lastQuest": "BLOQUEIO Minério de prata",
+  "talks": [
+   [
+    22,
+    "npc_brumdar",
+    "Vou adiantar a forja. Em Brasa, ao meio-dia, até o ferro quer sair daqui."
+   ],
+   [
+    22,
+    "npc_corvus",
+    "Antes de Brasa eu viro os bancos do templo. A sombra da tarde muda de fileira."
+   ],
+   [
+    23,
+    "npc_corvus",
+    "Maelor sabe de cor as minhas orações. Descobri quando ele me corrigiu lá do fundo."
+   ],
+   [
+    24,
+    "npc_corvus",
+    "Uma criança perguntou se Kanthor pesa os sonhos. Pedi até amanhã pra pensar."
+   ],
+   [
+    25,
+    "npc_corvus",
+    "O banco mais procurado do templo é o que pega sol nos pés."
+   ],
+   [
+    26,
+    "npc_sylveth",
+    "Se ainda tem cenoura no chão, dá uma olhada nela antes da virada. Brasa é tempo de trigo."
+   ],
+   [
+    26,
+    "npc_corvus",
+    "Deixo panos na entrada do templo. Já vi gente rezar na chuva por medo de sujar o chão."
+   ],
+   [
+    27,
+    "npc_corvus",
+    "Já comecei uma oração com a lista das compras. Pelo menos lembrei do sal."
+   ],
+   [
+    28,
+    "npc_sylveth",
+    "Separei o melhor da colheita pra última feira. As especialidades valem mais hoje."
+   ],
+   [
+    28,
+    "npc_corvus",
+    "Há quem peça perdão por chorar. Deixo um lenço à vista."
+   ],
+   [
+    29,
+    "npc_sylveth",
+    "Plantei trigo bem cedinho. Agora vou sentar aqui e esperar a sombra me alcançar."
+   ],
+   [
+    29,
+    "npc_corvus",
+    "Ouça. Deixei o sino quieto pra cidade ouvir a Fonte. Você trouxe a Água de volta. Quer ficar aqui um pouco?"
+   ],
+   [
+    30,
+    "npc_thalindra",
+    "Desde que a Fonte voltou, há um brilho de prata no registro. Preciso de uma amostra. Procure nas galerias de gelo, depois do andar 25."
+   ],
+   [
+    31,
+    "npc_sylveth",
+    "Deixei um pires com água da Fonte e pedrinhas pras abelhas pousarem."
+   ],
+   [
+    31,
+    "npc_brumdar",
+    "Fui ouvir a Fonte. Dá pra ouvir até de costas pra praça."
+   ],
+   [
+    31,
+    "npc_thalindra",
+    "Anotei o alcance dos respingos da Fonte. Uma página de anotações bastou, infelizmente."
+   ],
+   [
+    32,
+    "npc_sylveth",
+    "No vaso de mato ganhou uma florzinha azul. Ia arrancar o resto, mas tem outra vindo."
+   ],
+   [
+    32,
+    "npc_thalindra",
+    "Os títulos estão salvos. Agora preciso descobrir onde pus a escada."
+   ],
+   [
+    33,
+    "npc_thalindra",
+    "Quando começo a confundir seis com oito, é hora de fechar o livro."
+   ],
+   [
+    34,
+    "npc_sylveth",
+    "Deixei as duas azuis darem semente. Agora tenho um vaso de mato e seis de esperança."
+   ],
+   [
+    34,
+    "npc_thalindra",
+    "A letra mais bonita do arquivo está numa reclamação sobre porcos."
+   ],
+   [
+    35,
+    "npc_sylveth",
+    "Vou terminar a rega antes das seis. Quero ver o espelho de Alihana no lago."
+   ],
+   [
+    35,
+    "npc_thalindra",
+    "Você marca a página com o quê? Já encontrei até uma meia."
+   ],
+   [
+    36,
+    "npc_thalindra",
+    "Tenho uma gaveta de chaves sem etiqueta. É uma vergonha particular."
+   ],
+   [
+    37,
+    "npc_sylveth",
+    "Depois do susto, o solo parece mais firme. Ou é impressão de quem só quer ver tudo brotar de novo e esquecer o que tremeu lá embaixo."
+   ],
+   [
+    37,
+    "npc_thalindra",
+    "Gosto de ler as dedicatórias antes de decidir se levo o livro pra casa."
+   ],
+   [
+    38,
+    "npc_sylveth",
+    "Se eu te der uma muda e ela morrer, pode me contar. Já perdi até hortelã."
+   ],
+   [
+    38,
+    "npc_thalindra",
+    "Tempo úmido. As folhas incham e de repente já não há espaço na estante."
+   ],
+   [
+    39,
+    "npc_thalindra",
+    "Posso te mostrar um rascunho qualquer dia? Ainda tem mais perguntas que respostas."
+   ],
+   [
+    40,
+    "npc_sylveth",
+    "Prefere a cenoura bem doce ou com aquele gostinho de terra?"
+   ],
+   [
+    40,
+    "npc_thalindra",
+    "Quem inventou a letra miúda tinha olhos excelentes e pouca consideração."
+   ],
+   [
+    41,
+    "npc_sylveth",
+    "Uma abelha dormiu dentro da flor que eu ia cortar. Deixei as duas em paz."
+   ],
+   [
+    41,
+    "npc_thalindra",
+    "Copiei uma receita com tanto cuidado que copiei até a mancha de molho."
+   ],
+   [
+    42,
+    "npc_thalindra",
+    "Festival? O arquivo continua aberto. Festa passa; registro fica. Mas confesso que anoto até as datas das festas. Tudo é fonte, um dia."
+   ]
+  ]
+ },
+ {
+  "seed": 257,
+  "profile": "altruista",
+  "mode": "normal",
+  "start": "2026-12-21T03:59:59.062Z",
+  "finish": "2026-12-21T04:00:00.456Z",
+  "visits": 1,
+  "harvests": 35,
+  "contacts": 9,
+  "requests": [
+   "sq_pip_1",
+   "sq_sylveth_1",
+   "sq_dagna_1",
+   "sq_renko_1",
+   "sq_liora_1"
+  ],
+  "buys": 37,
+  "peak28": 1,
+  "first19": null,
+  "first20": null,
+  "boss": null,
+  "water": null,
+  "complete": null,
+  "firstKO": null,
+  "rescue": null,
+  "upgrades": [],
+  "silver": null,
+  "records": null,
+  "peak": 1,
+  "level": 3,
+  "gold": 1053,
+  "ko": 0,
+  "main": 3,
+  "lastQuest": "BLOQUEIO Alcance o andar 5 · 1/5",
+  "talks": [
+   [
+    22,
+    "npc_pip",
+    "Tô mudando a rota pra Brasa. Se eu correr por aqui, só pego sol em uma orelha."
+   ],
+   [
+    22,
+    "npc_sylveth",
+    "Se ainda tem cenoura no chão, dá uma olhada nela antes da virada. Brasa é tempo de trigo."
+   ],
+   [
+    22,
+    "npc_dagna",
+    "Passei a mão no cabo da pá. Mais dois dias desse sol e eu frito um ovo nele."
+   ],
+   [
+    22,
+    "npc_gruta",
+    "Último caldo grosso de Semeio. Raspa bem a tigela que vou testar uma coisa amanhã."
+   ],
+   [
+    22,
+    "npc_renko",
+    "Comprei um toldo. Caro? Imagina. Vou pôr a banca dois passos mais pra frente e vender na sombra."
+   ],
+   [
+    22,
+    "npc_liora",
+    "Vou cantar mais cedo em Brasa. Quero pegar a hora em que o povo abre as janelas."
+   ],
+   [
+    23,
+    "npc_pip",
+    "Aposto que chego lá antes do meu assobio. Quer ver?"
+   ],
+   [
+    23,
+    "npc_sylveth",
+    "Guardo os cabos das enxadas quebradas. Dão ótimas estacas."
+   ],
+   [
+    23,
+    "npc_dagna",
+    "Olha a risca branca nessa pedra. Dá a volta inteira."
+   ],
+   [
+    23,
+    "npc_gruta",
+    "Tem dia que eu queria chegar e ver a mesa posta pra mim. Até prato lascado servia."
+   ],
+   [
+    23,
+    "npc_renko",
+    "Um freguês pediu desconto por levar a caixa toda. Só tinha uma maçã."
+   ],
+   [
+    23,
+    "npc_liora",
+    "Hoje é minha vez de desafinar nos parabéns. Você começa?"
+   ],
+   [
+    24,
+    "npc_sylveth",
+    "O Pip me trouxe uma semente presa na meia. Veio perguntar se precisava voltar a pé pra plantar."
+   ],
+   [
+    24,
+    "npc_pip",
+    "Tem um cachorro que já sabe a minha rota. Ele faz ao contrário pra me ver duas vezes."
+   ],
+   [
+    24,
+    "npc_sylveth",
+    "O Pip me trouxe uma semente presa na meia. Veio perguntar se precisava voltar a pé pra plantar."
+   ],
+   [
+    24,
+    "npc_dagna",
+    "Depois de um turno comprido, até colher de sopa pesa."
+   ],
+   [
+    24,
+    "npc_gruta",
+    "A mesa do canto manca de novo. Alguém leu o calço."
+   ],
+   [
+    24,
+    "npc_renko",
+    "Gosto de moeda velha. Já passou por muita mão pra ter tanta vergonha de sair da sua."
+   ],
+   [
+    24,
+    "npc_liora",
+    "Ouvi uma roda de carroça desafinar na curva. Deu uma valsa linda."
+   ],
+   [
+    25,
+    "npc_pip",
+    "Já tentou dobrar uma carta de luva? Fica parecendo um bolinho."
+   ],
+   [
+    25,
+    "npc_sylveth",
+    "Cheire os dedos depois de colher tomate. Até de olhos fechados dá pra ver o verão."
+   ],
+   [
+    25,
+    "npc_dagna",
+    "Ganhei um pente fino. Ótimo pra tirar areia das juntas da lanterna."
+   ],
+   [
+    25,
+    "npc_gruta",
+    "Me conta uma coisa. Você também abre a tampa toda vez que passa pela panela?"
+   ],
+   [
+    25,
+    "npc_renko",
+    "Sabe o que mais me custa na loja? O barbante. Faço laço demais."
+   ],
+   [
+    25,
+    "npc_liora",
+    "Tem gente que canta de olho fechado e acerta cada mesa com o quadril. Eu."
+   ],
+   [
+    26,
+    "npc_sylveth",
+    "Que chuva boa. Dá tempo de a terra beber entre uma gota e outra."
+   ],
+   [
+    26,
+    "npc_pip",
+    "Por baixo da camisa as cartas ficam sequinhas. Eu é que fico com as letras na barriga."
+   ],
+   [
+    26,
+    "npc_sylveth",
+    "Que chuva boa. Dá tempo de a terra beber entre uma gota e outra."
+   ],
+   [
+    26,
+    "npc_dagna",
+    "Barro vermelho. Vou ter que lavar a bota antes de descobrir de que cor ela era."
+   ],
+   [
+    26,
+    "npc_gruta",
+    "Dia de chuva todo mundo quer o lugar perto do fogo. Eu queria cinco minutos longe dele."
+   ],
+   [
+    26,
+    "npc_renko",
+    "Devia vender capa na porta e toalha no fundo da loja."
+   ],
+   [
+    26,
+    "npc_liora",
+    "Cada telhado toca uma parte. O de lata quer fazer o solo."
+   ],
+   [
+    27,
+    "npc_pip",
+    "Descobri um atalho! Demora um pouco mais, mas tem amoras."
+   ],
+   [
+    27,
+    "npc_sylveth",
+    "Tenho um vaso só de mato. Quero ver quem ganha."
+   ],
+   [
+    27,
+    "npc_dagna",
+    "Qual é a primeira coisa que você tira quando chega em casa? Eu solto o cinto na rua mesmo."
+   ],
+   [
+    27,
+    "npc_gruta",
+    "Fui ensinar uma receita e me pediram medida. Tive que emprestar minha caneca."
+   ],
+   [
+    27,
+    "npc_renko",
+    "Tenho uma prateleira só pra coisas que alguém jurou que ia voltar pra buscar."
+   ],
+   [
+    27,
+    "npc_liora",
+    "Gosto quando alguém puxa o refrão cedo demais. Dá pra ouvir a vontade."
+   ],
+   [
+    28,
+    "npc_sylveth",
+    "Separei o melhor da colheita pra última feira. As especialidades valem mais hoje."
+   ],
+   [
+    28,
+    "npc_pip",
+    "Qual pé você põe no chão primeiro quando dispara? Agora eu esqueci o meu."
+   ],
+   [
+    28,
+    "npc_sylveth",
+    "Separei o melhor da colheita pra última feira. As especialidades valem mais hoje."
+   ],
+   [
+    28,
+    "npc_dagna",
+    "Levo duas meias a mais pra mina. Uma pra cada pé, antes que pergunte."
+   ],
+   [
+    28,
+    "npc_gruta",
+    "Já vi briga acabar porque chegou a sobremesa. Faço duas por garantia."
+   ],
+   [
+    28,
+    "npc_renko",
+    "Última feira! Hoje pago mais pelas especialidades daqui. Aproveita antes que eu faça as contas."
+   ],
+   [
+    28,
+    "npc_liora",
+    "Fiz uma cantiga pra espantar mosquitos. Eles sabem a segunda voz."
+   ],
+   [
+    29,
+    "npc_sylveth",
+    "Separei os envelopes de trigo pela sua letra. O mais tortinho ficou pra minha horta."
+   ],
+   [
+    29,
+    "npc_pip",
+    "Na rota de Brasa tem uma caixa baixa. Quando entrego uma ficha, viro pra baixo. Igual você fez."
+   ],
+   [
+    29,
+    "npc_sylveth",
+    "Separei os envelopes de trigo pela sua letra. O mais tortinho ficou pra minha horta."
+   ],
+   [
+    29,
+    "npc_dagna",
+    "Enrolei o cabo da pá em pano molhado. Pode rir. Minha mão tá inteira."
+   ],
+   [
+    29,
+    "npc_gruta",
+    "A Liora acordou a rua cantando. Servi sopa fria no desjejum e ainda pediram bis."
+   ],
+   [
+    29,
+    "npc_renko",
+    "Com o toldo novo dá pra ver o fundo da banca. Sim, já tirei o pote de lá."
+   ],
+   [
+    29,
+    "npc_liora",
+    "Cantei nosso verso na primeira manhã de Brasa. Alguém na janela inventou outro pior. Perdemos!"
+   ],
+   [
+    30,
+    "npc_pip",
+    "A melhor parte da entrega é ouvir alguém gritar “chegou!” lá pra dentro."
+   ],
+   [
+    30,
+    "npc_sylveth",
+    "Prefere a cenoura bem doce ou com aquele gostinho de terra?"
+   ],
+   [
+    30,
+    "npc_dagna",
+    "Marquei minha caneca com um prego. Agora todo mundo quer uma igual."
+   ],
+   [
+    30,
+    "npc_gruta",
+    "O primeiro bolinho sai torto. Esse é meu."
+   ],
+   [
+    30,
+    "npc_renko",
+    "Já reparou que o preço parece menor escrito a lápis?"
+   ],
+   [
+    30,
+    "npc_liora",
+    "Você bate o ritmo com a ponta do pé ou com o calcanhar?"
+   ],
+   [
+    31,
+    "npc_sylveth",
+    "Uma abelha dormiu dentro da flor que eu ia cortar. Deixei as duas em paz."
+   ],
+   [
+    31,
+    "npc_pip",
+    "Tô treinando bater na porta com o cotovelo. O joelho assusta."
+   ],
+   [
+    31,
+    "npc_sylveth",
+    "Uma abelha dormiu dentro da flor que eu ia cortar. Deixei as duas em paz."
+   ],
+   [
+    31,
+    "npc_dagna",
+    "O cobre mais bonito que achei cabe debaixo da unha."
+   ],
+   [
+    31,
+    "npc_gruta",
+    "Gosto de mesa cheia. Só não gosto de cotovelo dentro da travessa."
+   ],
+   [
+    31,
+    "npc_renko",
+    "O melhor negócio que fiz foi comprar um banco alto. Meus joelhos agradecem."
+   ],
+   [
+    31,
+    "npc_liora",
+    "Uma vez pediram bis do intervalo. Até hoje eu rio."
+   ],
+   [
+    32,
+    "npc_sylveth",
+    "Se eu te der uma muda e ela morrer, pode me contar. Já perdi até hortelã."
+   ],
+   [
+    32,
+    "npc_pip",
+    "Se eu parar quieto, dá pra ouvir o trigo chacoalhando no bolso. Ó!"
+   ],
+   [
+    32,
+    "npc_sylveth",
+    "Se eu te der uma muda e ela morrer, pode me contar. Já perdi até hortelã."
+   ],
+   [
+    32,
+    "npc_dagna",
+    "Gosto de pegar o primeiro turno. Ainda tem estrela quando eu saio de casa."
+   ],
+   [
+    32,
+    "npc_gruta",
+    "Uma pitada de sal no doce e todo mundo pergunta que fruta é."
+   ],
+   [
+    32,
+    "npc_renko",
+    "Quanto vale uma tarde de folga? Ainda tô juntando."
+   ],
+   [
+    32,
+    "npc_liora",
+    "Tem palavra que só cabe na música se eu engolir metade."
+   ],
+   [
+    33,
+    "npc_pip",
+    "Tem gente que escreve “urgente” até em convite pra daqui a um mês."
+   ],
+   [
+    33,
+    "npc_sylveth",
+    "A hortelã passou por baixo da cerca. Agora o vizinho também toma chá."
+   ],
+   [
+    33,
+    "npc_dagna",
+    "Dá pra saber quem usou a minha pá pela altura da lama no cabo."
+   ],
+   [
+    33,
+    "npc_gruta",
+    "Se a Liora esticar mais uma nota, dá tempo de virar a fornada antes do aplauso."
+   ],
+   [
+    33,
+    "npc_renko",
+    "Meu lápis sumiu de novo. Olha atrás da minha orelha pra mim?"
+   ],
+   [
+    33,
+    "npc_liora",
+    "Quando esqueço a rima, aponto pra plateia. Sempre sai alguma coisa."
+   ],
+   [
+    34,
+    "npc_sylveth",
+    "Quando a muda se inclina, eu me abaixo pra ver de onde vem a luz."
+   ],
+   [
+    34,
+    "npc_pip",
+    "Passei tão rápido por uma galinha que ela saiu correndo junto. Ganhou."
+   ],
+   [
+    34,
+    "npc_sylveth",
+    "Quando a muda se inclina, eu me abaixo pra ver de onde vem a luz."
+   ],
+   [
+    34,
+    "npc_dagna",
+    "Se eu cochilar no meio da conversa, continua. Gosto da sua voz."
+   ],
+   [
+    34,
+    "npc_gruta",
+    "Se for elogiar a sopa, raspa o fundo. Da cozinha eu ouço."
+   ],
+   [
+    34,
+    "npc_renko",
+    "Aceito conselho de graça. Se for bom, a gente discute o preço do próximo."
+   ],
+   [
+    34,
+    "npc_liora",
+    "Já tentou cantar sorrindo? O som fica mais claro. Até em canção triste."
+   ],
+   [
+    35,
+    "npc_sylveth",
+    "Vou terminar a rega antes das seis. Quero ver o espelho de Alihana no lago."
+   ],
+   [
+    35,
+    "npc_pip",
+    "Posso andar um pouco com você? Sem entrega nem nada. Só pra ir junto."
+   ],
+   [
+    35,
+    "npc_sylveth",
+    "Vou terminar a rega antes das seis. Quero ver o espelho de Alihana no lago."
+   ],
+   [
+    35,
+    "npc_dagna",
+    "Odeio bolso raso. A gente abaixa e lá se vai a coleção."
+   ],
+   [
+    35,
+    "npc_gruta",
+    "Tem quem peça pouco alho. Nunca entendi quanto é isso."
+   ],
+   [
+    35,
+    "npc_renko",
+    "Espelho de Alihana, no lago depois das seis. Entrada franca. Já me perguntaram três vezes."
+   ],
+   [
+    35,
+    "npc_liora",
+    "Com você eu posso parar no meio da música e contar por que escolhi uma palavra."
+   ],
+   [
+    36,
+    "npc_pip",
+    "A Sylveth adivinha a semente pelo barulho do pacote. Vou misturar duas."
+   ],
+   [
+    36,
+    "npc_sylveth",
+    "Toda vez que compro uma cesta bonita acabo plantando alguma coisa nela."
+   ],
+   [
+    36,
+    "npc_dagna",
+    "Olha a risca branca nessa pedra. Dá a volta inteira."
+   ],
+   [
+    36,
+    "npc_gruta",
+    "Pão amanhecido com manteiga na chapa. Quem foi que disse que ontem não presta?"
+   ],
+   [
+    36,
+    "npc_renko",
+    "Quando você passa só pra conversar, até esqueço de oferecer alguma coisa. Quase."
+   ],
+   [
+    36,
+    "npc_liora",
+    "A Gruta diz que não canta. Escuta quando ela amassa o pão."
+   ],
+   [
+    37,
+    "npc_sylveth",
+    "Quem deu nome à erva-cidreira devia ter provado o talo também."
+   ],
+   [
+    37,
+    "npc_pip",
+    "Aposto que chego lá antes do meu assobio. Quer ver?"
+   ],
+   [
+    37,
+    "npc_sylveth",
+    "Quem deu nome à erva-cidreira devia ter provado o talo também."
+   ],
+   [
+    37,
+    "npc_dagna",
+    "Depois de um turno comprido, até colher de sopa pesa."
+   ],
+   [
+    37,
+    "npc_gruta",
+    "Tem dia que eu queria chegar e ver a mesa posta pra mim. Até prato lascado servia."
+   ],
+   [
+    37,
+    "npc_renko",
+    "Hoje aceito elogios em vez de troco. Capriche."
+   ],
+   [
+    37,
+    "npc_liora",
+    "Que palavra você gosta de dizer só pelo som? A minha é “redemoinho”."
+   ],
+   [
+    38,
+    "npc_sylveth",
+    "Ainda me custa arrancar os brotos que nascem juntos demais."
+   ],
+   [
+    38,
+    "npc_pip",
+    "Tem um cachorro que já sabe a minha rota. Ele faz ao contrário pra me ver duas vezes."
+   ],
+   [
+    38,
+    "npc_sylveth",
+    "Ainda me custa arrancar os brotos que nascem juntos demais."
+   ],
+   [
+    38,
+    "npc_dagna",
+    "Ganhei um pente fino. Ótimo pra tirar areia das juntas da lanterna."
+   ],
+   [
+    38,
+    "npc_gruta",
+    "A mesa do canto manca de novo. Alguém leu o calço."
+   ],
+   [
+    38,
+    "npc_renko",
+    "Qual dos três sorrisos eu uso pra pedir um favor? É pra um amigo."
+   ],
+   [
+    38,
+    "npc_liora",
+    "Ouvi uma roda de carroça desafinar na curva. Deu uma valsa linda."
+   ],
+   [
+    39,
+    "npc_pip",
+    "Já tentou dobrar uma carta de luva? Fica parecendo um bolinho."
+   ],
+   [
+    39,
+    "npc_sylveth",
+    "Guardo os cabos das enxadas quebradas. Dão ótimas estacas."
+   ],
+   [
+    39,
+    "npc_dagna",
+    "Qual é a primeira coisa que você tira quando chega em casa? Eu solto o cinto na rua mesmo."
+   ],
+   [
+    39,
+    "npc_gruta",
+    "Me conta uma coisa. Você também abre a tampa toda vez que passa pela panela?"
+   ],
+   [
+    39,
+    "npc_renko",
+    "Um freguês pediu desconto por levar a caixa toda. Só tinha uma maçã."
+   ],
+   [
+    39,
+    "npc_liora",
+    "Tem gente que canta de olho fechado e acerta cada mesa com o quadril. Eu."
+   ],
+   [
+    40,
+    "npc_sylveth",
+    "O Pip me trouxe uma semente presa na meia. Veio perguntar se precisava voltar a pé pra plantar."
+   ],
+   [
+    40,
+    "npc_pip",
+    "Descobri um atalho! Demora um pouco mais, mas tem amoras."
+   ],
+   [
+    40,
+    "npc_sylveth",
+    "O Pip me trouxe uma semente presa na meia. Veio perguntar se precisava voltar a pé pra plantar."
+   ],
+   [
+    40,
+    "npc_dagna",
+    "Levo duas meias a mais pra mina. Uma pra cada pé, antes que pergunte."
+   ],
+   [
+    40,
+    "npc_gruta",
+    "Fui ensinar uma receita e me pediram medida. Tive que emprestar minha caneca."
+   ],
+   [
+    40,
+    "npc_renko",
+    "Gosto de moeda velha. Já passou por muita mão pra ter tanta vergonha de sair da sua."
+   ],
+   [
+    40,
+    "npc_liora",
+    "Gosto quando alguém puxa o refrão cedo demais. Dá pra ouvir a vontade."
+   ],
+   [
+    41,
+    "npc_sylveth",
+    "Cheire os dedos depois de colher tomate. Até de olhos fechados dá pra ver o verão."
+   ],
+   [
+    41,
+    "npc_pip",
+    "Qual pé você põe no chão primeiro quando dispara? Agora eu esqueci o meu."
+   ],
+   [
+    41,
+    "npc_sylveth",
+    "Cheire os dedos depois de colher tomate. Até de olhos fechados dá pra ver o verão."
+   ],
+   [
+    41,
+    "npc_dagna",
+    "Marquei minha caneca com um prego. Agora todo mundo quer uma igual."
+   ],
+   [
+    41,
+    "npc_gruta",
+    "Já vi briga acabar porque chegou a sobremesa. Faço duas por garantia."
+   ],
+   [
+    41,
+    "npc_renko",
+    "Sabe o que mais me custa na loja? O barbante. Faço laço demais."
+   ],
+   [
+    41,
+    "npc_liora",
+    "Fiz uma cantiga pra espantar mosquitos. Eles sabem a segunda voz."
+   ],
+   [
+    42,
+    "npc_pip",
+    "A melhor parte da entrega é ouvir alguém gritar “chegou!” lá pra dentro."
+   ],
+   [
+    42,
+    "npc_sylveth",
+    "Vira as folhas com cuidado. Sob Senya pode ter uma abóbora rubra escondida ali."
+   ],
+   [
+    42,
+    "npc_dagna",
+    "O cobre mais bonito que achei cabe debaixo da unha."
+   ],
+   [
+    42,
+    "npc_gruta",
+    "O primeiro bolinho sai torto. Esse é meu."
+   ],
+   [
+    42,
+    "npc_renko",
+    "Antes de vender a colheita, confere a cor. Senya já me rendeu uma abóbora rubra."
+   ],
+   [
+    42,
+    "npc_liora",
+    "Você bate o ritmo com a ponta do pé ou com o calcanhar?"
+   ]
+  ]
+ },
+ {
+  "seed": 257,
+  "profile": "oportunista",
+  "mode": "normal",
+  "start": "2026-12-21T04:00:00.459Z",
+  "finish": "2026-12-21T04:00:02.220Z",
+  "visits": 1,
+  "harvests": 77,
+  "contacts": 5,
+  "requests": [
+   "sq_pip_1"
+  ],
+  "buys": 85,
+  "peak28": 1,
+  "first19": null,
+  "first20": null,
+  "boss": null,
+  "water": null,
+  "complete": null,
+  "firstKO": null,
+  "rescue": null,
+  "upgrades": [],
+  "silver": null,
+  "records": null,
+  "peak": 1,
+  "level": 2,
+  "gold": 2149,
+  "ko": 0,
+  "main": 3,
+  "lastQuest": "BLOQUEIO Alcance o andar 5 · 1/5",
+  "talks": [
+   [
+    22,
+    "npc_pip",
+    "Tô mudando a rota pra Brasa. Se eu correr por aqui, só pego sol em uma orelha."
+   ],
+   [
+    23,
+    "npc_sylveth",
+    "Se ainda tem cenoura no chão, dá uma olhada nela antes da virada. Brasa é tempo de trigo."
+   ],
+   [
+    23,
+    "npc_pip",
+    "Qual pé você põe no chão primeiro quando dispara? Agora eu esqueci o meu."
+   ],
+   [
+    24,
+    "npc_sylveth",
+    "A hortelã passou por baixo da cerca. Agora o vizinho também toma chá."
+   ],
+   [
+    24,
+    "npc_pip",
+    "A melhor parte da entrega é ouvir alguém gritar “chegou!” lá pra dentro."
+   ],
+   [
+    25,
+    "npc_pip",
+    "Tô treinando bater na porta com o cotovelo. O joelho assusta."
+   ],
+   [
+    26,
+    "npc_sylveth",
+    "Quando a muda se inclina, eu me abaixo pra ver de onde vem a luz."
+   ],
+   [
+    26,
+    "npc_pip",
+    "Por baixo da camisa as cartas ficam sequinhas. Eu é que fico com as letras na barriga."
+   ],
+   [
+    27,
+    "npc_pip",
+    "Se eu parar quieto, dá pra ouvir o trigo chacoalhando no bolso. Ó!"
+   ],
+   [
+    28,
+    "npc_sylveth",
+    "Separei o melhor da colheita pra última feira. As especialidades valem mais hoje."
+   ],
+   [
+    28,
+    "npc_pip",
+    "Tem gente que escreve “urgente” até em convite pra daqui a um mês."
+   ],
+   [
+    29,
+    "npc_sylveth",
+    "Plantei girassóis na rota nova do Pip. Até crescerem, dei um chapéu pra ele."
+   ],
+   [
+    29,
+    "npc_pip",
+    "Com esse vento de Brasa eu prendo a ficha por dentro. Se cair, deixa que eu leio o endereço."
+   ],
+   [
+    30,
+    "npc_sylveth",
+    "Toda vez que compro uma cesta bonita acabo plantando alguma coisa nela."
+   ],
+   [
+    30,
+    "npc_pip",
+    "Passei tão rápido por uma galinha que ela saiu correndo junto. Ganhou."
+   ],
+   [
+    31,
+    "npc_sylveth",
+    "Quem deu nome à erva-cidreira devia ter provado o talo também."
+   ],
+   [
+    31,
+    "npc_pip",
+    "A Sylveth adivinha a semente pelo barulho do pacote. Vou misturar duas."
+   ],
+   [
+    32,
+    "npc_sylveth",
+    "Ainda me custa arrancar os brotos que nascem juntos demais."
+   ],
+   [
+    32,
+    "npc_pip",
+    "Aposto que chego lá antes do meu assobio. Quer ver?"
+   ],
+   [
+    33,
+    "npc_sylveth",
+    "Guardo os cabos das enxadas quebradas. Dão ótimas estacas."
+   ],
+   [
+    33,
+    "npc_pip",
+    "Tem um cachorro que já sabe a minha rota. Ele faz ao contrário pra me ver duas vezes."
+   ],
+   [
+    34,
+    "npc_sylveth",
+    "O Pip me trouxe uma semente presa na meia. Veio perguntar se precisava voltar a pé pra plantar."
+   ],
+   [
+    34,
+    "npc_pip",
+    "Já tentou dobrar uma carta de luva? Fica parecendo um bolinho."
+   ],
+   [
+    35,
+    "npc_sylveth",
+    "Vou terminar a rega antes das seis. Quero ver o espelho de Alihana no lago."
+   ],
+   [
+    35,
+    "npc_pip",
+    "Descobri um atalho! Demora um pouco mais, mas tem amoras."
+   ],
+   [
+    36,
+    "npc_sylveth",
+    "Cheire os dedos depois de colher tomate. Até de olhos fechados dá pra ver o verão."
+   ],
+   [
+    36,
+    "npc_pip",
+    "Qual pé você põe no chão primeiro quando dispara? Agora eu esqueci o meu."
+   ],
+   [
+    37,
+    "npc_sylveth",
+    "Tenho um vaso só de mato. Quero ver quem ganha."
+   ],
+   [
+    37,
+    "npc_pip",
+    "A melhor parte da entrega é ouvir alguém gritar “chegou!” lá pra dentro."
+   ],
+   [
+    38,
+    "npc_sylveth",
+    "Que chuva boa. Dá tempo de a terra beber entre uma gota e outra."
+   ],
+   [
+    38,
+    "npc_pip",
+    "Tô treinando bater na porta com o cotovelo. O joelho assusta."
+   ],
+   [
+    39,
+    "npc_sylveth",
+    "Prefere a cenoura bem doce ou com aquele gostinho de terra?"
+   ],
+   [
+    39,
+    "npc_pip",
+    "Se eu parar quieto, dá pra ouvir o trigo chacoalhando no bolso. Ó!"
+   ],
+   [
+    40,
+    "npc_sylveth",
+    "Uma abelha dormiu dentro da flor que eu ia cortar. Deixei as duas em paz."
+   ],
+   [
+    40,
+    "npc_pip",
+    "Tem gente que escreve “urgente” até em convite pra daqui a um mês."
+   ],
+   [
+    41,
+    "npc_sylveth",
+    "Se eu te der uma muda e ela morrer, pode me contar. Já perdi até hortelã."
+   ],
+   [
+    41,
+    "npc_pip",
+    "Passei tão rápido por uma galinha que ela saiu correndo junto. Ganhou."
+   ],
+   [
+    42,
+    "npc_sylveth",
+    "Vira as folhas com cuidado. Sob Senya pode ter uma abóbora rubra escondida ali."
+   ],
+   [
+    42,
+    "npc_pip",
+    "A Sylveth adivinha a semente pelo barulho do pacote. Vou misturar duas."
+   ]
+  ]
+ },
+ {
+  "seed": 512,
+  "profile": "misto",
+  "mode": "normal",
+  "start": "2026-12-21T04:00:02.228Z",
+  "finish": "2026-12-21T04:00:07.620Z",
+  "visits": 18,
+  "harvests": 35,
+  "contacts": 9,
+  "requests": [
+   "sq_pip_1",
+   "sq_sylveth_1",
+   "sq_renko_1"
+  ],
+  "buys": 44,
+  "peak28": 9,
+  "first19": null,
+  "first20": null,
+  "boss": null,
+  "water": null,
+  "complete": null,
+  "firstKO": 9,
+  "rescue": null,
+  "upgrades": [],
+  "silver": null,
+  "records": null,
+  "peak": 9,
+  "level": 4,
+  "gold": 573,
+  "ko": 1,
+  "main": 4,
+  "lastQuest": "BLOQUEIO Alcance o andar 10 · 9/10",
+  "talks": [
+   [
+    22,
+    "npc_sylveth",
+    "Se ainda tem cenoura no chão, dá uma olhada nela antes da virada. Brasa é tempo de trigo."
+   ],
+   [
+    22,
+    "npc_pip",
+    "Tô mudando a rota pra Brasa. Se eu correr por aqui, só pego sol em uma orelha."
+   ],
+   [
+    22,
+    "npc_dagna",
+    "Passei a mão no cabo da pá. Mais dois dias desse sol e eu frito um ovo nele."
+   ],
+   [
+    23,
+    "npc_pip",
+    "A Sylveth adivinha a semente pelo barulho do pacote. Vou misturar duas."
+   ],
+   [
+    23,
+    "npc_gruta",
+    "Último caldo grosso de Semeio. Raspa bem a tigela que vou testar uma coisa amanhã."
+   ],
+   [
+    24,
+    "npc_pip",
+    "Aposto que chego lá antes do meu assobio. Quer ver?"
+   ],
+   [
+    24,
+    "npc_renko",
+    "Comprei um toldo. Caro? Imagina. Vou pôr a banca dois passos mais pra frente e vender na sombra."
+   ],
+   [
+    25,
+    "npc_sylveth",
+    "No vaso de mato ganhou uma florzinha azul. Ia arrancar o resto, mas tem outra vindo."
+   ],
+   [
+    25,
+    "npc_pip",
+    "Tem um cachorro que já sabe a minha rota. Ele faz ao contrário pra me ver duas vezes."
+   ],
+   [
+    25,
+    "npc_liora",
+    "Vou cantar mais cedo em Brasa. Quero pegar a hora em que o povo abre as janelas."
+   ],
+   [
+    26,
+    "npc_sylveth",
+    "Se eu te der uma muda e ela morrer, pode me contar. Já perdi até hortelã."
+   ],
+   [
+    26,
+    "npc_pip",
+    "Por baixo da camisa as cartas ficam sequinhas. Eu é que fico com as letras na barriga."
+   ],
+   [
+    26,
+    "npc_sylveth",
+    "Se eu te der uma muda e ela morrer, pode me contar. Já perdi até hortelã."
+   ],
+   [
+    27,
+    "npc_pip",
+    "Já tentou dobrar uma carta de luva? Fica parecendo um bolinho."
+   ],
+   [
+    27,
+    "npc_dagna",
+    "Costurei o fundo do bolso até o joelho. Agora cabe a coleção inteira."
+   ],
+   [
+    28,
+    "npc_pip",
+    "Descobri um atalho! Demora um pouco mais, mas tem amoras."
+   ],
+   [
+    28,
+    "npc_gruta",
+    "Descobri quanto é pouco alho. É o que cabe na mão de quem pede."
+   ],
+   [
+    29,
+    "npc_sylveth",
+    "Separei os envelopes de trigo pela sua letra. O mais tortinho ficou pra minha horta."
+   ],
+   [
+    29,
+    "npc_pip",
+    "Na rota de Brasa tem uma caixa baixa. Quando entrego uma ficha, viro pra baixo. Igual você fez."
+   ],
+   [
+    29,
+    "npc_renko",
+    "Com o toldo novo dá pra ver o fundo da banca. Sim, já tirei o pote de lá."
+   ],
+   [
+    30,
+    "npc_pip",
+    "Qual pé você põe no chão primeiro quando dispara? Agora eu esqueci o meu."
+   ],
+   [
+    30,
+    "npc_liora",
+    "Abri a boca pra cantar e ouvi seis venezianas rangendo no mesmo tom. Que entrada!"
+   ],
+   [
+    31,
+    "npc_sylveth",
+    "Deixei as duas azuis darem semente. Agora tenho um vaso de mato e seis de esperança."
+   ],
+   [
+    31,
+    "npc_pip",
+    "A melhor parte da entrega é ouvir alguém gritar “chegou!” lá pra dentro."
+   ],
+   [
+    31,
+    "npc_sylveth",
+    "Deixei as duas azuis darem semente. Agora tenho um vaso de mato e seis de esperança."
+   ],
+   [
+    32,
+    "npc_sylveth",
+    "Prefere a cenoura bem doce ou com aquele gostinho de terra?"
+   ],
+   [
+    32,
+    "npc_pip",
+    "Tô treinando bater na porta com o cotovelo. O joelho assusta."
+   ],
+   [
+    32,
+    "npc_dagna",
+    "Enrolei o cabo da pá em pano molhado. Pode rir. Minha mão tá inteira."
+   ],
+   [
+    33,
+    "npc_pip",
+    "Se eu parar quieto, dá pra ouvir o trigo chacoalhando no bolso. Ó!"
+   ],
+   [
+    33,
+    "npc_gruta",
+    "A Liora acordou a rua cantando. Servi sopa fria no desjejum e ainda pediram bis."
+   ],
+   [
+    34,
+    "npc_sylveth",
+    "Uma abelha dormiu dentro da flor que eu ia cortar. Deixei as duas em paz."
+   ],
+   [
+    34,
+    "npc_pip",
+    "Tem gente que escreve “urgente” até em convite pra daqui a um mês."
+   ],
+   [
+    34,
+    "npc_renko",
+    "Qual dos três sorrisos eu uso pra pedir um favor? É pra um amigo."
+   ],
+   [
+    35,
+    "npc_sylveth",
+    "Vou terminar a rega antes das seis. Quero ver o espelho de Alihana no lago."
+   ],
+   [
+    35,
+    "npc_pip",
+    "Passei tão rápido por uma galinha que ela saiu correndo junto. Ganhou."
+   ],
+   [
+    35,
+    "npc_liora",
+    "Lubrificaram a roda da minha valsa. Passei a manhã tentando lembrar como ela rangia."
+   ],
+   [
+    36,
+    "npc_pip",
+    "Posso andar um pouco com você? Sem entrega nem nada. Só pra ir junto."
+   ],
+   [
+    36,
+    "npc_sylveth",
+    "A hortelã passou por baixo da cerca. Agora o vizinho também toma chá."
+   ],
+   [
+    37,
+    "npc_sylveth",
+    "Quando a muda se inclina, eu me abaixo pra ver de onde vem a luz."
+   ],
+   [
+    37,
+    "npc_pip",
+    "A Sylveth adivinha a semente pelo barulho do pacote. Vou misturar duas."
+   ],
+   [
+    37,
+    "npc_dagna",
+    "Tirei metade das pedras do bolso. Tava andando em círculo."
+   ],
+   [
+    38,
+    "npc_sylveth",
+    "Toda vez que compro uma cesta bonita acabo plantando alguma coisa nela."
+   ],
+   [
+    38,
+    "npc_pip",
+    "Aposto que chego lá antes do meu assobio. Quer ver?"
+   ],
+   [
+    38,
+    "npc_gruta",
+    "O freguês do alho voltou com as duas mãos em concha. Tá aprendendo."
+   ],
+   [
+    39,
+    "npc_pip",
+    "Tem um cachorro que já sabe a minha rota. Ele faz ao contrário pra me ver duas vezes."
+   ],
+   [
+    39,
+    "npc_renko",
+    "Um freguês pediu desconto por levar a caixa toda. Só tinha uma maçã."
+   ],
+   [
+    40,
+    "npc_sylveth",
+    "Quem deu nome à erva-cidreira devia ter provado o talo também."
+   ],
+   [
+    40,
+    "npc_pip",
+    "Já tentou dobrar uma carta de luva? Fica parecendo um bolinho."
+   ],
+   [
+    40,
+    "npc_liora",
+    "Achei a nota que faltava na valsa. É só abrir a porta devagarinho… ouviu?"
+   ],
+   [
+    41,
+    "npc_sylveth",
+    "Ainda me custa arrancar os brotos que nascem juntos demais."
+   ],
+   [
+    41,
+    "npc_pip",
+    "Descobri um atalho! Demora um pouco mais, mas tem amoras."
+   ],
+   [
+    41,
+    "npc_sylveth",
+    "Ainda me custa arrancar os brotos que nascem juntos demais."
+   ],
+   [
+    42,
+    "npc_sylveth",
+    "Vira as folhas com cuidado. Sob Senya pode ter uma abóbora rubra escondida ali."
+   ],
+   [
+    42,
+    "npc_pip",
+    "Qual pé você põe no chão primeiro quando dispara? Agora eu esqueci o meu."
+   ],
+   [
+    42,
+    "npc_dagna",
+    "Olha a risca branca nessa pedra. Dá a volta inteira."
+   ]
+  ]
+ },
+ {
+  "seed": 512,
+  "profile": "explorador",
+  "mode": "normal",
+  "start": "2026-12-21T04:00:07.625Z",
+  "finish": "2026-12-21T04:00:19.879Z",
+  "visits": 42,
+  "harvests": 15,
+  "contacts": 5,
+  "requests": [],
+  "buys": 16,
+  "peak28": 19,
+  "first19": 11,
+  "first20": 29,
+  "boss": 29,
+  "water": 29,
+  "response": "Ouça. Deixei o sino quieto pra cidade ouvir a Fonte. Você trouxe a Água de volta. Quer ficar aqui um pouco?",
+  "complete": 29,
+  "firstKO": null,
+  "rescue": null,
+  "upgrades": [],
+  "silver": null,
+  "records": null,
+  "peak": 25,
+  "level": 16,
+  "gold": 643,
+  "ko": 0,
+  "main": 6,
+  "lastQuest": "BLOQUEIO Minério de prata",
+  "talks": [
+   [
+    22,
+    "npc_corvus",
+    "Antes de Brasa eu viro os bancos do templo. A sombra da tarde muda de fileira."
+   ],
+   [
+    23,
+    "npc_corvus",
+    "Maelor sabe de cor as minhas orações. Descobri quando ele me corrigiu lá do fundo."
+   ],
+   [
+    24,
+    "npc_brumdar",
+    "Vou adiantar a forja. Em Brasa, ao meio-dia, até o ferro quer sair daqui."
+   ],
+   [
+    24,
+    "npc_corvus",
+    "Uma criança perguntou se Kanthor pesa os sonhos. Pedi até amanhã pra pensar."
+   ],
+   [
+    25,
+    "npc_corvus",
+    "O banco mais procurado do templo é o que pega sol nos pés."
+   ],
+   [
+    26,
+    "npc_sylveth",
+    "Se ainda tem cenoura no chão, dá uma olhada nela antes da virada. Brasa é tempo de trigo."
+   ],
+   [
+    26,
+    "npc_corvus",
+    "Deixo panos na entrada do templo. Já vi gente rezar na chuva por medo de sujar o chão."
+   ],
+   [
+    27,
+    "npc_corvus",
+    "Já comecei uma oração com a lista das compras. Pelo menos lembrei do sal."
+   ],
+   [
+    28,
+    "npc_corvus",
+    "Há quem peça perdão por chorar. Deixo um lenço à vista."
+   ],
+   [
+    29,
+    "npc_sylveth",
+    "Plantei trigo bem cedinho. Agora vou sentar aqui e esperar a sombra me alcançar."
+   ],
+   [
+    29,
+    "npc_corvus",
+    "Ouça. Deixei o sino quieto pra cidade ouvir a Fonte. Você trouxe a Água de volta. Quer ficar aqui um pouco?"
+   ],
+   [
+    30,
+    "npc_thalindra",
+    "Desde que a Fonte voltou, há um brilho de prata no registro. Preciso de uma amostra. Procure nas galerias de gelo, depois do andar 25."
+   ],
+   [
+    31,
+    "npc_sylveth",
+    "Deixei um pires com água da Fonte e pedrinhas pras abelhas pousarem."
+   ],
+   [
+    31,
+    "npc_thalindra",
+    "Anotei o alcance dos respingos da Fonte. Uma página de anotações bastou, infelizmente."
+   ],
+   [
+    32,
+    "npc_sylveth",
+    "Tenho um vaso só de mato. Quero ver quem ganha."
+   ],
+   [
+    32,
+    "npc_brumdar",
+    "Até o forno da padaria entrou no ritmo. Ouvi daqui."
+   ],
+   [
+    32,
+    "npc_thalindra",
+    "Os títulos estão salvos. Agora preciso descobrir onde pus a escada."
+   ],
+   [
+    33,
+    "npc_thalindra",
+    "Quando começo a confundir seis com oito, é hora de fechar o livro."
+   ],
+   [
+    34,
+    "npc_sylveth",
+    "No vaso de mato ganhou uma florzinha azul. Ia arrancar o resto, mas tem outra vindo."
+   ],
+   [
+    34,
+    "npc_thalindra",
+    "A letra mais bonita do arquivo está numa reclamação sobre porcos."
+   ],
+   [
+    35,
+    "npc_sylveth",
+    "Vou terminar a rega antes das seis. Quero ver o espelho de Alihana no lago."
+   ],
+   [
+    35,
+    "npc_thalindra",
+    "Você marca a página com o quê? Já encontrei até uma meia."
+   ],
+   [
+    36,
+    "npc_thalindra",
+    "Tenho uma gaveta de chaves sem etiqueta. É uma vergonha particular."
+   ],
+   [
+    37,
+    "npc_sylveth",
+    "Depois do susto, o solo parece mais firme. Ou é impressão de quem só quer ver tudo brotar de novo e esquecer o que tremeu lá embaixo."
+   ],
+   [
+    37,
+    "npc_thalindra",
+    "Gosto de ler as dedicatórias antes de decidir se levo o livro pra casa."
+   ],
+   [
+    38,
+    "npc_sylveth",
+    "Deixei as duas azuis darem semente. Agora tenho um vaso de mato e seis de esperança."
+   ],
+   [
+    38,
+    "npc_thalindra",
+    "Tempo úmido. As folhas incham e de repente já não há espaço na estante."
+   ],
+   [
+    39,
+    "npc_thalindra",
+    "Posso te mostrar um rascunho qualquer dia? Ainda tem mais perguntas que respostas."
+   ],
+   [
+    40,
+    "npc_sylveth",
+    "Se eu te der uma muda e ela morrer, pode me contar. Já perdi até hortelã."
+   ],
+   [
+    40,
+    "npc_thalindra",
+    "Quem inventou a letra miúda tinha olhos excelentes e pouca consideração."
+   ],
+   [
+    41,
+    "npc_sylveth",
+    "Prefere a cenoura bem doce ou com aquele gostinho de terra?"
+   ],
+   [
+    41,
+    "npc_thalindra",
+    "Copiei uma receita com tanto cuidado que copiei até a mancha de molho."
+   ],
+   [
+    42,
+    "npc_sylveth",
+    "Vira as folhas com cuidado. Sob Senya pode ter uma abóbora rubra escondida ali."
+   ],
+   [
+    42,
+    "npc_thalindra",
+    "Festival? O arquivo continua aberto. Festa passa; registro fica. Mas confesso que anoto até as datas das festas. Tudo é fonte, um dia."
+   ]
+  ]
+ },
+ {
+  "seed": 512,
+  "profile": "altruista",
+  "mode": "normal",
+  "start": "2026-12-21T04:00:19.885Z",
+  "finish": "2026-12-21T04:00:21.561Z",
+  "visits": 1,
+  "harvests": 35,
+  "contacts": 9,
+  "requests": [
+   "sq_pip_1",
+   "sq_sylveth_1",
+   "sq_dagna_1",
+   "sq_renko_1",
+   "sq_liora_1"
+  ],
+  "buys": 38,
+  "peak28": 1,
+  "first19": null,
+  "first20": null,
+  "boss": null,
+  "water": null,
+  "complete": null,
+  "firstKO": null,
+  "rescue": null,
+  "upgrades": [],
+  "silver": null,
+  "records": null,
+  "peak": 1,
+  "level": 3,
+  "gold": 1025,
+  "ko": 0,
+  "main": 3,
+  "lastQuest": "BLOQUEIO Alcance o andar 5 · 1/5",
+  "talks": [
+   [
+    22,
+    "npc_pip",
+    "Tô mudando a rota pra Brasa. Se eu correr por aqui, só pego sol em uma orelha."
+   ],
+   [
+    22,
+    "npc_sylveth",
+    "Se ainda tem cenoura no chão, dá uma olhada nela antes da virada. Brasa é tempo de trigo."
+   ],
+   [
+    22,
+    "npc_dagna",
+    "Passei a mão no cabo da pá. Mais dois dias desse sol e eu frito um ovo nele."
+   ],
+   [
+    22,
+    "npc_gruta",
+    "Último caldo grosso de Semeio. Raspa bem a tigela que vou testar uma coisa amanhã."
+   ],
+   [
+    22,
+    "npc_renko",
+    "Comprei um toldo. Caro? Imagina. Vou pôr a banca dois passos mais pra frente e vender na sombra."
+   ],
+   [
+    22,
+    "npc_liora",
+    "Vou cantar mais cedo em Brasa. Quero pegar a hora em que o povo abre as janelas."
+   ],
+   [
+    23,
+    "npc_pip",
+    "Aposto que chego lá antes do meu assobio. Quer ver?"
+   ],
+   [
+    23,
+    "npc_sylveth",
+    "Guardo os cabos das enxadas quebradas. Dão ótimas estacas."
+   ],
+   [
+    23,
+    "npc_dagna",
+    "Olha a risca branca nessa pedra. Dá a volta inteira."
+   ],
+   [
+    23,
+    "npc_gruta",
+    "Tem dia que eu queria chegar e ver a mesa posta pra mim. Até prato lascado servia."
+   ],
+   [
+    23,
+    "npc_renko",
+    "Um freguês pediu desconto por levar a caixa toda. Só tinha uma maçã."
+   ],
+   [
+    23,
+    "npc_liora",
+    "Hoje é minha vez de desafinar nos parabéns. Você começa?"
+   ],
+   [
+    24,
+    "npc_sylveth",
+    "O Pip me trouxe uma semente presa na meia. Veio perguntar se precisava voltar a pé pra plantar."
+   ],
+   [
+    24,
+    "npc_pip",
+    "Tem um cachorro que já sabe a minha rota. Ele faz ao contrário pra me ver duas vezes."
+   ],
+   [
+    24,
+    "npc_sylveth",
+    "O Pip me trouxe uma semente presa na meia. Veio perguntar se precisava voltar a pé pra plantar."
+   ],
+   [
+    24,
+    "npc_dagna",
+    "Depois de um turno comprido, até colher de sopa pesa."
+   ],
+   [
+    24,
+    "npc_gruta",
+    "A mesa do canto manca de novo. Alguém leu o calço."
+   ],
+   [
+    24,
+    "npc_renko",
+    "Gosto de moeda velha. Já passou por muita mão pra ter tanta vergonha de sair da sua."
+   ],
+   [
+    24,
+    "npc_liora",
+    "Ouvi uma roda de carroça desafinar na curva. Deu uma valsa linda."
+   ],
+   [
+    25,
+    "npc_pip",
+    "Já tentou dobrar uma carta de luva? Fica parecendo um bolinho."
+   ],
+   [
+    25,
+    "npc_sylveth",
+    "Cheire os dedos depois de colher tomate. Até de olhos fechados dá pra ver o verão."
+   ],
+   [
+    25,
+    "npc_dagna",
+    "Ganhei um pente fino. Ótimo pra tirar areia das juntas da lanterna."
+   ],
+   [
+    25,
+    "npc_gruta",
+    "Me conta uma coisa. Você também abre a tampa toda vez que passa pela panela?"
+   ],
+   [
+    25,
+    "npc_renko",
+    "Sabe o que mais me custa na loja? O barbante. Faço laço demais."
+   ],
+   [
+    25,
+    "npc_liora",
+    "Tem gente que canta de olho fechado e acerta cada mesa com o quadril. Eu."
+   ],
+   [
+    26,
+    "npc_sylveth",
+    "Que chuva boa. Dá tempo de a terra beber entre uma gota e outra."
+   ],
+   [
+    26,
+    "npc_pip",
+    "Por baixo da camisa as cartas ficam sequinhas. Eu é que fico com as letras na barriga."
+   ],
+   [
+    26,
+    "npc_sylveth",
+    "Que chuva boa. Dá tempo de a terra beber entre uma gota e outra."
+   ],
+   [
+    26,
+    "npc_dagna",
+    "Barro vermelho. Vou ter que lavar a bota antes de descobrir de que cor ela era."
+   ],
+   [
+    26,
+    "npc_gruta",
+    "Dia de chuva todo mundo quer o lugar perto do fogo. Eu queria cinco minutos longe dele."
+   ],
+   [
+    26,
+    "npc_renko",
+    "Devia vender capa na porta e toalha no fundo da loja."
+   ],
+   [
+    26,
+    "npc_liora",
+    "Cada telhado toca uma parte. O de lata quer fazer o solo."
+   ],
+   [
+    27,
+    "npc_pip",
+    "Descobri um atalho! Demora um pouco mais, mas tem amoras."
+   ],
+   [
+    27,
+    "npc_sylveth",
+    "Tenho um vaso só de mato. Quero ver quem ganha."
+   ],
+   [
+    27,
+    "npc_dagna",
+    "Qual é a primeira coisa que você tira quando chega em casa? Eu solto o cinto na rua mesmo."
+   ],
+   [
+    27,
+    "npc_gruta",
+    "Fui ensinar uma receita e me pediram medida. Tive que emprestar minha caneca."
+   ],
+   [
+    27,
+    "npc_renko",
+    "Tenho uma prateleira só pra coisas que alguém jurou que ia voltar pra buscar."
+   ],
+   [
+    27,
+    "npc_liora",
+    "Gosto quando alguém puxa o refrão cedo demais. Dá pra ouvir a vontade."
+   ],
+   [
+    28,
+    "npc_pip",
+    "Qual pé você põe no chão primeiro quando dispara? Agora eu esqueci o meu."
+   ],
+   [
+    28,
+    "npc_sylveth",
+    "Separei o melhor da colheita pra última feira. As especialidades valem mais hoje."
+   ],
+   [
+    28,
+    "npc_dagna",
+    "Levo duas meias a mais pra mina. Uma pra cada pé, antes que pergunte."
+   ],
+   [
+    28,
+    "npc_gruta",
+    "Já vi briga acabar porque chegou a sobremesa. Faço duas por garantia."
+   ],
+   [
+    28,
+    "npc_renko",
+    "Última feira! Hoje pago mais pelas especialidades daqui. Aproveita antes que eu faça as contas."
+   ],
+   [
+    28,
+    "npc_liora",
+    "Fiz uma cantiga pra espantar mosquitos. Eles sabem a segunda voz."
+   ],
+   [
+    29,
+    "npc_sylveth",
+    "Separei os envelopes de trigo pela sua letra. O mais tortinho ficou pra minha horta."
+   ],
+   [
+    29,
+    "npc_pip",
+    "Na rota de Brasa tem uma caixa baixa. Quando entrego uma ficha, viro pra baixo. Igual você fez."
+   ],
+   [
+    29,
+    "npc_sylveth",
+    "Separei os envelopes de trigo pela sua letra. O mais tortinho ficou pra minha horta."
+   ],
+   [
+    29,
+    "npc_dagna",
+    "Enrolei o cabo da pá em pano molhado. Pode rir. Minha mão tá inteira."
+   ],
+   [
+    29,
+    "npc_gruta",
+    "A Liora acordou a rua cantando. Servi sopa fria no desjejum e ainda pediram bis."
+   ],
+   [
+    29,
+    "npc_renko",
+    "Com o toldo novo dá pra ver o fundo da banca. Sim, já tirei o pote de lá."
+   ],
+   [
+    29,
+    "npc_liora",
+    "Cantei nosso verso na primeira manhã de Brasa. Alguém na janela inventou outro pior. Perdemos!"
+   ],
+   [
+    30,
+    "npc_pip",
+    "A melhor parte da entrega é ouvir alguém gritar “chegou!” lá pra dentro."
+   ],
+   [
+    30,
+    "npc_sylveth",
+    "Prefere a cenoura bem doce ou com aquele gostinho de terra?"
+   ],
+   [
+    30,
+    "npc_dagna",
+    "Marquei minha caneca com um prego. Agora todo mundo quer uma igual."
+   ],
+   [
+    30,
+    "npc_gruta",
+    "O primeiro bolinho sai torto. Esse é meu."
+   ],
+   [
+    30,
+    "npc_renko",
+    "Já reparou que o preço parece menor escrito a lápis?"
+   ],
+   [
+    30,
+    "npc_liora",
+    "Você bate o ritmo com a ponta do pé ou com o calcanhar?"
+   ],
+   [
+    31,
+    "npc_sylveth",
+    "Uma abelha dormiu dentro da flor que eu ia cortar. Deixei as duas em paz."
+   ],
+   [
+    31,
+    "npc_pip",
+    "Tô treinando bater na porta com o cotovelo. O joelho assusta."
+   ],
+   [
+    31,
+    "npc_sylveth",
+    "Uma abelha dormiu dentro da flor que eu ia cortar. Deixei as duas em paz."
+   ],
+   [
+    31,
+    "npc_dagna",
+    "O cobre mais bonito que achei cabe debaixo da unha."
+   ],
+   [
+    31,
+    "npc_gruta",
+    "Gosto de mesa cheia. Só não gosto de cotovelo dentro da travessa."
+   ],
+   [
+    31,
+    "npc_renko",
+    "O melhor negócio que fiz foi comprar um banco alto. Meus joelhos agradecem."
+   ],
+   [
+    31,
+    "npc_liora",
+    "Uma vez pediram bis do intervalo. Até hoje eu rio."
+   ],
+   [
+    32,
+    "npc_sylveth",
+    "Se eu te der uma muda e ela morrer, pode me contar. Já perdi até hortelã."
+   ],
+   [
+    32,
+    "npc_pip",
+    "Se eu parar quieto, dá pra ouvir o trigo chacoalhando no bolso. Ó!"
+   ],
+   [
+    32,
+    "npc_sylveth",
+    "Se eu te der uma muda e ela morrer, pode me contar. Já perdi até hortelã."
+   ],
+   [
+    32,
+    "npc_dagna",
+    "Gosto de pegar o primeiro turno. Ainda tem estrela quando eu saio de casa."
+   ],
+   [
+    32,
+    "npc_gruta",
+    "Uma pitada de sal no doce e todo mundo pergunta que fruta é."
+   ],
+   [
+    32,
+    "npc_renko",
+    "Quanto vale uma tarde de folga? Ainda tô juntando."
+   ],
+   [
+    32,
+    "npc_liora",
+    "Tem palavra que só cabe na música se eu engolir metade."
+   ],
+   [
+    33,
+    "npc_pip",
+    "Tem gente que escreve “urgente” até em convite pra daqui a um mês."
+   ],
+   [
+    33,
+    "npc_sylveth",
+    "A hortelã passou por baixo da cerca. Agora o vizinho também toma chá."
+   ],
+   [
+    33,
+    "npc_dagna",
+    "Dá pra saber quem usou a minha pá pela altura da lama no cabo."
+   ],
+   [
+    33,
+    "npc_gruta",
+    "Se a Liora esticar mais uma nota, dá tempo de virar a fornada antes do aplauso."
+   ],
+   [
+    33,
+    "npc_renko",
+    "Meu lápis sumiu de novo. Olha atrás da minha orelha pra mim?"
+   ],
+   [
+    33,
+    "npc_liora",
+    "Quando esqueço a rima, aponto pra plateia. Sempre sai alguma coisa."
+   ],
+   [
+    34,
+    "npc_sylveth",
+    "Quando a muda se inclina, eu me abaixo pra ver de onde vem a luz."
+   ],
+   [
+    34,
+    "npc_pip",
+    "Passei tão rápido por uma galinha que ela saiu correndo junto. Ganhou."
+   ],
+   [
+    34,
+    "npc_sylveth",
+    "Quando a muda se inclina, eu me abaixo pra ver de onde vem a luz."
+   ],
+   [
+    34,
+    "npc_dagna",
+    "Se eu cochilar no meio da conversa, continua. Gosto da sua voz."
+   ],
+   [
+    34,
+    "npc_gruta",
+    "Se for elogiar a sopa, raspa o fundo. Da cozinha eu ouço."
+   ],
+   [
+    34,
+    "npc_renko",
+    "Aceito conselho de graça. Se for bom, a gente discute o preço do próximo."
+   ],
+   [
+    34,
+    "npc_liora",
+    "Já tentou cantar sorrindo? O som fica mais claro. Até em canção triste."
+   ],
+   [
+    35,
+    "npc_sylveth",
+    "Vou terminar a rega antes das seis. Quero ver o espelho de Alihana no lago."
+   ],
+   [
+    35,
+    "npc_pip",
+    "Posso andar um pouco com você? Sem entrega nem nada. Só pra ir junto."
+   ],
+   [
+    35,
+    "npc_sylveth",
+    "Vou terminar a rega antes das seis. Quero ver o espelho de Alihana no lago."
+   ],
+   [
+    35,
+    "npc_dagna",
+    "Odeio bolso raso. A gente abaixa e lá se vai a coleção."
+   ],
+   [
+    35,
+    "npc_gruta",
+    "Tem quem peça pouco alho. Nunca entendi quanto é isso."
+   ],
+   [
+    35,
+    "npc_renko",
+    "Espelho de Alihana, no lago depois das seis. Entrada franca. Já me perguntaram três vezes."
+   ],
+   [
+    35,
+    "npc_liora",
+    "Com você eu posso parar no meio da música e contar por que escolhi uma palavra."
+   ],
+   [
+    36,
+    "npc_pip",
+    "A Sylveth adivinha a semente pelo barulho do pacote. Vou misturar duas."
+   ],
+   [
+    36,
+    "npc_sylveth",
+    "Toda vez que compro uma cesta bonita acabo plantando alguma coisa nela."
+   ],
+   [
+    36,
+    "npc_dagna",
+    "Olha a risca branca nessa pedra. Dá a volta inteira."
+   ],
+   [
+    36,
+    "npc_gruta",
+    "Pão amanhecido com manteiga na chapa. Quem foi que disse que ontem não presta?"
+   ],
+   [
+    36,
+    "npc_renko",
+    "Quando você passa só pra conversar, até esqueço de oferecer alguma coisa. Quase."
+   ],
+   [
+    36,
+    "npc_liora",
+    "A Gruta diz que não canta. Escuta quando ela amassa o pão."
+   ],
+   [
+    37,
+    "npc_sylveth",
+    "Quem deu nome à erva-cidreira devia ter provado o talo também."
+   ],
+   [
+    37,
+    "npc_pip",
+    "Aposto que chego lá antes do meu assobio. Quer ver?"
+   ],
+   [
+    37,
+    "npc_sylveth",
+    "Quem deu nome à erva-cidreira devia ter provado o talo também."
+   ],
+   [
+    37,
+    "npc_dagna",
+    "Depois de um turno comprido, até colher de sopa pesa."
+   ],
+   [
+    37,
+    "npc_gruta",
+    "Tem dia que eu queria chegar e ver a mesa posta pra mim. Até prato lascado servia."
+   ],
+   [
+    37,
+    "npc_renko",
+    "Hoje aceito elogios em vez de troco. Capriche."
+   ],
+   [
+    37,
+    "npc_liora",
+    "Que palavra você gosta de dizer só pelo som? A minha é “redemoinho”."
+   ],
+   [
+    38,
+    "npc_sylveth",
+    "Ainda me custa arrancar os brotos que nascem juntos demais."
+   ],
+   [
+    38,
+    "npc_pip",
+    "Tem um cachorro que já sabe a minha rota. Ele faz ao contrário pra me ver duas vezes."
+   ],
+   [
+    38,
+    "npc_sylveth",
+    "Ainda me custa arrancar os brotos que nascem juntos demais."
+   ],
+   [
+    38,
+    "npc_dagna",
+    "Ganhei um pente fino. Ótimo pra tirar areia das juntas da lanterna."
+   ],
+   [
+    38,
+    "npc_gruta",
+    "A mesa do canto manca de novo. Alguém leu o calço."
+   ],
+   [
+    38,
+    "npc_renko",
+    "Qual dos três sorrisos eu uso pra pedir um favor? É pra um amigo."
+   ],
+   [
+    38,
+    "npc_liora",
+    "Ouvi uma roda de carroça desafinar na curva. Deu uma valsa linda."
+   ],
+   [
+    39,
+    "npc_pip",
+    "Já tentou dobrar uma carta de luva? Fica parecendo um bolinho."
+   ],
+   [
+    39,
+    "npc_sylveth",
+    "Guardo os cabos das enxadas quebradas. Dão ótimas estacas."
+   ],
+   [
+    39,
+    "npc_dagna",
+    "Qual é a primeira coisa que você tira quando chega em casa? Eu solto o cinto na rua mesmo."
+   ],
+   [
+    39,
+    "npc_gruta",
+    "Me conta uma coisa. Você também abre a tampa toda vez que passa pela panela?"
+   ],
+   [
+    39,
+    "npc_renko",
+    "Um freguês pediu desconto por levar a caixa toda. Só tinha uma maçã."
+   ],
+   [
+    39,
+    "npc_liora",
+    "Tem gente que canta de olho fechado e acerta cada mesa com o quadril. Eu."
+   ],
+   [
+    40,
+    "npc_sylveth",
+    "O Pip me trouxe uma semente presa na meia. Veio perguntar se precisava voltar a pé pra plantar."
+   ],
+   [
+    40,
+    "npc_pip",
+    "Descobri um atalho! Demora um pouco mais, mas tem amoras."
+   ],
+   [
+    40,
+    "npc_sylveth",
+    "O Pip me trouxe uma semente presa na meia. Veio perguntar se precisava voltar a pé pra plantar."
+   ],
+   [
+    40,
+    "npc_dagna",
+    "Levo duas meias a mais pra mina. Uma pra cada pé, antes que pergunte."
+   ],
+   [
+    40,
+    "npc_gruta",
+    "Fui ensinar uma receita e me pediram medida. Tive que emprestar minha caneca."
+   ],
+   [
+    40,
+    "npc_renko",
+    "Gosto de moeda velha. Já passou por muita mão pra ter tanta vergonha de sair da sua."
+   ],
+   [
+    40,
+    "npc_liora",
+    "Gosto quando alguém puxa o refrão cedo demais. Dá pra ouvir a vontade."
+   ],
+   [
+    41,
+    "npc_sylveth",
+    "Cheire os dedos depois de colher tomate. Até de olhos fechados dá pra ver o verão."
+   ],
+   [
+    41,
+    "npc_pip",
+    "Qual pé você põe no chão primeiro quando dispara? Agora eu esqueci o meu."
+   ],
+   [
+    41,
+    "npc_sylveth",
+    "Cheire os dedos depois de colher tomate. Até de olhos fechados dá pra ver o verão."
+   ],
+   [
+    41,
+    "npc_dagna",
+    "Marquei minha caneca com um prego. Agora todo mundo quer uma igual."
+   ],
+   [
+    41,
+    "npc_gruta",
+    "Já vi briga acabar porque chegou a sobremesa. Faço duas por garantia."
+   ],
+   [
+    41,
+    "npc_renko",
+    "Sabe o que mais me custa na loja? O barbante. Faço laço demais."
+   ],
+   [
+    41,
+    "npc_liora",
+    "Fiz uma cantiga pra espantar mosquitos. Eles sabem a segunda voz."
+   ],
+   [
+    42,
+    "npc_sylveth",
+    "Vira as folhas com cuidado. Sob Senya pode ter uma abóbora rubra escondida ali."
+   ],
+   [
+    42,
+    "npc_pip",
+    "A melhor parte da entrega é ouvir alguém gritar “chegou!” lá pra dentro."
+   ],
+   [
+    42,
+    "npc_sylveth",
+    "Vira as folhas com cuidado. Sob Senya pode ter uma abóbora rubra escondida ali."
+   ],
+   [
+    42,
+    "npc_dagna",
+    "O cobre mais bonito que achei cabe debaixo da unha."
+   ],
+   [
+    42,
+    "npc_gruta",
+    "O primeiro bolinho sai torto. Esse é meu."
+   ],
+   [
+    42,
+    "npc_renko",
+    "Antes de vender a colheita, confere a cor. Senya já me rendeu uma abóbora rubra."
+   ],
+   [
+    42,
+    "npc_liora",
+    "Você bate o ritmo com a ponta do pé ou com o calcanhar?"
+   ]
+  ]
+ },
+ {
+  "seed": 512,
+  "profile": "oportunista",
+  "mode": "normal",
+  "start": "2026-12-21T04:00:21.565Z",
+  "finish": "2026-12-21T04:00:23.438Z",
+  "visits": 1,
+  "harvests": 77,
+  "contacts": 5,
+  "requests": [
+   "sq_pip_1"
+  ],
+  "buys": 86,
+  "peak28": 1,
+  "first19": null,
+  "first20": null,
+  "boss": null,
+  "water": null,
+  "complete": null,
+  "firstKO": null,
+  "rescue": null,
+  "upgrades": [],
+  "silver": null,
+  "records": null,
+  "peak": 1,
+  "level": 2,
+  "gold": 2121,
+  "ko": 0,
+  "main": 3,
+  "lastQuest": "BLOQUEIO Alcance o andar 5 · 1/5",
+  "talks": [
+   [
+    22,
+    "npc_pip",
+    "Tô mudando a rota pra Brasa. Se eu correr por aqui, só pego sol em uma orelha."
+   ],
+   [
+    23,
+    "npc_sylveth",
+    "Se ainda tem cenoura no chão, dá uma olhada nela antes da virada. Brasa é tempo de trigo."
+   ],
+   [
+    23,
+    "npc_pip",
+    "Qual pé você põe no chão primeiro quando dispara? Agora eu esqueci o meu."
+   ],
+   [
+    24,
+    "npc_sylveth",
+    "Se eu te der uma muda e ela morrer, pode me contar. Já perdi até hortelã."
+   ],
+   [
+    24,
+    "npc_pip",
+    "A melhor parte da entrega é ouvir alguém gritar “chegou!” lá pra dentro."
+   ],
+   [
+    25,
+    "npc_pip",
+    "Tô treinando bater na porta com o cotovelo. O joelho assusta."
+   ],
+   [
+    26,
+    "npc_sylveth",
+    "A hortelã passou por baixo da cerca. Agora o vizinho também toma chá."
+   ],
+   [
+    26,
+    "npc_pip",
+    "Por baixo da camisa as cartas ficam sequinhas. Eu é que fico com as letras na barriga."
+   ],
+   [
+    27,
+    "npc_pip",
+    "Se eu parar quieto, dá pra ouvir o trigo chacoalhando no bolso. Ó!"
+   ],
+   [
+    28,
+    "npc_pip",
+    "Tem gente que escreve “urgente” até em convite pra daqui a um mês."
+   ],
+   [
+    29,
+    "npc_sylveth",
+    "Plantei girassóis na rota nova do Pip. Até crescerem, dei um chapéu pra ele."
+   ],
+   [
+    29,
+    "npc_pip",
+    "Com esse vento de Brasa eu prendo a ficha por dentro. Se cair, deixa que eu leio o endereço."
+   ],
+   [
+    30,
+    "npc_sylveth",
+    "Quando a muda se inclina, eu me abaixo pra ver de onde vem a luz."
+   ],
+   [
+    30,
+    "npc_pip",
+    "Passei tão rápido por uma galinha que ela saiu correndo junto. Ganhou."
+   ],
+   [
+    31,
+    "npc_sylveth",
+    "Toda vez que compro uma cesta bonita acabo plantando alguma coisa nela."
+   ],
+   [
+    31,
+    "npc_pip",
+    "A Sylveth adivinha a semente pelo barulho do pacote. Vou misturar duas."
+   ],
+   [
+    32,
+    "npc_sylveth",
+    "Quem deu nome à erva-cidreira devia ter provado o talo também."
+   ],
+   [
+    32,
+    "npc_pip",
+    "Aposto que chego lá antes do meu assobio. Quer ver?"
+   ],
+   [
+    33,
+    "npc_sylveth",
+    "Ainda me custa arrancar os brotos que nascem juntos demais."
+   ],
+   [
+    33,
+    "npc_pip",
+    "Tem um cachorro que já sabe a minha rota. Ele faz ao contrário pra me ver duas vezes."
+   ],
+   [
+    34,
+    "npc_sylveth",
+    "Guardo os cabos das enxadas quebradas. Dão ótimas estacas."
+   ],
+   [
+    34,
+    "npc_pip",
+    "Já tentou dobrar uma carta de luva? Fica parecendo um bolinho."
+   ],
+   [
+    35,
+    "npc_sylveth",
+    "Vou terminar a rega antes das seis. Quero ver o espelho de Alihana no lago."
+   ],
+   [
+    35,
+    "npc_pip",
+    "Descobri um atalho! Demora um pouco mais, mas tem amoras."
+   ],
+   [
+    36,
+    "npc_sylveth",
+    "O Pip me trouxe uma semente presa na meia. Veio perguntar se precisava voltar a pé pra plantar."
+   ],
+   [
+    36,
+    "npc_pip",
+    "Qual pé você põe no chão primeiro quando dispara? Agora eu esqueci o meu."
+   ],
+   [
+    37,
+    "npc_sylveth",
+    "Cheire os dedos depois de colher tomate. Até de olhos fechados dá pra ver o verão."
+   ],
+   [
+    37,
+    "npc_pip",
+    "A melhor parte da entrega é ouvir alguém gritar “chegou!” lá pra dentro."
+   ],
+   [
+    38,
+    "npc_sylveth",
+    "Que chuva boa. Dá tempo de a terra beber entre uma gota e outra."
+   ],
+   [
+    38,
+    "npc_pip",
+    "Tô treinando bater na porta com o cotovelo. O joelho assusta."
+   ],
+   [
+    39,
+    "npc_sylveth",
+    "Tenho um vaso só de mato. Quero ver quem ganha."
+   ],
+   [
+    39,
+    "npc_pip",
+    "Se eu parar quieto, dá pra ouvir o trigo chacoalhando no bolso. Ó!"
+   ],
+   [
+    40,
+    "npc_sylveth",
+    "Prefere a cenoura bem doce ou com aquele gostinho de terra?"
+   ],
+   [
+    40,
+    "npc_pip",
+    "Tem gente que escreve “urgente” até em convite pra daqui a um mês."
+   ],
+   [
+    41,
+    "npc_sylveth",
+    "Uma abelha dormiu dentro da flor que eu ia cortar. Deixei as duas em paz."
+   ],
+   [
+    41,
+    "npc_pip",
+    "Passei tão rápido por uma galinha que ela saiu correndo junto. Ganhou."
+   ],
+   [
+    42,
+    "npc_sylveth",
+    "Vira as folhas com cuidado. Sob Senya pode ter uma abóbora rubra escondida ali."
+   ],
+   [
+    42,
+    "npc_pip",
+    "A Sylveth adivinha a semente pelo barulho do pacote. Vou misturar duas."
+   ]
+  ]
+ },
+ {
+  "seed": 863,
+  "profile": "misto",
+  "mode": "normal",
+  "start": "2026-12-21T04:00:23.443Z",
+  "finish": "2026-12-21T04:00:37.015Z",
+  "visits": 18,
+  "harvests": 35,
+  "contacts": 10,
+  "requests": [
+   "sq_pip_1",
+   "sq_sylveth_1",
+   "sq_renko_1"
+  ],
+  "buys": 37,
+  "peak28": 19,
+  "first19": 27,
+  "first20": 30,
+  "boss": 30,
+  "water": 30,
+  "response": "Ouça. Deixei o sino quieto pra cidade ouvir a Fonte. Você trouxe a Água de volta. Quer ficar aqui um pouco?",
+  "complete": 30,
+  "firstKO": null,
+  "rescue": null,
+  "upgrades": [],
+  "silver": null,
+  "records": null,
+  "peak": 25,
+  "level": 13,
+  "gold": 1184,
+  "ko": 0,
+  "main": 6,
+  "lastQuest": "BLOQUEIO Minério de prata",
+  "talks": [
+   [
+    22,
+    "npc_pip",
+    "Tô mudando a rota pra Brasa. Se eu correr por aqui, só pego sol em uma orelha."
+   ],
+   [
+    22,
+    "npc_dagna",
+    "Passei a mão no cabo da pá. Mais dois dias desse sol e eu frito um ovo nele."
+   ],
+   [
+    22,
+    "npc_corvus",
+    "Antes de Brasa eu viro os bancos do templo. A sombra da tarde muda de fileira."
+   ],
+   [
+    23,
+    "npc_pip",
+    "Aposto que chego lá antes do meu assobio. Quer ver?"
+   ],
+   [
+    23,
+    "npc_gruta",
+    "Último caldo grosso de Semeio. Raspa bem a tigela que vou testar uma coisa amanhã."
+   ],
+   [
+    23,
+    "npc_corvus",
+    "Hoje eu agradeceria se você me contasse uma bobagem. Ando precisando rir."
+   ],
+   [
+    24,
+    "npc_sylveth",
+    "Se ainda tem cenoura no chão, dá uma olhada nela antes da virada. Brasa é tempo de trigo."
+   ],
+   [
+    24,
+    "npc_pip",
+    "Tem um cachorro que já sabe a minha rota. Ele faz ao contrário pra me ver duas vezes."
+   ],
+   [
+    24,
+    "npc_renko",
+    "Comprei um toldo. Caro? Imagina. Vou pôr a banca dois passos mais pra frente e vender na sombra."
+   ],
+   [
+    24,
+    "npc_corvus",
+    "Gosto de ouvir a praça antes de abrir as portas do templo."
+   ],
+   [
+    25,
+    "npc_pip",
+    "Já tentou dobrar uma carta de luva? Fica parecendo um bolinho."
+   ],
+   [
+    25,
+    "npc_liora",
+    "Vou cantar mais cedo em Brasa. Quero pegar a hora em que o povo abre as janelas."
+   ],
+   [
+    25,
+    "npc_corvus",
+    "Dois pardais disputam o beiral. Já tentei mediar."
+   ],
+   [
+    26,
+    "npc_sylveth",
+    "Tenho um vaso só de mato. Quero ver quem ganha."
+   ],
+   [
+    26,
+    "npc_pip",
+    "Por baixo da camisa as cartas ficam sequinhas. Eu é que fico com as letras na barriga."
+   ],
+   [
+    26,
+    "npc_sylveth",
+    "Tenho um vaso só de mato. Quero ver quem ganha."
+   ],
+   [
+    26,
+    "npc_corvus",
+    "Que coisa pequena lhe deu alegria hoje? A minha foi uma pera madura."
+   ],
+   [
+    27,
+    "npc_pip",
+    "Descobri um atalho! Demora um pouco mais, mas tem amoras."
+   ],
+   [
+    27,
+    "npc_dagna",
+    "Barro vermelho. Vou ter que lavar a bota antes de descobrir de que cor ela era."
+   ],
+   [
+    27,
+    "npc_corvus",
+    "Às vezes ensaio um sermão inteiro e acabo dizendo só a última frase."
+   ],
+   [
+    28,
+    "npc_pip",
+    "Qual pé você põe no chão primeiro quando dispara? Agora eu esqueci o meu."
+   ],
+   [
+    28,
+    "npc_gruta",
+    "Descobri quanto é pouco alho. É o que cabe na mão de quem pede."
+   ],
+   [
+    28,
+    "npc_corvus",
+    "Quando recolho as velas, gosto de deixar a menor queimar até o fim."
+   ],
+   [
+    29,
+    "npc_sylveth",
+    "Separei os envelopes de trigo pela sua letra. O mais tortinho ficou pra minha horta."
+   ],
+   [
+    29,
+    "npc_pip",
+    "Na rota de Brasa tem uma caixa baixa. Quando entrego uma ficha, viro pra baixo. Igual você fez."
+   ],
+   [
+    29,
+    "npc_renko",
+    "Com o toldo novo dá pra ver o fundo da banca. Sim, já tirei o pote de lá."
+   ],
+   [
+    29,
+    "npc_corvus",
+    "A porta do templo fica aberta no calor. Pode entrar só pra descansar os pés."
+   ],
+   [
+    30,
+    "npc_pip",
+    "A melhor parte da entrega é ouvir alguém gritar “chegou!” lá pra dentro."
+   ],
+   [
+    30,
+    "npc_liora",
+    "Abri a boca pra cantar e ouvi seis venezianas rangendo no mesmo tom. Que entrada!"
+   ],
+   [
+    30,
+    "npc_brumdar",
+    "Vai pro vinte? Me mostra o fio dessa arma antes. Prefiro ver você duas vezes na oficina que uma na maca."
+   ],
+   [
+    30,
+    "npc_corvus",
+    "Ouça. Deixei o sino quieto pra cidade ouvir a Fonte. Você trouxe a Água de volta. Quer ficar aqui um pouco?"
+   ],
+   [
+    31,
+    "npc_sylveth",
+    "Deixei um pires com água da Fonte e pedrinhas pras abelhas pousarem."
+   ],
+   [
+    31,
+    "npc_pip",
+    "Quando você tava lá embaixo, dava pra ver o fundo? É que eu queria saber se tinha fila."
+   ],
+   [
+    31,
+    "npc_sylveth",
+    "Deixei um pires com água da Fonte e pedrinhas pras abelhas pousarem."
+   ],
+   [
+    31,
+    "npc_thalindra",
+    "Desde que a Fonte voltou, há um brilho de prata no registro. Preciso de uma amostra. Procure nas galerias de gelo, depois do andar 25."
+   ],
+   [
+    32,
+    "npc_sylveth",
+    "No vaso de mato ganhou uma florzinha azul. Ia arrancar o resto, mas tem outra vindo."
+   ],
+   [
+    32,
+    "npc_pip",
+    "Cronometrei a volta da Fonte. Uma volta dá dois baldes e meio!"
+   ],
+   [
+    32,
+    "npc_dagna",
+    "Enchi o cantil na Fonte. Ainda levanto ele contra a luz por hábito."
+   ],
+   [
+    32,
+    "npc_thalindra",
+    "Anotei o alcance dos respingos da Fonte. Uma página de anotações bastou, infelizmente."
+   ],
+   [
+    33,
+    "npc_pip",
+    "Tô treinando bater na porta com o cotovelo. O joelho assusta."
+   ],
+   [
+    33,
+    "npc_gruta",
+    "Provei a água da Fonte pura. Agora sei que o gosto de ferro era da panela."
+   ],
+   [
+    33,
+    "npc_thalindra",
+    "Os títulos estão salvos. Agora preciso descobrir onde pus a escada."
+   ],
+   [
+    34,
+    "npc_sylveth",
+    "Deixei as duas azuis darem semente. Agora tenho um vaso de mato e seis de esperança."
+   ],
+   [
+    34,
+    "npc_pip",
+    "Se eu parar quieto, dá pra ouvir o trigo chacoalhando no bolso. Ó!"
+   ],
+   [
+    34,
+    "npc_renko",
+    "Fiquei vendo as moedas no fundo da Fonte. Cada uma vale um pedido inteiro."
+   ],
+   [
+    34,
+    "npc_thalindra",
+    "Quando começo a confundir seis com oito, é hora de fechar o livro."
+   ],
+   [
+    35,
+    "npc_sylveth",
+    "Vou terminar a rega antes das seis. Quero ver o espelho de Alihana no lago."
+   ],
+   [
+    35,
+    "npc_pip",
+    "Tem gente que escreve “urgente” até em convite pra daqui a um mês."
+   ],
+   [
+    35,
+    "npc_liora",
+    "Cantei junto com a Fonte até ficar sem fôlego. Ela ganhou fácil."
+   ],
+   [
+    35,
+    "npc_thalindra",
+    "A letra mais bonita do arquivo está numa reclamação sobre porcos."
+   ],
+   [
+    36,
+    "npc_pip",
+    "Passei tão rápido por uma galinha que ela saiu correndo junto. Ganhou."
+   ],
+   [
+    36,
+    "npc_sylveth",
+    "Prefere a cenoura bem doce ou com aquele gostinho de terra?"
+   ],
+   [
+    36,
+    "npc_thalindra",
+    "Você marca a página com o quê? Já encontrei até uma meia."
+   ],
+   [
+    37,
+    "npc_sylveth",
+    "Depois do susto, o solo parece mais firme. Ou é impressão de quem só quer ver tudo brotar de novo e esquecer o que tremeu lá embaixo."
+   ],
+   [
+    37,
+    "npc_pip",
+    "Posso andar um pouco com você? Sem entrega nem nada. Só pra ir junto."
+   ],
+   [
+    37,
+    "npc_dagna",
+    "Depois daquilo, achei tijolo ANTIGO escavando fundação. Mais antigo que a cidade. Quem cavou aqui antes de nós? E por quê?"
+   ],
+   [
+    37,
+    "npc_thalindra",
+    "Tenho uma gaveta de chaves sem etiqueta. É uma vergonha particular."
+   ],
+   [
+    38,
+    "npc_sylveth",
+    "Uma abelha dormiu dentro da flor que eu ia cortar. Deixei as duas em paz."
+   ],
+   [
+    38,
+    "npc_pip",
+    "A Sylveth adivinha a semente pelo barulho do pacote. Vou misturar duas."
+   ],
+   [
+    38,
+    "npc_gruta",
+    "O Orlan agora ferve toda a água da hospedaria. Eu fervo a sopa. Algum de nós tá certo."
+   ],
+   [
+    38,
+    "npc_thalindra",
+    "Tempo úmido. As folhas incham e de repente já não há espaço na estante."
+   ],
+   [
+    39,
+    "npc_pip",
+    "Aposto que chego lá antes do meu assobio. Quer ver?"
+   ],
+   [
+    39,
+    "npc_renko",
+    "Depois daquilo, as caravanas ficaram nervosas. Mercadoria sobe de preço. Mas para você eu seguro o que der — amizade tem desconto."
+   ],
+   [
+    39,
+    "npc_thalindra",
+    "Gosto de ler as dedicatórias antes de decidir se levo o livro pra casa."
+   ],
+   [
+    40,
+    "npc_sylveth",
+    "A hortelã passou por baixo da cerca. Agora o vizinho também toma chá."
+   ],
+   [
+    40,
+    "npc_pip",
+    "Tem um cachorro que já sabe a minha rota. Ele faz ao contrário pra me ver duas vezes."
+   ],
+   [
+    40,
+    "npc_liora",
+    "Acordo com música na cabeça faz anos. Hoje perguntei à Savra quanto tempo eu dormi de verdade."
+   ],
+   [
+    40,
+    "npc_thalindra",
+    "Posso te mostrar um rascunho qualquer dia? Ainda tem mais perguntas que respostas."
+   ],
+   [
+    41,
+    "npc_sylveth",
+    "Quando a muda se inclina, eu me abaixo pra ver de onde vem a luz."
+   ],
+   [
+    41,
+    "npc_pip",
+    "Já tentou dobrar uma carta de luva? Fica parecendo um bolinho."
+   ],
+   [
+    41,
+    "npc_sylveth",
+    "Quando a muda se inclina, eu me abaixo pra ver de onde vem a luz."
+   ],
+   [
+    41,
+    "npc_brumdar",
+    "Depois daquilo, recebi minério estranho da caverna que CANTA no fogo. Guardei. Metal que canta conta história ruim."
+   ],
+   [
+    41,
+    "npc_thalindra",
+    "Quem inventou a letra miúda tinha olhos excelentes e pouca consideração."
+   ],
+   [
+    42,
+    "npc_pip",
+    "Descobri um atalho! Demora um pouco mais, mas tem amoras."
+   ],
+   [
+    42,
+    "npc_dagna",
+    "Odeio bolso raso. A gente abaixa e lá se vai a coleção."
+   ],
+   [
+    42,
+    "npc_thalindra",
+    "Festival? O arquivo continua aberto. Festa passa; registro fica. Mas confesso que anoto até as datas das festas. Tudo é fonte, um dia."
+   ]
+  ]
+ },
+ {
+  "seed": 863,
+  "profile": "explorador",
+  "mode": "normal",
+  "start": "2026-12-21T04:00:37.020Z",
+  "finish": "2026-12-21T04:00:39.655Z",
+  "visits": 42,
+  "harvests": 15,
+  "contacts": 5,
+  "requests": [],
+  "buys": 23,
+  "peak28": 15,
+  "first19": null,
+  "first20": null,
+  "boss": null,
+  "water": null,
+  "complete": null,
+  "firstKO": 9,
+  "rescue": null,
+  "upgrades": [],
+  "silver": null,
+  "records": null,
+  "peak": 15,
+  "level": 8,
+  "gold": 226,
+  "ko": 1,
+  "main": 5,
+  "lastQuest": "BLOQUEIO Alcance o andar 20 · 15/20",
+  "talks": [
+   [
+    22,
+    "npc_sylveth",
+    "Se ainda tem cenoura no chão, dá uma olhada nela antes da virada. Brasa é tempo de trigo."
+   ],
+   [
+    22,
+    "npc_corvus",
+    "Antes de Brasa eu viro os bancos do templo. A sombra da tarde muda de fileira."
+   ],
+   [
+    23,
+    "npc_corvus",
+    "Às vezes ensaio um sermão inteiro e acabo dizendo só a última frase."
+   ],
+   [
+    24,
+    "npc_corvus",
+    "Quando recolho as velas, gosto de deixar a menor queimar até o fim."
+   ],
+   [
+    25,
+    "npc_sylveth",
+    "Prefere a cenoura bem doce ou com aquele gostinho de terra?"
+   ],
+   [
+    25,
+    "npc_corvus",
+    "Maelor sabe de cor as minhas orações. Descobri quando ele me corrigiu lá do fundo."
+   ],
+   [
+    26,
+    "npc_sylveth",
+    "Que chuva boa. Dá tempo de a terra beber entre uma gota e outra."
+   ],
+   [
+    26,
+    "npc_corvus",
+    "Deixo panos na entrada do templo. Já vi gente rezar na chuva por medo de sujar o chão."
+   ],
+   [
+    27,
+    "npc_corvus",
+    "Uma criança perguntou se Kanthor pesa os sonhos. Pedi até amanhã pra pensar."
+   ],
+   [
+    28,
+    "npc_corvus",
+    "O banco mais procurado do templo é o que pega sol nos pés."
+   ],
+   [
+    29,
+    "npc_sylveth",
+    "Plantei trigo bem cedinho. Agora vou sentar aqui e esperar a sombra me alcançar."
+   ],
+   [
+    29,
+    "npc_corvus",
+    "A porta do templo fica aberta no calor. Pode entrar só pra descansar os pés."
+   ],
+   [
+    30,
+    "npc_corvus",
+    "Já comecei uma oração com a lista das compras. Pelo menos lembrei do sal."
+   ],
+   [
+    31,
+    "npc_corvus",
+    "Há quem peça perdão por chorar. Deixo um lenço à vista."
+   ],
+   [
+    32,
+    "npc_sylveth",
+    "Se eu te der uma muda e ela morrer, pode me contar. Já perdi até hortelã."
+   ],
+   [
+    32,
+    "npc_corvus",
+    "Hoje eu agradeceria se você me contasse uma bobagem. Ando precisando rir."
+   ],
+   [
+    33,
+    "npc_corvus",
+    "Você prefere companhia ou sossego quando a cabeça pesa?"
+   ],
+   [
+    34,
+    "npc_corvus",
+    "A cera sai da manga com paciência. Ainda estou aprendendo a segunda parte."
+   ],
+   [
+    35,
+    "npc_sylveth",
+    "Vou terminar a rega antes das seis. Quero ver o espelho de Alihana no lago."
+   ],
+   [
+    35,
+    "npc_corvus",
+    "Gosto de ouvir a praça antes de abrir as portas do templo."
+   ],
+   [
+    36,
+    "npc_corvus",
+    "Dois pardais disputam o beiral. Já tentei mediar."
+   ],
+   [
+    37,
+    "npc_sylveth",
+    "Uma abelha dormiu dentro da flor que eu ia cortar. Deixei as duas em paz."
+   ],
+   [
+    37,
+    "npc_corvus",
+    "Que coisa pequena lhe deu alegria hoje? A minha foi uma pera madura."
+   ],
+   [
+    38,
+    "npc_sylveth",
+    "A hortelã passou por baixo da cerca. Agora o vizinho também toma chá."
+   ],
+   [
+    38,
+    "npc_corvus",
+    "Às vezes ensaio um sermão inteiro e acabo dizendo só a última frase."
+   ],
+   [
+    39,
+    "npc_corvus",
+    "Quando recolho as velas, gosto de deixar a menor queimar até o fim."
+   ],
+   [
+    40,
+    "npc_sylveth",
+    "Quando a muda se inclina, eu me abaixo pra ver de onde vem a luz."
+   ],
+   [
+    40,
+    "npc_corvus",
+    "Maelor sabe de cor as minhas orações. Descobri quando ele me corrigiu lá do fundo."
+   ],
+   [
+    41,
+    "npc_sylveth",
+    "Toda vez que compro uma cesta bonita acabo plantando alguma coisa nela."
+   ],
+   [
+    41,
+    "npc_corvus",
+    "Uma criança perguntou se Kanthor pesa os sonhos. Pedi até amanhã pra pensar."
+   ],
+   [
+    42,
+    "npc_corvus",
+    "O banco mais procurado do templo é o que pega sol nos pés."
+   ]
+  ]
+ },
+ {
+  "seed": 863,
+  "profile": "altruista",
+  "mode": "normal",
+  "start": "2026-12-21T04:00:39.660Z",
+  "finish": "2026-12-21T04:00:41.558Z",
+  "visits": 1,
+  "harvests": 35,
+  "contacts": 9,
+  "requests": [
+   "sq_pip_1",
+   "sq_sylveth_1",
+   "sq_dagna_1",
+   "sq_renko_1",
+   "sq_liora_1"
+  ],
+  "buys": 37,
+  "peak28": 1,
+  "first19": null,
+  "first20": null,
+  "boss": null,
+  "water": null,
+  "complete": null,
+  "firstKO": null,
+  "rescue": null,
+  "upgrades": [],
+  "silver": null,
+  "records": null,
+  "peak": 1,
+  "level": 3,
+  "gold": 1053,
+  "ko": 0,
+  "main": 3,
+  "lastQuest": "BLOQUEIO Alcance o andar 5 · 1/5",
+  "talks": [
+   [
+    22,
+    "npc_pip",
+    "Tô mudando a rota pra Brasa. Se eu correr por aqui, só pego sol em uma orelha."
+   ],
+   [
+    22,
+    "npc_sylveth",
+    "Se ainda tem cenoura no chão, dá uma olhada nela antes da virada. Brasa é tempo de trigo."
+   ],
+   [
+    22,
+    "npc_dagna",
+    "Passei a mão no cabo da pá. Mais dois dias desse sol e eu frito um ovo nele."
+   ],
+   [
+    22,
+    "npc_gruta",
+    "Último caldo grosso de Semeio. Raspa bem a tigela que vou testar uma coisa amanhã."
+   ],
+   [
+    22,
+    "npc_renko",
+    "Comprei um toldo. Caro? Imagina. Vou pôr a banca dois passos mais pra frente e vender na sombra."
+   ],
+   [
+    22,
+    "npc_liora",
+    "Vou cantar mais cedo em Brasa. Quero pegar a hora em que o povo abre as janelas."
+   ],
+   [
+    23,
+    "npc_pip",
+    "Aposto que chego lá antes do meu assobio. Quer ver?"
+   ],
+   [
+    23,
+    "npc_sylveth",
+    "Guardo os cabos das enxadas quebradas. Dão ótimas estacas."
+   ],
+   [
+    23,
+    "npc_dagna",
+    "Olha a risca branca nessa pedra. Dá a volta inteira."
+   ],
+   [
+    23,
+    "npc_gruta",
+    "Tem dia que eu queria chegar e ver a mesa posta pra mim. Até prato lascado servia."
+   ],
+   [
+    23,
+    "npc_renko",
+    "Um freguês pediu desconto por levar a caixa toda. Só tinha uma maçã."
+   ],
+   [
+    23,
+    "npc_liora",
+    "Hoje é minha vez de desafinar nos parabéns. Você começa?"
+   ],
+   [
+    24,
+    "npc_sylveth",
+    "O Pip me trouxe uma semente presa na meia. Veio perguntar se precisava voltar a pé pra plantar."
+   ],
+   [
+    24,
+    "npc_pip",
+    "Tem um cachorro que já sabe a minha rota. Ele faz ao contrário pra me ver duas vezes."
+   ],
+   [
+    24,
+    "npc_sylveth",
+    "O Pip me trouxe uma semente presa na meia. Veio perguntar se precisava voltar a pé pra plantar."
+   ],
+   [
+    24,
+    "npc_dagna",
+    "Depois de um turno comprido, até colher de sopa pesa."
+   ],
+   [
+    24,
+    "npc_gruta",
+    "A mesa do canto manca de novo. Alguém leu o calço."
+   ],
+   [
+    24,
+    "npc_renko",
+    "Gosto de moeda velha. Já passou por muita mão pra ter tanta vergonha de sair da sua."
+   ],
+   [
+    24,
+    "npc_liora",
+    "Ouvi uma roda de carroça desafinar na curva. Deu uma valsa linda."
+   ],
+   [
+    25,
+    "npc_pip",
+    "Já tentou dobrar uma carta de luva? Fica parecendo um bolinho."
+   ],
+   [
+    25,
+    "npc_sylveth",
+    "Cheire os dedos depois de colher tomate. Até de olhos fechados dá pra ver o verão."
+   ],
+   [
+    25,
+    "npc_dagna",
+    "Ganhei um pente fino. Ótimo pra tirar areia das juntas da lanterna."
+   ],
+   [
+    25,
+    "npc_gruta",
+    "Me conta uma coisa. Você também abre a tampa toda vez que passa pela panela?"
+   ],
+   [
+    25,
+    "npc_renko",
+    "Sabe o que mais me custa na loja? O barbante. Faço laço demais."
+   ],
+   [
+    25,
+    "npc_liora",
+    "Tem gente que canta de olho fechado e acerta cada mesa com o quadril. Eu."
+   ],
+   [
+    26,
+    "npc_sylveth",
+    "Que chuva boa. Dá tempo de a terra beber entre uma gota e outra."
+   ],
+   [
+    26,
+    "npc_pip",
+    "Por baixo da camisa as cartas ficam sequinhas. Eu é que fico com as letras na barriga."
+   ],
+   [
+    26,
+    "npc_sylveth",
+    "Que chuva boa. Dá tempo de a terra beber entre uma gota e outra."
+   ],
+   [
+    26,
+    "npc_dagna",
+    "Barro vermelho. Vou ter que lavar a bota antes de descobrir de que cor ela era."
+   ],
+   [
+    26,
+    "npc_gruta",
+    "Dia de chuva todo mundo quer o lugar perto do fogo. Eu queria cinco minutos longe dele."
+   ],
+   [
+    26,
+    "npc_renko",
+    "Devia vender capa na porta e toalha no fundo da loja."
+   ],
+   [
+    26,
+    "npc_liora",
+    "Cada telhado toca uma parte. O de lata quer fazer o solo."
+   ],
+   [
+    27,
+    "npc_pip",
+    "Descobri um atalho! Demora um pouco mais, mas tem amoras."
+   ],
+   [
+    27,
+    "npc_sylveth",
+    "Tenho um vaso só de mato. Quero ver quem ganha."
+   ],
+   [
+    27,
+    "npc_dagna",
+    "Qual é a primeira coisa que você tira quando chega em casa? Eu solto o cinto na rua mesmo."
+   ],
+   [
+    27,
+    "npc_gruta",
+    "Fui ensinar uma receita e me pediram medida. Tive que emprestar minha caneca."
+   ],
+   [
+    27,
+    "npc_renko",
+    "Tenho uma prateleira só pra coisas que alguém jurou que ia voltar pra buscar."
+   ],
+   [
+    27,
+    "npc_liora",
+    "Gosto quando alguém puxa o refrão cedo demais. Dá pra ouvir a vontade."
+   ],
+   [
+    28,
+    "npc_pip",
+    "Qual pé você põe no chão primeiro quando dispara? Agora eu esqueci o meu."
+   ],
+   [
+    28,
+    "npc_sylveth",
+    "Separei o melhor da colheita pra última feira. As especialidades valem mais hoje."
+   ],
+   [
+    28,
+    "npc_dagna",
+    "Levo duas meias a mais pra mina. Uma pra cada pé, antes que pergunte."
+   ],
+   [
+    28,
+    "npc_gruta",
+    "Já vi briga acabar porque chegou a sobremesa. Faço duas por garantia."
+   ],
+   [
+    28,
+    "npc_renko",
+    "Última feira! Hoje pago mais pelas especialidades daqui. Aproveita antes que eu faça as contas."
+   ],
+   [
+    28,
+    "npc_liora",
+    "Fiz uma cantiga pra espantar mosquitos. Eles sabem a segunda voz."
+   ],
+   [
+    29,
+    "npc_sylveth",
+    "Separei os envelopes de trigo pela sua letra. O mais tortinho ficou pra minha horta."
+   ],
+   [
+    29,
+    "npc_pip",
+    "Na rota de Brasa tem uma caixa baixa. Quando entrego uma ficha, viro pra baixo. Igual você fez."
+   ],
+   [
+    29,
+    "npc_sylveth",
+    "Separei os envelopes de trigo pela sua letra. O mais tortinho ficou pra minha horta."
+   ],
+   [
+    29,
+    "npc_dagna",
+    "Enrolei o cabo da pá em pano molhado. Pode rir. Minha mão tá inteira."
+   ],
+   [
+    29,
+    "npc_gruta",
+    "A Liora acordou a rua cantando. Servi sopa fria no desjejum e ainda pediram bis."
+   ],
+   [
+    29,
+    "npc_renko",
+    "Com o toldo novo dá pra ver o fundo da banca. Sim, já tirei o pote de lá."
+   ],
+   [
+    29,
+    "npc_liora",
+    "Cantei nosso verso na primeira manhã de Brasa. Alguém na janela inventou outro pior. Perdemos!"
+   ],
+   [
+    30,
+    "npc_pip",
+    "A melhor parte da entrega é ouvir alguém gritar “chegou!” lá pra dentro."
+   ],
+   [
+    30,
+    "npc_sylveth",
+    "Prefere a cenoura bem doce ou com aquele gostinho de terra?"
+   ],
+   [
+    30,
+    "npc_dagna",
+    "Marquei minha caneca com um prego. Agora todo mundo quer uma igual."
+   ],
+   [
+    30,
+    "npc_gruta",
+    "O primeiro bolinho sai torto. Esse é meu."
+   ],
+   [
+    30,
+    "npc_renko",
+    "Já reparou que o preço parece menor escrito a lápis?"
+   ],
+   [
+    30,
+    "npc_liora",
+    "Você bate o ritmo com a ponta do pé ou com o calcanhar?"
+   ],
+   [
+    31,
+    "npc_sylveth",
+    "Uma abelha dormiu dentro da flor que eu ia cortar. Deixei as duas em paz."
+   ],
+   [
+    31,
+    "npc_pip",
+    "Tô treinando bater na porta com o cotovelo. O joelho assusta."
+   ],
+   [
+    31,
+    "npc_sylveth",
+    "Uma abelha dormiu dentro da flor que eu ia cortar. Deixei as duas em paz."
+   ],
+   [
+    31,
+    "npc_dagna",
+    "O cobre mais bonito que achei cabe debaixo da unha."
+   ],
+   [
+    31,
+    "npc_gruta",
+    "Gosto de mesa cheia. Só não gosto de cotovelo dentro da travessa."
+   ],
+   [
+    31,
+    "npc_renko",
+    "O melhor negócio que fiz foi comprar um banco alto. Meus joelhos agradecem."
+   ],
+   [
+    31,
+    "npc_liora",
+    "Uma vez pediram bis do intervalo. Até hoje eu rio."
+   ],
+   [
+    32,
+    "npc_sylveth",
+    "Se eu te der uma muda e ela morrer, pode me contar. Já perdi até hortelã."
+   ],
+   [
+    32,
+    "npc_pip",
+    "Se eu parar quieto, dá pra ouvir o trigo chacoalhando no bolso. Ó!"
+   ],
+   [
+    32,
+    "npc_sylveth",
+    "Se eu te der uma muda e ela morrer, pode me contar. Já perdi até hortelã."
+   ],
+   [
+    32,
+    "npc_dagna",
+    "Gosto de pegar o primeiro turno. Ainda tem estrela quando eu saio de casa."
+   ],
+   [
+    32,
+    "npc_gruta",
+    "Uma pitada de sal no doce e todo mundo pergunta que fruta é."
+   ],
+   [
+    32,
+    "npc_renko",
+    "Quanto vale uma tarde de folga? Ainda tô juntando."
+   ],
+   [
+    32,
+    "npc_liora",
+    "Tem palavra que só cabe na música se eu engolir metade."
+   ],
+   [
+    33,
+    "npc_pip",
+    "Tem gente que escreve “urgente” até em convite pra daqui a um mês."
+   ],
+   [
+    33,
+    "npc_sylveth",
+    "A hortelã passou por baixo da cerca. Agora o vizinho também toma chá."
+   ],
+   [
+    33,
+    "npc_dagna",
+    "Dá pra saber quem usou a minha pá pela altura da lama no cabo."
+   ],
+   [
+    33,
+    "npc_gruta",
+    "Se a Liora esticar mais uma nota, dá tempo de virar a fornada antes do aplauso."
+   ],
+   [
+    33,
+    "npc_renko",
+    "Meu lápis sumiu de novo. Olha atrás da minha orelha pra mim?"
+   ],
+   [
+    33,
+    "npc_liora",
+    "Quando esqueço a rima, aponto pra plateia. Sempre sai alguma coisa."
+   ],
+   [
+    34,
+    "npc_sylveth",
+    "Quando a muda se inclina, eu me abaixo pra ver de onde vem a luz."
+   ],
+   [
+    34,
+    "npc_pip",
+    "Passei tão rápido por uma galinha que ela saiu correndo junto. Ganhou."
+   ],
+   [
+    34,
+    "npc_sylveth",
+    "Quando a muda se inclina, eu me abaixo pra ver de onde vem a luz."
+   ],
+   [
+    34,
+    "npc_dagna",
+    "Se eu cochilar no meio da conversa, continua. Gosto da sua voz."
+   ],
+   [
+    34,
+    "npc_gruta",
+    "Se for elogiar a sopa, raspa o fundo. Da cozinha eu ouço."
+   ],
+   [
+    34,
+    "npc_renko",
+    "Aceito conselho de graça. Se for bom, a gente discute o preço do próximo."
+   ],
+   [
+    34,
+    "npc_liora",
+    "Já tentou cantar sorrindo? O som fica mais claro. Até em canção triste."
+   ],
+   [
+    35,
+    "npc_sylveth",
+    "Vou terminar a rega antes das seis. Quero ver o espelho de Alihana no lago."
+   ],
+   [
+    35,
+    "npc_pip",
+    "Posso andar um pouco com você? Sem entrega nem nada. Só pra ir junto."
+   ],
+   [
+    35,
+    "npc_sylveth",
+    "Vou terminar a rega antes das seis. Quero ver o espelho de Alihana no lago."
+   ],
+   [
+    35,
+    "npc_dagna",
+    "Odeio bolso raso. A gente abaixa e lá se vai a coleção."
+   ],
+   [
+    35,
+    "npc_gruta",
+    "Tem quem peça pouco alho. Nunca entendi quanto é isso."
+   ],
+   [
+    35,
+    "npc_renko",
+    "Espelho de Alihana, no lago depois das seis. Entrada franca. Já me perguntaram três vezes."
+   ],
+   [
+    35,
+    "npc_liora",
+    "Com você eu posso parar no meio da música e contar por que escolhi uma palavra."
+   ],
+   [
+    36,
+    "npc_pip",
+    "A Sylveth adivinha a semente pelo barulho do pacote. Vou misturar duas."
+   ],
+   [
+    36,
+    "npc_sylveth",
+    "Toda vez que compro uma cesta bonita acabo plantando alguma coisa nela."
+   ],
+   [
+    36,
+    "npc_dagna",
+    "Olha a risca branca nessa pedra. Dá a volta inteira."
+   ],
+   [
+    36,
+    "npc_gruta",
+    "Pão amanhecido com manteiga na chapa. Quem foi que disse que ontem não presta?"
+   ],
+   [
+    36,
+    "npc_renko",
+    "Quando você passa só pra conversar, até esqueço de oferecer alguma coisa. Quase."
+   ],
+   [
+    36,
+    "npc_liora",
+    "A Gruta diz que não canta. Escuta quando ela amassa o pão."
+   ],
+   [
+    37,
+    "npc_sylveth",
+    "Quem deu nome à erva-cidreira devia ter provado o talo também."
+   ],
+   [
+    37,
+    "npc_pip",
+    "Aposto que chego lá antes do meu assobio. Quer ver?"
+   ],
+   [
+    37,
+    "npc_sylveth",
+    "Quem deu nome à erva-cidreira devia ter provado o talo também."
+   ],
+   [
+    37,
+    "npc_dagna",
+    "Depois de um turno comprido, até colher de sopa pesa."
+   ],
+   [
+    37,
+    "npc_gruta",
+    "Tem dia que eu queria chegar e ver a mesa posta pra mim. Até prato lascado servia."
+   ],
+   [
+    37,
+    "npc_renko",
+    "Hoje aceito elogios em vez de troco. Capriche."
+   ],
+   [
+    37,
+    "npc_liora",
+    "Que palavra você gosta de dizer só pelo som? A minha é “redemoinho”."
+   ],
+   [
+    38,
+    "npc_sylveth",
+    "Ainda me custa arrancar os brotos que nascem juntos demais."
+   ],
+   [
+    38,
+    "npc_pip",
+    "Tem um cachorro que já sabe a minha rota. Ele faz ao contrário pra me ver duas vezes."
+   ],
+   [
+    38,
+    "npc_sylveth",
+    "Ainda me custa arrancar os brotos que nascem juntos demais."
+   ],
+   [
+    38,
+    "npc_dagna",
+    "Ganhei um pente fino. Ótimo pra tirar areia das juntas da lanterna."
+   ],
+   [
+    38,
+    "npc_gruta",
+    "A mesa do canto manca de novo. Alguém leu o calço."
+   ],
+   [
+    38,
+    "npc_renko",
+    "Qual dos três sorrisos eu uso pra pedir um favor? É pra um amigo."
+   ],
+   [
+    38,
+    "npc_liora",
+    "Ouvi uma roda de carroça desafinar na curva. Deu uma valsa linda."
+   ],
+   [
+    39,
+    "npc_pip",
+    "Já tentou dobrar uma carta de luva? Fica parecendo um bolinho."
+   ],
+   [
+    39,
+    "npc_sylveth",
+    "Guardo os cabos das enxadas quebradas. Dão ótimas estacas."
+   ],
+   [
+    39,
+    "npc_dagna",
+    "Qual é a primeira coisa que você tira quando chega em casa? Eu solto o cinto na rua mesmo."
+   ],
+   [
+    39,
+    "npc_gruta",
+    "Me conta uma coisa. Você também abre a tampa toda vez que passa pela panela?"
+   ],
+   [
+    39,
+    "npc_renko",
+    "Um freguês pediu desconto por levar a caixa toda. Só tinha uma maçã."
+   ],
+   [
+    39,
+    "npc_liora",
+    "Tem gente que canta de olho fechado e acerta cada mesa com o quadril. Eu."
+   ],
+   [
+    40,
+    "npc_sylveth",
+    "O Pip me trouxe uma semente presa na meia. Veio perguntar se precisava voltar a pé pra plantar."
+   ],
+   [
+    40,
+    "npc_pip",
+    "Descobri um atalho! Demora um pouco mais, mas tem amoras."
+   ],
+   [
+    40,
+    "npc_sylveth",
+    "O Pip me trouxe uma semente presa na meia. Veio perguntar se precisava voltar a pé pra plantar."
+   ],
+   [
+    40,
+    "npc_dagna",
+    "Levo duas meias a mais pra mina. Uma pra cada pé, antes que pergunte."
+   ],
+   [
+    40,
+    "npc_gruta",
+    "Fui ensinar uma receita e me pediram medida. Tive que emprestar minha caneca."
+   ],
+   [
+    40,
+    "npc_renko",
+    "Gosto de moeda velha. Já passou por muita mão pra ter tanta vergonha de sair da sua."
+   ],
+   [
+    40,
+    "npc_liora",
+    "Gosto quando alguém puxa o refrão cedo demais. Dá pra ouvir a vontade."
+   ],
+   [
+    41,
+    "npc_sylveth",
+    "Cheire os dedos depois de colher tomate. Até de olhos fechados dá pra ver o verão."
+   ],
+   [
+    41,
+    "npc_pip",
+    "Qual pé você põe no chão primeiro quando dispara? Agora eu esqueci o meu."
+   ],
+   [
+    41,
+    "npc_sylveth",
+    "Cheire os dedos depois de colher tomate. Até de olhos fechados dá pra ver o verão."
+   ],
+   [
+    41,
+    "npc_dagna",
+    "Marquei minha caneca com um prego. Agora todo mundo quer uma igual."
+   ],
+   [
+    41,
+    "npc_gruta",
+    "Já vi briga acabar porque chegou a sobremesa. Faço duas por garantia."
+   ],
+   [
+    41,
+    "npc_renko",
+    "Sabe o que mais me custa na loja? O barbante. Faço laço demais."
+   ],
+   [
+    41,
+    "npc_liora",
+    "Fiz uma cantiga pra espantar mosquitos. Eles sabem a segunda voz."
+   ],
+   [
+    42,
+    "npc_pip",
+    "A melhor parte da entrega é ouvir alguém gritar “chegou!” lá pra dentro."
+   ],
+   [
+    42,
+    "npc_sylveth",
+    "Vira as folhas com cuidado. Sob Senya pode ter uma abóbora rubra escondida ali."
+   ],
+   [
+    42,
+    "npc_dagna",
+    "O cobre mais bonito que achei cabe debaixo da unha."
+   ],
+   [
+    42,
+    "npc_gruta",
+    "O primeiro bolinho sai torto. Esse é meu."
+   ],
+   [
+    42,
+    "npc_renko",
+    "Antes de vender a colheita, confere a cor. Senya já me rendeu uma abóbora rubra."
+   ],
+   [
+    42,
+    "npc_liora",
+    "Você bate o ritmo com a ponta do pé ou com o calcanhar?"
+   ]
+  ]
+ },
+ {
+  "seed": 863,
+  "profile": "oportunista",
+  "mode": "normal",
+  "start": "2026-12-21T04:00:41.563Z",
+  "finish": "2026-12-21T04:00:42.811Z",
+  "visits": 1,
+  "harvests": 77,
+  "contacts": 5,
+  "requests": [
+   "sq_pip_1"
+  ],
+  "buys": 85,
+  "peak28": 1,
+  "first19": null,
+  "first20": null,
+  "boss": null,
+  "water": null,
+  "complete": null,
+  "firstKO": null,
+  "rescue": null,
+  "upgrades": [],
+  "silver": null,
+  "records": null,
+  "peak": 1,
+  "level": 2,
+  "gold": 2149,
+  "ko": 0,
+  "main": 3,
+  "lastQuest": "BLOQUEIO Alcance o andar 5 · 1/5",
+  "talks": [
+   [
+    22,
+    "npc_pip",
+    "Tô mudando a rota pra Brasa. Se eu correr por aqui, só pego sol em uma orelha."
+   ],
+   [
+    23,
+    "npc_sylveth",
+    "Se ainda tem cenoura no chão, dá uma olhada nela antes da virada. Brasa é tempo de trigo."
+   ],
+   [
+    23,
+    "npc_pip",
+    "Qual pé você põe no chão primeiro quando dispara? Agora eu esqueci o meu."
+   ],
+   [
+    24,
+    "npc_sylveth",
+    "A hortelã passou por baixo da cerca. Agora o vizinho também toma chá."
+   ],
+   [
+    24,
+    "npc_pip",
+    "A melhor parte da entrega é ouvir alguém gritar “chegou!” lá pra dentro."
+   ],
+   [
+    25,
+    "npc_pip",
+    "Tô treinando bater na porta com o cotovelo. O joelho assusta."
+   ],
+   [
+    26,
+    "npc_sylveth",
+    "Quando a muda se inclina, eu me abaixo pra ver de onde vem a luz."
+   ],
+   [
+    26,
+    "npc_pip",
+    "Por baixo da camisa as cartas ficam sequinhas. Eu é que fico com as letras na barriga."
+   ],
+   [
+    27,
+    "npc_pip",
+    "Se eu parar quieto, dá pra ouvir o trigo chacoalhando no bolso. Ó!"
+   ],
+   [
+    28,
+    "npc_pip",
+    "Tem gente que escreve “urgente” até em convite pra daqui a um mês."
+   ],
+   [
+    29,
+    "npc_sylveth",
+    "Plantei girassóis na rota nova do Pip. Até crescerem, dei um chapéu pra ele."
+   ],
+   [
+    29,
+    "npc_pip",
+    "Com esse vento de Brasa eu prendo a ficha por dentro. Se cair, deixa que eu leio o endereço."
+   ],
+   [
+    30,
+    "npc_sylveth",
+    "Toda vez que compro uma cesta bonita acabo plantando alguma coisa nela."
+   ],
+   [
+    30,
+    "npc_pip",
+    "Passei tão rápido por uma galinha que ela saiu correndo junto. Ganhou."
+   ],
+   [
+    31,
+    "npc_sylveth",
+    "Quem deu nome à erva-cidreira devia ter provado o talo também."
+   ],
+   [
+    31,
+    "npc_pip",
+    "A Sylveth adivinha a semente pelo barulho do pacote. Vou misturar duas."
+   ],
+   [
+    32,
+    "npc_sylveth",
+    "Ainda me custa arrancar os brotos que nascem juntos demais."
+   ],
+   [
+    32,
+    "npc_pip",
+    "Aposto que chego lá antes do meu assobio. Quer ver?"
+   ],
+   [
+    33,
+    "npc_sylveth",
+    "Guardo os cabos das enxadas quebradas. Dão ótimas estacas."
+   ],
+   [
+    33,
+    "npc_pip",
+    "Tem um cachorro que já sabe a minha rota. Ele faz ao contrário pra me ver duas vezes."
+   ],
+   [
+    34,
+    "npc_sylveth",
+    "O Pip me trouxe uma semente presa na meia. Veio perguntar se precisava voltar a pé pra plantar."
+   ],
+   [
+    34,
+    "npc_pip",
+    "Já tentou dobrar uma carta de luva? Fica parecendo um bolinho."
+   ],
+   [
+    35,
+    "npc_sylveth",
+    "Vou terminar a rega antes das seis. Quero ver o espelho de Alihana no lago."
+   ],
+   [
+    35,
+    "npc_pip",
+    "Descobri um atalho! Demora um pouco mais, mas tem amoras."
+   ],
+   [
+    36,
+    "npc_sylveth",
+    "Cheire os dedos depois de colher tomate. Até de olhos fechados dá pra ver o verão."
+   ],
+   [
+    36,
+    "npc_pip",
+    "Qual pé você põe no chão primeiro quando dispara? Agora eu esqueci o meu."
+   ],
+   [
+    37,
+    "npc_sylveth",
+    "Tenho um vaso só de mato. Quero ver quem ganha."
+   ],
+   [
+    37,
+    "npc_pip",
+    "A melhor parte da entrega é ouvir alguém gritar “chegou!” lá pra dentro."
+   ],
+   [
+    38,
+    "npc_sylveth",
+    "Que chuva boa. Dá tempo de a terra beber entre uma gota e outra."
+   ],
+   [
+    38,
+    "npc_pip",
+    "Tô treinando bater na porta com o cotovelo. O joelho assusta."
+   ],
+   [
+    39,
+    "npc_sylveth",
+    "Prefere a cenoura bem doce ou com aquele gostinho de terra?"
+   ],
+   [
+    39,
+    "npc_pip",
+    "Se eu parar quieto, dá pra ouvir o trigo chacoalhando no bolso. Ó!"
+   ],
+   [
+    40,
+    "npc_sylveth",
+    "Uma abelha dormiu dentro da flor que eu ia cortar. Deixei as duas em paz."
+   ],
+   [
+    40,
+    "npc_pip",
+    "Tem gente que escreve “urgente” até em convite pra daqui a um mês."
+   ],
+   [
+    41,
+    "npc_sylveth",
+    "Se eu te der uma muda e ela morrer, pode me contar. Já perdi até hortelã."
+   ],
+   [
+    41,
+    "npc_pip",
+    "Passei tão rápido por uma galinha que ela saiu correndo junto. Ganhou."
+   ],
+   [
+    42,
+    "npc_sylveth",
+    "Vira as folhas com cuidado. Sob Senya pode ter uma abóbora rubra escondida ali."
+   ],
+   [
+    42,
+    "npc_pip",
+    "A Sylveth adivinha a semente pelo barulho do pacote. Vou misturar duas."
+   ]
+  ]
+ }
+]

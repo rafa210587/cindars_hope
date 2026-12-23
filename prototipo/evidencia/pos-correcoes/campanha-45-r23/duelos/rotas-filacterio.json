@@ -1,0 +1,1082 @@
+[
+  {
+    "seed": 1,
+    "floor": 69,
+    "id": "1-69-enemy_undead_lich_acolyte0",
+    "clear": true,
+    "sight": true,
+    "steps": 65,
+    "lastPx": 9
+  },
+  {
+    "seed": 2,
+    "floor": 69,
+    "id": "1-69-enemy_undead_lich_acolyte0",
+    "clear": true,
+    "sight": true,
+    "steps": 73,
+    "lastPx": 8
+  },
+  {
+    "seed": 3,
+    "floor": 70,
+    "id": "1-70-enemy_undead_lich_acolyte0",
+    "clear": true,
+    "sight": true,
+    "steps": 72,
+    "lastPx": 2
+  },
+  {
+    "seed": 4,
+    "floor": 68,
+    "id": "1-68-enemy_undead_lich_acolyte0",
+    "clear": true,
+    "sight": true,
+    "steps": 79,
+    "lastPx": 15
+  },
+  {
+    "seed": 5,
+    "floor": 69,
+    "id": "1-69-enemy_undead_lich_acolyte0",
+    "clear": true,
+    "sight": true,
+    "steps": 71,
+    "lastPx": 9
+  },
+  {
+    "seed": 6,
+    "floor": 68,
+    "id": "1-68-enemy_undead_lich_acolyte0",
+    "clear": true,
+    "sight": true,
+    "steps": 67,
+    "lastPx": 5
+  },
+  {
+    "seed": 7,
+    "floor": 70,
+    "id": "1-70-enemy_undead_lich_acolyte0",
+    "clear": true,
+    "sight": true,
+    "steps": 69,
+    "lastPx": 13
+  },
+  {
+    "seed": 8,
+    "floor": 68,
+    "id": "1-68-enemy_undead_lich_acolyte0",
+    "clear": true,
+    "sight": true,
+    "steps": 39,
+    "lastPx": 14
+  },
+  {
+    "seed": 9,
+    "floor": 70,
+    "id": "1-70-enemy_undead_lich_acolyte0",
+    "clear": true,
+    "sight": true,
+    "steps": 25,
+    "lastPx": 10
+  },
+  {
+    "seed": 10,
+    "floor": 68,
+    "id": "1-68-enemy_undead_lich_acolyte0",
+    "clear": true,
+    "sight": true,
+    "steps": 21,
+    "lastPx": 8
+  },
+  {
+    "seed": 11,
+    "floor": 69,
+    "id": "1-69-enemy_undead_lich_acolyte0",
+    "clear": true,
+    "sight": true,
+    "steps": 79,
+    "lastPx": 15
+  },
+  {
+    "seed": 12,
+    "floor": 70,
+    "id": "1-70-enemy_undead_lich_acolyte0",
+    "clear": true,
+    "sight": true,
+    "steps": 57,
+    "lastPx": 13
+  },
+  {
+    "seed": 13,
+    "floor": 69,
+    "id": "1-69-enemy_undead_lich_acolyte0",
+    "clear": true,
+    "sight": true,
+    "steps": 68,
+    "lastPx": 6
+  },
+  {
+    "seed": 14,
+    "floor": 68,
+    "id": "1-68-enemy_undead_lich_acolyte0",
+    "clear": true,
+    "sight": true,
+    "steps": 61,
+    "lastPx": 15
+  },
+  {
+    "seed": 15,
+    "floor": 68,
+    "id": "1-68-enemy_undead_lich_acolyte0",
+    "clear": true,
+    "sight": true,
+    "steps": 71,
+    "lastPx": 13
+  },
+  {
+    "seed": 16,
+    "floor": 69,
+    "id": "1-69-enemy_undead_lich_acolyte0",
+    "clear": true,
+    "sight": true,
+    "steps": 66,
+    "lastPx": 10
+  },
+  {
+    "seed": 17,
+    "floor": 68,
+    "id": "1-68-enemy_undead_lich_acolyte0",
+    "clear": true,
+    "sight": true,
+    "steps": 66,
+    "lastPx": 8
+  },
+  {
+    "seed": 18,
+    "floor": 69,
+    "id": "1-69-enemy_undead_lich_acolyte0",
+    "clear": true,
+    "sight": true,
+    "steps": 25,
+    "lastPx": 21
+  },
+  {
+    "seed": 19,
+    "floor": 70,
+    "id": "1-70-enemy_undead_lich_acolyte0",
+    "clear": true,
+    "sight": true,
+    "steps": 61,
+    "lastPx": 18
+  },
+  {
+    "seed": 20,
+    "floor": 68,
+    "id": "1-68-enemy_undead_lich_acolyte0",
+    "clear": true,
+    "sight": true,
+    "steps": 43,
+    "lastPx": 10
+  },
+  {
+    "seed": 21,
+    "floor": 68,
+    "id": "1-68-enemy_undead_lich_acolyte0",
+    "clear": true,
+    "sight": true,
+    "steps": 72,
+    "lastPx": 12
+  },
+  {
+    "seed": 22,
+    "floor": 68,
+    "id": "1-68-enemy_undead_lich_acolyte0",
+    "clear": true,
+    "sight": true,
+    "steps": 62,
+    "lastPx": 15
+  },
+  {
+    "seed": 23,
+    "floor": 69,
+    "id": "1-69-enemy_undead_lich_acolyte0",
+    "clear": true,
+    "sight": true,
+    "steps": 70,
+    "lastPx": 13
+  },
+  {
+    "seed": 24,
+    "floor": 70,
+    "id": "1-70-enemy_undead_lich_acolyte0",
+    "clear": true,
+    "sight": true,
+    "steps": 65,
+    "lastPx": 12
+  },
+  {
+    "seed": 25,
+    "floor": 68,
+    "id": "1-68-enemy_undead_lich_acolyte0",
+    "clear": true,
+    "sight": true,
+    "steps": 53,
+    "lastPx": 14
+  },
+  {
+    "seed": 26,
+    "floor": 69,
+    "id": "1-69-enemy_undead_lich_acolyte0",
+    "clear": true,
+    "sight": true,
+    "steps": 28,
+    "lastPx": 9
+  },
+  {
+    "seed": 27,
+    "floor": 70,
+    "id": "1-70-enemy_undead_lich_acolyte0",
+    "clear": true,
+    "sight": true,
+    "steps": 67,
+    "lastPx": 7
+  },
+  {
+    "seed": 28,
+    "floor": 70,
+    "id": "1-70-enemy_undead_lich_acolyte0",
+    "clear": true,
+    "sight": true,
+    "steps": 80,
+    "lastPx": 13
+  },
+  {
+    "seed": 29,
+    "floor": 68,
+    "id": "1-68-enemy_undead_lich_acolyte0",
+    "clear": true,
+    "sight": true,
+    "steps": 92,
+    "lastPx": 15
+  },
+  {
+    "seed": 30,
+    "floor": 68,
+    "id": "1-68-enemy_undead_lich_acolyte0",
+    "clear": true,
+    "sight": true,
+    "steps": 70,
+    "lastPx": 13
+  },
+  {
+    "seed": 31,
+    "floor": 69,
+    "id": "1-69-enemy_undead_lich_acolyte0",
+    "clear": true,
+    "sight": true,
+    "steps": 63,
+    "lastPx": 6
+  },
+  {
+    "seed": 32,
+    "floor": 68,
+    "id": "1-68-enemy_undead_lich_acolyte0",
+    "clear": true,
+    "sight": true,
+    "steps": 53,
+    "lastPx": 13
+  },
+  {
+    "seed": 33,
+    "floor": 69,
+    "id": "1-69-enemy_undead_lich_acolyte0",
+    "clear": true,
+    "sight": true,
+    "steps": 70,
+    "lastPx": 13
+  },
+  {
+    "seed": 34,
+    "floor": 68,
+    "id": "1-68-enemy_undead_lich_acolyte0",
+    "clear": true,
+    "sight": true,
+    "steps": 71,
+    "lastPx": 15
+  },
+  {
+    "seed": 35,
+    "floor": 68,
+    "id": "1-68-enemy_undead_lich_acolyte0",
+    "clear": true,
+    "sight": true,
+    "steps": 66,
+    "lastPx": 15
+  },
+  {
+    "seed": 36,
+    "floor": 68,
+    "id": "1-68-enemy_undead_lich_acolyte0",
+    "clear": true,
+    "sight": true,
+    "steps": 63,
+    "lastPx": 8
+  },
+  {
+    "seed": 37,
+    "floor": 70,
+    "id": "1-70-enemy_undead_lich_acolyte0",
+    "clear": true,
+    "sight": true,
+    "steps": 92,
+    "lastPx": 18
+  },
+  {
+    "seed": 38,
+    "floor": 68,
+    "id": "1-68-enemy_undead_lich_acolyte0",
+    "clear": true,
+    "sight": true,
+    "steps": 61,
+    "lastPx": 9
+  },
+  {
+    "seed": 39,
+    "floor": 70,
+    "id": "1-70-enemy_undead_lich_acolyte0",
+    "clear": true,
+    "sight": true,
+    "steps": 73,
+    "lastPx": 9
+  },
+  {
+    "seed": 40,
+    "floor": 68,
+    "id": "1-68-enemy_undead_lich_acolyte0",
+    "clear": true,
+    "sight": true,
+    "steps": 86,
+    "lastPx": 16
+  },
+  {
+    "seed": 41,
+    "floor": 69,
+    "id": "1-69-enemy_undead_lich_acolyte0",
+    "clear": true,
+    "sight": true,
+    "steps": 81,
+    "lastPx": 13
+  },
+  {
+    "seed": 42,
+    "floor": 69,
+    "id": "1-69-enemy_undead_lich_acolyte0",
+    "clear": true,
+    "sight": true,
+    "steps": 86,
+    "lastPx": 18
+  },
+  {
+    "seed": 43,
+    "floor": 70,
+    "id": "1-70-enemy_undead_lich_acolyte0",
+    "clear": true,
+    "sight": true,
+    "steps": 69,
+    "lastPx": 8
+  },
+  {
+    "seed": 44,
+    "floor": 70,
+    "id": "1-70-enemy_undead_lich_acolyte0",
+    "clear": true,
+    "sight": true,
+    "steps": 68,
+    "lastPx": 6
+  },
+  {
+    "seed": 45,
+    "floor": 70,
+    "id": "1-70-enemy_undead_lich_acolyte0",
+    "clear": true,
+    "sight": true,
+    "steps": 70,
+    "lastPx": 13
+  },
+  {
+    "seed": 46,
+    "floor": 70,
+    "id": "1-70-enemy_undead_lich_acolyte0",
+    "clear": true,
+    "sight": true,
+    "steps": 69,
+    "lastPx": 9
+  },
+  {
+    "seed": 47,
+    "floor": 68,
+    "id": "1-68-enemy_undead_lich_acolyte0",
+    "clear": true,
+    "sight": true,
+    "steps": 70,
+    "lastPx": 14
+  },
+  {
+    "seed": 48,
+    "floor": 69,
+    "id": "1-69-enemy_undead_lich_acolyte0",
+    "clear": true,
+    "sight": true,
+    "steps": 51,
+    "lastPx": 5
+  },
+  {
+    "seed": 49,
+    "floor": 68,
+    "id": "1-68-enemy_undead_lich_acolyte0",
+    "clear": true,
+    "sight": true,
+    "steps": 58,
+    "lastPx": 13
+  },
+  {
+    "seed": 50,
+    "floor": 70,
+    "id": "1-70-enemy_undead_lich_acolyte0",
+    "clear": true,
+    "sight": true,
+    "steps": 69,
+    "lastPx": 15
+  },
+  {
+    "seed": 51,
+    "floor": 69,
+    "id": "1-69-enemy_undead_lich_acolyte0",
+    "clear": true,
+    "sight": true,
+    "steps": 74,
+    "lastPx": 8
+  },
+  {
+    "seed": 52,
+    "floor": 69,
+    "id": "1-69-enemy_undead_lich_acolyte0",
+    "clear": true,
+    "sight": true,
+    "steps": 65,
+    "lastPx": 15
+  },
+  {
+    "seed": 53,
+    "floor": 68,
+    "id": "1-68-enemy_undead_lich_acolyte0",
+    "clear": true,
+    "sight": true,
+    "steps": 71,
+    "lastPx": 17
+  },
+  {
+    "seed": 54,
+    "floor": 68,
+    "id": "1-68-enemy_undead_lich_acolyte0",
+    "clear": true,
+    "sight": true,
+    "steps": 71,
+    "lastPx": 6
+  },
+  {
+    "seed": 55,
+    "floor": 70,
+    "id": "1-70-enemy_undead_lich_acolyte0",
+    "clear": true,
+    "sight": true,
+    "steps": 40,
+    "lastPx": 9
+  },
+  {
+    "seed": 56,
+    "floor": 68,
+    "id": "1-68-enemy_undead_lich_acolyte0",
+    "clear": true,
+    "sight": true,
+    "steps": 53,
+    "lastPx": 3
+  },
+  {
+    "seed": 57,
+    "floor": 70,
+    "id": "1-70-enemy_undead_lich_acolyte0",
+    "clear": true,
+    "sight": true,
+    "steps": 90,
+    "lastPx": 8
+  },
+  {
+    "seed": 58,
+    "floor": 68,
+    "id": "1-68-enemy_undead_lich_acolyte0",
+    "clear": true,
+    "sight": true,
+    "steps": 69,
+    "lastPx": 14
+  },
+  {
+    "seed": 59,
+    "floor": 68,
+    "id": "1-68-enemy_undead_lich_acolyte0",
+    "clear": true,
+    "sight": true,
+    "steps": 70,
+    "lastPx": 13
+  },
+  {
+    "seed": 60,
+    "floor": 68,
+    "id": "1-68-enemy_undead_lich_acolyte0",
+    "clear": true,
+    "sight": true,
+    "steps": 43,
+    "lastPx": 10
+  },
+  {
+    "seed": 61,
+    "floor": 70,
+    "id": "1-70-enemy_undead_lich_acolyte0",
+    "clear": true,
+    "sight": true,
+    "steps": 69,
+    "lastPx": 11
+  },
+  {
+    "seed": 62,
+    "floor": 69,
+    "id": "1-69-enemy_undead_lich_acolyte0",
+    "clear": true,
+    "sight": true,
+    "steps": 84,
+    "lastPx": 13
+  },
+  {
+    "seed": 63,
+    "floor": 70,
+    "id": "1-70-enemy_undead_lich_acolyte0",
+    "clear": true,
+    "sight": true,
+    "steps": 69,
+    "lastPx": 13
+  },
+  {
+    "seed": 64,
+    "floor": 70,
+    "id": "1-70-enemy_undead_lich_acolyte0",
+    "clear": true,
+    "sight": true,
+    "steps": 64,
+    "lastPx": 10
+  },
+  {
+    "seed": 65,
+    "floor": 69,
+    "id": "1-69-enemy_undead_lich_acolyte0",
+    "clear": true,
+    "sight": true,
+    "steps": 80,
+    "lastPx": 14
+  },
+  {
+    "seed": 66,
+    "floor": 69,
+    "id": "1-69-enemy_undead_lich_acolyte0",
+    "clear": true,
+    "sight": true,
+    "steps": 74,
+    "lastPx": 10
+  },
+  {
+    "seed": 67,
+    "floor": 70,
+    "id": "1-70-enemy_undead_lich_acolyte0",
+    "clear": true,
+    "sight": true,
+    "steps": 68,
+    "lastPx": 16
+  },
+  {
+    "seed": 68,
+    "floor": 68,
+    "id": "1-68-enemy_undead_lich_acolyte0",
+    "clear": true,
+    "sight": true,
+    "steps": 65,
+    "lastPx": 14
+  },
+  {
+    "seed": 69,
+    "floor": 68,
+    "id": "1-68-enemy_undead_lich_acolyte0",
+    "clear": true,
+    "sight": true,
+    "steps": 71,
+    "lastPx": 8
+  },
+  {
+    "seed": 70,
+    "floor": 70,
+    "id": "1-70-enemy_undead_lich_acolyte0",
+    "clear": true,
+    "sight": true,
+    "steps": 96,
+    "lastPx": 14
+  },
+  {
+    "seed": 71,
+    "floor": 68,
+    "id": "1-68-enemy_undead_lich_acolyte0",
+    "clear": true,
+    "sight": true,
+    "steps": 88,
+    "lastPx": 12
+  },
+  {
+    "seed": 72,
+    "floor": 69,
+    "id": "1-69-enemy_undead_lich_acolyte0",
+    "clear": true,
+    "sight": true,
+    "steps": 66,
+    "lastPx": 9
+  },
+  {
+    "seed": 73,
+    "floor": 68,
+    "id": "1-68-enemy_undead_lich_acolyte0",
+    "clear": true,
+    "sight": true,
+    "steps": 23,
+    "lastPx": 9
+  },
+  {
+    "seed": 74,
+    "floor": 68,
+    "id": "1-68-enemy_undead_lich_acolyte0",
+    "clear": true,
+    "sight": true,
+    "steps": 75,
+    "lastPx": 5
+  },
+  {
+    "seed": 75,
+    "floor": 68,
+    "id": "1-68-enemy_undead_lich_acolyte0",
+    "clear": true,
+    "sight": true,
+    "steps": 70,
+    "lastPx": 18
+  },
+  {
+    "seed": 76,
+    "floor": 69,
+    "id": "1-69-enemy_undead_lich_acolyte0",
+    "clear": true,
+    "sight": true,
+    "steps": 62,
+    "lastPx": 13
+  },
+  {
+    "seed": 77,
+    "floor": 68,
+    "id": "1-68-enemy_undead_lich_acolyte0",
+    "clear": true,
+    "sight": true,
+    "steps": 37,
+    "lastPx": 13
+  },
+  {
+    "seed": 78,
+    "floor": 70,
+    "id": "1-70-enemy_undead_lich_acolyte0",
+    "clear": true,
+    "sight": true,
+    "steps": 67,
+    "lastPx": 6
+  },
+  {
+    "seed": 79,
+    "floor": 69,
+    "id": "1-69-enemy_undead_lich_acolyte0",
+    "clear": true,
+    "sight": true,
+    "steps": 25,
+    "lastPx": 14
+  },
+  {
+    "seed": 80,
+    "floor": 69,
+    "id": "1-69-enemy_undead_lich_acolyte0",
+    "clear": true,
+    "sight": true,
+    "steps": 26,
+    "lastPx": 13
+  },
+  {
+    "seed": 81,
+    "floor": 69,
+    "id": "1-69-enemy_undead_lich_acolyte0",
+    "clear": true,
+    "sight": true,
+    "steps": 27,
+    "lastPx": 9
+  },
+  {
+    "seed": 82,
+    "floor": 68,
+    "id": "1-68-enemy_undead_lich_acolyte0",
+    "clear": true,
+    "sight": true,
+    "steps": 73,
+    "lastPx": 15
+  },
+  {
+    "seed": 83,
+    "floor": 68,
+    "id": "1-68-enemy_undead_lich_acolyte0",
+    "clear": true,
+    "sight": true,
+    "steps": 71,
+    "lastPx": 13
+  },
+  {
+    "seed": 84,
+    "floor": 70,
+    "id": "1-70-enemy_undead_lich_acolyte0",
+    "clear": true,
+    "sight": true,
+    "steps": 49,
+    "lastPx": 2
+  },
+  {
+    "seed": 85,
+    "floor": 69,
+    "id": "1-69-enemy_undead_lich_acolyte0",
+    "clear": true,
+    "sight": true,
+    "steps": 68,
+    "lastPx": 5
+  },
+  {
+    "seed": 86,
+    "floor": 70,
+    "id": "1-70-enemy_undead_lich_acolyte0",
+    "clear": true,
+    "sight": true,
+    "steps": 96,
+    "lastPx": 10
+  },
+  {
+    "seed": 87,
+    "floor": 69,
+    "id": "1-69-enemy_undead_lich_acolyte0",
+    "clear": true,
+    "sight": true,
+    "steps": 47,
+    "lastPx": 14
+  },
+  {
+    "seed": 88,
+    "floor": 69,
+    "id": "1-69-enemy_undead_lich_acolyte0",
+    "clear": true,
+    "sight": true,
+    "steps": 53,
+    "lastPx": 16
+  },
+  {
+    "seed": 89,
+    "floor": 70,
+    "id": "1-70-enemy_undead_lich_acolyte0",
+    "clear": true,
+    "sight": true,
+    "steps": 64,
+    "lastPx": 12
+  },
+  {
+    "seed": 90,
+    "floor": 70,
+    "id": "1-70-enemy_undead_lich_acolyte0",
+    "clear": true,
+    "sight": true,
+    "steps": 70,
+    "lastPx": 14
+  },
+  {
+    "seed": 91,
+    "floor": 68,
+    "id": "1-68-enemy_undead_lich_acolyte0",
+    "clear": true,
+    "sight": true,
+    "steps": 79,
+    "lastPx": 13
+  },
+  {
+    "seed": 92,
+    "floor": 69,
+    "id": "1-69-enemy_undead_lich_acolyte0",
+    "clear": true,
+    "sight": true,
+    "steps": 64,
+    "lastPx": 10
+  },
+  {
+    "seed": 93,
+    "floor": 68,
+    "id": "1-68-enemy_undead_lich_acolyte0",
+    "clear": true,
+    "sight": true,
+    "steps": 62,
+    "lastPx": 5
+  },
+  {
+    "seed": 94,
+    "floor": 70,
+    "id": "1-70-enemy_undead_lich_acolyte0",
+    "clear": true,
+    "sight": true,
+    "steps": 25,
+    "lastPx": 13
+  },
+  {
+    "seed": 95,
+    "floor": 70,
+    "id": "1-70-enemy_undead_lich_acolyte0",
+    "clear": true,
+    "sight": true,
+    "steps": 67,
+    "lastPx": 9
+  },
+  {
+    "seed": 96,
+    "floor": 69,
+    "id": "1-69-enemy_undead_lich_acolyte0",
+    "clear": true,
+    "sight": true,
+    "steps": 70,
+    "lastPx": 15
+  },
+  {
+    "seed": 97,
+    "floor": 69,
+    "id": "1-69-enemy_undead_lich_acolyte0",
+    "clear": true,
+    "sight": true,
+    "steps": 57,
+    "lastPx": 13
+  },
+  {
+    "seed": 98,
+    "floor": 70,
+    "id": "1-70-enemy_undead_lich_acolyte0",
+    "clear": true,
+    "sight": true,
+    "steps": 67,
+    "lastPx": 5
+  },
+  {
+    "seed": 99,
+    "floor": 68,
+    "id": "1-68-enemy_undead_lich_acolyte0",
+    "clear": true,
+    "sight": true,
+    "steps": 11,
+    "lastPx": 5
+  },
+  {
+    "seed": 100,
+    "floor": 69,
+    "id": "1-69-enemy_undead_lich_acolyte0",
+    "clear": true,
+    "sight": true,
+    "steps": 55,
+    "lastPx": 18
+  },
+  {
+    "seed": 101,
+    "floor": 69,
+    "id": "1-69-enemy_undead_lich_acolyte0",
+    "clear": true,
+    "sight": true,
+    "steps": 65,
+    "lastPx": 3
+  },
+  {
+    "seed": 102,
+    "floor": 69,
+    "id": "1-69-enemy_undead_lich_acolyte0",
+    "clear": true,
+    "sight": true,
+    "steps": 73,
+    "lastPx": 5
+  },
+  {
+    "seed": 103,
+    "floor": 69,
+    "id": "1-69-enemy_undead_lich_acolyte0",
+    "clear": true,
+    "sight": true,
+    "steps": 46,
+    "lastPx": 5
+  },
+  {
+    "seed": 104,
+    "floor": 69,
+    "id": "1-69-enemy_undead_lich_acolyte0",
+    "clear": true,
+    "sight": true,
+    "steps": 69,
+    "lastPx": 10
+  },
+  {
+    "seed": 105,
+    "floor": 68,
+    "id": "1-68-enemy_undead_lich_acolyte0",
+    "clear": true,
+    "sight": true,
+    "steps": 39,
+    "lastPx": 10
+  },
+  {
+    "seed": 106,
+    "floor": 70,
+    "id": "1-70-enemy_undead_lich_acolyte0",
+    "clear": true,
+    "sight": true,
+    "steps": 66,
+    "lastPx": 9
+  },
+  {
+    "seed": 107,
+    "floor": 68,
+    "id": "1-68-enemy_undead_lich_acolyte0",
+    "clear": true,
+    "sight": true,
+    "steps": 61,
+    "lastPx": 14
+  },
+  {
+    "seed": 108,
+    "floor": 70,
+    "id": "1-70-enemy_undead_lich_acolyte0",
+    "clear": true,
+    "sight": true,
+    "steps": 41,
+    "lastPx": 11
+  },
+  {
+    "seed": 109,
+    "floor": 68,
+    "id": "1-68-enemy_undead_lich_acolyte0",
+    "clear": true,
+    "sight": true,
+    "steps": 59,
+    "lastPx": 3
+  },
+  {
+    "seed": 110,
+    "floor": 69,
+    "id": "1-69-enemy_undead_lich_acolyte0",
+    "clear": true,
+    "sight": true,
+    "steps": 24,
+    "lastPx": 15
+  },
+  {
+    "seed": 111,
+    "floor": 70,
+    "id": "1-70-enemy_undead_lich_acolyte0",
+    "clear": true,
+    "sight": true,
+    "steps": 124,
+    "lastPx": 15
+  },
+  {
+    "seed": 112,
+    "floor": 69,
+    "id": "1-69-enemy_undead_lich_acolyte0",
+    "clear": true,
+    "sight": true,
+    "steps": 69,
+    "lastPx": 3
+  },
+  {
+    "seed": 113,
+    "floor": 70,
+    "id": "1-70-enemy_undead_lich_acolyte0",
+    "clear": true,
+    "sight": true,
+    "steps": 72,
+    "lastPx": 17
+  },
+  {
+    "seed": 114,
+    "floor": 70,
+    "id": "1-70-enemy_undead_lich_acolyte0",
+    "clear": true,
+    "sight": true,
+    "steps": 48,
+    "lastPx": 13
+  },
+  {
+    "seed": 115,
+    "floor": 68,
+    "id": "1-68-enemy_undead_lich_acolyte0",
+    "clear": true,
+    "sight": true,
+    "steps": 91,
+    "lastPx": 14
+  },
+  {
+    "seed": 116,
+    "floor": 69,
+    "id": "1-69-enemy_undead_lich_acolyte0",
+    "clear": true,
+    "sight": true,
+    "steps": 98,
+    "lastPx": 10
+  },
+  {
+    "seed": 117,
+    "floor": 70,
+    "id": "1-70-enemy_undead_lich_acolyte0",
+    "clear": true,
+    "sight": true,
+    "steps": 68,
+    "lastPx": 8
+  },
+  {
+    "seed": 118,
+    "floor": 70,
+    "id": "1-70-enemy_undead_lich_acolyte0",
+    "clear": true,
+    "sight": true,
+    "steps": 41,
+    "lastPx": 15
+  },
+  {
+    "seed": 119,
+    "floor": 69,
+    "id": "1-69-enemy_undead_lich_acolyte0",
+    "clear": true,
+    "sight": true,
+    "steps": 67,
+    "lastPx": 5
+  },
+  {
+    "seed": 120,
+    "floor": 70,
+    "id": "1-70-enemy_undead_lich_acolyte0",
+    "clear": true,
+    "sight": true,
+    "steps": 76,
+    "lastPx": 10
+  }
+]

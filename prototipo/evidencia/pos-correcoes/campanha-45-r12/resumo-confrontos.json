@@ -1,0 +1,265 @@
+{
+  "method": "Tempo do primeiro dano observado até a morte. O relógio de jogo desconta pausas. A distribuição requer vida cheia na primeira redução observada e nenhum retorno de um outro andar ou cena. Uma leitura por tick pode agrupar efeitos simultâneos.",
+  "captured": 315,
+  "observedDeaths": 315,
+  "illusions": 0,
+  "duplicates": 0,
+  "interrupted": 124,
+  "alreadyDamaged": 39,
+  "eligible": {
+    "samples": 160,
+    "singleSampleKills": 0,
+    "medianGameMs": 3004,
+    "p90GameMs": 8349,
+    "medianWallMs": 3149
+  },
+  "multipleHits": {
+    "samples": 160,
+    "singleSampleKills": 0,
+    "medianGameMs": 3004,
+    "p90GameMs": 8349,
+    "medianWallMs": 3149
+  },
+  "perSpecies": {
+    "boss_cindrathel": {
+      "samples": 1,
+      "singleSampleKills": 0,
+      "medianGameMs": 4502,
+      "p90GameMs": 4502,
+      "medianWallMs": 4804
+    },
+    "boss_vel_karaum": {
+      "samples": 1,
+      "singleSampleKills": 0,
+      "medianGameMs": 4661,
+      "p90GameMs": 4661,
+      "medianWallMs": 4819
+    },
+    "enemy_blackstone_wyvern": {
+      "samples": 7,
+      "singleSampleKills": 0,
+      "medianGameMs": 3308,
+      "p90GameMs": 8679,
+      "medianWallMs": 3450
+    },
+    "enemy_corrupted_bone_knight": {
+      "samples": 3,
+      "singleSampleKills": 0,
+      "medianGameMs": 5528,
+      "p90GameMs": 10429,
+      "medianWallMs": 5851
+    },
+    "enemy_corrupted_draconic_spawn": {
+      "samples": 14,
+      "singleSampleKills": 0,
+      "medianGameMs": 2990,
+      "p90GameMs": 7814,
+      "medianWallMs": 3300
+    },
+    "enemy_corrupted_lich_shard": {
+      "samples": 11,
+      "singleSampleKills": 0,
+      "medianGameMs": 2699,
+      "p90GameMs": 8070,
+      "medianWallMs": 2848
+    },
+    "enemy_draconic_ashspitter": {
+      "samples": 5,
+      "singleSampleKills": 0,
+      "medianGameMs": 3003,
+      "p90GameMs": 5842,
+      "medianWallMs": 3003
+    },
+    "enemy_draconic_elder_kin": {
+      "samples": 5,
+      "singleSampleKills": 0,
+      "medianGameMs": 4182,
+      "p90GameMs": 6001,
+      "medianWallMs": 4340
+    },
+    "enemy_draconic_void_wyrm": {
+      "samples": 13,
+      "singleSampleKills": 0,
+      "medianGameMs": 1349,
+      "p90GameMs": 5558,
+      "medianWallMs": 1348
+    },
+    "enemy_draconic_wyrmling": {
+      "samples": 15,
+      "singleSampleKills": 0,
+      "medianGameMs": 2247,
+      "p90GameMs": 8806,
+      "medianWallMs": 2411
+    },
+    "enemy_dread_choir": {
+      "samples": 9,
+      "singleSampleKills": 0,
+      "medianGameMs": 2252,
+      "p90GameMs": 20513,
+      "medianWallMs": 2252
+    },
+    "enemy_dread_chorister": {
+      "samples": 8,
+      "singleSampleKills": 0,
+      "medianGameMs": 5699,
+      "p90GameMs": 14984,
+      "medianWallMs": 5699
+    },
+    "enemy_drow_shadow_warden": {
+      "samples": 2,
+      "singleSampleKills": 0,
+      "medianGameMs": 303,
+      "p90GameMs": 4950,
+      "medianWallMs": 303
+    },
+    "enemy_gravelborn_twins": {
+      "samples": 1,
+      "singleSampleKills": 0,
+      "medianGameMs": 11564,
+      "p90GameMs": 11564,
+      "medianWallMs": 11849
+    },
+    "enemy_ninrorin_void_acolyte": {
+      "samples": 9,
+      "singleSampleKills": 0,
+      "medianGameMs": 4045,
+      "p90GameMs": 12597,
+      "medianWallMs": 4201
+    },
+    "enemy_ninrorin_void_sentinel": {
+      "samples": 3,
+      "singleSampleKills": 0,
+      "medianGameMs": 4615,
+      "p90GameMs": 7956,
+      "medianWallMs": 4815
+    },
+    "enemy_silence_warden": {
+      "samples": 1,
+      "singleSampleKills": 0,
+      "medianGameMs": 1949,
+      "p90GameMs": 1949,
+      "medianWallMs": 1949
+    },
+    "enemy_starfall_remnant": {
+      "samples": 11,
+      "singleSampleKills": 0,
+      "medianGameMs": 1052,
+      "p90GameMs": 5813,
+      "medianWallMs": 1052
+    },
+    "enemy_undead_shambler": {
+      "samples": 33,
+      "singleSampleKills": 0,
+      "medianGameMs": 3873,
+      "p90GameMs": 9127,
+      "medianWallMs": 4044
+    },
+    "enemy_veilkin_blademaster": {
+      "samples": 4,
+      "singleSampleKills": 0,
+      "medianGameMs": 2486,
+      "p90GameMs": 6699,
+      "medianWallMs": 2690
+    },
+    "enemy_veilkin_voidknight": {
+      "samples": 3,
+      "singleSampleKills": 0,
+      "medianGameMs": 2832,
+      "p90GameMs": 4332,
+      "medianWallMs": 2832
+    },
+    "enemy_void_spitter": {
+      "samples": 1,
+      "singleSampleKills": 0,
+      "medianGameMs": 745,
+      "p90GameMs": 745,
+      "medianWallMs": 745
+    }
+  },
+  "bosses": [
+    {
+      "id": "18-100/18-100-boss",
+      "species": "enemy_draconic_elder",
+      "illusion": false,
+      "boss": true,
+      "run": 18,
+      "floor": 100,
+      "maxHp": 291,
+      "startHp": 291,
+      "first": 1621160.4000000954,
+      "firstClock": 35333.99420000548,
+      "interrupted": true,
+      "hits": 7,
+      "wallMs": 83106,
+      "gameMs": 74166,
+      "weapon": "weapon_axe_blackstone",
+      "spell": "spell_ice_nova",
+      "feedback": "Draconic Elder derrotado · +4500 XP",
+      "time": "2026-12-07T12:18:08.431Z",
+      "activeMs": 1527061
+    },
+    {
+      "id": "18-101/18-101-boss",
+      "species": "boss_vel_karaum",
+      "illusion": false,
+      "boss": true,
+      "run": 18,
+      "floor": 101,
+      "maxHp": 301,
+      "startHp": 301,
+      "first": 2338014.2000000477,
+      "firstClock": 35976.170600005986,
+      "interrupted": false,
+      "hits": 6,
+      "wallMs": 4819,
+      "gameMs": 4661,
+      "weapon": "weapon_axe_blackstone",
+      "spell": "spell_fireball",
+      "feedback": "Vel-Karaum, Warden of the Arch derrotado · +6000 XP",
+      "time": "2026-12-07T12:28:47.089Z",
+      "activeMs": 2048111
+    },
+    {
+      "id": "18-101/18-101-guardian0",
+      "species": "boss_cindrathel",
+      "illusion": false,
+      "boss": true,
+      "run": 18,
+      "floor": 101,
+      "maxHp": 272,
+      "startHp": 272,
+      "first": 2346414.600000143,
+      "firstClock": 35984.41260000599,
+      "interrupted": false,
+      "hits": 5,
+      "wallMs": 4804,
+      "gameMs": 4502,
+      "weapon": "weapon_axe_blackstone",
+      "spell": "spell_fireball",
+      "feedback": "Cindrathel, the Broken Remembrance derrotado · +6000 XP",
+      "time": "2026-12-07T12:28:55.464Z",
+      "activeMs": 2051340
+    },
+    {
+      "id": "18-101/18-101-guardian1",
+      "species": "boss_archivist_of_silence",
+      "illusion": false,
+      "boss": true,
+      "run": 18,
+      "floor": 101,
+      "maxHp": 335,
+      "startHp": 335,
+      "first": 2389911.8000001907,
+      "firstClock": 36007.62310000607,
+      "interrupted": true,
+      "hits": 6,
+      "wallMs": 51148,
+      "gameMs": 45809,
+      "weapon": "weapon_axe_blackstone",
+      "spell": "spell_ice_spike",
+      "feedback": "Ice Spike · The Archivist of Silence derrotado · +8000 XP · Fragmento da Esperança",
+      "time": "2026-12-07T12:30:26.468Z",
+      "activeMs": 2125599
+    }
+  ]
+}

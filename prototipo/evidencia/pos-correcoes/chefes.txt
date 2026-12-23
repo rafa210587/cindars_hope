@@ -1,0 +1,5 @@
+{ beetle: { direct: 16, recovery: 19 }, wisps: 2, combo: 3 }
+{ floors: 101, minibossSpecies: 14 }
+use 100
+seal 100
+protect 100

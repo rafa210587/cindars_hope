@@ -1,0 +1,331 @@
+{
+  "item_shop_armor_leather": {
+    "result": "Armadura de Couro equipado.",
+    "defense": 0,
+    "resist": 0,
+    "move": 100,
+    "base": 35
+  },
+  "item_armor_light_leather": {
+    "result": "Leather Armor equipado.",
+    "defense": 6,
+    "resist": 3,
+    "move": 100,
+    "base": 100
+  },
+  "item_armor_light_mithril": {
+    "result": "Mithril Light Armor equipado.",
+    "defense": 6,
+    "resist": 3,
+    "move": 100,
+    "base": 700
+  },
+  "item_armor_heavy_blackstone": {
+    "result": "Blackstone Heavy Armor equipado.",
+    "defense": 20,
+    "resist": 10,
+    "move": 90,
+    "base": 1400
+  },
+  "item_armor_heavy_blackstone_living_forge_q2": {
+    "result": "Blackstone Heavy Armor [Q2] equipado.",
+    "defense": 20,
+    "resist": 10,
+    "move": 90,
+    "base": 1400
+  },
+  "municao": [
+    {
+      "id": null,
+      "result": "Goblin Scrounger · −69 PV",
+      "damage": 69,
+      "burn": 0,
+      "slow": 0,
+      "equipped": null
+    },
+    {
+      "id": "item_ammo_arrow_basic",
+      "result": "Goblin Scrounger · −69 PV",
+      "damage": 69,
+      "burn": 0,
+      "slow": 0,
+      "bagBeforeShot": 2,
+      "bagAfterShot": 2,
+      "equipped": "item_ammo_arrow_basic"
+    },
+    {
+      "id": "item_ammo_arrow_fire",
+      "result": "Goblin Scrounger · −69 PV",
+      "damage": 69,
+      "burn": 0,
+      "slow": 0,
+      "bagBeforeShot": 2,
+      "bagAfterShot": 2,
+      "equipped": "item_ammo_arrow_fire"
+    },
+    {
+      "id": "item_ammo_arrow_frost",
+      "result": "Goblin Scrounger · −69 PV",
+      "damage": 69,
+      "burn": 0,
+      "slow": 0,
+      "bagBeforeShot": 2,
+      "bagAfterShot": 2,
+      "equipped": "item_ammo_arrow_frost"
+    },
+    {
+      "id": "item_ammo_arrow_iron",
+      "result": "Goblin Scrounger · −69 PV",
+      "damage": 69,
+      "burn": 0,
+      "slow": 0,
+      "bagBeforeShot": 2,
+      "bagAfterShot": 2,
+      "equipped": "item_ammo_arrow_iron"
+    },
+    {
+      "id": "item_ammo_arrow_silver",
+      "result": "Goblin Scrounger · −69 PV",
+      "damage": 69,
+      "burn": 0,
+      "slow": 0,
+      "bagBeforeShot": 2,
+      "bagAfterShot": 2,
+      "equipped": "item_ammo_arrow_silver"
+    },
+    {
+      "id": "item_ammo_arrow_steel",
+      "result": "Goblin Scrounger · −69 PV",
+      "damage": 69,
+      "burn": 0,
+      "slow": 0,
+      "bagBeforeShot": 2,
+      "bagAfterShot": 2,
+      "equipped": "item_ammo_arrow_steel"
+    },
+    {
+      "id": "item_ammo_arrow_wood",
+      "result": "Goblin Scrounger · −69 PV",
+      "damage": 69,
+      "burn": 0,
+      "slow": 0,
+      "bagBeforeShot": 2,
+      "bagAfterShot": 2,
+      "equipped": "item_ammo_arrow_wood"
+    }
+  ],
+  "flechaSemArco": {
+    "arma": "weapon_sword_iron",
+    "result": "Flecha Sangrante · Goblin Scrounger · −14 PV",
+    "vidaRestante": 186,
+    "status": "status_bleed"
+  },
+  "promessasSemAcao": [
+    {
+      "id": "item_consumable_potion_antidote",
+      "receitas": [
+        "Antidote"
+      ],
+      "acoes": [],
+      "resultado": "Nenhum consumível aplicável na mochila."
+    },
+    {
+      "id": "item_consumable_potion_fire_resist",
+      "receitas": [
+        "Fire Resist Potion"
+      ],
+      "acoes": [],
+      "resultado": "Nenhum consumível aplicável na mochila."
+    },
+    {
+      "id": "item_consumable_potion_ice_resist",
+      "receitas": [
+        "Ice Resist Potion"
+      ],
+      "acoes": [],
+      "resultado": "Nenhum consumível aplicável na mochila."
+    },
+    {
+      "id": "item_consumable_oil_fire",
+      "receitas": [
+        "Fire Oil"
+      ],
+      "acoes": [],
+      "resultado": "Nenhum consumível aplicável na mochila."
+    },
+    {
+      "id": "item_consumable_oil_frost",
+      "receitas": [
+        "Frost Oil"
+      ],
+      "acoes": [],
+      "resultado": "Nenhum consumível aplicável na mochila."
+    },
+    {
+      "id": "item_consumable_oil_poison",
+      "receitas": [
+        "Poison Oil"
+      ],
+      "acoes": [],
+      "resultado": "Nenhum consumível aplicável na mochila."
+    },
+    {
+      "id": "item_consumable_oil_shock",
+      "receitas": [
+        "Shock Oil"
+      ],
+      "acoes": [],
+      "resultado": "Nenhum consumível aplicável na mochila."
+    },
+    {
+      "id": "item_consumable_scroll_learn_fire_spark",
+      "receitas": [],
+      "acoes": [],
+      "resultado": "Nenhum consumível aplicável na mochila."
+    },
+    {
+      "id": "item_consumable_scroll_learn_minor_heal",
+      "receitas": [],
+      "acoes": [],
+      "resultado": "Nenhum consumível aplicável na mochila."
+    },
+    {
+      "id": "item_consumable_scroll_identify",
+      "receitas": [],
+      "acoes": [],
+      "resultado": "Nenhum consumível aplicável na mochila."
+    }
+  ],
+  "arsenal": {
+    "local": "interior",
+    "casa": "House_Blacksmith",
+    "nivel": 1,
+    "ouroInicial": 100,
+    "oferta": {
+      "id": "av:purchase:weapon_axe_blackstone",
+      "label": "Blackstone Axe",
+      "detail": "Arma · 35 moedas"
+    },
+    "retorno": "Blackstone Axe adquirida.",
+    "ouroFinal": 65,
+    "integridade": 100,
+    "valorBase": 1240
+  },
+  "trajetoria": [
+    {
+      "id": "item_weapon_bow_wood",
+      "result": "Wooden Bow na mão principal.",
+      "leve": 15,
+      "vigor": 6,
+      "recarga": 0.45,
+      "alcance": 645.12,
+      "magias": [
+        "Projetil Arcano",
+        "Cura Menor"
+      ]
+    },
+    {
+      "id": "item_weapon_bow_meteoric",
+      "result": "Meteoric Bow na mão principal.",
+      "leve": 23,
+      "vigor": 7,
+      "recarga": 0.45,
+      "alcance": 645.12,
+      "magias": [
+        "Projetil Arcano",
+        "Cura Menor"
+      ]
+    },
+    {
+      "id": "item_weapon_hammer_steel",
+      "result": "Steel Hammer na mão principal.",
+      "leve": 31,
+      "vigor": 12,
+      "recarga": 0.51,
+      "alcance": 118.27,
+      "magias": [
+        "Projetil Arcano",
+        "Cura Menor"
+      ]
+    },
+    {
+      "id": "item_weapon_staff_oak",
+      "result": "Oak Staff na mão principal.",
+      "leve": 12,
+      "vigor": 5,
+      "recarga": 0.43,
+      "alcance": 118.27,
+      "magias": [
+        "Projetil Arcano",
+        "Cura Menor"
+      ]
+    },
+    {
+      "id": "item_weapon_wand_frost",
+      "result": "Frost Wand na mão principal.",
+      "leve": 16,
+      "vigor": 6,
+      "recarga": 0.43,
+      "alcance": 118.27,
+      "magias": [
+        "Projetil Arcano",
+        "Cura Menor"
+      ]
+    },
+    {
+      "id": "item_weapon_wand_fire",
+      "result": "Fire Wand na mão principal.",
+      "leve": 16,
+      "vigor": 6,
+      "recarga": 0.43,
+      "alcance": 118.27,
+      "magias": [
+        "Projetil Arcano",
+        "Cura Menor",
+        "Fireball"
+      ]
+    }
+  ],
+  "precoSemValor": [
+    "item_tool_fishing_rod_basic",
+    "item_consumable_agua_viva",
+    "item_consumable_food_bread",
+    "item_consumable_food_carrot_stew",
+    "item_consumable_food_crystal_jam",
+    "item_consumable_food_moonbean_soup",
+    "item_consumable_food_spicy_sunpepper",
+    "item_consumable_food_starroot_pie",
+    "item_consumable_potion_hp_small",
+    "item_crop_carrot",
+    "item_crop_crystal_berry",
+    "item_crop_moonbean",
+    "item_crop_starroot",
+    "item_crop_sunpepper",
+    "item_crop_wheat",
+    "item_goddess_tear",
+    "item_key_contract_farm_registry",
+    "item_key_lot_deed_east",
+    "item_key_lot_deed_north",
+    "item_key_lot_deed_west",
+    "item_key_market_license",
+    "item_key_nymirian_engraving",
+    "item_key_orc_warbanner",
+    "item_key_warchief_crest",
+    "item_material_copper_ore",
+    "item_material_iron_ore",
+    "item_material_stone",
+    "item_material_wood"
+  ],
+  "focoCompra": {
+    "opcoes": [
+      "av:trade:sell",
+      "av:trade:buy",
+      "av:variant:sell",
+      "av:variant:buy"
+    ],
+    "msg1": "Afinidade vinculada · buy",
+    "descontoAfinidade": 0,
+    "msg2": "Foco comercial atualizado.",
+    "descontoFoco": 10
+  }
+}

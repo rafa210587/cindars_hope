@@ -1,0 +1,157 @@
+[
+  {
+    "response": "parado",
+    "config": {
+      "id": "188-80-e56",
+      "key": "s",
+      "weaponReady": 103044.48080007936,
+      "enemyHP": 174,
+      "floor": 80,
+      "run": 188,
+      "hp": 115,
+      "corruption": 1954
+    },
+    "events": [
+      {
+        "kind": "windup",
+        "art": "wardenBash",
+        "time": 103045.33190007933,
+        "displacement": 0,
+        "stagger": 0,
+        "rootTime": 0,
+        "fear": 0,
+        "confusion": 0,
+        "dot": "status_bleed",
+        "vigorChange": 0.27497560000549015,
+        "wearChange": 0
+      },
+      {
+        "kind": "release",
+        "art": "wardenBash",
+        "time": 103046.22420007932,
+        "displacement": 96.00000000000273,
+        "stagger": 0.5,
+        "rootTime": 0,
+        "fear": 0,
+        "confusion": 0,
+        "dot": "status_bleed",
+        "vigorChange": 0.26060019998352146,
+        "wearChange": 0
+      },
+      {
+        "kind": "impact",
+        "art": "wardenBash",
+        "amount": 20,
+        "time": 103046.22420007932,
+        "displacement": 96.00000000000273,
+        "stagger": 0.5,
+        "rootTime": 0,
+        "fear": 0,
+        "confusion": 0,
+        "dot": "status_bleed",
+        "vigorChange": 0.26060019998352146,
+        "wearChange": 0
+      },
+      {
+        "kind": "hit",
+        "art": "wardenBash",
+        "time": 103046.22420007932,
+        "displacement": 96.00000000000273,
+        "stagger": 0.5,
+        "rootTime": 0,
+        "fear": 0,
+        "confusion": 0,
+        "dot": "status_bleed",
+        "vigorChange": 0.26060019998352146,
+        "wearChange": 0
+      }
+    ],
+    "last": {
+      "enemyHP": 174,
+      "hp": 95,
+      "x": 0.7949218749999991,
+      "y": 0.4453125,
+      "clock": 103046.83350007933,
+      "pending": null,
+      "dot": "status_bleed",
+      "corruption": 1954,
+      "shadowBlind": 0,
+      "weakness": 0,
+      "silenced": false
+    },
+    "target": {
+      "id": "wardenBash",
+      "form": 0,
+      "element": "physical",
+      "at": 103046.18190007933,
+      "duration": 0.85,
+      "x": 0.826171875,
+      "y": 0.4453125,
+      "conePx": 48
+    }
+  },
+  {
+    "response": "lateral",
+    "config": {
+      "id": "188-80-e56",
+      "key": "s",
+      "weaponReady": 103044.48080007936,
+      "enemyHP": 174,
+      "floor": 80,
+      "run": 188,
+      "hp": 115,
+      "corruption": 1954
+    },
+    "events": [
+      {
+        "kind": "windup",
+        "art": "wardenBash",
+        "time": 103045.32800007933,
+        "displacement": 0,
+        "stagger": 0,
+        "rootTime": 0,
+        "fear": 0,
+        "confusion": 0,
+        "dot": "status_bleed",
+        "vigorChange": 0.28898239999450936,
+        "wearChange": 0
+      },
+      {
+        "kind": "release",
+        "art": "wardenBash",
+        "time": 103046.22830007932,
+        "displacement": 0,
+        "stagger": 0,
+        "rootTime": 0,
+        "fear": 0,
+        "confusion": 0,
+        "dot": "status_bleed",
+        "vigorChange": 0.27552850000000007,
+        "wearChange": 0
+      }
+    ],
+    "last": {
+      "enemyHP": 174,
+      "hp": 115,
+      "x": 0.826171875,
+      "y": 0.46548730265624993,
+      "clock": 103046.82730007933,
+      "pending": null,
+      "dot": "status_bleed",
+      "corruption": 1954,
+      "shadowBlind": 0,
+      "weakness": 0,
+      "silenced": false
+    },
+    "target": {
+      "id": "wardenBash",
+      "form": 0,
+      "element": "physical",
+      "at": 103046.17800007934,
+      "duration": 0.85,
+      "x": 0.826171875,
+      "y": 0.4453125,
+      "conePx": 48
+    }
+  }
+]

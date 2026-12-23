@@ -1,0 +1,11 @@
+{
+  "segment": "retomada-mochila",
+  "firstCheckpoint": "sessao.json",
+  "firstCheckpointSha256": "7ba5ed1f8bf60ed3e11a3a740700f24bff4df7a3730cac2aaef853fd7d23d3db",
+  "creditedBeforeResumeMs": 2342016,
+  "originalRecordedMs": 2485984.9824000094,
+  "excludedMs": 143968.9824000094,
+  "reason": "Compra repetida sem vaga, ouro e estoques inalterados. O intervalo após a retirada foi excluído e o checkpoint original preservado.",
+  "lastAcceptedTimestamp": "2026-12-07T08:22:28.163Z",
+  "pausedAt": "2026-12-07T08:24:58.178Z"
+}

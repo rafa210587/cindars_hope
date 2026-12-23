@@ -1,0 +1,81 @@
+{
+  "source": "prototipo/evidencia/pos-correcoes/campanha-45-r5/partida-final.json",
+  "setup": "Cópia de teste situada na fazenda. Inventário, marcos e receitas preservados.",
+  "rows": [
+    {
+      "name": "Fabricar · Machado de pedra negra",
+      "caption": "Fabricar · Machado de pedra negra\nExige desbloqueio blackstone_work.",
+      "reason": ""
+    },
+    {
+      "name": "Fabricar · Blackstone Heavy Armor",
+      "caption": "Fabricar · Blackstone Heavy Armor\nExige desbloqueio blackstone_work.",
+      "reason": ""
+    },
+    {
+      "name": "Fabricar · Espada de pedra negra",
+      "caption": "Fabricar · Espada de pedra negra\nExige desbloqueio blackstone_work.",
+      "reason": ""
+    },
+    {
+      "name": "Fabricar · Martelo de liga bromeciana",
+      "caption": "Fabricar · Martelo de liga bromeciana\nExige desbloqueio bromecian_work.",
+      "reason": ""
+    },
+    {
+      "name": "Fabricar · Bromecian Kite Shield",
+      "caption": "Fabricar · Bromecian Kite Shield\nExige desbloqueio bromecian_work.",
+      "reason": ""
+    },
+    {
+      "name": "Fabricar · Bromecian Medium Armor",
+      "caption": "Fabricar · Bromecian Medium Armor\nExige desbloqueio bromecian_work.",
+      "reason": ""
+    },
+    {
+      "name": "Fabricar · Lança de liga bromeciana",
+      "caption": "Fabricar · Lança de liga bromeciana\nExige desbloqueio bromecian_work.",
+      "reason": ""
+    },
+    {
+      "name": "Fabricar · Arco de ferro meteórico",
+      "caption": "Fabricar · Arco de ferro meteórico\nExige desbloqueio meteoric_work.",
+      "reason": ""
+    },
+    {
+      "name": "Fabricar · Meteoric Robe",
+      "caption": "Fabricar · Meteoric Robe\nExige desbloqueio meteoric_work.",
+      "reason": ""
+    },
+    {
+      "name": "Fabricar · Cajado de ferro meteórico",
+      "caption": "Fabricar · Cajado de ferro meteórico\nExige desbloqueio meteoric_work.",
+      "reason": ""
+    },
+    {
+      "name": "Fabricar · Espada de ferro meteórico",
+      "caption": "Fabricar · Espada de ferro meteórico\nExige desbloqueio meteoric_work.",
+      "reason": ""
+    },
+    {
+      "name": "Fabricar · Adaga de mithril",
+      "caption": "Fabricar · Adaga de mithril\nExige desbloqueio mithril_work.",
+      "reason": ""
+    },
+    {
+      "name": "Fabricar · Mithril Light Armor",
+      "caption": "Fabricar · Mithril Light Armor\nExige desbloqueio mithril_work.",
+      "reason": ""
+    },
+    {
+      "name": "Fabricar · Espada de mithril",
+      "caption": "Fabricar · Espada de mithril\nExige desbloqueio mithril_work.",
+      "reason": ""
+    },
+    {
+      "name": "Fabricar · Espada de ferro",
+      "caption": "Fabricar · Espada de ferro\n2 × Minério de ferro → ×1 · 4 s",
+      "reason": ""
+    }
+  ]
+}

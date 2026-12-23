@@ -1,0 +1,123 @@
+{
+  "source": "prototipo/evidencia/pos-correcoes/campanha-45-r7/partida-final.json",
+  "setup": "Controle de interface com a receita habilitada só nesta cópia.",
+  "rows": [
+    {
+      "action": "Cópia carregada",
+      "day": 357,
+      "scene": "cave",
+      "gold": 387,
+      "alloy": 86,
+      "armorCount": 0,
+      "worn": "item_shop_armor_leather",
+      "occupied": 40
+    },
+    {
+      "action": "Trabalho registrado",
+      "day": 357,
+      "scene": "farm",
+      "gold": 387,
+      "alloy": 81,
+      "armorCount": 0,
+      "worn": "item_shop_armor_leather",
+      "occupied": 39
+    },
+    {
+      "action": "Armadura recolhida após recarregar",
+      "day": 357,
+      "scene": "farm",
+      "gold": 387,
+      "alloy": 81,
+      "armorCount": 1,
+      "worn": "item_shop_armor_leather",
+      "occupied": 40
+    },
+    {
+      "action": "Peça equipada após recarregar",
+      "day": 357,
+      "scene": "farm",
+      "gold": 387,
+      "alloy": 81,
+      "armorCount": 0,
+      "worn": "item_armor_medium_bromecian",
+      "occupied": 40,
+      "preview": {
+        "vigorRegen": [
+          "2 /s",
+          "1,9 /s"
+        ],
+        "defense": [
+          "6",
+          "17"
+        ],
+        "physicalResist": [
+          "3%",
+          "6%"
+        ],
+        "dodgeRecovery": [
+          "1,2 s",
+          "1,26 s"
+        ],
+        "dodgeDistance": [
+          "54 px",
+          "51,3 px"
+        ],
+        "speed": [
+          "100%",
+          "96%"
+        ]
+      }
+    },
+    {
+      "action": "Ficha após recarga e contraprova física",
+      "day": 357,
+      "scene": "farm",
+      "gold": 387,
+      "alloy": 81,
+      "armorCount": 0,
+      "worn": "item_armor_medium_bromecian",
+      "occupied": 40,
+      "effectSetup": "Em duas cópias transitórias, posicionamos o jogador diante do mesmo inimigo vivo do save e acionamos Recuperar o fôlego sem barreira ou guarda. Nenhuma cópia de combate foi salva.",
+      "beforeHit": {
+        "enemy": "enemy_abyssal_lurker",
+        "id": "17-72-e54",
+        "floor": 72,
+        "damage": 5,
+        "msg": "Fôlego recuperado. Reação do inimigo: −5 PV."
+      },
+      "afterHit": {
+        "enemy": "enemy_abyssal_lurker",
+        "id": "17-72-e54",
+        "floor": 72,
+        "damage": 1,
+        "msg": "Fôlego recuperado. Reação do inimigo: −1 PV."
+      },
+      "expectedAndActual": {
+        "vigorRegen": [
+          "2 /s",
+          "1,9 /s"
+        ],
+        "defense": [
+          "6",
+          "17"
+        ],
+        "physicalResist": [
+          "3%",
+          "6%"
+        ],
+        "dodgeRecovery": [
+          "1,2 s",
+          "1,26 s"
+        ],
+        "dodgeDistance": [
+          "54 px",
+          "51,3 px"
+        ],
+        "speed": [
+          "100%",
+          "96%"
+        ]
+      }
+    }
+  ]
+}

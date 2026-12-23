@@ -1,0 +1,161 @@
+{
+  "source": "prototipo/evidencia/pos-correcoes/campanha-45-r18/chefes/novo-andar/chegada-101.json",
+  "sourceSha": "0beaa2629e773fff2cc9ff0b6734604e8cc933327edc13902344435b96c1f5fd",
+  "sourcePreserved": true,
+  "seconds": 447.71,
+  "endReason": "KO",
+  "initial": {
+    "scene": "cave",
+    "floor": 101,
+    "run": 18,
+    "clock": 34114.27,
+    "hp": 75,
+    "mana": 16.6,
+    "energy": 11.5,
+    "weapon": "weapon_bow_basic",
+    "integrity": 0,
+    "spell": "spell_ice_nova",
+    "clockSpell": 34109.60590000568,
+    "guard": 34115.51560000571,
+    "barrier": 0,
+    "potions": 3,
+    "kills": 4582,
+    "dead": false,
+    "level": 57,
+    "x": 0.17,
+    "y": 0.8068,
+    "panel": "",
+    "foes": 66,
+    "near": 309,
+    "threat": null,
+    "visibleBoss": null,
+    "bosses": [
+      {
+        "id": "boss_vel_karaum",
+        "hp": 1100,
+        "max": 1100,
+        "phase": 1,
+        "sealed": false
+      },
+      {
+        "id": "boss_cindrathel",
+        "hp": 1150,
+        "max": 1150,
+        "phase": 1,
+        "sealed": true
+      },
+      {
+        "id": "boss_archivist_of_silence",
+        "hp": 1040,
+        "max": 1040,
+        "phase": 1,
+        "sealed": true
+      }
+    ],
+    "message": "Andar 101 · Arquivo do Silêncio"
+  },
+  "final": {
+    "scene": "cave",
+    "floor": 101,
+    "run": 18,
+    "clock": 34459.24,
+    "hp": 0,
+    "mana": 29.9,
+    "energy": 100,
+    "weapon": null,
+    "spell": "spell_ice_nova",
+    "clockSpell": 34329.54020000528,
+    "guard": 34314.335200005255,
+    "barrier": 0,
+    "potions": 0,
+    "kills": 4634,
+    "dead": true,
+    "level": 58,
+    "x": 0.5278,
+    "y": 0.4846,
+    "panel": "corpse",
+    "foes": 24,
+    "near": 197,
+    "threat": null,
+    "visibleBoss": "boss_cindrathel",
+    "bosses": [
+      {
+        "id": "boss_vel_karaum",
+        "hp": 0,
+        "max": 1100,
+        "phase": 4,
+        "sealed": false
+      },
+      {
+        "id": "boss_cindrathel",
+        "hp": 680,
+        "max": 1150,
+        "phase": 1,
+        "sealed": false
+      },
+      {
+        "id": "boss_archivist_of_silence",
+        "hp": 1040,
+        "max": 1040,
+        "phase": 1,
+        "sealed": true
+      }
+    ],
+    "message": "Nova de Gelo preparada."
+  },
+  "counts": {
+    "attacks": 192,
+    "casts": 30,
+    "guards": 12,
+    "sleeps": 1,
+    "potions": 70
+  },
+  "resourceDebits": {
+    "av:block": {
+      "inputs": 12,
+      "withManaDebit": 0,
+      "withEnergyDebit": 12,
+      "manaSpent": 0,
+      "energySpent": 36,
+      "insufficient": 0,
+      "onCooldown": 0
+    },
+    "av:magic spell_arcane_barrier": {
+      "inputs": 2,
+      "withManaDebit": 1,
+      "withEnergyDebit": 0,
+      "manaSpent": 20,
+      "energySpent": 0,
+      "insufficient": 1,
+      "onCooldown": 0
+    },
+    "av:light": {
+      "inputs": 215,
+      "withManaDebit": 0,
+      "withEnergyDebit": 122,
+      "manaSpent": 0,
+      "energySpent": 854,
+      "insufficient": 1,
+      "onCooldown": 92
+    },
+    "av:magic spell_ice_nova": {
+      "inputs": 26,
+      "withManaDebit": 26,
+      "withEnergyDebit": 0,
+      "manaSpent": 572,
+      "energySpent": 0,
+      "insufficient": 0,
+      "onCooldown": 0
+    },
+    "av:magic spell_minor_heal": {
+      "inputs": 2,
+      "withManaDebit": 2,
+      "withEnergyDebit": 0,
+      "manaSpent": 36,
+      "energySpent": 0,
+      "insufficient": 0,
+      "onCooldown": 0
+    }
+  },
+  "pageErrors": []
+}

@@ -1,0 +1,116 @@
+{
+  "origin": "tres-preparo-1",
+  "results": [
+    {
+      "id": "cerco-rota-1",
+      "arrived": true,
+      "returned": true,
+      "ko": false,
+      "firstHp": 46,
+      "hp": 11,
+      "remaining": 0,
+      "seconds": 8.613800000035553,
+      "vigor": 0,
+      "healthChange": -48,
+      "turns": [],
+      "sameGroup": true
+    },
+    {
+      "id": "cerco-rota-2",
+      "arrived": true,
+      "returned": true,
+      "ko": false,
+      "firstHp": 46,
+      "hp": 20,
+      "remaining": 0,
+      "seconds": 7.279400000043097,
+      "vigor": 0,
+      "healthChange": -39,
+      "turns": [],
+      "sameGroup": true
+    },
+    {
+      "id": "cerco-rota-3",
+      "arrived": true,
+      "returned": true,
+      "ko": false,
+      "firstHp": 46,
+      "hp": 46,
+      "remaining": 0,
+      "seconds": 7.914800000042305,
+      "vigor": 0,
+      "healthChange": -13,
+      "turns": [],
+      "sameGroup": true
+    },
+    {
+      "id": "cerco-esquiva-1",
+      "arrived": true,
+      "returned": true,
+      "ko": false,
+      "firstHp": 46,
+      "hp": 46,
+      "remaining": 0,
+      "seconds": 8.337900000042282,
+      "vigor": 6,
+      "healthChange": -13,
+      "turns": [
+        {
+          "key": "s",
+          "dir": "sul",
+          "cost": 6,
+          "dx": 0,
+          "dy": 54,
+          "pixels": 54
+        }
+      ],
+      "sameGroup": true
+    },
+    {
+      "id": "cerco-esquiva-2",
+      "arrived": true,
+      "returned": true,
+      "ko": false,
+      "firstHp": 46,
+      "hp": 33,
+      "remaining": 0,
+      "seconds": 8.643999999985681,
+      "vigor": 6,
+      "healthChange": -26,
+      "turns": [
+        {
+          "key": "s",
+          "dir": "sul",
+          "cost": 6,
+          "dx": 0,
+          "dy": 54,
+          "pixels": 54
+        }
+      ],
+      "sameGroup": true
+    },
+    {
+      "id": "cerco-esquiva-3",
+      "arrived": true,
+      "returned": true,
+      "ko": false,
+      "firstHp": 46,
+      "hp": 19,
+      "remaining": 0,
+      "seconds": 9.031400000007125,
+      "vigor": 6,
+      "healthChange": -40,
+      "turns": [
+        {
+          "key": "s",
+          "dir": "sul",
+          "cost": 6,
+          "dx": 0,
+          "dy": 54,
+          "pixels": 54
+        }
+      ],
+      "sameGroup": true
+    }
+  ]
+}

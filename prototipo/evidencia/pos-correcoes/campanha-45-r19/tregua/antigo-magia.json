@@ -1,0 +1,780 @@
+{
+  "mode": "antigo-magia",
+  "source": "prototipo/evidencia/pos-correcoes/campanha-45-r9/partida-final.json",
+  "steps": [
+    {
+      "action": "Origem",
+      "state": {
+        "scene": "cave",
+        "x": 0.37304144413921314,
+        "y": 0.5515489449022916,
+        "floor": 84,
+        "run": 18,
+        "hp": 86,
+        "dead": false,
+        "clock": 28053.9597000048,
+        "mana": 71.303344,
+        "energy": 39.2243899998188,
+        "guard": false,
+        "imminent": true,
+        "weapon": "weapon_bow_basic",
+        "condition": 31,
+        "potions": 5,
+        "target": null,
+        "crest": 0,
+        "crestDeliveries": 0,
+        "feedback": "",
+        "duel": null,
+        "done": false,
+        "members": [],
+        "others": [
+          {
+            "id": "18-84-e57",
+            "type": "enemy_drow_shadow_warden",
+            "hp": 19,
+            "pack": "",
+            "distance": 88,
+            "sight": true,
+            "uses": 8
+          },
+          {
+            "id": "18-84-e2",
+            "type": "enemy_abyssal_void_reaver",
+            "hp": 37,
+            "pack": "18-84-b0",
+            "distance": 203,
+            "sight": false,
+            "uses": 7
+          },
+          {
+            "id": "18-84-e27",
+            "type": "enemy_void_spitter",
+            "hp": 92,
+            "pack": "18-84-b27",
+            "distance": 238,
+            "sight": false,
+            "uses": 6
+          },
+          {
+            "id": "18-84-e60",
+            "type": "enemy_drow_shadow_warden",
+            "hp": 94,
+            "pack": "",
+            "distance": 373,
+            "sight": false,
+            "uses": 1
+          },
+          {
+            "id": "18-84-e3",
+            "type": "enemy_abyssal_void_reaver",
+            "hp": 14,
+            "pack": "18-84-b0",
+            "distance": 382,
+            "sight": false,
+            "uses": 6
+          }
+        ],
+        "options": []
+      }
+    },
+    {
+      "action": "Andar 83",
+      "state": {
+        "scene": "cave",
+        "x": 0.7041666806780997,
+        "y": 0.29143057982631304,
+        "floor": 83,
+        "run": 18,
+        "hp": 86,
+        "dead": false,
+        "clock": 28062.03630000496,
+        "mana": 53.303343999999996,
+        "energy": 7.569930000090601,
+        "guard": false,
+        "imminent": true,
+        "weapon": "weapon_bow_basic",
+        "condition": 31,
+        "potions": 5,
+        "target": null,
+        "crest": 0,
+        "crestDeliveries": 0,
+        "feedback": "Andar 83 · Abismo Sombrio",
+        "duel": null,
+        "done": false,
+        "members": [],
+        "others": [
+          {
+            "id": "18-83-e23",
+            "type": "enemy_whisper_of_veyraath",
+            "hp": 112,
+            "pack": "18-83-b23",
+            "distance": 172,
+            "sight": true,
+            "uses": 0
+          },
+          {
+            "id": "18-83-e57",
+            "type": "enemy_shadow_sentinel",
+            "hp": 106,
+            "pack": "",
+            "distance": 182,
+            "sight": false,
+            "uses": 1
+          },
+          {
+            "id": "18-83-e58",
+            "type": "enemy_shadow_sentinel",
+            "hp": 46,
+            "pack": "",
+            "distance": 209,
+            "sight": false,
+            "uses": 1
+          },
+          {
+            "id": "18-83-e28",
+            "type": "enemy_whisper_of_veyraath",
+            "hp": 112,
+            "pack": "18-83-b23",
+            "distance": 216,
+            "sight": false,
+            "uses": 3
+          },
+          {
+            "id": "18-83-e24",
+            "type": "enemy_whisper_of_veyraath",
+            "hp": 112,
+            "pack": "18-83-b23",
+            "distance": 239,
+            "sight": true,
+            "uses": 0
+          }
+        ],
+        "options": []
+      }
+    },
+    {
+      "action": "Andar 82",
+      "state": {
+        "scene": "cave",
+        "x": 0.84,
+        "y": 0.2368359375,
+        "floor": 82,
+        "run": 18,
+        "hp": 82,
+        "dead": false,
+        "clock": 28090.245200004865,
+        "mana": 62.303343999999996,
+        "energy": 8.16683999981881,
+        "guard": false,
+        "imminent": true,
+        "weapon": "weapon_bow_basic",
+        "condition": 31,
+        "potions": 3,
+        "target": null,
+        "reach": false,
+        "crest": 0,
+        "crestDeliveries": 0,
+        "feedback": "Andar 82 · Abismo Sombrio",
+        "duel": null,
+        "done": false,
+        "chief": {
+          "id": "18-82-enemy_goblin_warchief0",
+          "type": "enemy_goblin_warchief",
+          "hp": 67,
+          "pack": "",
+          "distance": 441,
+          "sight": false,
+          "uses": 2
+        },
+        "members": [],
+        "others": [
+          {
+            "id": "18-82-e57",
+            "type": "enemy_drow_shadow_warden",
+            "hp": 87,
+            "pack": "",
+            "distance": 365,
+            "sight": true,
+            "uses": 1
+          },
+          {
+            "id": "18-82-e48",
+            "type": "enemy_ninrorin_phasewalker",
+            "hp": 59,
+            "pack": "18-82-b45",
+            "distance": 409,
+            "sight": false,
+            "uses": 6
+          },
+          {
+            "id": "18-82-e26",
+            "type": "enemy_void_spitter",
+            "hp": 104,
+            "pack": "18-82-b25",
+            "distance": 416,
+            "sight": false,
+            "uses": 0
+          },
+          {
+            "id": "18-82-e55",
+            "type": "enemy_drow_shadow_warden",
+            "hp": 105,
+            "pack": "",
+            "distance": 429,
+            "sight": true,
+            "uses": 0
+          },
+          {
+            "id": "18-82-e25",
+            "type": "enemy_void_spitter",
+            "hp": 90,
+            "pack": "18-82-b25",
+            "distance": 461,
+            "sight": false,
+            "uses": 1
+          }
+        ],
+        "options": []
+      }
+    },
+    {
+      "action": "Encontro encontrado",
+      "state": {
+        "scene": "cave",
+        "x": 0.84,
+        "y": 0.2368359375,
+        "floor": 82,
+        "run": 18,
+        "hp": 82,
+        "dead": false,
+        "clock": 28090.245200004865,
+        "mana": 62.303343999999996,
+        "energy": 8.16683999981881,
+        "guard": false,
+        "imminent": true,
+        "weapon": "weapon_bow_basic",
+        "condition": 31,
+        "potions": 3,
+        "target": null,
+        "reach": false,
+        "crest": 0,
+        "crestDeliveries": 0,
+        "feedback": "Andar 82 · Abismo Sombrio",
+        "duel": null,
+        "done": false,
+        "chief": {
+          "id": "18-82-enemy_goblin_warchief0",
+          "type": "enemy_goblin_warchief",
+          "hp": 67,
+          "pack": "",
+          "distance": 441,
+          "sight": false,
+          "uses": 2
+        },
+        "members": [],
+        "others": [
+          {
+            "id": "18-82-e57",
+            "type": "enemy_drow_shadow_warden",
+            "hp": 87,
+            "pack": "",
+            "distance": 365,
+            "sight": true,
+            "uses": 1
+          },
+          {
+            "id": "18-82-e48",
+            "type": "enemy_ninrorin_phasewalker",
+            "hp": 59,
+            "pack": "18-82-b45",
+            "distance": 409,
+            "sight": false,
+            "uses": 6
+          },
+          {
+            "id": "18-82-e26",
+            "type": "enemy_void_spitter",
+            "hp": 104,
+            "pack": "18-82-b25",
+            "distance": 416,
+            "sight": false,
+            "uses": 0
+          },
+          {
+            "id": "18-82-e55",
+            "type": "enemy_drow_shadow_warden",
+            "hp": 105,
+            "pack": "",
+            "distance": 429,
+            "sight": true,
+            "uses": 0
+          },
+          {
+            "id": "18-82-e25",
+            "type": "enemy_void_spitter",
+            "hp": 90,
+            "pack": "18-82-b25",
+            "distance": 461,
+            "sight": false,
+            "uses": 1
+          }
+        ],
+        "options": []
+      }
+    },
+    {
+      "action": "Chefe ao alcance",
+      "state": {
+        "scene": "cave",
+        "x": 0.7756362149786103,
+        "y": 0.39460201165268494,
+        "floor": 82,
+        "run": 18,
+        "hp": 82,
+        "dead": false,
+        "clock": 28093.995700004874,
+        "mana": 50.303343999999996,
+        "energy": 6.292789999818809,
+        "guard": false,
+        "imminent": true,
+        "weapon": "weapon_bow_basic",
+        "condition": 31,
+        "potions": 3,
+        "target": null,
+        "reach": true,
+        "crest": 0,
+        "crestDeliveries": 0,
+        "feedback": "Guarda erguida.",
+        "duel": null,
+        "done": false,
+        "chief": {
+          "id": "18-82-enemy_goblin_warchief0",
+          "type": "enemy_goblin_warchief",
+          "hp": 67,
+          "pack": "",
+          "distance": 159,
+          "sight": true,
+          "uses": 2
+        },
+        "members": [],
+        "others": [
+          {
+            "id": "18-82-e48",
+            "type": "enemy_ninrorin_phasewalker",
+            "hp": 59,
+            "pack": "18-82-b45",
+            "distance": 39,
+            "sight": true,
+            "uses": 6
+          },
+          {
+            "id": "18-82-e57",
+            "type": "enemy_drow_shadow_warden",
+            "hp": 87,
+            "pack": "",
+            "distance": 84,
+            "sight": true,
+            "uses": 2
+          },
+          {
+            "id": "18-82-e55",
+            "type": "enemy_drow_shadow_warden",
+            "hp": 105,
+            "pack": "",
+            "distance": 192,
+            "sight": true,
+            "uses": 0
+          },
+          {
+            "id": "18-82-e26",
+            "type": "enemy_void_spitter",
+            "hp": 104,
+            "pack": "18-82-b25",
+            "distance": 410,
+            "sight": false,
+            "uses": 0
+          },
+          {
+            "id": "18-82-e25",
+            "type": "enemy_void_spitter",
+            "hp": 90,
+            "pack": "18-82-b25",
+            "distance": 435,
+            "sight": false,
+            "uses": 1
+          }
+        ],
+        "options": [
+          "Desafiar o chefe goblin"
+        ]
+      }
+    },
+    {
+      "action": "Desafio aceito",
+      "state": {
+        "scene": "cave",
+        "x": 0.7756362149786103,
+        "y": 0.39460201165268494,
+        "floor": 82,
+        "run": 18,
+        "hp": 82,
+        "dead": false,
+        "clock": 28094.147000005065,
+        "mana": 52.303343999999996,
+        "energy": 6.580260000181205,
+        "guard": false,
+        "imminent": true,
+        "weapon": "weapon_bow_basic",
+        "condition": 31,
+        "potions": 3,
+        "target": "18-82-enemy_goblin_warchief0",
+        "reach": true,
+        "crest": 0,
+        "crestDeliveries": 0,
+        "feedback": "O chefe aceita o duelo. Seu bando baixa as armas.",
+        "duel": {
+          "run": 18,
+          "floor": 82,
+          "chiefId": "18-82-enemy_goblin_warchief0",
+          "members": [],
+          "outcome": "active"
+        },
+        "done": false,
+        "chief": {
+          "id": "18-82-enemy_goblin_warchief0",
+          "type": "enemy_goblin_warchief",
+          "hp": 67,
+          "pack": "",
+          "distance": 146,
+          "sight": true,
+          "uses": 2
+        },
+        "members": [],
+        "others": [
+          {
+            "id": "18-82-e48",
+            "type": "enemy_ninrorin_phasewalker",
+            "hp": 59,
+            "pack": "18-82-b45",
+            "distance": 39,
+            "sight": true,
+            "uses": 6
+          },
+          {
+            "id": "18-82-e57",
+            "type": "enemy_drow_shadow_warden",
+            "hp": 87,
+            "pack": "",
+            "distance": 84,
+            "sight": true,
+            "uses": 2
+          },
+          {
+            "id": "18-82-e55",
+            "type": "enemy_drow_shadow_warden",
+            "hp": 105,
+            "pack": "",
+            "distance": 192,
+            "sight": true,
+            "uses": 0
+          },
+          {
+            "id": "18-82-e26",
+            "type": "enemy_void_spitter",
+            "hp": 104,
+            "pack": "18-82-b25",
+            "distance": 414,
+            "sight": false,
+            "uses": 0
+          },
+          {
+            "id": "18-82-e25",
+            "type": "enemy_void_spitter",
+            "hp": 90,
+            "pack": "18-82-b25",
+            "distance": 439,
+            "sight": false,
+            "uses": 1
+          }
+        ],
+        "options": [
+          "Duelo ritual em andamento"
+        ]
+      }
+    },
+    {
+      "action": "Resolução do combate",
+      "state": {
+        "scene": "cave",
+        "x": 0.7756362149786103,
+        "y": 0.39460201165268494,
+        "floor": 82,
+        "run": 18,
+        "hp": 74,
+        "dead": false,
+        "clock": 28094.60010000473,
+        "mana": 48.303343999999996,
+        "energy": 13.441149999547013,
+        "guard": false,
+        "imminent": true,
+        "weapon": "weapon_bow_basic",
+        "condition": 30,
+        "potions": 3,
+        "target": null,
+        "reach": false,
+        "crest": 0,
+        "crestDeliveries": 0,
+        "feedback": "Fagulha Ígnea · Ninrorin Phasewalker · −22 PV",
+        "duel": {
+          "run": 18,
+          "floor": 82,
+          "chiefId": "18-82-enemy_goblin_warchief0",
+          "members": [],
+          "outcome": "won"
+        },
+        "done": false,
+        "chief": {
+          "id": "18-82-enemy_goblin_warchief0",
+          "type": "enemy_goblin_warchief",
+          "hp": 0,
+          "pack": "",
+          "distance": 120,
+          "sight": true,
+          "uses": 2
+        },
+        "members": [],
+        "others": [
+          {
+            "id": "18-82-e48",
+            "type": "enemy_ninrorin_phasewalker",
+            "hp": 37,
+            "pack": "18-82-b45",
+            "distance": 39,
+            "sight": true,
+            "uses": 7
+          },
+          {
+            "id": "18-82-e57",
+            "type": "enemy_drow_shadow_warden",
+            "hp": 87,
+            "pack": "",
+            "distance": 84,
+            "sight": true,
+            "uses": 2
+          },
+          {
+            "id": "18-82-e55",
+            "type": "enemy_drow_shadow_warden",
+            "hp": 105,
+            "pack": "",
+            "distance": 192,
+            "sight": true,
+            "uses": 0
+          },
+          {
+            "id": "18-82-e26",
+            "type": "enemy_void_spitter",
+            "hp": 104,
+            "pack": "18-82-b25",
+            "distance": 427,
+            "sight": false,
+            "uses": 0
+          },
+          {
+            "id": "18-82-e25",
+            "type": "enemy_void_spitter",
+            "hp": 90,
+            "pack": "18-82-b25",
+            "distance": 451,
+            "sight": false,
+            "uses": 1
+          }
+        ],
+        "options": []
+      }
+    },
+    {
+      "action": "Pagamento",
+      "state": {
+        "scene": "cave",
+        "x": 0.7756362149786103,
+        "y": 0.39460201165268494,
+        "floor": 82,
+        "run": 18,
+        "hp": 74,
+        "dead": false,
+        "clock": 28094.60010000473,
+        "mana": 48.303343999999996,
+        "energy": 13.441149999547013,
+        "guard": false,
+        "imminent": true,
+        "weapon": "weapon_bow_basic",
+        "condition": 30,
+        "potions": 3,
+        "target": null,
+        "reach": false,
+        "crest": 1,
+        "crestDeliveries": 0,
+        "feedback": "O bando reconhece sua vitória.",
+        "duel": {
+          "run": 18,
+          "floor": 82,
+          "chiefId": "18-82-enemy_goblin_warchief0",
+          "members": [],
+          "outcome": "won"
+        },
+        "done": true,
+        "chief": {
+          "id": "18-82-enemy_goblin_warchief0",
+          "type": "enemy_goblin_warchief",
+          "hp": 0,
+          "pack": "",
+          "distance": 120,
+          "sight": true,
+          "uses": 2
+        },
+        "members": [],
+        "others": [
+          {
+            "id": "18-82-e48",
+            "type": "enemy_ninrorin_phasewalker",
+            "hp": 37,
+            "pack": "18-82-b45",
+            "distance": 39,
+            "sight": true,
+            "uses": 7
+          },
+          {
+            "id": "18-82-e57",
+            "type": "enemy_drow_shadow_warden",
+            "hp": 87,
+            "pack": "",
+            "distance": 84,
+            "sight": true,
+            "uses": 2
+          },
+          {
+            "id": "18-82-e55",
+            "type": "enemy_drow_shadow_warden",
+            "hp": 105,
+            "pack": "",
+            "distance": 192,
+            "sight": true,
+            "uses": 0
+          },
+          {
+            "id": "18-82-e26",
+            "type": "enemy_void_spitter",
+            "hp": 104,
+            "pack": "18-82-b25",
+            "distance": 427,
+            "sight": false,
+            "uses": 0
+          },
+          {
+            "id": "18-82-e25",
+            "type": "enemy_void_spitter",
+            "hp": 90,
+            "pack": "18-82-b25",
+            "distance": 451,
+            "sight": false,
+            "uses": 1
+          }
+        ],
+        "options": []
+      }
+    },
+    {
+      "action": "Reaberto",
+      "state": {
+        "scene": "cave",
+        "x": 0.7756362149786103,
+        "y": 0.39460201165268494,
+        "floor": 82,
+        "run": 18,
+        "hp": 73,
+        "dead": false,
+        "clock": 28094.848800004776,
+        "mana": 44.303343999999996,
+        "energy": 13.913679999637614,
+        "guard": false,
+        "imminent": true,
+        "weapon": "weapon_bow_basic",
+        "condition": 30,
+        "potions": 3,
+        "target": null,
+        "reach": false,
+        "crest": 1,
+        "crestDeliveries": 0,
+        "feedback": "",
+        "duel": {
+          "run": 18,
+          "floor": 82,
+          "chiefId": "18-82-enemy_goblin_warchief0",
+          "members": [],
+          "outcome": "won"
+        },
+        "done": true,
+        "chief": {
+          "id": "18-82-enemy_goblin_warchief0",
+          "type": "enemy_goblin_warchief",
+          "hp": 0,
+          "pack": "",
+          "distance": 120,
+          "sight": true,
+          "uses": 2
+        },
+        "members": [],
+        "others": [
+          {
+            "id": "18-82-e48",
+            "type": "enemy_ninrorin_phasewalker",
+            "hp": 37,
+            "pack": "18-82-b45",
+            "distance": 58,
+            "sight": true,
+            "uses": 7
+          },
+          {
+            "id": "18-82-e57",
+            "type": "enemy_drow_shadow_warden",
+            "hp": 87,
+            "pack": "",
+            "distance": 75,
+            "sight": true,
+            "uses": 2
+          },
+          {
+            "id": "18-82-e55",
+            "type": "enemy_drow_shadow_warden",
+            "hp": 105,
+            "pack": "",
+            "distance": 192,
+            "sight": true,
+            "uses": 0
+          },
+          {
+            "id": "18-82-e26",
+            "type": "enemy_void_spitter",
+            "hp": 104,
+            "pack": "18-82-b25",
+            "distance": 431,
+            "sight": false,
+            "uses": 0
+          },
+          {
+            "id": "18-82-e25",
+            "type": "enemy_void_spitter",
+            "hp": 90,
+            "pack": "18-82-b25",
+            "distance": 458,
+            "sight": false,
+            "uses": 1
+          }
+        ],
+        "options": []
+      }
+    }
+  ],
+  "errors": []
+}

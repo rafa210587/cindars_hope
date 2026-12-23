@@ -1,0 +1,34 @@
+<!doctype html><html lang="pt-BR"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cindar’s Hope · Três criaturas da caverna</title>
+<style>
+body{margin:0 auto;padding:24px 12px 48px;background:#0a1419;color:#f7edd4;font:16px/1.5 system-ui;max-width:896px}
+h1{font:clamp(26px,5vw,40px) Georgia;margin:.3em 0}small,a{color:#9be1d4}p{color:#bdd1cf}video{display:block;width:100%;background:#122025;border-radius:10px;image-rendering:pixelated}
+nav,section{display:flex;flex-wrap:wrap;gap:6px;margin:14px 0}button{font:inherit;border-radius:6px;background:#152830;color:#e7eee4;padding:8px 12px;cursor:pointer;border:1px solid #38525a}button.on,button:hover{background:#ffce78;color:#142126}a{margin-left:auto;align-self:center}
+</style>
+<small>VAALARA &nbsp; / &nbsp; BESTIÁRIO &nbsp; / &nbsp; CÂMERA DA CAVERNA</small>
+<h1>Revisão do pixel art em oito direções</h1>
+<nav id="list"></nav><video id="player" controls playsinline muted loop preload="metadata"></video>
+<section id="directions"></section><section id="tools"><a id="open" download>Baixar MP4</a></section>
+<p id="details"></p>
+<p>À esquerda, a sprite original do bestiário. À direita, a mesma arte com quadros intermediários e pixels sem suavização. As vistas espelhadas foram preservadas. <a href="../../historico/trio-v4/galeria/index.html">Ver a revisão anterior</a>. Capturas do protótipo em encontro controlado, mundo 713, 16 quadros por segundo. As ações foram acionadas para a comparação visual. O teste não mede dano nem a frequência de escolha pela IA.</p>
+<script>
+const data=[
+ ['campeao','Campeão orc',68,'Marcha, corte com a lâmina e especial de corrupção.'],
+ ['wyvern','Wyvern',88,'Marcha, mordida, especial do catálogo e rasante com ferrão. A câmera está mais aberta nos dois lados para enquadrar as asas.'],
+ ['golem','Golem de espelho',67,'Marcha, golpe de punho e preparação do reflexo.']
+];
+let index=0;
+function button(p,t,fn){const b=document.createElement('button');b.textContent=t;b.onclick=fn;p.append(b)}
+function mark(p,i){[...p.children].forEach((b,j)=>b.classList.toggle('on',j===i))}
+function choose(i){
+ index=i;const [file,name,n,info]=data[i];player.poster=file+'.png?v=5';player.src=file+'.mp4?v=5';
+ document.querySelector('#open').href=player.src;details.textContent=info;mark(list,i);mark(directions,0);history.replaceState(null,'','#'+file)
+}
+data.forEach(([file,name],i)=>button(list,name,()=>choose(i)));
+['L','SE','S','SO','O','NO','N','NE'].forEach((t,d)=>button(directions,t,()=>{player.currentTime=d*data[index][2]/16;player.play()}));
+player.ontimeupdate=()=>mark(directions,Math.floor(player.currentTime*16/data[index][2]));
+for(const v of [.25,.5,1])button(tools,v+'×',()=>player.playbackRate=v);
+button(tools,'−1 quadro',()=>{player.pause();player.currentTime-=1/16});
+button(tools,'+1 quadro',()=>{player.pause();player.currentTime+=1/16});
+choose(Math.max(0,data.findIndex(d=>'#'+d[0]===location.hash)));
+</script></html>

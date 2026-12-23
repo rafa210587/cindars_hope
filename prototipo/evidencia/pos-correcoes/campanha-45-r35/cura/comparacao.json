@@ -1,0 +1,758 @@
+{
+  "summaries": [
+    {
+      "scenario": "guardiao-272",
+      "percent": 66,
+      "trials": 3,
+      "wins": 3,
+      "defeats": 0,
+      "timeouts": 0,
+      "potions": 1,
+      "healing": 53,
+      "wastedAtCap": 0,
+      "minObserved": 89,
+      "secondsUnderQuarter": 0,
+      "seconds": [
+        20.1,
+        15.9,
+        17.6
+      ],
+      "bossEnd": [
+        0,
+        0,
+        0
+      ],
+      "hpEnd": [
+        142,
+        102,
+        115
+      ],
+      "potionsPerRun": [
+        1,
+        0,
+        0
+      ],
+      "healingPerRun": [
+        53,
+        0,
+        0
+      ]
+    },
+    {
+      "scenario": "guardiao-272",
+      "percent": 76,
+      "trials": 3,
+      "wins": 3,
+      "defeats": 0,
+      "timeouts": 0,
+      "potions": 3,
+      "healing": 140,
+      "wastedAtCap": 19,
+      "minObserved": 102,
+      "secondsUnderQuarter": 0,
+      "seconds": [
+        20,
+        17.5,
+        18.9
+      ],
+      "bossEnd": [
+        0,
+        0,
+        0
+      ],
+      "hpEnd": [
+        137,
+        135,
+        150
+      ],
+      "potionsPerRun": [
+        1,
+        1,
+        1
+      ],
+      "healingPerRun": [
+        46,
+        46,
+        48
+      ]
+    },
+    {
+      "scenario": "guardiao-550",
+      "percent": 66,
+      "trials": 3,
+      "wins": 0,
+      "defeats": 2,
+      "timeouts": 1,
+      "potions": 33,
+      "healing": 1742,
+      "wastedAtCap": 7,
+      "minObserved": 0,
+      "secondsUnderQuarter": 8.997200000056182,
+      "seconds": [
+        90,
+        81.6,
+        66.3
+      ],
+      "bossEnd": [
+        258,
+        434,
+        438
+      ],
+      "hpEnd": [
+        112,
+        0,
+        0
+      ],
+      "potionsPerRun": [
+        9,
+        12,
+        12
+      ],
+      "healingPerRun": [
+        474,
+        635,
+        633
+      ]
+    },
+    {
+      "scenario": "guardiao-550",
+      "percent": 76,
+      "trials": 3,
+      "wins": 0,
+      "defeats": 3,
+      "timeouts": 0,
+      "potions": 36,
+      "healing": 1546,
+      "wastedAtCap": 362,
+      "minObserved": 0,
+      "secondsUnderQuarter": 7.6674999999813735,
+      "seconds": [
+        66.5,
+        61.8,
+        79.8
+      ],
+      "bossEnd": [
+        467,
+        467,
+        239
+      ],
+      "hpEnd": [
+        0,
+        0,
+        0
+      ],
+      "potionsPerRun": [
+        12,
+        12,
+        12
+      ],
+      "healingPerRun": [
+        500,
+        513,
+        533
+      ]
+    }
+  ],
+  "rows": [
+    {
+      "mode": "66-1",
+      "sourceSha": "812e8d6d1423d9e000deb65241e73b7a3b27a93d7091a140777d9fe15d1bd68e",
+      "weapon": "weapon_staff_meteoric",
+      "gear": {
+        "armor": "item_armor_robe_meteoric",
+        "ring": "item_acc_ring_alihana",
+        "amulet": "item_acc_amulet_senya"
+      },
+      "attributes": {
+        "strength": 12,
+        "constitution": 10,
+        "dexterity": 10,
+        "breath": 8,
+        "intelligence": 24,
+        "willpower": 10
+      },
+      "slots": [
+        "skill_magic_lightning_chain",
+        "skill_magic_toxic_cloud",
+        "skill_magic_elemental_ward",
+        "skill_magic_fire_spark"
+      ],
+      "spell": "spell_ice_spike",
+      "target": "188-80-boss",
+      "percent": 66,
+      "thresholdHP": 99,
+      "savedHP": 117,
+      "savedMana": 8,
+      "savedVigor": 77.49259999999398,
+      "initialStock": 5,
+      "bossInitial": 272,
+      "won": true,
+      "died": false,
+      "potions": 1,
+      "healing": 53,
+      "healthLeft": 142,
+      "bossLeft": 0,
+      "bossDamage": 272,
+      "minHealth": 89,
+      "secondsUnderQuarter": 0,
+      "seconds": 20.129600000029313,
+      "wallSec": 20.165,
+      "addsAndBossKills": 1,
+      "retreats": 0,
+      "dodges": 10,
+      "scenario": "guardiao-272",
+      "wastedAtCap": 0,
+      "nominalHeal": 53
+    },
+    {
+      "mode": "66-2",
+      "sourceSha": "812e8d6d1423d9e000deb65241e73b7a3b27a93d7091a140777d9fe15d1bd68e",
+      "weapon": "weapon_staff_meteoric",
+      "gear": {
+        "armor": "item_armor_robe_meteoric",
+        "ring": "item_acc_ring_alihana",
+        "amulet": "item_acc_amulet_senya"
+      },
+      "attributes": {
+        "strength": 12,
+        "constitution": 10,
+        "dexterity": 10,
+        "breath": 8,
+        "intelligence": 24,
+        "willpower": 10
+      },
+      "slots": [
+        "skill_magic_lightning_chain",
+        "skill_magic_toxic_cloud",
+        "skill_magic_elemental_ward",
+        "skill_magic_fire_spark"
+      ],
+      "spell": "spell_ice_spike",
+      "target": "188-80-boss",
+      "percent": 66,
+      "thresholdHP": 99,
+      "savedHP": 117,
+      "savedMana": 8,
+      "savedVigor": 77.49259999999398,
+      "initialStock": 5,
+      "bossInitial": 272,
+      "won": true,
+      "died": false,
+      "potions": 0,
+      "healing": 0,
+      "healthLeft": 102,
+      "bossLeft": 0,
+      "bossDamage": 272,
+      "minHealth": 102,
+      "secondsUnderQuarter": 0,
+      "seconds": 15.89179999998305,
+      "wallSec": 15.862,
+      "addsAndBossKills": 1,
+      "retreats": 0,
+      "dodges": 8,
+      "scenario": "guardiao-272",
+      "wastedAtCap": 0,
+      "nominalHeal": 53
+    },
+    {
+      "mode": "66-3",
+      "sourceSha": "812e8d6d1423d9e000deb65241e73b7a3b27a93d7091a140777d9fe15d1bd68e",
+      "weapon": "weapon_staff_meteoric",
+      "gear": {
+        "armor": "item_armor_robe_meteoric",
+        "ring": "item_acc_ring_alihana",
+        "amulet": "item_acc_amulet_senya"
+      },
+      "attributes": {
+        "strength": 12,
+        "constitution": 10,
+        "dexterity": 10,
+        "breath": 8,
+        "intelligence": 24,
+        "willpower": 10
+      },
+      "slots": [
+        "skill_magic_lightning_chain",
+        "skill_magic_toxic_cloud",
+        "skill_magic_elemental_ward",
+        "skill_magic_fire_spark"
+      ],
+      "spell": "spell_ice_spike",
+      "target": "188-80-boss",
+      "percent": 66,
+      "thresholdHP": 99,
+      "savedHP": 117,
+      "savedMana": 8,
+      "savedVigor": 77.49259999999398,
+      "initialStock": 5,
+      "bossInitial": 272,
+      "won": true,
+      "died": false,
+      "potions": 0,
+      "healing": 0,
+      "healthLeft": 115,
+      "bossLeft": 0,
+      "bossDamage": 272,
+      "minHealth": 115,
+      "secondsUnderQuarter": 0,
+      "seconds": 17.63839999998163,
+      "wallSec": 17.649,
+      "addsAndBossKills": 1,
+      "retreats": 0,
+      "dodges": 7,
+      "scenario": "guardiao-272",
+      "wastedAtCap": 0,
+      "nominalHeal": 53
+    },
+    {
+      "mode": "76-1",
+      "sourceSha": "812e8d6d1423d9e000deb65241e73b7a3b27a93d7091a140777d9fe15d1bd68e",
+      "weapon": "weapon_staff_meteoric",
+      "gear": {
+        "armor": "item_armor_robe_meteoric",
+        "ring": "item_acc_ring_alihana",
+        "amulet": "item_acc_amulet_senya"
+      },
+      "attributes": {
+        "strength": 12,
+        "constitution": 10,
+        "dexterity": 10,
+        "breath": 8,
+        "intelligence": 24,
+        "willpower": 10
+      },
+      "slots": [
+        "skill_magic_lightning_chain",
+        "skill_magic_toxic_cloud",
+        "skill_magic_elemental_ward",
+        "skill_magic_fire_spark"
+      ],
+      "spell": "spell_ice_spike",
+      "target": "188-80-boss",
+      "percent": 76,
+      "thresholdHP": 114,
+      "savedHP": 117,
+      "savedMana": 8,
+      "savedVigor": 77.49259999999398,
+      "initialStock": 5,
+      "bossInitial": 272,
+      "won": true,
+      "died": false,
+      "potions": 1,
+      "healing": 46,
+      "healthLeft": 137,
+      "bossLeft": 0,
+      "bossDamage": 272,
+      "minHealth": 104,
+      "secondsUnderQuarter": 0,
+      "seconds": 20.00439999991795,
+      "wallSec": 19.969,
+      "addsAndBossKills": 1,
+      "retreats": 0,
+      "dodges": 8,
+      "scenario": "guardiao-272",
+      "wastedAtCap": 7,
+      "nominalHeal": 53
+    },
+    {
+      "mode": "76-2",
+      "sourceSha": "812e8d6d1423d9e000deb65241e73b7a3b27a93d7091a140777d9fe15d1bd68e",
+      "weapon": "weapon_staff_meteoric",
+      "gear": {
+        "armor": "item_armor_robe_meteoric",
+        "ring": "item_acc_ring_alihana",
+        "amulet": "item_acc_amulet_senya"
+      },
+      "attributes": {
+        "strength": 12,
+        "constitution": 10,
+        "dexterity": 10,
+        "breath": 8,
+        "intelligence": 24,
+        "willpower": 10
+      },
+      "slots": [
+        "skill_magic_lightning_chain",
+        "skill_magic_toxic_cloud",
+        "skill_magic_elemental_ward",
+        "skill_magic_fire_spark"
+      ],
+      "spell": "spell_ice_spike",
+      "target": "188-80-boss",
+      "percent": 76,
+      "thresholdHP": 114,
+      "savedHP": 117,
+      "savedMana": 8,
+      "savedVigor": 77.49259999999398,
+      "initialStock": 5,
+      "bossInitial": 272,
+      "won": true,
+      "died": false,
+      "potions": 1,
+      "healing": 46,
+      "healthLeft": 135,
+      "bossLeft": 0,
+      "bossDamage": 272,
+      "minHealth": 104,
+      "secondsUnderQuarter": 0,
+      "seconds": 17.471099999951548,
+      "wallSec": 17.517,
+      "addsAndBossKills": 1,
+      "retreats": 0,
+      "dodges": 7,
+      "scenario": "guardiao-272",
+      "wastedAtCap": 7,
+      "nominalHeal": 53
+    },
+    {
+      "mode": "76-3",
+      "sourceSha": "812e8d6d1423d9e000deb65241e73b7a3b27a93d7091a140777d9fe15d1bd68e",
+      "weapon": "weapon_staff_meteoric",
+      "gear": {
+        "armor": "item_armor_robe_meteoric",
+        "ring": "item_acc_ring_alihana",
+        "amulet": "item_acc_amulet_senya"
+      },
+      "attributes": {
+        "strength": 12,
+        "constitution": 10,
+        "dexterity": 10,
+        "breath": 8,
+        "intelligence": 24,
+        "willpower": 10
+      },
+      "slots": [
+        "skill_magic_lightning_chain",
+        "skill_magic_toxic_cloud",
+        "skill_magic_elemental_ward",
+        "skill_magic_fire_spark"
+      ],
+      "spell": "spell_ice_spike",
+      "target": "188-80-boss",
+      "percent": 76,
+      "thresholdHP": 114,
+      "savedHP": 117,
+      "savedMana": 8,
+      "savedVigor": 77.49259999999398,
+      "initialStock": 5,
+      "bossInitial": 272,
+      "won": true,
+      "died": false,
+      "potions": 1,
+      "healing": 48,
+      "healthLeft": 150,
+      "bossLeft": 0,
+      "bossDamage": 272,
+      "minHealth": 102,
+      "secondsUnderQuarter": 0,
+      "seconds": 18.888600000092993,
+      "wallSec": 18.981,
+      "addsAndBossKills": 1,
+      "retreats": 0,
+      "dodges": 8,
+      "scenario": "guardiao-272",
+      "wastedAtCap": 5,
+      "nominalHeal": 53
+    },
+    {
+      "mode": "66-1-pressao-validado",
+      "sourceSha": "8c8b24d2ae46d8566550204b3675f7022f238d2d5a2d1f09db98c0c51c4ad7fd",
+      "weapon": "weapon_staff_meteoric",
+      "gear": {
+        "armor": "item_armor_robe_meteoric",
+        "ring": "item_acc_ring_alihana",
+        "amulet": "item_acc_amulet_senya"
+      },
+      "attributes": {
+        "strength": 12,
+        "constitution": 10,
+        "dexterity": 10,
+        "breath": 8,
+        "intelligence": 15,
+        "willpower": 10
+      },
+      "slots": [
+        "skill_magic_lightning_chain",
+        "skill_magic_toxic_cloud",
+        "skill_magic_elemental_ward",
+        "skill_magic_fire_spark"
+      ],
+      "spell": "spell_ice_nova",
+      "target": "147-80-boss",
+      "percent": 66,
+      "thresholdHP": 99,
+      "savedHP": 146,
+      "savedMana": 76,
+      "savedVigor": 116,
+      "initialStock": 12,
+      "bossInitial": 550,
+      "won": false,
+      "died": false,
+      "potions": 9,
+      "healing": 474,
+      "healthLeft": 112,
+      "bossLeft": 258,
+      "bossDamage": 292,
+      "minHealth": 91,
+      "secondsUnderQuarter": 0,
+      "seconds": 90.00630000013916,
+      "wallSec": 90.068,
+      "addsAndBossKills": 18,
+      "retreats": 0,
+      "dodges": 38,
+      "scenario": "guardiao-550",
+      "wastedAtCap": 3,
+      "nominalHeal": 53
+    },
+    {
+      "mode": "66-2-pressao-validado",
+      "sourceSha": "8c8b24d2ae46d8566550204b3675f7022f238d2d5a2d1f09db98c0c51c4ad7fd",
+      "weapon": "weapon_staff_meteoric",
+      "gear": {
+        "armor": "item_armor_robe_meteoric",
+        "ring": "item_acc_ring_alihana",
+        "amulet": "item_acc_amulet_senya"
+      },
+      "attributes": {
+        "strength": 12,
+        "constitution": 10,
+        "dexterity": 10,
+        "breath": 8,
+        "intelligence": 15,
+        "willpower": 10
+      },
+      "slots": [
+        "skill_magic_lightning_chain",
+        "skill_magic_toxic_cloud",
+        "skill_magic_elemental_ward",
+        "skill_magic_fire_spark"
+      ],
+      "spell": "spell_ice_nova",
+      "target": "147-80-boss",
+      "percent": 66,
+      "thresholdHP": 99,
+      "savedHP": 146,
+      "savedMana": 76,
+      "savedVigor": 116,
+      "initialStock": 12,
+      "bossInitial": 550,
+      "won": false,
+      "died": true,
+      "potions": 12,
+      "healing": 635,
+      "healthLeft": 0,
+      "bossLeft": 434,
+      "bossDamage": 116,
+      "minHealth": 0,
+      "secondsUnderQuarter": 7.350300000049174,
+      "seconds": 81.6475999999675,
+      "wallSec": 81.759,
+      "addsAndBossKills": 10,
+      "retreats": 0,
+      "dodges": 43,
+      "scenario": "guardiao-550",
+      "wastedAtCap": 1,
+      "nominalHeal": 53
+    },
+    {
+      "mode": "66-3-pressao-validado",
+      "sourceSha": "8c8b24d2ae46d8566550204b3675f7022f238d2d5a2d1f09db98c0c51c4ad7fd",
+      "weapon": "weapon_staff_meteoric",
+      "gear": {
+        "armor": "item_armor_robe_meteoric",
+        "ring": "item_acc_ring_alihana",
+        "amulet": "item_acc_amulet_senya"
+      },
+      "attributes": {
+        "strength": 12,
+        "constitution": 10,
+        "dexterity": 10,
+        "breath": 8,
+        "intelligence": 15,
+        "willpower": 10
+      },
+      "slots": [
+        "skill_magic_lightning_chain",
+        "skill_magic_toxic_cloud",
+        "skill_magic_elemental_ward",
+        "skill_magic_fire_spark"
+      ],
+      "spell": "spell_ice_nova",
+      "target": "147-80-boss",
+      "percent": 66,
+      "thresholdHP": 99,
+      "savedHP": 146,
+      "savedMana": 76,
+      "savedVigor": 116,
+      "initialStock": 12,
+      "bossInitial": 550,
+      "won": false,
+      "died": true,
+      "potions": 12,
+      "healing": 633,
+      "healthLeft": 0,
+      "bossLeft": 438,
+      "bossDamage": 112,
+      "minHealth": 0,
+      "secondsUnderQuarter": 1.6469000000070082,
+      "seconds": 66.31420000000799,
+      "wallSec": 66.266,
+      "addsAndBossKills": 1,
+      "retreats": 0,
+      "dodges": 34,
+      "scenario": "guardiao-550",
+      "wastedAtCap": 3,
+      "nominalHeal": 53
+    },
+    {
+      "mode": "76-1-pressao-validado",
+      "sourceSha": "8c8b24d2ae46d8566550204b3675f7022f238d2d5a2d1f09db98c0c51c4ad7fd",
+      "weapon": "weapon_staff_meteoric",
+      "gear": {
+        "armor": "item_armor_robe_meteoric",
+        "ring": "item_acc_ring_alihana",
+        "amulet": "item_acc_amulet_senya"
+      },
+      "attributes": {
+        "strength": 12,
+        "constitution": 10,
+        "dexterity": 10,
+        "breath": 8,
+        "intelligence": 15,
+        "willpower": 10
+      },
+      "slots": [
+        "skill_magic_lightning_chain",
+        "skill_magic_toxic_cloud",
+        "skill_magic_elemental_ward",
+        "skill_magic_fire_spark"
+      ],
+      "spell": "spell_ice_nova",
+      "target": "147-80-boss",
+      "percent": 76,
+      "thresholdHP": 114,
+      "savedHP": 146,
+      "savedMana": 76,
+      "savedVigor": 116,
+      "initialStock": 12,
+      "bossInitial": 550,
+      "won": false,
+      "died": true,
+      "potions": 12,
+      "healing": 500,
+      "healthLeft": 0,
+      "bossLeft": 467,
+      "bossDamage": 83,
+      "minHealth": 0,
+      "secondsUnderQuarter": 1.5019999999931315,
+      "seconds": 66.48760000005132,
+      "wallSec": 66.484,
+      "addsAndBossKills": 8,
+      "retreats": 0,
+      "dodges": 29,
+      "scenario": "guardiao-550",
+      "wastedAtCap": 136,
+      "nominalHeal": 53
+    },
+    {
+      "mode": "76-2-pressao-validado",
+      "sourceSha": "8c8b24d2ae46d8566550204b3675f7022f238d2d5a2d1f09db98c0c51c4ad7fd",
+      "weapon": "weapon_staff_meteoric",
+      "gear": {
+        "armor": "item_armor_robe_meteoric",
+        "ring": "item_acc_ring_alihana",
+        "amulet": "item_acc_amulet_senya"
+      },
+      "attributes": {
+        "strength": 12,
+        "constitution": 10,
+        "dexterity": 10,
+        "breath": 8,
+        "intelligence": 15,
+        "willpower": 10
+      },
+      "slots": [
+        "skill_magic_lightning_chain",
+        "skill_magic_toxic_cloud",
+        "skill_magic_elemental_ward",
+        "skill_magic_fire_spark"
+      ],
+      "spell": "spell_ice_nova",
+      "target": "147-80-boss",
+      "percent": 76,
+      "thresholdHP": 114,
+      "savedHP": 146,
+      "savedMana": 76,
+      "savedVigor": 116,
+      "initialStock": 12,
+      "bossInitial": 550,
+      "won": false,
+      "died": true,
+      "potions": 12,
+      "healing": 513,
+      "healthLeft": 0,
+      "bossLeft": 467,
+      "bossDamage": 83,
+      "minHealth": 0,
+      "secondsUnderQuarter": 2.8548999999911757,
+      "seconds": 61.75040000003355,
+      "wallSec": 61.783,
+      "addsAndBossKills": 7,
+      "retreats": 0,
+      "dodges": 36,
+      "scenario": "guardiao-550",
+      "wastedAtCap": 123,
+      "nominalHeal": 53
+    },
+    {
+      "mode": "76-3-pressao-validado",
+      "sourceSha": "8c8b24d2ae46d8566550204b3675f7022f238d2d5a2d1f09db98c0c51c4ad7fd",
+      "weapon": "weapon_staff_meteoric",
+      "gear": {
+        "armor": "item_armor_robe_meteoric",
+        "ring": "item_acc_ring_alihana",
+        "amulet": "item_acc_amulet_senya"
+      },
+      "attributes": {
+        "strength": 12,
+        "constitution": 10,
+        "dexterity": 10,
+        "breath": 8,
+        "intelligence": 15,
+        "willpower": 10
+      },
+      "slots": [
+        "skill_magic_lightning_chain",
+        "skill_magic_toxic_cloud",
+        "skill_magic_elemental_ward",
+        "skill_magic_fire_spark"
+      ],
+      "spell": "spell_ice_nova",
+      "target": "147-80-boss",
+      "percent": 76,
+      "thresholdHP": 114,
+      "savedHP": 146,
+      "savedMana": 76,
+      "savedVigor": 116,
+      "initialStock": 12,
+      "bossInitial": 550,
+      "won": false,
+      "died": true,
+      "potions": 12,
+      "healing": 533,
+      "healthLeft": 0,
+      "bossLeft": 239,
+      "bossDamage": 311,
+      "minHealth": 0,
+      "secondsUnderQuarter": 3.3105999999970663,
+      "seconds": 79.7711999999301,
+      "wallSec": 79.853,
+      "addsAndBossKills": 10,
+      "retreats": 0,
+      "dodges": 34,
+      "scenario": "guardiao-550",
+      "wastedAtCap": 103,
+      "nominalHeal": 53
+    }
+  ]
+}

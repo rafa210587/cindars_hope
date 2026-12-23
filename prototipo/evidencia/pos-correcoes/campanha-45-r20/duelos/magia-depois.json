@@ -1,0 +1,71 @@
+[
+  {
+    "spell": "spell_ice_nova",
+    "distances": [
+      90,
+      94,
+      110
+    ],
+    "damage": [
+      14,
+      10,
+      0
+    ],
+    "release": true,
+    "reach": 96,
+    "radius": 96,
+    "feedback": "Nova de Gelo · conjurando"
+  },
+  {
+    "spell": "spell_ice_nova",
+    "distances": [
+      110
+    ],
+    "damage": [
+      0
+    ],
+    "release": true,
+    "reach": 96,
+    "radius": 96,
+    "feedback": "Nova de Gelo · sem contato"
+  },
+  {
+    "spell": "skill_magic_fire_spark",
+    "distances": [
+      223
+    ],
+    "damage": [
+      12
+    ],
+    "release": true,
+    "reach": 224,
+    "radius": 0,
+    "feedback": "Fagulha Ígnea · Kobold Sentry · −12 PV"
+  },
+  {
+    "spell": "skill_magic_fire_spark",
+    "distances": [
+      225
+    ],
+    "damage": [
+      0
+    ],
+    "release": true,
+    "reach": 224,
+    "radius": 0,
+    "feedback": "Fagulha Ígnea · sem contato"
+  },
+  {
+    "spell": "skill_magic_fire_spark",
+    "distances": [
+      500
+    ],
+    "damage": [
+      0
+    ],
+    "release": true,
+    "reach": 224,
+    "radius": 0,
+    "feedback": "Fagulha Ígnea · sem contato"
+  }
+]

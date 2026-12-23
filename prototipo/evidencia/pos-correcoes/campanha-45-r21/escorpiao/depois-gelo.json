@@ -1,0 +1,109 @@
+{
+  "mode": "gelo",
+  "id": "115-45-e21",
+  "key": "w",
+  "events": [
+    {
+      "t": 0.585,
+      "art": "action_ember_scorpion_special",
+      "kind": "windup",
+      "actor": "115-45-e21",
+      "target": "player",
+      "root": false,
+      "burn": 0,
+      "exposed": false
+    },
+    {
+      "t": 0.734,
+      "art": "spell_ice_nova",
+      "kind": "magic",
+      "actor": "player",
+      "target": "115-45-e21",
+      "root": false,
+      "burn": 0,
+      "exposed": false
+    },
+    {
+      "t": 1.035,
+      "art": "spell_ice_nova",
+      "kind": "impact",
+      "actor": "player",
+      "target": "115-45-e21",
+      "amount": 19,
+      "root": false,
+      "burn": 0,
+      "exposed": true
+    },
+    {
+      "t": 1.934,
+      "art": "action_ember_scorpion_melee",
+      "kind": "windup",
+      "actor": "115-45-e21",
+      "target": "player",
+      "root": false,
+      "burn": 0,
+      "exposed": false
+    },
+    {
+      "t": 2.384,
+      "art": "action_ember_scorpion_melee",
+      "kind": "release",
+      "actor": "115-45-e21",
+      "target": "action_ember_scorpion_melee",
+      "root": false,
+      "burn": 0,
+      "exposed": false
+    },
+    {
+      "t": 2.384,
+      "art": "action_ember_scorpion_melee",
+      "kind": "impact",
+      "actor": "115-45-e21",
+      "target": "player",
+      "amount": 1,
+      "root": false,
+      "burn": 0,
+      "exposed": false
+    }
+  ],
+  "done": true,
+  "start": 58653.29810003257,
+  "initial": {
+    "hp": 100,
+    "enemyHP": 56,
+    "energy": 100,
+    "pos": [
+      0.8065188091149159,
+      0.328621036264815
+    ],
+    "foePos": [
+      0.8175865174482493,
+      0.328621036264815
+    ]
+  },
+  "t": 3.285,
+  "last": {
+    "t": 3.285,
+    "hp": 99,
+    "enemyHP": 37,
+    "energy": 100,
+    "pos": [
+      0.8065188091149159,
+      0.328621036264815
+    ],
+    "foePos": [
+      0.8156129686485621,
+      0.328621036264815
+    ],
+    "exposed": false
+  },
+  "tell": {
+    "t": 0.585,
+    "duration": 0.9,
+    "at": 1.4854000000996166
+  },
+  "exposure": {
+    "t": 1.035,
+    "left": 0.5999999999985448
+  }
+}

@@ -1,0 +1,201 @@
+[
+  {
+    "action": "Cópia final R38",
+    "scene": "town",
+    "day": 2079,
+    "hour": 8,
+    "weather": "Chuva",
+    "energy": 116,
+    "gold": 310135,
+    "receipt": 0,
+    "shipment": {},
+    "weapon": "weapon_staff_meteoric",
+    "rod": 0,
+    "free": 0,
+    "fish": {},
+    "casts": 30,
+    "lure": null
+  },
+  {
+    "action": "Mochila cheia bloqueou o lançamento",
+    "scene": "farm",
+    "day": 2079,
+    "hour": 8.166666666666666,
+    "weather": "Chuva",
+    "energy": 116,
+    "gold": 310135,
+    "receipt": 0,
+    "shipment": {},
+    "weapon": "weapon_staff_meteoric",
+    "rod": 0,
+    "free": 0,
+    "fish": {},
+    "casts": 30,
+    "lure": null
+  },
+  {
+    "action": "Remessa de pedra liquidada",
+    "scene": "farm",
+    "day": 2080,
+    "hour": 8,
+    "weather": "Sol",
+    "energy": 116,
+    "gold": 310729,
+    "receipt": 594,
+    "shipment": {},
+    "weapon": "weapon_staff_meteoric",
+    "rod": 0,
+    "free": 2,
+    "fish": {},
+    "casts": 30,
+    "lure": null
+  },
+  {
+    "action": "Linha recolhida cedo",
+    "scene": "farm",
+    "day": 2080,
+    "hour": 8.333333333333332,
+    "weather": "Sol",
+    "energy": 114,
+    "gold": 310729,
+    "receipt": 594,
+    "shipment": {},
+    "weapon": "weapon_staff_meteoric",
+    "rod": 0,
+    "free": 2,
+    "fish": {},
+    "casts": 31,
+    "lure": null
+  },
+  {
+    "action": "Janela expirada",
+    "scene": "farm",
+    "day": 2080,
+    "hour": 8.333333333333332,
+    "weather": "Sol",
+    "energy": 112,
+    "gold": 310729,
+    "receipt": 594,
+    "shipment": {},
+    "weapon": "weapon_staff_meteoric",
+    "rod": 0,
+    "free": 2,
+    "fish": {},
+    "casts": 32,
+    "lure": {
+      "bite": 1797130463911,
+      "end": 1797130467911,
+      "place": "farm",
+      "fish": "item_fish_common"
+    }
+  },
+  {
+    "action": "Capturas no cais",
+    "scene": "farm",
+    "day": 2080,
+    "hour": 8.333333333333332,
+    "weather": "Sol",
+    "energy": 106,
+    "gold": 310729,
+    "receipt": 594,
+    "shipment": {},
+    "weapon": "weapon_staff_meteoric",
+    "rod": 0,
+    "free": 0,
+    "fish": {
+      "item_fish_common": 2,
+      "item_fish_river_perch": 1
+    },
+    "casts": 35,
+    "lure": null,
+    "catches": [
+      {
+        "id": "item_fish_common",
+        "windowMs": 4000
+      },
+      {
+        "id": "item_fish_river_perch",
+        "windowMs": 4000
+      },
+      {
+        "id": "item_fish_common",
+        "windowMs": 4000
+      }
+    ]
+  },
+  {
+    "action": "Capturas preservadas",
+    "scene": "farm",
+    "day": 2080,
+    "hour": 8.333333333333332,
+    "weather": "Sol",
+    "energy": 106,
+    "gold": 310729,
+    "receipt": 594,
+    "shipment": {},
+    "weapon": "weapon_staff_meteoric",
+    "rod": 0,
+    "free": 0,
+    "fish": {
+      "item_fish_common": 2,
+      "item_fish_river_perch": 1
+    },
+    "casts": 35,
+    "lure": null
+  },
+  {
+    "action": "Peixes em remessa",
+    "scene": "farm",
+    "day": 2080,
+    "hour": 8.499999999999998,
+    "weather": "Sol",
+    "energy": 116,
+    "gold": 310729,
+    "receipt": 594,
+    "shipment": {
+      "item_fish_common": 2,
+      "item_fish_river_perch": 1
+    },
+    "weapon": "weapon_staff_meteoric",
+    "rod": 0,
+    "free": 2,
+    "fish": {},
+    "casts": 35,
+    "lure": null,
+    "quote": 34
+  },
+  {
+    "action": "Pescado pago",
+    "scene": "farm",
+    "day": 2081,
+    "hour": 8,
+    "weather": "Sol",
+    "energy": 116,
+    "gold": 310763,
+    "receipt": 34,
+    "shipment": {},
+    "weapon": "weapon_staff_meteoric",
+    "rod": 0,
+    "free": 2,
+    "fish": {},
+    "casts": 35,
+    "lure": null
+  },
+  {
+    "action": "Pagamento preservado",
+    "scene": "farm",
+    "day": 2081,
+    "hour": 8,
+    "weather": "Sol",
+    "energy": 116,
+    "gold": 310763,
+    "receipt": 34,
+    "shipment": {},
+    "weapon": "weapon_staff_meteoric",
+    "rod": 0,
+    "free": 2,
+    "fish": {},
+    "casts": 35,
+    "lure": null
+  }
+]

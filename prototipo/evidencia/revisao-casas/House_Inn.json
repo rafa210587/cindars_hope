@@ -1,0 +1,78 @@
+{
+  "id": "House_Inn",
+  "interactions": [
+    {
+      "route": "interior",
+      "panel": "interior",
+      "title": "Interior"
+    },
+    {
+      "route": "furniture:counter_npc_orlan",
+      "panel": "market",
+      "title": "Mercado",
+      "use": {
+        "name": "counter_npc_orlan",
+        "px": 6
+      }
+    },
+    {
+      "route": "furniture:counter_npc_gruta",
+      "panel": "market",
+      "title": "Mercado",
+      "use": {
+        "name": "counter_npc_gruta",
+        "px": 7
+      }
+    },
+    {
+      "route": "furniture:Station_CookingStation",
+      "panel": "workshop",
+      "title": "Oficina",
+      "use": {
+        "name": "Station_CookingStation",
+        "px": 7
+      }
+    },
+    {
+      "route": "furniture:service_orlan_daily_dish",
+      "panel": "services",
+      "title": "Serviços da cidade",
+      "use": {
+        "name": "service_orlan_daily_dish",
+        "px": 6
+      }
+    },
+    {
+      "route": "furniture:service_gruta_thermal_bath",
+      "panel": "services",
+      "title": "Serviços da cidade",
+      "use": {
+        "name": "service_gruta_thermal_bath",
+        "px": 8
+      }
+    },
+    {
+      "route": "furniture:GuestBed_Inn",
+      "panel": "tavern",
+      "title": "Hospedaria",
+      "use": {
+        "name": "GuestBed_Inn",
+        "px": 7
+      }
+    },
+    {
+      "route": "furniture:GuestBed_Inn_02",
+      "panel": "tavern",
+      "title": "Hospedaria",
+      "use": {
+        "name": "GuestBed_Inn_02",
+        "px": 7
+      }
+    }
+  ],
+  "failures": [],
+  "entered": true,
+  "walkPx": 36,
+  "returnPx": 0,
+  "exited": true
+}

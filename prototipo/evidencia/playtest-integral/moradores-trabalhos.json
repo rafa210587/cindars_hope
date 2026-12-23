@@ -1,0 +1,408 @@
+[
+  {
+    "id": 0,
+    "trabalho": "Semeadura",
+    "amizade": 3,
+    "nivelAmizade": 0,
+    "executado": true,
+    "diferencaBolsa": {
+      "item_seed_wheat": -1
+    },
+    "antes": {
+      "regador": 5,
+      "solo": {
+        "tilled": false,
+        "seed": null,
+        "age": 0,
+        "watered": false,
+        "fert": false
+      },
+      "animal": {
+        "fed": 1,
+        "neglect": 0,
+        "days": 0,
+        "stock": 0
+      },
+      "bau": {}
+    },
+    "depois": {
+      "regador": 5,
+      "solo": {
+        "tilled": true,
+        "seed": "item_seed_wheat",
+        "age": 0,
+        "watered": false,
+        "fert": false
+      },
+      "animal": {
+        "fed": 1,
+        "neglect": 0,
+        "days": 0,
+        "stock": 1,
+        "remainder": 0
+      },
+      "bau": {}
+    }
+  },
+  {
+    "id": 1,
+    "trabalho": "Rega",
+    "amizade": 3,
+    "nivelAmizade": 0,
+    "executado": true,
+    "diferencaBolsa": {},
+    "antes": {
+      "regador": 5,
+      "solo": {
+        "tilled": true,
+        "seed": "item_seed_wheat",
+        "age": 0,
+        "watered": false,
+        "fert": false
+      },
+      "animal": {
+        "fed": 1,
+        "neglect": 0,
+        "days": 0,
+        "stock": 0
+      },
+      "bau": {}
+    },
+    "depois": {
+      "regador": 5,
+      "solo": {
+        "tilled": true,
+        "seed": "item_seed_wheat",
+        "age": 0,
+        "watered": true,
+        "fert": false
+      },
+      "animal": {
+        "fed": 1,
+        "neglect": 0,
+        "days": 0,
+        "stock": 1,
+        "remainder": 0
+      },
+      "bau": {}
+    }
+  },
+  {
+    "id": 2,
+    "trabalho": "Colheita",
+    "amizade": 3,
+    "nivelAmizade": 0,
+    "executado": true,
+    "diferencaBolsa": {
+      "item_crop_wheat": 3
+    },
+    "antes": {
+      "regador": 5,
+      "solo": {
+        "tilled": true,
+        "seed": "item_seed_wheat",
+        "age": 3,
+        "watered": false,
+        "fert": false
+      },
+      "animal": {
+        "fed": 1,
+        "neglect": 0,
+        "days": 0,
+        "stock": 0
+      },
+      "bau": {}
+    },
+    "depois": {
+      "regador": 5,
+      "solo": {
+        "tilled": true,
+        "seed": null,
+        "age": 0,
+        "watered": false,
+        "fert": false
+      },
+      "animal": {
+        "fed": 1,
+        "neglect": 0,
+        "days": 0,
+        "stock": 1,
+        "remainder": 0
+      },
+      "bau": {}
+    }
+  },
+  {
+    "id": 3,
+    "trabalho": "Lenha",
+    "amizade": 3,
+    "nivelAmizade": 0,
+    "executado": true,
+    "diferencaBolsa": {
+      "item_material_wood": 2
+    },
+    "antes": {
+      "regador": 5,
+      "solo": {
+        "tilled": false,
+        "seed": null,
+        "age": 0,
+        "watered": false,
+        "fert": false
+      },
+      "animal": {
+        "fed": 1,
+        "neglect": 0,
+        "days": 0,
+        "stock": 0
+      },
+      "bau": {}
+    },
+    "depois": {
+      "regador": 5,
+      "solo": {
+        "tilled": false,
+        "seed": null,
+        "age": 0,
+        "watered": false,
+        "fert": false
+      },
+      "animal": {
+        "fed": 1,
+        "neglect": 0,
+        "days": 0,
+        "stock": 1,
+        "remainder": 0
+      },
+      "bau": {}
+    }
+  },
+  {
+    "id": 4,
+    "trabalho": "Pesca",
+    "amizade": 3,
+    "nivelAmizade": 0,
+    "executado": true,
+    "diferencaBolsa": {
+      "item_fish_common": 1
+    },
+    "antes": {
+      "regador": 5,
+      "solo": {
+        "tilled": false,
+        "seed": null,
+        "age": 0,
+        "watered": false,
+        "fert": false
+      },
+      "animal": {
+        "fed": 1,
+        "neglect": 0,
+        "days": 0,
+        "stock": 0
+      },
+      "bau": {}
+    },
+    "depois": {
+      "regador": 5,
+      "solo": {
+        "tilled": false,
+        "seed": null,
+        "age": 0,
+        "watered": false,
+        "fert": false
+      },
+      "animal": {
+        "fed": 1,
+        "neglect": 0,
+        "days": 0,
+        "stock": 1,
+        "remainder": 0
+      },
+      "bau": {}
+    }
+  },
+  {
+    "id": 5,
+    "trabalho": "Cuidado animal",
+    "amizade": 3,
+    "nivelAmizade": 0,
+    "executado": true,
+    "diferencaBolsa": {
+      "item_animal_feed": -1
+    },
+    "antes": {
+      "regador": 5,
+      "solo": {
+        "tilled": false,
+        "seed": null,
+        "age": 0,
+        "watered": false,
+        "fert": false
+      },
+      "animal": {
+        "fed": 1,
+        "neglect": 0,
+        "days": 0,
+        "stock": 0
+      },
+      "bau": {}
+    },
+    "depois": {
+      "regador": 5,
+      "solo": {
+        "tilled": false,
+        "seed": null,
+        "age": 0,
+        "watered": false,
+        "fert": false
+      },
+      "animal": {
+        "fed": 2,
+        "neglect": 0,
+        "days": 0,
+        "stock": 1,
+        "remainder": 0
+      },
+      "bau": {}
+    }
+  },
+  {
+    "id": 6,
+    "trabalho": "Artesanato",
+    "amizade": 3,
+    "nivelAmizade": 0,
+    "executado": true,
+    "diferencaBolsa": {
+      "item_material_wood": -2,
+      "item_material_processed_wood": 1
+    },
+    "antes": {
+      "regador": 5,
+      "solo": {
+        "tilled": false,
+        "seed": null,
+        "age": 0,
+        "watered": false,
+        "fert": false
+      },
+      "animal": {
+        "fed": 1,
+        "neglect": 0,
+        "days": 0,
+        "stock": 0
+      },
+      "bau": {}
+    },
+    "depois": {
+      "regador": 5,
+      "solo": {
+        "tilled": false,
+        "seed": null,
+        "age": 0,
+        "watered": false,
+        "fert": false
+      },
+      "animal": {
+        "fed": 1,
+        "neglect": 0,
+        "days": 0,
+        "stock": 1,
+        "remainder": 0
+      },
+      "bau": {}
+    }
+  },
+  {
+    "id": 7,
+    "trabalho": "Organização",
+    "amizade": 3,
+    "nivelAmizade": 0,
+    "executado": true,
+    "diferencaBolsa": {
+      "item_material_stone": -1
+    },
+    "antes": {
+      "regador": 5,
+      "solo": {
+        "tilled": false,
+        "seed": null,
+        "age": 0,
+        "watered": false,
+        "fert": false
+      },
+      "animal": {
+        "fed": 1,
+        "neglect": 0,
+        "days": 0,
+        "stock": 0
+      },
+      "bau": {}
+    },
+    "depois": {
+      "regador": 5,
+      "solo": {
+        "tilled": false,
+        "seed": null,
+        "age": 0,
+        "watered": false,
+        "fert": false
+      },
+      "animal": {
+        "fed": 1,
+        "neglect": 0,
+        "days": 0,
+        "stock": 1,
+        "remainder": 0
+      },
+      "bau": {
+        "item_material_stone": 1
+      }
+    }
+  },
+  {
+    "id": 8,
+    "trabalho": "Mineração",
+    "amizade": 3,
+    "nivelAmizade": 0,
+    "executado": true,
+    "diferencaBolsa": {
+      "item_material_stone": 2
+    },
+    "antes": {
+      "regador": 5,
+      "solo": {
+        "tilled": false,
+        "seed": null,
+        "age": 0,
+        "watered": false,
+        "fert": false
+      },
+      "animal": {
+        "fed": 1,
+        "neglect": 0,
+        "days": 0,
+        "stock": 0
+      },
+      "bau": {}
+    },
+    "depois": {
+      "regador": 5,
+      "solo": {
+        "tilled": false,
+        "seed": null,
+        "age": 0,
+        "watered": false,
+        "fert": false
+      },
+      "animal": {
+        "fed": 1,
+        "neglect": 0,
+        "days": 0,
+        "stock": 1,
+        "remainder": 0
+      },
+      "bau": {}
+    }
+  }
+]

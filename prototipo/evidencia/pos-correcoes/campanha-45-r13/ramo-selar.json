@@ -1,0 +1,790 @@
+{
+  "observacao": "Ações em Chromium por teclado, menus e mapa. Fonte R12 anterior à escolha. Cada entrada retida exclui os intervalos do manifesto e os ramos revertidos.",
+  "inicio": {
+    "dia": 585,
+    "piso": 101,
+    "nivel": 60,
+    "xp": 497,
+    "ouro": 425,
+    "abates": 4760
+  },
+  "fim": {
+    "dia": 624,
+    "piso": 89,
+    "nivel": 63,
+    "xp": 2636,
+    "ouro": 5433,
+    "abates": 5101,
+    "incursao": 18
+  },
+  "fonte": [
+    {
+      "timestamp": "2026-12-07T12:49:12.329Z",
+      "choice": "Selar a Fonte",
+      "branchDone": false,
+      "barrierBefore": 0,
+      "barrierAfter": 0,
+      "sealBefore": false,
+      "sealAfter": false,
+      "trap101Before": true,
+      "trap101After": true,
+      "feedback": "O selo contém a corrupção. A cidade perde parte da memória; Ithryndor exige um duelo cerimonial."
+    },
+    {
+      "timestamp": "2026-12-07T12:49:13.139Z",
+      "choice": "Confirmar · Selar",
+      "ending": "seal",
+      "branchDone": false,
+      "barrierBefore": 0,
+      "barrierAfter": 0,
+      "sealBefore": false,
+      "sealAfter": false,
+      "trap101Before": true,
+      "trap101After": true,
+      "feedback": "O selo contém a corrupção. A cidade perde parte da memória; Ithryndor exige um duelo cerimonial."
+    },
+    {
+      "timestamp": "2026-12-07T12:49:13.584Z",
+      "choice": "Reforçar o selo",
+      "ending": "seal",
+      "branchDone": false,
+      "barrierBefore": 0,
+      "barrierAfter": 30,
+      "sealBefore": false,
+      "sealAfter": true,
+      "trap101Before": true,
+      "trap101After": true,
+      "feedback": "Selo reforçado · 30 de barreira e uma armadilha neutralizada na próxima entrada."
+    },
+    {
+      "timestamp": "2026-12-07T12:49:14.462Z",
+      "choice": "Encontrar Ithryndor",
+      "ending": "seal",
+      "branchDone": false,
+      "barrierBefore": 30,
+      "barrierAfter": 30,
+      "sealBefore": true,
+      "sealAfter": false,
+      "trap101Before": true,
+      "trap101After": false,
+      "feedback": "Duelo cerimonial de Ithryndor."
+    }
+  ],
+  "ithryndor": {
+    "antes": 0,
+    "depois": 1
+  },
+  "investigacao": [
+    {
+      "timestamp": "2026-12-07T12:51:27.138Z",
+      "op": "Examinar · Convergência final",
+      "floor": 100,
+      "before": {},
+      "after": {
+        "final": {
+          "day": 586,
+          "floor": 100,
+          "closed": false
+        }
+      },
+      "feedback": "Vestígio registrado. Consulte a Fonte de Anya."
+    },
+    {
+      "timestamp": "2026-12-07T12:51:27.487Z",
+      "op": "Examinar · Drenagem da alma",
+      "floor": 100,
+      "before": {
+        "final": {
+          "day": 586,
+          "floor": 100,
+          "closed": false
+        }
+      },
+      "after": {
+        "final": {
+          "day": 586,
+          "floor": 100,
+          "closed": false
+        },
+        "soul": {
+          "day": 586,
+          "floor": 100,
+          "closed": false
+        }
+      },
+      "feedback": "Vestígio registrado. Consulte a Fonte de Anya."
+    },
+    {
+      "timestamp": "2026-12-07T12:51:53.628Z",
+      "op": "Examinar · Convergência final",
+      "floor": 100,
+      "before": {},
+      "after": {
+        "final": {
+          "day": 586,
+          "floor": 100,
+          "closed": false
+        }
+      },
+      "feedback": "Vestígio registrado. Consulte a Fonte de Anya."
+    },
+    {
+      "timestamp": "2026-12-07T12:51:53.987Z",
+      "op": "Examinar · Drenagem da alma",
+      "floor": 100,
+      "before": {
+        "final": {
+          "day": 586,
+          "floor": 100,
+          "closed": false
+        }
+      },
+      "after": {
+        "final": {
+          "day": 586,
+          "floor": 100,
+          "closed": false
+        },
+        "soul": {
+          "day": 586,
+          "floor": 100,
+          "closed": false
+        }
+      },
+      "feedback": "Vestígio registrado. Consulte a Fonte de Anya."
+    },
+    {
+      "timestamp": "2026-12-07T12:52:04.518Z",
+      "op": "Realizar ritual de contenção",
+      "floor": 100,
+      "before": {
+        "final": {
+          "day": 586,
+          "floor": 100,
+          "closed": false
+        },
+        "soul": {
+          "day": 586,
+          "floor": 100,
+          "closed": false
+        }
+      },
+      "after": {
+        "final": {
+          "day": 586,
+          "floor": 100,
+          "closed": false
+        },
+        "soul": {
+          "day": 586,
+          "floor": 100,
+          "closed": true,
+          "result": "contained"
+        }
+      },
+      "feedback": "O registro de contenção foi guardado."
+    },
+    {
+      "timestamp": "2026-12-07T12:52:04.900Z",
+      "op": "Registrar o desfecho da convergência",
+      "floor": 100,
+      "before": {
+        "final": {
+          "day": 586,
+          "floor": 100,
+          "closed": false
+        },
+        "soul": {
+          "day": 586,
+          "floor": 100,
+          "closed": true,
+          "result": "contained"
+        }
+      },
+      "after": {
+        "final": {
+          "day": 586,
+          "floor": 100,
+          "closed": true,
+          "result": "seal"
+        },
+        "soul": {
+          "day": 586,
+          "floor": 100,
+          "closed": true,
+          "result": "contained"
+        }
+      },
+      "feedback": "O registro de contenção foi guardado."
+    }
+  ],
+  "missoesConcluidas": [
+    "mq_act1_00",
+    "mq_act1_01_fonte_adormecida",
+    "mq_act1_02_registros_perdidos",
+    "mq_act1_03_eco_da_agua",
+    "mq_act1_04_guardiao_da_agua",
+    "mq_act1_05_fragmento_da_agua",
+    "mq_act2_01_records_of_silver",
+    "mq_act2_02_the_veiled_visitor",
+    "mq_act2_03_song_below",
+    "mq_act2_04_gate_of_frost",
+    "mq_act2_05_fragment_of_memory",
+    "mq_act3_01_blackstone_ledger",
+    "mq_act3_02_thrall_mercy",
+    "mq_act3_03_the_quiet_priest",
+    "mq_act3_04_warden_of_silence",
+    "mq_act3_05_fragment_of_life",
+    "mq_act4_01_litany_complete",
+    "mq_act4_02_the_jailer",
+    "mq_act4_03_vel_karaum",
+    "mq_act4_04_broken_remembrance",
+    "mq_act4_05_final_choice",
+    "quest_first_supplies_for_cindar",
+    "quest_tools_for_the_town",
+    "quest_echo_from_the_cave"
+  ],
+  "audiencias": [
+    {
+      "timestamp": "2026-12-07T13:04:32.644Z",
+      "op": "Ouvir Vaelrion",
+      "floor": 15,
+      "feedback": "A conversa ficou registrada."
+    },
+    {
+      "timestamp": "2026-12-07T13:22:55.275Z",
+      "op": "Ouvir Nymirian",
+      "floor": 60,
+      "feedback": "A conversa ficou registrada."
+    },
+    {
+      "timestamp": "2026-12-07T13:26:01.825Z",
+      "op": "Ouvir Nymirian",
+      "floor": 90,
+      "feedback": "A conversa ficou registrada."
+    }
+  ],
+  "paginas": [
+    {
+      "timestamp": "2026-12-07T13:15:07.388Z",
+      "house": "House_Archive",
+      "found": {
+        "House_Archive": true
+      },
+      "feedback": "Página recuperada."
+    },
+    {
+      "timestamp": "2026-12-07T13:15:41.355Z",
+      "house": "House_Registry",
+      "found": {
+        "House_Archive": true,
+        "House_Registry": true
+      },
+      "feedback": "Página recuperada."
+    },
+    {
+      "timestamp": "2026-12-07T13:16:13.376Z",
+      "house": "House_MarketHall",
+      "found": {
+        "House_Archive": true,
+        "House_Registry": true,
+        "House_MarketHall": true
+      },
+      "feedback": "Página recuperada."
+    }
+  ],
+  "servos": [
+    {
+      "timestamp": "2026-12-07T13:18:43.785Z",
+      "floor": 74,
+      "id": "18-74-e5",
+      "hp": 18,
+      "max": 102,
+      "freedBefore": 0,
+      "freedAfter": 1,
+      "killsBefore": 4846,
+      "killsAfter": 4846
+    },
+    {
+      "timestamp": "2026-12-07T13:18:47.010Z",
+      "floor": 74,
+      "id": "18-74-e41",
+      "hp": 45,
+      "max": 95,
+      "freedBefore": 1,
+      "freedAfter": 2,
+      "killsBefore": 4846,
+      "killsAfter": 4846
+    },
+    {
+      "timestamp": "2026-12-07T13:19:02.744Z",
+      "floor": 74,
+      "id": "18-74-e4",
+      "hp": 37,
+      "max": 102,
+      "freedBefore": 2,
+      "freedAfter": 3,
+      "killsBefore": 4852,
+      "killsAfter": 4852
+    }
+  ],
+  "veredito": [
+    {
+      "timestamp": "2026-12-07T13:22:26.432Z",
+      "after": "prison"
+    }
+  ],
+  "versos": [
+    {
+      "timestamp": "2026-12-07T13:23:54.269Z",
+      "floor": 75,
+      "before": 0,
+      "after": 1,
+      "found": {
+        "75": true
+      },
+      "feedback": "Verso recuperado."
+    },
+    {
+      "timestamp": "2026-12-07T13:24:16.164Z",
+      "floor": 80,
+      "before": 1,
+      "after": 2,
+      "found": {
+        "75": true,
+        "80": true
+      },
+      "feedback": "Verso recuperado."
+    },
+    {
+      "timestamp": "2026-12-07T13:24:44.924Z",
+      "floor": 85,
+      "before": 2,
+      "after": 3,
+      "found": {
+        "75": true,
+        "80": true,
+        "85": true
+      },
+      "feedback": "Verso recuperado."
+    }
+  ],
+  "trigo": [
+    {
+      "timestamp": "2026-12-07T13:28:08.124Z",
+      "salesBefore": 0,
+      "salesAfter": 1,
+      "before": 4673,
+      "after": 4685
+    }
+  ],
+  "lenha": [
+    {
+      "timestamp": "2026-12-07T13:32:05.029Z",
+      "dayBefore": 597,
+      "dayAfter": 598,
+      "woodBefore": 0,
+      "woodAfter": 2,
+      "job": 3
+    }
+  ],
+  "queijo": [
+    {
+      "timestamp": "2026-12-07T13:41:05.542Z",
+      "day": 602,
+      "cheese": 1,
+      "from": "leite da cabra adotada"
+    }
+  ],
+  "pedidosDagna": [
+    {
+      "timestamp": "2026-12-07T13:44:28.118Z",
+      "op": "Conversar com Dagna Rocha-Morna",
+      "floor": 5,
+      "scene": "town",
+      "friendBefore": 14,
+      "friendAfter": 15,
+      "hidesBefore": 0,
+      "hidesAfter": 0,
+      "goldBefore": 4654,
+      "goldAfter": 4654,
+      "xpBefore": 27875,
+      "xpAfter": 27875,
+      "feedback": "Sabe a base da estátua, que minha avó assentou? Desde o que você fez, juro que ela parece mais firme. Thoren e eu agradecemos. Orgulho."
+    },
+    {
+      "timestamp": "2026-12-07T13:44:28.498Z",
+      "op": "Presentear · Minério de ferro",
+      "floor": 5,
+      "scene": "town",
+      "friendBefore": 15,
+      "friendAfter": 21,
+      "hidesBefore": 0,
+      "hidesAfter": 0,
+      "goldBefore": 4654,
+      "goldAfter": 4654,
+      "xpBefore": 27875,
+      "xpAfter": 27875,
+      "feedback": "Dagna Rocha-Morna · amizade +6."
+    },
+    {
+      "timestamp": "2026-12-07T13:45:12.973Z",
+      "op": "Conversar com Dagna Rocha-Morna",
+      "floor": 5,
+      "scene": "town",
+      "friendBefore": 21,
+      "friendAfter": 22,
+      "hidesBefore": 0,
+      "hidesAfter": 0,
+      "goldBefore": 4654,
+      "goldAfter": 4654,
+      "xpBefore": 27875,
+      "xpAfter": 27875,
+      "feedback": "Cara nova na cidade! Toda casa daqui tem um pedaço da minha pedreira. A sua também vai ter. Bem-vindo ao alicerce!"
+    },
+    {
+      "timestamp": "2026-12-07T13:45:13.332Z",
+      "op": "Presentear · Minério de ferro",
+      "floor": 5,
+      "scene": "town",
+      "friendBefore": 22,
+      "friendAfter": 28,
+      "hidesBefore": 0,
+      "hidesAfter": 0,
+      "goldBefore": 4654,
+      "goldAfter": 4654,
+      "xpBefore": 27875,
+      "xpAfter": 27875,
+      "feedback": "Dagna Rocha-Morna · amizade +6."
+    },
+    {
+      "timestamp": "2026-12-07T13:45:57.550Z",
+      "op": "Conversar com Dagna Rocha-Morna",
+      "floor": 5,
+      "scene": "town",
+      "friendBefore": 28,
+      "friendAfter": 29,
+      "hidesBefore": 0,
+      "hidesAfter": 0,
+      "goldBefore": 4654,
+      "goldAfter": 4654,
+      "xpBefore": 27875,
+      "xpAfter": 27875,
+      "feedback": "Depois daquilo, achei tijolo ANTIGO escavando fundação. Mais antigo que a cidade. Quem cavou aqui antes de nós? E por quê?"
+    },
+    {
+      "timestamp": "2026-12-07T13:45:57.922Z",
+      "op": "Presentear · Minério de ferro",
+      "floor": 5,
+      "scene": "town",
+      "friendBefore": 29,
+      "friendAfter": 35,
+      "hidesBefore": 0,
+      "hidesAfter": 0,
+      "goldBefore": 4654,
+      "goldAfter": 4654,
+      "xpBefore": 27875,
+      "xpAfter": 27875,
+      "feedback": "Dagna Rocha-Morna · amizade +6."
+    },
+    {
+      "timestamp": "2026-12-07T13:45:58.295Z",
+      "op": "Pedido pessoal 2/3 · Dagna Rocha-Morna",
+      "floor": 5,
+      "scene": "town",
+      "friendBefore": 35,
+      "friendAfter": 35,
+      "hidesBefore": 0,
+      "hidesAfter": 0,
+      "clue": 0,
+      "goldBefore": 4654,
+      "goldAfter": 4654,
+      "xpBefore": 27875,
+      "xpAfter": 27875,
+      "second": false,
+      "feedback": "Pedido pessoal aceito · Investigue · 1 × cave singing vein 15"
+    },
+    {
+      "timestamp": "2026-12-07T13:46:06.164Z",
+      "op": "Investigar · cave singing vein 15",
+      "floor": 15,
+      "scene": "cave",
+      "friendBefore": 35,
+      "friendAfter": 35,
+      "hidesBefore": 0,
+      "hidesAfter": 0,
+      "clue": 1,
+      "goldBefore": 4654,
+      "goldAfter": 4654,
+      "xpBefore": 27875,
+      "xpAfter": 27875,
+      "second": false,
+      "feedback": "Pista registrada."
+    },
+    {
+      "timestamp": "2026-12-07T13:46:31.485Z",
+      "op": "Concluir pedido 2/3",
+      "floor": 15,
+      "scene": "town",
+      "friendBefore": 35,
+      "friendAfter": 43,
+      "hidesBefore": 0,
+      "hidesAfter": 0,
+      "clue": 1,
+      "goldBefore": 4654,
+      "goldAfter": 4874,
+      "xpBefore": 27875,
+      "xpAfter": 266,
+      "second": true,
+      "feedback": "Pedido entregue · +220 ouro e +8 amizade."
+    },
+    {
+      "timestamp": "2026-12-07T13:46:31.888Z",
+      "op": "Pedido pessoal 3/3 · Dagna Rocha-Morna",
+      "floor": 15,
+      "scene": "town",
+      "friendBefore": 43,
+      "friendAfter": 43,
+      "hidesBefore": 0,
+      "hidesAfter": 0,
+      "clue": 1,
+      "goldBefore": 4874,
+      "goldAfter": 4874,
+      "xpBefore": 266,
+      "xpAfter": 266,
+      "second": true,
+      "third": false,
+      "feedback": "Pedido pessoal aceito · Consiga · 1 × glacier hide"
+    },
+    {
+      "timestamp": "2026-12-07T13:46:57.681Z",
+      "op": "Buscar · glacier hide",
+      "floor": 15,
+      "scene": "farm",
+      "friendBefore": 43,
+      "friendAfter": 43,
+      "hidesBefore": 0,
+      "hidesAfter": 1,
+      "clue": 1,
+      "goldBefore": 4874,
+      "goldAfter": 4874,
+      "xpBefore": 266,
+      "xpAfter": 266,
+      "second": true,
+      "third": false,
+      "feedback": "Obtido · glacier hide"
+    },
+    {
+      "timestamp": "2026-12-07T13:47:26.383Z",
+      "op": "Concluir pedido 3/3",
+      "floor": 15,
+      "scene": "town",
+      "friendBefore": 43,
+      "friendAfter": 51,
+      "hidesBefore": 1,
+      "hidesAfter": 0,
+      "clue": 1,
+      "goldBefore": 4874,
+      "goldAfter": 5358,
+      "xpBefore": 266,
+      "xpAfter": 993,
+      "second": true,
+      "third": true,
+      "feedback": "Pedido entregue · +484 ouro e +8 amizade."
+    },
+    {
+      "timestamp": "2026-12-07T13:47:26.786Z",
+      "op": "Consultar mapa de veios",
+      "floor": 15,
+      "scene": "town",
+      "friendBefore": 51,
+      "friendAfter": 51,
+      "hidesBefore": 0,
+      "hidesAfter": 0,
+      "clue": 1,
+      "goldBefore": 5358,
+      "goldAfter": 5358,
+      "xpBefore": 993,
+      "xpAfter": 993,
+      "second": true,
+      "third": true,
+      "feedback": "Veios disponíveis no andar 101."
+    }
+  ],
+  "mapaDeVeios": [
+    {
+      "timestamp": "2026-12-07T13:47:27.151Z",
+      "run": 18,
+      "day": 605,
+      "floorHint": 101,
+      "feedback": "Veios disponíveis no andar 101."
+    }
+  ],
+  "alaric": [
+    {
+      "timestamp": "2026-12-07T13:41:27.338Z",
+      "day": 602,
+      "run": 18,
+      "beforeTotal": 4852,
+      "progress": 0
+    },
+    {
+      "timestamp": "2026-12-07T13:41:58.149Z",
+      "day": 602,
+      "run": 18,
+      "progress": 6,
+      "beforeGold": 4569,
+      "afterGold": 4626,
+      "beforeXP": 27686,
+      "afterXP": 27751,
+      "beforeKills": 4858,
+      "afterKills": 4858,
+      "done": true
+    }
+  ],
+  "pesca": [
+    {
+      "timestamp": "2026-12-07T13:47:47.689Z",
+      "spot": "Poço dos mineiros",
+      "floor": 5,
+      "before": {},
+      "after": {
+        "item_fish_pale": 1
+      },
+      "feedback": "Pescou Peixe pálido!"
+    },
+    {
+      "timestamp": "2026-12-07T13:48:11.595Z",
+      "spot": "Lago glacial",
+      "floor": 30,
+      "before": {
+        "item_fish_pale": 1
+      },
+      "after": {
+        "item_fish_pale": 1,
+        "item_fish_cave_eel": 1
+      },
+      "feedback": "Pescou Enguia de caverna!"
+    }
+  ],
+  "flechasConsumidas": 77,
+  "conjuracoesRegistradas": {
+    "spell_ice_nova": {
+      "entradas": 7,
+      "comConsumoDeMana": 6
+    },
+    "spell_fireball": {
+      "entradas": 10,
+      "comConsumoDeMana": 9
+    },
+    "spell_ice_spike": {
+      "entradas": 11,
+      "comConsumoDeMana": 11
+    }
+  },
+  "patrulha": [
+    {
+      "timestamp": "2026-12-07T13:54:15.469Z",
+      "floorBefore": 80,
+      "floorAfter": 81,
+      "kills": 4886,
+      "remaining": 17,
+      "run": 18
+    },
+    {
+      "timestamp": "2026-12-07T14:01:02.177Z",
+      "floorBefore": 81,
+      "floorAfter": 82,
+      "kills": 4933,
+      "remaining": 2,
+      "run": 18
+    },
+    {
+      "timestamp": "2026-12-07T14:01:55.739Z",
+      "floorBefore": 82,
+      "floorAfter": 83,
+      "kills": 4945,
+      "remaining": 1,
+      "run": 18
+    },
+    {
+      "timestamp": "2026-12-07T14:05:04.495Z",
+      "floorBefore": 83,
+      "floorAfter": 84,
+      "kills": 4991,
+      "remaining": 0,
+      "run": 18
+    },
+    {
+      "timestamp": "2026-12-07T14:06:21.594Z",
+      "floorBefore": 84,
+      "floorAfter": 85,
+      "kills": 5010,
+      "remaining": 3,
+      "run": 18
+    },
+    {
+      "timestamp": "2026-12-07T14:07:48.289Z",
+      "floorBefore": 85,
+      "floorAfter": 86,
+      "kills": 5025,
+      "remaining": 0,
+      "run": 18
+    },
+    {
+      "timestamp": "2026-12-07T14:08:49.076Z",
+      "floorBefore": 86,
+      "floorAfter": 87,
+      "kills": 5041,
+      "remaining": 12,
+      "run": 18
+    },
+    {
+      "timestamp": "2026-12-07T14:11:13.123Z",
+      "floorBefore": 87,
+      "floorAfter": 88,
+      "kills": 5076,
+      "remaining": 11,
+      "run": 18
+    },
+    {
+      "timestamp": "2026-12-07T14:12:40.317Z",
+      "floorBefore": 88,
+      "floorAfter": 89,
+      "kills": 5095,
+      "remaining": 12,
+      "run": 18
+    }
+  ],
+  "exclusoes": [
+    {
+      "motivo": "O roteiro refez a viagem ao diretório depois de caminhar até a porta; excluído desde a aceitação do Livro-Razão. O checkpoint original foi preservado.",
+      "ms": 116746.70720000193
+    },
+    {
+      "start": "2026-12-07T13:11:02.431Z",
+      "end": "2026-12-07T13:11:40.119Z",
+      "ms": 36157.94870000005,
+      "reason": "A mochila cheia fez a transação da primeira página reverter; tentativas sem progresso foram excluídas."
+    },
+    {
+      "start": "2026-12-07T13:48:14.323Z",
+      "end": "2026-12-07T13:48:54.622Z",
+      "ms": 39540.84550000029,
+      "reason": "O roteiro alternou espada de aço e machado sem objetivo após a segunda pesca; tempo desse intervalo removido."
+    },
+    {
+      "start": "2026-12-07T13:55:21.041Z",
+      "end": "2026-12-07T13:57:38.777Z",
+      "ms": 123310.75800000154,
+      "reason": "Repetições do mesmo trajeto entre cama e andar 81, sem novo abate ou avanço; o primeiro recuo permanece documentado."
+    }
+  ],
+  "capturas": [
+    "confirmar-selar.webp",
+    "reforcar-o-selo.webp",
+    "duelo-cerimonial.webp",
+    "ritual-e-convergencia.webp",
+    "mapa-de-veios-da-dagna.webp"
+  ]
+}

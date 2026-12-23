@@ -1,0 +1,45 @@
+botao Iniciar campanha;esperar 1100;tela 412 780;e;e;e;e;e;esperar 1300;clique 212 305;esperar 1700;botao Ferramentas;botao Enxada;esperar 1000;botao Sementes;clique 357 686;esperar 1000;clique 112 156;clique 353 684;esperar 950;t;tela 1280 800;foto;m;botao Descanso;ver Dormir até amanhã;botao Dormir até amanhã;esperar 1100;ver Dia 2;foto;j;botao Ver mapa
+clique 1100 640;esperar 580;clique 325 298;esperar 1750;foto;m;botao Caminhar até o objetivo;esperar 8500
+foto
+w 800;esperar 1500;foto;m;botao Caminhar até o objetivo;esperar 4100
+botao Conversar;esperar 500;foto;Escape;j;foto;botao Concluir;esperar 600;foto;Escape;m;foto
+botao Cindar’s Hope;esperar 1200;foto;m;clique 1100 644;esperar 500;foto
+clique 334 711;esperar 1450;m;clique 1099 643;esperar 680
+clique 330 481;esperar 1300;m;botao Canteiros;esperar 6300
+t;botao Regador;clique 612 435;esperar 1350;foto;t;m;botao Descanso;ver Dormir até amanhã;botao Dormir até amanhã;esperar 1100;foto;m;botao Canteiros;esperar 6300
+botao Regar;esperar 600;foto;Escape;m;botao Descanso;ver Dormir até amanhã;botao Dormir até amanhã;esperar 1100;foto;m;botao Canteiros;ver Canteiro anterior;foto;botao Regar;esperar 600;foto;Escape;m;botao Descanso;ver Dormir até amanhã;botao Dormir até amanhã;esperar 1100;foto;m;botao Canteiros;ver Canteiro anterior;foto
+botao Colher;esperar 750;foto;Escape;m;botao Caixa de remessas;esperar 9200
+clique 605 501;End;Enter;esperar 430;botao Tudo
+botao Confirmar envio;esperar 550;foto;Escape;m;botao Descanso;ver Dormir até amanhã;botao Dormir até amanhã;esperar 1100;ver Dia 5;foto;m;botao Caverna;esperar 1700;foto;m
+botao Mineração;esperar 8000;foto
+foto;m;clique 1099 630;esperar 600
+x;x;q;m;clique 1100 643;esperar 560
+botao Despertar na Fonte;esperar 1400
+clique 817 506;foto;e;esperar 500
+m;botao Fonte de Anya;esperar 5200
+botao Pedir recuperação;esperar 850;foto;Escape;m;botao Descanso;ver Dormir até amanhã;botao Dormir até amanhã;esperar 1100;ver Dia 6;foto;i
+Escape;m;clique 1100 640;esperar 580;clique 325 298;esperar 1600;foto;m;botao Ferraria;esperar 8200;foto
+Escape;botao Distritos e endereços;esperar 500;foto;botao Ferraria de Dagna;esperar 5400
+botao Mercado oeste
+botao Caminhar até · Ferraria;esperar 8300;foto;w 820;esperar 1200;m
+Escape;m;clique 1100 642;esperar 580;clique 325 482;esperar 1450;foto;m;botao Descanso;ver Aguardar 1 hora;botao Aguardar 1 hora;foto;Escape;m;clique 1100 640;esperar 580;clique 325 298;esperar 1650;m;botao Distritos e endereços;botao Mercado oeste;botao Caminhar até · Ferraria;esperar 9400;foto;w 1050;esperar 1200;m
+foto
+botao Caminhar até · Ferraria;esperar 11500;foto;w 1100;esperar 1200;m
+botao Brumdar;esperar 3500;foto;botao Conversar;foto;Escape;m
+clique 325 661;esperar 1700;m;clique 1100 642;esperar 580;clique 325 482;esperar 1450;foto;m;botao Descanso;ver Dormir até amanhã;botao Dormir até amanhã;esperar 1100;ver Dia 7;foto;m;clique 1100 640;esperar 650
+foto
+clique 325 298;esperar 1900;foto;m;clique 1100 645;esperar 550
+botao Festival do Plantio;esperar 9700;foto
+botao Receber o prato;foto;botao Participar;foto
+Escape;m;clique 1100 642;esperar 580;clique 325 482;esperar 1450;foto;m;botao Canteiros;esperar 4850;foto;t
+clique 320 412;esperar 1600;m;botao Canteiros;esperar 4250;foto;t
+2
+botao Trigo de Thandra;1;clique 472 480;esperar 1100;2;clique 472 480
+s 350;a 780;1
+1;clique 565 400;esperar 690;clique 665 400;esperar 690;clique 565 470;esperar 690;clique 665 470;esperar 690;2;clique 565 400;esperar 690;clique 665 400;esperar 690;clique 565 470;esperar 690;clique 665 470;esperar 690
+a 590;1;clique 610 400;esperar 690;2;clique 610 400;esperar 690;foto;t;m;clique 1100 640;esperar 650;clique 325 295;esperar 1750;m;botao Festival do Plantio;esperar 9000;foto;botao Entregar
+foto
+Escape;reabrir;esperar 1400;botao Continuar campanha;esperar 1800;foto;j;foto;botao Ver mapa;foto
+botao Festival do Plantio;esperar 3500;foto
+foto
+reabrir;esperar 1500;botao Continuar campanha;esperar 1600;foto;tela 412 780;esperar 700;foto

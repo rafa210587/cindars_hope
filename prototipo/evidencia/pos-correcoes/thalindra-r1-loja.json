@@ -1,0 +1,103 @@
+{
+  "source": "prototipo/evidencia/pos-correcoes/campanha-45/partida-final.json",
+  "adjustment": "Somente cena e coordenadas iniciais. Menu de moradores, caminhada, porta, conversa e compras por clique.",
+  "rows": [
+    {
+      "action": "Cópia R1 posicionada na cidade, horário original",
+      "scene": "town",
+      "house": null,
+      "gold": 32,
+      "level": 13,
+      "hour": 10.666666666666657,
+      "day": 38,
+      "known": [
+        "arcane_projectile",
+        "spell_minor_heal"
+      ],
+      "ranks": {
+        "melee_iron_grip": 2,
+        "melee_dual_wield_flow": 2,
+        "melee_guarded_stance": 1,
+        "melee.avanco_aco": 1
+      }
+    },
+    {
+      "action": "Aprender Eco de Anya bloqueado",
+      "scene": "interior",
+      "house": "House_Archive",
+      "gold": 32,
+      "level": 13,
+      "hour": 10.99999999999999,
+      "day": 38,
+      "known": [
+        "arcane_projectile",
+        "spell_minor_heal"
+      ],
+      "ranks": {
+        "melee_iron_grip": 2,
+        "melee_dual_wield_flow": 2,
+        "melee_guarded_stance": 1,
+        "melee.avanco_aco": 1
+      }
+    },
+    {
+      "action": "Aprender Ruptura de Senya bloqueado",
+      "scene": "interior",
+      "house": "House_Archive",
+      "gold": 32,
+      "level": 13,
+      "hour": 10.99999999999999,
+      "day": 38,
+      "known": [
+        "arcane_projectile",
+        "spell_minor_heal"
+      ],
+      "ranks": {
+        "melee_iron_grip": 2,
+        "melee_dual_wield_flow": 2,
+        "melee_guarded_stance": 1,
+        "melee.avanco_aco": 1
+      }
+    },
+    {
+      "action": "Compra por clique",
+      "scene": "interior",
+      "house": "House_Archive",
+      "gold": 7,
+      "level": 13,
+      "hour": 10.99999999999999,
+      "day": 38,
+      "known": [
+        "arcane_projectile",
+        "spell_minor_heal",
+        "spell_fireball"
+      ],
+      "ranks": {
+        "melee_iron_grip": 2,
+        "melee_dual_wield_flow": 2,
+        "melee_guarded_stance": 1,
+        "melee.avanco_aco": 1
+      }
+    },
+    {
+      "action": "Reabertura da cópia de teste",
+      "scene": "interior",
+      "house": "House_Archive",
+      "gold": 7,
+      "level": 13,
+      "hour": 10.99999999999999,
+      "day": 38,
+      "known": [
+        "arcane_projectile",
+        "spell_minor_heal",
+        "spell_fireball"
+      ],
+      "ranks": {
+        "melee_iron_grip": 2,
+        "melee_dual_wield_flow": 2,
+        "melee_guarded_stance": 1,
+        "melee.avanco_aco": 1
+      }
+    }
+  ]
+}

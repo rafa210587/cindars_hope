@@ -1,0 +1,526 @@
+{
+  "events": [
+    {
+      "timestamp": "2026-12-07T05:37:08.711Z",
+      "activeMs": 160793,
+      "action": "Receitas na forja física",
+      "stage": "antes do guardião",
+      "run": 15,
+      "floor": 58,
+      "day": 249,
+      "pick": 5,
+      "mithril": 0,
+      "recipes": [
+        {
+          "title": "Fabricar · Adaga de mithril",
+          "detail": "Exige desbloqueio mithril_work.",
+          "enabled": false
+        },
+        {
+          "title": "Fabricar · Mithril Light Armor",
+          "detail": "Exige desbloqueio mithril_work.",
+          "enabled": false
+        },
+        {
+          "title": "Fabricar · Espada de mithril",
+          "detail": "Exige desbloqueio mithril_work.",
+          "enabled": false
+        }
+      ]
+    },
+    {
+      "timestamp": "2026-12-07T05:47:24.092Z",
+      "activeMs": 680904,
+      "action": "Receitas na forja física",
+      "stage": "liberada",
+      "run": 15,
+      "floor": 60,
+      "day": 259,
+      "pick": 5,
+      "mithril": 0,
+      "recipes": [
+        {
+          "title": "Fabricar · Adaga de mithril",
+          "detail": "Falta 5 × Minério de mithril.",
+          "enabled": false
+        },
+        {
+          "title": "Fabricar · Mithril Light Armor",
+          "detail": "Falta 5 × Minério de mithril.",
+          "enabled": false
+        },
+        {
+          "title": "Fabricar · Espada de mithril",
+          "detail": "Falta 5 × Minério de mithril.",
+          "enabled": false
+        }
+      ]
+    },
+    {
+      "timestamp": "2026-12-07T05:57:30.994Z",
+      "activeMs": 979529,
+      "action": "Receitas na forja física",
+      "stage": "liberada",
+      "run": 15,
+      "floor": 62,
+      "day": 265,
+      "pick": 5,
+      "mithril": 0,
+      "recipes": [
+        {
+          "title": "Fabricar · Adaga de mithril",
+          "detail": "Falta 5 × Minério de mithril.",
+          "enabled": false
+        },
+        {
+          "title": "Fabricar · Armadura leve de mithril",
+          "detail": "Falta 5 × Minério de mithril.",
+          "enabled": false
+        },
+        {
+          "title": "Fabricar · Espada de mithril",
+          "detail": "Falta 5 × Minério de mithril.",
+          "enabled": false
+        }
+      ]
+    },
+    {
+      "timestamp": "2026-12-07T06:03:10.451Z",
+      "activeMs": 1264384,
+      "action": "Minério de mithril extraído",
+      "run": 16,
+      "floor": 60,
+      "pick": 5,
+      "label": "Veio de Mithril",
+      "before": 0,
+      "after": 1
+    },
+    {
+      "timestamp": "2026-12-07T06:08:32.591Z",
+      "activeMs": 1562114,
+      "action": "Minério de mithril extraído",
+      "run": 16,
+      "floor": 61,
+      "pick": 5,
+      "label": "Veio de Mithril",
+      "before": 1,
+      "after": 2
+    },
+    {
+      "timestamp": "2026-12-07T06:14:36.297Z",
+      "activeMs": 1898300,
+      "action": "Minério de mithril extraído",
+      "run": 16,
+      "floor": 62,
+      "pick": 5,
+      "label": "Veio de Mithril",
+      "before": 2,
+      "after": 3
+    },
+    {
+      "timestamp": "2026-12-07T06:17:36.620Z",
+      "activeMs": 2071191,
+      "action": "Minério de mithril extraído",
+      "run": 16,
+      "floor": 63,
+      "pick": 5,
+      "label": "Veio de Mithril",
+      "before": 3,
+      "after": 4
+    },
+    {
+      "timestamp": "2026-12-07T06:23:45.336Z",
+      "activeMs": 2400161,
+      "action": "Minério de mithril extraído",
+      "run": 16,
+      "floor": 64,
+      "pick": 5,
+      "label": "Veio de Mithril",
+      "before": 4,
+      "after": 5
+    },
+    {
+      "timestamp": "2026-12-07T06:23:50.985Z",
+      "activeMs": 2405803,
+      "action": "Receitas na forja física",
+      "stage": "materiais obtidos",
+      "run": 16,
+      "floor": 64,
+      "day": 293,
+      "pick": 5,
+      "mithril": 5,
+      "recipes": [
+        {
+          "title": "Fabricar · Adaga de mithril",
+          "detail": "5 × Minério de mithril → ×1 · 6 s",
+          "enabled": true
+        },
+        {
+          "title": "Fabricar · Armadura leve de mithril",
+          "detail": "5 × Minério de mithril → ×1 · 6 s",
+          "enabled": true
+        },
+        {
+          "title": "Fabricar · Espada de mithril",
+          "detail": "5 × Minério de mithril → ×1 · 6 s",
+          "enabled": true
+        }
+      ]
+    },
+    {
+      "timestamp": "2026-12-07T06:23:51.355Z",
+      "activeMs": 2405803,
+      "action": "Fabricação de espada de mithril",
+      "run": 16,
+      "floor": 64,
+      "oreBefore": 5,
+      "oreAfter": 0,
+      "queued": true
+    },
+    {
+      "timestamp": "2026-12-07T06:23:57.619Z",
+      "activeMs": 2406485,
+      "action": "Espada de mithril recolhida",
+      "run": 16,
+      "floor": 64,
+      "before": 0,
+      "after": 1
+    },
+    {
+      "timestamp": "2026-12-07T06:24:05.500Z",
+      "activeMs": 2413496,
+      "action": "Arsenal recebeu espada de mithril",
+      "run": 16,
+      "floor": 64,
+      "right": "weapon_sword_iron",
+      "integrity": 100
+    },
+    {
+      "timestamp": "2026-12-07T06:24:05.822Z",
+      "activeMs": 2413817,
+      "action": "Espada de mithril equipada",
+      "run": 16,
+      "floor": 64,
+      "right": "weapon_sword_mithril",
+      "left": "weapon_dagger_copper",
+      "integrity": 100
+    }
+  ],
+  "guardianTransitions": [
+    {
+      "run": 15,
+      "floor": 60,
+      "id": "15-60-boss",
+      "species": "enemy_gravedelver_artificer_lord",
+      "hp": 146,
+      "phase": 1,
+      "action": null,
+      "gameClock": 17104.65739998761,
+      "heroHP": 86,
+      "gold": 81,
+      "xp": 10043,
+      "granted": false,
+      "timestamp": "2026-12-07T05:42:33.430Z",
+      "activeMs": 441480
+    },
+    {
+      "run": 15,
+      "floor": 60,
+      "id": "15-60-boss",
+      "species": "enemy_gravedelver_artificer_lord",
+      "hp": 146,
+      "phase": 1,
+      "action": "action_gravedelver_artificer_lord_special",
+      "gameClock": 17343.503299988253,
+      "heroHP": 100,
+      "gold": 368,
+      "xp": 3651,
+      "granted": false,
+      "timestamp": "2026-12-07T05:47:00.993Z",
+      "activeMs": 658298
+    },
+    {
+      "run": 15,
+      "floor": 60,
+      "id": "15-60-boss",
+      "species": "enemy_gravedelver_artificer_lord",
+      "hp": 146,
+      "phase": 1,
+      "action": null,
+      "gameClock": 17344.402499988064,
+      "heroHP": 100,
+      "gold": 368,
+      "xp": 3736,
+      "granted": false,
+      "timestamp": "2026-12-07T05:47:02.039Z",
+      "activeMs": 658982
+    },
+    {
+      "run": 15,
+      "floor": 60,
+      "id": "15-60-boss",
+      "species": "enemy_gravedelver_artificer_lord",
+      "hp": 99,
+      "phase": 1,
+      "action": null,
+      "gameClock": 17345.753099988204,
+      "heroHP": 100,
+      "gold": 368,
+      "xp": 3821,
+      "granted": false,
+      "timestamp": "2026-12-07T05:47:03.437Z",
+      "activeMs": 660359
+    },
+    {
+      "run": 15,
+      "floor": 60,
+      "id": "15-60-boss",
+      "species": "enemy_gravedelver_artificer_lord",
+      "hp": 52,
+      "phase": 2,
+      "action": null,
+      "gameClock": 17346.04169998811,
+      "heroHP": 100,
+      "gold": 368,
+      "xp": 3821,
+      "granted": false,
+      "timestamp": "2026-12-07T05:47:03.792Z",
+      "activeMs": 660717
+    },
+    {
+      "run": 15,
+      "floor": 60,
+      "id": "15-60-boss",
+      "species": "enemy_gravedelver_artificer_lord",
+      "hp": 15,
+      "phase": 3,
+      "action": null,
+      "gameClock": 17346.80199998806,
+      "heroHP": 84,
+      "gold": 368,
+      "xp": 3821,
+      "granted": false,
+      "timestamp": "2026-12-07T05:47:04.494Z",
+      "activeMs": 661401
+    },
+    {
+      "run": 15,
+      "floor": 60,
+      "id": "15-60-boss",
+      "species": "enemy_gravedelver_artificer_lord",
+      "hp": 0,
+      "phase": 3,
+      "action": null,
+      "gameClock": 17347.102199988105,
+      "heroHP": 84,
+      "gold": 368,
+      "xp": 4721,
+      "granted": true,
+      "timestamp": "2026-12-07T05:47:04.870Z",
+      "activeMs": 661768
+    },
+    {
+      "run": 16,
+      "floor": 60,
+      "id": "16-60-boss",
+      "species": "enemy_gravedelver_artificer_lord",
+      "hp": 146,
+      "phase": 1,
+      "action": null,
+      "gameClock": 17755.71759998987,
+      "heroHP": 100,
+      "gold": 50,
+      "xp": 13,
+      "granted": true,
+      "timestamp": "2026-12-07T05:58:58.377Z",
+      "activeMs": 1049753
+    },
+    {
+      "run": 16,
+      "floor": 60,
+      "id": "16-60-boss",
+      "species": "enemy_gravedelver_artificer_lord",
+      "hp": 146,
+      "phase": 1,
+      "action": null,
+      "gameClock": 17767.71239998983,
+      "heroHP": 84,
+      "gold": 50,
+      "xp": 438,
+      "granted": true,
+      "timestamp": "2026-12-07T05:59:11.280Z",
+      "activeMs": 1059139
+    },
+    {
+      "run": 16,
+      "floor": 60,
+      "id": "16-60-boss",
+      "species": "enemy_gravedelver_artificer_lord",
+      "hp": 129,
+      "phase": 1,
+      "action": "action_gravedelver_artificer_lord_special",
+      "gameClock": 17940.688399990046,
+      "heroHP": 100,
+      "gold": 200,
+      "xp": 4186,
+      "granted": true,
+      "timestamp": "2026-12-07T06:02:20.019Z",
+      "activeMs": 1216482
+    },
+    {
+      "run": 16,
+      "floor": 60,
+      "id": "16-60-boss",
+      "species": "enemy_gravedelver_artificer_lord",
+      "hp": 129,
+      "phase": 1,
+      "action": null,
+      "gameClock": 17941.588799989902,
+      "heroHP": 86,
+      "gold": 200,
+      "xp": 4413,
+      "granted": true,
+      "timestamp": "2026-12-07T06:02:20.731Z",
+      "activeMs": 1216831
+    },
+    {
+      "run": 16,
+      "floor": 60,
+      "id": "16-60-boss",
+      "species": "enemy_gravedelver_artificer_lord",
+      "hp": 82,
+      "phase": 2,
+      "action": null,
+      "gameClock": 17943.089699989996,
+      "heroHP": 72,
+      "gold": 200,
+      "xp": 4867,
+      "granted": true,
+      "timestamp": "2026-12-07T06:02:22.498Z",
+      "activeMs": 1218589
+    },
+    {
+      "run": 16,
+      "floor": 60,
+      "id": "16-60-boss",
+      "species": "enemy_gravedelver_artificer_lord",
+      "hp": 35,
+      "phase": 3,
+      "action": null,
+      "gameClock": 17943.538599990094,
+      "heroHP": 72,
+      "gold": 200,
+      "xp": 4867,
+      "granted": true,
+      "timestamp": "2026-12-07T06:02:22.850Z",
+      "activeMs": 1218939
+    },
+    {
+      "run": 16,
+      "floor": 60,
+      "id": "16-60-boss",
+      "species": "enemy_gravedelver_artificer_lord",
+      "hp": 20,
+      "phase": 3,
+      "action": null,
+      "gameClock": 17944.888599990096,
+      "heroHP": 72,
+      "gold": 200,
+      "xp": 4867,
+      "granted": true,
+      "timestamp": "2026-12-07T06:02:25.149Z",
+      "activeMs": 1219947
+    },
+    {
+      "run": 16,
+      "floor": 60,
+      "id": "16-60-boss",
+      "species": "enemy_gravedelver_artificer_lord",
+      "hp": 0,
+      "phase": 3,
+      "action": null,
+      "gameClock": 17946.388899990056,
+      "heroHP": 91,
+      "gold": 200,
+      "xp": 5767,
+      "granted": true,
+      "timestamp": "2026-12-07T06:02:25.842Z",
+      "activeMs": 1221944
+    }
+  ],
+  "physicalAttacks": [
+    {
+      "timestamp": "2026-12-07T06:24:26.954Z",
+      "activeMs": 2434559,
+      "floor": 64,
+      "run": 16,
+      "weapon": "weapon_sword_mithril",
+      "durability": 99,
+      "feedback": "Night Haunt · −52 PV"
+    },
+    {
+      "timestamp": "2026-12-07T06:24:27.314Z",
+      "activeMs": 2434911,
+      "floor": 64,
+      "run": 16,
+      "weapon": "weapon_sword_mithril",
+      "durability": 98,
+      "feedback": "Night Haunt derrotado · +95 XP"
+    },
+    {
+      "timestamp": "2026-12-07T06:24:27.666Z",
+      "activeMs": 2435262,
+      "floor": 64,
+      "run": 16,
+      "weapon": "weapon_sword_mithril",
+      "durability": 97,
+      "feedback": "Night Haunt · −52 PV"
+    },
+    {
+      "timestamp": "2026-12-07T06:24:28.030Z",
+      "activeMs": 2435625,
+      "floor": 64,
+      "run": 16,
+      "weapon": "weapon_sword_mithril",
+      "durability": 96,
+      "feedback": "Night Haunt derrotado · +95 XP"
+    },
+    {
+      "timestamp": "2026-12-07T06:24:32.067Z",
+      "activeMs": 2439606,
+      "floor": 64,
+      "run": 16,
+      "weapon": "weapon_sword_mithril",
+      "durability": 93,
+      "feedback": "Ninrorin Echo Warrior · −51 PV"
+    },
+    {
+      "timestamp": "2026-12-07T06:24:32.421Z",
+      "activeMs": 2439959,
+      "floor": 64,
+      "run": 16,
+      "weapon": "weapon_sword_mithril",
+      "durability": 92,
+      "feedback": "Ninrorin Echo Warrior derrotado · +66 XP"
+    },
+    {
+      "timestamp": "2026-12-07T06:24:36.731Z",
+      "activeMs": 2444251,
+      "floor": 65,
+      "run": 16,
+      "weapon": "weapon_sword_mithril",
+      "durability": 90,
+      "feedback": "Chromatic Hoardling derrotado · +70 XP"
+    },
+    {
+      "timestamp": "2026-12-07T06:24:37.844Z",
+      "activeMs": 2444607,
+      "floor": 65,
+      "run": 16,
+      "weapon": "weapon_sword_mithril",
+      "durability": 89,
+      "feedback": "Oathless Shade · −52 PV"
+    }
+  ],
+  "forgeUnlockedInFinalSave": true
+}

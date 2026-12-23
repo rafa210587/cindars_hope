@@ -1,0 +1,143 @@
+[
+  {
+    "timestamp": "2026-12-12T13:03:40.378Z",
+    "activeMs": 24331,
+    "action": "Cenoura plantada no canteiro 4 R37",
+    "day": 1969,
+    "before": {
+      "tilled": true,
+      "seed": null,
+      "age": 0,
+      "watered": false,
+      "fert": false
+    },
+    "after": {
+      "tilled": true,
+      "seed": "item_seed_carrot",
+      "age": 0,
+      "watered": false,
+      "fert": false
+    },
+    "seedsBefore": 1,
+    "seedsAfter": 0
+  },
+  {
+    "timestamp": "2026-12-12T13:03:40.730Z",
+    "activeMs": 24687,
+    "action": "Canteiro 4 regado R37",
+    "day": 1969,
+    "plot": {
+      "tilled": true,
+      "seed": "item_seed_carrot",
+      "age": 0,
+      "watered": true,
+      "fert": false
+    },
+    "waterBefore": 5,
+    "waterAfter": 4
+  },
+  {
+    "timestamp": "2026-12-12T13:03:44.942Z",
+    "activeMs": 26635,
+    "action": "Uva colhida para a cidade",
+    "day": 1969,
+    "target": 1,
+    "before": 18,
+    "after": 20,
+    "xpBefore": 5250,
+    "xpAfter": 5250,
+    "levelBefore": 79,
+    "levelAfter": 79
+  },
+  {
+    "timestamp": "2026-12-12T13:04:09.662Z",
+    "activeMs": 37672,
+    "action": "Entrega da colheita ao morador",
+    "day": 1969,
+    "talk": "Conversar com Ser Alaric Veyr",
+    "gift": "Presentear · Uva Brigandini",
+    "before": {
+      "id": "npc_alaric",
+      "value": 48
+    },
+    "spoken": {
+      "id": "npc_alaric",
+      "value": 49
+    },
+    "after": {
+      "id": "npc_alaric",
+      "value": 51
+    },
+    "grapesBefore": 20,
+    "grapesAfter": 19,
+    "feedback": "Ser Alaric Veyr · amizade +2."
+  },
+  {
+    "timestamp": "2026-12-12T13:10:06.028Z",
+    "activeMs": 284162,
+    "action": "Rega de manutenção no canteiro 4 R37",
+    "day": 1972,
+    "before": {
+      "tilled": true,
+      "seed": "item_seed_carrot",
+      "age": 2,
+      "watered": false,
+      "fert": false
+    },
+    "after": {
+      "tilled": true,
+      "seed": "item_seed_carrot",
+      "age": 2,
+      "watered": true,
+      "fert": false
+    },
+    "bagBefore": {},
+    "bagAfter": {}
+  },
+  {
+    "timestamp": "2026-12-12T13:10:32.323Z",
+    "activeMs": 308667,
+    "action": "Rega de manutenção no canteiro 4 R37",
+    "day": 1973,
+    "before": {
+      "tilled": true,
+      "seed": "item_seed_carrot",
+      "age": 3,
+      "watered": false,
+      "fert": false
+    },
+    "after": {
+      "tilled": true,
+      "seed": "item_seed_carrot",
+      "age": 3,
+      "watered": true,
+      "fert": false
+    },
+    "bagBefore": {},
+    "bagAfter": {}
+  },
+  {
+    "timestamp": "2026-12-12T13:11:41.978Z",
+    "activeMs": 366825,
+    "action": "Cenoura colhida no canteiro 4 R37",
+    "day": 1974,
+    "before": {
+      "tilled": true,
+      "seed": "item_seed_carrot",
+      "age": 4,
+      "watered": false,
+      "fert": false
+    },
+    "after": {
+      "tilled": true,
+      "seed": null,
+      "age": 0,
+      "watered": false,
+      "fert": false
+    },
+    "bagBefore": {},
+    "bagAfter": {
+      "item_crop_carrot": 2
+    }
+  }
+]

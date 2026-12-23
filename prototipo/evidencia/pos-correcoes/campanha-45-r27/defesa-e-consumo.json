@@ -1,0 +1,127 @@
+{
+  "method": "Comandos por janela de quinze minutos. Impactos por arma equipada no piso observado. Deflexões sem marca de guarda têm causa indeterminada. A variação de PV no intervalo da poção pode incluir dano simultâneo.",
+  "groups": [
+    {
+      "phase": "espada",
+      "weapon": "weapon_sword_steel",
+      "directionalGuardInputs": 174,
+      "dodgeCommands": 57,
+      "dodgeFeedback": 57,
+      "guardedWithDamage": 36,
+      "guardedWithoutDamage": 18,
+      "otherDeflections": 48,
+      "observedGuardExamples": [
+        {
+          "run": 159,
+          "floor": 90,
+          "creature": "enemy_void_herald",
+          "art": "heraldRift",
+          "kind": "impact",
+          "damage": 10
+        },
+        {
+          "run": 159,
+          "floor": 90,
+          "creature": "enemy_veilkin_voidknight",
+          "art": "voidGreatsword",
+          "kind": "impact",
+          "damage": 8
+        }
+      ],
+      "potionCount": 65,
+      "netHpAcrossPotionInputs": 2909,
+      "fastestSameFloorPotionIntervalMs": 1553,
+      "intervalsUnderFourSeconds": 26
+    },
+    {
+      "phase": "arco",
+      "weapon": "weapon_bow_meteoric",
+      "directionalGuardInputs": 0,
+      "dodgeCommands": 53,
+      "dodgeFeedback": 53,
+      "guardedWithDamage": 0,
+      "guardedWithoutDamage": 0,
+      "otherDeflections": 65,
+      "observedGuardExamples": [],
+      "potionCount": 84,
+      "netHpAcrossPotionInputs": 3704,
+      "fastestSameFloorPotionIntervalMs": 1587,
+      "intervalsUnderFourSeconds": 30
+    },
+    {
+      "phase": "magia",
+      "weapon": "weapon_staff_meteoric",
+      "directionalGuardInputs": 0,
+      "dodgeCommands": 19,
+      "dodgeFeedback": 19,
+      "guardedWithDamage": 0,
+      "guardedWithoutDamage": 0,
+      "otherDeflections": 22,
+      "observedGuardExamples": [],
+      "potionCount": 52,
+      "netHpAcrossPotionInputs": 2550,
+      "fastestSameFloorPotionIntervalMs": 1592,
+      "intervalsUnderFourSeconds": 35
+    }
+  ],
+  "festival": [
+    {
+      "timestamp": "2026-12-08T05:10:15.626Z",
+      "activeMs": 10183,
+      "action": "Visita ao estande do festival",
+      "day": 1421,
+      "festival": "Festival dos Véus",
+      "panel": "festival",
+      "enrolled": true,
+      "gift": false,
+      "feedback": "Inscrição feita. Compre o véu na feira"
+    },
+    {
+      "timestamp": "2026-12-08T05:29:21.397Z",
+      "activeMs": 851218,
+      "action": "Visita ao estande do festival",
+      "day": 1442,
+      "festival": "Festival da Vigília",
+      "panel": "festival",
+      "enrolled": true,
+      "gift": true,
+      "feedback": "Você recebeu o prato e o presente de Festival da Vigília."
+    },
+    {
+      "timestamp": "2026-12-08T05:48:22.286Z",
+      "activeMs": 1819001,
+      "action": "Visita ao estande do festival",
+      "day": 1463,
+      "festival": "Festival do Plantio",
+      "panel": "festival",
+      "enrolled": true,
+      "gift": false,
+      "feedback": "Chegada · Cindar’s Hope"
+    }
+  ],
+  "conversation": [
+    {
+      "timestamp": "2026-12-08T05:31:34.791Z",
+      "activeMs": 938541,
+      "action": "Entrega da colheita ao morador",
+      "day": 1444,
+      "talk": "Conversar com Ser Alaric Veyr",
+      "gift": "Presentear · Uva Brigandini",
+      "before": {
+        "id": "npc_alaric",
+        "value": 18
+      },
+      "spoken": {
+        "id": "npc_alaric",
+        "value": 19
+      },
+      "after": {
+        "id": "npc_alaric",
+        "value": 21
+      },
+      "grapesBefore": 10,
+      "grapesAfter": 9,
+      "feedback": "Ser Alaric Veyr · amizade +2."
+    }
+  ]
+}

@@ -1,0 +1,5 @@
+farm · 90 intervalos RAF · mediana 16.7 ms · p95 16.8 ms
+town · 90 intervalos RAF · mediana 16.7 ms · p95 16.8 ms
+interior · 90 intervalos RAF · mediana 16.7 ms · p95 16.8 ms
+cave · 90 intervalos RAF · mediana 16.7 ms · p95 16.7 ms
+PASS · plantio, missão, venda, combate, reload, cópias, compra, final confirmado, 10 catálogos, anotações, 2 layouts, 4 ambientes × 2 resoluções e 6 sequências animadas.

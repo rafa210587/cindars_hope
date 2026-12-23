@@ -1,0 +1,32 @@
+{
+  "sha256": "bb7b340bad33416b044f1b2722553857b0f206ced8f698438a9c931311b63125",
+  "level": 64,
+  "xp": 15348,
+  "scene": "cave",
+  "floor": 80,
+  "hp": 128,
+  "limits": {
+    "hp": 150,
+    "energy": 116,
+    "mana": 180
+  },
+  "attributes": {
+    "strength": 12,
+    "constitution": 10,
+    "dexterity": 10,
+    "breath": 8,
+    "intelligence": 13,
+    "willpower": 10
+  },
+  "unspentAttributePoints": 0,
+  "skillPoints": 0,
+  "purchasedRanks": 37,
+  "slots": [
+    "skill_magic_lightning_chain",
+    "skill_magic_toxic_cloud",
+    "skill_magic_elemental_ward",
+    "skill_magic_fire_spark"
+  ],
+  "weapon": "weapon_staff_meteoric",
+  "restored": true
+}

@@ -1,0 +1,189 @@
+{
+  "wallet": 100,
+  "afterBow": 65,
+  "remaining": 45,
+  "rows": [
+    {
+      "depth": 1,
+      "saved": true,
+      "copy": true,
+      "ms": 0.2999999523162842,
+      "campaignIntact": true,
+      "copyIntact": true
+    },
+    {
+      "depth": 5,
+      "saved": true,
+      "copy": true,
+      "ms": 0.8999998569488525,
+      "campaignIntact": true,
+      "copyIntact": true
+    },
+    {
+      "depth": 10,
+      "saved": true,
+      "copy": true,
+      "ms": 1.8999998569488525,
+      "campaignIntact": true,
+      "copyIntact": true
+    },
+    {
+      "depth": 15,
+      "saved": true,
+      "copy": true,
+      "ms": 2.5,
+      "campaignIntact": true,
+      "copyIntact": true
+    },
+    {
+      "depth": 20,
+      "saved": true,
+      "copy": true,
+      "ms": 9.699999809265137,
+      "campaignIntact": true,
+      "copyIntact": true
+    },
+    {
+      "depth": 25,
+      "saved": true,
+      "copy": true,
+      "ms": 6.299999952316284,
+      "campaignIntact": true,
+      "copyIntact": true
+    },
+    {
+      "depth": 30,
+      "saved": true,
+      "copy": true,
+      "ms": 7.099999904632568,
+      "campaignIntact": true,
+      "copyIntact": true
+    },
+    {
+      "depth": 35,
+      "saved": true,
+      "copy": true,
+      "ms": 9.400000095367432,
+      "campaignIntact": true,
+      "copyIntact": true
+    },
+    {
+      "depth": 40,
+      "saved": true,
+      "copy": true,
+      "ms": 8.899999856948853,
+      "campaignIntact": true,
+      "copyIntact": true
+    },
+    {
+      "depth": 45,
+      "saved": true,
+      "copy": true,
+      "ms": 9.700000047683716,
+      "campaignIntact": true,
+      "copyIntact": true
+    },
+    {
+      "depth": 50,
+      "saved": true,
+      "copy": true,
+      "ms": 12.200000047683716,
+      "campaignIntact": true,
+      "copyIntact": true
+    },
+    {
+      "depth": 55,
+      "saved": true,
+      "copy": true,
+      "ms": 11.899999856948853,
+      "campaignIntact": true,
+      "copyIntact": true
+    },
+    {
+      "depth": 60,
+      "saved": true,
+      "copy": true,
+      "ms": 12,
+      "campaignIntact": true,
+      "copyIntact": true
+    },
+    {
+      "depth": 65,
+      "saved": true,
+      "copy": true,
+      "ms": 14.399999856948853,
+      "campaignIntact": true,
+      "copyIntact": true
+    },
+    {
+      "depth": 70,
+      "saved": true,
+      "copy": true,
+      "ms": 14.899999856948853,
+      "campaignIntact": true,
+      "copyIntact": true
+    },
+    {
+      "depth": 75,
+      "saved": true,
+      "copy": true,
+      "ms": 15.600000143051147,
+      "campaignIntact": true,
+      "copyIntact": true
+    },
+    {
+      "depth": 80,
+      "saved": true,
+      "copy": true,
+      "ms": 17.799999952316284,
+      "campaignIntact": true,
+      "copyIntact": true
+    },
+    {
+      "depth": 85,
+      "saved": true,
+      "copy": true,
+      "ms": 17.600000143051147,
+      "campaignIntact": true,
+      "copyIntact": true
+    },
+    {
+      "depth": 90,
+      "saved": true,
+      "copy": true,
+      "ms": 19.100000143051147,
+      "campaignIntact": true,
+      "copyIntact": true
+    },
+    {
+      "depth": 95,
+      "saved": true,
+      "copy": true,
+      "ms": 20.199999809265137,
+      "campaignIntact": true,
+      "copyIntact": true
+    },
+    {
+      "depth": 100,
+      "saved": true,
+      "copy": true,
+      "ms": 22.700000047683716,
+      "campaignIntact": true,
+      "copyIntact": true
+    },
+    {
+      "depth": 101,
+      "saved": true,
+      "copy": true,
+      "ms": 19.5,
+      "campaignIntact": true,
+      "copyIntact": true
+    }
+  ],
+  "recovery": {
+    "hp": 100,
+    "dead": false,
+    "scene": "town",
+    "corpse": 5
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "source": "prototipo/evidencia/pos-correcoes/campanha-45-r6/retomada-mochila/sessao.json",
+  "setup": "Cópia R6 pós-forja. Recolocamos a espada orgânica já equipada na mochila da cópia e restauramos a espada de ferro como principal para reproduzir o aviso.",
+  "feedback": "Espada de mithril disponível no arsenal.",
+  "rightAfterReload": "weapon_sword_mithril"
+}

@@ -1,0 +1,460 @@
+{
+  "source": "apos-guardiao-140-75.json",
+  "log": [
+    {
+      "t": 0.34,
+      "action": "Guardião vencido na R24, retomada da cópia",
+      "clock": 70033.73040005105,
+      "scene": "cave",
+      "floor": 75,
+      "run": 140,
+      "level": 64,
+      "xp": 27516,
+      "hp": 125,
+      "mp": 0,
+      "energy": 81.94920000028603,
+      "gold": 33673,
+      "potions": 4,
+      "kills": 7287,
+      "dead": false,
+      "cleanse": "status_burn",
+      "weapon": "weapon_staff_meteoric",
+      "attrs": {
+        "strength": 12,
+        "constitution": 10,
+        "dexterity": 10,
+        "breath": 8,
+        "intelligence": 13,
+        "willpower": 10
+      },
+      "available": 0,
+      "skillPoints": 0,
+      "limits": {
+        "hp": 150,
+        "energy": 116,
+        "mana": 180
+      },
+      "near": [
+        {
+          "id": "140-75-boss-mite--1",
+          "type": "enemy_cave_mite",
+          "hp": 7,
+          "d": 17.656051600227403,
+          "seen": true
+        },
+        {
+          "id": "140-75-e52",
+          "type": "enemy_shadow_sentinel",
+          "hp": 60,
+          "d": 33.91181742273574,
+          "seen": true
+        },
+        {
+          "id": "140-75-e7",
+          "type": "enemy_void_spitter",
+          "hp": 2,
+          "d": 43.544103843009445,
+          "seen": true
+        },
+        {
+          "id": "140-75-e5",
+          "type": "enemy_void_spitter",
+          "hp": 13,
+          "d": 79.42288443850279,
+          "seen": true
+        }
+      ],
+      "last": "Fagulha Ígnea · Meteor Ooze King derrotado · +282 XP · Fragmento da Vida · Saque aguardando retirada no inventário."
+    },
+    {
+      "t": 0.52,
+      "action": "XP conquistado",
+      "clock": 70033.8106000511,
+      "scene": "cave",
+      "floor": 75,
+      "run": 140,
+      "level": 64,
+      "xp": 27546,
+      "hp": 125,
+      "mp": 0,
+      "energy": 77.10960000038139,
+      "gold": 33673,
+      "potions": 4,
+      "kills": 7288,
+      "dead": false,
+      "cleanse": "status_burn",
+      "weapon": "weapon_staff_meteoric",
+      "attrs": {
+        "strength": 12,
+        "constitution": 10,
+        "dexterity": 10,
+        "breath": 8,
+        "intelligence": 13,
+        "willpower": 10
+      },
+      "available": 0,
+      "skillPoints": 0,
+      "limits": {
+        "hp": 150,
+        "energy": 116,
+        "mana": 180
+      },
+      "near": [
+        {
+          "id": "140-75-e52",
+          "type": "enemy_shadow_sentinel",
+          "hp": 60,
+          "d": 28.27663844332567,
+          "seen": true
+        },
+        {
+          "id": "140-75-e7",
+          "type": "enemy_void_spitter",
+          "hp": 2,
+          "d": 35.99285488748274,
+          "seen": true
+        },
+        {
+          "id": "140-75-e5",
+          "type": "enemy_void_spitter",
+          "hp": 13,
+          "d": 75.60289037645522,
+          "seen": true
+        },
+        {
+          "id": "140-75-e49",
+          "type": "enemy_earth_elemental_greater",
+          "hp": 122,
+          "d": 113.0315404235317,
+          "seen": true
+        }
+      ],
+      "last": "Cave Mite derrotado · +30 XP · Saque aguardando retirada no inventário."
+    },
+    {
+      "t": 1.02,
+      "action": "XP conquistado",
+      "clock": 70034.40880005114,
+      "scene": "cave",
+      "floor": 75,
+      "run": 140,
+      "level": 64,
+      "xp": 28091,
+      "hp": 125,
+      "mp": 3,
+      "energy": 73.30600000047676,
+      "gold": 33673,
+      "potions": 4,
+      "kills": 7289,
+      "dead": false,
+      "cleanse": "status_burn",
+      "weapon": "weapon_staff_meteoric",
+      "attrs": {
+        "strength": 12,
+        "constitution": 10,
+        "dexterity": 10,
+        "breath": 8,
+        "intelligence": 13,
+        "willpower": 10
+      },
+      "available": 0,
+      "skillPoints": 0,
+      "limits": {
+        "hp": 150,
+        "energy": 116,
+        "mana": 180
+      },
+      "near": [
+        {
+          "id": "140-75-e52",
+          "type": "enemy_shadow_sentinel",
+          "hp": 60,
+          "d": 27.35018502861802,
+          "seen": true
+        },
+        {
+          "id": "140-75-e49",
+          "type": "enemy_earth_elemental_greater",
+          "hp": 122,
+          "d": 91.84994170867284,
+          "seen": true
+        },
+        {
+          "id": "140-75-e5",
+          "type": "enemy_void_spitter",
+          "hp": 13,
+          "d": 101.07560361126444,
+          "seen": true
+        },
+        {
+          "id": "140-75-e4",
+          "type": "enemy_void_spitter",
+          "hp": 60,
+          "d": 270.4937706460078,
+          "seen": false
+        }
+      ],
+      "last": "Recarga · 0.4 s"
+    },
+    {
+      "t": 1.91,
+      "action": "XP conquistado",
+      "clock": 70035.30010005108,
+      "scene": "cave",
+      "floor": 75,
+      "run": 140,
+      "level": 64,
+      "xp": 28631,
+      "hp": 125,
+      "mp": 5,
+      "energy": 65.08860000038138,
+      "gold": 33673,
+      "potions": 4,
+      "kills": 7290,
+      "dead": false,
+      "cleanse": "status_burn",
+      "weapon": "weapon_staff_meteoric",
+      "attrs": {
+        "strength": 12,
+        "constitution": 10,
+        "dexterity": 10,
+        "breath": 8,
+        "intelligence": 13,
+        "willpower": 10
+      },
+      "available": 0,
+      "skillPoints": 0,
+      "limits": {
+        "hp": 150,
+        "energy": 116,
+        "mana": 180
+      },
+      "near": [
+        {
+          "id": "140-75-e49",
+          "type": "enemy_earth_elemental_greater",
+          "hp": 122,
+          "d": 56.06879590578748,
+          "seen": true
+        },
+        {
+          "id": "140-75-e5",
+          "type": "enemy_void_spitter",
+          "hp": 13,
+          "d": 101.07560361126444,
+          "seen": true
+        },
+        {
+          "id": "140-75-e4",
+          "type": "enemy_void_spitter",
+          "hp": 60,
+          "d": 270.4937706460078,
+          "seen": false
+        },
+        {
+          "id": "140-75-e54",
+          "type": "enemy_shadow_sentinel",
+          "hp": 99,
+          "d": 527.047025104534,
+          "seen": false
+        }
+      ],
+      "last": "Recarga · 0.4 s"
+    },
+    {
+      "t": 3.78,
+      "action": "XP conquistado",
+      "clock": 70037.10710005109,
+      "scene": "cave",
+      "floor": 75,
+      "run": 140,
+      "level": 64,
+      "xp": 29176,
+      "hp": 113,
+      "mp": 9,
+      "energy": 48.70260000038138,
+      "gold": 33673,
+      "potions": 4,
+      "kills": 7291,
+      "dead": false,
+      "cleanse": "status_burn",
+      "weapon": "weapon_staff_meteoric",
+      "attrs": {
+        "strength": 12,
+        "constitution": 10,
+        "dexterity": 10,
+        "breath": 8,
+        "intelligence": 13,
+        "willpower": 10
+      },
+      "available": 0,
+      "skillPoints": 0,
+      "limits": {
+        "hp": 150,
+        "energy": 116,
+        "mana": 180
+      },
+      "near": [
+        {
+          "id": "140-75-e49",
+          "type": "enemy_earth_elemental_greater",
+          "hp": 50,
+          "d": 18.955902287489888,
+          "seen": true
+        },
+        {
+          "id": "140-75-e4",
+          "type": "enemy_void_spitter",
+          "hp": 60,
+          "d": 226.71779362225655,
+          "seen": false
+        },
+        {
+          "id": "140-75-e54",
+          "type": "enemy_shadow_sentinel",
+          "hp": 99,
+          "d": 476.1617390884707,
+          "seen": false
+        },
+        {
+          "id": "140-75-e53",
+          "type": "enemy_nyx_shade_elemental",
+          "hp": 96,
+          "d": 717.200267330844,
+          "seen": false
+        }
+      ],
+      "last": "Recarga · 0.4 s"
+    },
+    {
+      "t": 4.66,
+      "action": "XP conquistado",
+      "clock": 70038.00760005109,
+      "scene": "cave",
+      "floor": 75,
+      "run": 140,
+      "level": 64,
+      "xp": 29627,
+      "hp": 113,
+      "mp": 12,
+      "energy": 40.50360000038138,
+      "gold": 33673,
+      "potions": 4,
+      "kills": 7292,
+      "dead": false,
+      "cleanse": "status_burn",
+      "weapon": "weapon_staff_meteoric",
+      "attrs": {
+        "strength": 12,
+        "constitution": 10,
+        "dexterity": 10,
+        "breath": 8,
+        "intelligence": 13,
+        "willpower": 10
+      },
+      "available": 0,
+      "skillPoints": 0,
+      "limits": {
+        "hp": 150,
+        "energy": 116,
+        "mana": 180
+      },
+      "near": [
+        {
+          "id": "140-75-e4",
+          "type": "enemy_void_spitter",
+          "hp": 60,
+          "d": 226.8568821068063,
+          "seen": false
+        },
+        {
+          "id": "140-75-e54",
+          "type": "enemy_shadow_sentinel",
+          "hp": 99,
+          "d": 476.1617390884707,
+          "seen": false
+        },
+        {
+          "id": "140-75-e53",
+          "type": "enemy_nyx_shade_elemental",
+          "hp": 96,
+          "d": 717.200267330844,
+          "seen": false
+        },
+        {
+          "id": "140-75-e50",
+          "type": "enemy_abyssal_lurker",
+          "hp": 110,
+          "d": 736.6227372055496,
+          "seen": false
+        }
+      ],
+      "last": "Recarga · 0.4 s"
+    },
+    {
+      "t": 27.03,
+      "action": "XP conquistado",
+      "clock": 70060.35610005113,
+      "scene": "cave",
+      "floor": 75,
+      "run": 140,
+      "level": 64,
+      "xp": 30167,
+      "hp": 113,
+      "mp": 19,
+      "energy": 75.20060000038144,
+      "gold": 33673,
+      "potions": 4,
+      "kills": 7293,
+      "dead": false,
+      "cleanse": "status_burn",
+      "weapon": "weapon_staff_meteoric",
+      "attrs": {
+        "strength": 12,
+        "constitution": 10,
+        "dexterity": 10,
+        "breath": 8,
+        "intelligence": 13,
+        "willpower": 10
+      },
+      "available": 0,
+      "skillPoints": 0,
+      "limits": {
+        "hp": 150,
+        "energy": 116,
+        "mana": 180
+      },
+      "near": [
+        {
+          "id": "140-75-e53",
+          "type": "enemy_nyx_shade_elemental",
+          "hp": 96,
+          "d": 387.5010182656432,
+          "seen": true
+        },
+        {
+          "id": "140-75-e1",
+          "type": "enemy_ninrorin_phasewalker",
+          "hp": 99,
+          "d": 416.6990727781986,
+          "seen": false
+        },
+        {
+          "id": "140-75-e2",
+          "type": "enemy_ninrorin_phasewalker",
+          "hp": 99,
+          "d": 433.60243724939414,
+          "seen": false
+        },
+        {
+          "id": "140-75-e0",
+          "type": "enemy_ninrorin_phasewalker",
+          "hp": 99,
+          "d": 464.38544321436933,
+          "seen": false
+        }
+      ],
+      "last": "Shadow Sentinel derrotado · +540 XP · Saque aguardando retirada no inventário."
+    }
+  ]
+}

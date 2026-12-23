@@ -1,0 +1,465 @@
+{
+  "start": {
+    "world": 1492271417,
+    "run": 59,
+    "floor": 1,
+    "scene": "farm",
+    "day": 771,
+    "level": 63,
+    "xp": 70,
+    "points": 28,
+    "kills": 5900,
+    "gold": 39474,
+    "mana": 100,
+    "hp": 100,
+    "energy": 100,
+    "checkpoints": [
+      1,
+      5,
+      10,
+      15,
+      20,
+      25,
+      30,
+      35,
+      40,
+      45,
+      50,
+      55,
+      60,
+      65,
+      70,
+      75,
+      80,
+      85,
+      90,
+      95,
+      100,
+      101
+    ],
+    "ranks": {
+      "ranged_steady_hand": 1,
+      "ranged_marked_prey": 3,
+      "ranged_long_sight": 1,
+      "ranged_charged_shot": 3
+    },
+    "equipment": {
+      "right": "weapon_bow_meteoric",
+      "left": null,
+      "worn": {
+        "armor": "item_armor_robe_meteoric",
+        "ring": "item_acc_ring_alihana",
+        "amulet": "item_acc_amulet_senya"
+      },
+      "durability": {
+        "weapon_sword_steel": 63,
+        "weapon_sword_iron": 0,
+        "weapon_dagger_copper": 100,
+        "weapon_sword_mithril": 0,
+        "weapon_bow_basic": 11,
+        "weapon_axe_blackstone": 4,
+        "weapon_bow_meteoric": 3,
+        "weapon_staff_meteoric": 30
+      }
+    },
+    "bag": {
+      "item_material_leather": 695,
+      "item_blackstone_corrupted_shard": 171,
+      "item_material_fiber": 391,
+      "item_material_sinew": 165,
+      "item_material_frost_core": 163,
+      "item_material_rot_gland": 400,
+      "item_material_night_essence": 448,
+      "item_material_iron_ore": 169,
+      "item_crop_wheat": 45,
+      "item_material_ember_fang": 242,
+      "item_essence_fire": 88,
+      "item_material_gears": 278,
+      "item_material_spark_dust": 175,
+      "item_material_wyrmling_scale": 728,
+      "item_material_bromecian_alloy": 98,
+      "item_shop_armor_leather": 1,
+      "item_armor_medium_bromecian": 2,
+      "item_essence_void": 66,
+      "item_material_stabilized_blackstone": 45,
+      "item_relic_kanthor": 2,
+      "item_fruto_mana": 1,
+      "item_acc_amulet_kanthor": 2,
+      "item_seed_wheat": 1,
+      "item_material_wood": 310,
+      "item_veil_that_does_not_exist": 1,
+      "item_material_spores": 39,
+      "item_material_mycel_thread": 1,
+      "item_ammo_arrow_wood": 13,
+      "item_crop_brigandini_grape": 2,
+      "item_dish_vigil_soup": 1,
+      "item_gift_candle": 1
+    },
+    "egg": false,
+    "eggDay": null,
+    "hatched": true
+  },
+  "end": {
+    "world": 1492271417,
+    "run": 73,
+    "floor": 54,
+    "scene": "farm",
+    "day": 840,
+    "level": 63,
+    "xp": 8084,
+    "points": 23,
+    "kills": 6068,
+    "gold": 57072,
+    "mana": 100,
+    "hp": 97,
+    "energy": 3.027100000000008,
+    "checkpoints": [
+      1,
+      5,
+      10,
+      15,
+      20,
+      25,
+      30,
+      35,
+      40,
+      45,
+      50,
+      55,
+      60,
+      65,
+      70,
+      75,
+      80,
+      85,
+      90,
+      95,
+      100,
+      101
+    ],
+    "ranks": {
+      "ranged_steady_hand": 1,
+      "ranged_marked_prey": 3,
+      "ranged_long_sight": 1,
+      "ranged_charged_shot": 3,
+      "ranged_quick_nock": 3,
+      "ranged_line_piercer": 1,
+      "ranged_bleeding_arrow": 1
+    },
+    "equipment": {
+      "right": "weapon_sword_steel",
+      "left": null,
+      "worn": {
+        "armor": "item_armor_medium_bromecian",
+        "ring": "item_acc_ring_alihana",
+        "amulet": "item_acc_amulet_kanthor"
+      },
+      "durability": {
+        "weapon_sword_steel": 60,
+        "weapon_sword_iron": 0,
+        "weapon_dagger_copper": 93,
+        "weapon_sword_mithril": 0,
+        "weapon_bow_basic": 11,
+        "weapon_axe_blackstone": 4,
+        "weapon_bow_meteoric": 80,
+        "weapon_staff_meteoric": 30
+      }
+    },
+    "bag": {
+      "item_material_leather": 708,
+      "item_blackstone_corrupted_shard": 173,
+      "item_material_fiber": 396,
+      "item_material_rot_gland": 403,
+      "item_material_night_essence": 457,
+      "item_crop_wheat": 38,
+      "item_material_ember_fang": 278,
+      "item_essence_fire": 88,
+      "item_material_gears": 291,
+      "item_material_wyrmling_scale": 744,
+      "item_material_bromecian_alloy": 113,
+      "item_shop_armor_leather": 1,
+      "item_armor_medium_bromecian": 1,
+      "item_essence_void": 68,
+      "item_material_stabilized_blackstone": 50,
+      "item_relic_kanthor": 2,
+      "item_fruto_mana": 1,
+      "item_acc_amulet_kanthor": 1,
+      "item_seed_wheat": 1,
+      "item_material_wood": 302,
+      "item_veil_that_does_not_exist": 1,
+      "item_ammo_arrow_wood": 119,
+      "item_crop_brigandini_grape": 2,
+      "item_gift_candle": 1,
+      "item_armor_robe_meteoric": 1,
+      "item_acc_amulet_senya": 1,
+      "item_animal_wool": 23,
+      "item_material_stone": 129,
+      "item_material_star_iron": 1,
+      "item_animal_feed": 23,
+      "item_consumable_potion_hp_small": 20,
+      "item_animal_wool_premium": 5
+    },
+    "egg": false,
+    "eggDay": null,
+    "hatched": true
+  },
+  "activeMs": 2700022.663200011,
+  "wallMinutes": 75.98391666666667,
+  "floors": {
+    "1": {
+      "activeMs": 1056754,
+      "level": 63,
+      "run": 66
+    },
+    "5": {
+      "activeMs": 442595,
+      "level": 63,
+      "run": 65
+    },
+    "40": {
+      "activeMs": 554800,
+      "level": 63,
+      "run": 65
+    },
+    "50": {
+      "activeMs": 2010680,
+      "level": 63,
+      "run": 67
+    },
+    "51": {
+      "activeMs": 2071215,
+      "level": 63,
+      "run": 68
+    },
+    "52": {
+      "activeMs": 2420289,
+      "level": 63,
+      "run": 73
+    },
+    "53": {
+      "activeMs": 2505264,
+      "level": 63,
+      "run": 73
+    },
+    "54": {
+      "activeMs": 2587831,
+      "level": 63,
+      "run": 73
+    },
+    "95": {
+      "activeMs": 126998,
+      "level": 63,
+      "run": 59
+    },
+    "96": {
+      "activeMs": 153100,
+      "level": 63,
+      "run": 59
+    },
+    "97": {
+      "activeMs": 179958,
+      "level": 63,
+      "run": 59
+    },
+    "98": {
+      "activeMs": 210567,
+      "level": 63,
+      "run": 59
+    }
+  },
+  "spells": {},
+  "training": [],
+  "nests": [],
+  "defeatsCount": 14,
+  "defeatsByRun": [
+    {
+      "run": 59,
+      "floor": 98,
+      "activeMs": 217619,
+      "kills": 5906,
+      "goldOnBody": 45525,
+      "history": [
+        "Espinho de Gelo · Corrupted Lich Shard · −22 PV",
+        "Corrupted Lich Shard · −66 PV",
+        "Alvo · Corrupted Lich Shard"
+      ]
+    },
+    {
+      "run": 60,
+      "floor": 95,
+      "activeMs": 236862,
+      "kills": 5908,
+      "goldOnBody": 45475,
+      "history": [
+        "Corrupted Lich Shard · −66 PV",
+        "Recarga · 0.1 s",
+        "Reality Render · −78 PV"
+      ]
+    },
+    {
+      "run": 61,
+      "floor": 95,
+      "activeMs": 255375,
+      "kills": 5912,
+      "goldOnBody": 45425,
+      "history": [
+        "Recarga · 0.0 s",
+        "Ninrorin Void Sentinel derrotado · +347 XP · Saque aguardando retirada no inventário.",
+        "Ninrorin Void Sentinel · −66 PV"
+      ]
+    },
+    {
+      "run": 62,
+      "floor": 95,
+      "activeMs": 274409,
+      "kills": 5916,
+      "goldOnBody": 45375,
+      "history": [
+        "Corrupted Draconic Spawn derrotado · +347 XP · Saque aguardando retirada no inventário.",
+        "Recarga · 0.2 s",
+        "Corrupted Draconic Spawn · −66 PV"
+      ]
+    },
+    {
+      "run": 63,
+      "floor": 96,
+      "activeMs": 304495,
+      "kills": 5920,
+      "goldOnBody": 45325,
+      "history": [
+        "Blackstone Wyvern · −45 PV",
+        "Recarga · 0.0 s",
+        "Ninrorin Void Knight · −45 PV"
+      ]
+    },
+    {
+      "run": 64,
+      "floor": 95,
+      "activeMs": 335238,
+      "kills": 5922,
+      "goldOnBody": 45275,
+      "history": [
+        "Recarga · 0.0 s",
+        "Ninrorin Void Knight · −54 PV",
+        "Ninrorin Void Knight · −45 PV"
+      ]
+    },
+    {
+      "run": 65,
+      "floor": 98,
+      "activeMs": 954658,
+      "kills": 5949,
+      "goldOnBody": 57618,
+      "history": [
+        "Cone de Chamas · conjurando",
+        "Recarga · 0.3 s",
+        "Recarga · 1.0 s"
+      ]
+    },
+    {
+      "run": 66,
+      "floor": 97,
+      "activeMs": 1159261,
+      "kills": 5955,
+      "goldOnBody": 57035,
+      "history": [
+        "Guarda erguida.",
+        "Guarda erguida.",
+        "Guarda erguida."
+      ]
+    },
+    {
+      "run": 67,
+      "floor": 50,
+      "activeMs": 2040261,
+      "kills": 5962,
+      "goldOnBody": 56665,
+      "history": [
+        "Equipamento",
+        "Vigor insuficiente",
+        "Orc Kaand Ashcaller · −64 PV"
+      ]
+    },
+    {
+      "run": 68,
+      "floor": 51,
+      "activeMs": 2099506,
+      "kills": 5974,
+      "goldOnBody": 56635,
+      "history": [
+        "Vigor insuficiente",
+        "Vigor insuficiente",
+        "Cinder Spitter · −64 PV"
+      ]
+    },
+    {
+      "run": 69,
+      "floor": 50,
+      "activeMs": 2133862,
+      "kills": 5981,
+      "goldOnBody": 56605,
+      "history": [
+        "Corrupted Vine Horror derrotado · +75 XP",
+        "Recarga · 0.0 s",
+        "Corrupted Vine Horror · −63 PV"
+      ]
+    },
+    {
+      "run": 70,
+      "floor": 51,
+      "activeMs": 2186063,
+      "kills": 5993,
+      "goldOnBody": 56575,
+      "history": [
+        "Veilkin Pyromancer · −43 PV",
+        "Veilkin Pyromancer · −43 PV",
+        "Nova de Gelo · conjurando"
+      ]
+    },
+    {
+      "run": 71,
+      "floor": 50,
+      "activeMs": 2223940,
+      "kills": 5999,
+      "goldOnBody": 56470,
+      "history": [
+        "Equipamento",
+        "Nova de Gelo · conjurando",
+        "Recarga · 0.0 s"
+      ]
+    },
+    {
+      "run": 72,
+      "floor": 50,
+      "activeMs": 2262977,
+      "kills": 6009,
+      "goldOnBody": 56440,
+      "history": [
+        "Nova de Gelo · conjurando",
+        "Vigor insuficiente",
+        "Vigor insuficiente"
+      ]
+    }
+  ],
+  "potions": {
+    "attempts": 80,
+    "correctCountAndHp": 80,
+    "hpRestored": 2321
+  },
+  "timeCorrections": [
+    {
+      "action": "Espera improdutiva após a primeira abertura da banca: a mala cheia impedia comprar. Os dias do calendário permanecem no save.",
+      "ms": 43133
+    },
+    {
+      "action": "Busca sem segunda assinatura: o roteiro mudava o morador enquanto atravessava a porta. O trajeto e a hora continuam no save.",
+      "ms": 69843
+    },
+    {
+      "action": "No caminho até Renko o roteiro voltava à agenda em dez segundos, antes da chegada. As quatro inversões de rumo foram descartadas do tempo ativo.",
+      "ms": 60749
+    }
+  ],
+  "restored": true,
+  "sha256": "5aa6f2ce04fe28dedc52f586e905c9e88dc4e6b5d4c52f9db3a4898b93a380bc"
+}

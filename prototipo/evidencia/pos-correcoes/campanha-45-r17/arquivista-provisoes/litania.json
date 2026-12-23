@@ -1,0 +1,699 @@
+{
+  "choiceOptions": [
+    "Proteger a Fonte",
+    "Selar a Fonte",
+    "Usar a Fonte"
+  ],
+  "trace": [
+    {
+      "kind": "state",
+      "clock": 34189.799800004825,
+      "hp": 815,
+      "phase": 1,
+      "hidden": [
+        "minimap"
+      ],
+      "playerHP": 98
+    },
+    {
+      "kind": "state",
+      "clock": 34191.44970000492,
+      "hp": 815,
+      "phase": 1,
+      "hidden": [
+        "minimap"
+      ],
+      "windup": "litany",
+      "release": 34192.89970000492,
+      "pose": 1.45,
+      "playerHP": 98
+    },
+    {
+      "kind": "windup",
+      "clock": 34191.44970000492,
+      "art": "litany",
+      "from": "18-101-guardian1",
+      "to": "player"
+    },
+    {
+      "kind": "state",
+      "clock": 34192.95130000485,
+      "hp": 815,
+      "phase": 1,
+      "hidden": [
+        "minimap"
+      ],
+      "recovery": 34195.45130000485,
+      "playerHP": 97
+    },
+    {
+      "kind": "release",
+      "clock": 34192.95130000485,
+      "art": "litany",
+      "from": "18-101-guardian1",
+      "to": "litany"
+    },
+    {
+      "kind": "impact",
+      "clock": 34192.95130000485,
+      "art": "litany",
+      "from": "18-101-guardian1",
+      "to": "player",
+      "amount": 1,
+      "down": false
+    },
+    {
+      "kind": "hit",
+      "clock": 34192.95130000485,
+      "art": "litany",
+      "from": "18-101-guardian1",
+      "to": "player"
+    },
+    {
+      "kind": "state",
+      "clock": 34196.85130000485,
+      "hp": 815,
+      "phase": 1,
+      "hidden": [
+        "minimap"
+      ],
+      "windup": "litany",
+      "release": 34198.301300004845,
+      "pose": 1.45,
+      "recovery": 34195.45130000485,
+      "playerHP": 97
+    },
+    {
+      "kind": "windup",
+      "clock": 34196.85130000485,
+      "art": "litany",
+      "from": "18-101-guardian1",
+      "to": "player"
+    },
+    {
+      "kind": "state",
+      "clock": 34198.34980000486,
+      "hp": 815,
+      "phase": 1,
+      "hidden": [
+        "minimap"
+      ],
+      "recovery": 34200.84980000486,
+      "playerHP": 97
+    },
+    {
+      "kind": "release",
+      "clock": 34198.34980000486,
+      "art": "litany",
+      "from": "18-101-guardian1",
+      "to": "litany"
+    },
+    {
+      "kind": "state",
+      "clock": 34258.0084000049,
+      "hp": 815,
+      "phase": 1,
+      "hidden": [
+        "minimap"
+      ],
+      "windup": "litany",
+      "release": 34259.4584000049,
+      "pose": 1.45,
+      "recovery": 34200.84980000486,
+      "playerHP": 91
+    },
+    {
+      "kind": "windup",
+      "clock": 34258.0084000049,
+      "art": "litany",
+      "from": "18-101-guardian1",
+      "to": "player"
+    },
+    {
+      "kind": "state",
+      "clock": 34259.05910000495,
+      "hp": 756,
+      "phase": 1,
+      "hidden": [
+        "minimap"
+      ],
+      "windup": "litany",
+      "release": 34259.4584000049,
+      "pose": 1.45,
+      "recovery": 34200.84980000486,
+      "playerHP": 91
+    },
+    {
+      "kind": "light",
+      "clock": 34259.05910000495,
+      "art": "weapon_bow_basic",
+      "from": "player",
+      "to": "18-101-guardian1"
+    },
+    {
+      "kind": "impact",
+      "clock": 34259.05910000495,
+      "art": "weapon_bow_basic",
+      "from": "player",
+      "to": "18-101-guardian1",
+      "amount": 59,
+      "down": false
+    },
+    {
+      "kind": "state",
+      "clock": 34259.5124000049,
+      "hp": 756,
+      "phase": 1,
+      "hidden": [
+        "minimap"
+      ],
+      "recovery": 34262.0124000049,
+      "playerHP": 57
+    },
+    {
+      "kind": "release",
+      "clock": 34259.5124000049,
+      "art": "litany",
+      "from": "18-101-guardian1",
+      "to": "litany"
+    },
+    {
+      "kind": "impact",
+      "clock": 34259.5124000049,
+      "art": "litany",
+      "from": "18-101-guardian1",
+      "to": "player",
+      "amount": 34,
+      "down": false
+    },
+    {
+      "kind": "hit",
+      "clock": 34259.5124000049,
+      "art": "litany",
+      "from": "18-101-guardian1",
+      "to": "player"
+    },
+    {
+      "kind": "state",
+      "clock": 34259.8229000049,
+      "hp": 657,
+      "phase": 1,
+      "hidden": [
+        "minimap"
+      ],
+      "recovery": 34262.0124000049,
+      "playerHP": 92
+    },
+    {
+      "kind": "magic",
+      "clock": 34259.8229000049,
+      "art": "skill_magic_fire_spark",
+      "from": "player",
+      "to": "18-101-guardian1"
+    },
+    {
+      "kind": "impact",
+      "clock": 34259.8229000049,
+      "art": "skill_magic_fire_spark",
+      "from": "player",
+      "to": "18-101-guardian1",
+      "amount": 27,
+      "down": false
+    },
+    {
+      "kind": "light",
+      "clock": 34259.8229000049,
+      "art": "weapon_bow_basic",
+      "from": "player",
+      "to": "18-101-guardian1"
+    },
+    {
+      "kind": "impact",
+      "clock": 34259.8229000049,
+      "art": "weapon_bow_basic",
+      "from": "player",
+      "to": "18-101-guardian1",
+      "amount": 72,
+      "down": false
+    },
+    {
+      "kind": "magic",
+      "clock": 34259.8229000049,
+      "art": "spell_ice_nova",
+      "from": "player",
+      "to": "18-101-guardian1"
+    },
+    {
+      "kind": "state",
+      "clock": 34260.121800005,
+      "hp": 637,
+      "phase": 1,
+      "hidden": [
+        "minimap"
+      ],
+      "recovery": 34262.0124000049,
+      "playerHP": 92
+    },
+    {
+      "kind": "impact",
+      "clock": 34260.121800005,
+      "art": "spell_ice_nova",
+      "from": "player",
+      "to": "18-101-guardian1",
+      "amount": 20,
+      "down": false
+    },
+    {
+      "kind": "state",
+      "clock": 34260.43060000495,
+      "hp": 565,
+      "phase": 2,
+      "hidden": [
+        "minimap",
+        "bossHp"
+      ],
+      "recovery": 34262.0124000049,
+      "playerHP": 92
+    },
+    {
+      "kind": "light",
+      "clock": 34260.43060000495,
+      "art": "weapon_bow_basic",
+      "from": "player",
+      "to": "18-101-guardian1"
+    },
+    {
+      "kind": "impact",
+      "clock": 34260.43060000495,
+      "art": "weapon_bow_basic",
+      "from": "player",
+      "to": "18-101-guardian1",
+      "amount": 72,
+      "down": false
+    },
+    {
+      "kind": "state",
+      "clock": 34260.855300005,
+      "hp": 493,
+      "phase": 2,
+      "hidden": [
+        "minimap",
+        "bossHp"
+      ],
+      "recovery": 34262.0124000049,
+      "playerHP": 84
+    },
+    {
+      "kind": "light",
+      "clock": 34260.855300005,
+      "art": "weapon_bow_basic",
+      "from": "player",
+      "to": "18-101-guardian1"
+    },
+    {
+      "kind": "impact",
+      "clock": 34260.855300005,
+      "art": "weapon_bow_basic",
+      "from": "player",
+      "to": "18-101-guardian1",
+      "amount": 72,
+      "down": false
+    },
+    {
+      "kind": "state",
+      "clock": 34261.45610000495,
+      "hp": 421,
+      "phase": 2,
+      "hidden": [
+        "minimap",
+        "bossHp"
+      ],
+      "recovery": 34262.0124000049,
+      "playerHP": 84
+    },
+    {
+      "kind": "light",
+      "clock": 34261.45610000495,
+      "art": "weapon_bow_basic",
+      "from": "player",
+      "to": "18-101-guardian1"
+    },
+    {
+      "kind": "impact",
+      "clock": 34261.45610000495,
+      "art": "weapon_bow_basic",
+      "from": "player",
+      "to": "18-101-guardian1",
+      "amount": 72,
+      "down": false
+    },
+    {
+      "kind": "state",
+      "clock": 34261.9494000049,
+      "hp": 349,
+      "phase": 3,
+      "hidden": [
+        "minimap",
+        "bossHp",
+        "damage"
+      ],
+      "recovery": 34262.0124000049,
+      "playerHP": 84
+    },
+    {
+      "kind": "light",
+      "clock": 34261.9494000049,
+      "art": "weapon_bow_basic",
+      "from": "player",
+      "to": "18-101-guardian1"
+    },
+    {
+      "kind": "impact",
+      "clock": 34261.9494000049,
+      "art": "weapon_bow_basic",
+      "from": "player",
+      "to": "18-101-guardian1",
+      "amount": 72,
+      "down": false
+    },
+    {
+      "kind": "state",
+      "clock": 34262.3604000049,
+      "hp": 318,
+      "phase": 3,
+      "hidden": [
+        "minimap",
+        "bossHp",
+        "damage"
+      ],
+      "recovery": 34262.0124000049,
+      "playerHP": 84
+    },
+    {
+      "kind": "light",
+      "clock": 34262.3604000049,
+      "art": "weapon_bow_basic",
+      "from": "player",
+      "to": "18-101-guardian1"
+    },
+    {
+      "kind": "impact",
+      "clock": 34262.3604000049,
+      "art": "weapon_bow_basic",
+      "from": "player",
+      "to": "18-101-guardian1",
+      "amount": 31,
+      "down": false
+    },
+    {
+      "kind": "state",
+      "clock": 34262.8059000049,
+      "hp": 287,
+      "phase": 3,
+      "hidden": [
+        "minimap",
+        "bossHp",
+        "damage"
+      ],
+      "recovery": 34262.0124000049,
+      "playerHP": 84
+    },
+    {
+      "kind": "light",
+      "clock": 34262.8059000049,
+      "art": "weapon_bow_basic",
+      "from": "player",
+      "to": "18-101-guardian1"
+    },
+    {
+      "kind": "impact",
+      "clock": 34262.8059000049,
+      "art": "weapon_bow_basic",
+      "from": "player",
+      "to": "18-101-guardian1",
+      "amount": 31,
+      "down": false
+    },
+    {
+      "kind": "magic",
+      "clock": 34262.95560000495,
+      "art": "spell_ice_nova",
+      "from": "player",
+      "to": "18-101-guardian1"
+    },
+    {
+      "kind": "state",
+      "clock": 34263.131500004805,
+      "hp": 276,
+      "phase": 3,
+      "hidden": [
+        "minimap",
+        "bossHp",
+        "damage"
+      ],
+      "recovery": 34262.0124000049,
+      "playerHP": 84
+    },
+    {
+      "kind": "magic",
+      "clock": 34263.131500004805,
+      "art": "skill_magic_fire_spark",
+      "from": "player",
+      "to": "18-101-guardian1"
+    },
+    {
+      "kind": "impact",
+      "clock": 34263.131500004805,
+      "art": "skill_magic_fire_spark",
+      "from": "player",
+      "to": "18-101-guardian1",
+      "amount": 11,
+      "down": false
+    },
+    {
+      "kind": "state",
+      "clock": 34263.260000004804,
+      "hp": 268,
+      "phase": 3,
+      "hidden": [
+        "minimap",
+        "bossHp",
+        "damage"
+      ],
+      "recovery": 34262.0124000049,
+      "playerHP": 84
+    },
+    {
+      "kind": "impact",
+      "clock": 34263.260000004804,
+      "art": "spell_ice_nova",
+      "from": "player",
+      "to": "18-101-guardian1",
+      "amount": 8,
+      "down": false
+    },
+    {
+      "kind": "state",
+      "clock": 34263.40650000481,
+      "hp": 237,
+      "phase": 3,
+      "hidden": [
+        "minimap",
+        "bossHp",
+        "damage"
+      ],
+      "windup": "litany",
+      "release": 34264.856500004804,
+      "pose": 1.45,
+      "recovery": 34262.0124000049,
+      "playerHP": 84
+    },
+    {
+      "kind": "light",
+      "clock": 34263.40650000481,
+      "art": "weapon_bow_basic",
+      "from": "player",
+      "to": "18-101-guardian1"
+    },
+    {
+      "kind": "impact",
+      "clock": 34263.40650000481,
+      "art": "weapon_bow_basic",
+      "from": "player",
+      "to": "18-101-guardian1",
+      "amount": 31,
+      "down": false
+    },
+    {
+      "kind": "windup",
+      "clock": 34263.40650000481,
+      "art": "litany",
+      "from": "18-101-guardian1",
+      "to": "player"
+    },
+    {
+      "kind": "state",
+      "clock": 34264.90460000495,
+      "hp": 237,
+      "phase": 3,
+      "hidden": [
+        "minimap",
+        "bossHp",
+        "damage"
+      ],
+      "recovery": 34267.40460000495,
+      "playerHP": 41
+    },
+    {
+      "kind": "release",
+      "clock": 34264.90460000495,
+      "art": "litany",
+      "from": "18-101-guardian1",
+      "to": "litany"
+    },
+    {
+      "kind": "impact",
+      "clock": 34264.90460000495,
+      "art": "litany",
+      "from": "18-101-guardian1",
+      "to": "player",
+      "amount": 43,
+      "down": false
+    },
+    {
+      "kind": "hit",
+      "clock": 34264.90460000495,
+      "art": "litany",
+      "from": "18-101-guardian1",
+      "to": "player"
+    },
+    {
+      "kind": "state",
+      "clock": 34265.20570000486,
+      "hp": 165,
+      "phase": 4,
+      "hidden": [
+        "minimap",
+        "bossHp",
+        "damage"
+      ],
+      "recovery": 34267.40460000495,
+      "playerHP": 76
+    },
+    {
+      "kind": "light",
+      "clock": 34265.20570000486,
+      "art": "weapon_bow_basic",
+      "from": "player",
+      "to": "18-101-guardian1"
+    },
+    {
+      "kind": "impact",
+      "clock": 34265.20570000486,
+      "art": "weapon_bow_basic",
+      "from": "player",
+      "to": "18-101-guardian1",
+      "amount": 72,
+      "down": false
+    },
+    {
+      "kind": "magic",
+      "clock": 34266.10520000486,
+      "art": "spell_ice_nova",
+      "from": "player",
+      "to": "18-101-guardian1"
+    },
+    {
+      "kind": "state",
+      "clock": 34266.406500004814,
+      "hp": 73,
+      "phase": 4,
+      "hidden": [
+        "minimap",
+        "bossHp",
+        "damage"
+      ],
+      "recovery": 34267.40460000495,
+      "playerHP": 76
+    },
+    {
+      "kind": "light",
+      "clock": 34266.406500004814,
+      "art": "weapon_bow_basic",
+      "from": "player",
+      "to": "18-101-guardian1"
+    },
+    {
+      "kind": "impact",
+      "clock": 34266.406500004814,
+      "art": "weapon_bow_basic",
+      "from": "player",
+      "to": "18-101-guardian1",
+      "amount": 72,
+      "down": false
+    },
+    {
+      "kind": "impact",
+      "clock": 34266.406500004814,
+      "art": "spell_ice_nova",
+      "from": "player",
+      "to": "18-101-guardian1",
+      "amount": 20,
+      "down": false
+    },
+    {
+      "kind": "state",
+      "clock": 34266.872900004906,
+      "hp": 1,
+      "phase": 4,
+      "hidden": [
+        "minimap",
+        "bossHp",
+        "damage"
+      ],
+      "recovery": 34267.40460000495,
+      "playerHP": 76
+    },
+    {
+      "kind": "light",
+      "clock": 34266.872900004906,
+      "art": "weapon_bow_basic",
+      "from": "player",
+      "to": "18-101-guardian1"
+    },
+    {
+      "kind": "impact",
+      "clock": 34266.872900004906,
+      "art": "weapon_bow_basic",
+      "from": "player",
+      "to": "18-101-guardian1",
+      "amount": 72,
+      "down": false
+    },
+    {
+      "kind": "state",
+      "clock": 34267.328600004956,
+      "hp": 0,
+      "phase": 4,
+      "hidden": [],
+      "recovery": 34267.40460000495,
+      "playerHP": 76
+    },
+    {
+      "kind": "light",
+      "clock": 34267.328600004956,
+      "art": "weapon_bow_basic",
+      "from": "player",
+      "to": "18-101-guardian1"
+    },
+    {
+      "kind": "impact",
+      "clock": 34267.328600004956,
+      "art": "weapon_bow_basic",
+      "from": "player",
+      "to": "18-101-guardian1",
+      "amount": 1,
+      "down": true
+    }
+  ]
+}

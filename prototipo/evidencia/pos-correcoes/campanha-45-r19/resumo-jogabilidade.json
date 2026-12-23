@@ -1,0 +1,486 @@
+{
+  "start": {
+    "world": 1492271417,
+    "run": 77,
+    "floor": 80,
+    "scene": "cave",
+    "day": 906,
+    "level": 64,
+    "xp": 12078,
+    "points": 7,
+    "kills": 6378,
+    "gold": 45340,
+    "mana": 17,
+    "hp": 79,
+    "energy": 23.054729999184627,
+    "checkpoints": [
+      1,
+      5,
+      10,
+      15,
+      20,
+      25,
+      30,
+      35,
+      40,
+      45,
+      50,
+      55,
+      60,
+      65,
+      70,
+      75,
+      80,
+      85,
+      90,
+      95,
+      100,
+      101
+    ],
+    "ranks": {
+      "ranged_steady_hand": 4,
+      "ranged_marked_prey": 3,
+      "ranged_long_sight": 1,
+      "ranged_charged_shot": 3,
+      "ranged_quick_nock": 3,
+      "ranged_line_piercer": 1,
+      "ranged_bleeding_arrow": 3,
+      "melee_iron_grip": 2,
+      "magic_mana_well": 3,
+      "magic_arcane_edge": 3,
+      "magic_fire_spark": 3,
+      "magic_quick_channel": 1
+    },
+    "equipment": {
+      "right": "weapon_staff_meteoric",
+      "left": null,
+      "worn": {
+        "armor": "item_armor_medium_bromecian",
+        "ring": "item_acc_ring_alihana",
+        "amulet": "item_acc_amulet_kanthor"
+      },
+      "durability": {
+        "weapon_sword_steel": 70,
+        "weapon_sword_iron": 0,
+        "weapon_dagger_copper": 93,
+        "weapon_sword_mithril": 0,
+        "weapon_bow_basic": 11,
+        "weapon_axe_blackstone": 4,
+        "weapon_bow_meteoric": 80,
+        "weapon_staff_meteoric": 36
+      }
+    },
+    "bag": {
+      "item_material_leather": 783,
+      "item_blackstone_corrupted_shard": 198,
+      "item_material_fiber": 415,
+      "item_material_rot_gland": 431,
+      "item_material_night_essence": 491,
+      "item_material_ember_fang": 278,
+      "item_essence_fire": 88,
+      "item_material_gears": 354,
+      "item_material_wyrmling_scale": 747,
+      "item_material_bromecian_alloy": 143,
+      "item_shop_armor_leather": 1,
+      "item_armor_medium_bromecian": 1,
+      "item_essence_void": 73,
+      "item_material_stabilized_blackstone": 50,
+      "item_relic_kanthor": 2,
+      "item_fruto_mana": 1,
+      "item_acc_amulet_kanthor": 1,
+      "item_seed_wheat": 1,
+      "item_material_wood": 302,
+      "item_veil_that_does_not_exist": 1,
+      "item_crop_brigandini_grape": 2,
+      "item_gift_candle": 1,
+      "item_armor_robe_meteoric": 1,
+      "item_acc_amulet_senya": 1,
+      "item_animal_wool": 23,
+      "item_material_stone": 218,
+      "item_material_star_iron": 1,
+      "item_animal_wool_premium": 5,
+      "item_essence_arcane": 2,
+      "item_material_sinew": 17,
+      "item_ammo_arrow_wood": 70,
+      "item_consumable_potion_hp_small": 11,
+      "item_material_void_ichor": 24
+    },
+    "egg": false,
+    "eggDay": null,
+    "hatched": true
+  },
+  "end": {
+    "world": 1492271417,
+    "run": 94,
+    "floor": 1,
+    "scene": "town",
+    "day": 1009,
+    "level": 64,
+    "xp": 0,
+    "points": 0,
+    "kills": 6473,
+    "gold": 35947,
+    "mana": 140,
+    "hp": 100,
+    "energy": 100,
+    "checkpoints": [
+      1,
+      5,
+      10,
+      15,
+      20,
+      25,
+      30,
+      35,
+      40,
+      45,
+      50,
+      55,
+      60,
+      65,
+      70,
+      75,
+      80,
+      85,
+      90,
+      95,
+      100,
+      101
+    ],
+    "ranks": {
+      "ranged_steady_hand": 5,
+      "ranged_marked_prey": 3,
+      "ranged_long_sight": 1,
+      "ranged_charged_shot": 3,
+      "ranged_quick_nock": 3,
+      "ranged_line_piercer": 1,
+      "ranged_bleeding_arrow": 3,
+      "melee_iron_grip": 2,
+      "magic_mana_well": 4,
+      "magic_arcane_edge": 4,
+      "magic_fire_spark": 4,
+      "magic_quick_channel": 2,
+      "melee_guarded_stance": 2
+    },
+    "equipment": {
+      "right": "weapon_staff_meteoric",
+      "left": null,
+      "worn": {
+        "armor": "item_armor_robe_meteoric",
+        "ring": "item_acc_ring_alihana",
+        "amulet": "item_acc_amulet_senya"
+      },
+      "durability": {
+        "weapon_sword_steel": 76,
+        "weapon_sword_iron": 0,
+        "weapon_dagger_copper": 93,
+        "weapon_sword_mithril": 0,
+        "weapon_bow_basic": 11,
+        "weapon_axe_blackstone": 4,
+        "weapon_bow_meteoric": 72,
+        "weapon_staff_meteoric": 100
+      }
+    },
+    "bag": {
+      "item_material_leather": 808,
+      "item_blackstone_corrupted_shard": 198,
+      "item_material_fiber": 424,
+      "item_material_rot_gland": 431,
+      "item_material_night_essence": 501,
+      "item_material_ember_fang": 278,
+      "item_essence_fire": 88,
+      "item_material_gears": 354,
+      "item_material_wyrmling_scale": 748,
+      "item_material_bromecian_alloy": 143,
+      "item_shop_armor_leather": 1,
+      "item_armor_medium_bromecian": 2,
+      "item_essence_void": 85,
+      "item_material_stabilized_blackstone": 53,
+      "item_relic_kanthor": 2,
+      "item_fruto_mana": 1,
+      "item_acc_amulet_kanthor": 2,
+      "item_seed_wheat": 1,
+      "item_material_wood": 302,
+      "item_veil_that_does_not_exist": 1,
+      "item_crop_brigandini_grape": 2,
+      "item_gift_candle": 1,
+      "item_animal_wool": 23,
+      "item_material_stone": 379,
+      "item_material_star_iron": 1,
+      "item_animal_wool_premium": 5,
+      "item_essence_arcane": 2,
+      "item_ammo_arrow_wood": 58,
+      "item_consumable_food_bread": 3,
+      "item_consumable_potion_hp_small": 24
+    },
+    "egg": false,
+    "eggDay": null,
+    "hatched": true
+  },
+  "activeMs": 2700210.281000001,
+  "wallMinutes": 61.5932,
+  "xpLossObserved": {
+    "defeatsWithReceipt": 15,
+    "total": 49381,
+    "allDefeatsCovered": false
+  },
+  "floors": {
+    "80": {
+      "activeMs": 0,
+      "level": 64,
+      "run": 77
+    },
+    "81": {
+      "activeMs": 1535650,
+      "level": 64,
+      "run": 84
+    },
+    "82": {
+      "activeMs": 1639013,
+      "level": 64,
+      "run": 84
+    },
+    "85": {
+      "activeMs": 1825437,
+      "level": 64,
+      "run": 85
+    },
+    "86": {
+      "activeMs": 1887800,
+      "level": 64,
+      "run": 85
+    },
+    "90": {
+      "activeMs": 2552037,
+      "level": 64,
+      "run": 90
+    }
+  },
+  "spells": {},
+  "training": [],
+  "nests": [],
+  "defeatsCount": 17,
+  "defeatsByRun": [
+    {
+      "run": 77,
+      "floor": 80,
+      "activeMs": 41915,
+      "kills": 6383,
+      "goldOnBody": 45340,
+      "history": [
+        "Mana ou vigor insuficiente",
+        "Drow Shadowblade · −67 PV",
+        "Consumido · Poção pequena de vida"
+      ]
+    },
+    {
+      "run": 78,
+      "floor": 80,
+      "activeMs": 199208,
+      "kills": 6389,
+      "goldOnBody": 44317,
+      "history": [
+        "Deep Angler · −66 PV",
+        "Consumido · Poção pequena de vida",
+        "Poção pequena de vida × 1"
+      ]
+    },
+    {
+      "run": 79,
+      "floor": 80,
+      "activeMs": 349642,
+      "kills": 6392,
+      "goldOnBody": 43305,
+      "history": [
+        "Nova de Gelo · conjurando",
+        "Guarda erguida.",
+        "Consumido · Poção pequena de vida"
+      ]
+    },
+    {
+      "run": 80,
+      "floor": 80,
+      "activeMs": 599163,
+      "kills": 6395,
+      "goldOnBody": 42535,
+      "history": [
+        "Consumido · Poção pequena de vida",
+        "Poção pequena de vida × 1",
+        "Guarda erguida."
+      ]
+    },
+    {
+      "run": 81,
+      "floor": 80,
+      "activeMs": 903116,
+      "kills": 6395,
+      "goldOnBody": 40905,
+      "history": [
+        "Barreira Arcana preparada.",
+        "Afinação de Projétil · ProjectileSpeed +1.",
+        "Mão Firme · BowDamage +1."
+      ]
+    },
+    {
+      "run": 82,
+      "floor": 80,
+      "activeMs": 1145344,
+      "kills": 6408,
+      "goldOnBody": 39355,
+      "history": [
+        "Recarga · 4.5 s",
+        "Recarga · 5.3 s",
+        "Ninrorin Phasewalker · −57 PV"
+      ]
+    },
+    {
+      "run": 83,
+      "floor": 80,
+      "activeMs": 1374103,
+      "kills": 6422,
+      "goldOnBody": 37533,
+      "history": [
+        "Void Tick · −71 PV",
+        "Consumido · Poção pequena de vida",
+        "Poção pequena de vida × 1"
+      ]
+    },
+    {
+      "run": 84,
+      "floor": 82,
+      "activeMs": 1805239,
+      "kills": 6444,
+      "goldOnBody": 43459,
+      "history": [
+        "Shadow Sentinel derrotado · +287 XP · Saque aguardando retirada no inventário.",
+        "Shadow Sentinel · −71 PV",
+        "Recarga · 0.0 s"
+      ]
+    },
+    {
+      "run": 85,
+      "floor": 86,
+      "activeMs": 1921029,
+      "kills": 6454,
+      "goldOnBody": 43213,
+      "history": [
+        "Consumido · Poção pequena de vida",
+        "Poção pequena de vida × 1",
+        "Consumido · Poção pequena de vida"
+      ]
+    },
+    {
+      "run": 86,
+      "floor": 85,
+      "activeMs": 2061922,
+      "kills": 6459,
+      "goldOnBody": 41923,
+      "history": [
+        "Esquiva.",
+        "Consumido · Poção pequena de vida",
+        "Poção pequena de vida × 23"
+      ]
+    },
+    {
+      "run": 87,
+      "floor": 85,
+      "activeMs": 2171242,
+      "kills": 6464,
+      "goldOnBody": 41444,
+      "history": [
+        "Consumido · Poção pequena de vida",
+        "Poção pequena de vida × 1",
+        "Esquiva."
+      ]
+    },
+    {
+      "run": 88,
+      "floor": 86,
+      "activeMs": 2311994,
+      "kills": 6466,
+      "goldOnBody": 40154,
+      "history": [
+        "Esquiva.",
+        "Consumido · Poção pequena de vida",
+        "Poção pequena de vida × 16"
+      ]
+    },
+    {
+      "run": 89,
+      "floor": 85,
+      "activeMs": 2444861,
+      "kills": 6469,
+      "goldOnBody": 39484,
+      "history": [
+        "Esquiva.",
+        "Esquiva.",
+        "Esquiva."
+      ]
+    },
+    {
+      "run": 90,
+      "floor": 90,
+      "activeMs": 2600032,
+      "kills": 6470,
+      "goldOnBody": 38214,
+      "history": [
+        "Consumido · Poção pequena de vida",
+        "Poção pequena de vida × 13",
+        "Esquiva."
+      ]
+    },
+    {
+      "run": 91,
+      "floor": 90,
+      "activeMs": 2720809,
+      "kills": 6472,
+      "goldOnBody": 37322,
+      "history": [
+        "Consumido · Poção pequena de vida",
+        "Poção pequena de vida × 13",
+        "Consumido · Poção pequena de vida"
+      ]
+    },
+    {
+      "run": 92,
+      "floor": 90,
+      "activeMs": 2807628,
+      "kills": 6472,
+      "goldOnBody": 36532,
+      "history": [
+        "Void Herald · −58 PV",
+        "Recarga · 0.0 s",
+        "Esquiva."
+      ]
+    },
+    {
+      "run": 93,
+      "floor": 90,
+      "activeMs": 2857047,
+      "kills": 6473,
+      "goldOnBody": 36342,
+      "history": [
+        "Consumido · Poção pequena de vida",
+        "Poção pequena de vida × 19",
+        "Consumido · Poção pequena de vida"
+      ]
+    }
+  ],
+  "potions": {
+    "attempts": 398,
+    "correctCountAndHp": 398,
+    "hpRestored": 13037
+  },
+  "timeCorrections": [
+    {
+      "action": "O controlador aguardou a abertura do mercado sem selecionar a mercadoria na prateleira. A tentativa e seus intervalos foram retirados do tempo ativo.",
+      "ms": 89201
+    },
+    {
+      "action": "O destaque anterior do pão mantinha a compra de poções fora do painel. A janela de diagnóstico foi excluída conservadoramente, inclusive as compras de pão.",
+      "ms": 100097
+    }
+  ],
+  "restored": true,
+  "sha256": "c28303a0ea7f5d41a9b9e2c5dac6b60986433d17742ea52dcd92642ad8cbc2ad"
+}

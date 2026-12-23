@@ -1,0 +1,13 @@
+{
+  "choiceOptions": [],
+  "trace": [
+    {
+      "kind": "state",
+      "clock": 34114.350800005515,
+      "hp": 1040,
+      "phase": 1,
+      "hidden": [],
+      "playerHP": 75
+    }
+  ]
+}

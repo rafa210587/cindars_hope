@@ -1,0 +1,18 @@
+✔ queimadura avança longe e sem linha de visão enquanto o andar está em jogo (24.3688ms)
+✔ a mesma queimadura continua quando sete criaturas mais próximas ocupam a simulação de IA (14.5269ms)
+✔ um pulso letal longe do jogador paga o abate uma vez, inclusive após salvar e reabrir (13.8337ms)
+✔ a população segue uma única curva de profundidade, inclusive nos andares finais (1.1124ms)
+✔ orçamento inicial inclui todos os guardiões e preserva layouts históricos (246.1543ms)
+✔ uma revisita respeita os inimigos e o progresso de snapshot antigo (11.005ms)
+✔ a mesma espécie cresce com o andar e conserva seus PV quando o jogador sobe de nível (27.2411ms)
+✔ ninhadas homogêneas nascem juntas e deixam uma minoria de solitários (273.7695ms)
+✔ patrulha percorre a toca em grupo antes do combate e continua igual após recarregar (14.1955ms)
+✔ vigias defendem o baú com visão e os encontros respeitam a geometria do bioma (296.4675ms)
+ℹ tests 10
+ℹ suites 0
+ℹ pass 10
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1137.061

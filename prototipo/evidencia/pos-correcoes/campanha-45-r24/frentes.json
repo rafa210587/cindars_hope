@@ -1,0 +1,132 @@
+[
+  {
+    "build": "espada",
+    "activeMs": 900000,
+    "floors": [
+      65,
+      70,
+      71,
+      72,
+      73
+    ],
+    "combatFloors": [
+      70,
+      71,
+      72,
+      73
+    ],
+    "weapons": [
+      "weapon_staff_meteoric",
+      "weapon_sword_steel"
+    ],
+    "kills": 42,
+    "falls": 1,
+    "fallWeapons": [
+      {
+        "run": 138,
+        "floor": 70,
+        "weapon": "weapon_sword_steel"
+      }
+    ],
+    "observedXpGained": 15487,
+    "observedXpLost": 703,
+    "potionsUsed": 58,
+    "purchases": 64,
+    "purchaseCost": 2440,
+    "end": {
+      "level": 64,
+      "xp": 15151,
+      "gold": 16743
+    }
+  },
+  {
+    "build": "arco",
+    "activeMs": 900000,
+    "floors": [
+      70,
+      71,
+      72,
+      73,
+      74,
+      75
+    ],
+    "combatFloors": [
+      70,
+      71,
+      72,
+      73,
+      74,
+      75
+    ],
+    "weapons": [
+      "weapon_sword_steel",
+      "weapon_bow_meteoric"
+    ],
+    "kills": 72,
+    "falls": 1,
+    "fallWeapons": [
+      {
+        "run": 139,
+        "floor": 72,
+        "weapon": "weapon_bow_meteoric"
+      }
+    ],
+    "observedXpGained": 28147,
+    "observedXpLost": 20988,
+    "potionsUsed": 48,
+    "purchases": 63,
+    "purchaseCost": 2100,
+    "end": {
+      "level": 64,
+      "xp": 22310,
+      "gold": 34443
+    }
+  },
+  {
+    "build": "magia",
+    "activeMs": 900243.7990000071,
+    "floors": [
+      75,
+      76,
+      80
+    ],
+    "combatFloors": [
+      75,
+      76,
+      80
+    ],
+    "weapons": [
+      "weapon_bow_meteoric",
+      "weapon_staff_meteoric"
+    ],
+    "kills": 80,
+    "falls": 3,
+    "fallWeapons": [
+      {
+        "run": 140,
+        "floor": 76,
+        "weapon": "weapon_staff_meteoric"
+      },
+      {
+        "run": 141,
+        "floor": 75,
+        "weapon": "weapon_staff_meteoric"
+      },
+      {
+        "run": 142,
+        "floor": 76,
+        "weapon": "weapon_staff_meteoric"
+      }
+    ],
+    "observedXpGained": 32479,
+    "observedXpLost": 39441,
+    "potionsUsed": 72,
+    "purchases": 93,
+    "purchaseCost": 3540,
+    "end": {
+      "level": 64,
+      "xp": 15348,
+      "gold": 65064
+    }
+  }
+]

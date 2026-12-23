@@ -1,0 +1,1 @@
+A mochila cheia mantém recompensas na fila: recolher amuleto pelos controles do inventário após liberar espaço.

@@ -1,0 +1,9 @@
+{
+  "status": "indisponivel",
+  "model": "claude-fable-5-2",
+  "exit_code": 1,
+  "attempts": 1,
+  "review_received": false,
+  "active_ms": 2700141.838,
+  "restored": true
+}

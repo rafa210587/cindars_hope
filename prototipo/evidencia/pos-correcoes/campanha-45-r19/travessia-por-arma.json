@@ -1,0 +1,789 @@
+{
+  "byWeapon": {
+    "weapon_sword_steel": {
+      "samples": 15,
+      "medianGameMs": 4499,
+      "potions": 119,
+      "potionHp": 3887,
+      "defeats": [
+        {
+          "run": 77,
+          "floor": 80,
+          "lost": 14638
+        },
+        {
+          "run": 78,
+          "floor": 80,
+          "lost": 2580
+        },
+        {
+          "run": 79,
+          "floor": 80,
+          "lost": 2160
+        },
+        {
+          "run": 80,
+          "floor": 80,
+          "lost": 870
+        }
+      ],
+      "guard": {
+        "raisedAndReleased": 28,
+        "headings": [
+          "left",
+          "right",
+          "up"
+        ],
+        "medianStaminaSpent": 4.6219399998188,
+        "medianHeldSeconds": 0.29990000010002404,
+        "withNetHpLoss": 19
+      }
+    },
+    "weapon_bow_meteoric": {
+      "samples": 47,
+      "medianGameMs": 3612,
+      "potions": 108,
+      "potionHp": 3524,
+      "defeats": [
+        {
+          "run": 81,
+          "floor": 80,
+          "lost": null
+        },
+        {
+          "run": 82,
+          "floor": 80,
+          "lost": 1800
+        },
+        {
+          "run": 83,
+          "floor": 80,
+          "lost": 3486
+        },
+        {
+          "run": 84,
+          "floor": 82,
+          "lost": 6999
+        }
+      ],
+      "guard": {
+        "raisedAndReleased": 0,
+        "headings": [],
+        "medianStaminaSpent": null,
+        "medianHeldSeconds": null,
+        "withNetHpLoss": 0
+      }
+    },
+    "weapon_staff_meteoric": {
+      "samples": 29,
+      "medianGameMs": 4047,
+      "potions": 171,
+      "potionHp": 5626,
+      "defeats": [
+        {
+          "run": 85,
+          "floor": 86,
+          "lost": 3203
+        },
+        {
+          "run": 86,
+          "floor": 85,
+          "lost": 1510
+        },
+        {
+          "run": 87,
+          "floor": 85,
+          "lost": 1510
+        },
+        {
+          "run": 88,
+          "floor": 86,
+          "lost": 634
+        },
+        {
+          "run": 89,
+          "floor": 85,
+          "lost": 861
+        },
+        {
+          "run": 90,
+          "floor": 90,
+          "lost": 3000
+        },
+        {
+          "run": 91,
+          "floor": 90,
+          "lost": 3130
+        },
+        {
+          "run": 92,
+          "floor": 90,
+          "lost": null
+        },
+        {
+          "run": 93,
+          "floor": 90,
+          "lost": 3000
+        }
+      ],
+      "guard": {
+        "raisedAndReleased": 0,
+        "headings": [],
+        "medianStaminaSpent": null,
+        "medianHeldSeconds": null,
+        "withNetHpLoss": 0
+      }
+    }
+  },
+  "matched": [
+    {
+      "floor": 80,
+      "species": "enemy_abyssal_lurker",
+      "swordCount": 6,
+      "bowCount": 3,
+      "swordMedianMs": 3776,
+      "bowMedianMs": 7498
+    }
+  ],
+  "food": {
+    "purchases": 46,
+    "mealUses": 43,
+    "hungerRestored": 1290
+  },
+  "training": [
+    {
+      "id": "melee_guarded_stance",
+      "rank": 1,
+      "pointsBefore": 7,
+      "pointsAfter": 6,
+      "weapon": "weapon_sword_steel"
+    },
+    {
+      "id": "melee_guarded_stance",
+      "rank": 2,
+      "pointsBefore": 6,
+      "pointsAfter": 5,
+      "weapon": "weapon_sword_steel"
+    },
+    {
+      "id": "ranged_steady_hand",
+      "rank": 5,
+      "pointsBefore": 5,
+      "pointsAfter": 4,
+      "weapon": "weapon_bow_meteoric"
+    },
+    {
+      "id": "magic_quick_channel",
+      "rank": 2,
+      "pointsBefore": 4,
+      "pointsAfter": 3,
+      "weapon": "weapon_staff_meteoric"
+    },
+    {
+      "id": "magic_arcane_edge",
+      "rank": 4,
+      "pointsBefore": 3,
+      "pointsAfter": 2,
+      "weapon": "weapon_staff_meteoric"
+    },
+    {
+      "id": "magic_fire_spark",
+      "rank": 4,
+      "pointsBefore": 2,
+      "pointsAfter": 1,
+      "weapon": "weapon_staff_meteoric"
+    },
+    {
+      "id": "magic_mana_well",
+      "rank": 4,
+      "pointsBefore": 1,
+      "pointsAfter": 0,
+      "weapon": "weapon_staff_meteoric"
+    }
+  ],
+  "budget": {
+    "opening": 45340,
+    "closing": 35947,
+    "purchases": {
+      "Reparar Espada de aço": {
+        "count": 2,
+        "net": -55
+      },
+      "Comprar · Poção de vida": {
+        "count": 72,
+        "net": -2880
+      },
+      "Comprar · Pão": {
+        "count": 46,
+        "net": -920
+      },
+      "Comprar · Poção pequena de vida": {
+        "count": 339,
+        "net": -13560
+      },
+      "Reparar Arco de ferro meteórico": {
+        "count": 3,
+        "net": -576
+      },
+      "Comprar · Flecha de madeira ×10": {
+        "count": 14,
+        "net": -280
+      },
+      "Reparar Cajado de ferro meteórico": {
+        "count": 4,
+        "net": -552
+      }
+    }
+  },
+  "floor80": [
+    {
+      "run": 77,
+      "entry": {
+        "hp": 79,
+        "potions": 11,
+        "weapon": "weapon_staff_meteoric"
+      },
+      "weapons": [
+        "weapon_staff_meteoric",
+        "weapon_sword_steel"
+      ],
+      "potionsUsed": 11,
+      "capturedKills": 5,
+      "boss": {
+        "species": "enemy_abyssal_gatekeeper",
+        "firstHp": 400,
+        "finalObservedHp": 0,
+        "killed": true,
+        "samplesOfDamage": 7,
+        "gameMsFromFirstDamage": 17387,
+        "fullLife": false,
+        "uninterrupted": true
+      },
+      "exit81": null,
+      "defeatedOn80": true
+    },
+    {
+      "run": 78,
+      "entry": {
+        "hp": 100,
+        "potions": 24,
+        "weapon": "weapon_sword_steel"
+      },
+      "weapons": [
+        "weapon_sword_steel"
+      ],
+      "potionsUsed": 24,
+      "capturedKills": 6,
+      "boss": {
+        "species": "enemy_abyssal_gatekeeper",
+        "firstHp": 656,
+        "finalObservedHp": 0,
+        "killed": true,
+        "samplesOfDamage": 11,
+        "gameMsFromFirstDamage": 6592,
+        "fullLife": true,
+        "uninterrupted": true
+      },
+      "exit81": null,
+      "defeatedOn80": true
+    },
+    {
+      "run": 79,
+      "entry": {
+        "hp": 100,
+        "potions": 24,
+        "weapon": "weapon_sword_steel"
+      },
+      "weapons": [
+        "weapon_sword_steel"
+      ],
+      "potionsUsed": 24,
+      "capturedKills": 3,
+      "boss": {
+        "species": "enemy_abyssal_gatekeeper",
+        "firstHp": 656,
+        "finalObservedHp": 0,
+        "killed": true,
+        "samplesOfDamage": 11,
+        "gameMsFromFirstDamage": 5854,
+        "fullLife": true,
+        "uninterrupted": true
+      },
+      "exit81": null,
+      "defeatedOn80": true
+    },
+    {
+      "run": 80,
+      "entry": {
+        "hp": 99,
+        "potions": 24,
+        "weapon": "weapon_sword_steel"
+      },
+      "weapons": [
+        "weapon_sword_steel"
+      ],
+      "potionsUsed": 24,
+      "capturedKills": 3,
+      "boss": {
+        "species": "enemy_abyssal_gatekeeper",
+        "firstHp": 656,
+        "finalObservedHp": 548,
+        "killed": false
+      },
+      "exit81": null,
+      "defeatedOn80": true
+    },
+    {
+      "run": 81,
+      "entry": {
+        "hp": 100,
+        "potions": 36,
+        "weapon": "weapon_sword_steel"
+      },
+      "weapons": [
+        "weapon_sword_steel",
+        "weapon_bow_meteoric"
+      ],
+      "potionsUsed": 36,
+      "capturedKills": 0,
+      "boss": {
+        "species": "enemy_abyssal_gatekeeper",
+        "firstHp": 656,
+        "finalObservedHp": 279,
+        "killed": false
+      },
+      "exit81": null,
+      "defeatedOn80": true
+    },
+    {
+      "run": 82,
+      "entry": {
+        "hp": 100,
+        "potions": 36,
+        "weapon": "weapon_bow_meteoric"
+      },
+      "weapons": [
+        "weapon_bow_meteoric"
+      ],
+      "potionsUsed": 36,
+      "capturedKills": 13,
+      "boss": {
+        "species": "enemy_abyssal_gatekeeper",
+        "firstHp": 656,
+        "finalObservedHp": 414,
+        "killed": false
+      },
+      "exit81": null,
+      "defeatedOn80": true
+    },
+    {
+      "run": 83,
+      "entry": {
+        "hp": 100,
+        "potions": 36,
+        "weapon": "weapon_bow_meteoric"
+      },
+      "weapons": [
+        "weapon_bow_meteoric"
+      ],
+      "potionsUsed": 36,
+      "capturedKills": 14,
+      "boss": {
+        "species": "enemy_abyssal_gatekeeper",
+        "firstHp": 656,
+        "finalObservedHp": 0,
+        "killed": true,
+        "samplesOfDamage": 10,
+        "gameMsFromFirstDamage": 80196,
+        "fullLife": true,
+        "uninterrupted": true
+      },
+      "exit81": null,
+      "defeatedOn80": true
+    },
+    {
+      "run": 84,
+      "entry": {
+        "hp": 100,
+        "potions": 36,
+        "weapon": "weapon_bow_meteoric"
+      },
+      "weapons": [
+        "weapon_bow_meteoric"
+      ],
+      "potionsUsed": 1,
+      "capturedKills": 6,
+      "boss": {
+        "species": "enemy_abyssal_gatekeeper",
+        "firstHp": 656,
+        "finalObservedHp": 0,
+        "killed": true,
+        "samplesOfDamage": 9,
+        "gameMsFromFirstDamage": 5701,
+        "fullLife": true,
+        "uninterrupted": true
+      },
+      "exit81": {
+        "hp": 82,
+        "potions": 35,
+        "weapon": "weapon_bow_meteoric"
+      },
+      "defeatedOn80": false
+    }
+  ],
+  "equipment": [
+    {
+      "option": "Principal · Cajado de ferro meteórico",
+      "before": {
+        "weapon": "weapon_bow_meteoric",
+        "worn": {
+          "armor": "item_armor_medium_bromecian",
+          "ring": "item_acc_ring_alihana",
+          "amulet": "item_acc_amulet_kanthor"
+        },
+        "stats": {
+          "lightDamage": 71,
+          "heavyDamage": 124,
+          "baseCrit": 5,
+          "arrows": 58,
+          "arrowDamage": 2,
+          "attackEnergy": 7,
+          "attackCooldown": 0.34,
+          "reach": 689.92,
+          "durability": 72,
+          "durabilityMax": 80,
+          "spellBarrier": 40,
+          "spellMana": 20,
+          "hp": 100,
+          "mana": 130,
+          "manaRegen": 2.16,
+          "energy": 100,
+          "vigorRegen": 1.9,
+          "defense": 17,
+          "fireMitigation": 0,
+          "iceMitigation": 0,
+          "physicalResist": 6,
+          "blockReduction": 55,
+          "dodgeCost": 6,
+          "dodgeRecovery": 1.26,
+          "dodgeDistance": 51.3,
+          "speed": 96,
+          "buyDiscount": 0,
+          "saleBonus": 0,
+          "healing": 0,
+          "food": 0,
+          "sturdiness": 0,
+          "loot": 10,
+          "posture": 20,
+          "knockback": 0,
+          "fatigue": 0,
+          "produce": 0,
+          "guardHeal": 0,
+          "magicBonus": 0,
+          "manaSurcharge": 0,
+          "chill": 0,
+          "ember": 0,
+          "exposure": 0,
+          "livingWater": 0,
+          "trapSight": 0
+        },
+        "prices": {
+          "spell_fireball": 25,
+          "spell_ice_spike": 20,
+          "spell_heal": 30
+        }
+      },
+      "after": {
+        "weapon": "weapon_staff_meteoric",
+        "worn": {
+          "armor": "item_armor_medium_bromecian",
+          "ring": "item_acc_ring_alihana",
+          "amulet": "item_acc_amulet_kanthor"
+        },
+        "stats": {
+          "lightDamage": 60,
+          "heavyDamage": 105,
+          "baseCrit": 5,
+          "attackEnergy": 5,
+          "attackCooldown": 0.43,
+          "reach": 118.27,
+          "durability": 36,
+          "durabilityMax": 100,
+          "spellBarrier": 40,
+          "spellMana": 20,
+          "hp": 100,
+          "mana": 130,
+          "manaRegen": 2.16,
+          "energy": 100,
+          "vigorRegen": 1.9,
+          "defense": 17,
+          "fireMitigation": 0,
+          "iceMitigation": 0,
+          "physicalResist": 6,
+          "blockReduction": 55,
+          "dodgeCost": 6,
+          "dodgeRecovery": 1.26,
+          "dodgeDistance": 51.3,
+          "speed": 96,
+          "buyDiscount": 0,
+          "saleBonus": 0,
+          "healing": 0,
+          "food": 0,
+          "sturdiness": 0,
+          "loot": 10,
+          "posture": 20,
+          "knockback": 0,
+          "fatigue": 0,
+          "produce": 0,
+          "guardHeal": 0,
+          "magicBonus": 0,
+          "manaSurcharge": 0,
+          "chill": 0,
+          "ember": 0,
+          "exposure": 0,
+          "livingWater": 0,
+          "trapSight": 0
+        },
+        "prices": {
+          "spell_fireball": 25,
+          "spell_ice_spike": 20,
+          "spell_heal": 30
+        }
+      }
+    },
+    {
+      "option": "Equipar Veste de ferro meteórico",
+      "before": {
+        "weapon": "weapon_staff_meteoric",
+        "worn": {
+          "armor": "item_armor_medium_bromecian",
+          "ring": "item_acc_ring_alihana",
+          "amulet": "item_acc_amulet_kanthor"
+        },
+        "stats": {
+          "lightDamage": 60,
+          "heavyDamage": 105,
+          "baseCrit": 5,
+          "attackEnergy": 5,
+          "attackCooldown": 0.43,
+          "reach": 118.27,
+          "durability": 36,
+          "durabilityMax": 100,
+          "spellBarrier": 40,
+          "spellMana": 20,
+          "hp": 100,
+          "mana": 130,
+          "manaRegen": 2.16,
+          "energy": 100,
+          "vigorRegen": 1.9,
+          "defense": 17,
+          "fireMitigation": 0,
+          "iceMitigation": 0,
+          "physicalResist": 6,
+          "blockReduction": 55,
+          "dodgeCost": 6,
+          "dodgeRecovery": 1.26,
+          "dodgeDistance": 51.3,
+          "speed": 96,
+          "buyDiscount": 0,
+          "saleBonus": 0,
+          "healing": 0,
+          "food": 0,
+          "sturdiness": 0,
+          "loot": 10,
+          "posture": 20,
+          "knockback": 0,
+          "fatigue": 0,
+          "produce": 0,
+          "guardHeal": 0,
+          "magicBonus": 0,
+          "manaSurcharge": 0,
+          "chill": 0,
+          "ember": 0,
+          "exposure": 0,
+          "livingWater": 0,
+          "trapSight": 0
+        },
+        "prices": {
+          "spell_fireball": 25,
+          "spell_ice_spike": 20,
+          "spell_heal": 30
+        }
+      },
+      "after": {
+        "weapon": "weapon_staff_meteoric",
+        "worn": {
+          "armor": "item_armor_robe_meteoric",
+          "ring": "item_acc_ring_alihana",
+          "amulet": "item_acc_amulet_kanthor"
+        },
+        "stats": {
+          "lightDamage": 60,
+          "heavyDamage": 105,
+          "baseCrit": 5,
+          "attackEnergy": 5,
+          "attackCooldown": 0.43,
+          "reach": 118.27,
+          "durability": 36,
+          "durabilityMax": 100,
+          "spellBarrier": 40,
+          "spellMana": 20,
+          "hp": 100,
+          "mana": 130,
+          "manaRegen": 2.16,
+          "energy": 100,
+          "vigorRegen": 2,
+          "defense": 11,
+          "fireMitigation": 0,
+          "iceMitigation": 0,
+          "physicalResist": 1,
+          "blockReduction": 55,
+          "dodgeCost": 6,
+          "dodgeRecovery": 1.2,
+          "dodgeDistance": 54,
+          "speed": 100,
+          "buyDiscount": 0,
+          "saleBonus": 0,
+          "healing": 0,
+          "food": 0,
+          "sturdiness": 0,
+          "loot": 10,
+          "posture": 20,
+          "knockback": 0,
+          "fatigue": 0,
+          "produce": 0,
+          "guardHeal": 0,
+          "magicBonus": 0,
+          "manaSurcharge": 0,
+          "chill": 0,
+          "ember": 0,
+          "exposure": 0,
+          "livingWater": 0,
+          "trapSight": 0
+        },
+        "prices": {
+          "spell_fireball": 25,
+          "spell_ice_spike": 20,
+          "spell_heal": 30
+        }
+      }
+    },
+    {
+      "option": "Equipar Amulet of Senya",
+      "before": {
+        "weapon": "weapon_staff_meteoric",
+        "worn": {
+          "armor": "item_armor_robe_meteoric",
+          "ring": "item_acc_ring_alihana",
+          "amulet": "item_acc_amulet_kanthor"
+        },
+        "stats": {
+          "lightDamage": 60,
+          "heavyDamage": 105,
+          "baseCrit": 5,
+          "attackEnergy": 5,
+          "attackCooldown": 0.43,
+          "reach": 118.27,
+          "durability": 36,
+          "durabilityMax": 100,
+          "spellBarrier": 40,
+          "spellMana": 20,
+          "hp": 100,
+          "mana": 130,
+          "manaRegen": 2.16,
+          "energy": 100,
+          "vigorRegen": 2,
+          "defense": 11,
+          "fireMitigation": 0,
+          "iceMitigation": 0,
+          "physicalResist": 1,
+          "blockReduction": 55,
+          "dodgeCost": 6,
+          "dodgeRecovery": 1.2,
+          "dodgeDistance": 54,
+          "speed": 100,
+          "buyDiscount": 0,
+          "saleBonus": 0,
+          "healing": 0,
+          "food": 0,
+          "sturdiness": 0,
+          "loot": 10,
+          "posture": 20,
+          "knockback": 0,
+          "fatigue": 0,
+          "produce": 0,
+          "guardHeal": 0,
+          "magicBonus": 0,
+          "manaSurcharge": 0,
+          "chill": 0,
+          "ember": 0,
+          "exposure": 0,
+          "livingWater": 0,
+          "trapSight": 0
+        },
+        "prices": {
+          "spell_fireball": 25,
+          "spell_ice_spike": 20,
+          "spell_heal": 30
+        }
+      },
+      "after": {
+        "weapon": "weapon_staff_meteoric",
+        "worn": {
+          "armor": "item_armor_robe_meteoric",
+          "ring": "item_acc_ring_alihana",
+          "amulet": "item_acc_amulet_senya"
+        },
+        "stats": {
+          "lightDamage": 60,
+          "heavyDamage": 105,
+          "baseCrit": 5,
+          "attackEnergy": 5,
+          "attackCooldown": 0.43,
+          "reach": 118.27,
+          "durability": 36,
+          "durabilityMax": 100,
+          "spellBarrier": 40,
+          "spellMana": 22,
+          "hp": 100,
+          "mana": 130,
+          "manaRegen": 2.16,
+          "energy": 100,
+          "vigorRegen": 2,
+          "defense": 11,
+          "fireMitigation": 0,
+          "iceMitigation": 0,
+          "physicalResist": 1,
+          "blockReduction": 50,
+          "dodgeCost": 6,
+          "dodgeRecovery": 1.2,
+          "dodgeDistance": 54,
+          "speed": 100,
+          "buyDiscount": 0,
+          "saleBonus": 0,
+          "healing": 0,
+          "food": 0,
+          "sturdiness": 0,
+          "loot": 10,
+          "posture": 0,
+          "knockback": 0,
+          "fatigue": 0,
+          "produce": 0,
+          "guardHeal": 0,
+          "magicBonus": 10,
+          "manaSurcharge": 10,
+          "chill": 0,
+          "ember": 0,
+          "exposure": 0,
+          "livingWater": 0,
+          "trapSight": 0
+        },
+        "prices": {
+          "spell_fireball": 28,
+          "spell_ice_spike": 22,
+          "spell_heal": 33
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,404 @@
+{
+  "source": "prototipo/evidencia/pos-correcoes/campanha-45-r19/oficina/apos-producao.json",
+  "hash": "cecb6aeeb65f86fc7db0b0b56493cd0895dfb5d44329e97efd712684189c75b5",
+  "mode": "validade",
+  "steps": [
+    {
+      "action": "Checkpoint de origem",
+      "state": {
+        "scene": "interior",
+        "house": "House_AlchemyLab",
+        "door": null,
+        "panel": "",
+        "floor": 41,
+        "run": 19,
+        "x": 0.4722222222222222,
+        "y": 0.6541979166666666,
+        "hp": 53,
+        "mana": 100,
+        "energy": 100,
+        "day": 667,
+        "clock": 40057.61660001185,
+        "dead": false,
+        "gold": 5670,
+        "level": 62,
+        "xp": 18696,
+        "weapon": "weapon_sword_steel",
+        "integrity": 99,
+        "station": 4,
+        "fang": 214,
+        "fiber": 333,
+        "oil": 1,
+        "free": 1,
+        "arrows": 3,
+        "kills": {
+          "hound": 46,
+          "shambler": 114
+        },
+        "target": null
+      }
+    },
+    {
+      "action": "Espada recebeu a cobertura de 180 s",
+      "state": {
+        "scene": "farm",
+        "house": null,
+        "door": null,
+        "panel": "inventory",
+        "floor": 41,
+        "run": 19,
+        "x": 0.5,
+        "y": 0.6,
+        "hp": 53,
+        "mana": 100,
+        "energy": 100,
+        "day": 667,
+        "clock": 40057.86660001185,
+        "dead": false,
+        "gold": 5670,
+        "level": 62,
+        "xp": 18696,
+        "weapon": "weapon_sword_steel",
+        "integrity": 99,
+        "station": 4,
+        "fang": 214,
+        "fiber": 333,
+        "oil": 0,
+        "coating": {
+          "weapon": "weapon_sword_steel",
+          "element": "fire",
+          "until": 40237.86660001185
+        },
+        "free": 2,
+        "arrows": 3,
+        "kills": {
+          "hound": 46,
+          "shambler": 114
+        },
+        "target": null
+      }
+    },
+    {
+      "action": "Caminhada na fazenda",
+      "state": {
+        "scene": "farm",
+        "house": null,
+        "door": null,
+        "panel": "",
+        "floor": 41,
+        "run": 19,
+        "x": 0.49931837499999915,
+        "y": 0.5968828125000001,
+        "hp": 53,
+        "mana": 100,
+        "energy": 100,
+        "day": 667,
+        "clock": 40083.95090001182,
+        "dead": false,
+        "gold": 5670,
+        "level": 62,
+        "xp": 18696,
+        "weapon": "weapon_sword_steel",
+        "integrity": 99,
+        "station": 4,
+        "fang": 214,
+        "fiber": 333,
+        "oil": 0,
+        "coating": {
+          "weapon": "weapon_sword_steel",
+          "element": "fire",
+          "until": 40237.86660001185
+        },
+        "free": 2,
+        "arrows": 3,
+        "kills": {
+          "hound": 46,
+          "shambler": 114
+        },
+        "target": null
+      }
+    },
+    {
+      "action": "Caminhada na fazenda",
+      "state": {
+        "scene": "farm",
+        "house": null,
+        "door": null,
+        "panel": "",
+        "floor": 41,
+        "run": 19,
+        "x": 0.49793018750000007,
+        "y": 0.5948192343750004,
+        "hp": 53,
+        "mana": 100,
+        "energy": 100,
+        "day": 667,
+        "clock": 40109.89950001182,
+        "dead": false,
+        "gold": 5670,
+        "level": 62,
+        "xp": 18696,
+        "weapon": "weapon_sword_steel",
+        "integrity": 99,
+        "station": 4,
+        "fang": 214,
+        "fiber": 333,
+        "oil": 0,
+        "coating": {
+          "weapon": "weapon_sword_steel",
+          "element": "fire",
+          "until": 40237.86660001185
+        },
+        "free": 2,
+        "arrows": 3,
+        "kills": {
+          "hound": 46,
+          "shambler": 114
+        },
+        "target": null
+      }
+    },
+    {
+      "action": "Gravação durante a caminhada",
+      "state": {
+        "scene": "farm",
+        "house": null,
+        "door": null,
+        "panel": "",
+        "floor": 41,
+        "run": 19,
+        "x": 0.5318701249999993,
+        "y": 0.54184575,
+        "hp": 53,
+        "mana": 100,
+        "energy": 100,
+        "day": 667,
+        "clock": 40117.999400011926,
+        "dead": false,
+        "gold": 5670,
+        "level": 62,
+        "xp": 18696,
+        "weapon": "weapon_sword_steel",
+        "integrity": 99,
+        "station": 4,
+        "fang": 214,
+        "fiber": 333,
+        "oil": 0,
+        "coating": {
+          "weapon": "weapon_sword_steel",
+          "element": "fire",
+          "until": 40237.86660001185
+        },
+        "free": 2,
+        "arrows": 3,
+        "kills": {
+          "hound": 46,
+          "shambler": 114
+        },
+        "target": null
+      }
+    },
+    {
+      "action": "Caminhada na fazenda",
+      "state": {
+        "scene": "farm",
+        "house": null,
+        "door": null,
+        "panel": "",
+        "floor": 41,
+        "run": 19,
+        "x": 0.49861181249999825,
+        "y": 0.5937843281249987,
+        "hp": 53,
+        "mana": 100,
+        "energy": 100,
+        "day": 667,
+        "clock": 40136.00080001207,
+        "dead": false,
+        "gold": 5670,
+        "level": 62,
+        "xp": 18696,
+        "weapon": "weapon_sword_steel",
+        "integrity": 99,
+        "station": 4,
+        "fang": 214,
+        "fiber": 333,
+        "oil": 0,
+        "coating": {
+          "weapon": "weapon_sword_steel",
+          "element": "fire",
+          "until": 40237.86660001185
+        },
+        "free": 2,
+        "arrows": 3,
+        "kills": {
+          "hound": 46,
+          "shambler": 114
+        },
+        "target": null
+      }
+    },
+    {
+      "action": "Caminhada na fazenda",
+      "state": {
+        "scene": "farm",
+        "house": null,
+        "door": null,
+        "panel": "",
+        "floor": 41,
+        "run": 19,
+        "x": 0.49932253125000053,
+        "y": 0.5927369531249985,
+        "hp": 53,
+        "mana": 100,
+        "energy": 100,
+        "day": 667,
+        "clock": 40162.25030001215,
+        "dead": false,
+        "gold": 5670,
+        "level": 62,
+        "xp": 18696,
+        "weapon": "weapon_sword_steel",
+        "integrity": 99,
+        "station": 4,
+        "fang": 214,
+        "fiber": 333,
+        "oil": 0,
+        "coating": {
+          "weapon": "weapon_sword_steel",
+          "element": "fire",
+          "until": 40237.86660001185
+        },
+        "free": 2,
+        "arrows": 3,
+        "kills": {
+          "hound": 46,
+          "shambler": 114
+        },
+        "target": null
+      }
+    },
+    {
+      "action": "Caminhada na fazenda",
+      "state": {
+        "scene": "farm",
+        "house": null,
+        "door": null,
+        "panel": "",
+        "floor": 41,
+        "run": 19,
+        "x": 0.5018786249999992,
+        "y": 0.5916958124999987,
+        "hp": 53,
+        "mana": 100,
+        "energy": 100,
+        "day": 667,
+        "clock": 40188.347200012075,
+        "dead": false,
+        "gold": 5670,
+        "level": 62,
+        "xp": 18696,
+        "weapon": "weapon_sword_steel",
+        "integrity": 99,
+        "station": 4,
+        "fang": 214,
+        "fiber": 333,
+        "oil": 0,
+        "coating": {
+          "weapon": "weapon_sword_steel",
+          "element": "fire",
+          "until": 40237.86660001185
+        },
+        "free": 2,
+        "arrows": 3,
+        "kills": {
+          "hound": 46,
+          "shambler": 114
+        },
+        "target": null
+      }
+    },
+    {
+      "action": "Caminhada na fazenda",
+      "state": {
+        "scene": "farm",
+        "house": null,
+        "door": null,
+        "panel": "",
+        "floor": 41,
+        "run": 19,
+        "x": 0.5018744687499993,
+        "y": 0.5906609062499983,
+        "hp": 53,
+        "mana": 100,
+        "energy": 100,
+        "day": 667,
+        "clock": 40215.196400012195,
+        "dead": false,
+        "gold": 5670,
+        "level": 62,
+        "xp": 18696,
+        "weapon": "weapon_sword_steel",
+        "integrity": 99,
+        "station": 4,
+        "fang": 214,
+        "fiber": 333,
+        "oil": 0,
+        "coating": {
+          "weapon": "weapon_sword_steel",
+          "element": "fire",
+          "until": 40237.86660001185
+        },
+        "free": 2,
+        "arrows": 3,
+        "kills": {
+          "hound": 46,
+          "shambler": 114
+        },
+        "target": null
+      }
+    },
+    {
+      "action": "Prazo esgotado na fazenda",
+      "state": {
+        "scene": "farm",
+        "house": null,
+        "door": null,
+        "panel": "",
+        "floor": 41,
+        "run": 19,
+        "x": 0.49978387499999727,
+        "y": 0.5916895781249966,
+        "hp": 53,
+        "mana": 100,
+        "energy": 100,
+        "day": 667,
+        "clock": 40237.99480001234,
+        "dead": false,
+        "gold": 5670,
+        "level": 62,
+        "xp": 18696,
+        "weapon": "weapon_sword_steel",
+        "integrity": 99,
+        "station": 4,
+        "fang": 214,
+        "fiber": 333,
+        "oil": 0,
+        "coating": {
+          "weapon": "weapon_sword_steel",
+          "element": "fire",
+          "until": 40237.86660001185
+        },
+        "free": 2,
+        "arrows": 3,
+        "kills": {
+          "hound": 46,
+          "shambler": 114
+        },
+        "target": null
+      }
+    }
+  ],
+  "errors": [],
+  "activeEffects": []
+}

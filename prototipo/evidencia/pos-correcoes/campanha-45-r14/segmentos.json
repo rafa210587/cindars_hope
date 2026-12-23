@@ -1,0 +1,11 @@
+{
+  "segment": "retomada-mochila",
+  "firstCheckpoint": "sessao.json",
+  "firstCheckpointSha256": "5ca9f92ba58b5b5ead460ff8615c92f2a34b0e0f406e325a7eea54d7528a8bdf",
+  "creditedBeforeResumeMs": 19412,
+  "originalRecordedMs": 59305.50160000002,
+  "excludedMs": 39893.50160000002,
+  "reason": "Retornos ao duelo sem tratar ferimentos depois da primeira retirada. Recarregado com a correção da exposição.",
+  "lastAcceptedTimestamp": "2026-12-07T14:16:12.566Z",
+  "pausedAt": "2026-12-07T14:16:55.909Z"
+}

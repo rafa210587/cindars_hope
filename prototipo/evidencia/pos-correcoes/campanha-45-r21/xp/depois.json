@@ -1,0 +1,145 @@
+{
+  "inputs": [
+    "Canteiros",
+    "Colher Uva Brigandini",
+    "Próximo canteiro",
+    "Colher Uva Brigandini",
+    "Continuar",
+    "Pular introdução",
+    "Caverna",
+    "Subir um andar",
+    "Sair para a fazenda",
+    "Caverna"
+  ],
+  "steps": [
+    {
+      "title": "Retomada R20",
+      "xp": 1520,
+      "level": 64,
+      "scene": "farm",
+      "floor": 80,
+      "plot": 1,
+      "grapes": 2,
+      "deepest": 101,
+      "world": 1492271417,
+      "hp": 100,
+      "points": 0,
+      "grip": 2,
+      "lightDamage": 60
+    },
+    {
+      "title": "Primeira uva",
+      "xp": 1530,
+      "level": 64,
+      "scene": "farm",
+      "floor": 80,
+      "plot": 1,
+      "grapes": 4,
+      "deepest": 101,
+      "seeds": [
+        "item_seed_brigandini_grape"
+      ],
+      "world": 1492271417,
+      "hp": 100,
+      "points": 0,
+      "grip": 2,
+      "lightDamage": 60
+    },
+    {
+      "title": "Segunda uva",
+      "xp": 1530,
+      "level": 64,
+      "scene": "farm",
+      "floor": 80,
+      "plot": 2,
+      "grapes": 6,
+      "deepest": 101,
+      "seeds": [
+        "item_seed_brigandini_grape"
+      ],
+      "world": 1492271417,
+      "hp": 100,
+      "points": 0,
+      "grip": 2,
+      "lightDamage": 60
+    },
+    {
+      "title": "Restauração após colher",
+      "xp": 1530,
+      "level": 64,
+      "scene": "farm",
+      "floor": 80,
+      "plot": 2,
+      "grapes": 6,
+      "deepest": 101,
+      "seeds": [
+        "item_seed_brigandini_grape"
+      ],
+      "world": 1492271417,
+      "hp": 100,
+      "points": 0,
+      "grip": 2,
+      "lightDamage": 60
+    },
+    {
+      "title": "Novo personagem na fazenda",
+      "xp": 0,
+      "level": 1,
+      "scene": "farm",
+      "floor": 1,
+      "plot": 0,
+      "grapes": 0,
+      "deepest": 0,
+      "world": 1226373989,
+      "hp": 100,
+      "points": 0,
+      "grip": 0,
+      "lightDamage": 22
+    },
+    {
+      "title": "Primeira entrada no andar 1",
+      "xp": 15,
+      "level": 1,
+      "scene": "cave",
+      "floor": 1,
+      "plot": 0,
+      "grapes": 0,
+      "deepest": 1,
+      "world": 1226373989,
+      "hp": 100,
+      "points": 0,
+      "grip": 0,
+      "lightDamage": 22
+    },
+    {
+      "title": "Reentrada no andar 1",
+      "xp": 15,
+      "level": 1,
+      "scene": "cave",
+      "floor": 1,
+      "plot": 0,
+      "grapes": 0,
+      "deepest": 1,
+      "world": 1226373989,
+      "hp": 100,
+      "points": 0,
+      "grip": 0,
+      "lightDamage": 22
+    },
+    {
+      "title": "Restauração na caverna",
+      "xp": 15,
+      "level": 1,
+      "scene": "cave",
+      "floor": 1,
+      "plot": 0,
+      "grapes": 0,
+      "deepest": 1,
+      "world": 1226373989,
+      "hp": 100,
+      "points": 0,
+      "grip": 0,
+      "lightDamage": 22
+    }
+  ]
+}

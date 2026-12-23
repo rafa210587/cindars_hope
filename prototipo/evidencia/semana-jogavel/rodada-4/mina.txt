@@ -1,0 +1,3 @@
+tela 412 780;botao Iniciar campanha;esperar 1400;e;e;e;e;e;esperar 1500;foto;m;botao Ir para Caverna;esperar 1300;x;esperar 850;x;foto;d 900;foto;m
+undefined;reabrir;esperar 1500;botao Continuar campanha;esperar 1750;foto;m;botao Ir para Caverna;esperar 1300;x;esperar 850;x;foto;d 1000;foto;m;undefined
+Escape;x;esperar 800;x;foto;d 1000;foto;m;botao Escada de saída;ver Sair para a fazenda;foto;botao Sair para a fazenda;esperar 1400;foto

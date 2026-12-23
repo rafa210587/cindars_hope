@@ -1,0 +1,486 @@
+[
+  {
+    "action": "Save integral R2, fazenda no Véu",
+    "day": 71,
+    "weather": "Chuva",
+    "gold": 78,
+    "water": 0,
+    "seeds": 0,
+    "grapes": 0,
+    "wine": 0,
+    "plots": [
+      {
+        "seed": null,
+        "age": 0,
+        "watered": true
+      },
+      {
+        "seed": null,
+        "age": 0,
+        "watered": true
+      },
+      {
+        "seed": null,
+        "age": 0,
+        "watered": true
+      }
+    ],
+    "job": null,
+    "shipment": 0,
+    "receipt": 0
+  },
+  {
+    "action": "Compra em estação",
+    "day": 72,
+    "weather": "Sol",
+    "gold": 18,
+    "water": 0,
+    "seeds": 3,
+    "grapes": 0,
+    "wine": 0,
+    "plots": [
+      {
+        "seed": null,
+        "age": 0,
+        "watered": false
+      },
+      {
+        "seed": null,
+        "age": 0,
+        "watered": false
+      },
+      {
+        "seed": null,
+        "age": 0,
+        "watered": false
+      }
+    ],
+    "job": null,
+    "shipment": 0,
+    "receipt": 0
+  },
+  {
+    "action": "Retomada",
+    "day": 72,
+    "weather": "Sol",
+    "gold": 18,
+    "water": 0,
+    "seeds": 3,
+    "grapes": 0,
+    "wine": 0,
+    "plots": [
+      {
+        "seed": null,
+        "age": 0,
+        "watered": false
+      },
+      {
+        "seed": null,
+        "age": 0,
+        "watered": false
+      },
+      {
+        "seed": null,
+        "age": 0,
+        "watered": false
+      }
+    ],
+    "job": null,
+    "shipment": 0,
+    "receipt": 0
+  },
+  {
+    "action": "Amanhecer no vinhedo",
+    "day": 73,
+    "weather": "Sol",
+    "gold": 18,
+    "water": 2,
+    "seeds": 0,
+    "grapes": 0,
+    "wine": 0,
+    "plots": [
+      {
+        "seed": "item_seed_brigandini_grape",
+        "age": 1,
+        "watered": false
+      },
+      {
+        "seed": "item_seed_brigandini_grape",
+        "age": 1,
+        "watered": false
+      },
+      {
+        "seed": "item_seed_brigandini_grape",
+        "age": 1,
+        "watered": false
+      }
+    ],
+    "job": null,
+    "shipment": 0,
+    "receipt": 0
+  },
+  {
+    "action": "Amanhecer no vinhedo",
+    "day": 74,
+    "weather": "Nublado",
+    "gold": 18,
+    "water": 2,
+    "seeds": 0,
+    "grapes": 0,
+    "wine": 0,
+    "plots": [
+      {
+        "seed": "item_seed_brigandini_grape",
+        "age": 2,
+        "watered": false
+      },
+      {
+        "seed": "item_seed_brigandini_grape",
+        "age": 2,
+        "watered": false
+      },
+      {
+        "seed": "item_seed_brigandini_grape",
+        "age": 2,
+        "watered": false
+      }
+    ],
+    "job": null,
+    "shipment": 0,
+    "receipt": 0
+  },
+  {
+    "action": "Amanhecer no vinhedo",
+    "day": 75,
+    "weather": "Tempestade",
+    "gold": 18,
+    "water": 2,
+    "seeds": 0,
+    "grapes": 0,
+    "wine": 0,
+    "plots": [
+      {
+        "seed": "item_seed_brigandini_grape",
+        "age": 3,
+        "watered": true
+      },
+      {
+        "seed": "item_seed_brigandini_grape",
+        "age": 3,
+        "watered": true
+      },
+      {
+        "seed": "item_seed_brigandini_grape",
+        "age": 3,
+        "watered": true
+      }
+    ],
+    "job": null,
+    "shipment": 0,
+    "receipt": 0
+  },
+  {
+    "action": "Amanhecer no vinhedo",
+    "day": 76,
+    "weather": "Chuva",
+    "gold": 18,
+    "water": 2,
+    "seeds": 0,
+    "grapes": 0,
+    "wine": 0,
+    "plots": [
+      {
+        "seed": "item_seed_brigandini_grape",
+        "age": 4,
+        "watered": true
+      },
+      {
+        "seed": "item_seed_brigandini_grape",
+        "age": 4,
+        "watered": true
+      },
+      {
+        "seed": "item_seed_brigandini_grape",
+        "age": 4,
+        "watered": true
+      }
+    ],
+    "job": null,
+    "shipment": 0,
+    "receipt": 0
+  },
+  {
+    "action": "Amanhecer no vinhedo",
+    "day": 77,
+    "weather": "Sol",
+    "gold": 18,
+    "water": 2,
+    "seeds": 0,
+    "grapes": 0,
+    "wine": 0,
+    "plots": [
+      {
+        "seed": "item_seed_brigandini_grape",
+        "age": 5,
+        "watered": false
+      },
+      {
+        "seed": "item_seed_brigandini_grape",
+        "age": 5,
+        "watered": false
+      },
+      {
+        "seed": "item_seed_brigandini_grape",
+        "age": 5,
+        "watered": false
+      }
+    ],
+    "job": null,
+    "shipment": 0,
+    "receipt": 0
+  },
+  {
+    "action": "Amanhecer no vinhedo",
+    "day": 78,
+    "weather": "Sol",
+    "gold": 18,
+    "water": 2,
+    "seeds": 0,
+    "grapes": 0,
+    "wine": 0,
+    "plots": [
+      {
+        "seed": "item_seed_brigandini_grape",
+        "age": 6,
+        "watered": false
+      },
+      {
+        "seed": "item_seed_brigandini_grape",
+        "age": 6,
+        "watered": false
+      },
+      {
+        "seed": "item_seed_brigandini_grape",
+        "age": 6,
+        "watered": false
+      }
+    ],
+    "job": null,
+    "shipment": 0,
+    "receipt": 0
+  },
+  {
+    "action": "Amanhecer no vinhedo",
+    "day": 79,
+    "weather": "Sol",
+    "gold": 18,
+    "water": 2,
+    "seeds": 0,
+    "grapes": 0,
+    "wine": 0,
+    "plots": [
+      {
+        "seed": "item_seed_brigandini_grape",
+        "age": 7,
+        "watered": false
+      },
+      {
+        "seed": "item_seed_brigandini_grape",
+        "age": 7,
+        "watered": false
+      },
+      {
+        "seed": "item_seed_brigandini_grape",
+        "age": 7,
+        "watered": false
+      }
+    ],
+    "job": null,
+    "shipment": 0,
+    "receipt": 0
+  },
+  {
+    "action": "Vindima",
+    "day": 79,
+    "weather": "Sol",
+    "gold": 18,
+    "water": 2,
+    "seeds": 0,
+    "grapes": 6,
+    "wine": 0,
+    "plots": [
+      {
+        "seed": "item_seed_brigandini_grape",
+        "age": 3,
+        "watered": false
+      },
+      {
+        "seed": "item_seed_brigandini_grape",
+        "age": 3,
+        "watered": false
+      },
+      {
+        "seed": "item_seed_brigandini_grape",
+        "age": 3,
+        "watered": false
+      }
+    ],
+    "job": null,
+    "shipment": 0,
+    "receipt": 0
+  },
+  {
+    "action": "Barril iniciado",
+    "day": 79,
+    "weather": "Sol",
+    "gold": 18,
+    "water": 2,
+    "seeds": 0,
+    "grapes": 1,
+    "wine": 0,
+    "plots": [
+      {
+        "seed": "item_seed_brigandini_grape",
+        "age": 3,
+        "watered": false
+      },
+      {
+        "seed": "item_seed_brigandini_grape",
+        "age": 3,
+        "watered": false
+      },
+      {
+        "seed": "item_seed_brigandini_grape",
+        "age": 3,
+        "watered": false
+      }
+    ],
+    "job": {
+      "ready": 81
+    },
+    "shipment": 0,
+    "receipt": 0
+  },
+  {
+    "action": "Barril após recarga",
+    "day": 79,
+    "weather": "Sol",
+    "gold": 18,
+    "water": 2,
+    "seeds": 0,
+    "grapes": 1,
+    "wine": 0,
+    "plots": [
+      {
+        "seed": "item_seed_brigandini_grape",
+        "age": 3,
+        "watered": false
+      },
+      {
+        "seed": "item_seed_brigandini_grape",
+        "age": 3,
+        "watered": false
+      },
+      {
+        "seed": "item_seed_brigandini_grape",
+        "age": 3,
+        "watered": false
+      }
+    ],
+    "job": {
+      "ready": 81
+    },
+    "shipment": 0,
+    "receipt": 0
+  },
+  {
+    "action": "Vinho recolhido",
+    "day": 81,
+    "weather": "Chuva",
+    "gold": 18,
+    "water": 2,
+    "seeds": 0,
+    "grapes": 1,
+    "wine": 3,
+    "plots": [
+      {
+        "seed": "item_seed_brigandini_grape",
+        "age": 4,
+        "watered": true
+      },
+      {
+        "seed": "item_seed_brigandini_grape",
+        "age": 4,
+        "watered": true
+      },
+      {
+        "seed": "item_seed_brigandini_grape",
+        "age": 4,
+        "watered": true
+      }
+    ],
+    "job": null,
+    "shipment": 0,
+    "receipt": 0
+  },
+  {
+    "action": "Três garrafas despachadas",
+    "day": 81,
+    "weather": "Chuva",
+    "gold": 18,
+    "water": 2,
+    "seeds": 0,
+    "grapes": 1,
+    "wine": 0,
+    "plots": [
+      {
+        "seed": "item_seed_brigandini_grape",
+        "age": 4,
+        "watered": true
+      },
+      {
+        "seed": "item_seed_brigandini_grape",
+        "age": 4,
+        "watered": true
+      },
+      {
+        "seed": "item_seed_brigandini_grape",
+        "age": 4,
+        "watered": true
+      }
+    ],
+    "job": null,
+    "shipment": 3,
+    "receipt": 0
+  },
+  {
+    "action": "Remessa paga",
+    "day": 82,
+    "weather": "Sol",
+    "gold": 378,
+    "water": 2,
+    "seeds": 0,
+    "grapes": 1,
+    "wine": 0,
+    "plots": [
+      {
+        "seed": "item_seed_brigandini_grape",
+        "age": 5,
+        "watered": false
+      },
+      {
+        "seed": "item_seed_brigandini_grape",
+        "age": 5,
+        "watered": false
+      },
+      {
+        "seed": "item_seed_brigandini_grape",
+        "age": 5,
+        "watered": false
+      }
+    ],
+    "job": null,
+    "shipment": 0,
+    "receipt": 360
+  }
+]

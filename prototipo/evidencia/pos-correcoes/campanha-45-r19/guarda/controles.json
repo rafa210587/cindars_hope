@@ -1,0 +1,101 @@
+[
+  {
+    "width": 1024,
+    "height": 720,
+    "touch": false,
+    "initial": {
+      "active": false,
+      "energy": 100,
+      "clock": 53155.86480002657,
+      "speed": 0.96,
+      "scene": "cave"
+    },
+    "held": {
+      "active": true,
+      "energy": 55.70099999999998,
+      "clock": 53158.331200026674,
+      "speed": 0.432,
+      "scene": "cave"
+    },
+    "released": {
+      "active": false,
+      "energy": 55.70099999999998,
+      "clock": 53158.331200026674,
+      "speed": 0.96,
+      "scene": "cave"
+    },
+    "cancelled": {
+      "active": false,
+      "energy": 54.70099999999998,
+      "clock": 53158.331200026674,
+      "speed": 0.96,
+      "scene": "cave"
+    }
+  },
+  {
+    "width": 412,
+    "height": 850,
+    "touch": true,
+    "initial": {
+      "active": false,
+      "energy": 100,
+      "clock": 53155.78430002657,
+      "speed": 0.96,
+      "scene": "cave"
+    },
+    "held": {
+      "active": true,
+      "energy": 55.80539999914166,
+      "clock": 53158.18400002663,
+      "speed": 0.432,
+      "scene": "cave"
+    },
+    "released": {
+      "active": false,
+      "energy": 55.80539999914166,
+      "clock": 53158.18400002663,
+      "speed": 0.96,
+      "scene": "cave"
+    },
+    "cancelled": {
+      "active": false,
+      "energy": 52.116200001716585,
+      "clock": 53158.33340002649,
+      "speed": 0.96,
+      "scene": "cave"
+    }
+  },
+  {
+    "width": 850,
+    "height": 412,
+    "touch": true,
+    "initial": {
+      "active": false,
+      "energy": 100,
+      "clock": 53155.812500026615,
+      "speed": 0.96,
+      "scene": "cave"
+    },
+    "held": {
+      "active": true,
+      "energy": 56.49120000171662,
+      "clock": 53158.17410002652,
+      "speed": 0.432,
+      "scene": "cave"
+    },
+    "released": {
+      "active": false,
+      "energy": 56.49120000171662,
+      "clock": 53158.17410002652,
+      "speed": 0.96,
+      "scene": "cave"
+    },
+    "cancelled": {
+      "active": false,
+      "energy": 52.748000000000005,
+      "clock": 53158.32650002661,
+      "speed": 0.96,
+      "scene": "cave"
+    }
+  }
+]

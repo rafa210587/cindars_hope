@@ -1,0 +1,185 @@
+{
+  "scope": "R30–R34 completas; janelas móveis de até 90 segundos ativos da campanha dentro da mesma visita ao mesmo andar",
+  "complete": [
+    {
+      "round": 30,
+      "floors": [
+        85
+      ],
+      "count": 54,
+      "peak": {
+        "floor": 85,
+        "firstMs": 2160988,
+        "lastMs": 2192187,
+        "count": 16,
+        "openingStock": 16,
+        "closingStock": 0,
+        "netHP": 704
+      }
+    },
+    {
+      "round": 31,
+      "floors": [
+        85,
+        80,
+        81
+      ],
+      "count": 50,
+      "peak": {
+        "floor": 81,
+        "firstMs": 1552596,
+        "lastMs": 1630831,
+        "count": 15,
+        "openingStock": 16,
+        "closingStock": 1,
+        "netHP": 607
+      }
+    },
+    {
+      "round": 32,
+      "floors": [
+        75,
+        76,
+        77,
+        85
+      ],
+      "count": 63,
+      "peak": {
+        "floor": 85,
+        "firstMs": 1917521,
+        "lastMs": 1975797,
+        "count": 18,
+        "openingStock": 18,
+        "closingStock": 0,
+        "netHP": 779
+      }
+    },
+    {
+      "round": 33,
+      "floors": [
+        75
+      ],
+      "count": 70,
+      "peak": {
+        "floor": 75,
+        "firstMs": 2114482,
+        "lastMs": 2191494,
+        "count": 18,
+        "openingStock": 18,
+        "closingStock": 0,
+        "netHP": 747
+      }
+    },
+    {
+      "round": 34,
+      "floors": [
+        75,
+        76,
+        77,
+        78,
+        79,
+        80
+      ],
+      "count": 78,
+      "peak": {
+        "floor": 78,
+        "firstMs": 2113729,
+        "lastMs": 2167439,
+        "count": 11,
+        "openingStock": 15,
+        "closingStock": 4,
+        "netHP": 583
+      }
+    }
+  ],
+  "r34": {
+    "goldOpening": 230071,
+    "goldClosing": 224520,
+    "stockOpening": 17,
+    "stockClosing": 5,
+    "purchases": 100,
+    "costs": 4000,
+    "actualPrices": [
+      40
+    ],
+    "purchaseDays": 26,
+    "maxInDay": 5,
+    "bagSize": 40,
+    "free": 0,
+    "room": 94,
+    "stackLimit": 99,
+    "buyingPower": 5613,
+    "potionBudgetShare": 0.01738593738454651,
+    "merchant": [
+      {
+        "id": "188-75",
+        "hasMerchant": true,
+        "offers": [
+          [
+            "item_consumable_repair_kit_superior",
+            1,
+            180
+          ],
+          [
+            "item_essence_arcane",
+            1,
+            82
+          ],
+          [
+            "item_consumable_food_bread",
+            3,
+            30
+          ]
+        ]
+      },
+      {
+        "id": "188-76",
+        "hasMerchant": true,
+        "offers": [
+          [
+            "item_essence_arcane",
+            1,
+            82
+          ],
+          [
+            "item_consumable_repair_kit_superior",
+            1,
+            180
+          ],
+          [
+            "item_material_wood",
+            5,
+            25
+          ]
+        ]
+      },
+      {
+        "id": "188-77",
+        "hasMerchant": false,
+        "offers": []
+      },
+      {
+        "id": "188-78",
+        "hasMerchant": false,
+        "offers": []
+      },
+      {
+        "id": "188-79",
+        "hasMerchant": false,
+        "offers": []
+      },
+      {
+        "id": "188-80",
+        "hasMerchant": false,
+        "offers": []
+      }
+    ]
+  },
+  "isolatedShop": {
+    "price": 40,
+    "units": 5,
+    "spent": 200,
+    "sixth": "Estoque esgotado.",
+    "cave": "Este comerciante atende em outro local."
+  }
+}

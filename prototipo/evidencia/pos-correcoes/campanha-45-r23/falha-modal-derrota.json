@@ -1,0 +1,11 @@
+{
+  "checkpoint": "2026-12-08T01:41:01.484Z",
+  "checkpointActive": 2050400.2077999983,
+  "observation": "2026-12-08T01:41:10.110Z",
+  "observationActive": 2058591,
+  "hp": 0,
+  "run": 131,
+  "floor": 66,
+  "error": "Uncaught TypeError: ev.target.matches is not a function",
+  "discardedMs": 8190.792200001655
+}

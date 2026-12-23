@@ -1,0 +1,72 @@
+{
+  "final": {
+    "file": "partida-final.json",
+    "sha256": "4eb8bd6af922395c8d2283bc00a07291aab0e8ab51466ff881066418a071212f",
+    "restored": true,
+    "scene": "town",
+    "run": 159,
+    "floor": 1,
+    "level": 67,
+    "xp": 0,
+    "hp": 150,
+    "gold": 0,
+    "limits": {
+      "hp": 150,
+      "energy": 116,
+      "mana": 180
+    },
+    "attributes": {
+      "strength": 12,
+      "constitution": 10,
+      "dexterity": 10,
+      "breath": 8,
+      "intelligence": 16,
+      "willpower": 10
+    },
+    "unspentAttributePoints": 0,
+    "skillPoints": 0,
+    "purchasedRanks": 38,
+    "slots": [
+      "skill_magic_lightning_chain",
+      "skill_magic_toxic_cloud",
+      "skill_magic_elemental_ward",
+      "skill_magic_fire_spark"
+    ],
+    "weapon": null
+  },
+  "first91": {
+    "file": "checkpoint-primeiro-91.json",
+    "sha256": "47c146abd7acfdb85aa213c2f73653d1ca86b7610e426bd332c7fe822283ebd6",
+    "restored": true,
+    "scene": "cave",
+    "run": 153,
+    "floor": 91,
+    "level": 67,
+    "xp": 11234,
+    "hp": 116,
+    "gold": 250243,
+    "limits": {
+      "hp": 150,
+      "energy": 116,
+      "mana": 180
+    },
+    "attributes": {
+      "strength": 12,
+      "constitution": 10,
+      "dexterity": 10,
+      "breath": 8,
+      "intelligence": 16,
+      "willpower": 10
+    },
+    "unspentAttributePoints": 0,
+    "skillPoints": 0,
+    "purchasedRanks": 38,
+    "slots": [
+      "skill_magic_lightning_chain",
+      "skill_magic_toxic_cloud",
+      "skill_magic_elemental_ward",
+      "skill_ranged_bleeding_arrow"
+    ],
+    "weapon": "weapon_bow_meteoric"
+  }
+}

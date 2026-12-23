@@ -1,0 +1,36 @@
+{
+  "ko": {
+    "panel": "corpse",
+    "hud": "0",
+    "saved": {
+      "hp": 0,
+      "dead": true,
+      "floor": 5
+    }
+  },
+  "later": {
+    "panel": "corpse",
+    "hud": "0",
+    "saved": {
+      "hp": 0,
+      "dead": true,
+      "floor": 5
+    }
+  },
+  "reload": {
+    "panel": "corpse",
+    "hud": "0",
+    "saved": {
+      "hp": 0,
+      "dead": true,
+      "floor": 5
+    }
+  },
+  "recovered": {
+    "scene": "town",
+    "hp": 100,
+    "dead": false,
+    "corpse": 5
+  },
+  "errors": []
+}

@@ -1,0 +1,1713 @@
+{
+  "caveEntries": [
+    {
+      "run": 59,
+      "floor": 95,
+      "hp": 100,
+      "arrows": 113
+    },
+    {
+      "run": 59,
+      "floor": 96,
+      "hp": 79,
+      "arrows": 96
+    },
+    {
+      "run": 59,
+      "floor": 97,
+      "hp": 85,
+      "arrows": 94
+    },
+    {
+      "run": 59,
+      "floor": 98,
+      "hp": 64,
+      "arrows": 92
+    }
+  ],
+  "wool": {
+    "day": 790,
+    "woolSpent": {
+      "before": 3,
+      "after": 1,
+      "change": -2
+    },
+    "cloth": {
+      "before": 0,
+      "after": 1,
+      "change": 1
+    },
+    "shipped": 1,
+    "settlementDay": 791,
+    "wholeReceipt": 7026
+  },
+  "simultaneousCompanionJobs": {
+    "day": 809,
+    "feed": {
+      "before": 7,
+      "after": 6,
+      "change": -1
+    },
+    "stone": {
+      "before": 36,
+      "after": 38,
+      "change": 2
+    },
+    "sheepFedOn": 809,
+    "roles": [
+      8,
+      5
+    ]
+  },
+  "firstSheepReplacement": [
+    {
+      "day": 808,
+      "gold": {
+        "before": 56221,
+        "after": 56041,
+        "change": -180
+      }
+    }
+  ],
+  "feedPurchases": [
+    {
+      "day": 818,
+      "feed": {
+        "before": 0,
+        "after": 5,
+        "change": 5
+      },
+      "gold": {
+        "before": 56267,
+        "after": 56262,
+        "change": -5
+      }
+    },
+    {
+      "day": 818,
+      "feed": {
+        "before": 5,
+        "after": 10,
+        "change": 5
+      },
+      "gold": {
+        "before": 56262,
+        "after": 56257,
+        "change": -5
+      }
+    },
+    {
+      "day": 818,
+      "feed": {
+        "before": 10,
+        "after": 15,
+        "change": 5
+      },
+      "gold": {
+        "before": 56257,
+        "after": 56252,
+        "change": -5
+      }
+    },
+    {
+      "day": 818,
+      "feed": {
+        "before": 15,
+        "after": 20,
+        "change": 5
+      },
+      "gold": {
+        "before": 56252,
+        "after": 56247,
+        "change": -5
+      }
+    },
+    {
+      "day": 828,
+      "feed": {
+        "before": 10,
+        "after": 15,
+        "change": 5
+      },
+      "gold": {
+        "before": 56135,
+        "after": 56130,
+        "change": -5
+      }
+    },
+    {
+      "day": 828,
+      "feed": {
+        "before": 15,
+        "after": 20,
+        "change": 5
+      },
+      "gold": {
+        "before": 56130,
+        "after": 56125,
+        "change": -5
+      }
+    },
+    {
+      "day": 830,
+      "feed": {
+        "before": 18,
+        "after": 23,
+        "change": 5
+      },
+      "gold": {
+        "before": 56549,
+        "after": 56544,
+        "change": -5
+      }
+    },
+    {
+      "day": 836,
+      "feed": {
+        "before": 17,
+        "after": 22,
+        "change": 5
+      },
+      "gold": {
+        "before": 57012,
+        "after": 57007,
+        "change": -5
+      }
+    },
+    {
+      "day": 839,
+      "feed": {
+        "before": 19,
+        "after": 24,
+        "change": 5
+      },
+      "gold": {
+        "before": 57007,
+        "after": 57002,
+        "change": -5
+      }
+    }
+  ],
+  "zrix": {
+    "timestamp": "2026-12-07T18:01:25.683Z",
+    "activeMs": 599089,
+    "action": "Desconto de resgate de Zrix liberado",
+    "day": 786,
+    "run": 65,
+    "friend": 46,
+    "q2": {
+      "n": 1,
+      "done": true
+    },
+    "q3": {
+      "n": 1,
+      "done": true
+    }
+  },
+  "tovin": {
+    "completed": [
+      {
+        "part": 1,
+        "day": 809,
+        "gold": {
+          "before": 56041,
+          "after": 56085,
+          "change": 44
+        },
+        "xp": {
+          "before": 0,
+          "after": 51,
+          "change": 51
+        },
+        "friend": 8
+      },
+      {
+        "part": 2,
+        "day": 817,
+        "gold": {
+          "before": 56085,
+          "after": 56267,
+          "change": 182
+        },
+        "xp": {
+          "before": 51,
+          "after": 285,
+          "change": 234
+        },
+        "friend": 38
+      },
+      {
+        "part": 3,
+        "day": 821,
+        "gold": {
+          "before": 56247,
+          "after": 56665,
+          "change": 418
+        },
+        "xp": {
+          "before": 285,
+          "after": 931,
+          "change": 646
+        },
+        "friend": 47
+      }
+    ],
+    "unlocked": true,
+    "contacts": {
+      "npc_tovin": true,
+      "npc_zrix": true,
+      "npc_dagna": true,
+      "npc_pip": true,
+      "npc_renko": true
+    }
+  },
+  "festivals": [
+    {
+      "id": "fq_caravana",
+      "day": 805,
+      "wins": 2,
+      "gold": {
+        "before": 56975,
+        "after": 57035,
+        "change": 60
+      },
+      "xp": {
+        "before": 0,
+        "after": 80,
+        "change": 80
+      }
+    },
+    {
+      "id": "fq_torneio",
+      "day": 840,
+      "wins": 3,
+      "gold": {
+        "before": 57002,
+        "after": 57072,
+        "change": 70
+      },
+      "xp": {
+        "before": 7974,
+        "after": 8084,
+        "change": 110
+      }
+    }
+  ],
+  "simultaneousEffects": [
+    {
+      "floor": 40,
+      "run": 65,
+      "creatures": [
+        {
+          "id": "65-40-enemy_veilkin_witch0",
+          "type": "enemy_veilkin_witch",
+          "life": 54,
+          "periodic": {
+            "status_bleed": {
+              "remaining": 5,
+              "damage": 2,
+              "next": 47469.641600019364
+            },
+            "status_burn": {
+              "remaining": 4,
+              "damage": 3,
+              "next": 47470.39140001932
+            }
+          }
+        }
+      ],
+      "arrow": {
+        "clock": 47468.79150001922,
+        "ammo": 112,
+        "mana": 100,
+        "energy": 84.2848099997282,
+        "feedback": "Flecha Sangrante · Veilkin Witch · −15 PV",
+        "foes": [
+          {
+            "id": "65-40-enemy_veilkin_witch0",
+            "type": "enemy_veilkin_witch",
+            "life": 63,
+            "periodic": {
+              "status_bleed": {
+                "remaining": 5,
+                "damage": 2,
+                "next": 47469.641600019364
+              }
+            }
+          }
+        ]
+      },
+      "fire": {
+        "clock": 47469.54230001917,
+        "ammo": 112,
+        "mana": 76.60063999996187,
+        "energy": 85.7113299996376,
+        "feedback": "Cone de Chamas · conjurando",
+        "foes": [
+          {
+            "id": "65-40-enemy_veilkin_witch0",
+            "type": "enemy_veilkin_witch",
+            "life": 54,
+            "periodic": {
+              "status_bleed": {
+                "remaining": 5,
+                "damage": 2,
+                "next": 47469.641600019364
+              },
+              "status_burn": {
+                "remaining": 4,
+                "damage": 3,
+                "next": 47470.39140001932
+              }
+            }
+          }
+        ]
+      }
+    }
+  ],
+  "actualXpLosses": [
+    {
+      "run": 65,
+      "floor": 98,
+      "lost": 4165,
+      "retainedLevel": 63,
+      "coinsOnBody": 57618,
+      "panel": "Andar 98 · 57618 moedas deixadas\n\nPerda na derrota · 4165 XP. Seu nível foi preservado.\n\nArma principal deixada · Arco de ferro meteórico\n\nNa bolsa · 704 × Couro, 171 × Corrupted Blackstone Shard, 393 × Fibra e mais 31 tipos de item\n\nVolte ao andar 98 para recolher os pertences ou peça a Anya na Fonte por 30 moedas. O ouro do corpo pode cobrir a taxa.\n\nUma nova derrota substitui estes pertences pelos da próxima queda.\n\nUsar Lágrima da Deusa\nSem lágrima no corpo\nDespertar na Fonte\nNova incursão; os marcos permanecem\nAnotar esta situação"
+    },
+    {
+      "run": 66,
+      "floor": 97,
+      "lost": 1417,
+      "retainedLevel": 63,
+      "coinsOnBody": 57035,
+      "panel": "Andar 97 · 57035 moedas deixadas\n\nPerda na derrota · 1417 XP. Seu nível foi preservado.\n\nArma principal deixada · Arco de ferro meteórico\n\nNa bolsa · 704 × Couro, 171 × Corrupted Blackstone Shard, 395 × Fibra e mais 31 tipos de item\n\nVolte ao andar 97 para recolher os pertences ou peça a Anya na Fonte por 30 moedas. O ouro do corpo pode cobrir a taxa.\n\nUma nova derrota substitui estes pertences pelos da próxima queda.\n\nUsar Lágrima da Deusa\nSem lágrima no corpo\nDespertar na Fonte\nNova incursão; os marcos permanecem\nAnotar esta situação"
+    },
+    {
+      "run": 67,
+      "floor": 50,
+      "lost": 1875,
+      "retainedLevel": 63,
+      "coinsOnBody": 56665,
+      "panel": "Andar 50 · 56665 moedas deixadas\n\nPerda na derrota · 1875 XP. Seu nível foi preservado.\n\nArma principal deixada · Espada de aço\n\nNa bolsa · 704 × Couro, 171 × Corrupted Blackstone Shard, 395 × Fibra e mais 32 tipos de item\n\nVolte ao andar 50 para recolher os pertences ou peça a Anya na Fonte por 30 moedas. O ouro do corpo pode cobrir a taxa.\n\nUma nova derrota substitui estes pertences pelos da próxima queda.\n\nUsar Lágrima da Deusa\nSem lágrima no corpo\nDespertar na Fonte\nNova incursão; os marcos permanecem\nAnotar esta situação"
+    },
+    {
+      "run": 68,
+      "floor": 51,
+      "lost": 2612,
+      "retainedLevel": 63,
+      "coinsOnBody": 56635,
+      "panel": "Andar 51 · 56635 moedas deixadas\n\nPerda na derrota · 2612 XP. Seu nível foi preservado.\n\nArma principal deixada · Espada de aço\n\nNa bolsa · 704 × Couro, 171 × Corrupted Blackstone Shard, 395 × Fibra e mais 32 tipos de item\n\nVolte ao andar 51 para recolher os pertences ou peça a Anya na Fonte por 30 moedas. O ouro do corpo pode cobrir a taxa.\n\nUma nova derrota substitui estes pertences pelos da próxima queda.\n\nUsar Lágrima da Deusa\nSem lágrima no corpo\nDespertar na Fonte\nNova incursão; os marcos permanecem\nAnotar esta situação"
+    },
+    {
+      "run": 69,
+      "floor": 50,
+      "lost": 883,
+      "retainedLevel": 63,
+      "coinsOnBody": 56605,
+      "panel": "Andar 50 · 56605 moedas deixadas\n\nPerda na derrota · 883 XP. Seu nível foi preservado.\n\nArma principal deixada · Espada de aço\n\nNa bolsa · 704 × Couro, 172 × Corrupted Blackstone Shard, 395 × Fibra e mais 32 tipos de item\n\nVolte ao andar 50 para recolher os pertences ou peça a Anya na Fonte por 30 moedas. O ouro do corpo pode cobrir a taxa.\n\nUma nova derrota substitui estes pertences pelos da próxima queda.\n\nUsar Lágrima da Deusa\nSem lágrima no corpo\nDespertar na Fonte\nNova incursão; os marcos permanecem\nAnotar esta situação"
+    },
+    {
+      "run": 70,
+      "floor": 51,
+      "lost": 1756,
+      "retainedLevel": 63,
+      "coinsOnBody": 56575,
+      "panel": "Andar 51 · 56575 moedas deixadas\n\nPerda na derrota · 1756 XP. Seu nível foi preservado.\n\nArma principal deixada · Espada de aço\n\nNa bolsa · 704 × Couro, 172 × Corrupted Blackstone Shard, 395 × Fibra e mais 32 tipos de item\n\nVolte ao andar 51 para recolher os pertences ou peça a Anya na Fonte por 30 moedas. O ouro do corpo pode cobrir a taxa.\n\nUma nova derrota substitui estes pertences pelos da próxima queda.\n\nUsar Lágrima da Deusa\nSem lágrima no corpo\nDespertar na Fonte\nNova incursão; os marcos permanecem\nAnotar esta situação"
+    },
+    {
+      "run": 71,
+      "floor": 50,
+      "lost": 386,
+      "retainedLevel": 63,
+      "coinsOnBody": 56470,
+      "panel": "Andar 50 · 56470 moedas deixadas\n\nPerda na derrota · 386 XP. Seu nível foi preservado.\n\nArma principal deixada · Espada de aço\n\nNa bolsa · 704 × Couro, 172 × Corrupted Blackstone Shard, 395 × Fibra e mais 32 tipos de item\n\nVolte ao andar 50 para recolher os pertences ou peça a Anya na Fonte por 30 moedas. O ouro do corpo pode cobrir a taxa.\n\nUma nova derrota substitui estes pertences pelos da próxima queda.\n\nUsar Lágrima da Deusa\nSem lágrima no corpo\nDespertar na Fonte\nNova incursão; os marcos permanecem\nAnotar esta situação"
+    },
+    {
+      "run": 72,
+      "floor": 50,
+      "lost": 826,
+      "retainedLevel": 63,
+      "coinsOnBody": 56440,
+      "panel": "Andar 50 · 56440 moedas deixadas\n\nPerda na derrota · 826 XP. Seu nível foi preservado.\n\nArma principal deixada · Espada de aço\n\nNa bolsa · 704 × Couro, 172 × Corrupted Blackstone Shard, 395 × Fibra e mais 32 tipos de item\n\nVolte ao andar 50 para recolher os pertences ou peça a Anya na Fonte por 30 moedas. O ouro do corpo pode cobrir a taxa.\n\nUma nova derrota substitui estes pertences pelos da próxima queda.\n\nUsar Lágrima da Deusa\nSem lágrima no corpo\nDespertar na Fonte\nNova incursão; os marcos permanecem\nAnotar esta situação"
+    }
+  ],
+  "steelRoute": [
+    {
+      "run": 67,
+      "floor": 50,
+      "kills": 5955,
+      "weapon": "weapon_sword_steel",
+      "spell": "spell_ice_nova"
+    },
+    {
+      "run": 68,
+      "floor": 50,
+      "kills": 5962,
+      "weapon": "weapon_sword_steel",
+      "spell": "spell_ice_nova"
+    },
+    {
+      "run": 68,
+      "floor": 51,
+      "kills": 5972,
+      "weapon": "weapon_sword_steel",
+      "spell": "spell_ice_nova"
+    },
+    {
+      "run": 69,
+      "floor": 50,
+      "kills": 5974,
+      "weapon": "weapon_sword_steel",
+      "spell": "spell_ice_nova"
+    },
+    {
+      "run": 70,
+      "floor": 50,
+      "kills": 5981,
+      "weapon": "weapon_sword_steel",
+      "spell": "spell_ice_nova"
+    },
+    {
+      "run": 70,
+      "floor": 51,
+      "kills": 5993,
+      "weapon": "weapon_sword_steel",
+      "spell": "spell_ice_nova"
+    },
+    {
+      "run": 71,
+      "floor": 50,
+      "kills": 5993,
+      "weapon": "weapon_sword_steel",
+      "spell": "spell_ice_nova"
+    },
+    {
+      "run": 72,
+      "floor": 50,
+      "kills": 5999,
+      "weapon": "weapon_sword_steel",
+      "spell": "spell_ice_nova"
+    },
+    {
+      "run": 73,
+      "floor": 50,
+      "kills": 6009,
+      "weapon": "weapon_sword_steel",
+      "spell": "spell_ice_nova"
+    },
+    {
+      "run": 73,
+      "floor": 51,
+      "kills": 6038,
+      "weapon": "weapon_sword_steel",
+      "spell": "spell_ice_nova"
+    },
+    {
+      "run": 73,
+      "floor": 52,
+      "kills": 6044,
+      "weapon": "weapon_sword_steel",
+      "spell": "spell_ice_nova"
+    },
+    {
+      "run": 73,
+      "floor": 53,
+      "kills": 6063,
+      "weapon": "weapon_sword_steel",
+      "spell": "spell_ice_nova"
+    },
+    {
+      "run": 73,
+      "floor": 54,
+      "kills": 6068,
+      "weapon": "weapon_sword_steel",
+      "spell": "spell_ice_nova"
+    }
+  ],
+  "steelBreaks": [
+    {
+      "timestamp": "2026-12-07T18:53:33.660Z",
+      "activeMs": 2449408,
+      "action": "Espada de aço quebrada em combate",
+      "run": 73,
+      "floor": 52,
+      "weapon": "weapon_sword_steel",
+      "integrity": 0,
+      "stats": [
+        {
+          "id": "reach",
+          "label": "Alcance do golpe",
+          "group": "Ataque",
+          "value": 64.51,
+          "unit": "px",
+          "lowerBetter": false
+        },
+        {
+          "id": "speed",
+          "label": "Velocidade de caminhada",
+          "group": "Mobilidade",
+          "value": 96,
+          "unit": "%",
+          "lowerBetter": false
+        }
+      ]
+    }
+  ],
+  "steelRepairs": [
+    {
+      "gold": {
+        "before": 56545,
+        "after": 56470,
+        "change": -75
+      },
+      "integrity": 100
+    },
+    {
+      "gold": {
+        "before": 56410,
+        "after": 56335,
+        "change": -75
+      },
+      "integrity": 100
+    }
+  ],
+  "rations": [
+    {
+      "id": "item_dish_vigil_soup",
+      "day": 823,
+      "floor": 52,
+      "satiety": {
+        "before": 0,
+        "after": 45,
+        "change": 45
+      },
+      "stamina": {
+        "before": 11.466800000906007,
+        "after": 19.75294000072481,
+        "change": 8.286139999818802
+      }
+    }
+  ],
+  "potionUses": [
+    {
+      "run": 59,
+      "floor": 95,
+      "count": {
+        "before": 20,
+        "after": 19,
+        "change": -1
+      },
+      "hp": {
+        "before": 45,
+        "after": 80,
+        "change": 35
+      }
+    },
+    {
+      "run": 59,
+      "floor": 95,
+      "count": {
+        "before": 19,
+        "after": 18,
+        "change": -1
+      },
+      "hp": {
+        "before": 42,
+        "after": 77,
+        "change": 35
+      }
+    },
+    {
+      "run": 59,
+      "floor": 95,
+      "count": {
+        "before": 18,
+        "after": 17,
+        "change": -1
+      },
+      "hp": {
+        "before": 46,
+        "after": 81,
+        "change": 35
+      }
+    },
+    {
+      "run": 59,
+      "floor": 95,
+      "count": {
+        "before": 17,
+        "after": 16,
+        "change": -1
+      },
+      "hp": {
+        "before": 48,
+        "after": 83,
+        "change": 35
+      }
+    },
+    {
+      "run": 59,
+      "floor": 95,
+      "count": {
+        "before": 16,
+        "after": 15,
+        "change": -1
+      },
+      "hp": {
+        "before": 54,
+        "after": 89,
+        "change": 35
+      }
+    },
+    {
+      "run": 59,
+      "floor": 95,
+      "count": {
+        "before": 15,
+        "after": 14,
+        "change": -1
+      },
+      "hp": {
+        "before": 53,
+        "after": 88,
+        "change": 35
+      }
+    },
+    {
+      "run": 59,
+      "floor": 95,
+      "count": {
+        "before": 14,
+        "after": 13,
+        "change": -1
+      },
+      "hp": {
+        "before": 75,
+        "after": 100,
+        "change": 25
+      }
+    },
+    {
+      "run": 59,
+      "floor": 95,
+      "count": {
+        "before": 13,
+        "after": 12,
+        "change": -1
+      },
+      "hp": {
+        "before": 74,
+        "after": 100,
+        "change": 26
+      }
+    },
+    {
+      "run": 59,
+      "floor": 95,
+      "count": {
+        "before": 12,
+        "after": 11,
+        "change": -1
+      },
+      "hp": {
+        "before": 75,
+        "after": 100,
+        "change": 25
+      }
+    },
+    {
+      "run": 59,
+      "floor": 95,
+      "count": {
+        "before": 11,
+        "after": 10,
+        "change": -1
+      },
+      "hp": {
+        "before": 75,
+        "after": 100,
+        "change": 25
+      }
+    },
+    {
+      "run": 59,
+      "floor": 96,
+      "count": {
+        "before": 10,
+        "after": 9,
+        "change": -1
+      },
+      "hp": {
+        "before": 74,
+        "after": 100,
+        "change": 26
+      }
+    },
+    {
+      "run": 59,
+      "floor": 96,
+      "count": {
+        "before": 9,
+        "after": 8,
+        "change": -1
+      },
+      "hp": {
+        "before": 78,
+        "after": 100,
+        "change": 22
+      }
+    },
+    {
+      "run": 59,
+      "floor": 96,
+      "count": {
+        "before": 8,
+        "after": 7,
+        "change": -1
+      },
+      "hp": {
+        "before": 75,
+        "after": 100,
+        "change": 25
+      }
+    },
+    {
+      "run": 59,
+      "floor": 96,
+      "count": {
+        "before": 7,
+        "after": 6,
+        "change": -1
+      },
+      "hp": {
+        "before": 78,
+        "after": 100,
+        "change": 22
+      }
+    },
+    {
+      "run": 59,
+      "floor": 96,
+      "count": {
+        "before": 6,
+        "after": 5,
+        "change": -1
+      },
+      "hp": {
+        "before": 76,
+        "after": 100,
+        "change": 24
+      }
+    },
+    {
+      "run": 59,
+      "floor": 96,
+      "count": {
+        "before": 5,
+        "after": 4,
+        "change": -1
+      },
+      "hp": {
+        "before": 77,
+        "after": 100,
+        "change": 23
+      }
+    },
+    {
+      "run": 59,
+      "floor": 97,
+      "count": {
+        "before": 4,
+        "after": 3,
+        "change": -1
+      },
+      "hp": {
+        "before": 78,
+        "after": 100,
+        "change": 22
+      }
+    },
+    {
+      "run": 59,
+      "floor": 97,
+      "count": {
+        "before": 3,
+        "after": 2,
+        "change": -1
+      },
+      "hp": {
+        "before": 78,
+        "after": 100,
+        "change": 22
+      }
+    },
+    {
+      "run": 59,
+      "floor": 97,
+      "count": {
+        "before": 2,
+        "after": 1,
+        "change": -1
+      },
+      "hp": {
+        "before": 70,
+        "after": 100,
+        "change": 30
+      }
+    },
+    {
+      "run": 59,
+      "floor": 97,
+      "count": {
+        "before": 1,
+        "after": 0,
+        "change": -1
+      },
+      "hp": {
+        "before": 73,
+        "after": 100,
+        "change": 27
+      }
+    },
+    {
+      "run": 65,
+      "floor": 95,
+      "count": {
+        "before": 20,
+        "after": 19,
+        "change": -1
+      },
+      "hp": {
+        "before": 59,
+        "after": 94,
+        "change": 35
+      }
+    },
+    {
+      "run": 65,
+      "floor": 95,
+      "count": {
+        "before": 19,
+        "after": 18,
+        "change": -1
+      },
+      "hp": {
+        "before": 46,
+        "after": 81,
+        "change": 35
+      }
+    },
+    {
+      "run": 65,
+      "floor": 95,
+      "count": {
+        "before": 18,
+        "after": 17,
+        "change": -1
+      },
+      "hp": {
+        "before": 71,
+        "after": 100,
+        "change": 29
+      }
+    },
+    {
+      "run": 65,
+      "floor": 95,
+      "count": {
+        "before": 17,
+        "after": 16,
+        "change": -1
+      },
+      "hp": {
+        "before": 72,
+        "after": 100,
+        "change": 28
+      }
+    },
+    {
+      "run": 65,
+      "floor": 95,
+      "count": {
+        "before": 16,
+        "after": 15,
+        "change": -1
+      },
+      "hp": {
+        "before": 72,
+        "after": 100,
+        "change": 28
+      }
+    },
+    {
+      "run": 65,
+      "floor": 95,
+      "count": {
+        "before": 15,
+        "after": 14,
+        "change": -1
+      },
+      "hp": {
+        "before": 73,
+        "after": 100,
+        "change": 27
+      }
+    },
+    {
+      "run": 65,
+      "floor": 95,
+      "count": {
+        "before": 14,
+        "after": 13,
+        "change": -1
+      },
+      "hp": {
+        "before": 75,
+        "after": 100,
+        "change": 25
+      }
+    },
+    {
+      "run": 65,
+      "floor": 95,
+      "count": {
+        "before": 13,
+        "after": 12,
+        "change": -1
+      },
+      "hp": {
+        "before": 75,
+        "after": 100,
+        "change": 25
+      }
+    },
+    {
+      "run": 65,
+      "floor": 96,
+      "count": {
+        "before": 12,
+        "after": 11,
+        "change": -1
+      },
+      "hp": {
+        "before": 72,
+        "after": 100,
+        "change": 28
+      }
+    },
+    {
+      "run": 65,
+      "floor": 96,
+      "count": {
+        "before": 11,
+        "after": 10,
+        "change": -1
+      },
+      "hp": {
+        "before": 78,
+        "after": 100,
+        "change": 22
+      }
+    },
+    {
+      "run": 65,
+      "floor": 96,
+      "count": {
+        "before": 10,
+        "after": 9,
+        "change": -1
+      },
+      "hp": {
+        "before": 76,
+        "after": 100,
+        "change": 24
+      }
+    },
+    {
+      "run": 65,
+      "floor": 96,
+      "count": {
+        "before": 9,
+        "after": 8,
+        "change": -1
+      },
+      "hp": {
+        "before": 74,
+        "after": 100,
+        "change": 26
+      }
+    },
+    {
+      "run": 65,
+      "floor": 96,
+      "count": {
+        "before": 8,
+        "after": 7,
+        "change": -1
+      },
+      "hp": {
+        "before": 76,
+        "after": 100,
+        "change": 24
+      }
+    },
+    {
+      "run": 65,
+      "floor": 97,
+      "count": {
+        "before": 7,
+        "after": 6,
+        "change": -1
+      },
+      "hp": {
+        "before": 78,
+        "after": 100,
+        "change": 22
+      }
+    },
+    {
+      "run": 65,
+      "floor": 97,
+      "count": {
+        "before": 6,
+        "after": 5,
+        "change": -1
+      },
+      "hp": {
+        "before": 77,
+        "after": 100,
+        "change": 23
+      }
+    },
+    {
+      "run": 65,
+      "floor": 97,
+      "count": {
+        "before": 5,
+        "after": 4,
+        "change": -1
+      },
+      "hp": {
+        "before": 72,
+        "after": 100,
+        "change": 28
+      }
+    },
+    {
+      "run": 65,
+      "floor": 97,
+      "count": {
+        "before": 4,
+        "after": 3,
+        "change": -1
+      },
+      "hp": {
+        "before": 70,
+        "after": 100,
+        "change": 30
+      }
+    },
+    {
+      "run": 65,
+      "floor": 97,
+      "count": {
+        "before": 3,
+        "after": 2,
+        "change": -1
+      },
+      "hp": {
+        "before": 70,
+        "after": 100,
+        "change": 30
+      }
+    },
+    {
+      "run": 65,
+      "floor": 97,
+      "count": {
+        "before": 2,
+        "after": 1,
+        "change": -1
+      },
+      "hp": {
+        "before": 78,
+        "after": 100,
+        "change": 22
+      }
+    },
+    {
+      "run": 65,
+      "floor": 97,
+      "count": {
+        "before": 1,
+        "after": 0,
+        "change": -1
+      },
+      "hp": {
+        "before": 77,
+        "after": 100,
+        "change": 23
+      }
+    },
+    {
+      "run": 66,
+      "floor": 95,
+      "count": {
+        "before": 20,
+        "after": 19,
+        "change": -1
+      },
+      "hp": {
+        "before": 63,
+        "after": 98,
+        "change": 35
+      }
+    },
+    {
+      "run": 66,
+      "floor": 95,
+      "count": {
+        "before": 19,
+        "after": 18,
+        "change": -1
+      },
+      "hp": {
+        "before": 76,
+        "after": 100,
+        "change": 24
+      }
+    },
+    {
+      "run": 66,
+      "floor": 95,
+      "count": {
+        "before": 18,
+        "after": 17,
+        "change": -1
+      },
+      "hp": {
+        "before": 74,
+        "after": 100,
+        "change": 26
+      }
+    },
+    {
+      "run": 66,
+      "floor": 95,
+      "count": {
+        "before": 17,
+        "after": 16,
+        "change": -1
+      },
+      "hp": {
+        "before": 71,
+        "after": 100,
+        "change": 29
+      }
+    },
+    {
+      "run": 66,
+      "floor": 95,
+      "count": {
+        "before": 16,
+        "after": 15,
+        "change": -1
+      },
+      "hp": {
+        "before": 63,
+        "after": 98,
+        "change": 35
+      }
+    },
+    {
+      "run": 66,
+      "floor": 95,
+      "count": {
+        "before": 15,
+        "after": 14,
+        "change": -1
+      },
+      "hp": {
+        "before": 77,
+        "after": 100,
+        "change": 23
+      }
+    },
+    {
+      "run": 66,
+      "floor": 95,
+      "count": {
+        "before": 14,
+        "after": 13,
+        "change": -1
+      },
+      "hp": {
+        "before": 70,
+        "after": 100,
+        "change": 30
+      }
+    },
+    {
+      "run": 66,
+      "floor": 95,
+      "count": {
+        "before": 13,
+        "after": 12,
+        "change": -1
+      },
+      "hp": {
+        "before": 71,
+        "after": 100,
+        "change": 29
+      }
+    },
+    {
+      "run": 66,
+      "floor": 95,
+      "count": {
+        "before": 12,
+        "after": 11,
+        "change": -1
+      },
+      "hp": {
+        "before": 77,
+        "after": 100,
+        "change": 23
+      }
+    },
+    {
+      "run": 66,
+      "floor": 95,
+      "count": {
+        "before": 11,
+        "after": 10,
+        "change": -1
+      },
+      "hp": {
+        "before": 73,
+        "after": 100,
+        "change": 27
+      }
+    },
+    {
+      "run": 66,
+      "floor": 95,
+      "count": {
+        "before": 10,
+        "after": 9,
+        "change": -1
+      },
+      "hp": {
+        "before": 76,
+        "after": 100,
+        "change": 24
+      }
+    },
+    {
+      "run": 66,
+      "floor": 95,
+      "count": {
+        "before": 9,
+        "after": 8,
+        "change": -1
+      },
+      "hp": {
+        "before": 75,
+        "after": 100,
+        "change": 25
+      }
+    },
+    {
+      "run": 66,
+      "floor": 95,
+      "count": {
+        "before": 8,
+        "after": 7,
+        "change": -1
+      },
+      "hp": {
+        "before": 68,
+        "after": 100,
+        "change": 32
+      }
+    },
+    {
+      "run": 66,
+      "floor": 96,
+      "count": {
+        "before": 7,
+        "after": 6,
+        "change": -1
+      },
+      "hp": {
+        "before": 77,
+        "after": 100,
+        "change": 23
+      }
+    },
+    {
+      "run": 66,
+      "floor": 96,
+      "count": {
+        "before": 6,
+        "after": 5,
+        "change": -1
+      },
+      "hp": {
+        "before": 72,
+        "after": 100,
+        "change": 28
+      }
+    },
+    {
+      "run": 66,
+      "floor": 96,
+      "count": {
+        "before": 5,
+        "after": 4,
+        "change": -1
+      },
+      "hp": {
+        "before": 78,
+        "after": 100,
+        "change": 22
+      }
+    },
+    {
+      "run": 66,
+      "floor": 96,
+      "count": {
+        "before": 4,
+        "after": 3,
+        "change": -1
+      },
+      "hp": {
+        "before": 76,
+        "after": 100,
+        "change": 24
+      }
+    },
+    {
+      "run": 66,
+      "floor": 96,
+      "count": {
+        "before": 3,
+        "after": 2,
+        "change": -1
+      },
+      "hp": {
+        "before": 76,
+        "after": 100,
+        "change": 24
+      }
+    },
+    {
+      "run": 66,
+      "floor": 96,
+      "count": {
+        "before": 2,
+        "after": 1,
+        "change": -1
+      },
+      "hp": {
+        "before": 75,
+        "after": 100,
+        "change": 25
+      }
+    },
+    {
+      "run": 66,
+      "floor": 97,
+      "count": {
+        "before": 1,
+        "after": 0,
+        "change": -1
+      },
+      "hp": {
+        "before": 75,
+        "after": 100,
+        "change": 25
+      }
+    },
+    {
+      "run": 73,
+      "floor": 50,
+      "count": {
+        "before": 20,
+        "after": 19,
+        "change": -1
+      },
+      "hp": {
+        "before": 60,
+        "after": 95,
+        "change": 35
+      }
+    },
+    {
+      "run": 73,
+      "floor": 50,
+      "count": {
+        "before": 19,
+        "after": 18,
+        "change": -1
+      },
+      "hp": {
+        "before": 59,
+        "after": 94,
+        "change": 35
+      }
+    },
+    {
+      "run": 73,
+      "floor": 50,
+      "count": {
+        "before": 18,
+        "after": 17,
+        "change": -1
+      },
+      "hp": {
+        "before": 59,
+        "after": 94,
+        "change": 35
+      }
+    },
+    {
+      "run": 73,
+      "floor": 50,
+      "count": {
+        "before": 17,
+        "after": 16,
+        "change": -1
+      },
+      "hp": {
+        "before": 60,
+        "after": 95,
+        "change": 35
+      }
+    },
+    {
+      "run": 73,
+      "floor": 50,
+      "count": {
+        "before": 16,
+        "after": 15,
+        "change": -1
+      },
+      "hp": {
+        "before": 55,
+        "after": 90,
+        "change": 35
+      }
+    },
+    {
+      "run": 73,
+      "floor": 50,
+      "count": {
+        "before": 15,
+        "after": 14,
+        "change": -1
+      },
+      "hp": {
+        "before": 60,
+        "after": 95,
+        "change": 35
+      }
+    },
+    {
+      "run": 73,
+      "floor": 50,
+      "count": {
+        "before": 14,
+        "after": 13,
+        "change": -1
+      },
+      "hp": {
+        "before": 59,
+        "after": 94,
+        "change": 35
+      }
+    },
+    {
+      "run": 73,
+      "floor": 50,
+      "count": {
+        "before": 13,
+        "after": 12,
+        "change": -1
+      },
+      "hp": {
+        "before": 57,
+        "after": 92,
+        "change": 35
+      }
+    },
+    {
+      "run": 73,
+      "floor": 51,
+      "count": {
+        "before": 12,
+        "after": 11,
+        "change": -1
+      },
+      "hp": {
+        "before": 57,
+        "after": 92,
+        "change": 35
+      }
+    },
+    {
+      "run": 73,
+      "floor": 51,
+      "count": {
+        "before": 11,
+        "after": 10,
+        "change": -1
+      },
+      "hp": {
+        "before": 60,
+        "after": 95,
+        "change": 35
+      }
+    },
+    {
+      "run": 73,
+      "floor": 51,
+      "count": {
+        "before": 10,
+        "after": 9,
+        "change": -1
+      },
+      "hp": {
+        "before": 60,
+        "after": 95,
+        "change": 35
+      }
+    },
+    {
+      "run": 73,
+      "floor": 52,
+      "count": {
+        "before": 9,
+        "after": 8,
+        "change": -1
+      },
+      "hp": {
+        "before": 56,
+        "after": 91,
+        "change": 35
+      }
+    },
+    {
+      "run": 73,
+      "floor": 52,
+      "count": {
+        "before": 8,
+        "after": 7,
+        "change": -1
+      },
+      "hp": {
+        "before": 59,
+        "after": 94,
+        "change": 35
+      }
+    },
+    {
+      "run": 73,
+      "floor": 53,
+      "count": {
+        "before": 7,
+        "after": 6,
+        "change": -1
+      },
+      "hp": {
+        "before": 59,
+        "after": 94,
+        "change": 35
+      }
+    },
+    {
+      "run": 73,
+      "floor": 53,
+      "count": {
+        "before": 6,
+        "after": 5,
+        "change": -1
+      },
+      "hp": {
+        "before": 60,
+        "after": 95,
+        "change": 35
+      }
+    },
+    {
+      "run": 73,
+      "floor": 53,
+      "count": {
+        "before": 5,
+        "after": 4,
+        "change": -1
+      },
+      "hp": {
+        "before": 59,
+        "after": 94,
+        "change": 35
+      }
+    },
+    {
+      "run": 73,
+      "floor": 53,
+      "count": {
+        "before": 4,
+        "after": 3,
+        "change": -1
+      },
+      "hp": {
+        "before": 60,
+        "after": 95,
+        "change": 35
+      }
+    },
+    {
+      "run": 73,
+      "floor": 53,
+      "count": {
+        "before": 3,
+        "after": 2,
+        "change": -1
+      },
+      "hp": {
+        "before": 60,
+        "after": 95,
+        "change": 35
+      }
+    },
+    {
+      "run": 73,
+      "floor": 53,
+      "count": {
+        "before": 2,
+        "after": 1,
+        "change": -1
+      },
+      "hp": {
+        "before": 60,
+        "after": 95,
+        "change": 35
+      }
+    },
+    {
+      "run": 73,
+      "floor": 53,
+      "count": {
+        "before": 1,
+        "after": 0,
+        "change": -1
+      },
+      "hp": {
+        "before": 54,
+        "after": 89,
+        "change": 35
+      }
+    }
+  ]
+}

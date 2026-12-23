@@ -1,0 +1,3821 @@
+{
+  "method": "Quatro mundos de campanhas reais. Progressão, habilidades, equipamento, munição e durabilidade copiados de R8, R9, R11 e R12; acesso ao duelo preparado separadamente. A cada célula, recursos vitais cheios, sem barreira nem consumíveis, aproximação de 36 px com entradas a cada 0,5 s. Primeiro dano à morte somente entre vitórias. Tempo simulado em bancada, não somado à campanha.",
+  "seeds": [
+    1492271417,
+    1377371928,
+    1933287346,
+    900624490
+  ],
+  "summary": [
+    {
+      "id": "boss_cindrathel",
+      "delay": 0,
+      "n": 16,
+      "wins": 16,
+      "withTelegraph": 16,
+      "playerDamaged": 16,
+      "damageRange": [
+        33,
+        37
+      ],
+      "winTtk": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "boss_cindrathel",
+      "delay": 0.5,
+      "n": 16,
+      "wins": 16,
+      "withTelegraph": 16,
+      "playerDamaged": 16,
+      "damageRange": [
+        36,
+        38
+      ],
+      "winTtk": [
+        1.5,
+        2
+      ]
+    },
+    {
+      "id": "boss_cindrathel",
+      "delay": 1,
+      "n": 16,
+      "wins": 16,
+      "withTelegraph": 16,
+      "playerDamaged": 6,
+      "damageRange": [
+        0,
+        38
+      ],
+      "winTtk": [
+        1.5,
+        2
+      ]
+    },
+    {
+      "id": "boss_cindrathel",
+      "delay": 2,
+      "n": 16,
+      "wins": 16,
+      "withTelegraph": 0,
+      "playerDamaged": 0,
+      "damageRange": [
+        0,
+        0
+      ],
+      "winTtk": [
+        1.5,
+        2
+      ]
+    },
+    {
+      "id": "boss_archivist_of_silence",
+      "delay": 0,
+      "n": 16,
+      "wins": 16,
+      "withTelegraph": 16,
+      "playerDamaged": 16,
+      "damageRange": [
+        43,
+        43
+      ],
+      "winTtk": [
+        2,
+        3
+      ]
+    },
+    {
+      "id": "boss_archivist_of_silence",
+      "delay": 0.5,
+      "n": 16,
+      "wins": 16,
+      "withTelegraph": 16,
+      "playerDamaged": 16,
+      "damageRange": [
+        43,
+        43
+      ],
+      "winTtk": [
+        2.5,
+        3
+      ]
+    },
+    {
+      "id": "boss_archivist_of_silence",
+      "delay": 1,
+      "n": 16,
+      "wins": 16,
+      "withTelegraph": 16,
+      "playerDamaged": 16,
+      "damageRange": [
+        43,
+        47
+      ],
+      "winTtk": [
+        2.5,
+        3.5
+      ]
+    },
+    {
+      "id": "boss_archivist_of_silence",
+      "delay": 2,
+      "n": 16,
+      "wins": 16,
+      "withTelegraph": 16,
+      "playerDamaged": 8,
+      "damageRange": [
+        0,
+        47
+      ],
+      "winTtk": [
+        3,
+        4
+      ]
+    }
+  ],
+  "trials": [
+    {
+      "round": 8,
+      "seed": 1492271417,
+      "id": "boss_cindrathel",
+      "startPixels": 36,
+      "inputSeconds": 0.5,
+      "recoverySeconds": 0,
+      "maxHp": 272,
+      "levelAtStart": 47,
+      "build": [
+        "weapon_sword_mithril",
+        "spell_fireball"
+      ],
+      "startDurability": 79,
+      "elapsed": 1.55,
+      "firstDamageToDeath": 1.5,
+      "damageObservations": 4,
+      "phases": [
+        1,
+        2
+      ],
+      "telegraphs": [
+        "echoSpell"
+      ],
+      "damageTaken": 34,
+      "remainingBossHp": 0,
+      "playerDefeated": false
+    },
+    {
+      "round": 8,
+      "seed": 1492271417,
+      "id": "boss_cindrathel",
+      "startPixels": 36,
+      "inputSeconds": 0.5,
+      "recoverySeconds": 0.5,
+      "maxHp": 272,
+      "levelAtStart": 47,
+      "build": [
+        "weapon_sword_mithril",
+        "spell_fireball"
+      ],
+      "startDurability": 79,
+      "elapsed": 1.55,
+      "firstDamageToDeath": 1.5,
+      "damageObservations": 4,
+      "phases": [
+        1,
+        2
+      ],
+      "telegraphs": [
+        "echoSpell"
+      ],
+      "damageTaken": 38,
+      "remainingBossHp": 0,
+      "playerDefeated": false
+    },
+    {
+      "round": 8,
+      "seed": 1492271417,
+      "id": "boss_cindrathel",
+      "startPixels": 36,
+      "inputSeconds": 0.5,
+      "recoverySeconds": 1,
+      "maxHp": 272,
+      "levelAtStart": 47,
+      "build": [
+        "weapon_sword_mithril",
+        "spell_fireball"
+      ],
+      "startDurability": 79,
+      "elapsed": 2.05,
+      "firstDamageToDeath": 2,
+      "damageObservations": 5,
+      "phases": [
+        1,
+        2
+      ],
+      "telegraphs": [
+        "echoSpell"
+      ],
+      "damageTaken": 38,
+      "remainingBossHp": 0,
+      "playerDefeated": false
+    },
+    {
+      "round": 8,
+      "seed": 1492271417,
+      "id": "boss_cindrathel",
+      "startPixels": 36,
+      "inputSeconds": 0.5,
+      "recoverySeconds": 2,
+      "maxHp": 272,
+      "levelAtStart": 47,
+      "build": [
+        "weapon_sword_mithril",
+        "spell_fireball"
+      ],
+      "startDurability": 79,
+      "elapsed": 2.05,
+      "firstDamageToDeath": 2,
+      "damageObservations": 5,
+      "phases": [
+        1,
+        2
+      ],
+      "telegraphs": [],
+      "damageTaken": 0,
+      "remainingBossHp": 0,
+      "playerDefeated": false
+    },
+    {
+      "round": 8,
+      "seed": 1492271417,
+      "id": "boss_archivist_of_silence",
+      "startPixels": 36,
+      "inputSeconds": 0.5,
+      "recoverySeconds": 0,
+      "maxHp": 335,
+      "levelAtStart": 47,
+      "build": [
+        "weapon_sword_mithril",
+        "spell_fireball"
+      ],
+      "startDurability": 79,
+      "elapsed": 3.05,
+      "firstDamageToDeath": 3,
+      "damageObservations": 7,
+      "phases": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "telegraphs": [
+        "litany"
+      ],
+      "damageTaken": 43,
+      "remainingBossHp": 0,
+      "playerDefeated": false
+    },
+    {
+      "round": 8,
+      "seed": 1492271417,
+      "id": "boss_archivist_of_silence",
+      "startPixels": 36,
+      "inputSeconds": 0.5,
+      "recoverySeconds": 0.5,
+      "maxHp": 335,
+      "levelAtStart": 47,
+      "build": [
+        "weapon_sword_mithril",
+        "spell_fireball"
+      ],
+      "startDurability": 79,
+      "elapsed": 3.05,
+      "firstDamageToDeath": 3,
+      "damageObservations": 7,
+      "phases": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "telegraphs": [
+        "litany"
+      ],
+      "damageTaken": 43,
+      "remainingBossHp": 0,
+      "playerDefeated": false
+    },
+    {
+      "round": 8,
+      "seed": 1492271417,
+      "id": "boss_archivist_of_silence",
+      "startPixels": 36,
+      "inputSeconds": 0.5,
+      "recoverySeconds": 1,
+      "maxHp": 335,
+      "levelAtStart": 47,
+      "build": [
+        "weapon_sword_mithril",
+        "spell_fireball"
+      ],
+      "startDurability": 79,
+      "elapsed": 3.05,
+      "firstDamageToDeath": 3,
+      "damageObservations": 7,
+      "phases": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "telegraphs": [
+        "litany"
+      ],
+      "damageTaken": 47,
+      "remainingBossHp": 0,
+      "playerDefeated": false
+    },
+    {
+      "round": 8,
+      "seed": 1492271417,
+      "id": "boss_archivist_of_silence",
+      "startPixels": 36,
+      "inputSeconds": 0.5,
+      "recoverySeconds": 2,
+      "maxHp": 335,
+      "levelAtStart": 47,
+      "build": [
+        "weapon_sword_mithril",
+        "spell_fireball"
+      ],
+      "startDurability": 79,
+      "elapsed": 4.05,
+      "firstDamageToDeath": 4,
+      "damageObservations": 9,
+      "phases": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "telegraphs": [
+        "litany"
+      ],
+      "damageTaken": 47,
+      "remainingBossHp": 0,
+      "playerDefeated": false
+    },
+    {
+      "round": 8,
+      "seed": 1377371928,
+      "id": "boss_cindrathel",
+      "startPixels": 36,
+      "inputSeconds": 0.5,
+      "recoverySeconds": 0,
+      "maxHp": 272,
+      "levelAtStart": 47,
+      "build": [
+        "weapon_sword_mithril",
+        "spell_fireball"
+      ],
+      "startDurability": 79,
+      "elapsed": 1.55,
+      "firstDamageToDeath": 1.5,
+      "damageObservations": 4,
+      "phases": [
+        1,
+        2
+      ],
+      "telegraphs": [
+        "echoSpell"
+      ],
+      "damageTaken": 34,
+      "remainingBossHp": 0,
+      "playerDefeated": false
+    },
+    {
+      "round": 8,
+      "seed": 1377371928,
+      "id": "boss_cindrathel",
+      "startPixels": 36,
+      "inputSeconds": 0.5,
+      "recoverySeconds": 0.5,
+      "maxHp": 272,
+      "levelAtStart": 47,
+      "build": [
+        "weapon_sword_mithril",
+        "spell_fireball"
+      ],
+      "startDurability": 79,
+      "elapsed": 1.55,
+      "firstDamageToDeath": 1.5,
+      "damageObservations": 4,
+      "phases": [
+        1,
+        2
+      ],
+      "telegraphs": [
+        "echoSpell"
+      ],
+      "damageTaken": 38,
+      "remainingBossHp": 0,
+      "playerDefeated": false
+    },
+    {
+      "round": 8,
+      "seed": 1377371928,
+      "id": "boss_cindrathel",
+      "startPixels": 36,
+      "inputSeconds": 0.5,
+      "recoverySeconds": 1,
+      "maxHp": 272,
+      "levelAtStart": 47,
+      "build": [
+        "weapon_sword_mithril",
+        "spell_fireball"
+      ],
+      "startDurability": 79,
+      "elapsed": 2.05,
+      "firstDamageToDeath": 2,
+      "damageObservations": 5,
+      "phases": [
+        1,
+        2
+      ],
+      "telegraphs": [
+        "echoSpell"
+      ],
+      "damageTaken": 38,
+      "remainingBossHp": 0,
+      "playerDefeated": false
+    },
+    {
+      "round": 8,
+      "seed": 1377371928,
+      "id": "boss_cindrathel",
+      "startPixels": 36,
+      "inputSeconds": 0.5,
+      "recoverySeconds": 2,
+      "maxHp": 272,
+      "levelAtStart": 47,
+      "build": [
+        "weapon_sword_mithril",
+        "spell_fireball"
+      ],
+      "startDurability": 79,
+      "elapsed": 2.05,
+      "firstDamageToDeath": 2,
+      "damageObservations": 5,
+      "phases": [
+        1,
+        2
+      ],
+      "telegraphs": [],
+      "damageTaken": 0,
+      "remainingBossHp": 0,
+      "playerDefeated": false
+    },
+    {
+      "round": 8,
+      "seed": 1377371928,
+      "id": "boss_archivist_of_silence",
+      "startPixels": 36,
+      "inputSeconds": 0.5,
+      "recoverySeconds": 0,
+      "maxHp": 335,
+      "levelAtStart": 47,
+      "build": [
+        "weapon_sword_mithril",
+        "spell_fireball"
+      ],
+      "startDurability": 79,
+      "elapsed": 3.05,
+      "firstDamageToDeath": 3,
+      "damageObservations": 7,
+      "phases": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "telegraphs": [
+        "litany"
+      ],
+      "damageTaken": 43,
+      "remainingBossHp": 0,
+      "playerDefeated": false
+    },
+    {
+      "round": 8,
+      "seed": 1377371928,
+      "id": "boss_archivist_of_silence",
+      "startPixels": 36,
+      "inputSeconds": 0.5,
+      "recoverySeconds": 0.5,
+      "maxHp": 335,
+      "levelAtStart": 47,
+      "build": [
+        "weapon_sword_mithril",
+        "spell_fireball"
+      ],
+      "startDurability": 79,
+      "elapsed": 3.05,
+      "firstDamageToDeath": 3,
+      "damageObservations": 7,
+      "phases": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "telegraphs": [
+        "litany"
+      ],
+      "damageTaken": 43,
+      "remainingBossHp": 0,
+      "playerDefeated": false
+    },
+    {
+      "round": 8,
+      "seed": 1377371928,
+      "id": "boss_archivist_of_silence",
+      "startPixels": 36,
+      "inputSeconds": 0.5,
+      "recoverySeconds": 1,
+      "maxHp": 335,
+      "levelAtStart": 47,
+      "build": [
+        "weapon_sword_mithril",
+        "spell_fireball"
+      ],
+      "startDurability": 79,
+      "elapsed": 3.05,
+      "firstDamageToDeath": 3,
+      "damageObservations": 7,
+      "phases": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "telegraphs": [
+        "litany"
+      ],
+      "damageTaken": 47,
+      "remainingBossHp": 0,
+      "playerDefeated": false
+    },
+    {
+      "round": 8,
+      "seed": 1377371928,
+      "id": "boss_archivist_of_silence",
+      "startPixels": 36,
+      "inputSeconds": 0.5,
+      "recoverySeconds": 2,
+      "maxHp": 335,
+      "levelAtStart": 47,
+      "build": [
+        "weapon_sword_mithril",
+        "spell_fireball"
+      ],
+      "startDurability": 79,
+      "elapsed": 4.05,
+      "firstDamageToDeath": 4,
+      "damageObservations": 9,
+      "phases": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "telegraphs": [
+        "litany"
+      ],
+      "damageTaken": 47,
+      "remainingBossHp": 0,
+      "playerDefeated": false
+    },
+    {
+      "round": 8,
+      "seed": 1933287346,
+      "id": "boss_cindrathel",
+      "startPixels": 36,
+      "inputSeconds": 0.5,
+      "recoverySeconds": 0,
+      "maxHp": 272,
+      "levelAtStart": 47,
+      "build": [
+        "weapon_sword_mithril",
+        "spell_fireball"
+      ],
+      "startDurability": 79,
+      "elapsed": 1.55,
+      "firstDamageToDeath": 1.5,
+      "damageObservations": 4,
+      "phases": [
+        1,
+        2
+      ],
+      "telegraphs": [
+        "echoSpell"
+      ],
+      "damageTaken": 34,
+      "remainingBossHp": 0,
+      "playerDefeated": false
+    },
+    {
+      "round": 8,
+      "seed": 1933287346,
+      "id": "boss_cindrathel",
+      "startPixels": 36,
+      "inputSeconds": 0.5,
+      "recoverySeconds": 0.5,
+      "maxHp": 272,
+      "levelAtStart": 47,
+      "build": [
+        "weapon_sword_mithril",
+        "spell_fireball"
+      ],
+      "startDurability": 79,
+      "elapsed": 1.55,
+      "firstDamageToDeath": 1.5,
+      "damageObservations": 4,
+      "phases": [
+        1,
+        2
+      ],
+      "telegraphs": [
+        "echoSpell"
+      ],
+      "damageTaken": 38,
+      "remainingBossHp": 0,
+      "playerDefeated": false
+    },
+    {
+      "round": 8,
+      "seed": 1933287346,
+      "id": "boss_cindrathel",
+      "startPixels": 36,
+      "inputSeconds": 0.5,
+      "recoverySeconds": 1,
+      "maxHp": 272,
+      "levelAtStart": 47,
+      "build": [
+        "weapon_sword_mithril",
+        "spell_fireball"
+      ],
+      "startDurability": 79,
+      "elapsed": 2.05,
+      "firstDamageToDeath": 2,
+      "damageObservations": 5,
+      "phases": [
+        1,
+        2
+      ],
+      "telegraphs": [
+        "echoSpell"
+      ],
+      "damageTaken": 38,
+      "remainingBossHp": 0,
+      "playerDefeated": false
+    },
+    {
+      "round": 8,
+      "seed": 1933287346,
+      "id": "boss_cindrathel",
+      "startPixels": 36,
+      "inputSeconds": 0.5,
+      "recoverySeconds": 2,
+      "maxHp": 272,
+      "levelAtStart": 47,
+      "build": [
+        "weapon_sword_mithril",
+        "spell_fireball"
+      ],
+      "startDurability": 79,
+      "elapsed": 2.05,
+      "firstDamageToDeath": 2,
+      "damageObservations": 5,
+      "phases": [
+        1,
+        2
+      ],
+      "telegraphs": [],
+      "damageTaken": 0,
+      "remainingBossHp": 0,
+      "playerDefeated": false
+    },
+    {
+      "round": 8,
+      "seed": 1933287346,
+      "id": "boss_archivist_of_silence",
+      "startPixels": 36,
+      "inputSeconds": 0.5,
+      "recoverySeconds": 0,
+      "maxHp": 335,
+      "levelAtStart": 47,
+      "build": [
+        "weapon_sword_mithril",
+        "spell_fireball"
+      ],
+      "startDurability": 79,
+      "elapsed": 3.05,
+      "firstDamageToDeath": 3,
+      "damageObservations": 7,
+      "phases": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "telegraphs": [
+        "litany"
+      ],
+      "damageTaken": 43,
+      "remainingBossHp": 0,
+      "playerDefeated": false
+    },
+    {
+      "round": 8,
+      "seed": 1933287346,
+      "id": "boss_archivist_of_silence",
+      "startPixels": 36,
+      "inputSeconds": 0.5,
+      "recoverySeconds": 0.5,
+      "maxHp": 335,
+      "levelAtStart": 47,
+      "build": [
+        "weapon_sword_mithril",
+        "spell_fireball"
+      ],
+      "startDurability": 79,
+      "elapsed": 3.05,
+      "firstDamageToDeath": 3,
+      "damageObservations": 7,
+      "phases": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "telegraphs": [
+        "litany"
+      ],
+      "damageTaken": 43,
+      "remainingBossHp": 0,
+      "playerDefeated": false
+    },
+    {
+      "round": 8,
+      "seed": 1933287346,
+      "id": "boss_archivist_of_silence",
+      "startPixels": 36,
+      "inputSeconds": 0.5,
+      "recoverySeconds": 1,
+      "maxHp": 335,
+      "levelAtStart": 47,
+      "build": [
+        "weapon_sword_mithril",
+        "spell_fireball"
+      ],
+      "startDurability": 79,
+      "elapsed": 3.05,
+      "firstDamageToDeath": 3,
+      "damageObservations": 7,
+      "phases": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "telegraphs": [
+        "litany"
+      ],
+      "damageTaken": 47,
+      "remainingBossHp": 0,
+      "playerDefeated": false
+    },
+    {
+      "round": 8,
+      "seed": 1933287346,
+      "id": "boss_archivist_of_silence",
+      "startPixels": 36,
+      "inputSeconds": 0.5,
+      "recoverySeconds": 2,
+      "maxHp": 335,
+      "levelAtStart": 47,
+      "build": [
+        "weapon_sword_mithril",
+        "spell_fireball"
+      ],
+      "startDurability": 79,
+      "elapsed": 4.05,
+      "firstDamageToDeath": 4,
+      "damageObservations": 9,
+      "phases": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "telegraphs": [
+        "litany"
+      ],
+      "damageTaken": 47,
+      "remainingBossHp": 0,
+      "playerDefeated": false
+    },
+    {
+      "round": 8,
+      "seed": 900624490,
+      "id": "boss_cindrathel",
+      "startPixels": 36,
+      "inputSeconds": 0.5,
+      "recoverySeconds": 0,
+      "maxHp": 272,
+      "levelAtStart": 47,
+      "build": [
+        "weapon_sword_mithril",
+        "spell_fireball"
+      ],
+      "startDurability": 79,
+      "elapsed": 1.55,
+      "firstDamageToDeath": 1.5,
+      "damageObservations": 4,
+      "phases": [
+        1,
+        2
+      ],
+      "telegraphs": [
+        "echoSpell"
+      ],
+      "damageTaken": 34,
+      "remainingBossHp": 0,
+      "playerDefeated": false
+    },
+    {
+      "round": 8,
+      "seed": 900624490,
+      "id": "boss_cindrathel",
+      "startPixels": 36,
+      "inputSeconds": 0.5,
+      "recoverySeconds": 0.5,
+      "maxHp": 272,
+      "levelAtStart": 47,
+      "build": [
+        "weapon_sword_mithril",
+        "spell_fireball"
+      ],
+      "startDurability": 79,
+      "elapsed": 1.55,
+      "firstDamageToDeath": 1.5,
+      "damageObservations": 4,
+      "phases": [
+        1,
+        2
+      ],
+      "telegraphs": [
+        "echoSpell"
+      ],
+      "damageTaken": 38,
+      "remainingBossHp": 0,
+      "playerDefeated": false
+    },
+    {
+      "round": 8,
+      "seed": 900624490,
+      "id": "boss_cindrathel",
+      "startPixels": 36,
+      "inputSeconds": 0.5,
+      "recoverySeconds": 1,
+      "maxHp": 272,
+      "levelAtStart": 47,
+      "build": [
+        "weapon_sword_mithril",
+        "spell_fireball"
+      ],
+      "startDurability": 79,
+      "elapsed": 2.05,
+      "firstDamageToDeath": 2,
+      "damageObservations": 5,
+      "phases": [
+        1,
+        2
+      ],
+      "telegraphs": [
+        "echoSpell"
+      ],
+      "damageTaken": 38,
+      "remainingBossHp": 0,
+      "playerDefeated": false
+    },
+    {
+      "round": 8,
+      "seed": 900624490,
+      "id": "boss_cindrathel",
+      "startPixels": 36,
+      "inputSeconds": 0.5,
+      "recoverySeconds": 2,
+      "maxHp": 272,
+      "levelAtStart": 47,
+      "build": [
+        "weapon_sword_mithril",
+        "spell_fireball"
+      ],
+      "startDurability": 79,
+      "elapsed": 2.05,
+      "firstDamageToDeath": 2,
+      "damageObservations": 5,
+      "phases": [
+        1,
+        2
+      ],
+      "telegraphs": [],
+      "damageTaken": 0,
+      "remainingBossHp": 0,
+      "playerDefeated": false
+    },
+    {
+      "round": 8,
+      "seed": 900624490,
+      "id": "boss_archivist_of_silence",
+      "startPixels": 36,
+      "inputSeconds": 0.5,
+      "recoverySeconds": 0,
+      "maxHp": 335,
+      "levelAtStart": 47,
+      "build": [
+        "weapon_sword_mithril",
+        "spell_fireball"
+      ],
+      "startDurability": 79,
+      "elapsed": 3.05,
+      "firstDamageToDeath": 3,
+      "damageObservations": 7,
+      "phases": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "telegraphs": [
+        "litany"
+      ],
+      "damageTaken": 43,
+      "remainingBossHp": 0,
+      "playerDefeated": false
+    },
+    {
+      "round": 8,
+      "seed": 900624490,
+      "id": "boss_archivist_of_silence",
+      "startPixels": 36,
+      "inputSeconds": 0.5,
+      "recoverySeconds": 0.5,
+      "maxHp": 335,
+      "levelAtStart": 47,
+      "build": [
+        "weapon_sword_mithril",
+        "spell_fireball"
+      ],
+      "startDurability": 79,
+      "elapsed": 3.05,
+      "firstDamageToDeath": 3,
+      "damageObservations": 7,
+      "phases": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "telegraphs": [
+        "litany"
+      ],
+      "damageTaken": 43,
+      "remainingBossHp": 0,
+      "playerDefeated": false
+    },
+    {
+      "round": 8,
+      "seed": 900624490,
+      "id": "boss_archivist_of_silence",
+      "startPixels": 36,
+      "inputSeconds": 0.5,
+      "recoverySeconds": 1,
+      "maxHp": 335,
+      "levelAtStart": 47,
+      "build": [
+        "weapon_sword_mithril",
+        "spell_fireball"
+      ],
+      "startDurability": 79,
+      "elapsed": 3.05,
+      "firstDamageToDeath": 3,
+      "damageObservations": 7,
+      "phases": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "telegraphs": [
+        "litany"
+      ],
+      "damageTaken": 47,
+      "remainingBossHp": 0,
+      "playerDefeated": false
+    },
+    {
+      "round": 8,
+      "seed": 900624490,
+      "id": "boss_archivist_of_silence",
+      "startPixels": 36,
+      "inputSeconds": 0.5,
+      "recoverySeconds": 2,
+      "maxHp": 335,
+      "levelAtStart": 47,
+      "build": [
+        "weapon_sword_mithril",
+        "spell_fireball"
+      ],
+      "startDurability": 79,
+      "elapsed": 4.05,
+      "firstDamageToDeath": 4,
+      "damageObservations": 9,
+      "phases": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "telegraphs": [
+        "litany"
+      ],
+      "damageTaken": 47,
+      "remainingBossHp": 0,
+      "playerDefeated": false
+    },
+    {
+      "round": 9,
+      "seed": 1492271417,
+      "id": "boss_cindrathel",
+      "startPixels": 36,
+      "inputSeconds": 0.5,
+      "recoverySeconds": 0,
+      "maxHp": 272,
+      "levelAtStart": 50,
+      "build": [
+        "weapon_bow_basic",
+        "spell_ice_spike"
+      ],
+      "startDurability": 31,
+      "elapsed": 2.05,
+      "firstDamageToDeath": 2,
+      "damageObservations": 5,
+      "phases": [
+        1,
+        2
+      ],
+      "telegraphs": [
+        "echoSpell"
+      ],
+      "damageTaken": 33,
+      "remainingBossHp": 0,
+      "playerDefeated": false
+    },
+    {
+      "round": 9,
+      "seed": 1492271417,
+      "id": "boss_cindrathel",
+      "startPixels": 36,
+      "inputSeconds": 0.5,
+      "recoverySeconds": 0.5,
+      "maxHp": 272,
+      "levelAtStart": 50,
+      "build": [
+        "weapon_bow_basic",
+        "spell_ice_spike"
+      ],
+      "startDurability": 31,
+      "elapsed": 2.05,
+      "firstDamageToDeath": 2,
+      "damageObservations": 5,
+      "phases": [
+        1,
+        2
+      ],
+      "telegraphs": [
+        "echoSpell"
+      ],
+      "damageTaken": 37,
+      "remainingBossHp": 0,
+      "playerDefeated": false
+    },
+    {
+      "round": 9,
+      "seed": 1492271417,
+      "id": "boss_cindrathel",
+      "startPixels": 36,
+      "inputSeconds": 0.5,
+      "recoverySeconds": 1,
+      "maxHp": 272,
+      "levelAtStart": 50,
+      "build": [
+        "weapon_bow_basic",
+        "spell_ice_spike"
+      ],
+      "startDurability": 31,
+      "elapsed": 2.05,
+      "firstDamageToDeath": 2,
+      "damageObservations": 5,
+      "phases": [
+        1,
+        2
+      ],
+      "telegraphs": [
+        "echoSpell"
+      ],
+      "damageTaken": 37,
+      "remainingBossHp": 0,
+      "playerDefeated": false
+    },
+    {
+      "round": 9,
+      "seed": 1492271417,
+      "id": "boss_cindrathel",
+      "startPixels": 36,
+      "inputSeconds": 0.5,
+      "recoverySeconds": 2,
+      "maxHp": 272,
+      "levelAtStart": 50,
+      "build": [
+        "weapon_bow_basic",
+        "spell_ice_spike"
+      ],
+      "startDurability": 31,
+      "elapsed": 2.05,
+      "firstDamageToDeath": 2,
+      "damageObservations": 5,
+      "phases": [
+        1,
+        2
+      ],
+      "telegraphs": [],
+      "damageTaken": 0,
+      "remainingBossHp": 0,
+      "playerDefeated": false
+    },
+    {
+      "round": 9,
+      "seed": 1492271417,
+      "id": "boss_archivist_of_silence",
+      "startPixels": 36,
+      "inputSeconds": 0.5,
+      "recoverySeconds": 0,
+      "maxHp": 335,
+      "levelAtStart": 50,
+      "build": [
+        "weapon_bow_basic",
+        "spell_ice_spike"
+      ],
+      "startDurability": 31,
+      "elapsed": 3.05,
+      "firstDamageToDeath": 3,
+      "damageObservations": 7,
+      "phases": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "telegraphs": [
+        "litany"
+      ],
+      "damageTaken": 43,
+      "remainingBossHp": 0,
+      "playerDefeated": false
+    },
+    {
+      "round": 9,
+      "seed": 1492271417,
+      "id": "boss_archivist_of_silence",
+      "startPixels": 36,
+      "inputSeconds": 0.5,
+      "recoverySeconds": 0.5,
+      "maxHp": 335,
+      "levelAtStart": 50,
+      "build": [
+        "weapon_bow_basic",
+        "spell_ice_spike"
+      ],
+      "startDurability": 31,
+      "elapsed": 3.05,
+      "firstDamageToDeath": 3,
+      "damageObservations": 7,
+      "phases": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "telegraphs": [
+        "litany"
+      ],
+      "damageTaken": 43,
+      "remainingBossHp": 0,
+      "playerDefeated": false
+    },
+    {
+      "round": 9,
+      "seed": 1492271417,
+      "id": "boss_archivist_of_silence",
+      "startPixels": 36,
+      "inputSeconds": 0.5,
+      "recoverySeconds": 1,
+      "maxHp": 335,
+      "levelAtStart": 50,
+      "build": [
+        "weapon_bow_basic",
+        "spell_ice_spike"
+      ],
+      "startDurability": 31,
+      "elapsed": 3.55,
+      "firstDamageToDeath": 3.5,
+      "damageObservations": 8,
+      "phases": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "telegraphs": [
+        "litany"
+      ],
+      "damageTaken": 43,
+      "remainingBossHp": 0,
+      "playerDefeated": false
+    },
+    {
+      "round": 9,
+      "seed": 1492271417,
+      "id": "boss_archivist_of_silence",
+      "startPixels": 36,
+      "inputSeconds": 0.5,
+      "recoverySeconds": 2,
+      "maxHp": 335,
+      "levelAtStart": 50,
+      "build": [
+        "weapon_bow_basic",
+        "spell_ice_spike"
+      ],
+      "startDurability": 31,
+      "elapsed": 4.05,
+      "firstDamageToDeath": 4,
+      "damageObservations": 9,
+      "phases": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "telegraphs": [
+        "litany"
+      ],
+      "damageTaken": 47,
+      "remainingBossHp": 0,
+      "playerDefeated": false
+    },
+    {
+      "round": 9,
+      "seed": 1377371928,
+      "id": "boss_cindrathel",
+      "startPixels": 36,
+      "inputSeconds": 0.5,
+      "recoverySeconds": 0,
+      "maxHp": 272,
+      "levelAtStart": 50,
+      "build": [
+        "weapon_bow_basic",
+        "spell_ice_spike"
+      ],
+      "startDurability": 31,
+      "elapsed": 1.55,
+      "firstDamageToDeath": 1.5,
+      "damageObservations": 4,
+      "phases": [
+        1,
+        2
+      ],
+      "telegraphs": [
+        "echoSpell"
+      ],
+      "damageTaken": 37,
+      "remainingBossHp": 0,
+      "playerDefeated": false
+    },
+    {
+      "round": 9,
+      "seed": 1377371928,
+      "id": "boss_cindrathel",
+      "startPixels": 36,
+      "inputSeconds": 0.5,
+      "recoverySeconds": 0.5,
+      "maxHp": 272,
+      "levelAtStart": 50,
+      "build": [
+        "weapon_bow_basic",
+        "spell_ice_spike"
+      ],
+      "startDurability": 31,
+      "elapsed": 1.55,
+      "firstDamageToDeath": 1.5,
+      "damageObservations": 4,
+      "phases": [
+        1,
+        2
+      ],
+      "telegraphs": [
+        "echoSpell"
+      ],
+      "damageTaken": 37,
+      "remainingBossHp": 0,
+      "playerDefeated": false
+    },
+    {
+      "round": 9,
+      "seed": 1377371928,
+      "id": "boss_cindrathel",
+      "startPixels": 36,
+      "inputSeconds": 0.5,
+      "recoverySeconds": 1,
+      "maxHp": 272,
+      "levelAtStart": 50,
+      "build": [
+        "weapon_bow_basic",
+        "spell_ice_spike"
+      ],
+      "startDurability": 31,
+      "elapsed": 1.55,
+      "firstDamageToDeath": 1.5,
+      "damageObservations": 4,
+      "phases": [
+        1,
+        2
+      ],
+      "telegraphs": [
+        "echoSpell"
+      ],
+      "damageTaken": 0,
+      "remainingBossHp": 0,
+      "playerDefeated": false
+    },
+    {
+      "round": 9,
+      "seed": 1377371928,
+      "id": "boss_cindrathel",
+      "startPixels": 36,
+      "inputSeconds": 0.5,
+      "recoverySeconds": 2,
+      "maxHp": 272,
+      "levelAtStart": 50,
+      "build": [
+        "weapon_bow_basic",
+        "spell_ice_spike"
+      ],
+      "startDurability": 31,
+      "elapsed": 1.55,
+      "firstDamageToDeath": 1.5,
+      "damageObservations": 4,
+      "phases": [
+        1,
+        2
+      ],
+      "telegraphs": [],
+      "damageTaken": 0,
+      "remainingBossHp": 0,
+      "playerDefeated": false
+    },
+    {
+      "round": 9,
+      "seed": 1377371928,
+      "id": "boss_archivist_of_silence",
+      "startPixels": 36,
+      "inputSeconds": 0.5,
+      "recoverySeconds": 0,
+      "maxHp": 335,
+      "levelAtStart": 50,
+      "build": [
+        "weapon_bow_basic",
+        "spell_ice_spike"
+      ],
+      "startDurability": 31,
+      "elapsed": 3.05,
+      "firstDamageToDeath": 3,
+      "damageObservations": 7,
+      "phases": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "telegraphs": [
+        "litany"
+      ],
+      "damageTaken": 43,
+      "remainingBossHp": 0,
+      "playerDefeated": false
+    },
+    {
+      "round": 9,
+      "seed": 1377371928,
+      "id": "boss_archivist_of_silence",
+      "startPixels": 36,
+      "inputSeconds": 0.5,
+      "recoverySeconds": 0.5,
+      "maxHp": 335,
+      "levelAtStart": 50,
+      "build": [
+        "weapon_bow_basic",
+        "spell_ice_spike"
+      ],
+      "startDurability": 31,
+      "elapsed": 3.05,
+      "firstDamageToDeath": 3,
+      "damageObservations": 7,
+      "phases": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "telegraphs": [
+        "litany"
+      ],
+      "damageTaken": 43,
+      "remainingBossHp": 0,
+      "playerDefeated": false
+    },
+    {
+      "round": 9,
+      "seed": 1377371928,
+      "id": "boss_archivist_of_silence",
+      "startPixels": 36,
+      "inputSeconds": 0.5,
+      "recoverySeconds": 1,
+      "maxHp": 335,
+      "levelAtStart": 50,
+      "build": [
+        "weapon_bow_basic",
+        "spell_ice_spike"
+      ],
+      "startDurability": 31,
+      "elapsed": 3.05,
+      "firstDamageToDeath": 3,
+      "damageObservations": 7,
+      "phases": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "telegraphs": [
+        "litany"
+      ],
+      "damageTaken": 43,
+      "remainingBossHp": 0,
+      "playerDefeated": false
+    },
+    {
+      "round": 9,
+      "seed": 1377371928,
+      "id": "boss_archivist_of_silence",
+      "startPixels": 36,
+      "inputSeconds": 0.5,
+      "recoverySeconds": 2,
+      "maxHp": 335,
+      "levelAtStart": 50,
+      "build": [
+        "weapon_bow_basic",
+        "spell_ice_spike"
+      ],
+      "startDurability": 31,
+      "elapsed": 4.05,
+      "firstDamageToDeath": 4,
+      "damageObservations": 9,
+      "phases": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "telegraphs": [
+        "litany"
+      ],
+      "damageTaken": 47,
+      "remainingBossHp": 0,
+      "playerDefeated": false
+    },
+    {
+      "round": 9,
+      "seed": 1933287346,
+      "id": "boss_cindrathel",
+      "startPixels": 36,
+      "inputSeconds": 0.5,
+      "recoverySeconds": 0,
+      "maxHp": 272,
+      "levelAtStart": 50,
+      "build": [
+        "weapon_bow_basic",
+        "spell_ice_spike"
+      ],
+      "startDurability": 31,
+      "elapsed": 2.05,
+      "firstDamageToDeath": 2,
+      "damageObservations": 5,
+      "phases": [
+        1,
+        2
+      ],
+      "telegraphs": [
+        "echoSpell"
+      ],
+      "damageTaken": 33,
+      "remainingBossHp": 0,
+      "playerDefeated": false
+    },
+    {
+      "round": 9,
+      "seed": 1933287346,
+      "id": "boss_cindrathel",
+      "startPixels": 36,
+      "inputSeconds": 0.5,
+      "recoverySeconds": 0.5,
+      "maxHp": 272,
+      "levelAtStart": 50,
+      "build": [
+        "weapon_bow_basic",
+        "spell_ice_spike"
+      ],
+      "startDurability": 31,
+      "elapsed": 2.05,
+      "firstDamageToDeath": 2,
+      "damageObservations": 5,
+      "phases": [
+        1,
+        2
+      ],
+      "telegraphs": [
+        "echoSpell"
+      ],
+      "damageTaken": 37,
+      "remainingBossHp": 0,
+      "playerDefeated": false
+    },
+    {
+      "round": 9,
+      "seed": 1933287346,
+      "id": "boss_cindrathel",
+      "startPixels": 36,
+      "inputSeconds": 0.5,
+      "recoverySeconds": 1,
+      "maxHp": 272,
+      "levelAtStart": 50,
+      "build": [
+        "weapon_bow_basic",
+        "spell_ice_spike"
+      ],
+      "startDurability": 31,
+      "elapsed": 2.05,
+      "firstDamageToDeath": 2,
+      "damageObservations": 5,
+      "phases": [
+        1,
+        2
+      ],
+      "telegraphs": [
+        "echoSpell"
+      ],
+      "damageTaken": 37,
+      "remainingBossHp": 0,
+      "playerDefeated": false
+    },
+    {
+      "round": 9,
+      "seed": 1933287346,
+      "id": "boss_cindrathel",
+      "startPixels": 36,
+      "inputSeconds": 0.5,
+      "recoverySeconds": 2,
+      "maxHp": 272,
+      "levelAtStart": 50,
+      "build": [
+        "weapon_bow_basic",
+        "spell_ice_spike"
+      ],
+      "startDurability": 31,
+      "elapsed": 2.05,
+      "firstDamageToDeath": 2,
+      "damageObservations": 5,
+      "phases": [
+        1,
+        2
+      ],
+      "telegraphs": [],
+      "damageTaken": 0,
+      "remainingBossHp": 0,
+      "playerDefeated": false
+    },
+    {
+      "round": 9,
+      "seed": 1933287346,
+      "id": "boss_archivist_of_silence",
+      "startPixels": 36,
+      "inputSeconds": 0.5,
+      "recoverySeconds": 0,
+      "maxHp": 335,
+      "levelAtStart": 50,
+      "build": [
+        "weapon_bow_basic",
+        "spell_ice_spike"
+      ],
+      "startDurability": 31,
+      "elapsed": 3.05,
+      "firstDamageToDeath": 3,
+      "damageObservations": 7,
+      "phases": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "telegraphs": [
+        "litany"
+      ],
+      "damageTaken": 43,
+      "remainingBossHp": 0,
+      "playerDefeated": false
+    },
+    {
+      "round": 9,
+      "seed": 1933287346,
+      "id": "boss_archivist_of_silence",
+      "startPixels": 36,
+      "inputSeconds": 0.5,
+      "recoverySeconds": 0.5,
+      "maxHp": 335,
+      "levelAtStart": 50,
+      "build": [
+        "weapon_bow_basic",
+        "spell_ice_spike"
+      ],
+      "startDurability": 31,
+      "elapsed": 3.05,
+      "firstDamageToDeath": 3,
+      "damageObservations": 7,
+      "phases": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "telegraphs": [
+        "litany"
+      ],
+      "damageTaken": 43,
+      "remainingBossHp": 0,
+      "playerDefeated": false
+    },
+    {
+      "round": 9,
+      "seed": 1933287346,
+      "id": "boss_archivist_of_silence",
+      "startPixels": 36,
+      "inputSeconds": 0.5,
+      "recoverySeconds": 1,
+      "maxHp": 335,
+      "levelAtStart": 50,
+      "build": [
+        "weapon_bow_basic",
+        "spell_ice_spike"
+      ],
+      "startDurability": 31,
+      "elapsed": 3.55,
+      "firstDamageToDeath": 3.5,
+      "damageObservations": 8,
+      "phases": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "telegraphs": [
+        "litany"
+      ],
+      "damageTaken": 43,
+      "remainingBossHp": 0,
+      "playerDefeated": false
+    },
+    {
+      "round": 9,
+      "seed": 1933287346,
+      "id": "boss_archivist_of_silence",
+      "startPixels": 36,
+      "inputSeconds": 0.5,
+      "recoverySeconds": 2,
+      "maxHp": 335,
+      "levelAtStart": 50,
+      "build": [
+        "weapon_bow_basic",
+        "spell_ice_spike"
+      ],
+      "startDurability": 31,
+      "elapsed": 4.05,
+      "firstDamageToDeath": 4,
+      "damageObservations": 9,
+      "phases": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "telegraphs": [
+        "litany"
+      ],
+      "damageTaken": 47,
+      "remainingBossHp": 0,
+      "playerDefeated": false
+    },
+    {
+      "round": 9,
+      "seed": 900624490,
+      "id": "boss_cindrathel",
+      "startPixels": 36,
+      "inputSeconds": 0.5,
+      "recoverySeconds": 0,
+      "maxHp": 272,
+      "levelAtStart": 50,
+      "build": [
+        "weapon_bow_basic",
+        "spell_ice_spike"
+      ],
+      "startDurability": 31,
+      "elapsed": 1.55,
+      "firstDamageToDeath": 1.5,
+      "damageObservations": 4,
+      "phases": [
+        1,
+        2
+      ],
+      "telegraphs": [
+        "echoSpell"
+      ],
+      "damageTaken": 37,
+      "remainingBossHp": 0,
+      "playerDefeated": false
+    },
+    {
+      "round": 9,
+      "seed": 900624490,
+      "id": "boss_cindrathel",
+      "startPixels": 36,
+      "inputSeconds": 0.5,
+      "recoverySeconds": 0.5,
+      "maxHp": 272,
+      "levelAtStart": 50,
+      "build": [
+        "weapon_bow_basic",
+        "spell_ice_spike"
+      ],
+      "startDurability": 31,
+      "elapsed": 1.55,
+      "firstDamageToDeath": 1.5,
+      "damageObservations": 4,
+      "phases": [
+        1,
+        2
+      ],
+      "telegraphs": [
+        "echoSpell"
+      ],
+      "damageTaken": 37,
+      "remainingBossHp": 0,
+      "playerDefeated": false
+    },
+    {
+      "round": 9,
+      "seed": 900624490,
+      "id": "boss_cindrathel",
+      "startPixels": 36,
+      "inputSeconds": 0.5,
+      "recoverySeconds": 1,
+      "maxHp": 272,
+      "levelAtStart": 50,
+      "build": [
+        "weapon_bow_basic",
+        "spell_ice_spike"
+      ],
+      "startDurability": 31,
+      "elapsed": 1.55,
+      "firstDamageToDeath": 1.5,
+      "damageObservations": 4,
+      "phases": [
+        1,
+        2
+      ],
+      "telegraphs": [
+        "echoSpell"
+      ],
+      "damageTaken": 0,
+      "remainingBossHp": 0,
+      "playerDefeated": false
+    },
+    {
+      "round": 9,
+      "seed": 900624490,
+      "id": "boss_cindrathel",
+      "startPixels": 36,
+      "inputSeconds": 0.5,
+      "recoverySeconds": 2,
+      "maxHp": 272,
+      "levelAtStart": 50,
+      "build": [
+        "weapon_bow_basic",
+        "spell_ice_spike"
+      ],
+      "startDurability": 31,
+      "elapsed": 1.55,
+      "firstDamageToDeath": 1.5,
+      "damageObservations": 4,
+      "phases": [
+        1,
+        2
+      ],
+      "telegraphs": [],
+      "damageTaken": 0,
+      "remainingBossHp": 0,
+      "playerDefeated": false
+    },
+    {
+      "round": 9,
+      "seed": 900624490,
+      "id": "boss_archivist_of_silence",
+      "startPixels": 36,
+      "inputSeconds": 0.5,
+      "recoverySeconds": 0,
+      "maxHp": 335,
+      "levelAtStart": 50,
+      "build": [
+        "weapon_bow_basic",
+        "spell_ice_spike"
+      ],
+      "startDurability": 31,
+      "elapsed": 3.05,
+      "firstDamageToDeath": 3,
+      "damageObservations": 7,
+      "phases": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "telegraphs": [
+        "litany"
+      ],
+      "damageTaken": 43,
+      "remainingBossHp": 0,
+      "playerDefeated": false
+    },
+    {
+      "round": 9,
+      "seed": 900624490,
+      "id": "boss_archivist_of_silence",
+      "startPixels": 36,
+      "inputSeconds": 0.5,
+      "recoverySeconds": 0.5,
+      "maxHp": 335,
+      "levelAtStart": 50,
+      "build": [
+        "weapon_bow_basic",
+        "spell_ice_spike"
+      ],
+      "startDurability": 31,
+      "elapsed": 3.05,
+      "firstDamageToDeath": 3,
+      "damageObservations": 7,
+      "phases": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "telegraphs": [
+        "litany"
+      ],
+      "damageTaken": 43,
+      "remainingBossHp": 0,
+      "playerDefeated": false
+    },
+    {
+      "round": 9,
+      "seed": 900624490,
+      "id": "boss_archivist_of_silence",
+      "startPixels": 36,
+      "inputSeconds": 0.5,
+      "recoverySeconds": 1,
+      "maxHp": 335,
+      "levelAtStart": 50,
+      "build": [
+        "weapon_bow_basic",
+        "spell_ice_spike"
+      ],
+      "startDurability": 31,
+      "elapsed": 3.05,
+      "firstDamageToDeath": 3,
+      "damageObservations": 7,
+      "phases": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "telegraphs": [
+        "litany"
+      ],
+      "damageTaken": 43,
+      "remainingBossHp": 0,
+      "playerDefeated": false
+    },
+    {
+      "round": 9,
+      "seed": 900624490,
+      "id": "boss_archivist_of_silence",
+      "startPixels": 36,
+      "inputSeconds": 0.5,
+      "recoverySeconds": 2,
+      "maxHp": 335,
+      "levelAtStart": 50,
+      "build": [
+        "weapon_bow_basic",
+        "spell_ice_spike"
+      ],
+      "startDurability": 31,
+      "elapsed": 4.05,
+      "firstDamageToDeath": 4,
+      "damageObservations": 9,
+      "phases": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "telegraphs": [
+        "litany"
+      ],
+      "damageTaken": 47,
+      "remainingBossHp": 0,
+      "playerDefeated": false
+    },
+    {
+      "round": 11,
+      "seed": 1492271417,
+      "id": "boss_cindrathel",
+      "startPixels": 36,
+      "inputSeconds": 0.5,
+      "recoverySeconds": 0,
+      "maxHp": 272,
+      "levelAtStart": 56,
+      "build": [
+        "weapon_axe_blackstone",
+        "spell_ice_nova"
+      ],
+      "startDurability": 74,
+      "elapsed": 1.55,
+      "firstDamageToDeath": 1.5,
+      "damageObservations": 5,
+      "phases": [
+        1,
+        2
+      ],
+      "telegraphs": [
+        "echoSpell"
+      ],
+      "damageTaken": 36,
+      "remainingBossHp": 0,
+      "playerDefeated": false
+    },
+    {
+      "round": 11,
+      "seed": 1492271417,
+      "id": "boss_cindrathel",
+      "startPixels": 36,
+      "inputSeconds": 0.5,
+      "recoverySeconds": 0.5,
+      "maxHp": 272,
+      "levelAtStart": 56,
+      "build": [
+        "weapon_axe_blackstone",
+        "spell_ice_nova"
+      ],
+      "startDurability": 74,
+      "elapsed": 1.55,
+      "firstDamageToDeath": 1.5,
+      "damageObservations": 5,
+      "phases": [
+        1,
+        2
+      ],
+      "telegraphs": [
+        "echoSpell"
+      ],
+      "damageTaken": 36,
+      "remainingBossHp": 0,
+      "playerDefeated": false
+    },
+    {
+      "round": 11,
+      "seed": 1492271417,
+      "id": "boss_cindrathel",
+      "startPixels": 36,
+      "inputSeconds": 0.5,
+      "recoverySeconds": 1,
+      "maxHp": 272,
+      "levelAtStart": 56,
+      "build": [
+        "weapon_axe_blackstone",
+        "spell_ice_nova"
+      ],
+      "startDurability": 74,
+      "elapsed": 1.55,
+      "firstDamageToDeath": 1.5,
+      "damageObservations": 5,
+      "phases": [
+        1,
+        2
+      ],
+      "telegraphs": [
+        "echoSpell"
+      ],
+      "damageTaken": 0,
+      "remainingBossHp": 0,
+      "playerDefeated": false
+    },
+    {
+      "round": 11,
+      "seed": 1492271417,
+      "id": "boss_cindrathel",
+      "startPixels": 36,
+      "inputSeconds": 0.5,
+      "recoverySeconds": 2,
+      "maxHp": 272,
+      "levelAtStart": 56,
+      "build": [
+        "weapon_axe_blackstone",
+        "spell_ice_nova"
+      ],
+      "startDurability": 74,
+      "elapsed": 1.55,
+      "firstDamageToDeath": 1.5,
+      "damageObservations": 5,
+      "phases": [
+        1,
+        2
+      ],
+      "telegraphs": [],
+      "damageTaken": 0,
+      "remainingBossHp": 0,
+      "playerDefeated": false
+    },
+    {
+      "round": 11,
+      "seed": 1492271417,
+      "id": "boss_archivist_of_silence",
+      "startPixels": 36,
+      "inputSeconds": 0.5,
+      "recoverySeconds": 0,
+      "maxHp": 335,
+      "levelAtStart": 56,
+      "build": [
+        "weapon_axe_blackstone",
+        "spell_ice_nova"
+      ],
+      "startDurability": 74,
+      "elapsed": 2.55,
+      "firstDamageToDeath": 2.5,
+      "damageObservations": 6,
+      "phases": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "telegraphs": [
+        "litany"
+      ],
+      "damageTaken": 43,
+      "remainingBossHp": 0,
+      "playerDefeated": false
+    },
+    {
+      "round": 11,
+      "seed": 1492271417,
+      "id": "boss_archivist_of_silence",
+      "startPixels": 36,
+      "inputSeconds": 0.5,
+      "recoverySeconds": 0.5,
+      "maxHp": 335,
+      "levelAtStart": 56,
+      "build": [
+        "weapon_axe_blackstone",
+        "spell_ice_nova"
+      ],
+      "startDurability": 74,
+      "elapsed": 2.55,
+      "firstDamageToDeath": 2.5,
+      "damageObservations": 7,
+      "phases": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "telegraphs": [
+        "litany"
+      ],
+      "damageTaken": 43,
+      "remainingBossHp": 0,
+      "playerDefeated": false
+    },
+    {
+      "round": 11,
+      "seed": 1492271417,
+      "id": "boss_archivist_of_silence",
+      "startPixels": 36,
+      "inputSeconds": 0.5,
+      "recoverySeconds": 1,
+      "maxHp": 335,
+      "levelAtStart": 56,
+      "build": [
+        "weapon_axe_blackstone",
+        "spell_ice_nova"
+      ],
+      "startDurability": 74,
+      "elapsed": 2.55,
+      "firstDamageToDeath": 2.5,
+      "damageObservations": 7,
+      "phases": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "telegraphs": [
+        "litany"
+      ],
+      "damageTaken": 47,
+      "remainingBossHp": 0,
+      "playerDefeated": false
+    },
+    {
+      "round": 11,
+      "seed": 1492271417,
+      "id": "boss_archivist_of_silence",
+      "startPixels": 36,
+      "inputSeconds": 0.5,
+      "recoverySeconds": 2,
+      "maxHp": 335,
+      "levelAtStart": 56,
+      "build": [
+        "weapon_axe_blackstone",
+        "spell_ice_nova"
+      ],
+      "startDurability": 74,
+      "elapsed": 3.4,
+      "firstDamageToDeath": 3.35,
+      "damageObservations": 9,
+      "phases": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "telegraphs": [
+        "litany"
+      ],
+      "damageTaken": 0,
+      "remainingBossHp": 0,
+      "playerDefeated": false
+    },
+    {
+      "round": 11,
+      "seed": 1377371928,
+      "id": "boss_cindrathel",
+      "startPixels": 36,
+      "inputSeconds": 0.5,
+      "recoverySeconds": 0,
+      "maxHp": 272,
+      "levelAtStart": 56,
+      "build": [
+        "weapon_axe_blackstone",
+        "spell_ice_nova"
+      ],
+      "startDurability": 74,
+      "elapsed": 1.55,
+      "firstDamageToDeath": 1.5,
+      "damageObservations": 5,
+      "phases": [
+        1,
+        2
+      ],
+      "telegraphs": [
+        "echoSpell"
+      ],
+      "damageTaken": 36,
+      "remainingBossHp": 0,
+      "playerDefeated": false
+    },
+    {
+      "round": 11,
+      "seed": 1377371928,
+      "id": "boss_cindrathel",
+      "startPixels": 36,
+      "inputSeconds": 0.5,
+      "recoverySeconds": 0.5,
+      "maxHp": 272,
+      "levelAtStart": 56,
+      "build": [
+        "weapon_axe_blackstone",
+        "spell_ice_nova"
+      ],
+      "startDurability": 74,
+      "elapsed": 1.55,
+      "firstDamageToDeath": 1.5,
+      "damageObservations": 5,
+      "phases": [
+        1,
+        2
+      ],
+      "telegraphs": [
+        "echoSpell"
+      ],
+      "damageTaken": 36,
+      "remainingBossHp": 0,
+      "playerDefeated": false
+    },
+    {
+      "round": 11,
+      "seed": 1377371928,
+      "id": "boss_cindrathel",
+      "startPixels": 36,
+      "inputSeconds": 0.5,
+      "recoverySeconds": 1,
+      "maxHp": 272,
+      "levelAtStart": 56,
+      "build": [
+        "weapon_axe_blackstone",
+        "spell_ice_nova"
+      ],
+      "startDurability": 74,
+      "elapsed": 1.55,
+      "firstDamageToDeath": 1.5,
+      "damageObservations": 5,
+      "phases": [
+        1,
+        2
+      ],
+      "telegraphs": [
+        "echoSpell"
+      ],
+      "damageTaken": 0,
+      "remainingBossHp": 0,
+      "playerDefeated": false
+    },
+    {
+      "round": 11,
+      "seed": 1377371928,
+      "id": "boss_cindrathel",
+      "startPixels": 36,
+      "inputSeconds": 0.5,
+      "recoverySeconds": 2,
+      "maxHp": 272,
+      "levelAtStart": 56,
+      "build": [
+        "weapon_axe_blackstone",
+        "spell_ice_nova"
+      ],
+      "startDurability": 74,
+      "elapsed": 1.55,
+      "firstDamageToDeath": 1.5,
+      "damageObservations": 5,
+      "phases": [
+        1,
+        2
+      ],
+      "telegraphs": [],
+      "damageTaken": 0,
+      "remainingBossHp": 0,
+      "playerDefeated": false
+    },
+    {
+      "round": 11,
+      "seed": 1377371928,
+      "id": "boss_archivist_of_silence",
+      "startPixels": 36,
+      "inputSeconds": 0.5,
+      "recoverySeconds": 0,
+      "maxHp": 335,
+      "levelAtStart": 56,
+      "build": [
+        "weapon_axe_blackstone",
+        "spell_ice_nova"
+      ],
+      "startDurability": 74,
+      "elapsed": 2.05,
+      "firstDamageToDeath": 2,
+      "damageObservations": 6,
+      "phases": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "telegraphs": [
+        "litany"
+      ],
+      "damageTaken": 43,
+      "remainingBossHp": 0,
+      "playerDefeated": false
+    },
+    {
+      "round": 11,
+      "seed": 1377371928,
+      "id": "boss_archivist_of_silence",
+      "startPixels": 36,
+      "inputSeconds": 0.5,
+      "recoverySeconds": 0.5,
+      "maxHp": 335,
+      "levelAtStart": 56,
+      "build": [
+        "weapon_axe_blackstone",
+        "spell_ice_nova"
+      ],
+      "startDurability": 74,
+      "elapsed": 2.55,
+      "firstDamageToDeath": 2.5,
+      "damageObservations": 7,
+      "phases": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "telegraphs": [
+        "litany"
+      ],
+      "damageTaken": 43,
+      "remainingBossHp": 0,
+      "playerDefeated": false
+    },
+    {
+      "round": 11,
+      "seed": 1377371928,
+      "id": "boss_archivist_of_silence",
+      "startPixels": 36,
+      "inputSeconds": 0.5,
+      "recoverySeconds": 1,
+      "maxHp": 335,
+      "levelAtStart": 56,
+      "build": [
+        "weapon_axe_blackstone",
+        "spell_ice_nova"
+      ],
+      "startDurability": 74,
+      "elapsed": 2.55,
+      "firstDamageToDeath": 2.5,
+      "damageObservations": 7,
+      "phases": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "telegraphs": [
+        "litany"
+      ],
+      "damageTaken": 47,
+      "remainingBossHp": 0,
+      "playerDefeated": false
+    },
+    {
+      "round": 11,
+      "seed": 1377371928,
+      "id": "boss_archivist_of_silence",
+      "startPixels": 36,
+      "inputSeconds": 0.5,
+      "recoverySeconds": 2,
+      "maxHp": 335,
+      "levelAtStart": 56,
+      "build": [
+        "weapon_axe_blackstone",
+        "spell_ice_nova"
+      ],
+      "startDurability": 74,
+      "elapsed": 3.4,
+      "firstDamageToDeath": 3.35,
+      "damageObservations": 9,
+      "phases": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "telegraphs": [
+        "litany"
+      ],
+      "damageTaken": 0,
+      "remainingBossHp": 0,
+      "playerDefeated": false
+    },
+    {
+      "round": 11,
+      "seed": 1933287346,
+      "id": "boss_cindrathel",
+      "startPixels": 36,
+      "inputSeconds": 0.5,
+      "recoverySeconds": 0,
+      "maxHp": 272,
+      "levelAtStart": 56,
+      "build": [
+        "weapon_axe_blackstone",
+        "spell_ice_nova"
+      ],
+      "startDurability": 74,
+      "elapsed": 1.55,
+      "firstDamageToDeath": 1.5,
+      "damageObservations": 5,
+      "phases": [
+        1,
+        2
+      ],
+      "telegraphs": [
+        "echoSpell"
+      ],
+      "damageTaken": 36,
+      "remainingBossHp": 0,
+      "playerDefeated": false
+    },
+    {
+      "round": 11,
+      "seed": 1933287346,
+      "id": "boss_cindrathel",
+      "startPixels": 36,
+      "inputSeconds": 0.5,
+      "recoverySeconds": 0.5,
+      "maxHp": 272,
+      "levelAtStart": 56,
+      "build": [
+        "weapon_axe_blackstone",
+        "spell_ice_nova"
+      ],
+      "startDurability": 74,
+      "elapsed": 1.55,
+      "firstDamageToDeath": 1.5,
+      "damageObservations": 5,
+      "phases": [
+        1,
+        2
+      ],
+      "telegraphs": [
+        "echoSpell"
+      ],
+      "damageTaken": 36,
+      "remainingBossHp": 0,
+      "playerDefeated": false
+    },
+    {
+      "round": 11,
+      "seed": 1933287346,
+      "id": "boss_cindrathel",
+      "startPixels": 36,
+      "inputSeconds": 0.5,
+      "recoverySeconds": 1,
+      "maxHp": 272,
+      "levelAtStart": 56,
+      "build": [
+        "weapon_axe_blackstone",
+        "spell_ice_nova"
+      ],
+      "startDurability": 74,
+      "elapsed": 1.55,
+      "firstDamageToDeath": 1.5,
+      "damageObservations": 5,
+      "phases": [
+        1,
+        2
+      ],
+      "telegraphs": [
+        "echoSpell"
+      ],
+      "damageTaken": 0,
+      "remainingBossHp": 0,
+      "playerDefeated": false
+    },
+    {
+      "round": 11,
+      "seed": 1933287346,
+      "id": "boss_cindrathel",
+      "startPixels": 36,
+      "inputSeconds": 0.5,
+      "recoverySeconds": 2,
+      "maxHp": 272,
+      "levelAtStart": 56,
+      "build": [
+        "weapon_axe_blackstone",
+        "spell_ice_nova"
+      ],
+      "startDurability": 74,
+      "elapsed": 1.55,
+      "firstDamageToDeath": 1.5,
+      "damageObservations": 5,
+      "phases": [
+        1,
+        2
+      ],
+      "telegraphs": [],
+      "damageTaken": 0,
+      "remainingBossHp": 0,
+      "playerDefeated": false
+    },
+    {
+      "round": 11,
+      "seed": 1933287346,
+      "id": "boss_archivist_of_silence",
+      "startPixels": 36,
+      "inputSeconds": 0.5,
+      "recoverySeconds": 0,
+      "maxHp": 335,
+      "levelAtStart": 56,
+      "build": [
+        "weapon_axe_blackstone",
+        "spell_ice_nova"
+      ],
+      "startDurability": 74,
+      "elapsed": 2.05,
+      "firstDamageToDeath": 2,
+      "damageObservations": 6,
+      "phases": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "telegraphs": [
+        "litany"
+      ],
+      "damageTaken": 43,
+      "remainingBossHp": 0,
+      "playerDefeated": false
+    },
+    {
+      "round": 11,
+      "seed": 1933287346,
+      "id": "boss_archivist_of_silence",
+      "startPixels": 36,
+      "inputSeconds": 0.5,
+      "recoverySeconds": 0.5,
+      "maxHp": 335,
+      "levelAtStart": 56,
+      "build": [
+        "weapon_axe_blackstone",
+        "spell_ice_nova"
+      ],
+      "startDurability": 74,
+      "elapsed": 2.55,
+      "firstDamageToDeath": 2.5,
+      "damageObservations": 7,
+      "phases": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "telegraphs": [
+        "litany"
+      ],
+      "damageTaken": 43,
+      "remainingBossHp": 0,
+      "playerDefeated": false
+    },
+    {
+      "round": 11,
+      "seed": 1933287346,
+      "id": "boss_archivist_of_silence",
+      "startPixels": 36,
+      "inputSeconds": 0.5,
+      "recoverySeconds": 1,
+      "maxHp": 335,
+      "levelAtStart": 56,
+      "build": [
+        "weapon_axe_blackstone",
+        "spell_ice_nova"
+      ],
+      "startDurability": 74,
+      "elapsed": 2.55,
+      "firstDamageToDeath": 2.5,
+      "damageObservations": 7,
+      "phases": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "telegraphs": [
+        "litany"
+      ],
+      "damageTaken": 47,
+      "remainingBossHp": 0,
+      "playerDefeated": false
+    },
+    {
+      "round": 11,
+      "seed": 1933287346,
+      "id": "boss_archivist_of_silence",
+      "startPixels": 36,
+      "inputSeconds": 0.5,
+      "recoverySeconds": 2,
+      "maxHp": 335,
+      "levelAtStart": 56,
+      "build": [
+        "weapon_axe_blackstone",
+        "spell_ice_nova"
+      ],
+      "startDurability": 74,
+      "elapsed": 3.4,
+      "firstDamageToDeath": 3.35,
+      "damageObservations": 9,
+      "phases": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "telegraphs": [
+        "litany"
+      ],
+      "damageTaken": 0,
+      "remainingBossHp": 0,
+      "playerDefeated": false
+    },
+    {
+      "round": 11,
+      "seed": 900624490,
+      "id": "boss_cindrathel",
+      "startPixels": 36,
+      "inputSeconds": 0.5,
+      "recoverySeconds": 0,
+      "maxHp": 272,
+      "levelAtStart": 56,
+      "build": [
+        "weapon_axe_blackstone",
+        "spell_ice_nova"
+      ],
+      "startDurability": 74,
+      "elapsed": 1.55,
+      "firstDamageToDeath": 1.5,
+      "damageObservations": 5,
+      "phases": [
+        1,
+        2
+      ],
+      "telegraphs": [
+        "echoSpell"
+      ],
+      "damageTaken": 36,
+      "remainingBossHp": 0,
+      "playerDefeated": false
+    },
+    {
+      "round": 11,
+      "seed": 900624490,
+      "id": "boss_cindrathel",
+      "startPixels": 36,
+      "inputSeconds": 0.5,
+      "recoverySeconds": 0.5,
+      "maxHp": 272,
+      "levelAtStart": 56,
+      "build": [
+        "weapon_axe_blackstone",
+        "spell_ice_nova"
+      ],
+      "startDurability": 74,
+      "elapsed": 1.55,
+      "firstDamageToDeath": 1.5,
+      "damageObservations": 5,
+      "phases": [
+        1,
+        2
+      ],
+      "telegraphs": [
+        "echoSpell"
+      ],
+      "damageTaken": 36,
+      "remainingBossHp": 0,
+      "playerDefeated": false
+    },
+    {
+      "round": 11,
+      "seed": 900624490,
+      "id": "boss_cindrathel",
+      "startPixels": 36,
+      "inputSeconds": 0.5,
+      "recoverySeconds": 1,
+      "maxHp": 272,
+      "levelAtStart": 56,
+      "build": [
+        "weapon_axe_blackstone",
+        "spell_ice_nova"
+      ],
+      "startDurability": 74,
+      "elapsed": 1.55,
+      "firstDamageToDeath": 1.5,
+      "damageObservations": 5,
+      "phases": [
+        1,
+        2
+      ],
+      "telegraphs": [
+        "echoSpell"
+      ],
+      "damageTaken": 0,
+      "remainingBossHp": 0,
+      "playerDefeated": false
+    },
+    {
+      "round": 11,
+      "seed": 900624490,
+      "id": "boss_cindrathel",
+      "startPixels": 36,
+      "inputSeconds": 0.5,
+      "recoverySeconds": 2,
+      "maxHp": 272,
+      "levelAtStart": 56,
+      "build": [
+        "weapon_axe_blackstone",
+        "spell_ice_nova"
+      ],
+      "startDurability": 74,
+      "elapsed": 1.55,
+      "firstDamageToDeath": 1.5,
+      "damageObservations": 5,
+      "phases": [
+        1,
+        2
+      ],
+      "telegraphs": [],
+      "damageTaken": 0,
+      "remainingBossHp": 0,
+      "playerDefeated": false
+    },
+    {
+      "round": 11,
+      "seed": 900624490,
+      "id": "boss_archivist_of_silence",
+      "startPixels": 36,
+      "inputSeconds": 0.5,
+      "recoverySeconds": 0,
+      "maxHp": 335,
+      "levelAtStart": 56,
+      "build": [
+        "weapon_axe_blackstone",
+        "spell_ice_nova"
+      ],
+      "startDurability": 74,
+      "elapsed": 2.05,
+      "firstDamageToDeath": 2,
+      "damageObservations": 6,
+      "phases": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "telegraphs": [
+        "litany"
+      ],
+      "damageTaken": 43,
+      "remainingBossHp": 0,
+      "playerDefeated": false
+    },
+    {
+      "round": 11,
+      "seed": 900624490,
+      "id": "boss_archivist_of_silence",
+      "startPixels": 36,
+      "inputSeconds": 0.5,
+      "recoverySeconds": 0.5,
+      "maxHp": 335,
+      "levelAtStart": 56,
+      "build": [
+        "weapon_axe_blackstone",
+        "spell_ice_nova"
+      ],
+      "startDurability": 74,
+      "elapsed": 2.55,
+      "firstDamageToDeath": 2.5,
+      "damageObservations": 7,
+      "phases": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "telegraphs": [
+        "litany"
+      ],
+      "damageTaken": 43,
+      "remainingBossHp": 0,
+      "playerDefeated": false
+    },
+    {
+      "round": 11,
+      "seed": 900624490,
+      "id": "boss_archivist_of_silence",
+      "startPixels": 36,
+      "inputSeconds": 0.5,
+      "recoverySeconds": 1,
+      "maxHp": 335,
+      "levelAtStart": 56,
+      "build": [
+        "weapon_axe_blackstone",
+        "spell_ice_nova"
+      ],
+      "startDurability": 74,
+      "elapsed": 2.55,
+      "firstDamageToDeath": 2.5,
+      "damageObservations": 7,
+      "phases": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "telegraphs": [
+        "litany"
+      ],
+      "damageTaken": 47,
+      "remainingBossHp": 0,
+      "playerDefeated": false
+    },
+    {
+      "round": 11,
+      "seed": 900624490,
+      "id": "boss_archivist_of_silence",
+      "startPixels": 36,
+      "inputSeconds": 0.5,
+      "recoverySeconds": 2,
+      "maxHp": 335,
+      "levelAtStart": 56,
+      "build": [
+        "weapon_axe_blackstone",
+        "spell_ice_nova"
+      ],
+      "startDurability": 74,
+      "elapsed": 3.4,
+      "firstDamageToDeath": 3.35,
+      "damageObservations": 9,
+      "phases": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "telegraphs": [
+        "litany"
+      ],
+      "damageTaken": 0,
+      "remainingBossHp": 0,
+      "playerDefeated": false
+    },
+    {
+      "round": 12,
+      "seed": 1492271417,
+      "id": "boss_cindrathel",
+      "startPixels": 36,
+      "inputSeconds": 0.5,
+      "recoverySeconds": 0,
+      "maxHp": 272,
+      "levelAtStart": 60,
+      "build": [
+        "weapon_axe_blackstone",
+        "spell_fireball"
+      ],
+      "startDurability": 71,
+      "elapsed": 1.05,
+      "firstDamageToDeath": 1,
+      "damageObservations": 3,
+      "phases": [
+        1,
+        2
+      ],
+      "telegraphs": [
+        "echoSpell"
+      ],
+      "damageTaken": 37,
+      "remainingBossHp": 0,
+      "playerDefeated": false
+    },
+    {
+      "round": 12,
+      "seed": 1492271417,
+      "id": "boss_cindrathel",
+      "startPixels": 36,
+      "inputSeconds": 0.5,
+      "recoverySeconds": 0.5,
+      "maxHp": 272,
+      "levelAtStart": 60,
+      "build": [
+        "weapon_axe_blackstone",
+        "spell_fireball"
+      ],
+      "startDurability": 71,
+      "elapsed": 1.55,
+      "firstDamageToDeath": 1.5,
+      "damageObservations": 4,
+      "phases": [
+        1,
+        2
+      ],
+      "telegraphs": [
+        "echoSpell"
+      ],
+      "damageTaken": 37,
+      "remainingBossHp": 0,
+      "playerDefeated": false
+    },
+    {
+      "round": 12,
+      "seed": 1492271417,
+      "id": "boss_cindrathel",
+      "startPixels": 36,
+      "inputSeconds": 0.5,
+      "recoverySeconds": 1,
+      "maxHp": 272,
+      "levelAtStart": 60,
+      "build": [
+        "weapon_axe_blackstone",
+        "spell_fireball"
+      ],
+      "startDurability": 71,
+      "elapsed": 1.55,
+      "firstDamageToDeath": 1.5,
+      "damageObservations": 4,
+      "phases": [
+        1,
+        2
+      ],
+      "telegraphs": [
+        "echoSpell"
+      ],
+      "damageTaken": 0,
+      "remainingBossHp": 0,
+      "playerDefeated": false
+    },
+    {
+      "round": 12,
+      "seed": 1492271417,
+      "id": "boss_cindrathel",
+      "startPixels": 36,
+      "inputSeconds": 0.5,
+      "recoverySeconds": 2,
+      "maxHp": 272,
+      "levelAtStart": 60,
+      "build": [
+        "weapon_axe_blackstone",
+        "spell_fireball"
+      ],
+      "startDurability": 71,
+      "elapsed": 1.55,
+      "firstDamageToDeath": 1.5,
+      "damageObservations": 4,
+      "phases": [
+        1,
+        2
+      ],
+      "telegraphs": [],
+      "damageTaken": 0,
+      "remainingBossHp": 0,
+      "playerDefeated": false
+    },
+    {
+      "round": 12,
+      "seed": 1492271417,
+      "id": "boss_archivist_of_silence",
+      "startPixels": 36,
+      "inputSeconds": 0.5,
+      "recoverySeconds": 0,
+      "maxHp": 335,
+      "levelAtStart": 60,
+      "build": [
+        "weapon_axe_blackstone",
+        "spell_fireball"
+      ],
+      "startDurability": 71,
+      "elapsed": 2.55,
+      "firstDamageToDeath": 2.5,
+      "damageObservations": 5,
+      "phases": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "telegraphs": [
+        "litany"
+      ],
+      "damageTaken": 43,
+      "remainingBossHp": 0,
+      "playerDefeated": false
+    },
+    {
+      "round": 12,
+      "seed": 1492271417,
+      "id": "boss_archivist_of_silence",
+      "startPixels": 36,
+      "inputSeconds": 0.5,
+      "recoverySeconds": 0.5,
+      "maxHp": 335,
+      "levelAtStart": 60,
+      "build": [
+        "weapon_axe_blackstone",
+        "spell_fireball"
+      ],
+      "startDurability": 71,
+      "elapsed": 2.55,
+      "firstDamageToDeath": 2.5,
+      "damageObservations": 6,
+      "phases": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "telegraphs": [
+        "litany"
+      ],
+      "damageTaken": 43,
+      "remainingBossHp": 0,
+      "playerDefeated": false
+    },
+    {
+      "round": 12,
+      "seed": 1492271417,
+      "id": "boss_archivist_of_silence",
+      "startPixels": 36,
+      "inputSeconds": 0.5,
+      "recoverySeconds": 1,
+      "maxHp": 335,
+      "levelAtStart": 60,
+      "build": [
+        "weapon_axe_blackstone",
+        "spell_fireball"
+      ],
+      "startDurability": 71,
+      "elapsed": 2.55,
+      "firstDamageToDeath": 2.5,
+      "damageObservations": 6,
+      "phases": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "telegraphs": [
+        "litany"
+      ],
+      "damageTaken": 47,
+      "remainingBossHp": 0,
+      "playerDefeated": false
+    },
+    {
+      "round": 12,
+      "seed": 1492271417,
+      "id": "boss_archivist_of_silence",
+      "startPixels": 36,
+      "inputSeconds": 0.5,
+      "recoverySeconds": 2,
+      "maxHp": 335,
+      "levelAtStart": 60,
+      "build": [
+        "weapon_axe_blackstone",
+        "spell_fireball"
+      ],
+      "startDurability": 71,
+      "elapsed": 3.05,
+      "firstDamageToDeath": 3,
+      "damageObservations": 7,
+      "phases": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "telegraphs": [
+        "litany"
+      ],
+      "damageTaken": 0,
+      "remainingBossHp": 0,
+      "playerDefeated": false
+    },
+    {
+      "round": 12,
+      "seed": 1377371928,
+      "id": "boss_cindrathel",
+      "startPixels": 36,
+      "inputSeconds": 0.5,
+      "recoverySeconds": 0,
+      "maxHp": 272,
+      "levelAtStart": 60,
+      "build": [
+        "weapon_axe_blackstone",
+        "spell_fireball"
+      ],
+      "startDurability": 71,
+      "elapsed": 1.05,
+      "firstDamageToDeath": 1,
+      "damageObservations": 3,
+      "phases": [
+        1,
+        2
+      ],
+      "telegraphs": [
+        "echoSpell"
+      ],
+      "damageTaken": 37,
+      "remainingBossHp": 0,
+      "playerDefeated": false
+    },
+    {
+      "round": 12,
+      "seed": 1377371928,
+      "id": "boss_cindrathel",
+      "startPixels": 36,
+      "inputSeconds": 0.5,
+      "recoverySeconds": 0.5,
+      "maxHp": 272,
+      "levelAtStart": 60,
+      "build": [
+        "weapon_axe_blackstone",
+        "spell_fireball"
+      ],
+      "startDurability": 71,
+      "elapsed": 1.55,
+      "firstDamageToDeath": 1.5,
+      "damageObservations": 4,
+      "phases": [
+        1,
+        2
+      ],
+      "telegraphs": [
+        "echoSpell"
+      ],
+      "damageTaken": 37,
+      "remainingBossHp": 0,
+      "playerDefeated": false
+    },
+    {
+      "round": 12,
+      "seed": 1377371928,
+      "id": "boss_cindrathel",
+      "startPixels": 36,
+      "inputSeconds": 0.5,
+      "recoverySeconds": 1,
+      "maxHp": 272,
+      "levelAtStart": 60,
+      "build": [
+        "weapon_axe_blackstone",
+        "spell_fireball"
+      ],
+      "startDurability": 71,
+      "elapsed": 1.55,
+      "firstDamageToDeath": 1.5,
+      "damageObservations": 4,
+      "phases": [
+        1,
+        2
+      ],
+      "telegraphs": [
+        "echoSpell"
+      ],
+      "damageTaken": 0,
+      "remainingBossHp": 0,
+      "playerDefeated": false
+    },
+    {
+      "round": 12,
+      "seed": 1377371928,
+      "id": "boss_cindrathel",
+      "startPixels": 36,
+      "inputSeconds": 0.5,
+      "recoverySeconds": 2,
+      "maxHp": 272,
+      "levelAtStart": 60,
+      "build": [
+        "weapon_axe_blackstone",
+        "spell_fireball"
+      ],
+      "startDurability": 71,
+      "elapsed": 1.55,
+      "firstDamageToDeath": 1.5,
+      "damageObservations": 4,
+      "phases": [
+        1,
+        2
+      ],
+      "telegraphs": [],
+      "damageTaken": 0,
+      "remainingBossHp": 0,
+      "playerDefeated": false
+    },
+    {
+      "round": 12,
+      "seed": 1377371928,
+      "id": "boss_archivist_of_silence",
+      "startPixels": 36,
+      "inputSeconds": 0.5,
+      "recoverySeconds": 0,
+      "maxHp": 335,
+      "levelAtStart": 60,
+      "build": [
+        "weapon_axe_blackstone",
+        "spell_fireball"
+      ],
+      "startDurability": 71,
+      "elapsed": 2.05,
+      "firstDamageToDeath": 2,
+      "damageObservations": 5,
+      "phases": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "telegraphs": [
+        "litany"
+      ],
+      "damageTaken": 43,
+      "remainingBossHp": 0,
+      "playerDefeated": false
+    },
+    {
+      "round": 12,
+      "seed": 1377371928,
+      "id": "boss_archivist_of_silence",
+      "startPixels": 36,
+      "inputSeconds": 0.5,
+      "recoverySeconds": 0.5,
+      "maxHp": 335,
+      "levelAtStart": 60,
+      "build": [
+        "weapon_axe_blackstone",
+        "spell_fireball"
+      ],
+      "startDurability": 71,
+      "elapsed": 2.55,
+      "firstDamageToDeath": 2.5,
+      "damageObservations": 6,
+      "phases": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "telegraphs": [
+        "litany"
+      ],
+      "damageTaken": 43,
+      "remainingBossHp": 0,
+      "playerDefeated": false
+    },
+    {
+      "round": 12,
+      "seed": 1377371928,
+      "id": "boss_archivist_of_silence",
+      "startPixels": 36,
+      "inputSeconds": 0.5,
+      "recoverySeconds": 1,
+      "maxHp": 335,
+      "levelAtStart": 60,
+      "build": [
+        "weapon_axe_blackstone",
+        "spell_fireball"
+      ],
+      "startDurability": 71,
+      "elapsed": 2.55,
+      "firstDamageToDeath": 2.5,
+      "damageObservations": 6,
+      "phases": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "telegraphs": [
+        "litany"
+      ],
+      "damageTaken": 47,
+      "remainingBossHp": 0,
+      "playerDefeated": false
+    },
+    {
+      "round": 12,
+      "seed": 1377371928,
+      "id": "boss_archivist_of_silence",
+      "startPixels": 36,
+      "inputSeconds": 0.5,
+      "recoverySeconds": 2,
+      "maxHp": 335,
+      "levelAtStart": 60,
+      "build": [
+        "weapon_axe_blackstone",
+        "spell_fireball"
+      ],
+      "startDurability": 71,
+      "elapsed": 3.05,
+      "firstDamageToDeath": 3,
+      "damageObservations": 7,
+      "phases": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "telegraphs": [
+        "litany"
+      ],
+      "damageTaken": 0,
+      "remainingBossHp": 0,
+      "playerDefeated": false
+    },
+    {
+      "round": 12,
+      "seed": 1933287346,
+      "id": "boss_cindrathel",
+      "startPixels": 36,
+      "inputSeconds": 0.5,
+      "recoverySeconds": 0,
+      "maxHp": 272,
+      "levelAtStart": 60,
+      "build": [
+        "weapon_axe_blackstone",
+        "spell_fireball"
+      ],
+      "startDurability": 71,
+      "elapsed": 1.05,
+      "firstDamageToDeath": 1,
+      "damageObservations": 3,
+      "phases": [
+        1,
+        2
+      ],
+      "telegraphs": [
+        "echoSpell"
+      ],
+      "damageTaken": 37,
+      "remainingBossHp": 0,
+      "playerDefeated": false
+    },
+    {
+      "round": 12,
+      "seed": 1933287346,
+      "id": "boss_cindrathel",
+      "startPixels": 36,
+      "inputSeconds": 0.5,
+      "recoverySeconds": 0.5,
+      "maxHp": 272,
+      "levelAtStart": 60,
+      "build": [
+        "weapon_axe_blackstone",
+        "spell_fireball"
+      ],
+      "startDurability": 71,
+      "elapsed": 1.55,
+      "firstDamageToDeath": 1.5,
+      "damageObservations": 4,
+      "phases": [
+        1,
+        2
+      ],
+      "telegraphs": [
+        "echoSpell"
+      ],
+      "damageTaken": 37,
+      "remainingBossHp": 0,
+      "playerDefeated": false
+    },
+    {
+      "round": 12,
+      "seed": 1933287346,
+      "id": "boss_cindrathel",
+      "startPixels": 36,
+      "inputSeconds": 0.5,
+      "recoverySeconds": 1,
+      "maxHp": 272,
+      "levelAtStart": 60,
+      "build": [
+        "weapon_axe_blackstone",
+        "spell_fireball"
+      ],
+      "startDurability": 71,
+      "elapsed": 1.55,
+      "firstDamageToDeath": 1.5,
+      "damageObservations": 4,
+      "phases": [
+        1,
+        2
+      ],
+      "telegraphs": [
+        "echoSpell"
+      ],
+      "damageTaken": 0,
+      "remainingBossHp": 0,
+      "playerDefeated": false
+    },
+    {
+      "round": 12,
+      "seed": 1933287346,
+      "id": "boss_cindrathel",
+      "startPixels": 36,
+      "inputSeconds": 0.5,
+      "recoverySeconds": 2,
+      "maxHp": 272,
+      "levelAtStart": 60,
+      "build": [
+        "weapon_axe_blackstone",
+        "spell_fireball"
+      ],
+      "startDurability": 71,
+      "elapsed": 1.55,
+      "firstDamageToDeath": 1.5,
+      "damageObservations": 4,
+      "phases": [
+        1,
+        2
+      ],
+      "telegraphs": [],
+      "damageTaken": 0,
+      "remainingBossHp": 0,
+      "playerDefeated": false
+    },
+    {
+      "round": 12,
+      "seed": 1933287346,
+      "id": "boss_archivist_of_silence",
+      "startPixels": 36,
+      "inputSeconds": 0.5,
+      "recoverySeconds": 0,
+      "maxHp": 335,
+      "levelAtStart": 60,
+      "build": [
+        "weapon_axe_blackstone",
+        "spell_fireball"
+      ],
+      "startDurability": 71,
+      "elapsed": 2.05,
+      "firstDamageToDeath": 2,
+      "damageObservations": 5,
+      "phases": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "telegraphs": [
+        "litany"
+      ],
+      "damageTaken": 43,
+      "remainingBossHp": 0,
+      "playerDefeated": false
+    },
+    {
+      "round": 12,
+      "seed": 1933287346,
+      "id": "boss_archivist_of_silence",
+      "startPixels": 36,
+      "inputSeconds": 0.5,
+      "recoverySeconds": 0.5,
+      "maxHp": 335,
+      "levelAtStart": 60,
+      "build": [
+        "weapon_axe_blackstone",
+        "spell_fireball"
+      ],
+      "startDurability": 71,
+      "elapsed": 2.55,
+      "firstDamageToDeath": 2.5,
+      "damageObservations": 6,
+      "phases": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "telegraphs": [
+        "litany"
+      ],
+      "damageTaken": 43,
+      "remainingBossHp": 0,
+      "playerDefeated": false
+    },
+    {
+      "round": 12,
+      "seed": 1933287346,
+      "id": "boss_archivist_of_silence",
+      "startPixels": 36,
+      "inputSeconds": 0.5,
+      "recoverySeconds": 1,
+      "maxHp": 335,
+      "levelAtStart": 60,
+      "build": [
+        "weapon_axe_blackstone",
+        "spell_fireball"
+      ],
+      "startDurability": 71,
+      "elapsed": 2.55,
+      "firstDamageToDeath": 2.5,
+      "damageObservations": 6,
+      "phases": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "telegraphs": [
+        "litany"
+      ],
+      "damageTaken": 47,
+      "remainingBossHp": 0,
+      "playerDefeated": false
+    },
+    {
+      "round": 12,
+      "seed": 1933287346,
+      "id": "boss_archivist_of_silence",
+      "startPixels": 36,
+      "inputSeconds": 0.5,
+      "recoverySeconds": 2,
+      "maxHp": 335,
+      "levelAtStart": 60,
+      "build": [
+        "weapon_axe_blackstone",
+        "spell_fireball"
+      ],
+      "startDurability": 71,
+      "elapsed": 3.05,
+      "firstDamageToDeath": 3,
+      "damageObservations": 7,
+      "phases": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "telegraphs": [
+        "litany"
+      ],
+      "damageTaken": 0,
+      "remainingBossHp": 0,
+      "playerDefeated": false
+    },
+    {
+      "round": 12,
+      "seed": 900624490,
+      "id": "boss_cindrathel",
+      "startPixels": 36,
+      "inputSeconds": 0.5,
+      "recoverySeconds": 0,
+      "maxHp": 272,
+      "levelAtStart": 60,
+      "build": [
+        "weapon_axe_blackstone",
+        "spell_fireball"
+      ],
+      "startDurability": 71,
+      "elapsed": 1.05,
+      "firstDamageToDeath": 1,
+      "damageObservations": 3,
+      "phases": [
+        1,
+        2
+      ],
+      "telegraphs": [
+        "echoSpell"
+      ],
+      "damageTaken": 37,
+      "remainingBossHp": 0,
+      "playerDefeated": false
+    },
+    {
+      "round": 12,
+      "seed": 900624490,
+      "id": "boss_cindrathel",
+      "startPixels": 36,
+      "inputSeconds": 0.5,
+      "recoverySeconds": 0.5,
+      "maxHp": 272,
+      "levelAtStart": 60,
+      "build": [
+        "weapon_axe_blackstone",
+        "spell_fireball"
+      ],
+      "startDurability": 71,
+      "elapsed": 1.55,
+      "firstDamageToDeath": 1.5,
+      "damageObservations": 4,
+      "phases": [
+        1,
+        2
+      ],
+      "telegraphs": [
+        "echoSpell"
+      ],
+      "damageTaken": 37,
+      "remainingBossHp": 0,
+      "playerDefeated": false
+    },
+    {
+      "round": 12,
+      "seed": 900624490,
+      "id": "boss_cindrathel",
+      "startPixels": 36,
+      "inputSeconds": 0.5,
+      "recoverySeconds": 1,
+      "maxHp": 272,
+      "levelAtStart": 60,
+      "build": [
+        "weapon_axe_blackstone",
+        "spell_fireball"
+      ],
+      "startDurability": 71,
+      "elapsed": 1.55,
+      "firstDamageToDeath": 1.5,
+      "damageObservations": 4,
+      "phases": [
+        1,
+        2
+      ],
+      "telegraphs": [
+        "echoSpell"
+      ],
+      "damageTaken": 0,
+      "remainingBossHp": 0,
+      "playerDefeated": false
+    },
+    {
+      "round": 12,
+      "seed": 900624490,
+      "id": "boss_cindrathel",
+      "startPixels": 36,
+      "inputSeconds": 0.5,
+      "recoverySeconds": 2,
+      "maxHp": 272,
+      "levelAtStart": 60,
+      "build": [
+        "weapon_axe_blackstone",
+        "spell_fireball"
+      ],
+      "startDurability": 71,
+      "elapsed": 1.55,
+      "firstDamageToDeath": 1.5,
+      "damageObservations": 4,
+      "phases": [
+        1,
+        2
+      ],
+      "telegraphs": [],
+      "damageTaken": 0,
+      "remainingBossHp": 0,
+      "playerDefeated": false
+    },
+    {
+      "round": 12,
+      "seed": 900624490,
+      "id": "boss_archivist_of_silence",
+      "startPixels": 36,
+      "inputSeconds": 0.5,
+      "recoverySeconds": 0,
+      "maxHp": 335,
+      "levelAtStart": 60,
+      "build": [
+        "weapon_axe_blackstone",
+        "spell_fireball"
+      ],
+      "startDurability": 71,
+      "elapsed": 2.05,
+      "firstDamageToDeath": 2,
+      "damageObservations": 5,
+      "phases": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "telegraphs": [
+        "litany"
+      ],
+      "damageTaken": 43,
+      "remainingBossHp": 0,
+      "playerDefeated": false
+    },
+    {
+      "round": 12,
+      "seed": 900624490,
+      "id": "boss_archivist_of_silence",
+      "startPixels": 36,
+      "inputSeconds": 0.5,
+      "recoverySeconds": 0.5,
+      "maxHp": 335,
+      "levelAtStart": 60,
+      "build": [
+        "weapon_axe_blackstone",
+        "spell_fireball"
+      ],
+      "startDurability": 71,
+      "elapsed": 2.55,
+      "firstDamageToDeath": 2.5,
+      "damageObservations": 6,
+      "phases": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "telegraphs": [
+        "litany"
+      ],
+      "damageTaken": 43,
+      "remainingBossHp": 0,
+      "playerDefeated": false
+    },
+    {
+      "round": 12,
+      "seed": 900624490,
+      "id": "boss_archivist_of_silence",
+      "startPixels": 36,
+      "inputSeconds": 0.5,
+      "recoverySeconds": 1,
+      "maxHp": 335,
+      "levelAtStart": 60,
+      "build": [
+        "weapon_axe_blackstone",
+        "spell_fireball"
+      ],
+      "startDurability": 71,
+      "elapsed": 2.55,
+      "firstDamageToDeath": 2.5,
+      "damageObservations": 6,
+      "phases": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "telegraphs": [
+        "litany"
+      ],
+      "damageTaken": 47,
+      "remainingBossHp": 0,
+      "playerDefeated": false
+    },
+    {
+      "round": 12,
+      "seed": 900624490,
+      "id": "boss_archivist_of_silence",
+      "startPixels": 36,
+      "inputSeconds": 0.5,
+      "recoverySeconds": 2,
+      "maxHp": 335,
+      "levelAtStart": 60,
+      "build": [
+        "weapon_axe_blackstone",
+        "spell_fireball"
+      ],
+      "startDurability": 71,
+      "elapsed": 3.05,
+      "firstDamageToDeath": 3,
+      "damageObservations": 7,
+      "phases": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "telegraphs": [
+        "litany"
+      ],
+      "damageTaken": 0,
+      "remainingBossHp": 0,
+      "playerDefeated": false
+    }
+  ]
+}

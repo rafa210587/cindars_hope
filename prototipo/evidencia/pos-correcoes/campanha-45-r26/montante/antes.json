@@ -1,0 +1,146 @@
+{
+  "parado": {
+    "hits": [
+      25,
+      14,
+      14
+    ],
+    "releases": [
+      {
+        "t": 12.625000000000009,
+        "art": "action_veilkin_voidknight_special"
+      },
+      {
+        "t": 12.950000000000014,
+        "art": "action_veilkin_voidknight_special"
+      },
+      {
+        "t": 13.275000000000018,
+        "art": "action_veilkin_voidknight_special"
+      }
+    ],
+    "windup": 0.6,
+    "corruption": 3,
+    "hp": 47
+  },
+  "fora": {
+    "hits": [
+      25,
+      14,
+      14
+    ],
+    "releases": [
+      {
+        "t": 12.625000000000009,
+        "art": "action_veilkin_voidknight_special"
+      },
+      {
+        "t": 12.950000000000014,
+        "art": "action_veilkin_voidknight_special"
+      },
+      {
+        "t": 13.275000000000018,
+        "art": "action_veilkin_voidknight_special"
+      }
+    ],
+    "windup": 0.6,
+    "corruption": 3,
+    "hp": 47
+  },
+  "costasDoAlvo": {
+    "hits": [
+      25,
+      14,
+      14
+    ],
+    "releases": [
+      {
+        "t": 12.625000000000009,
+        "art": "action_veilkin_voidknight_special"
+      },
+      {
+        "t": 12.950000000000014,
+        "art": "action_veilkin_voidknight_special"
+      },
+      {
+        "t": 13.275000000000018,
+        "art": "action_veilkin_voidknight_special"
+      }
+    ],
+    "windup": 0.6,
+    "corruption": 3,
+    "hp": 47
+  },
+  "apósPrimeiro": {
+    "hits": [
+      25,
+      14,
+      14
+    ],
+    "releases": [
+      {
+        "t": 12.625000000000009,
+        "art": "action_veilkin_voidknight_special"
+      },
+      {
+        "t": 12.950000000000014,
+        "art": "action_veilkin_voidknight_special"
+      },
+      {
+        "t": 13.275000000000018,
+        "art": "action_veilkin_voidknight_special"
+      }
+    ],
+    "windup": 0.6,
+    "corruption": 3,
+    "hp": 47
+  },
+  "guardar": {
+    "hits": [
+      13,
+      7,
+      7
+    ],
+    "releases": [
+      {
+        "t": 12.625000000000009,
+        "art": "action_veilkin_voidknight_special"
+      },
+      {
+        "t": 12.950000000000014,
+        "art": "action_veilkin_voidknight_special"
+      },
+      {
+        "t": 13.275000000000018,
+        "art": "action_veilkin_voidknight_special"
+      }
+    ],
+    "windup": 0.6,
+    "corruption": 3,
+    "hp": 73
+  },
+  "guardarDeCostas": {
+    "hits": [
+      25,
+      14,
+      14
+    ],
+    "releases": [
+      {
+        "t": 12.625000000000009,
+        "art": "action_veilkin_voidknight_special"
+      },
+      {
+        "t": 12.950000000000014,
+        "art": "action_veilkin_voidknight_special"
+      },
+      {
+        "t": 13.275000000000018,
+        "art": "action_veilkin_voidknight_special"
+      }
+    ],
+    "windup": 0.6,
+    "corruption": 3,
+    "hp": 47
+  }
+}

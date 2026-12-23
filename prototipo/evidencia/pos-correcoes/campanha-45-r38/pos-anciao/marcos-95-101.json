@@ -1,0 +1,102 @@
+{
+  "source": "R10/partida-final",
+  "combat": "Reação em cópia com PV integrais; golpe final em cópia separada com chefe a 1 PV.",
+  "responses": [
+    {
+      "type": "enemy_draconic_elder",
+      "move": "action_draconic_elder_melee",
+      "answer": "Esquiva.",
+      "remainingSeconds": 0.3,
+      "hpBefore": 69,
+      "hpAfter": 69
+    },
+    {
+      "type": "boss_vel_karaum",
+      "move": "beam",
+      "answer": "Esquiva.",
+      "remainingSeconds": 0.3,
+      "hpBefore": 76,
+      "hpAfter": 76
+    },
+    {
+      "type": "boss_cindrathel",
+      "move": "echoSpell",
+      "answer": "Esquiva.",
+      "remainingSeconds": 0.3,
+      "hpBefore": 76,
+      "hpAfter": 76
+    },
+    {
+      "type": "boss_archivist_of_silence",
+      "move": "litany",
+      "answer": "Esquiva.",
+      "remainingSeconds": 0.3,
+      "hpBefore": 76,
+      "hpAfter": 76
+    },
+    {
+      "type": "boss_ithryndor",
+      "move": "claw",
+      "answer": "Esquiva.",
+      "remainingSeconds": 0.3,
+      "hpBefore": 100,
+      "hpAfter": 100
+    },
+    {
+      "type": "boss_ithryndor",
+      "move": "claw",
+      "answer": "Esquiva.",
+      "remainingSeconds": 0.3,
+      "hpBefore": 100,
+      "hpAfter": 100
+    }
+  ],
+  "floor95": {
+    "guardian": false,
+    "checkpoint": true
+  },
+  "floor100": {
+    "level": 54,
+    "enemyLevel": 100,
+    "baseXp": 4500,
+    "expectedXp": 9000,
+    "credited": 9000,
+    "scales": 1,
+    "forge": true,
+    "lockedWithoutLife": true,
+    "revisitPaidAgain": false
+  },
+  "sequence": [
+    "Vel-Karaum",
+    "Cindrathel",
+    "Archivist"
+  ],
+  "mirror": {
+    "tree": "magic",
+    "weapon": "weapon_sword_mithril",
+    "skills": [
+      "skill_magic_fire_spark"
+    ],
+    "phases": 2,
+    "move": "echoSpell",
+    "power": 15
+  },
+  "hudRestoredOnKO": true,
+  "outcomes": [
+    {
+      "choice": "protect",
+      "completed": true,
+      "repeatedPrelude": false
+    },
+    {
+      "choice": "seal",
+      "completed": true,
+      "repeatedPrelude": false
+    },
+    {
+      "choice": "use",
+      "completed": true,
+      "repeatedPrelude": false
+    }
+  ]
+}

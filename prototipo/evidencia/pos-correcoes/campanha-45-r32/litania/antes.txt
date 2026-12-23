@@ -1,0 +1,57 @@
+✖ acólito conjura a litania à distância, fixa o círculo e enfraquece por quatro segundos (4.1299ms)
+✖ ataque básico do acólito cria projétil evitável e preserva a garra do elemental (0.3836ms)
+ℹ tests 2
+ℹ suites 0
+ℹ pass 0
+ℹ fail 2
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 110.9799
+
+✖ failing tests:
+
+test at prototipo\testes\acolitovazio-r32.test.cjs:22:1
+✖ acólito conjura a litania à distância, fixa o círculo e enfraquece por quatro segundos (4.1299ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + undefined
+  - 'acolyteVoidLitany'
+  
+      at litany (C:\projetos\codex-6-projetos-leve-20261019\restaurados\Cindars-Hope\prototipo\testes\acolitovazio-r32.test.cjs:17:10)
+      at TestContext.<anonymous> (C:\projetos\codex-6-projetos-leve-20261019\restaurados\Cindars-Hope\prototipo\testes\acolitovazio-r32.test.cjs:23:17)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.start (node:internal/test_runner/test:1262:17)
+      at startSubtestAfterBootstrap (node:internal/test_runner/harness:387:17) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: 'acolyteVoidLitany',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at prototipo\testes\acolitovazio-r32.test.cjs:36:1
+✖ ataque básico do acólito cria projétil evitável e preserva a garra do elemental (0.3836ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + undefined
+  - 'acolyteVoidBolt'
+  
+      at TestContext.<anonymous> (C:\projetos\codex-6-projetos-leve-20261019\restaurados\Cindars-Hope\prototipo\testes\acolitovazio-r32.test.cjs:38:10)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: 'acolyteVoidBolt',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

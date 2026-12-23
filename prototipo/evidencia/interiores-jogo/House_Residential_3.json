@@ -1,0 +1,25 @@
+{
+  "id": "House_Residential_3",
+  "interactions": [
+    {
+      "route": "interior",
+      "panel": "interior",
+      "title": "Interior"
+    },
+    {
+      "route": "furniture:counter_npc_mirela",
+      "panel": "market",
+      "title": "Mercado"
+    },
+    {
+      "route": "furniture:Station_Sewing",
+      "panel": "workshop",
+      "title": "Oficina"
+    }
+  ],
+  "failures": [],
+  "entered": true,
+  "walkPx": 52,
+  "returnPx": 0,
+  "exited": true
+}

@@ -1,0 +1,157 @@
+{
+  "source": "prototipo/evidencia/pos-correcoes/campanha-45-r17/travessia/chegada-101.json",
+  "sourceSha": "15f4eb855cccaa1120d1b35b74028a19614e01bfdd4df6268aacaa7c2a5facf8",
+  "sourcePreserved": true,
+  "seconds": 425.33,
+  "endReason": "primeiro duelo do 101 vencido",
+  "initial": {
+    "scene": "cave",
+    "floor": 101,
+    "run": 18,
+    "clock": 33915.28,
+    "hp": 87,
+    "mana": 13.9,
+    "energy": 23.1,
+    "weapon": "weapon_bow_basic",
+    "integrity": 0,
+    "spell": "spell_ice_nova",
+    "clockSpell": 33913.40620000445,
+    "guard": 33908.95400000441,
+    "barrier": 0,
+    "potions": 40,
+    "kills": 4589,
+    "dead": false,
+    "level": 57,
+    "x": 0.17,
+    "y": 0.8068,
+    "panel": "",
+    "foes": 66,
+    "near": 337,
+    "threat": null,
+    "visibleBoss": null,
+    "bosses": [
+      {
+        "id": "boss_vel_karaum",
+        "hp": 301,
+        "max": 301,
+        "phase": 1,
+        "sealed": false
+      },
+      {
+        "id": "boss_cindrathel",
+        "hp": 1150,
+        "max": 1150,
+        "phase": 1,
+        "sealed": true
+      },
+      {
+        "id": "boss_archivist_of_silence",
+        "hp": 815,
+        "max": 815,
+        "phase": 1,
+        "sealed": true
+      }
+    ],
+    "message": "Andar 101 · Arquivo do Silêncio"
+  },
+  "final": {
+    "scene": "cave",
+    "floor": 101,
+    "run": 18,
+    "clock": 34297,
+    "hp": 84,
+    "mana": 3.5,
+    "energy": 100,
+    "weapon": "weapon_sword_mithril",
+    "integrity": 87,
+    "spell": "spell_ice_nova",
+    "clockSpell": 34299.53580000399,
+    "guard": 34296.89620000383,
+    "barrier": 0,
+    "potions": 11,
+    "kills": 4629,
+    "dead": false,
+    "level": 58,
+    "x": 0.4951,
+    "y": 0.4306,
+    "panel": "",
+    "foes": 31,
+    "near": 47,
+    "threat": {
+      "id": "boss_cindrathel",
+      "remaining": 0.9000000000014552,
+      "d": 47.29202677638446
+    },
+    "visibleBoss": "boss_cindrathel",
+    "bosses": [
+      {
+        "id": "boss_vel_karaum",
+        "hp": 0,
+        "max": 301,
+        "phase": 4,
+        "sealed": false
+      },
+      {
+        "id": "boss_cindrathel",
+        "hp": 1139,
+        "max": 1150,
+        "phase": 1,
+        "sealed": false
+      },
+      {
+        "id": "boss_archivist_of_silence",
+        "hp": 815,
+        "max": 815,
+        "phase": 1,
+        "sealed": true
+      }
+    ],
+    "message": "Nova de Gelo · conjurando"
+  },
+  "counts": {
+    "attacks": 143,
+    "casts": 39,
+    "guards": 74,
+    "sleeps": 1,
+    "potions": 59
+  },
+  "resourceDebits": {
+    "av:light": {
+      "inputs": 154,
+      "withManaDebit": 0,
+      "withEnergyDebit": 93,
+      "manaSpent": 0,
+      "energySpent": 651,
+      "insufficient": 1,
+      "onCooldown": 60
+    },
+    "av:magic spell_arcane_barrier": {
+      "inputs": 1,
+      "withManaDebit": 1,
+      "withEnergyDebit": 0,
+      "manaSpent": 20,
+      "energySpent": 0,
+      "insufficient": 0,
+      "onCooldown": 0
+    },
+    "av:magic spell_ice_nova": {
+      "inputs": 37,
+      "withManaDebit": 37,
+      "withEnergyDebit": 0,
+      "manaSpent": 814,
+      "energySpent": 0,
+      "insufficient": 0,
+      "onCooldown": 0
+    },
+    "av:block": {
+      "inputs": 71,
+      "withManaDebit": 0,
+      "withEnergyDebit": 71,
+      "manaSpent": 0,
+      "energySpent": 213,
+      "insufficient": 0,
+      "onCooldown": 0
+    }
+  },
+  "pageErrors": []
+}

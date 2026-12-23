@@ -1,0 +1,286 @@
+[
+  {
+    "floor": 18,
+    "cap": 0,
+    "position": "original",
+    "start": {
+      "x": 0.4284328712239672,
+      "y": 0.4402844389719689,
+      "foesWithin210": 6
+    },
+    "funds": 167,
+    "initial": 36,
+    "startHp": 59,
+    "remaining": 28,
+    "used": 0,
+    "damage": 59,
+    "hp": 0,
+    "dead": true,
+    "ticks": 265,
+    "level": 13,
+    "gold": 0,
+    "weapon": null,
+    "durability": {}
+  },
+  {
+    "floor": 18,
+    "cap": 160,
+    "position": "original",
+    "start": {
+      "x": 0.4284328712239672,
+      "y": 0.4402844389719689,
+      "foesWithin210": 6
+    },
+    "funds": 167,
+    "initial": 36,
+    "startHp": 59,
+    "remaining": 8,
+    "used": 4,
+    "damage": 199,
+    "hp": 0,
+    "dead": true,
+    "ticks": 1210,
+    "level": 13,
+    "gold": 0,
+    "weapon": null,
+    "durability": {}
+  },
+  {
+    "floor": 18,
+    "cap": 0,
+    "position": "grupo menor",
+    "start": {
+      "x": 0.28703703703703703,
+      "y": 0.4861111111111111,
+      "foesWithin210": 1
+    },
+    "funds": 167,
+    "initial": 36,
+    "startHp": 59,
+    "remaining": 36,
+    "used": 0,
+    "damage": 0,
+    "hp": 59,
+    "dead": false,
+    "ticks": 4800,
+    "level": 13,
+    "gold": 167,
+    "weapon": "weapon_sword_iron",
+    "durability": {
+      "weapon_sword_iron": 45
+    }
+  },
+  {
+    "floor": 18,
+    "cap": 160,
+    "position": "grupo menor",
+    "start": {
+      "x": 0.28703703703703703,
+      "y": 0.4861111111111111,
+      "foesWithin210": 1
+    },
+    "funds": 167,
+    "initial": 36,
+    "startHp": 59,
+    "remaining": 36,
+    "used": 0,
+    "damage": 0,
+    "hp": 59,
+    "dead": false,
+    "ticks": 4800,
+    "level": 13,
+    "gold": 7,
+    "weapon": "weapon_sword_iron",
+    "durability": {
+      "weapon_sword_iron": 45
+    }
+  },
+  {
+    "floor": 18,
+    "cap": 0,
+    "position": "grupo maior",
+    "start": {
+      "x": 0.6296296296296297,
+      "y": 0.4861111111111111,
+      "foesWithin210": 8
+    },
+    "funds": 167,
+    "initial": 36,
+    "startHp": 59,
+    "remaining": 33,
+    "used": 0,
+    "damage": 59,
+    "hp": 0,
+    "dead": true,
+    "ticks": 123,
+    "level": 13,
+    "gold": 0,
+    "weapon": null,
+    "durability": {}
+  },
+  {
+    "floor": 18,
+    "cap": 160,
+    "position": "grupo maior",
+    "start": {
+      "x": 0.6296296296296297,
+      "y": 0.4861111111111111,
+      "foesWithin210": 8
+    },
+    "funds": 167,
+    "initial": 36,
+    "startHp": 59,
+    "remaining": 26,
+    "used": 4,
+    "damage": 115,
+    "hp": 84,
+    "dead": false,
+    "ticks": 4800,
+    "level": 13,
+    "gold": 7,
+    "weapon": "weapon_sword_iron",
+    "durability": {
+      "weapon_sword_iron": 32
+    }
+  },
+  {
+    "floor": 19,
+    "cap": 0,
+    "position": "original",
+    "start": {
+      "x": 0.17,
+      "y": 0.8068359375,
+      "foesWithin210": 0
+    },
+    "funds": 167,
+    "initial": 38,
+    "startHp": 59,
+    "remaining": 29,
+    "used": 0,
+    "damage": 59,
+    "hp": 0,
+    "dead": true,
+    "ticks": 436,
+    "level": 13,
+    "gold": 0,
+    "weapon": null,
+    "durability": {}
+  },
+  {
+    "floor": 19,
+    "cap": 160,
+    "position": "original",
+    "start": {
+      "x": 0.17,
+      "y": 0.8068359375,
+      "foesWithin210": 0
+    },
+    "funds": 167,
+    "initial": 38,
+    "startHp": 59,
+    "remaining": 0,
+    "used": 4,
+    "damage": 147,
+    "hp": 52,
+    "dead": false,
+    "ticks": 1597,
+    "level": 13,
+    "gold": 7,
+    "weapon": "weapon_sword_iron",
+    "durability": {
+      "weapon_sword_iron": 0
+    }
+  },
+  {
+    "floor": 19,
+    "cap": 0,
+    "position": "grupo menor",
+    "start": {
+      "x": 0.5925925925925926,
+      "y": 0.7638888888888888,
+      "foesWithin210": 1
+    },
+    "funds": 167,
+    "initial": 38,
+    "startHp": 59,
+    "remaining": 27,
+    "used": 0,
+    "damage": 59,
+    "hp": 0,
+    "dead": true,
+    "ticks": 539,
+    "level": 13,
+    "gold": 0,
+    "weapon": null,
+    "durability": {}
+  },
+  {
+    "floor": 19,
+    "cap": 160,
+    "position": "grupo menor",
+    "start": {
+      "x": 0.5925925925925926,
+      "y": 0.7638888888888888,
+      "foesWithin210": 1
+    },
+    "funds": 167,
+    "initial": 38,
+    "startHp": 59,
+    "remaining": 25,
+    "used": 4,
+    "damage": 199,
+    "hp": 0,
+    "dead": true,
+    "ticks": 670,
+    "level": 13,
+    "gold": 0,
+    "weapon": null,
+    "durability": {}
+  },
+  {
+    "floor": 19,
+    "cap": 0,
+    "position": "grupo maior",
+    "start": {
+      "x": 0.3148148148148148,
+      "y": 0.6944444444444444,
+      "foesWithin210": 8
+    },
+    "funds": 167,
+    "initial": 38,
+    "startHp": 59,
+    "remaining": 26,
+    "used": 0,
+    "damage": 59,
+    "hp": 0,
+    "dead": true,
+    "ticks": 559,
+    "level": 13,
+    "gold": 0,
+    "weapon": null,
+    "durability": {}
+  },
+  {
+    "floor": 19,
+    "cap": 160,
+    "position": "grupo maior",
+    "start": {
+      "x": 0.3148148148148148,
+      "y": 0.6944444444444444,
+      "foesWithin210": 8
+    },
+    "funds": 167,
+    "initial": 38,
+    "startHp": 59,
+    "remaining": 15,
+    "used": 4,
+    "damage": 199,
+    "hp": 0,
+    "dead": true,
+    "ticks": 1130,
+    "level": 13,
+    "gold": 0,
+    "weapon": null,
+    "durability": {}
+  }
+]

@@ -1,0 +1,55 @@
+{
+  "sourceSha256": "4eb8bd6af922395c8d2283bc00a07291aab0e8ab51466ff881066418a071212f",
+  "before": {
+    "scene": "town",
+    "gold": 0,
+    "level": 67,
+    "xp": 0,
+    "right": null,
+    "worn": {},
+    "corpse": {
+      "floor": 90,
+      "gold": 263513,
+      "right": "weapon_staff_meteoric",
+      "worn": {
+        "armor": "item_armor_robe_meteoric",
+        "ring": "item_acc_ring_alihana",
+        "amulet": "item_acc_amulet_senya"
+      }
+    }
+  },
+  "quote": {
+    "text": "Pedir recuperação a Anya\n30 moedas, descontáveis dos pertences recuperados",
+    "enabled": true
+  },
+  "fee": 30,
+  "after": {
+    "scene": "town",
+    "gold": 263483,
+    "level": 67,
+    "xp": 0,
+    "right": "weapon_staff_meteoric",
+    "worn": {
+      "armor": "item_armor_robe_meteoric",
+      "ring": "item_acc_ring_alihana",
+      "amulet": "item_acc_amulet_senya"
+    },
+    "corpse": null
+  },
+  "repeatUnavailable": true,
+  "restored": {
+    "scene": "town",
+    "gold": 263483,
+    "level": 67,
+    "xp": 0,
+    "right": "weapon_staff_meteoric",
+    "worn": {
+      "armor": "item_armor_robe_meteoric",
+      "ring": "item_acc_ring_alihana",
+      "amulet": "item_acc_amulet_senya"
+    },
+    "corpse": null
+  },
+  "sourceUnchanged": true,
+  "campaignTimeAddedMs": 0
+}

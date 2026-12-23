@@ -1,0 +1,113 @@
+{
+  "source": "prototipo/evidencia/pos-correcoes/campanha-45-r8/retomada-mochila/sessao.json",
+  "setup": "Cópia integral da campanha R8 após desbloqueio orgânico, navegação pelo mapa e por botões.",
+  "rows": [
+    {
+      "action": "Cópia carregada",
+      "day": 405,
+      "scene": "cave",
+      "gold": 252,
+      "alloy": 81,
+      "armorCount": 0,
+      "worn": "item_armor_medium_bromecian",
+      "occupied": 38
+    },
+    {
+      "action": "Armadura de couro antiga reequipada para comparar o mesmo exemplar forjado na R8",
+      "day": 405,
+      "scene": "cave",
+      "gold": 252,
+      "alloy": 81,
+      "armorCount": 1,
+      "worn": "item_shop_armor_leather",
+      "occupied": 38
+    },
+    {
+      "action": "Peça equipada após recarregar",
+      "day": 405,
+      "scene": "cave",
+      "gold": 252,
+      "alloy": 81,
+      "armorCount": 0,
+      "worn": "item_armor_medium_bromecian",
+      "occupied": 38,
+      "preview": {
+        "vigorRegen": [
+          "2 /s",
+          "1,9 /s"
+        ],
+        "defense": [
+          "6",
+          "17"
+        ],
+        "physicalResist": [
+          "3%",
+          "6%"
+        ],
+        "dodgeRecovery": [
+          "1,2 s",
+          "1,26 s"
+        ],
+        "dodgeDistance": [
+          "54 px",
+          "51,3 px"
+        ],
+        "speed": [
+          "100%",
+          "96%"
+        ]
+      }
+    },
+    {
+      "action": "Ficha após recarga e contraprova física",
+      "day": 405,
+      "scene": "cave",
+      "gold": 252,
+      "alloy": 81,
+      "armorCount": 0,
+      "worn": "item_armor_medium_bromecian",
+      "occupied": 38,
+      "effectSetup": "Em duas cópias transitórias, posicionamos o jogador diante do mesmo inimigo vivo do save e acionamos Recuperar o fôlego sem barreira ou guarda. Nenhuma cópia de combate foi salva.",
+      "beforeHit": {
+        "enemy": "enemy_deep_angler",
+        "id": "18-73-e54",
+        "floor": 73,
+        "damage": 6,
+        "msg": "Fôlego recuperado. Reação do inimigo: −6 PV."
+      },
+      "afterHit": {
+        "enemy": "enemy_deep_angler",
+        "id": "18-73-e54",
+        "floor": 73,
+        "damage": 1,
+        "msg": "Fôlego recuperado. Reação do inimigo: −1 PV."
+      },
+      "expectedAndActual": {
+        "vigorRegen": [
+          "2 /s",
+          "1,9 /s"
+        ],
+        "defense": [
+          "6",
+          "17"
+        ],
+        "physicalResist": [
+          "3%",
+          "6%"
+        ],
+        "dodgeRecovery": [
+          "1,2 s",
+          "1,26 s"
+        ],
+        "dodgeDistance": [
+          "54 px",
+          "51,3 px"
+        ],
+        "speed": [
+          "100%",
+          "96%"
+        ]
+      }
+    }
+  ]
+}

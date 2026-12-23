@@ -1,0 +1,130 @@
+{
+  "player": {
+    "hand": {
+      "value": 1.41,
+      "dir": "right",
+      "n": 5,
+      "side": 0
+    },
+    "elbow": {
+      "value": 2.24,
+      "dir": "downright",
+      "n": 4,
+      "side": 0
+    },
+    "foot": {
+      "value": 3.16,
+      "dir": "right",
+      "n": 3,
+      "side": 0
+    },
+    "span": {
+      "value": 3.96,
+      "dir": "upright",
+      "n": 11,
+      "side": 0
+    },
+    "sync": {
+      "value": -0.91,
+      "dir": "right",
+      "n": null,
+      "side": 1
+    }
+  },
+  "sael": {
+    "hand": {
+      "value": 2.83,
+      "dir": "right",
+      "n": 16,
+      "side": 0
+    },
+    "elbow": {
+      "value": 2.24,
+      "dir": "downleft",
+      "n": 10,
+      "side": 0
+    },
+    "foot": {
+      "value": 3.61,
+      "dir": "right",
+      "n": 15,
+      "side": 1
+    },
+    "span": {
+      "value": 1.95,
+      "dir": "down",
+      "n": 0,
+      "side": 0
+    },
+    "sync": {
+      "value": -0.93,
+      "dir": "right",
+      "n": null,
+      "side": 1
+    }
+  },
+  "gurd": {
+    "hand": {
+      "value": 3.61,
+      "dir": "right",
+      "n": 4,
+      "side": 0
+    },
+    "elbow": {
+      "value": 3.16,
+      "dir": "right",
+      "n": 14,
+      "side": 0
+    },
+    "foot": {
+      "value": 3.16,
+      "dir": "right",
+      "n": 5,
+      "side": 0
+    },
+    "span": {
+      "value": 4.81,
+      "dir": "downright",
+      "n": 17,
+      "side": 0
+    },
+    "sync": {
+      "value": -0.96,
+      "dir": "right",
+      "n": null,
+      "side": 0
+    }
+  },
+  "brumdar": {
+    "hand": {
+      "value": 2.83,
+      "dir": "right",
+      "n": 15,
+      "side": 0
+    },
+    "elbow": {
+      "value": 2.24,
+      "dir": "right",
+      "n": 13,
+      "side": 0
+    },
+    "foot": {
+      "value": 4.12,
+      "dir": "right",
+      "n": 3,
+      "side": 0
+    },
+    "span": {
+      "value": 2.08,
+      "dir": "down",
+      "n": 1,
+      "side": 0
+    },
+    "sync": {
+      "value": -0.96,
+      "dir": "right",
+      "n": null,
+      "side": 0
+    }
+  }
+}

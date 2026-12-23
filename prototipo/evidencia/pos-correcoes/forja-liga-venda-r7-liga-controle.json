@@ -1,0 +1,16 @@
+{
+  "source": "prototipo/evidencia/pos-correcoes/campanha-45-r6/partida-final.json",
+  "unlock": "Habilitado apenas na cópia para controlar o valor do produto antes da derrota orgânica do guardião.",
+  "setup": "Cópia da campanha indicada em source, situada na fazenda para comparar a venda da matéria-prima e do produto. Materiais, ouro e integridade originais.",
+  "day": 299,
+  "floor": 65,
+  "alloyBefore": 81,
+  "alloyAfter": 76,
+  "costInCoins": 0,
+  "unitAlloyQuote": 54,
+  "ingredientsQuote": 270,
+  "hammerSale": 456,
+  "valueAdded": 186,
+  "goldBeforeSale": 141,
+  "goldAfterReload": 597
+}

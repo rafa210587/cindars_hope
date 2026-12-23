@@ -1,0 +1,98 @@
+[
+  {
+    "response": "parado",
+    "cfg": {
+      "id": "152-86-e54",
+      "key": "a",
+      "floor": 86,
+      "run": 152,
+      "hp": 82
+    },
+    "events": [
+      {
+        "kind": "windup",
+        "art": "voidGreatsword",
+        "hp": 82,
+        "clock": 73633.07620005675
+      },
+      {
+        "kind": "release",
+        "art": "voidGreatsword",
+        "hp": 43,
+        "clock": 73633.96730005667
+      },
+      {
+        "kind": "impact",
+        "art": "voidGreatsword",
+        "amount": 39,
+        "hp": 43,
+        "clock": 73633.96730005667
+      },
+      {
+        "kind": "hit",
+        "art": "voidGreatsword",
+        "hp": 43,
+        "clock": 73633.96730005667
+      },
+      {
+        "kind": "release",
+        "art": "voidGreatsword",
+        "hp": 26,
+        "clock": 73634.57410005662
+      },
+      {
+        "kind": "impact",
+        "art": "voidGreatsword",
+        "amount": 17,
+        "hp": 26,
+        "clock": 73634.57410005662
+      },
+      {
+        "kind": "hit",
+        "art": "voidGreatsword",
+        "hp": 26,
+        "clock": 73634.57410005662
+      }
+    ],
+    "state": {
+      "hp": 26,
+      "dead": false,
+      "clock": 73635.02260005662
+    }
+  },
+  {
+    "response": "recuo",
+    "cfg": {
+      "id": "152-86-e54",
+      "key": "a",
+      "floor": 86,
+      "run": 152,
+      "hp": 82
+    },
+    "events": [
+      {
+        "kind": "windup",
+        "art": "voidGreatsword",
+        "hp": 82,
+        "clock": 73633.0024000568
+      },
+      {
+        "kind": "release",
+        "art": "voidGreatsword",
+        "hp": 82,
+        "clock": 73633.90170005675
+      },
+      {
+        "kind": "release",
+        "art": "voidGreatsword",
+        "hp": 82,
+        "clock": 73634.49580005665
+      }
+    ],
+    "state": {
+      "hp": 82,
+      "dead": false,
+      "clock": 73634.94180005664
+    }
+  }
+]

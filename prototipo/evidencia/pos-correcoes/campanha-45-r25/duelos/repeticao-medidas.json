@@ -1,0 +1,118 @@
+[
+  {
+    "formacao": "espada",
+    "arma": "espada",
+    "alcancePx": 40,
+    "recargaFicha": 0.32,
+    "segundos": 10.439,
+    "emAlcance": 7.497,
+    "percentualEmAlcance": 71.823,
+    "prontoEmAlcance": 5.377,
+    "primeiroAcerto": 3.691,
+    "acertos": 5,
+    "dano": 417,
+    "recuperacaoReal": 1.5,
+    "comandoDuranteRecarga": 0,
+    "hpFim": 0,
+    "foeFim": 153,
+    "esquivas": [
+      {
+        "quando": 0.844,
+        "antes": 26.599,
+        "depois": 80.599,
+        "deslocamento": 54,
+        "voltaAoAlcance": 1.197,
+        "proximoAcerto": 2.847
+      },
+      {
+        "quando": 2.492,
+        "antes": 30.815,
+        "depois": 84.815,
+        "deslocamento": 54,
+        "voltaAoAlcance": 1.052,
+        "proximoAcerto": 1.2
+      }
+    ]
+  },
+  {
+    "formacao": "espada",
+    "arma": "arco",
+    "alcancePx": 208,
+    "recargaFicha": 0.8,
+    "segundos": 10.16,
+    "emAlcance": 10.16,
+    "percentualEmAlcance": 100,
+    "prontoEmAlcance": 5.335,
+    "primeiroAcerto": 0,
+    "acertos": 6,
+    "dano": 468,
+    "recuperacaoReal": 1.943,
+    "comandoDuranteRecarga": 4,
+    "hpFim": 0,
+    "foeFim": 102,
+    "esquivas": [
+      {
+        "quando": 0.863,
+        "antes": 49.876,
+        "depois": 100.019,
+        "deslocamento": 50.143,
+        "voltaAoAlcance": 0,
+        "proximoAcerto": 0.309
+      }
+    ]
+  },
+  {
+    "formacao": "arco",
+    "arma": "espada",
+    "alcancePx": 40,
+    "recargaFicha": 0.32,
+    "segundos": 5.955,
+    "emAlcance": 4.501,
+    "percentualEmAlcance": 75.583,
+    "prontoEmAlcance": 1.47,
+    "primeiroAcerto": 0.421,
+    "acertos": 8,
+    "dano": 570,
+    "recuperacaoReal": 0.772,
+    "comandoDuranteRecarga": 5,
+    "hpFim": 22,
+    "foeFim": 0,
+    "esquivas": [
+      {
+        "quando": 0.705,
+        "antes": 35.459,
+        "depois": 89.459,
+        "deslocamento": 54,
+        "voltaAoAlcance": 0.9,
+        "proximoAcerto": 0.9
+      }
+    ]
+  },
+  {
+    "formacao": "arco",
+    "arma": "arco",
+    "alcancePx": 208,
+    "recargaFicha": 0.61,
+    "segundos": 5.814,
+    "emAlcance": 5.66,
+    "percentualEmAlcance": 97.355,
+    "prontoEmAlcance": 0.74,
+    "primeiroAcerto": 0,
+    "acertos": 8,
+    "dano": 570,
+    "recuperacaoReal": 0.809,
+    "comandoDuranteRecarga": 7,
+    "hpFim": 23,
+    "foeFim": 0,
+    "esquivas": [
+      {
+        "quando": 0.848,
+        "antes": 50.108,
+        "depois": 104.108,
+        "deslocamento": 54,
+        "voltaAoAlcance": 0,
+        "proximoAcerto": 0.602
+      }
+    ]
+  }
+]

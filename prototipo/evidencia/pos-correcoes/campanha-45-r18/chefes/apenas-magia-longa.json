@@ -1,0 +1,7857 @@
+[
+  {
+    "boss": "enemy_draconic_elder",
+    "family": "staff",
+    "seed": 1492271417,
+    "defend": "conjurador",
+    "guards": 15,
+    "dodges": 15,
+    "potions": 0,
+    "level": 63,
+    "initialLevel": 63,
+    "maxHp": 830,
+    "limits": {
+      "hp": 100,
+      "energy": 100,
+      "mana": 110
+    },
+    "firstDamage": 0.05,
+    "elapsed": 127.75,
+    "ttk": null,
+    "remainingHp": 379,
+    "dead": true,
+    "damageTaken": 100,
+    "casts": 69,
+    "blows": 0,
+    "charged": 0,
+    "breaths": 26,
+    "phases": [
+      1,
+      2
+    ],
+    "actions": [
+      {
+        "release": "action_draconic_elder_melee",
+        "phase": 1,
+        "t": 0.55
+      },
+      {
+        "release": "action_draconic_elder_kin_elder_breath",
+        "phase": 1,
+        "t": 3.15
+      },
+      {
+        "release": "action_draconic_elder_kin_elder_breath",
+        "phase": 1,
+        "t": 8.95
+      },
+      {
+        "release": "action_draconic_elder_kin_elder_breath",
+        "phase": 1,
+        "t": 14.75
+      },
+      {
+        "release": "action_draconic_elder_kin_elder_breath",
+        "phase": 1,
+        "t": 20.55
+      },
+      {
+        "release": "action_draconic_elder_kin_elder_breath",
+        "phase": 1,
+        "t": 26.35
+      },
+      {
+        "release": "pounce",
+        "phase": 2,
+        "t": 28.55
+      },
+      {
+        "release": "pounce",
+        "phase": 2,
+        "t": 32
+      },
+      {
+        "release": "pounce",
+        "phase": 2,
+        "t": 35.45
+      },
+      {
+        "release": "pounce",
+        "phase": 2,
+        "t": 38.9
+      },
+      {
+        "release": "pounce",
+        "phase": 2,
+        "t": 42.35
+      },
+      {
+        "release": "pounce",
+        "phase": 2,
+        "t": 45.8
+      },
+      {
+        "release": "pounce",
+        "phase": 2,
+        "t": 49.25
+      },
+      {
+        "release": "pounce",
+        "phase": 2,
+        "t": 52.7
+      },
+      {
+        "release": "pounce",
+        "phase": 2,
+        "t": 56.15
+      }
+    ],
+    "interrupted": 0,
+    "initialIntegrity": 100,
+    "samples": [
+      {
+        "t": 30,
+        "boss": 531,
+        "phase": 2,
+        "uses": 7,
+        "player": 100,
+        "mana": 7,
+        "distance": 147,
+        "visible": true,
+        "otherLiving": 0
+      },
+      {
+        "t": 60,
+        "boss": 379,
+        "phase": 2,
+        "uses": 15,
+        "player": 96,
+        "mana": 5,
+        "distance": 126,
+        "visible": false,
+        "otherLiving": 0
+      },
+      {
+        "t": 90,
+        "boss": 379,
+        "phase": 2,
+        "uses": 15,
+        "player": 54,
+        "mana": 4,
+        "distance": 126,
+        "visible": false,
+        "otherLiving": 0
+      },
+      {
+        "t": 120,
+        "boss": 379,
+        "phase": 2,
+        "uses": 15,
+        "player": 12,
+        "mana": 2,
+        "distance": 126,
+        "visible": false,
+        "otherLiving": 0
+      }
+    ]
+  },
+  {
+    "boss": "enemy_draconic_elder",
+    "family": "staff",
+    "seed": 1492271417,
+    "defend": "conjurador-abastecido",
+    "guards": 8,
+    "dodges": 8,
+    "potions": 2,
+    "level": 63,
+    "initialLevel": 63,
+    "maxHp": 830,
+    "limits": {
+      "hp": 100,
+      "energy": 100,
+      "mana": 110
+    },
+    "firstDamage": 0.05,
+    "elapsed": 600,
+    "ttk": null,
+    "remainingHp": 416,
+    "dead": false,
+    "damageTaken": 0,
+    "casts": 295,
+    "blows": 0,
+    "charged": 0,
+    "breaths": 120,
+    "phases": [
+      1,
+      2
+    ],
+    "actions": [
+      {
+        "release": "action_draconic_elder_melee",
+        "phase": 1,
+        "t": 0.55
+      },
+      {
+        "release": "action_draconic_elder_kin_elder_breath",
+        "phase": 1,
+        "t": 3.15
+      },
+      {
+        "release": "action_draconic_elder_kin_elder_breath",
+        "phase": 1,
+        "t": 8.95
+      },
+      {
+        "release": "action_draconic_elder_kin_elder_breath",
+        "phase": 1,
+        "t": 14.75
+      },
+      {
+        "release": "pounce",
+        "phase": 2,
+        "t": 21.05
+      },
+      {
+        "release": "pounce",
+        "phase": 2,
+        "t": 24.5
+      },
+      {
+        "release": "pounce",
+        "phase": 2,
+        "t": 27.95
+      },
+      {
+        "release": "pounce",
+        "phase": 2,
+        "t": 31.4
+      }
+    ],
+    "interrupted": 0,
+    "initialIntegrity": 100,
+    "finalIntegrity": 100,
+    "samples": [
+      {
+        "t": 30,
+        "boss": 429,
+        "phase": 2,
+        "uses": 7,
+        "player": 100,
+        "mana": 3,
+        "distance": 33,
+        "visible": true,
+        "otherLiving": 0
+      },
+      {
+        "t": 60,
+        "boss": 416,
+        "phase": 2,
+        "uses": 8,
+        "player": 100,
+        "mana": 9,
+        "distance": 139,
+        "visible": false,
+        "otherLiving": 0
+      },
+      {
+        "t": 90,
+        "boss": 416,
+        "phase": 2,
+        "uses": 8,
+        "player": 100,
+        "mana": 8,
+        "distance": 139,
+        "visible": false,
+        "otherLiving": 0
+      },
+      {
+        "t": 120,
+        "boss": 416,
+        "phase": 2,
+        "uses": 8,
+        "player": 100,
+        "mana": 6,
+        "distance": 139,
+        "visible": false,
+        "otherLiving": 0
+      },
+      {
+        "t": 150,
+        "boss": 416,
+        "phase": 2,
+        "uses": 8,
+        "player": 100,
+        "mana": 5,
+        "distance": 139,
+        "visible": false,
+        "otherLiving": 0
+      },
+      {
+        "t": 180,
+        "boss": 416,
+        "phase": 2,
+        "uses": 8,
+        "player": 100,
+        "mana": 3,
+        "distance": 139,
+        "visible": false,
+        "otherLiving": 0
+      },
+      {
+        "t": 210,
+        "boss": 416,
+        "phase": 2,
+        "uses": 8,
+        "player": 100,
+        "mana": 9,
+        "distance": 139,
+        "visible": false,
+        "otherLiving": 0
+      },
+      {
+        "t": 240,
+        "boss": 416,
+        "phase": 2,
+        "uses": 8,
+        "player": 100,
+        "mana": 8,
+        "distance": 139,
+        "visible": false,
+        "otherLiving": 0
+      },
+      {
+        "t": 270,
+        "boss": 416,
+        "phase": 2,
+        "uses": 8,
+        "player": 100,
+        "mana": 6,
+        "distance": 139,
+        "visible": false,
+        "otherLiving": 0
+      },
+      {
+        "t": 300,
+        "boss": 416,
+        "phase": 2,
+        "uses": 8,
+        "player": 100,
+        "mana": 5,
+        "distance": 139,
+        "visible": false,
+        "otherLiving": 0
+      },
+      {
+        "t": 330,
+        "boss": 416,
+        "phase": 2,
+        "uses": 8,
+        "player": 100,
+        "mana": 3,
+        "distance": 139,
+        "visible": false,
+        "otherLiving": 0
+      },
+      {
+        "t": 360,
+        "boss": 416,
+        "phase": 2,
+        "uses": 8,
+        "player": 100,
+        "mana": 9,
+        "distance": 139,
+        "visible": false,
+        "otherLiving": 0
+      },
+      {
+        "t": 390,
+        "boss": 416,
+        "phase": 2,
+        "uses": 8,
+        "player": 100,
+        "mana": 8,
+        "distance": 139,
+        "visible": false,
+        "otherLiving": 0
+      },
+      {
+        "t": 420,
+        "boss": 416,
+        "phase": 2,
+        "uses": 8,
+        "player": 100,
+        "mana": 6,
+        "distance": 139,
+        "visible": false,
+        "otherLiving": 0
+      },
+      {
+        "t": 450,
+        "boss": 416,
+        "phase": 2,
+        "uses": 8,
+        "player": 100,
+        "mana": 5,
+        "distance": 139,
+        "visible": false,
+        "otherLiving": 0
+      },
+      {
+        "t": 480,
+        "boss": 416,
+        "phase": 2,
+        "uses": 8,
+        "player": 100,
+        "mana": 3,
+        "distance": 139,
+        "visible": false,
+        "otherLiving": 0
+      },
+      {
+        "t": 510,
+        "boss": 416,
+        "phase": 2,
+        "uses": 8,
+        "player": 100,
+        "mana": 9,
+        "distance": 139,
+        "visible": false,
+        "otherLiving": 0
+      },
+      {
+        "t": 540,
+        "boss": 416,
+        "phase": 2,
+        "uses": 8,
+        "player": 100,
+        "mana": 8,
+        "distance": 139,
+        "visible": false,
+        "otherLiving": 0
+      },
+      {
+        "t": 570,
+        "boss": 416,
+        "phase": 2,
+        "uses": 8,
+        "player": 100,
+        "mana": 6,
+        "distance": 139,
+        "visible": false,
+        "otherLiving": 0
+      },
+      {
+        "t": 600,
+        "boss": 416,
+        "phase": 2,
+        "uses": 8,
+        "player": 100,
+        "mana": 5,
+        "distance": 139,
+        "visible": false,
+        "otherLiving": 0
+      }
+    ]
+  },
+  {
+    "boss": "boss_vel_karaum",
+    "family": "staff",
+    "seed": 1492271417,
+    "defend": "conjurador",
+    "guards": 56,
+    "dodges": 56,
+    "potions": 0,
+    "level": 63,
+    "initialLevel": 63,
+    "maxHp": 1100,
+    "limits": {
+      "hp": 100,
+      "energy": 100,
+      "mana": 110
+    },
+    "firstDamage": 0.05,
+    "elapsed": 200.95,
+    "ttk": 200.9,
+    "remainingHp": 0,
+    "dead": false,
+    "damageTaken": 0,
+    "casts": 101,
+    "blows": 0,
+    "charged": 0,
+    "breaths": 38,
+    "phases": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "actions": [
+      {
+        "release": "beam",
+        "phase": 1,
+        "t": 1.15
+      },
+      {
+        "release": "beam",
+        "phase": 1,
+        "t": 4.75
+      },
+      {
+        "release": "beam",
+        "phase": 1,
+        "t": 8.35
+      },
+      {
+        "release": "beam",
+        "phase": 1,
+        "t": 11.95
+      },
+      {
+        "release": "beam",
+        "phase": 1,
+        "t": 15.55
+      },
+      {
+        "release": "beam",
+        "phase": 1,
+        "t": 19.15
+      },
+      {
+        "release": "beam",
+        "phase": 1,
+        "t": 22.75
+      },
+      {
+        "release": "beam",
+        "phase": 1,
+        "t": 26.35
+      },
+      {
+        "release": "beam",
+        "phase": 2,
+        "t": 29.95
+      },
+      {
+        "release": "beam",
+        "phase": 2,
+        "t": 33.55
+      },
+      {
+        "release": "beam",
+        "phase": 2,
+        "t": 37.15
+      },
+      {
+        "release": "beam",
+        "phase": 2,
+        "t": 40.75
+      },
+      {
+        "release": "beam",
+        "phase": 2,
+        "t": 44.35
+      },
+      {
+        "release": "beam",
+        "phase": 2,
+        "t": 47.95
+      },
+      {
+        "release": "beam",
+        "phase": 2,
+        "t": 51.55
+      },
+      {
+        "release": "beam",
+        "phase": 2,
+        "t": 55.15
+      },
+      {
+        "release": "beam",
+        "phase": 2,
+        "t": 58.75
+      },
+      {
+        "release": "beam",
+        "phase": 2,
+        "t": 62.35
+      },
+      {
+        "release": "beam",
+        "phase": 2,
+        "t": 65.95
+      },
+      {
+        "release": "beam",
+        "phase": 2,
+        "t": 69.55
+      },
+      {
+        "release": "beam",
+        "phase": 2,
+        "t": 73.15
+      },
+      {
+        "release": "beam",
+        "phase": 2,
+        "t": 76.75
+      },
+      {
+        "release": "beam",
+        "phase": 2,
+        "t": 80.35
+      },
+      {
+        "release": "beam",
+        "phase": 2,
+        "t": 83.95
+      },
+      {
+        "release": "beam",
+        "phase": 3,
+        "t": 87.55
+      },
+      {
+        "release": "beam",
+        "phase": 3,
+        "t": 91.15
+      },
+      {
+        "release": "beam",
+        "phase": 3,
+        "t": 94.75
+      },
+      {
+        "release": "beam",
+        "phase": 3,
+        "t": 98.35
+      },
+      {
+        "release": "beam",
+        "phase": 3,
+        "t": 101.95
+      },
+      {
+        "release": "beam",
+        "phase": 3,
+        "t": 105.55
+      },
+      {
+        "release": "beam",
+        "phase": 3,
+        "t": 109.15
+      },
+      {
+        "release": "beam",
+        "phase": 3,
+        "t": 112.75
+      },
+      {
+        "release": "beam",
+        "phase": 3,
+        "t": 116.35
+      },
+      {
+        "release": "beam",
+        "phase": 3,
+        "t": 119.95
+      },
+      {
+        "release": "beam",
+        "phase": 3,
+        "t": 123.55
+      },
+      {
+        "release": "beam",
+        "phase": 3,
+        "t": 127.15
+      },
+      {
+        "release": "beam",
+        "phase": 3,
+        "t": 130.75
+      },
+      {
+        "release": "beam",
+        "phase": 3,
+        "t": 134.35
+      },
+      {
+        "release": "beam",
+        "phase": 3,
+        "t": 137.95
+      },
+      {
+        "release": "beam",
+        "phase": 3,
+        "t": 141.55
+      },
+      {
+        "release": "beam",
+        "phase": 4,
+        "t": 145.15
+      },
+      {
+        "release": "beam",
+        "phase": 4,
+        "t": 148.75
+      },
+      {
+        "release": "beam",
+        "phase": 4,
+        "t": 152.35
+      },
+      {
+        "release": "beam",
+        "phase": 4,
+        "t": 155.95
+      },
+      {
+        "release": "beam",
+        "phase": 4,
+        "t": 159.55
+      },
+      {
+        "release": "beam",
+        "phase": 4,
+        "t": 163.15
+      },
+      {
+        "release": "beam",
+        "phase": 4,
+        "t": 166.75
+      },
+      {
+        "release": "beam",
+        "phase": 4,
+        "t": 170.35
+      },
+      {
+        "release": "beam",
+        "phase": 4,
+        "t": 173.95
+      },
+      {
+        "release": "beam",
+        "phase": 4,
+        "t": 177.55
+      },
+      {
+        "release": "beam",
+        "phase": 4,
+        "t": 181.15
+      },
+      {
+        "release": "beam",
+        "phase": 4,
+        "t": 184.75
+      },
+      {
+        "release": "beam",
+        "phase": 4,
+        "t": 188.35
+      },
+      {
+        "release": "beam",
+        "phase": 4,
+        "t": 191.95
+      },
+      {
+        "release": "beam",
+        "phase": 4,
+        "t": 195.55
+      },
+      {
+        "release": "beam",
+        "phase": 4,
+        "t": 199.15
+      }
+    ],
+    "interrupted": 0,
+    "initialIntegrity": 100,
+    "finalIntegrity": 100,
+    "samples": [
+      {
+        "t": 30,
+        "boss": 812,
+        "phase": 2,
+        "uses": 9,
+        "player": 100,
+        "mana": 7,
+        "distance": 189,
+        "visible": true,
+        "otherLiving": 0
+      },
+      {
+        "t": 60,
+        "boss": 676,
+        "phase": 2,
+        "uses": 17,
+        "player": 100,
+        "mana": 7,
+        "distance": 145,
+        "visible": true,
+        "otherLiving": 0
+      },
+      {
+        "t": 90,
+        "boss": 530,
+        "phase": 3,
+        "uses": 25,
+        "player": 100,
+        "mana": 6,
+        "distance": 145,
+        "visible": true,
+        "otherLiving": 0
+      },
+      {
+        "t": 120,
+        "boss": 390,
+        "phase": 3,
+        "uses": 34,
+        "player": 100,
+        "mana": 6,
+        "distance": 172,
+        "visible": true,
+        "otherLiving": 0
+      },
+      {
+        "t": 150,
+        "boss": 244,
+        "phase": 4,
+        "uses": 42,
+        "player": 100,
+        "mana": 5,
+        "distance": 165,
+        "visible": true,
+        "otherLiving": 0
+      },
+      {
+        "t": 180,
+        "boss": 98,
+        "phase": 4,
+        "uses": 50,
+        "player": 100,
+        "mana": 3,
+        "distance": 165,
+        "visible": true,
+        "otherLiving": 0
+      }
+    ]
+  },
+  {
+    "boss": "boss_vel_karaum",
+    "family": "staff",
+    "seed": 1492271417,
+    "defend": "conjurador-abastecido",
+    "guards": 49,
+    "dodges": 49,
+    "potions": 2,
+    "level": 63,
+    "initialLevel": 63,
+    "maxHp": 1100,
+    "limits": {
+      "hp": 100,
+      "energy": 100,
+      "mana": 110
+    },
+    "firstDamage": 0.05,
+    "elapsed": 177.2,
+    "ttk": 177.15,
+    "remainingHp": 0,
+    "dead": false,
+    "damageTaken": 0,
+    "casts": 99,
+    "blows": 0,
+    "charged": 0,
+    "breaths": 33,
+    "phases": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "actions": [
+      {
+        "release": "beam",
+        "phase": 1,
+        "t": 1.15
+      },
+      {
+        "release": "beam",
+        "phase": 1,
+        "t": 4.75
+      },
+      {
+        "release": "beam",
+        "phase": 1,
+        "t": 8.35
+      },
+      {
+        "release": "beam",
+        "phase": 1,
+        "t": 11.95
+      },
+      {
+        "release": "beam",
+        "phase": 1,
+        "t": 15.55
+      },
+      {
+        "release": "beam",
+        "phase": 1,
+        "t": 19.15
+      },
+      {
+        "release": "beam",
+        "phase": 2,
+        "t": 22.75
+      },
+      {
+        "release": "beam",
+        "phase": 2,
+        "t": 26.35
+      },
+      {
+        "release": "beam",
+        "phase": 2,
+        "t": 29.95
+      },
+      {
+        "release": "beam",
+        "phase": 2,
+        "t": 33.55
+      },
+      {
+        "release": "beam",
+        "phase": 2,
+        "t": 37.15
+      },
+      {
+        "release": "beam",
+        "phase": 2,
+        "t": 40.75
+      },
+      {
+        "release": "beam",
+        "phase": 2,
+        "t": 44.35
+      },
+      {
+        "release": "beam",
+        "phase": 2,
+        "t": 47.95
+      },
+      {
+        "release": "beam",
+        "phase": 2,
+        "t": 51.55
+      },
+      {
+        "release": "beam",
+        "phase": 2,
+        "t": 55.15
+      },
+      {
+        "release": "beam",
+        "phase": 2,
+        "t": 58.75
+      },
+      {
+        "release": "beam",
+        "phase": 3,
+        "t": 62.35
+      },
+      {
+        "release": "beam",
+        "phase": 3,
+        "t": 65.95
+      },
+      {
+        "release": "beam",
+        "phase": 3,
+        "t": 69.55
+      },
+      {
+        "release": "beam",
+        "phase": 3,
+        "t": 73.15
+      },
+      {
+        "release": "beam",
+        "phase": 3,
+        "t": 76.75
+      },
+      {
+        "release": "beam",
+        "phase": 3,
+        "t": 80.35
+      },
+      {
+        "release": "beam",
+        "phase": 3,
+        "t": 83.95
+      },
+      {
+        "release": "beam",
+        "phase": 3,
+        "t": 87.55
+      },
+      {
+        "release": "beam",
+        "phase": 3,
+        "t": 91.15
+      },
+      {
+        "release": "beam",
+        "phase": 3,
+        "t": 94.75
+      },
+      {
+        "release": "beam",
+        "phase": 3,
+        "t": 98.35
+      },
+      {
+        "release": "beam",
+        "phase": 3,
+        "t": 101.95
+      },
+      {
+        "release": "beam",
+        "phase": 3,
+        "t": 105.55
+      },
+      {
+        "release": "beam",
+        "phase": 3,
+        "t": 109.15
+      },
+      {
+        "release": "beam",
+        "phase": 3,
+        "t": 112.75
+      },
+      {
+        "release": "beam",
+        "phase": 3,
+        "t": 116.35
+      },
+      {
+        "release": "beam",
+        "phase": 4,
+        "t": 119.95
+      },
+      {
+        "release": "beam",
+        "phase": 4,
+        "t": 123.55
+      },
+      {
+        "release": "beam",
+        "phase": 4,
+        "t": 127.15
+      },
+      {
+        "release": "beam",
+        "phase": 4,
+        "t": 130.75
+      },
+      {
+        "release": "beam",
+        "phase": 4,
+        "t": 134.35
+      },
+      {
+        "release": "beam",
+        "phase": 4,
+        "t": 137.95
+      },
+      {
+        "release": "beam",
+        "phase": 4,
+        "t": 141.55
+      },
+      {
+        "release": "beam",
+        "phase": 4,
+        "t": 145.15
+      },
+      {
+        "release": "beam",
+        "phase": 4,
+        "t": 148.75
+      },
+      {
+        "release": "beam",
+        "phase": 4,
+        "t": 152.35
+      },
+      {
+        "release": "beam",
+        "phase": 4,
+        "t": 155.95
+      },
+      {
+        "release": "beam",
+        "phase": 4,
+        "t": 159.55
+      },
+      {
+        "release": "beam",
+        "phase": 4,
+        "t": 163.15
+      },
+      {
+        "release": "beam",
+        "phase": 4,
+        "t": 166.75
+      },
+      {
+        "release": "beam",
+        "phase": 4,
+        "t": 170.35
+      },
+      {
+        "release": "beam",
+        "phase": 4,
+        "t": 173.95
+      }
+    ],
+    "interrupted": 0,
+    "initialIntegrity": 100,
+    "finalIntegrity": 100,
+    "samples": [
+      {
+        "t": 30,
+        "boss": 692,
+        "phase": 2,
+        "uses": 9,
+        "player": 100,
+        "mana": 3,
+        "distance": 189,
+        "visible": true,
+        "otherLiving": 0
+      },
+      {
+        "t": 60,
+        "boss": 556,
+        "phase": 2,
+        "uses": 17,
+        "player": 100,
+        "mana": 3,
+        "distance": 145,
+        "visible": true,
+        "otherLiving": 0
+      },
+      {
+        "t": 90,
+        "boss": 414,
+        "phase": 3,
+        "uses": 25,
+        "player": 100,
+        "mana": 10,
+        "distance": 145,
+        "visible": true,
+        "otherLiving": 0
+      },
+      {
+        "t": 120,
+        "boss": 270,
+        "phase": 4,
+        "uses": 34,
+        "player": 100,
+        "mana": 2,
+        "distance": 172,
+        "visible": true,
+        "otherLiving": 0
+      },
+      {
+        "t": 150,
+        "boss": 134,
+        "phase": 4,
+        "uses": 42,
+        "player": 100,
+        "mana": 9,
+        "distance": 165,
+        "visible": true,
+        "otherLiving": 0
+      }
+    ]
+  },
+  {
+    "boss": "boss_cindrathel",
+    "family": "staff",
+    "seed": 1492271417,
+    "defend": "conjurador",
+    "guards": 62,
+    "dodges": 62,
+    "potions": 0,
+    "level": 63,
+    "initialLevel": 63,
+    "maxHp": 1150,
+    "limits": {
+      "hp": 100,
+      "energy": 100,
+      "mana": 110
+    },
+    "firstDamage": 0.05,
+    "elapsed": 181.2,
+    "ttk": 181.15,
+    "remainingHp": 0,
+    "dead": false,
+    "damageTaken": 6,
+    "casts": 91,
+    "blows": 0,
+    "charged": 0,
+    "breaths": 32,
+    "phases": [
+      1,
+      2
+    ],
+    "actions": [
+      {
+        "release": "echoSpell",
+        "phase": 1,
+        "t": 2.9
+      },
+      {
+        "release": "echoSpell",
+        "phase": 1,
+        "t": 5.8
+      },
+      {
+        "release": "echoSpell",
+        "phase": 1,
+        "t": 8.7
+      },
+      {
+        "release": "echoSpell",
+        "phase": 1,
+        "t": 11.6
+      },
+      {
+        "release": "echoSpell",
+        "phase": 1,
+        "t": 14.5
+      },
+      {
+        "release": "echoSpell",
+        "phase": 1,
+        "t": 17.4
+      },
+      {
+        "release": "echoSpell",
+        "phase": 1,
+        "t": 20.3
+      },
+      {
+        "release": "echoSpell",
+        "phase": 1,
+        "t": 23.2
+      },
+      {
+        "release": "echoSpell",
+        "phase": 1,
+        "t": 26.1
+      },
+      {
+        "release": "echoSpell",
+        "phase": 1,
+        "t": 29
+      },
+      {
+        "release": "echoSpell",
+        "phase": 1,
+        "t": 31.9
+      },
+      {
+        "release": "echoSpell",
+        "phase": 1,
+        "t": 34.8
+      },
+      {
+        "release": "echoSpell",
+        "phase": 1,
+        "t": 37.7
+      },
+      {
+        "release": "echoSpell",
+        "phase": 1,
+        "t": 40.6
+      },
+      {
+        "release": "echoSpell",
+        "phase": 1,
+        "t": 43.5
+      },
+      {
+        "release": "echoSpell",
+        "phase": 1,
+        "t": 46.4
+      },
+      {
+        "release": "echoSpell",
+        "phase": 1,
+        "t": 49.3
+      },
+      {
+        "release": "echoSpell",
+        "phase": 1,
+        "t": 52.2
+      },
+      {
+        "release": "echoSpell",
+        "phase": 1,
+        "t": 55.1
+      },
+      {
+        "release": "echoSpell",
+        "phase": 1,
+        "t": 58
+      },
+      {
+        "release": "echoSpell",
+        "phase": 1,
+        "t": 60.9
+      },
+      {
+        "release": "echoSpell",
+        "phase": 1,
+        "t": 63.8
+      },
+      {
+        "release": "echoSpell",
+        "phase": 1,
+        "t": 66.7
+      },
+      {
+        "release": "echoSpell",
+        "phase": 1,
+        "t": 69.6
+      },
+      {
+        "release": "echoSpell",
+        "phase": 1,
+        "t": 72.5
+      },
+      {
+        "release": "echoSpell",
+        "phase": 1,
+        "t": 75.4
+      },
+      {
+        "release": "echoSpell",
+        "phase": 2,
+        "t": 78.3
+      },
+      {
+        "release": "echoSpell",
+        "phase": 2,
+        "t": 81.2
+      },
+      {
+        "release": "echoSpell",
+        "phase": 2,
+        "t": 84.1
+      },
+      {
+        "release": "echoSpell",
+        "phase": 2,
+        "t": 87
+      },
+      {
+        "release": "echoSpell",
+        "phase": 2,
+        "t": 89.9
+      },
+      {
+        "release": "echoSpell",
+        "phase": 2,
+        "t": 92.8
+      },
+      {
+        "release": "echoSpell",
+        "phase": 2,
+        "t": 95.7
+      },
+      {
+        "release": "echoSpell",
+        "phase": 2,
+        "t": 98.6
+      },
+      {
+        "release": "echoSpell",
+        "phase": 2,
+        "t": 101.5
+      },
+      {
+        "release": "echoSpell",
+        "phase": 2,
+        "t": 104.4
+      },
+      {
+        "release": "echoSpell",
+        "phase": 2,
+        "t": 107.3
+      },
+      {
+        "release": "echoSpell",
+        "phase": 2,
+        "t": 110.2
+      },
+      {
+        "release": "echoSpell",
+        "phase": 2,
+        "t": 113.1
+      },
+      {
+        "release": "echoSpell",
+        "phase": 2,
+        "t": 116
+      },
+      {
+        "release": "echoSpell",
+        "phase": 2,
+        "t": 118.9
+      },
+      {
+        "release": "echoSpell",
+        "phase": 2,
+        "t": 121.8
+      },
+      {
+        "release": "echoSpell",
+        "phase": 2,
+        "t": 124.7
+      },
+      {
+        "release": "echoSpell",
+        "phase": 2,
+        "t": 127.6
+      },
+      {
+        "release": "echoSpell",
+        "phase": 2,
+        "t": 130.5
+      },
+      {
+        "release": "echoSpell",
+        "phase": 2,
+        "t": 133.4
+      },
+      {
+        "release": "echoSpell",
+        "phase": 2,
+        "t": 136.3
+      },
+      {
+        "release": "echoSpell",
+        "phase": 2,
+        "t": 139.2
+      },
+      {
+        "release": "echoSpell",
+        "phase": 2,
+        "t": 142.1
+      },
+      {
+        "release": "echoSpell",
+        "phase": 2,
+        "t": 145
+      },
+      {
+        "release": "echoSpell",
+        "phase": 2,
+        "t": 147.9
+      },
+      {
+        "release": "echoSpell",
+        "phase": 2,
+        "t": 150.8
+      },
+      {
+        "release": "echoSpell",
+        "phase": 2,
+        "t": 153.7
+      },
+      {
+        "release": "echoSpell",
+        "phase": 2,
+        "t": 156.6
+      },
+      {
+        "release": "echoSpell",
+        "phase": 2,
+        "t": 159.5
+      },
+      {
+        "release": "echoSpell",
+        "phase": 2,
+        "t": 162.4
+      },
+      {
+        "release": "echoSpell",
+        "phase": 2,
+        "t": 165.3
+      },
+      {
+        "release": "echoSpell",
+        "phase": 2,
+        "t": 168.2
+      },
+      {
+        "release": "echoSpell",
+        "phase": 2,
+        "t": 171.1
+      },
+      {
+        "release": "echoSpell",
+        "phase": 2,
+        "t": 174
+      },
+      {
+        "release": "echoSpell",
+        "phase": 2,
+        "t": 176.9
+      },
+      {
+        "release": "echoSpell",
+        "phase": 2,
+        "t": 179.8
+      }
+    ],
+    "interrupted": 0,
+    "initialIntegrity": 100,
+    "finalIntegrity": 100,
+    "samples": [
+      {
+        "t": 30,
+        "boss": 823,
+        "phase": 1,
+        "uses": 10,
+        "player": 94,
+        "mana": 7,
+        "distance": 145,
+        "visible": true,
+        "otherLiving": 0
+      },
+      {
+        "t": 60,
+        "boss": 665,
+        "phase": 1,
+        "uses": 20,
+        "player": 94,
+        "mana": 7,
+        "distance": 145,
+        "visible": true,
+        "otherLiving": 0
+      },
+      {
+        "t": 90,
+        "boss": 507,
+        "phase": 2,
+        "uses": 31,
+        "player": 94,
+        "mana": 8,
+        "distance": 145,
+        "visible": true,
+        "otherLiving": 0
+      },
+      {
+        "t": 120,
+        "boss": 339,
+        "phase": 2,
+        "uses": 41,
+        "player": 94,
+        "mana": 8,
+        "distance": 145,
+        "visible": true,
+        "otherLiving": 0
+      },
+      {
+        "t": 150,
+        "boss": 184,
+        "phase": 2,
+        "uses": 51,
+        "player": 94,
+        "mana": 9,
+        "distance": 145,
+        "visible": true,
+        "otherLiving": 0
+      },
+      {
+        "t": 180,
+        "boss": 23,
+        "phase": 2,
+        "uses": 62,
+        "player": 94,
+        "mana": 9,
+        "distance": 145,
+        "visible": true,
+        "otherLiving": 0
+      }
+    ]
+  },
+  {
+    "boss": "boss_cindrathel",
+    "family": "staff",
+    "seed": 1492271417,
+    "defend": "conjurador-abastecido",
+    "guards": 55,
+    "dodges": 55,
+    "potions": 2,
+    "level": 63,
+    "initialLevel": 63,
+    "maxHp": 1150,
+    "limits": {
+      "hp": 100,
+      "energy": 100,
+      "mana": 110
+    },
+    "firstDamage": 0.05,
+    "elapsed": 160.2,
+    "ttk": 160.15,
+    "remainingHp": 0,
+    "dead": false,
+    "damageTaken": 6,
+    "casts": 90,
+    "blows": 0,
+    "charged": 0,
+    "breaths": 28,
+    "phases": [
+      1,
+      2
+    ],
+    "actions": [
+      {
+        "release": "echoSpell",
+        "phase": 1,
+        "t": 2.9
+      },
+      {
+        "release": "echoSpell",
+        "phase": 1,
+        "t": 5.8
+      },
+      {
+        "release": "echoSpell",
+        "phase": 1,
+        "t": 8.7
+      },
+      {
+        "release": "echoSpell",
+        "phase": 1,
+        "t": 11.6
+      },
+      {
+        "release": "echoSpell",
+        "phase": 1,
+        "t": 14.5
+      },
+      {
+        "release": "echoSpell",
+        "phase": 1,
+        "t": 17.4
+      },
+      {
+        "release": "echoSpell",
+        "phase": 1,
+        "t": 20.3
+      },
+      {
+        "release": "echoSpell",
+        "phase": 1,
+        "t": 23.2
+      },
+      {
+        "release": "echoSpell",
+        "phase": 1,
+        "t": 26.1
+      },
+      {
+        "release": "echoSpell",
+        "phase": 1,
+        "t": 29
+      },
+      {
+        "release": "echoSpell",
+        "phase": 1,
+        "t": 31.9
+      },
+      {
+        "release": "echoSpell",
+        "phase": 1,
+        "t": 34.8
+      },
+      {
+        "release": "echoSpell",
+        "phase": 1,
+        "t": 37.7
+      },
+      {
+        "release": "echoSpell",
+        "phase": 1,
+        "t": 40.6
+      },
+      {
+        "release": "echoSpell",
+        "phase": 1,
+        "t": 43.5
+      },
+      {
+        "release": "echoSpell",
+        "phase": 1,
+        "t": 46.4
+      },
+      {
+        "release": "echoSpell",
+        "phase": 1,
+        "t": 49.3
+      },
+      {
+        "release": "echoSpell",
+        "phase": 1,
+        "t": 52.2
+      },
+      {
+        "release": "echoSpell",
+        "phase": 2,
+        "t": 55.1
+      },
+      {
+        "release": "echoSpell",
+        "phase": 2,
+        "t": 58
+      },
+      {
+        "release": "echoSpell",
+        "phase": 2,
+        "t": 60.9
+      },
+      {
+        "release": "echoSpell",
+        "phase": 2,
+        "t": 63.8
+      },
+      {
+        "release": "echoSpell",
+        "phase": 2,
+        "t": 66.7
+      },
+      {
+        "release": "echoSpell",
+        "phase": 2,
+        "t": 69.6
+      },
+      {
+        "release": "echoSpell",
+        "phase": 2,
+        "t": 72.5
+      },
+      {
+        "release": "echoSpell",
+        "phase": 2,
+        "t": 75.4
+      },
+      {
+        "release": "echoSpell",
+        "phase": 2,
+        "t": 78.3
+      },
+      {
+        "release": "echoSpell",
+        "phase": 2,
+        "t": 81.2
+      },
+      {
+        "release": "echoSpell",
+        "phase": 2,
+        "t": 84.1
+      },
+      {
+        "release": "echoSpell",
+        "phase": 2,
+        "t": 87
+      },
+      {
+        "release": "echoSpell",
+        "phase": 2,
+        "t": 89.9
+      },
+      {
+        "release": "echoSpell",
+        "phase": 2,
+        "t": 92.8
+      },
+      {
+        "release": "echoSpell",
+        "phase": 2,
+        "t": 95.7
+      },
+      {
+        "release": "echoSpell",
+        "phase": 2,
+        "t": 98.6
+      },
+      {
+        "release": "echoSpell",
+        "phase": 2,
+        "t": 101.5
+      },
+      {
+        "release": "echoSpell",
+        "phase": 2,
+        "t": 104.4
+      },
+      {
+        "release": "echoSpell",
+        "phase": 2,
+        "t": 107.3
+      },
+      {
+        "release": "echoSpell",
+        "phase": 2,
+        "t": 110.2
+      },
+      {
+        "release": "echoSpell",
+        "phase": 2,
+        "t": 113.1
+      },
+      {
+        "release": "echoSpell",
+        "phase": 2,
+        "t": 116
+      },
+      {
+        "release": "echoSpell",
+        "phase": 2,
+        "t": 118.9
+      },
+      {
+        "release": "echoSpell",
+        "phase": 2,
+        "t": 121.8
+      },
+      {
+        "release": "echoSpell",
+        "phase": 2,
+        "t": 124.7
+      },
+      {
+        "release": "echoSpell",
+        "phase": 2,
+        "t": 127.6
+      },
+      {
+        "release": "echoSpell",
+        "phase": 2,
+        "t": 130.5
+      },
+      {
+        "release": "echoSpell",
+        "phase": 2,
+        "t": 133.4
+      },
+      {
+        "release": "echoSpell",
+        "phase": 2,
+        "t": 136.3
+      },
+      {
+        "release": "echoSpell",
+        "phase": 2,
+        "t": 139.2
+      },
+      {
+        "release": "echoSpell",
+        "phase": 2,
+        "t": 142.1
+      },
+      {
+        "release": "echoSpell",
+        "phase": 2,
+        "t": 145
+      },
+      {
+        "release": "echoSpell",
+        "phase": 2,
+        "t": 147.9
+      },
+      {
+        "release": "echoSpell",
+        "phase": 2,
+        "t": 150.8
+      },
+      {
+        "release": "echoSpell",
+        "phase": 2,
+        "t": 153.7
+      },
+      {
+        "release": "echoSpell",
+        "phase": 2,
+        "t": 156.6
+      },
+      {
+        "release": "echoSpell",
+        "phase": 2,
+        "t": 159.5
+      }
+    ],
+    "interrupted": 0,
+    "initialIntegrity": 100,
+    "finalIntegrity": 100,
+    "samples": [
+      {
+        "t": 30,
+        "boss": 688,
+        "phase": 1,
+        "uses": 10,
+        "player": 94,
+        "mana": 3,
+        "distance": 145,
+        "visible": true,
+        "otherLiving": 0
+      },
+      {
+        "t": 60,
+        "boss": 527,
+        "phase": 2,
+        "uses": 20,
+        "player": 94,
+        "mana": 3,
+        "distance": 145,
+        "visible": true,
+        "otherLiving": 0
+      },
+      {
+        "t": 90,
+        "boss": 368,
+        "phase": 2,
+        "uses": 31,
+        "player": 94,
+        "mana": 4,
+        "distance": 145,
+        "visible": true,
+        "otherLiving": 0
+      },
+      {
+        "t": 120,
+        "boss": 207,
+        "phase": 2,
+        "uses": 41,
+        "player": 94,
+        "mana": 4,
+        "distance": 145,
+        "visible": true,
+        "otherLiving": 0
+      },
+      {
+        "t": 150,
+        "boss": 49,
+        "phase": 2,
+        "uses": 51,
+        "player": 94,
+        "mana": 5,
+        "distance": 145,
+        "visible": true,
+        "otherLiving": 0
+      }
+    ]
+  },
+  {
+    "boss": "boss_archivist_of_silence",
+    "family": "staff",
+    "seed": 1492271417,
+    "defend": "conjurador",
+    "guards": 42,
+    "dodges": 42,
+    "potions": 0,
+    "level": 63,
+    "initialLevel": 63,
+    "maxHp": 1040,
+    "limits": {
+      "hp": 100,
+      "energy": 100,
+      "mana": 110
+    },
+    "firstDamage": 0.05,
+    "elapsed": 219.2,
+    "ttk": 219.15,
+    "remainingHp": 0,
+    "dead": false,
+    "damageTaken": 8,
+    "casts": 111,
+    "blows": 0,
+    "charged": 0,
+    "breaths": 43,
+    "phases": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "actions": [
+      {
+        "release": "litany",
+        "phase": 1,
+        "t": 3.45
+      },
+      {
+        "release": "litany",
+        "phase": 1,
+        "t": 8.7
+      },
+      {
+        "release": "litany",
+        "phase": 1,
+        "t": 13.95
+      },
+      {
+        "release": "litany",
+        "phase": 1,
+        "t": 19.2
+      },
+      {
+        "release": "litany",
+        "phase": 1,
+        "t": 24.45
+      },
+      {
+        "release": "litany",
+        "phase": 1,
+        "t": 29.7
+      },
+      {
+        "release": "litany",
+        "phase": 2,
+        "t": 34.95
+      },
+      {
+        "release": "litany",
+        "phase": 2,
+        "t": 40.2
+      },
+      {
+        "release": "litany",
+        "phase": 2,
+        "t": 45.45
+      },
+      {
+        "release": "litany",
+        "phase": 2,
+        "t": 50.7
+      },
+      {
+        "release": "litany",
+        "phase": 2,
+        "t": 55.95
+      },
+      {
+        "release": "litany",
+        "phase": 2,
+        "t": 61.2
+      },
+      {
+        "release": "litany",
+        "phase": 2,
+        "t": 66.45
+      },
+      {
+        "release": "litany",
+        "phase": 2,
+        "t": 71.7
+      },
+      {
+        "release": "litany",
+        "phase": 2,
+        "t": 76.95
+      },
+      {
+        "release": "litany",
+        "phase": 2,
+        "t": 82.2
+      },
+      {
+        "release": "litany",
+        "phase": 2,
+        "t": 87.45
+      },
+      {
+        "release": "litany",
+        "phase": 2,
+        "t": 92.7
+      },
+      {
+        "release": "litany",
+        "phase": 3,
+        "t": 97.95
+      },
+      {
+        "release": "litany",
+        "phase": 3,
+        "t": 103.2
+      },
+      {
+        "release": "litany",
+        "phase": 3,
+        "t": 108.45
+      },
+      {
+        "release": "litany",
+        "phase": 3,
+        "t": 113.7
+      },
+      {
+        "release": "litany",
+        "phase": 3,
+        "t": 118.95
+      },
+      {
+        "release": "litany",
+        "phase": 3,
+        "t": 124.2
+      },
+      {
+        "release": "litany",
+        "phase": 3,
+        "t": 129.45
+      },
+      {
+        "release": "litany",
+        "phase": 3,
+        "t": 134.7
+      },
+      {
+        "release": "litany",
+        "phase": 3,
+        "t": 139.95
+      },
+      {
+        "release": "litany",
+        "phase": 3,
+        "t": 145.2
+      },
+      {
+        "release": "litany",
+        "phase": 3,
+        "t": 150.45
+      },
+      {
+        "release": "litany",
+        "phase": 3,
+        "t": 155.7
+      },
+      {
+        "release": "litany",
+        "phase": 4,
+        "t": 160.95
+      },
+      {
+        "release": "litany",
+        "phase": 4,
+        "t": 166.2
+      },
+      {
+        "release": "litany",
+        "phase": 4,
+        "t": 171.45
+      },
+      {
+        "release": "litany",
+        "phase": 4,
+        "t": 176.7
+      },
+      {
+        "release": "litany",
+        "phase": 4,
+        "t": 181.95
+      },
+      {
+        "release": "litany",
+        "phase": 4,
+        "t": 187.2
+      },
+      {
+        "release": "litany",
+        "phase": 4,
+        "t": 192.45
+      },
+      {
+        "release": "litany",
+        "phase": 4,
+        "t": 197.7
+      },
+      {
+        "release": "litany",
+        "phase": 4,
+        "t": 202.95
+      },
+      {
+        "release": "litany",
+        "phase": 4,
+        "t": 208.2
+      },
+      {
+        "release": "litany",
+        "phase": 4,
+        "t": 213.45
+      },
+      {
+        "release": "litany",
+        "phase": 4,
+        "t": 218.7
+      }
+    ],
+    "interrupted": 0,
+    "initialIntegrity": 100,
+    "finalIntegrity": 100,
+    "samples": [
+      {
+        "t": 30,
+        "boss": 793,
+        "phase": 1,
+        "uses": 6,
+        "player": 92,
+        "mana": 7,
+        "distance": 145,
+        "visible": true,
+        "otherLiving": 0
+      },
+      {
+        "t": 60,
+        "boss": 666,
+        "phase": 2,
+        "uses": 11,
+        "player": 92,
+        "mana": 5,
+        "distance": 145,
+        "visible": true,
+        "otherLiving": 0
+      },
+      {
+        "t": 90,
+        "boss": 539,
+        "phase": 2,
+        "uses": 17,
+        "player": 92,
+        "mana": 4,
+        "distance": 145,
+        "visible": true,
+        "otherLiving": 0
+      },
+      {
+        "t": 120,
+        "boss": 417,
+        "phase": 3,
+        "uses": 23,
+        "player": 92,
+        "mana": 10,
+        "distance": 145,
+        "visible": true,
+        "otherLiving": 0
+      },
+      {
+        "t": 150,
+        "boss": 301,
+        "phase": 3,
+        "uses": 28,
+        "player": 92,
+        "mana": 3,
+        "distance": 145,
+        "visible": true,
+        "otherLiving": 0
+      },
+      {
+        "t": 180,
+        "boss": 176,
+        "phase": 4,
+        "uses": 34,
+        "player": 92,
+        "mana": 9,
+        "distance": 145,
+        "visible": true,
+        "otherLiving": 0
+      },
+      {
+        "t": 210,
+        "boss": 41,
+        "phase": 4,
+        "uses": 40,
+        "player": 92,
+        "mana": 7,
+        "distance": 145,
+        "visible": true,
+        "otherLiving": 0
+      }
+    ]
+  },
+  {
+    "boss": "boss_archivist_of_silence",
+    "family": "staff",
+    "seed": 1492271417,
+    "defend": "conjurador-abastecido",
+    "guards": 39,
+    "dodges": 39,
+    "potions": 2,
+    "level": 63,
+    "initialLevel": 63,
+    "maxHp": 1040,
+    "limits": {
+      "hp": 100,
+      "energy": 100,
+      "mana": 110
+    },
+    "firstDamage": 0.05,
+    "elapsed": 205.2,
+    "ttk": 205.15,
+    "remainingHp": 0,
+    "dead": false,
+    "damageTaken": 8,
+    "casts": 113,
+    "blows": 0,
+    "charged": 0,
+    "breaths": 40,
+    "phases": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "actions": [
+      {
+        "release": "litany",
+        "phase": 1,
+        "t": 3.45
+      },
+      {
+        "release": "litany",
+        "phase": 1,
+        "t": 8.7
+      },
+      {
+        "release": "litany",
+        "phase": 1,
+        "t": 13.95
+      },
+      {
+        "release": "litany",
+        "phase": 1,
+        "t": 19.2
+      },
+      {
+        "release": "litany",
+        "phase": 2,
+        "t": 24.45
+      },
+      {
+        "release": "litany",
+        "phase": 2,
+        "t": 29.7
+      },
+      {
+        "release": "litany",
+        "phase": 2,
+        "t": 34.95
+      },
+      {
+        "release": "litany",
+        "phase": 2,
+        "t": 40.2
+      },
+      {
+        "release": "litany",
+        "phase": 2,
+        "t": 45.45
+      },
+      {
+        "release": "litany",
+        "phase": 2,
+        "t": 50.7
+      },
+      {
+        "release": "litany",
+        "phase": 2,
+        "t": 55.95
+      },
+      {
+        "release": "litany",
+        "phase": 2,
+        "t": 61.2
+      },
+      {
+        "release": "litany",
+        "phase": 2,
+        "t": 66.45
+      },
+      {
+        "release": "litany",
+        "phase": 2,
+        "t": 71.7
+      },
+      {
+        "release": "litany",
+        "phase": 2,
+        "t": 76.95
+      },
+      {
+        "release": "litany",
+        "phase": 3,
+        "t": 82.2
+      },
+      {
+        "release": "litany",
+        "phase": 3,
+        "t": 87.45
+      },
+      {
+        "release": "litany",
+        "phase": 3,
+        "t": 92.7
+      },
+      {
+        "release": "litany",
+        "phase": 3,
+        "t": 97.95
+      },
+      {
+        "release": "litany",
+        "phase": 3,
+        "t": 103.2
+      },
+      {
+        "release": "litany",
+        "phase": 3,
+        "t": 108.45
+      },
+      {
+        "release": "litany",
+        "phase": 3,
+        "t": 113.7
+      },
+      {
+        "release": "litany",
+        "phase": 3,
+        "t": 118.95
+      },
+      {
+        "release": "litany",
+        "phase": 3,
+        "t": 124.2
+      },
+      {
+        "release": "litany",
+        "phase": 3,
+        "t": 129.45
+      },
+      {
+        "release": "litany",
+        "phase": 3,
+        "t": 134.7
+      },
+      {
+        "release": "litany",
+        "phase": 3,
+        "t": 139.95
+      },
+      {
+        "release": "litany",
+        "phase": 4,
+        "t": 145.2
+      },
+      {
+        "release": "litany",
+        "phase": 4,
+        "t": 150.45
+      },
+      {
+        "release": "litany",
+        "phase": 4,
+        "t": 155.7
+      },
+      {
+        "release": "litany",
+        "phase": 4,
+        "t": 160.95
+      },
+      {
+        "release": "litany",
+        "phase": 4,
+        "t": 166.2
+      },
+      {
+        "release": "litany",
+        "phase": 4,
+        "t": 171.45
+      },
+      {
+        "release": "litany",
+        "phase": 4,
+        "t": 176.7
+      },
+      {
+        "release": "litany",
+        "phase": 4,
+        "t": 181.95
+      },
+      {
+        "release": "litany",
+        "phase": 4,
+        "t": 187.2
+      },
+      {
+        "release": "litany",
+        "phase": 4,
+        "t": 192.45
+      },
+      {
+        "release": "litany",
+        "phase": 4,
+        "t": 197.7
+      },
+      {
+        "release": "litany",
+        "phase": 4,
+        "t": 202.95
+      }
+    ],
+    "interrupted": 0,
+    "initialIntegrity": 100,
+    "finalIntegrity": 100,
+    "samples": [
+      {
+        "t": 30,
+        "boss": 717,
+        "phase": 2,
+        "uses": 6,
+        "player": 92,
+        "mana": 3,
+        "distance": 145,
+        "visible": true,
+        "otherLiving": 0
+      },
+      {
+        "t": 60,
+        "boss": 603,
+        "phase": 2,
+        "uses": 11,
+        "player": 92,
+        "mana": 9,
+        "distance": 145,
+        "visible": true,
+        "otherLiving": 0
+      },
+      {
+        "t": 90,
+        "boss": 479,
+        "phase": 3,
+        "uses": 17,
+        "player": 92,
+        "mana": 8,
+        "distance": 145,
+        "visible": true,
+        "otherLiving": 0
+      },
+      {
+        "t": 120,
+        "boss": 352,
+        "phase": 3,
+        "uses": 23,
+        "player": 92,
+        "mana": 6,
+        "distance": 145,
+        "visible": true,
+        "otherLiving": 0
+      },
+      {
+        "t": 150,
+        "boss": 238,
+        "phase": 4,
+        "uses": 28,
+        "player": 92,
+        "mana": 7,
+        "distance": 145,
+        "visible": true,
+        "otherLiving": 0
+      },
+      {
+        "t": 180,
+        "boss": 111,
+        "phase": 4,
+        "uses": 34,
+        "player": 92,
+        "mana": 5,
+        "distance": 145,
+        "visible": true,
+        "otherLiving": 0
+      }
+    ]
+  },
+  {
+    "boss": "enemy_draconic_elder",
+    "family": "staff",
+    "seed": 1377371928,
+    "defend": "conjurador",
+    "guards": 11,
+    "dodges": 11,
+    "potions": 0,
+    "level": 63,
+    "initialLevel": 63,
+    "maxHp": 830,
+    "limits": {
+      "hp": 100,
+      "energy": 100,
+      "mana": 110
+    },
+    "firstDamage": 0.05,
+    "elapsed": 600,
+    "ttk": null,
+    "remainingHp": 450,
+    "dead": false,
+    "damageTaken": 0,
+    "casts": 286,
+    "blows": 0,
+    "charged": 0,
+    "breaths": 120,
+    "phases": [
+      1,
+      2
+    ],
+    "actions": [
+      {
+        "release": "action_draconic_elder_melee",
+        "phase": 1,
+        "t": 0.55
+      },
+      {
+        "release": "action_draconic_elder_kin_elder_breath",
+        "phase": 1,
+        "t": 3.15
+      },
+      {
+        "release": "action_draconic_elder_kin_elder_breath",
+        "phase": 1,
+        "t": 8.95
+      },
+      {
+        "release": "action_draconic_elder_kin_elder_breath",
+        "phase": 1,
+        "t": 14.75
+      },
+      {
+        "release": "action_draconic_elder_kin_elder_breath",
+        "phase": 1,
+        "t": 20.55
+      },
+      {
+        "release": "pounce",
+        "phase": 2,
+        "t": 25.05
+      },
+      {
+        "release": "pounce",
+        "phase": 2,
+        "t": 28.5
+      },
+      {
+        "release": "pounce",
+        "phase": 2,
+        "t": 31.95
+      },
+      {
+        "release": "pounce",
+        "phase": 2,
+        "t": 35.4
+      },
+      {
+        "release": "pounce",
+        "phase": 2,
+        "t": 38.85
+      },
+      {
+        "release": "pounce",
+        "phase": 2,
+        "t": 42.3
+      }
+    ],
+    "interrupted": 0,
+    "initialIntegrity": 100,
+    "finalIntegrity": 100,
+    "samples": [
+      {
+        "t": 30,
+        "boss": 533,
+        "phase": 2,
+        "uses": 7,
+        "player": 100,
+        "mana": 7,
+        "distance": 135,
+        "visible": true,
+        "otherLiving": 0
+      },
+      {
+        "t": 60,
+        "boss": 450,
+        "phase": 2,
+        "uses": 11,
+        "player": 100,
+        "mana": 5,
+        "distance": 144,
+        "visible": false,
+        "otherLiving": 0
+      },
+      {
+        "t": 90,
+        "boss": 450,
+        "phase": 2,
+        "uses": 11,
+        "player": 100,
+        "mana": 4,
+        "distance": 144,
+        "visible": false,
+        "otherLiving": 0
+      },
+      {
+        "t": 120,
+        "boss": 450,
+        "phase": 2,
+        "uses": 11,
+        "player": 100,
+        "mana": 2,
+        "distance": 144,
+        "visible": false,
+        "otherLiving": 0
+      },
+      {
+        "t": 150,
+        "boss": 450,
+        "phase": 2,
+        "uses": 11,
+        "player": 100,
+        "mana": 9,
+        "distance": 144,
+        "visible": false,
+        "otherLiving": 0
+      },
+      {
+        "t": 180,
+        "boss": 450,
+        "phase": 2,
+        "uses": 11,
+        "player": 100,
+        "mana": 7,
+        "distance": 144,
+        "visible": false,
+        "otherLiving": 0
+      },
+      {
+        "t": 210,
+        "boss": 450,
+        "phase": 2,
+        "uses": 11,
+        "player": 100,
+        "mana": 5,
+        "distance": 144,
+        "visible": false,
+        "otherLiving": 0
+      },
+      {
+        "t": 240,
+        "boss": 450,
+        "phase": 2,
+        "uses": 11,
+        "player": 100,
+        "mana": 4,
+        "distance": 144,
+        "visible": false,
+        "otherLiving": 0
+      },
+      {
+        "t": 270,
+        "boss": 450,
+        "phase": 2,
+        "uses": 11,
+        "player": 100,
+        "mana": 2,
+        "distance": 144,
+        "visible": false,
+        "otherLiving": 0
+      },
+      {
+        "t": 300,
+        "boss": 450,
+        "phase": 2,
+        "uses": 11,
+        "player": 100,
+        "mana": 9,
+        "distance": 144,
+        "visible": false,
+        "otherLiving": 0
+      },
+      {
+        "t": 330,
+        "boss": 450,
+        "phase": 2,
+        "uses": 11,
+        "player": 100,
+        "mana": 7,
+        "distance": 144,
+        "visible": false,
+        "otherLiving": 0
+      },
+      {
+        "t": 360,
+        "boss": 450,
+        "phase": 2,
+        "uses": 11,
+        "player": 100,
+        "mana": 5,
+        "distance": 144,
+        "visible": false,
+        "otherLiving": 0
+      },
+      {
+        "t": 390,
+        "boss": 450,
+        "phase": 2,
+        "uses": 11,
+        "player": 100,
+        "mana": 4,
+        "distance": 144,
+        "visible": false,
+        "otherLiving": 0
+      },
+      {
+        "t": 420,
+        "boss": 450,
+        "phase": 2,
+        "uses": 11,
+        "player": 100,
+        "mana": 2,
+        "distance": 144,
+        "visible": false,
+        "otherLiving": 0
+      },
+      {
+        "t": 450,
+        "boss": 450,
+        "phase": 2,
+        "uses": 11,
+        "player": 100,
+        "mana": 9,
+        "distance": 144,
+        "visible": false,
+        "otherLiving": 0
+      },
+      {
+        "t": 480,
+        "boss": 450,
+        "phase": 2,
+        "uses": 11,
+        "player": 100,
+        "mana": 7,
+        "distance": 144,
+        "visible": false,
+        "otherLiving": 0
+      },
+      {
+        "t": 510,
+        "boss": 450,
+        "phase": 2,
+        "uses": 11,
+        "player": 100,
+        "mana": 5,
+        "distance": 144,
+        "visible": false,
+        "otherLiving": 0
+      },
+      {
+        "t": 540,
+        "boss": 450,
+        "phase": 2,
+        "uses": 11,
+        "player": 100,
+        "mana": 4,
+        "distance": 144,
+        "visible": false,
+        "otherLiving": 0
+      },
+      {
+        "t": 570,
+        "boss": 450,
+        "phase": 2,
+        "uses": 11,
+        "player": 100,
+        "mana": 2,
+        "distance": 144,
+        "visible": false,
+        "otherLiving": 0
+      },
+      {
+        "t": 600,
+        "boss": 450,
+        "phase": 2,
+        "uses": 11,
+        "player": 100,
+        "mana": 9,
+        "distance": 144,
+        "visible": false,
+        "otherLiving": 0
+      }
+    ]
+  },
+  {
+    "boss": "enemy_draconic_elder",
+    "family": "staff",
+    "seed": 1377371928,
+    "defend": "conjurador-abastecido",
+    "guards": 9,
+    "dodges": 9,
+    "potions": 2,
+    "level": 63,
+    "initialLevel": 63,
+    "maxHp": 830,
+    "limits": {
+      "hp": 100,
+      "energy": 100,
+      "mana": 110
+    },
+    "firstDamage": 0.05,
+    "elapsed": 600,
+    "ttk": null,
+    "remainingHp": 380,
+    "dead": false,
+    "damageTaken": 0,
+    "casts": 295,
+    "blows": 0,
+    "charged": 0,
+    "breaths": 120,
+    "phases": [
+      1,
+      2
+    ],
+    "actions": [
+      {
+        "release": "action_draconic_elder_melee",
+        "phase": 1,
+        "t": 0.55
+      },
+      {
+        "release": "action_draconic_elder_kin_elder_breath",
+        "phase": 1,
+        "t": 3.15
+      },
+      {
+        "release": "action_draconic_elder_kin_elder_breath",
+        "phase": 1,
+        "t": 8.95
+      },
+      {
+        "release": "action_draconic_elder_kin_elder_breath",
+        "phase": 1,
+        "t": 14.75
+      },
+      {
+        "release": "pounce",
+        "phase": 2,
+        "t": 20.05
+      },
+      {
+        "release": "pounce",
+        "phase": 2,
+        "t": 23.5
+      },
+      {
+        "release": "pounce",
+        "phase": 2,
+        "t": 26.95
+      },
+      {
+        "release": "pounce",
+        "phase": 2,
+        "t": 30.4
+      },
+      {
+        "release": "pounce",
+        "phase": 2,
+        "t": 33.85
+      }
+    ],
+    "interrupted": 0,
+    "initialIntegrity": 100,
+    "finalIntegrity": 100,
+    "samples": [
+      {
+        "t": 30,
+        "boss": 400,
+        "phase": 2,
+        "uses": 7,
+        "player": 100,
+        "mana": 3,
+        "distance": 139,
+        "visible": true,
+        "otherLiving": 0
+      },
+      {
+        "t": 60,
+        "boss": 380,
+        "phase": 2,
+        "uses": 9,
+        "player": 100,
+        "mana": 9,
+        "distance": 137,
+        "visible": false,
+        "otherLiving": 0
+      },
+      {
+        "t": 90,
+        "boss": 380,
+        "phase": 2,
+        "uses": 9,
+        "player": 100,
+        "mana": 8,
+        "distance": 137,
+        "visible": false,
+        "otherLiving": 0
+      },
+      {
+        "t": 120,
+        "boss": 380,
+        "phase": 2,
+        "uses": 9,
+        "player": 100,
+        "mana": 6,
+        "distance": 137,
+        "visible": false,
+        "otherLiving": 0
+      },
+      {
+        "t": 150,
+        "boss": 380,
+        "phase": 2,
+        "uses": 9,
+        "player": 100,
+        "mana": 5,
+        "distance": 137,
+        "visible": false,
+        "otherLiving": 0
+      },
+      {
+        "t": 180,
+        "boss": 380,
+        "phase": 2,
+        "uses": 9,
+        "player": 100,
+        "mana": 3,
+        "distance": 137,
+        "visible": false,
+        "otherLiving": 0
+      },
+      {
+        "t": 210,
+        "boss": 380,
+        "phase": 2,
+        "uses": 9,
+        "player": 100,
+        "mana": 9,
+        "distance": 137,
+        "visible": false,
+        "otherLiving": 0
+      },
+      {
+        "t": 240,
+        "boss": 380,
+        "phase": 2,
+        "uses": 9,
+        "player": 100,
+        "mana": 8,
+        "distance": 137,
+        "visible": false,
+        "otherLiving": 0
+      },
+      {
+        "t": 270,
+        "boss": 380,
+        "phase": 2,
+        "uses": 9,
+        "player": 100,
+        "mana": 6,
+        "distance": 137,
+        "visible": false,
+        "otherLiving": 0
+      },
+      {
+        "t": 300,
+        "boss": 380,
+        "phase": 2,
+        "uses": 9,
+        "player": 100,
+        "mana": 5,
+        "distance": 137,
+        "visible": false,
+        "otherLiving": 0
+      },
+      {
+        "t": 330,
+        "boss": 380,
+        "phase": 2,
+        "uses": 9,
+        "player": 100,
+        "mana": 3,
+        "distance": 137,
+        "visible": false,
+        "otherLiving": 0
+      },
+      {
+        "t": 360,
+        "boss": 380,
+        "phase": 2,
+        "uses": 9,
+        "player": 100,
+        "mana": 9,
+        "distance": 137,
+        "visible": false,
+        "otherLiving": 0
+      },
+      {
+        "t": 390,
+        "boss": 380,
+        "phase": 2,
+        "uses": 9,
+        "player": 100,
+        "mana": 8,
+        "distance": 137,
+        "visible": false,
+        "otherLiving": 0
+      },
+      {
+        "t": 420,
+        "boss": 380,
+        "phase": 2,
+        "uses": 9,
+        "player": 100,
+        "mana": 6,
+        "distance": 137,
+        "visible": false,
+        "otherLiving": 0
+      },
+      {
+        "t": 450,
+        "boss": 380,
+        "phase": 2,
+        "uses": 9,
+        "player": 100,
+        "mana": 5,
+        "distance": 137,
+        "visible": false,
+        "otherLiving": 0
+      },
+      {
+        "t": 480,
+        "boss": 380,
+        "phase": 2,
+        "uses": 9,
+        "player": 100,
+        "mana": 3,
+        "distance": 137,
+        "visible": false,
+        "otherLiving": 0
+      },
+      {
+        "t": 510,
+        "boss": 380,
+        "phase": 2,
+        "uses": 9,
+        "player": 100,
+        "mana": 9,
+        "distance": 137,
+        "visible": false,
+        "otherLiving": 0
+      },
+      {
+        "t": 540,
+        "boss": 380,
+        "phase": 2,
+        "uses": 9,
+        "player": 100,
+        "mana": 8,
+        "distance": 137,
+        "visible": false,
+        "otherLiving": 0
+      },
+      {
+        "t": 570,
+        "boss": 380,
+        "phase": 2,
+        "uses": 9,
+        "player": 100,
+        "mana": 6,
+        "distance": 137,
+        "visible": false,
+        "otherLiving": 0
+      },
+      {
+        "t": 600,
+        "boss": 380,
+        "phase": 2,
+        "uses": 9,
+        "player": 100,
+        "mana": 5,
+        "distance": 137,
+        "visible": false,
+        "otherLiving": 0
+      }
+    ]
+  },
+  {
+    "boss": "boss_vel_karaum",
+    "family": "staff",
+    "seed": 1377371928,
+    "defend": "conjurador",
+    "guards": 54,
+    "dodges": 54,
+    "potions": 0,
+    "level": 63,
+    "initialLevel": 63,
+    "maxHp": 1100,
+    "limits": {
+      "hp": 100,
+      "energy": 100,
+      "mana": 110
+    },
+    "firstDamage": 0.05,
+    "elapsed": 194.2,
+    "ttk": 194.15,
+    "remainingHp": 0,
+    "dead": false,
+    "damageTaken": 0,
+    "casts": 98,
+    "blows": 0,
+    "charged": 0,
+    "breaths": 36,
+    "phases": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "actions": [
+      {
+        "release": "beam",
+        "phase": 1,
+        "t": 1.15
+      },
+      {
+        "release": "beam",
+        "phase": 1,
+        "t": 4.75
+      },
+      {
+        "release": "beam",
+        "phase": 1,
+        "t": 8.35
+      },
+      {
+        "release": "beam",
+        "phase": 1,
+        "t": 11.95
+      },
+      {
+        "release": "beam",
+        "phase": 1,
+        "t": 15.55
+      },
+      {
+        "release": "beam",
+        "phase": 1,
+        "t": 19.15
+      },
+      {
+        "release": "beam",
+        "phase": 1,
+        "t": 22.75
+      },
+      {
+        "release": "beam",
+        "phase": 2,
+        "t": 26.35
+      },
+      {
+        "release": "beam",
+        "phase": 2,
+        "t": 29.95
+      },
+      {
+        "release": "beam",
+        "phase": 2,
+        "t": 33.55
+      },
+      {
+        "release": "beam",
+        "phase": 2,
+        "t": 37.15
+      },
+      {
+        "release": "beam",
+        "phase": 2,
+        "t": 40.75
+      },
+      {
+        "release": "beam",
+        "phase": 2,
+        "t": 44.35
+      },
+      {
+        "release": "beam",
+        "phase": 2,
+        "t": 47.95
+      },
+      {
+        "release": "beam",
+        "phase": 2,
+        "t": 51.55
+      },
+      {
+        "release": "beam",
+        "phase": 2,
+        "t": 55.15
+      },
+      {
+        "release": "beam",
+        "phase": 2,
+        "t": 58.75
+      },
+      {
+        "release": "beam",
+        "phase": 2,
+        "t": 62.35
+      },
+      {
+        "release": "beam",
+        "phase": 2,
+        "t": 65.95
+      },
+      {
+        "release": "beam",
+        "phase": 2,
+        "t": 69.55
+      },
+      {
+        "release": "beam",
+        "phase": 2,
+        "t": 73.15
+      },
+      {
+        "release": "beam",
+        "phase": 2,
+        "t": 76.75
+      },
+      {
+        "release": "beam",
+        "phase": 3,
+        "t": 80.35
+      },
+      {
+        "release": "beam",
+        "phase": 3,
+        "t": 83.95
+      },
+      {
+        "release": "beam",
+        "phase": 3,
+        "t": 87.55
+      },
+      {
+        "release": "beam",
+        "phase": 3,
+        "t": 91.15
+      },
+      {
+        "release": "beam",
+        "phase": 3,
+        "t": 94.75
+      },
+      {
+        "release": "beam",
+        "phase": 3,
+        "t": 98.35
+      },
+      {
+        "release": "beam",
+        "phase": 3,
+        "t": 101.95
+      },
+      {
+        "release": "beam",
+        "phase": 3,
+        "t": 105.55
+      },
+      {
+        "release": "beam",
+        "phase": 3,
+        "t": 109.15
+      },
+      {
+        "release": "beam",
+        "phase": 3,
+        "t": 112.75
+      },
+      {
+        "release": "beam",
+        "phase": 3,
+        "t": 116.35
+      },
+      {
+        "release": "beam",
+        "phase": 3,
+        "t": 119.95
+      },
+      {
+        "release": "beam",
+        "phase": 3,
+        "t": 123.55
+      },
+      {
+        "release": "beam",
+        "phase": 3,
+        "t": 127.15
+      },
+      {
+        "release": "beam",
+        "phase": 3,
+        "t": 130.75
+      },
+      {
+        "release": "beam",
+        "phase": 3,
+        "t": 134.35
+      },
+      {
+        "release": "beam",
+        "phase": 4,
+        "t": 137.95
+      },
+      {
+        "release": "beam",
+        "phase": 4,
+        "t": 141.55
+      },
+      {
+        "release": "beam",
+        "phase": 4,
+        "t": 145.15
+      },
+      {
+        "release": "beam",
+        "phase": 4,
+        "t": 148.75
+      },
+      {
+        "release": "beam",
+        "phase": 4,
+        "t": 152.35
+      },
+      {
+        "release": "beam",
+        "phase": 4,
+        "t": 155.95
+      },
+      {
+        "release": "beam",
+        "phase": 4,
+        "t": 159.55
+      },
+      {
+        "release": "beam",
+        "phase": 4,
+        "t": 163.15
+      },
+      {
+        "release": "beam",
+        "phase": 4,
+        "t": 166.75
+      },
+      {
+        "release": "beam",
+        "phase": 4,
+        "t": 170.35
+      },
+      {
+        "release": "beam",
+        "phase": 4,
+        "t": 173.95
+      },
+      {
+        "release": "beam",
+        "phase": 4,
+        "t": 177.55
+      },
+      {
+        "release": "beam",
+        "phase": 4,
+        "t": 181.15
+      },
+      {
+        "release": "beam",
+        "phase": 4,
+        "t": 184.75
+      },
+      {
+        "release": "beam",
+        "phase": 4,
+        "t": 188.35
+      },
+      {
+        "release": "beam",
+        "phase": 4,
+        "t": 191.95
+      }
+    ],
+    "interrupted": 0,
+    "initialIntegrity": 100,
+    "finalIntegrity": 100,
+    "samples": [
+      {
+        "t": 30,
+        "boss": 801,
+        "phase": 2,
+        "uses": 9,
+        "player": 100,
+        "mana": 7,
+        "distance": 170,
+        "visible": true,
+        "otherLiving": 0
+      },
+      {
+        "t": 60,
+        "boss": 659,
+        "phase": 2,
+        "uses": 17,
+        "player": 100,
+        "mana": 7,
+        "distance": 145,
+        "visible": true,
+        "otherLiving": 0
+      },
+      {
+        "t": 90,
+        "boss": 499,
+        "phase": 3,
+        "uses": 25,
+        "player": 100,
+        "mana": 6,
+        "distance": 145,
+        "visible": true,
+        "otherLiving": 0
+      },
+      {
+        "t": 120,
+        "boss": 357,
+        "phase": 3,
+        "uses": 34,
+        "player": 100,
+        "mana": 6,
+        "distance": 171,
+        "visible": true,
+        "otherLiving": 0
+      },
+      {
+        "t": 150,
+        "boss": 211,
+        "phase": 4,
+        "uses": 42,
+        "player": 100,
+        "mana": 5,
+        "distance": 145,
+        "visible": true,
+        "otherLiving": 0
+      },
+      {
+        "t": 180,
+        "boss": 59,
+        "phase": 4,
+        "uses": 50,
+        "player": 100,
+        "mana": 3,
+        "distance": 145,
+        "visible": true,
+        "otherLiving": 0
+      }
+    ]
+  },
+  {
+    "boss": "boss_vel_karaum",
+    "family": "staff",
+    "seed": 1377371928,
+    "defend": "conjurador-abastecido",
+    "guards": 47,
+    "dodges": 47,
+    "potions": 2,
+    "level": 63,
+    "initialLevel": 63,
+    "maxHp": 1100,
+    "limits": {
+      "hp": 100,
+      "energy": 100,
+      "mana": 110
+    },
+    "firstDamage": 0.05,
+    "elapsed": 168.45,
+    "ttk": 168.4,
+    "remainingHp": 0,
+    "dead": false,
+    "damageTaken": 0,
+    "casts": 95,
+    "blows": 0,
+    "charged": 0,
+    "breaths": 32,
+    "phases": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "actions": [
+      {
+        "release": "beam",
+        "phase": 1,
+        "t": 1.15
+      },
+      {
+        "release": "beam",
+        "phase": 1,
+        "t": 4.75
+      },
+      {
+        "release": "beam",
+        "phase": 1,
+        "t": 8.35
+      },
+      {
+        "release": "beam",
+        "phase": 1,
+        "t": 11.95
+      },
+      {
+        "release": "beam",
+        "phase": 1,
+        "t": 15.55
+      },
+      {
+        "release": "beam",
+        "phase": 2,
+        "t": 19.15
+      },
+      {
+        "release": "beam",
+        "phase": 2,
+        "t": 22.75
+      },
+      {
+        "release": "beam",
+        "phase": 2,
+        "t": 26.35
+      },
+      {
+        "release": "beam",
+        "phase": 2,
+        "t": 29.95
+      },
+      {
+        "release": "beam",
+        "phase": 2,
+        "t": 33.55
+      },
+      {
+        "release": "beam",
+        "phase": 2,
+        "t": 37.15
+      },
+      {
+        "release": "beam",
+        "phase": 2,
+        "t": 40.75
+      },
+      {
+        "release": "beam",
+        "phase": 2,
+        "t": 44.35
+      },
+      {
+        "release": "beam",
+        "phase": 2,
+        "t": 47.95
+      },
+      {
+        "release": "beam",
+        "phase": 2,
+        "t": 51.55
+      },
+      {
+        "release": "beam",
+        "phase": 2,
+        "t": 55.15
+      },
+      {
+        "release": "beam",
+        "phase": 2,
+        "t": 58.75
+      },
+      {
+        "release": "beam",
+        "phase": 3,
+        "t": 62.35
+      },
+      {
+        "release": "beam",
+        "phase": 3,
+        "t": 65.95
+      },
+      {
+        "release": "beam",
+        "phase": 3,
+        "t": 69.55
+      },
+      {
+        "release": "beam",
+        "phase": 3,
+        "t": 73.15
+      },
+      {
+        "release": "beam",
+        "phase": 3,
+        "t": 76.75
+      },
+      {
+        "release": "beam",
+        "phase": 3,
+        "t": 80.35
+      },
+      {
+        "release": "beam",
+        "phase": 3,
+        "t": 83.95
+      },
+      {
+        "release": "beam",
+        "phase": 3,
+        "t": 87.55
+      },
+      {
+        "release": "beam",
+        "phase": 3,
+        "t": 91.15
+      },
+      {
+        "release": "beam",
+        "phase": 3,
+        "t": 94.75
+      },
+      {
+        "release": "beam",
+        "phase": 3,
+        "t": 98.35
+      },
+      {
+        "release": "beam",
+        "phase": 3,
+        "t": 101.95
+      },
+      {
+        "release": "beam",
+        "phase": 3,
+        "t": 105.55
+      },
+      {
+        "release": "beam",
+        "phase": 3,
+        "t": 109.15
+      },
+      {
+        "release": "beam",
+        "phase": 4,
+        "t": 112.75
+      },
+      {
+        "release": "beam",
+        "phase": 4,
+        "t": 116.35
+      },
+      {
+        "release": "beam",
+        "phase": 4,
+        "t": 119.95
+      },
+      {
+        "release": "beam",
+        "phase": 4,
+        "t": 123.55
+      },
+      {
+        "release": "beam",
+        "phase": 4,
+        "t": 127.15
+      },
+      {
+        "release": "beam",
+        "phase": 4,
+        "t": 130.75
+      },
+      {
+        "release": "beam",
+        "phase": 4,
+        "t": 134.35
+      },
+      {
+        "release": "beam",
+        "phase": 4,
+        "t": 137.95
+      },
+      {
+        "release": "beam",
+        "phase": 4,
+        "t": 141.55
+      },
+      {
+        "release": "beam",
+        "phase": 4,
+        "t": 145.15
+      },
+      {
+        "release": "beam",
+        "phase": 4,
+        "t": 148.75
+      },
+      {
+        "release": "beam",
+        "phase": 4,
+        "t": 152.35
+      },
+      {
+        "release": "beam",
+        "phase": 4,
+        "t": 155.95
+      },
+      {
+        "release": "beam",
+        "phase": 4,
+        "t": 159.55
+      },
+      {
+        "release": "beam",
+        "phase": 4,
+        "t": 163.15
+      },
+      {
+        "release": "beam",
+        "phase": 4,
+        "t": 166.75
+      }
+    ],
+    "interrupted": 0,
+    "initialIntegrity": 100,
+    "finalIntegrity": 100,
+    "samples": [
+      {
+        "t": 30,
+        "boss": 679,
+        "phase": 2,
+        "uses": 9,
+        "player": 100,
+        "mana": 3,
+        "distance": 170,
+        "visible": true,
+        "otherLiving": 0
+      },
+      {
+        "t": 60,
+        "boss": 543,
+        "phase": 3,
+        "uses": 17,
+        "player": 100,
+        "mana": 3,
+        "distance": 145,
+        "visible": true,
+        "otherLiving": 0
+      },
+      {
+        "t": 90,
+        "boss": 385,
+        "phase": 3,
+        "uses": 25,
+        "player": 100,
+        "mana": 10,
+        "distance": 145,
+        "visible": true,
+        "otherLiving": 0
+      },
+      {
+        "t": 120,
+        "boss": 241,
+        "phase": 4,
+        "uses": 34,
+        "player": 100,
+        "mana": 2,
+        "distance": 171,
+        "visible": true,
+        "otherLiving": 0
+      },
+      {
+        "t": 150,
+        "boss": 99,
+        "phase": 4,
+        "uses": 42,
+        "player": 100,
+        "mana": 9,
+        "distance": 145,
+        "visible": true,
+        "otherLiving": 0
+      }
+    ]
+  },
+  {
+    "boss": "boss_cindrathel",
+    "family": "staff",
+    "seed": 1377371928,
+    "defend": "conjurador",
+    "guards": 60,
+    "dodges": 60,
+    "potions": 0,
+    "level": 63,
+    "initialLevel": 63,
+    "maxHp": 1150,
+    "limits": {
+      "hp": 100,
+      "energy": 100,
+      "mana": 110
+    },
+    "firstDamage": 0.05,
+    "elapsed": 174.2,
+    "ttk": 174.15,
+    "remainingHp": 0,
+    "dead": false,
+    "damageTaken": 6,
+    "casts": 88,
+    "blows": 0,
+    "charged": 0,
+    "breaths": 31,
+    "phases": [
+      1,
+      2
+    ],
+    "actions": [
+      {
+        "release": "echoSpell",
+        "phase": 1,
+        "t": 2.9
+      },
+      {
+        "release": "echoSpell",
+        "phase": 1,
+        "t": 5.8
+      },
+      {
+        "release": "echoSpell",
+        "phase": 1,
+        "t": 8.7
+      },
+      {
+        "release": "echoSpell",
+        "phase": 1,
+        "t": 11.6
+      },
+      {
+        "release": "echoSpell",
+        "phase": 1,
+        "t": 14.5
+      },
+      {
+        "release": "echoSpell",
+        "phase": 1,
+        "t": 17.4
+      },
+      {
+        "release": "echoSpell",
+        "phase": 1,
+        "t": 20.3
+      },
+      {
+        "release": "echoSpell",
+        "phase": 1,
+        "t": 23.2
+      },
+      {
+        "release": "echoSpell",
+        "phase": 1,
+        "t": 26.1
+      },
+      {
+        "release": "echoSpell",
+        "phase": 1,
+        "t": 29
+      },
+      {
+        "release": "echoSpell",
+        "phase": 1,
+        "t": 31.9
+      },
+      {
+        "release": "echoSpell",
+        "phase": 1,
+        "t": 34.8
+      },
+      {
+        "release": "echoSpell",
+        "phase": 1,
+        "t": 37.7
+      },
+      {
+        "release": "echoSpell",
+        "phase": 1,
+        "t": 40.6
+      },
+      {
+        "release": "echoSpell",
+        "phase": 1,
+        "t": 43.5
+      },
+      {
+        "release": "echoSpell",
+        "phase": 1,
+        "t": 46.4
+      },
+      {
+        "release": "echoSpell",
+        "phase": 1,
+        "t": 49.3
+      },
+      {
+        "release": "echoSpell",
+        "phase": 1,
+        "t": 52.2
+      },
+      {
+        "release": "echoSpell",
+        "phase": 1,
+        "t": 55.1
+      },
+      {
+        "release": "echoSpell",
+        "phase": 1,
+        "t": 58
+      },
+      {
+        "release": "echoSpell",
+        "phase": 1,
+        "t": 60.9
+      },
+      {
+        "release": "echoSpell",
+        "phase": 1,
+        "t": 63.8
+      },
+      {
+        "release": "echoSpell",
+        "phase": 1,
+        "t": 66.7
+      },
+      {
+        "release": "echoSpell",
+        "phase": 1,
+        "t": 69.6
+      },
+      {
+        "release": "echoSpell",
+        "phase": 2,
+        "t": 72.5
+      },
+      {
+        "release": "echoSpell",
+        "phase": 2,
+        "t": 75.4
+      },
+      {
+        "release": "echoSpell",
+        "phase": 2,
+        "t": 78.3
+      },
+      {
+        "release": "echoSpell",
+        "phase": 2,
+        "t": 81.2
+      },
+      {
+        "release": "echoSpell",
+        "phase": 2,
+        "t": 84.1
+      },
+      {
+        "release": "echoSpell",
+        "phase": 2,
+        "t": 87
+      },
+      {
+        "release": "echoSpell",
+        "phase": 2,
+        "t": 89.9
+      },
+      {
+        "release": "echoSpell",
+        "phase": 2,
+        "t": 92.8
+      },
+      {
+        "release": "echoSpell",
+        "phase": 2,
+        "t": 95.7
+      },
+      {
+        "release": "echoSpell",
+        "phase": 2,
+        "t": 98.6
+      },
+      {
+        "release": "echoSpell",
+        "phase": 2,
+        "t": 101.5
+      },
+      {
+        "release": "echoSpell",
+        "phase": 2,
+        "t": 104.4
+      },
+      {
+        "release": "echoSpell",
+        "phase": 2,
+        "t": 107.3
+      },
+      {
+        "release": "echoSpell",
+        "phase": 2,
+        "t": 110.2
+      },
+      {
+        "release": "echoSpell",
+        "phase": 2,
+        "t": 113.1
+      },
+      {
+        "release": "echoSpell",
+        "phase": 2,
+        "t": 116
+      },
+      {
+        "release": "echoSpell",
+        "phase": 2,
+        "t": 118.9
+      },
+      {
+        "release": "echoSpell",
+        "phase": 2,
+        "t": 121.8
+      },
+      {
+        "release": "echoSpell",
+        "phase": 2,
+        "t": 124.7
+      },
+      {
+        "release": "echoSpell",
+        "phase": 2,
+        "t": 127.6
+      },
+      {
+        "release": "echoSpell",
+        "phase": 2,
+        "t": 130.5
+      },
+      {
+        "release": "echoSpell",
+        "phase": 2,
+        "t": 133.4
+      },
+      {
+        "release": "echoSpell",
+        "phase": 2,
+        "t": 136.3
+      },
+      {
+        "release": "echoSpell",
+        "phase": 2,
+        "t": 139.2
+      },
+      {
+        "release": "echoSpell",
+        "phase": 2,
+        "t": 142.1
+      },
+      {
+        "release": "echoSpell",
+        "phase": 2,
+        "t": 145
+      },
+      {
+        "release": "echoSpell",
+        "phase": 2,
+        "t": 147.9
+      },
+      {
+        "release": "echoSpell",
+        "phase": 2,
+        "t": 150.8
+      },
+      {
+        "release": "echoSpell",
+        "phase": 2,
+        "t": 153.7
+      },
+      {
+        "release": "echoSpell",
+        "phase": 2,
+        "t": 156.6
+      },
+      {
+        "release": "echoSpell",
+        "phase": 2,
+        "t": 159.5
+      },
+      {
+        "release": "echoSpell",
+        "phase": 2,
+        "t": 162.4
+      },
+      {
+        "release": "echoSpell",
+        "phase": 2,
+        "t": 165.3
+      },
+      {
+        "release": "echoSpell",
+        "phase": 2,
+        "t": 168.2
+      },
+      {
+        "release": "echoSpell",
+        "phase": 2,
+        "t": 171.1
+      },
+      {
+        "release": "echoSpell",
+        "phase": 2,
+        "t": 174
+      }
+    ],
+    "interrupted": 0,
+    "initialIntegrity": 100,
+    "finalIntegrity": 100,
+    "samples": [
+      {
+        "t": 30,
+        "boss": 812,
+        "phase": 1,
+        "uses": 10,
+        "player": 94,
+        "mana": 7,
+        "distance": 145,
+        "visible": true,
+        "otherLiving": 0
+      },
+      {
+        "t": 60,
+        "boss": 647,
+        "phase": 1,
+        "uses": 20,
+        "player": 94,
+        "mana": 7,
+        "distance": 145,
+        "visible": true,
+        "otherLiving": 0
+      },
+      {
+        "t": 90,
+        "boss": 475,
+        "phase": 2,
+        "uses": 31,
+        "player": 94,
+        "mana": 8,
+        "distance": 165,
+        "visible": true,
+        "otherLiving": 0
+      },
+      {
+        "t": 120,
+        "boss": 307,
+        "phase": 2,
+        "uses": 41,
+        "player": 94,
+        "mana": 8,
+        "distance": 145,
+        "visible": true,
+        "otherLiving": 0
+      },
+      {
+        "t": 150,
+        "boss": 152,
+        "phase": 2,
+        "uses": 51,
+        "player": 94,
+        "mana": 9,
+        "distance": 145,
+        "visible": true,
+        "otherLiving": 0
+      }
+    ]
+  },
+  {
+    "boss": "boss_cindrathel",
+    "family": "staff",
+    "seed": 1377371928,
+    "defend": "conjurador-abastecido",
+    "guards": 52,
+    "dodges": 52,
+    "potions": 2,
+    "level": 63,
+    "initialLevel": 63,
+    "maxHp": 1150,
+    "limits": {
+      "hp": 100,
+      "energy": 100,
+      "mana": 110
+    },
+    "firstDamage": 0.05,
+    "elapsed": 151.2,
+    "ttk": 151.15,
+    "remainingHp": 0,
+    "dead": false,
+    "damageTaken": 6,
+    "casts": 86,
+    "blows": 0,
+    "charged": 0,
+    "breaths": 27,
+    "phases": [
+      1,
+      2
+    ],
+    "actions": [
+      {
+        "release": "echoSpell",
+        "phase": 1,
+        "t": 2.9
+      },
+      {
+        "release": "echoSpell",
+        "phase": 1,
+        "t": 5.8
+      },
+      {
+        "release": "echoSpell",
+        "phase": 1,
+        "t": 8.7
+      },
+      {
+        "release": "echoSpell",
+        "phase": 1,
+        "t": 11.6
+      },
+      {
+        "release": "echoSpell",
+        "phase": 1,
+        "t": 14.5
+      },
+      {
+        "release": "echoSpell",
+        "phase": 1,
+        "t": 17.4
+      },
+      {
+        "release": "echoSpell",
+        "phase": 1,
+        "t": 20.3
+      },
+      {
+        "release": "echoSpell",
+        "phase": 1,
+        "t": 23.2
+      },
+      {
+        "release": "echoSpell",
+        "phase": 1,
+        "t": 26.1
+      },
+      {
+        "release": "echoSpell",
+        "phase": 1,
+        "t": 29
+      },
+      {
+        "release": "echoSpell",
+        "phase": 1,
+        "t": 31.9
+      },
+      {
+        "release": "echoSpell",
+        "phase": 1,
+        "t": 34.8
+      },
+      {
+        "release": "echoSpell",
+        "phase": 1,
+        "t": 37.7
+      },
+      {
+        "release": "echoSpell",
+        "phase": 1,
+        "t": 40.6
+      },
+      {
+        "release": "echoSpell",
+        "phase": 1,
+        "t": 43.5
+      },
+      {
+        "release": "echoSpell",
+        "phase": 1,
+        "t": 46.4
+      },
+      {
+        "release": "echoSpell",
+        "phase": 2,
+        "t": 49.3
+      },
+      {
+        "release": "echoSpell",
+        "phase": 2,
+        "t": 52.2
+      },
+      {
+        "release": "echoSpell",
+        "phase": 2,
+        "t": 55.1
+      },
+      {
+        "release": "echoSpell",
+        "phase": 2,
+        "t": 58
+      },
+      {
+        "release": "echoSpell",
+        "phase": 2,
+        "t": 60.9
+      },
+      {
+        "release": "echoSpell",
+        "phase": 2,
+        "t": 63.8
+      },
+      {
+        "release": "echoSpell",
+        "phase": 2,
+        "t": 66.7
+      },
+      {
+        "release": "echoSpell",
+        "phase": 2,
+        "t": 69.6
+      },
+      {
+        "release": "echoSpell",
+        "phase": 2,
+        "t": 72.5
+      },
+      {
+        "release": "echoSpell",
+        "phase": 2,
+        "t": 75.4
+      },
+      {
+        "release": "echoSpell",
+        "phase": 2,
+        "t": 78.3
+      },
+      {
+        "release": "echoSpell",
+        "phase": 2,
+        "t": 81.2
+      },
+      {
+        "release": "echoSpell",
+        "phase": 2,
+        "t": 84.1
+      },
+      {
+        "release": "echoSpell",
+        "phase": 2,
+        "t": 87
+      },
+      {
+        "release": "echoSpell",
+        "phase": 2,
+        "t": 89.9
+      },
+      {
+        "release": "echoSpell",
+        "phase": 2,
+        "t": 92.8
+      },
+      {
+        "release": "echoSpell",
+        "phase": 2,
+        "t": 95.7
+      },
+      {
+        "release": "echoSpell",
+        "phase": 2,
+        "t": 98.6
+      },
+      {
+        "release": "echoSpell",
+        "phase": 2,
+        "t": 101.5
+      },
+      {
+        "release": "echoSpell",
+        "phase": 2,
+        "t": 104.4
+      },
+      {
+        "release": "echoSpell",
+        "phase": 2,
+        "t": 107.3
+      },
+      {
+        "release": "echoSpell",
+        "phase": 2,
+        "t": 110.2
+      },
+      {
+        "release": "echoSpell",
+        "phase": 2,
+        "t": 113.1
+      },
+      {
+        "release": "echoSpell",
+        "phase": 2,
+        "t": 116
+      },
+      {
+        "release": "echoSpell",
+        "phase": 2,
+        "t": 118.9
+      },
+      {
+        "release": "echoSpell",
+        "phase": 2,
+        "t": 121.8
+      },
+      {
+        "release": "echoSpell",
+        "phase": 2,
+        "t": 124.7
+      },
+      {
+        "release": "echoSpell",
+        "phase": 2,
+        "t": 127.6
+      },
+      {
+        "release": "echoSpell",
+        "phase": 2,
+        "t": 130.5
+      },
+      {
+        "release": "echoSpell",
+        "phase": 2,
+        "t": 133.4
+      },
+      {
+        "release": "echoSpell",
+        "phase": 2,
+        "t": 136.3
+      },
+      {
+        "release": "echoSpell",
+        "phase": 2,
+        "t": 139.2
+      },
+      {
+        "release": "echoSpell",
+        "phase": 2,
+        "t": 142.1
+      },
+      {
+        "release": "echoSpell",
+        "phase": 2,
+        "t": 145
+      },
+      {
+        "release": "echoSpell",
+        "phase": 2,
+        "t": 147.9
+      },
+      {
+        "release": "echoSpell",
+        "phase": 2,
+        "t": 150.8
+      }
+    ],
+    "interrupted": 0,
+    "initialIntegrity": 100,
+    "finalIntegrity": 100,
+    "samples": [
+      {
+        "t": 30,
+        "boss": 670,
+        "phase": 1,
+        "uses": 10,
+        "player": 94,
+        "mana": 3,
+        "distance": 145,
+        "visible": true,
+        "otherLiving": 0
+      },
+      {
+        "t": 60,
+        "boss": 509,
+        "phase": 2,
+        "uses": 20,
+        "player": 94,
+        "mana": 3,
+        "distance": 145,
+        "visible": true,
+        "otherLiving": 0
+      },
+      {
+        "t": 90,
+        "boss": 336,
+        "phase": 2,
+        "uses": 31,
+        "player": 94,
+        "mana": 4,
+        "distance": 165,
+        "visible": true,
+        "otherLiving": 0
+      },
+      {
+        "t": 120,
+        "boss": 175,
+        "phase": 2,
+        "uses": 41,
+        "player": 94,
+        "mana": 4,
+        "distance": 145,
+        "visible": true,
+        "otherLiving": 0
+      },
+      {
+        "t": 150,
+        "boss": 10,
+        "phase": 2,
+        "uses": 51,
+        "player": 94,
+        "mana": 5,
+        "distance": 145,
+        "visible": true,
+        "otherLiving": 0
+      }
+    ]
+  },
+  {
+    "boss": "boss_archivist_of_silence",
+    "family": "staff",
+    "seed": 1377371928,
+    "defend": "conjurador",
+    "guards": 41,
+    "dodges": 41,
+    "potions": 0,
+    "level": 63,
+    "initialLevel": 63,
+    "maxHp": 1040,
+    "limits": {
+      "hp": 100,
+      "energy": 100,
+      "mana": 110
+    },
+    "firstDamage": 0.05,
+    "elapsed": 215.2,
+    "ttk": 215.15,
+    "remainingHp": 0,
+    "dead": false,
+    "damageTaken": 8,
+    "casts": 109,
+    "blows": 0,
+    "charged": 0,
+    "breaths": 42,
+    "phases": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "actions": [
+      {
+        "release": "litany",
+        "phase": 1,
+        "t": 3.45
+      },
+      {
+        "release": "litany",
+        "phase": 1,
+        "t": 8.7
+      },
+      {
+        "release": "litany",
+        "phase": 1,
+        "t": 13.95
+      },
+      {
+        "release": "litany",
+        "phase": 1,
+        "t": 19.2
+      },
+      {
+        "release": "litany",
+        "phase": 1,
+        "t": 24.45
+      },
+      {
+        "release": "litany",
+        "phase": 1,
+        "t": 29.7
+      },
+      {
+        "release": "litany",
+        "phase": 2,
+        "t": 34.95
+      },
+      {
+        "release": "litany",
+        "phase": 2,
+        "t": 40.2
+      },
+      {
+        "release": "litany",
+        "phase": 2,
+        "t": 45.45
+      },
+      {
+        "release": "litany",
+        "phase": 2,
+        "t": 50.7
+      },
+      {
+        "release": "litany",
+        "phase": 2,
+        "t": 55.95
+      },
+      {
+        "release": "litany",
+        "phase": 2,
+        "t": 61.2
+      },
+      {
+        "release": "litany",
+        "phase": 2,
+        "t": 66.45
+      },
+      {
+        "release": "litany",
+        "phase": 2,
+        "t": 71.7
+      },
+      {
+        "release": "litany",
+        "phase": 2,
+        "t": 76.95
+      },
+      {
+        "release": "litany",
+        "phase": 2,
+        "t": 82.2
+      },
+      {
+        "release": "litany",
+        "phase": 2,
+        "t": 87.45
+      },
+      {
+        "release": "litany",
+        "phase": 3,
+        "t": 92.7
+      },
+      {
+        "release": "litany",
+        "phase": 3,
+        "t": 97.95
+      },
+      {
+        "release": "litany",
+        "phase": 3,
+        "t": 103.2
+      },
+      {
+        "release": "litany",
+        "phase": 3,
+        "t": 108.45
+      },
+      {
+        "release": "litany",
+        "phase": 3,
+        "t": 113.7
+      },
+      {
+        "release": "litany",
+        "phase": 3,
+        "t": 118.95
+      },
+      {
+        "release": "litany",
+        "phase": 3,
+        "t": 124.2
+      },
+      {
+        "release": "litany",
+        "phase": 3,
+        "t": 129.45
+      },
+      {
+        "release": "litany",
+        "phase": 3,
+        "t": 134.7
+      },
+      {
+        "release": "litany",
+        "phase": 3,
+        "t": 139.95
+      },
+      {
+        "release": "litany",
+        "phase": 3,
+        "t": 145.2
+      },
+      {
+        "release": "litany",
+        "phase": 3,
+        "t": 150.45
+      },
+      {
+        "release": "litany",
+        "phase": 4,
+        "t": 155.7
+      },
+      {
+        "release": "litany",
+        "phase": 4,
+        "t": 160.95
+      },
+      {
+        "release": "litany",
+        "phase": 4,
+        "t": 166.2
+      },
+      {
+        "release": "litany",
+        "phase": 4,
+        "t": 171.45
+      },
+      {
+        "release": "litany",
+        "phase": 4,
+        "t": 176.7
+      },
+      {
+        "release": "litany",
+        "phase": 4,
+        "t": 181.95
+      },
+      {
+        "release": "litany",
+        "phase": 4,
+        "t": 187.2
+      },
+      {
+        "release": "litany",
+        "phase": 4,
+        "t": 192.45
+      },
+      {
+        "release": "litany",
+        "phase": 4,
+        "t": 197.7
+      },
+      {
+        "release": "litany",
+        "phase": 4,
+        "t": 202.95
+      },
+      {
+        "release": "litany",
+        "phase": 4,
+        "t": 208.2
+      },
+      {
+        "release": "litany",
+        "phase": 4,
+        "t": 213.45
+      }
+    ],
+    "interrupted": 0,
+    "initialIntegrity": 100,
+    "finalIntegrity": 100,
+    "samples": [
+      {
+        "t": 30,
+        "boss": 788,
+        "phase": 1,
+        "uses": 6,
+        "player": 92,
+        "mana": 7,
+        "distance": 145,
+        "visible": true,
+        "otherLiving": 0
+      },
+      {
+        "t": 60,
+        "boss": 653,
+        "phase": 2,
+        "uses": 11,
+        "player": 92,
+        "mana": 5,
+        "distance": 145,
+        "visible": true,
+        "otherLiving": 0
+      },
+      {
+        "t": 90,
+        "boss": 502,
+        "phase": 3,
+        "uses": 17,
+        "player": 92,
+        "mana": 4,
+        "distance": 145,
+        "visible": true,
+        "otherLiving": 0
+      },
+      {
+        "t": 120,
+        "boss": 388,
+        "phase": 3,
+        "uses": 23,
+        "player": 92,
+        "mana": 10,
+        "distance": 145,
+        "visible": true,
+        "otherLiving": 0
+      },
+      {
+        "t": 150,
+        "boss": 270,
+        "phase": 3,
+        "uses": 28,
+        "player": 92,
+        "mana": 3,
+        "distance": 145,
+        "visible": true,
+        "otherLiving": 0
+      },
+      {
+        "t": 180,
+        "boss": 145,
+        "phase": 4,
+        "uses": 34,
+        "player": 92,
+        "mana": 9,
+        "distance": 145,
+        "visible": true,
+        "otherLiving": 0
+      },
+      {
+        "t": 210,
+        "boss": 16,
+        "phase": 4,
+        "uses": 40,
+        "player": 92,
+        "mana": 7,
+        "distance": 145,
+        "visible": true,
+        "otherLiving": 0
+      }
+    ]
+  },
+  {
+    "boss": "boss_archivist_of_silence",
+    "family": "staff",
+    "seed": 1377371928,
+    "defend": "conjurador-abastecido",
+    "guards": 39,
+    "dodges": 39,
+    "potions": 2,
+    "level": 63,
+    "initialLevel": 63,
+    "maxHp": 1040,
+    "limits": {
+      "hp": 100,
+      "energy": 100,
+      "mana": 110
+    },
+    "firstDamage": 0.05,
+    "elapsed": 203.2,
+    "ttk": 203.15,
+    "remainingHp": 0,
+    "dead": false,
+    "damageTaken": 8,
+    "casts": 112,
+    "blows": 0,
+    "charged": 0,
+    "breaths": 40,
+    "phases": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "actions": [
+      {
+        "release": "litany",
+        "phase": 1,
+        "t": 3.45
+      },
+      {
+        "release": "litany",
+        "phase": 1,
+        "t": 8.7
+      },
+      {
+        "release": "litany",
+        "phase": 1,
+        "t": 13.95
+      },
+      {
+        "release": "litany",
+        "phase": 1,
+        "t": 19.2
+      },
+      {
+        "release": "litany",
+        "phase": 2,
+        "t": 24.45
+      },
+      {
+        "release": "litany",
+        "phase": 2,
+        "t": 29.7
+      },
+      {
+        "release": "litany",
+        "phase": 2,
+        "t": 34.95
+      },
+      {
+        "release": "litany",
+        "phase": 2,
+        "t": 40.2
+      },
+      {
+        "release": "litany",
+        "phase": 2,
+        "t": 45.45
+      },
+      {
+        "release": "litany",
+        "phase": 2,
+        "t": 50.7
+      },
+      {
+        "release": "litany",
+        "phase": 2,
+        "t": 55.95
+      },
+      {
+        "release": "litany",
+        "phase": 2,
+        "t": 61.2
+      },
+      {
+        "release": "litany",
+        "phase": 2,
+        "t": 66.45
+      },
+      {
+        "release": "litany",
+        "phase": 2,
+        "t": 71.7
+      },
+      {
+        "release": "litany",
+        "phase": 2,
+        "t": 76.95
+      },
+      {
+        "release": "litany",
+        "phase": 3,
+        "t": 82.2
+      },
+      {
+        "release": "litany",
+        "phase": 3,
+        "t": 87.45
+      },
+      {
+        "release": "litany",
+        "phase": 3,
+        "t": 92.7
+      },
+      {
+        "release": "litany",
+        "phase": 3,
+        "t": 97.95
+      },
+      {
+        "release": "litany",
+        "phase": 3,
+        "t": 103.2
+      },
+      {
+        "release": "litany",
+        "phase": 3,
+        "t": 108.45
+      },
+      {
+        "release": "litany",
+        "phase": 3,
+        "t": 113.7
+      },
+      {
+        "release": "litany",
+        "phase": 3,
+        "t": 118.95
+      },
+      {
+        "release": "litany",
+        "phase": 3,
+        "t": 124.2
+      },
+      {
+        "release": "litany",
+        "phase": 3,
+        "t": 129.45
+      },
+      {
+        "release": "litany",
+        "phase": 3,
+        "t": 134.7
+      },
+      {
+        "release": "litany",
+        "phase": 3,
+        "t": 139.95
+      },
+      {
+        "release": "litany",
+        "phase": 4,
+        "t": 145.2
+      },
+      {
+        "release": "litany",
+        "phase": 4,
+        "t": 150.45
+      },
+      {
+        "release": "litany",
+        "phase": 4,
+        "t": 155.7
+      },
+      {
+        "release": "litany",
+        "phase": 4,
+        "t": 160.95
+      },
+      {
+        "release": "litany",
+        "phase": 4,
+        "t": 166.2
+      },
+      {
+        "release": "litany",
+        "phase": 4,
+        "t": 171.45
+      },
+      {
+        "release": "litany",
+        "phase": 4,
+        "t": 176.7
+      },
+      {
+        "release": "litany",
+        "phase": 4,
+        "t": 181.95
+      },
+      {
+        "release": "litany",
+        "phase": 4,
+        "t": 187.2
+      },
+      {
+        "release": "litany",
+        "phase": 4,
+        "t": 192.45
+      },
+      {
+        "release": "litany",
+        "phase": 4,
+        "t": 197.7
+      },
+      {
+        "release": "litany",
+        "phase": 4,
+        "t": 202.95
+      }
+    ],
+    "interrupted": 0,
+    "initialIntegrity": 100,
+    "finalIntegrity": 100,
+    "samples": [
+      {
+        "t": 30,
+        "boss": 710,
+        "phase": 2,
+        "uses": 6,
+        "player": 92,
+        "mana": 3,
+        "distance": 145,
+        "visible": true,
+        "otherLiving": 0
+      },
+      {
+        "t": 60,
+        "boss": 596,
+        "phase": 2,
+        "uses": 11,
+        "player": 92,
+        "mana": 9,
+        "distance": 145,
+        "visible": true,
+        "otherLiving": 0
+      },
+      {
+        "t": 90,
+        "boss": 468,
+        "phase": 3,
+        "uses": 17,
+        "player": 92,
+        "mana": 8,
+        "distance": 145,
+        "visible": true,
+        "otherLiving": 0
+      },
+      {
+        "t": 120,
+        "boss": 341,
+        "phase": 3,
+        "uses": 23,
+        "player": 92,
+        "mana": 6,
+        "distance": 145,
+        "visible": true,
+        "otherLiving": 0
+      },
+      {
+        "t": 150,
+        "boss": 219,
+        "phase": 4,
+        "uses": 28,
+        "player": 92,
+        "mana": 7,
+        "distance": 145,
+        "visible": true,
+        "otherLiving": 0
+      },
+      {
+        "t": 180,
+        "boss": 90,
+        "phase": 4,
+        "uses": 34,
+        "player": 92,
+        "mana": 5,
+        "distance": 145,
+        "visible": true,
+        "otherLiving": 0
+      }
+    ]
+  },
+  {
+    "boss": "enemy_draconic_elder",
+    "family": "staff",
+    "seed": 1933287346,
+    "defend": "conjurador",
+    "guards": 25,
+    "dodges": 25,
+    "potions": 0,
+    "level": 63,
+    "initialLevel": 63,
+    "maxHp": 830,
+    "limits": {
+      "hp": 100,
+      "energy": 100,
+      "mana": 110
+    },
+    "firstDamage": 0.05,
+    "elapsed": 102.05,
+    "ttk": null,
+    "remainingHp": 124,
+    "dead": true,
+    "damageTaken": 100,
+    "casts": 59,
+    "blows": 0,
+    "charged": 0,
+    "breaths": 21,
+    "phases": [
+      1,
+      2,
+      3
+    ],
+    "actions": [
+      {
+        "release": "action_draconic_elder_melee",
+        "phase": 1,
+        "t": 0.55
+      },
+      {
+        "release": "action_draconic_elder_kin_elder_breath",
+        "phase": 1,
+        "t": 3.15
+      },
+      {
+        "release": "action_draconic_elder_kin_elder_breath",
+        "phase": 1,
+        "t": 8.95
+      },
+      {
+        "release": "action_draconic_elder_kin_elder_breath",
+        "phase": 1,
+        "t": 14.75
+      },
+      {
+        "release": "action_draconic_elder_kin_elder_breath",
+        "phase": 1,
+        "t": 20.55
+      },
+      {
+        "release": "pounce",
+        "phase": 2,
+        "t": 25.05
+      },
+      {
+        "release": "pounce",
+        "phase": 2,
+        "t": 28.5
+      },
+      {
+        "release": "pounce",
+        "phase": 2,
+        "t": 31.95
+      },
+      {
+        "release": "pounce",
+        "phase": 2,
+        "t": 35.4
+      },
+      {
+        "release": "pounce",
+        "phase": 2,
+        "t": 38.85
+      },
+      {
+        "release": "pounce",
+        "phase": 2,
+        "t": 42.3
+      },
+      {
+        "release": "pounce",
+        "phase": 2,
+        "t": 45.75
+      },
+      {
+        "release": "pounce",
+        "phase": 2,
+        "t": 49.2
+      },
+      {
+        "release": "pounce",
+        "phase": 2,
+        "t": 52.65
+      },
+      {
+        "release": "pounce",
+        "phase": 2,
+        "t": 56.1
+      },
+      {
+        "release": "pounce",
+        "phase": 2,
+        "t": 59.55
+      },
+      {
+        "release": "pounce",
+        "phase": 2,
+        "t": 63
+      },
+      {
+        "release": "pounce",
+        "phase": 2,
+        "t": 66.45
+      },
+      {
+        "release": "pounce",
+        "phase": 2,
+        "t": 69.9
+      },
+      {
+        "release": "pounce",
+        "phase": 2,
+        "t": 73.35
+      },
+      {
+        "release": "pounce",
+        "phase": 2,
+        "t": 76.8
+      },
+      {
+        "release": "action_draconic_elder_special",
+        "phase": 3,
+        "t": 80
+      },
+      {
+        "release": "action_draconic_elder_special",
+        "phase": 3,
+        "t": 86.8
+      },
+      {
+        "release": "action_draconic_elder_special",
+        "phase": 3,
+        "t": 93.6
+      },
+      {
+        "release": "action_draconic_elder_special",
+        "phase": 3,
+        "t": 100.4
+      }
+    ],
+    "interrupted": 0,
+    "initialIntegrity": 100,
+    "samples": [
+      {
+        "t": 30,
+        "boss": 527,
+        "phase": 2,
+        "uses": 7,
+        "player": 100,
+        "mana": 7,
+        "distance": 136,
+        "visible": true,
+        "otherLiving": 0
+      },
+      {
+        "t": 60,
+        "boss": 368,
+        "phase": 2,
+        "uses": 16,
+        "player": 92,
+        "mana": 5,
+        "distance": 62,
+        "visible": true,
+        "otherLiving": 0
+      },
+      {
+        "t": 90,
+        "boss": 189,
+        "phase": 3,
+        "uses": 23,
+        "player": 36,
+        "mana": 4,
+        "distance": 43,
+        "visible": true,
+        "otherLiving": 4
+      }
+    ]
+  },
+  {
+    "boss": "enemy_draconic_elder",
+    "family": "staff",
+    "seed": 1933287346,
+    "defend": "conjurador-abastecido",
+    "guards": 8,
+    "dodges": 8,
+    "potions": 2,
+    "level": 63,
+    "initialLevel": 63,
+    "maxHp": 830,
+    "limits": {
+      "hp": 100,
+      "energy": 100,
+      "mana": 110
+    },
+    "firstDamage": 0.05,
+    "elapsed": 600,
+    "ttk": null,
+    "remainingHp": 392,
+    "dead": false,
+    "damageTaken": 0,
+    "casts": 295,
+    "blows": 0,
+    "charged": 0,
+    "breaths": 120,
+    "phases": [
+      1,
+      2
+    ],
+    "actions": [
+      {
+        "release": "action_draconic_elder_melee",
+        "phase": 1,
+        "t": 0.55
+      },
+      {
+        "release": "action_draconic_elder_kin_elder_breath",
+        "phase": 1,
+        "t": 3.15
+      },
+      {
+        "release": "action_draconic_elder_kin_elder_breath",
+        "phase": 1,
+        "t": 8.95
+      },
+      {
+        "release": "action_draconic_elder_kin_elder_breath",
+        "phase": 1,
+        "t": 14.75
+      },
+      {
+        "release": "pounce",
+        "phase": 2,
+        "t": 20.85
+      },
+      {
+        "release": "pounce",
+        "phase": 2,
+        "t": 24.3
+      },
+      {
+        "release": "pounce",
+        "phase": 2,
+        "t": 27.75
+      },
+      {
+        "release": "pounce",
+        "phase": 2,
+        "t": 31.2
+      }
+    ],
+    "interrupted": 0,
+    "initialIntegrity": 100,
+    "finalIntegrity": 100,
+    "samples": [
+      {
+        "t": 30,
+        "boss": 415,
+        "phase": 2,
+        "uses": 7,
+        "player": 100,
+        "mana": 3,
+        "distance": 33,
+        "visible": true,
+        "otherLiving": 0
+      },
+      {
+        "t": 60,
+        "boss": 392,
+        "phase": 2,
+        "uses": 8,
+        "player": 100,
+        "mana": 9,
+        "distance": 136,
+        "visible": false,
+        "otherLiving": 0
+      },
+      {
+        "t": 90,
+        "boss": 392,
+        "phase": 2,
+        "uses": 8,
+        "player": 100,
+        "mana": 8,
+        "distance": 136,
+        "visible": false,
+        "otherLiving": 0
+      },
+      {
+        "t": 120,
+        "boss": 392,
+        "phase": 2,
+        "uses": 8,
+        "player": 100,
+        "mana": 6,
+        "distance": 136,
+        "visible": false,
+        "otherLiving": 0
+      },
+      {
+        "t": 150,
+        "boss": 392,
+        "phase": 2,
+        "uses": 8,
+        "player": 100,
+        "mana": 5,
+        "distance": 136,
+        "visible": false,
+        "otherLiving": 0
+      },
+      {
+        "t": 180,
+        "boss": 392,
+        "phase": 2,
+        "uses": 8,
+        "player": 100,
+        "mana": 3,
+        "distance": 136,
+        "visible": false,
+        "otherLiving": 0
+      },
+      {
+        "t": 210,
+        "boss": 392,
+        "phase": 2,
+        "uses": 8,
+        "player": 100,
+        "mana": 9,
+        "distance": 136,
+        "visible": false,
+        "otherLiving": 0
+      },
+      {
+        "t": 240,
+        "boss": 392,
+        "phase": 2,
+        "uses": 8,
+        "player": 100,
+        "mana": 8,
+        "distance": 136,
+        "visible": false,
+        "otherLiving": 0
+      },
+      {
+        "t": 270,
+        "boss": 392,
+        "phase": 2,
+        "uses": 8,
+        "player": 100,
+        "mana": 6,
+        "distance": 136,
+        "visible": false,
+        "otherLiving": 0
+      },
+      {
+        "t": 300,
+        "boss": 392,
+        "phase": 2,
+        "uses": 8,
+        "player": 100,
+        "mana": 5,
+        "distance": 136,
+        "visible": false,
+        "otherLiving": 0
+      },
+      {
+        "t": 330,
+        "boss": 392,
+        "phase": 2,
+        "uses": 8,
+        "player": 100,
+        "mana": 3,
+        "distance": 136,
+        "visible": false,
+        "otherLiving": 0
+      },
+      {
+        "t": 360,
+        "boss": 392,
+        "phase": 2,
+        "uses": 8,
+        "player": 100,
+        "mana": 9,
+        "distance": 136,
+        "visible": false,
+        "otherLiving": 0
+      },
+      {
+        "t": 390,
+        "boss": 392,
+        "phase": 2,
+        "uses": 8,
+        "player": 100,
+        "mana": 8,
+        "distance": 136,
+        "visible": false,
+        "otherLiving": 0
+      },
+      {
+        "t": 420,
+        "boss": 392,
+        "phase": 2,
+        "uses": 8,
+        "player": 100,
+        "mana": 6,
+        "distance": 136,
+        "visible": false,
+        "otherLiving": 0
+      },
+      {
+        "t": 450,
+        "boss": 392,
+        "phase": 2,
+        "uses": 8,
+        "player": 100,
+        "mana": 5,
+        "distance": 136,
+        "visible": false,
+        "otherLiving": 0
+      },
+      {
+        "t": 480,
+        "boss": 392,
+        "phase": 2,
+        "uses": 8,
+        "player": 100,
+        "mana": 3,
+        "distance": 136,
+        "visible": false,
+        "otherLiving": 0
+      },
+      {
+        "t": 510,
+        "boss": 392,
+        "phase": 2,
+        "uses": 8,
+        "player": 100,
+        "mana": 9,
+        "distance": 136,
+        "visible": false,
+        "otherLiving": 0
+      },
+      {
+        "t": 540,
+        "boss": 392,
+        "phase": 2,
+        "uses": 8,
+        "player": 100,
+        "mana": 8,
+        "distance": 136,
+        "visible": false,
+        "otherLiving": 0
+      },
+      {
+        "t": 570,
+        "boss": 392,
+        "phase": 2,
+        "uses": 8,
+        "player": 100,
+        "mana": 6,
+        "distance": 136,
+        "visible": false,
+        "otherLiving": 0
+      },
+      {
+        "t": 600,
+        "boss": 392,
+        "phase": 2,
+        "uses": 8,
+        "player": 100,
+        "mana": 5,
+        "distance": 136,
+        "visible": false,
+        "otherLiving": 0
+      }
+    ]
+  },
+  {
+    "boss": "boss_vel_karaum",
+    "family": "staff",
+    "seed": 1933287346,
+    "defend": "conjurador",
+    "guards": 55,
+    "dodges": 55,
+    "potions": 0,
+    "level": 63,
+    "initialLevel": 63,
+    "maxHp": 1100,
+    "limits": {
+      "hp": 100,
+      "energy": 100,
+      "mana": 110
+    },
+    "firstDamage": 0.05,
+    "elapsed": 195.95,
+    "ttk": 195.9,
+    "remainingHp": 0,
+    "dead": false,
+    "damageTaken": 0,
+    "casts": 99,
+    "blows": 0,
+    "charged": 0,
+    "breaths": 37,
+    "phases": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "actions": [
+      {
+        "release": "beam",
+        "phase": 1,
+        "t": 1.15
+      },
+      {
+        "release": "beam",
+        "phase": 1,
+        "t": 4.75
+      },
+      {
+        "release": "beam",
+        "phase": 1,
+        "t": 8.35
+      },
+      {
+        "release": "beam",
+        "phase": 1,
+        "t": 11.95
+      },
+      {
+        "release": "beam",
+        "phase": 1,
+        "t": 15.55
+      },
+      {
+        "release": "beam",
+        "phase": 1,
+        "t": 19.15
+      },
+      {
+        "release": "beam",
+        "phase": 1,
+        "t": 22.75
+      },
+      {
+        "release": "beam",
+        "phase": 1,
+        "t": 26.35
+      },
+      {
+        "release": "beam",
+        "phase": 2,
+        "t": 29.95
+      },
+      {
+        "release": "beam",
+        "phase": 2,
+        "t": 33.55
+      },
+      {
+        "release": "beam",
+        "phase": 2,
+        "t": 37.15
+      },
+      {
+        "release": "beam",
+        "phase": 2,
+        "t": 40.75
+      },
+      {
+        "release": "beam",
+        "phase": 2,
+        "t": 44.35
+      },
+      {
+        "release": "beam",
+        "phase": 2,
+        "t": 47.95
+      },
+      {
+        "release": "beam",
+        "phase": 2,
+        "t": 51.55
+      },
+      {
+        "release": "beam",
+        "phase": 2,
+        "t": 55.15
+      },
+      {
+        "release": "beam",
+        "phase": 2,
+        "t": 58.75
+      },
+      {
+        "release": "beam",
+        "phase": 2,
+        "t": 62.35
+      },
+      {
+        "release": "beam",
+        "phase": 2,
+        "t": 65.95
+      },
+      {
+        "release": "beam",
+        "phase": 2,
+        "t": 69.55
+      },
+      {
+        "release": "beam",
+        "phase": 2,
+        "t": 73.15
+      },
+      {
+        "release": "beam",
+        "phase": 2,
+        "t": 76.75
+      },
+      {
+        "release": "beam",
+        "phase": 2,
+        "t": 80.35
+      },
+      {
+        "release": "beam",
+        "phase": 3,
+        "t": 83.95
+      },
+      {
+        "release": "beam",
+        "phase": 3,
+        "t": 87.55
+      },
+      {
+        "release": "beam",
+        "phase": 3,
+        "t": 91.15
+      },
+      {
+        "release": "beam",
+        "phase": 3,
+        "t": 94.75
+      },
+      {
+        "release": "beam",
+        "phase": 3,
+        "t": 98.35
+      },
+      {
+        "release": "beam",
+        "phase": 3,
+        "t": 101.95
+      },
+      {
+        "release": "beam",
+        "phase": 3,
+        "t": 105.55
+      },
+      {
+        "release": "beam",
+        "phase": 3,
+        "t": 109.15
+      },
+      {
+        "release": "beam",
+        "phase": 3,
+        "t": 112.75
+      },
+      {
+        "release": "beam",
+        "phase": 3,
+        "t": 116.35
+      },
+      {
+        "release": "beam",
+        "phase": 3,
+        "t": 119.95
+      },
+      {
+        "release": "beam",
+        "phase": 3,
+        "t": 123.55
+      },
+      {
+        "release": "beam",
+        "phase": 3,
+        "t": 127.15
+      },
+      {
+        "release": "beam",
+        "phase": 3,
+        "t": 130.75
+      },
+      {
+        "release": "beam",
+        "phase": 3,
+        "t": 134.35
+      },
+      {
+        "release": "beam",
+        "phase": 4,
+        "t": 137.95
+      },
+      {
+        "release": "beam",
+        "phase": 4,
+        "t": 141.55
+      },
+      {
+        "release": "beam",
+        "phase": 4,
+        "t": 145.15
+      },
+      {
+        "release": "beam",
+        "phase": 4,
+        "t": 148.75
+      },
+      {
+        "release": "beam",
+        "phase": 4,
+        "t": 152.35
+      },
+      {
+        "release": "beam",
+        "phase": 4,
+        "t": 155.95
+      },
+      {
+        "release": "beam",
+        "phase": 4,
+        "t": 159.55
+      },
+      {
+        "release": "beam",
+        "phase": 4,
+        "t": 163.15
+      },
+      {
+        "release": "beam",
+        "phase": 4,
+        "t": 166.75
+      },
+      {
+        "release": "beam",
+        "phase": 4,
+        "t": 170.35
+      },
+      {
+        "release": "beam",
+        "phase": 4,
+        "t": 173.95
+      },
+      {
+        "release": "beam",
+        "phase": 4,
+        "t": 177.55
+      },
+      {
+        "release": "beam",
+        "phase": 4,
+        "t": 181.15
+      },
+      {
+        "release": "beam",
+        "phase": 4,
+        "t": 184.75
+      },
+      {
+        "release": "beam",
+        "phase": 4,
+        "t": 188.35
+      },
+      {
+        "release": "beam",
+        "phase": 4,
+        "t": 191.95
+      },
+      {
+        "release": "beam",
+        "phase": 4,
+        "t": 195.55
+      }
+    ],
+    "interrupted": 0,
+    "initialIntegrity": 100,
+    "finalIntegrity": 100,
+    "samples": [
+      {
+        "t": 30,
+        "boss": 806,
+        "phase": 2,
+        "uses": 9,
+        "player": 100,
+        "mana": 7,
+        "distance": 170,
+        "visible": true,
+        "otherLiving": 0
+      },
+      {
+        "t": 60,
+        "boss": 664,
+        "phase": 2,
+        "uses": 17,
+        "player": 100,
+        "mana": 7,
+        "distance": 145,
+        "visible": true,
+        "otherLiving": 0
+      },
+      {
+        "t": 90,
+        "boss": 506,
+        "phase": 3,
+        "uses": 25,
+        "player": 100,
+        "mana": 6,
+        "distance": 145,
+        "visible": true,
+        "otherLiving": 0
+      },
+      {
+        "t": 120,
+        "boss": 360,
+        "phase": 3,
+        "uses": 34,
+        "player": 100,
+        "mana": 6,
+        "distance": 171,
+        "visible": true,
+        "otherLiving": 0
+      },
+      {
+        "t": 150,
+        "boss": 214,
+        "phase": 4,
+        "uses": 42,
+        "player": 100,
+        "mana": 5,
+        "distance": 145,
+        "visible": true,
+        "otherLiving": 0
+      },
+      {
+        "t": 180,
+        "boss": 68,
+        "phase": 4,
+        "uses": 50,
+        "player": 100,
+        "mana": 3,
+        "distance": 145,
+        "visible": true,
+        "otherLiving": 0
+      }
+    ]
+  },
+  {
+    "boss": "boss_vel_karaum",
+    "family": "staff",
+    "seed": 1933287346,
+    "defend": "conjurador-abastecido",
+    "guards": 47,
+    "dodges": 47,
+    "potions": 2,
+    "level": 63,
+    "initialLevel": 63,
+    "maxHp": 1100,
+    "limits": {
+      "hp": 100,
+      "energy": 100,
+      "mana": 110
+    },
+    "firstDamage": 0.05,
+    "elapsed": 169.45,
+    "ttk": 169.4,
+    "remainingHp": 0,
+    "dead": false,
+    "damageTaken": 0,
+    "casts": 96,
+    "blows": 0,
+    "charged": 0,
+    "breaths": 32,
+    "phases": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "actions": [
+      {
+        "release": "beam",
+        "phase": 1,
+        "t": 1.15
+      },
+      {
+        "release": "beam",
+        "phase": 1,
+        "t": 4.75
+      },
+      {
+        "release": "beam",
+        "phase": 1,
+        "t": 8.35
+      },
+      {
+        "release": "beam",
+        "phase": 1,
+        "t": 11.95
+      },
+      {
+        "release": "beam",
+        "phase": 1,
+        "t": 15.55
+      },
+      {
+        "release": "beam",
+        "phase": 2,
+        "t": 19.15
+      },
+      {
+        "release": "beam",
+        "phase": 2,
+        "t": 22.75
+      },
+      {
+        "release": "beam",
+        "phase": 2,
+        "t": 26.35
+      },
+      {
+        "release": "beam",
+        "phase": 2,
+        "t": 29.95
+      },
+      {
+        "release": "beam",
+        "phase": 2,
+        "t": 33.55
+      },
+      {
+        "release": "beam",
+        "phase": 2,
+        "t": 37.15
+      },
+      {
+        "release": "beam",
+        "phase": 2,
+        "t": 40.75
+      },
+      {
+        "release": "beam",
+        "phase": 2,
+        "t": 44.35
+      },
+      {
+        "release": "beam",
+        "phase": 2,
+        "t": 47.95
+      },
+      {
+        "release": "beam",
+        "phase": 2,
+        "t": 51.55
+      },
+      {
+        "release": "beam",
+        "phase": 2,
+        "t": 55.15
+      },
+      {
+        "release": "beam",
+        "phase": 2,
+        "t": 58.75
+      },
+      {
+        "release": "beam",
+        "phase": 3,
+        "t": 62.35
+      },
+      {
+        "release": "beam",
+        "phase": 3,
+        "t": 65.95
+      },
+      {
+        "release": "beam",
+        "phase": 3,
+        "t": 69.55
+      },
+      {
+        "release": "beam",
+        "phase": 3,
+        "t": 73.15
+      },
+      {
+        "release": "beam",
+        "phase": 3,
+        "t": 76.75
+      },
+      {
+        "release": "beam",
+        "phase": 3,
+        "t": 80.35
+      },
+      {
+        "release": "beam",
+        "phase": 3,
+        "t": 83.95
+      },
+      {
+        "release": "beam",
+        "phase": 3,
+        "t": 87.55
+      },
+      {
+        "release": "beam",
+        "phase": 3,
+        "t": 91.15
+      },
+      {
+        "release": "beam",
+        "phase": 3,
+        "t": 94.75
+      },
+      {
+        "release": "beam",
+        "phase": 3,
+        "t": 98.35
+      },
+      {
+        "release": "beam",
+        "phase": 3,
+        "t": 101.95
+      },
+      {
+        "release": "beam",
+        "phase": 3,
+        "t": 105.55
+      },
+      {
+        "release": "beam",
+        "phase": 3,
+        "t": 109.15
+      },
+      {
+        "release": "beam",
+        "phase": 4,
+        "t": 112.75
+      },
+      {
+        "release": "beam",
+        "phase": 4,
+        "t": 116.35
+      },
+      {
+        "release": "beam",
+        "phase": 4,
+        "t": 119.95
+      },
+      {
+        "release": "beam",
+        "phase": 4,
+        "t": 123.55
+      },
+      {
+        "release": "beam",
+        "phase": 4,
+        "t": 127.15
+      },
+      {
+        "release": "beam",
+        "phase": 4,
+        "t": 130.75
+      },
+      {
+        "release": "beam",
+        "phase": 4,
+        "t": 134.35
+      },
+      {
+        "release": "beam",
+        "phase": 4,
+        "t": 137.95
+      },
+      {
+        "release": "beam",
+        "phase": 4,
+        "t": 141.55
+      },
+      {
+        "release": "beam",
+        "phase": 4,
+        "t": 145.15
+      },
+      {
+        "release": "beam",
+        "phase": 4,
+        "t": 148.75
+      },
+      {
+        "release": "beam",
+        "phase": 4,
+        "t": 152.35
+      },
+      {
+        "release": "beam",
+        "phase": 4,
+        "t": 155.95
+      },
+      {
+        "release": "beam",
+        "phase": 4,
+        "t": 159.55
+      },
+      {
+        "release": "beam",
+        "phase": 4,
+        "t": 163.15
+      },
+      {
+        "release": "beam",
+        "phase": 4,
+        "t": 166.75
+      }
+    ],
+    "interrupted": 0,
+    "initialIntegrity": 100,
+    "finalIntegrity": 100,
+    "samples": [
+      {
+        "t": 30,
+        "boss": 680,
+        "phase": 2,
+        "uses": 9,
+        "player": 100,
+        "mana": 3,
+        "distance": 170,
+        "visible": true,
+        "otherLiving": 0
+      },
+      {
+        "t": 60,
+        "boss": 544,
+        "phase": 3,
+        "uses": 17,
+        "player": 100,
+        "mana": 3,
+        "distance": 145,
+        "visible": true,
+        "otherLiving": 0
+      },
+      {
+        "t": 90,
+        "boss": 390,
+        "phase": 3,
+        "uses": 25,
+        "player": 100,
+        "mana": 10,
+        "distance": 145,
+        "visible": true,
+        "otherLiving": 0
+      },
+      {
+        "t": 120,
+        "boss": 240,
+        "phase": 4,
+        "uses": 34,
+        "player": 100,
+        "mana": 2,
+        "distance": 171,
+        "visible": true,
+        "otherLiving": 0
+      },
+      {
+        "t": 150,
+        "boss": 104,
+        "phase": 4,
+        "uses": 42,
+        "player": 100,
+        "mana": 9,
+        "distance": 145,
+        "visible": true,
+        "otherLiving": 0
+      }
+    ]
+  },
+  {
+    "boss": "boss_cindrathel",
+    "family": "staff",
+    "seed": 1933287346,
+    "defend": "conjurador",
+    "guards": 61,
+    "dodges": 61,
+    "potions": 0,
+    "level": 63,
+    "initialLevel": 63,
+    "maxHp": 1150,
+    "limits": {
+      "hp": 100,
+      "energy": 100,
+      "mana": 110
+    },
+    "firstDamage": 0.05,
+    "elapsed": 177.2,
+    "ttk": 177.15,
+    "remainingHp": 0,
+    "dead": false,
+    "damageTaken": 6,
+    "casts": 89,
+    "blows": 0,
+    "charged": 0,
+    "breaths": 31,
+    "phases": [
+      1,
+      2
+    ],
+    "actions": [
+      {
+        "release": "echoSpell",
+        "phase": 1,
+        "t": 2.9
+      },
+      {
+        "release": "echoSpell",
+        "phase": 1,
+        "t": 5.8
+      },
+      {
+        "release": "echoSpell",
+        "phase": 1,
+        "t": 8.7
+      },
+      {
+        "release": "echoSpell",
+        "phase": 1,
+        "t": 11.6
+      },
+      {
+        "release": "echoSpell",
+        "phase": 1,
+        "t": 14.5
+      },
+      {
+        "release": "echoSpell",
+        "phase": 1,
+        "t": 17.4
+      },
+      {
+        "release": "echoSpell",
+        "phase": 1,
+        "t": 20.3
+      },
+      {
+        "release": "echoSpell",
+        "phase": 1,
+        "t": 23.2
+      },
+      {
+        "release": "echoSpell",
+        "phase": 1,
+        "t": 26.1
+      },
+      {
+        "release": "echoSpell",
+        "phase": 1,
+        "t": 29
+      },
+      {
+        "release": "echoSpell",
+        "phase": 1,
+        "t": 31.9
+      },
+      {
+        "release": "echoSpell",
+        "phase": 1,
+        "t": 34.8
+      },
+      {
+        "release": "echoSpell",
+        "phase": 1,
+        "t": 37.7
+      },
+      {
+        "release": "echoSpell",
+        "phase": 1,
+        "t": 40.6
+      },
+      {
+        "release": "echoSpell",
+        "phase": 1,
+        "t": 43.5
+      },
+      {
+        "release": "echoSpell",
+        "phase": 1,
+        "t": 46.4
+      },
+      {
+        "release": "echoSpell",
+        "phase": 1,
+        "t": 49.3
+      },
+      {
+        "release": "echoSpell",
+        "phase": 1,
+        "t": 52.2
+      },
+      {
+        "release": "echoSpell",
+        "phase": 1,
+        "t": 55.1
+      },
+      {
+        "release": "echoSpell",
+        "phase": 1,
+        "t": 58
+      },
+      {
+        "release": "echoSpell",
+        "phase": 1,
+        "t": 60.9
+      },
+      {
+        "release": "echoSpell",
+        "phase": 1,
+        "t": 63.8
+      },
+      {
+        "release": "echoSpell",
+        "phase": 1,
+        "t": 66.7
+      },
+      {
+        "release": "echoSpell",
+        "phase": 1,
+        "t": 69.6
+      },
+      {
+        "release": "echoSpell",
+        "phase": 1,
+        "t": 72.5
+      },
+      {
+        "release": "echoSpell",
+        "phase": 2,
+        "t": 75.4
+      },
+      {
+        "release": "echoSpell",
+        "phase": 2,
+        "t": 78.3
+      },
+      {
+        "release": "echoSpell",
+        "phase": 2,
+        "t": 81.2
+      },
+      {
+        "release": "echoSpell",
+        "phase": 2,
+        "t": 84.1
+      },
+      {
+        "release": "echoSpell",
+        "phase": 2,
+        "t": 87
+      },
+      {
+        "release": "echoSpell",
+        "phase": 2,
+        "t": 89.9
+      },
+      {
+        "release": "echoSpell",
+        "phase": 2,
+        "t": 92.8
+      },
+      {
+        "release": "echoSpell",
+        "phase": 2,
+        "t": 95.7
+      },
+      {
+        "release": "echoSpell",
+        "phase": 2,
+        "t": 98.6
+      },
+      {
+        "release": "echoSpell",
+        "phase": 2,
+        "t": 101.5
+      },
+      {
+        "release": "echoSpell",
+        "phase": 2,
+        "t": 104.4
+      },
+      {
+        "release": "echoSpell",
+        "phase": 2,
+        "t": 107.3
+      },
+      {
+        "release": "echoSpell",
+        "phase": 2,
+        "t": 110.2
+      },
+      {
+        "release": "echoSpell",
+        "phase": 2,
+        "t": 113.1
+      },
+      {
+        "release": "echoSpell",
+        "phase": 2,
+        "t": 116
+      },
+      {
+        "release": "echoSpell",
+        "phase": 2,
+        "t": 118.9
+      },
+      {
+        "release": "echoSpell",
+        "phase": 2,
+        "t": 121.8
+      },
+      {
+        "release": "echoSpell",
+        "phase": 2,
+        "t": 124.7
+      },
+      {
+        "release": "echoSpell",
+        "phase": 2,
+        "t": 127.6
+      },
+      {
+        "release": "echoSpell",
+        "phase": 2,
+        "t": 130.5
+      },
+      {
+        "release": "echoSpell",
+        "phase": 2,
+        "t": 133.4
+      },
+      {
+        "release": "echoSpell",
+        "phase": 2,
+        "t": 136.3
+      },
+      {
+        "release": "echoSpell",
+        "phase": 2,
+        "t": 139.2
+      },
+      {
+        "release": "echoSpell",
+        "phase": 2,
+        "t": 142.1
+      },
+      {
+        "release": "echoSpell",
+        "phase": 2,
+        "t": 145
+      },
+      {
+        "release": "echoSpell",
+        "phase": 2,
+        "t": 147.9
+      },
+      {
+        "release": "echoSpell",
+        "phase": 2,
+        "t": 150.8
+      },
+      {
+        "release": "echoSpell",
+        "phase": 2,
+        "t": 153.7
+      },
+      {
+        "release": "echoSpell",
+        "phase": 2,
+        "t": 156.6
+      },
+      {
+        "release": "echoSpell",
+        "phase": 2,
+        "t": 159.5
+      },
+      {
+        "release": "echoSpell",
+        "phase": 2,
+        "t": 162.4
+      },
+      {
+        "release": "echoSpell",
+        "phase": 2,
+        "t": 165.3
+      },
+      {
+        "release": "echoSpell",
+        "phase": 2,
+        "t": 168.2
+      },
+      {
+        "release": "echoSpell",
+        "phase": 2,
+        "t": 171.1
+      },
+      {
+        "release": "echoSpell",
+        "phase": 2,
+        "t": 174
+      },
+      {
+        "release": "echoSpell",
+        "phase": 2,
+        "t": 176.9
+      }
+    ],
+    "interrupted": 0,
+    "initialIntegrity": 100,
+    "finalIntegrity": 100,
+    "samples": [
+      {
+        "t": 30,
+        "boss": 816,
+        "phase": 1,
+        "uses": 10,
+        "player": 94,
+        "mana": 7,
+        "distance": 145,
+        "visible": true,
+        "otherLiving": 0
+      },
+      {
+        "t": 60,
+        "boss": 651,
+        "phase": 1,
+        "uses": 20,
+        "player": 94,
+        "mana": 7,
+        "distance": 145,
+        "visible": true,
+        "otherLiving": 0
+      },
+      {
+        "t": 90,
+        "boss": 486,
+        "phase": 2,
+        "uses": 31,
+        "player": 94,
+        "mana": 8,
+        "distance": 162,
+        "visible": true,
+        "otherLiving": 0
+      },
+      {
+        "t": 120,
+        "boss": 304,
+        "phase": 2,
+        "uses": 41,
+        "player": 94,
+        "mana": 8,
+        "distance": 145,
+        "visible": true,
+        "otherLiving": 0
+      },
+      {
+        "t": 150,
+        "boss": 149,
+        "phase": 2,
+        "uses": 51,
+        "player": 94,
+        "mana": 9,
+        "distance": 145,
+        "visible": true,
+        "otherLiving": 0
+      }
+    ]
+  },
+  {
+    "boss": "boss_cindrathel",
+    "family": "staff",
+    "seed": 1933287346,
+    "defend": "conjurador-abastecido",
+    "guards": 52,
+    "dodges": 52,
+    "potions": 2,
+    "level": 63,
+    "initialLevel": 63,
+    "maxHp": 1150,
+    "limits": {
+      "hp": 100,
+      "energy": 100,
+      "mana": 110
+    },
+    "firstDamage": 0.05,
+    "elapsed": 151.2,
+    "ttk": 151.15,
+    "remainingHp": 0,
+    "dead": false,
+    "damageTaken": 6,
+    "casts": 86,
+    "blows": 0,
+    "charged": 0,
+    "breaths": 27,
+    "phases": [
+      1,
+      2
+    ],
+    "actions": [
+      {
+        "release": "echoSpell",
+        "phase": 1,
+        "t": 2.9
+      },
+      {
+        "release": "echoSpell",
+        "phase": 1,
+        "t": 5.8
+      },
+      {
+        "release": "echoSpell",
+        "phase": 1,
+        "t": 8.7
+      },
+      {
+        "release": "echoSpell",
+        "phase": 1,
+        "t": 11.6
+      },
+      {
+        "release": "echoSpell",
+        "phase": 1,
+        "t": 14.5
+      },
+      {
+        "release": "echoSpell",
+        "phase": 1,
+        "t": 17.4
+      },
+      {
+        "release": "echoSpell",
+        "phase": 1,
+        "t": 20.3
+      },
+      {
+        "release": "echoSpell",
+        "phase": 1,
+        "t": 23.2
+      },
+      {
+        "release": "echoSpell",
+        "phase": 1,
+        "t": 26.1
+      },
+      {
+        "release": "echoSpell",
+        "phase": 1,
+        "t": 29
+      },
+      {
+        "release": "echoSpell",
+        "phase": 1,
+        "t": 31.9
+      },
+      {
+        "release": "echoSpell",
+        "phase": 1,
+        "t": 34.8
+      },
+      {
+        "release": "echoSpell",
+        "phase": 1,
+        "t": 37.7
+      },
+      {
+        "release": "echoSpell",
+        "phase": 1,
+        "t": 40.6
+      },
+      {
+        "release": "echoSpell",
+        "phase": 1,
+        "t": 43.5
+      },
+      {
+        "release": "echoSpell",
+        "phase": 1,
+        "t": 46.4
+      },
+      {
+        "release": "echoSpell",
+        "phase": 1,
+        "t": 49.3
+      },
+      {
+        "release": "echoSpell",
+        "phase": 2,
+        "t": 52.2
+      },
+      {
+        "release": "echoSpell",
+        "phase": 2,
+        "t": 55.1
+      },
+      {
+        "release": "echoSpell",
+        "phase": 2,
+        "t": 58
+      },
+      {
+        "release": "echoSpell",
+        "phase": 2,
+        "t": 60.9
+      },
+      {
+        "release": "echoSpell",
+        "phase": 2,
+        "t": 63.8
+      },
+      {
+        "release": "echoSpell",
+        "phase": 2,
+        "t": 66.7
+      },
+      {
+        "release": "echoSpell",
+        "phase": 2,
+        "t": 69.6
+      },
+      {
+        "release": "echoSpell",
+        "phase": 2,
+        "t": 72.5
+      },
+      {
+        "release": "echoSpell",
+        "phase": 2,
+        "t": 75.4
+      },
+      {
+        "release": "echoSpell",
+        "phase": 2,
+        "t": 78.3
+      },
+      {
+        "release": "echoSpell",
+        "phase": 2,
+        "t": 81.2
+      },
+      {
+        "release": "echoSpell",
+        "phase": 2,
+        "t": 84.1
+      },
+      {
+        "release": "echoSpell",
+        "phase": 2,
+        "t": 87
+      },
+      {
+        "release": "echoSpell",
+        "phase": 2,
+        "t": 89.9
+      },
+      {
+        "release": "echoSpell",
+        "phase": 2,
+        "t": 92.8
+      },
+      {
+        "release": "echoSpell",
+        "phase": 2,
+        "t": 95.7
+      },
+      {
+        "release": "echoSpell",
+        "phase": 2,
+        "t": 98.6
+      },
+      {
+        "release": "echoSpell",
+        "phase": 2,
+        "t": 101.5
+      },
+      {
+        "release": "echoSpell",
+        "phase": 2,
+        "t": 104.4
+      },
+      {
+        "release": "echoSpell",
+        "phase": 2,
+        "t": 107.3
+      },
+      {
+        "release": "echoSpell",
+        "phase": 2,
+        "t": 110.2
+      },
+      {
+        "release": "echoSpell",
+        "phase": 2,
+        "t": 113.1
+      },
+      {
+        "release": "echoSpell",
+        "phase": 2,
+        "t": 116
+      },
+      {
+        "release": "echoSpell",
+        "phase": 2,
+        "t": 118.9
+      },
+      {
+        "release": "echoSpell",
+        "phase": 2,
+        "t": 121.8
+      },
+      {
+        "release": "echoSpell",
+        "phase": 2,
+        "t": 124.7
+      },
+      {
+        "release": "echoSpell",
+        "phase": 2,
+        "t": 127.6
+      },
+      {
+        "release": "echoSpell",
+        "phase": 2,
+        "t": 130.5
+      },
+      {
+        "release": "echoSpell",
+        "phase": 2,
+        "t": 133.4
+      },
+      {
+        "release": "echoSpell",
+        "phase": 2,
+        "t": 136.3
+      },
+      {
+        "release": "echoSpell",
+        "phase": 2,
+        "t": 139.2
+      },
+      {
+        "release": "echoSpell",
+        "phase": 2,
+        "t": 142.1
+      },
+      {
+        "release": "echoSpell",
+        "phase": 2,
+        "t": 145
+      },
+      {
+        "release": "echoSpell",
+        "phase": 2,
+        "t": 147.9
+      },
+      {
+        "release": "echoSpell",
+        "phase": 2,
+        "t": 150.8
+      }
+    ],
+    "interrupted": 0,
+    "initialIntegrity": 100,
+    "finalIntegrity": 100,
+    "samples": [
+      {
+        "t": 30,
+        "boss": 674,
+        "phase": 1,
+        "uses": 10,
+        "player": 94,
+        "mana": 3,
+        "distance": 145,
+        "visible": true,
+        "otherLiving": 0
+      },
+      {
+        "t": 60,
+        "boss": 513,
+        "phase": 2,
+        "uses": 20,
+        "player": 94,
+        "mana": 3,
+        "distance": 145,
+        "visible": true,
+        "otherLiving": 0
+      },
+      {
+        "t": 90,
+        "boss": 340,
+        "phase": 2,
+        "uses": 31,
+        "player": 94,
+        "mana": 4,
+        "distance": 162,
+        "visible": true,
+        "otherLiving": 0
+      },
+      {
+        "t": 120,
+        "boss": 172,
+        "phase": 2,
+        "uses": 41,
+        "player": 94,
+        "mana": 4,
+        "distance": 145,
+        "visible": true,
+        "otherLiving": 0
+      },
+      {
+        "t": 150,
+        "boss": 14,
+        "phase": 2,
+        "uses": 51,
+        "player": 94,
+        "mana": 5,
+        "distance": 145,
+        "visible": true,
+        "otherLiving": 0
+      }
+    ]
+  },
+  {
+    "boss": "boss_archivist_of_silence",
+    "family": "staff",
+    "seed": 1933287346,
+    "defend": "conjurador",
+    "guards": 41,
+    "dodges": 41,
+    "potions": 0,
+    "level": 63,
+    "initialLevel": 63,
+    "maxHp": 1040,
+    "limits": {
+      "hp": 100,
+      "energy": 100,
+      "mana": 110
+    },
+    "firstDamage": 0.05,
+    "elapsed": 215.2,
+    "ttk": 215.15,
+    "remainingHp": 0,
+    "dead": false,
+    "damageTaken": 8,
+    "casts": 109,
+    "blows": 0,
+    "charged": 0,
+    "breaths": 42,
+    "phases": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "actions": [
+      {
+        "release": "litany",
+        "phase": 1,
+        "t": 3.45
+      },
+      {
+        "release": "litany",
+        "phase": 1,
+        "t": 8.7
+      },
+      {
+        "release": "litany",
+        "phase": 1,
+        "t": 13.95
+      },
+      {
+        "release": "litany",
+        "phase": 1,
+        "t": 19.2
+      },
+      {
+        "release": "litany",
+        "phase": 1,
+        "t": 24.45
+      },
+      {
+        "release": "litany",
+        "phase": 1,
+        "t": 29.7
+      },
+      {
+        "release": "litany",
+        "phase": 2,
+        "t": 34.95
+      },
+      {
+        "release": "litany",
+        "phase": 2,
+        "t": 40.2
+      },
+      {
+        "release": "litany",
+        "phase": 2,
+        "t": 45.45
+      },
+      {
+        "release": "litany",
+        "phase": 2,
+        "t": 50.7
+      },
+      {
+        "release": "litany",
+        "phase": 2,
+        "t": 55.95
+      },
+      {
+        "release": "litany",
+        "phase": 2,
+        "t": 61.2
+      },
+      {
+        "release": "litany",
+        "phase": 2,
+        "t": 66.45
+      },
+      {
+        "release": "litany",
+        "phase": 2,
+        "t": 71.7
+      },
+      {
+        "release": "litany",
+        "phase": 2,
+        "t": 76.95
+      },
+      {
+        "release": "litany",
+        "phase": 2,
+        "t": 82.2
+      },
+      {
+        "release": "litany",
+        "phase": 2,
+        "t": 87.45
+      },
+      {
+        "release": "litany",
+        "phase": 3,
+        "t": 92.7
+      },
+      {
+        "release": "litany",
+        "phase": 3,
+        "t": 97.95
+      },
+      {
+        "release": "litany",
+        "phase": 3,
+        "t": 103.2
+      },
+      {
+        "release": "litany",
+        "phase": 3,
+        "t": 108.45
+      },
+      {
+        "release": "litany",
+        "phase": 3,
+        "t": 113.7
+      },
+      {
+        "release": "litany",
+        "phase": 3,
+        "t": 118.95
+      },
+      {
+        "release": "litany",
+        "phase": 3,
+        "t": 124.2
+      },
+      {
+        "release": "litany",
+        "phase": 3,
+        "t": 129.45
+      },
+      {
+        "release": "litany",
+        "phase": 3,
+        "t": 134.7
+      },
+      {
+        "release": "litany",
+        "phase": 3,
+        "t": 139.95
+      },
+      {
+        "release": "litany",
+        "phase": 3,
+        "t": 145.2
+      },
+      {
+        "release": "litany",
+        "phase": 3,
+        "t": 150.45
+      },
+      {
+        "release": "litany",
+        "phase": 4,
+        "t": 155.7
+      },
+      {
+        "release": "litany",
+        "phase": 4,
+        "t": 160.95
+      },
+      {
+        "release": "litany",
+        "phase": 4,
+        "t": 166.2
+      },
+      {
+        "release": "litany",
+        "phase": 4,
+        "t": 171.45
+      },
+      {
+        "release": "litany",
+        "phase": 4,
+        "t": 176.7
+      },
+      {
+        "release": "litany",
+        "phase": 4,
+        "t": 181.95
+      },
+      {
+        "release": "litany",
+        "phase": 4,
+        "t": 187.2
+      },
+      {
+        "release": "litany",
+        "phase": 4,
+        "t": 192.45
+      },
+      {
+        "release": "litany",
+        "phase": 4,
+        "t": 197.7
+      },
+      {
+        "release": "litany",
+        "phase": 4,
+        "t": 202.95
+      },
+      {
+        "release": "litany",
+        "phase": 4,
+        "t": 208.2
+      },
+      {
+        "release": "litany",
+        "phase": 4,
+        "t": 213.45
+      }
+    ],
+    "interrupted": 0,
+    "initialIntegrity": 100,
+    "finalIntegrity": 100,
+    "samples": [
+      {
+        "t": 30,
+        "boss": 789,
+        "phase": 1,
+        "uses": 6,
+        "player": 92,
+        "mana": 7,
+        "distance": 145,
+        "visible": true,
+        "otherLiving": 0
+      },
+      {
+        "t": 60,
+        "boss": 654,
+        "phase": 2,
+        "uses": 11,
+        "player": 92,
+        "mana": 5,
+        "distance": 145,
+        "visible": true,
+        "otherLiving": 0
+      },
+      {
+        "t": 90,
+        "boss": 511,
+        "phase": 3,
+        "uses": 17,
+        "player": 92,
+        "mana": 4,
+        "distance": 145,
+        "visible": true,
+        "otherLiving": 0
+      },
+      {
+        "t": 120,
+        "boss": 387,
+        "phase": 3,
+        "uses": 23,
+        "player": 92,
+        "mana": 10,
+        "distance": 145,
+        "visible": true,
+        "otherLiving": 0
+      },
+      {
+        "t": 150,
+        "boss": 271,
+        "phase": 3,
+        "uses": 28,
+        "player": 92,
+        "mana": 3,
+        "distance": 145,
+        "visible": true,
+        "otherLiving": 0
+      },
+      {
+        "t": 180,
+        "boss": 146,
+        "phase": 4,
+        "uses": 34,
+        "player": 92,
+        "mana": 9,
+        "distance": 145,
+        "visible": true,
+        "otherLiving": 0
+      },
+      {
+        "t": 210,
+        "boss": 19,
+        "phase": 4,
+        "uses": 40,
+        "player": 92,
+        "mana": 7,
+        "distance": 145,
+        "visible": true,
+        "otherLiving": 0
+      }
+    ]
+  },
+  {
+    "boss": "boss_archivist_of_silence",
+    "family": "staff",
+    "seed": 1933287346,
+    "defend": "conjurador-abastecido",
+    "guards": 38,
+    "dodges": 38,
+    "potions": 2,
+    "level": 63,
+    "initialLevel": 63,
+    "maxHp": 1040,
+    "limits": {
+      "hp": 100,
+      "energy": 100,
+      "mana": 110
+    },
+    "firstDamage": 0.05,
+    "elapsed": 198.2,
+    "ttk": 198.15,
+    "remainingHp": 0,
+    "dead": false,
+    "damageTaken": 8,
+    "casts": 110,
+    "blows": 0,
+    "charged": 0,
+    "breaths": 39,
+    "phases": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "actions": [
+      {
+        "release": "litany",
+        "phase": 1,
+        "t": 3.45
+      },
+      {
+        "release": "litany",
+        "phase": 1,
+        "t": 8.7
+      },
+      {
+        "release": "litany",
+        "phase": 1,
+        "t": 13.95
+      },
+      {
+        "release": "litany",
+        "phase": 1,
+        "t": 19.2
+      },
+      {
+        "release": "litany",
+        "phase": 2,
+        "t": 24.45
+      },
+      {
+        "release": "litany",
+        "phase": 2,
+        "t": 29.7
+      },
+      {
+        "release": "litany",
+        "phase": 2,
+        "t": 34.95
+      },
+      {
+        "release": "litany",
+        "phase": 2,
+        "t": 40.2
+      },
+      {
+        "release": "litany",
+        "phase": 2,
+        "t": 45.45
+      },
+      {
+        "release": "litany",
+        "phase": 2,
+        "t": 50.7
+      },
+      {
+        "release": "litany",
+        "phase": 2,
+        "t": 55.95
+      },
+      {
+        "release": "litany",
+        "phase": 2,
+        "t": 61.2
+      },
+      {
+        "release": "litany",
+        "phase": 2,
+        "t": 66.45
+      },
+      {
+        "release": "litany",
+        "phase": 2,
+        "t": 71.7
+      },
+      {
+        "release": "litany",
+        "phase": 2,
+        "t": 76.95
+      },
+      {
+        "release": "litany",
+        "phase": 3,
+        "t": 82.2
+      },
+      {
+        "release": "litany",
+        "phase": 3,
+        "t": 87.45
+      },
+      {
+        "release": "litany",
+        "phase": 3,
+        "t": 92.7
+      },
+      {
+        "release": "litany",
+        "phase": 3,
+        "t": 97.95
+      },
+      {
+        "release": "litany",
+        "phase": 3,
+        "t": 103.2
+      },
+      {
+        "release": "litany",
+        "phase": 3,
+        "t": 108.45
+      },
+      {
+        "release": "litany",
+        "phase": 3,
+        "t": 113.7
+      },
+      {
+        "release": "litany",
+        "phase": 3,
+        "t": 118.95
+      },
+      {
+        "release": "litany",
+        "phase": 3,
+        "t": 124.2
+      },
+      {
+        "release": "litany",
+        "phase": 3,
+        "t": 129.45
+      },
+      {
+        "release": "litany",
+        "phase": 3,
+        "t": 134.7
+      },
+      {
+        "release": "litany",
+        "phase": 4,
+        "t": 139.95
+      },
+      {
+        "release": "litany",
+        "phase": 4,
+        "t": 145.2
+      },
+      {
+        "release": "litany",
+        "phase": 4,
+        "t": 150.45
+      },
+      {
+        "release": "litany",
+        "phase": 4,
+        "t": 155.7
+      },
+      {
+        "release": "litany",
+        "phase": 4,
+        "t": 160.95
+      },
+      {
+        "release": "litany",
+        "phase": 4,
+        "t": 166.2
+      },
+      {
+        "release": "litany",
+        "phase": 4,
+        "t": 171.45
+      },
+      {
+        "release": "litany",
+        "phase": 4,
+        "t": 176.7
+      },
+      {
+        "release": "litany",
+        "phase": 4,
+        "t": 181.95
+      },
+      {
+        "release": "litany",
+        "phase": 4,
+        "t": 187.2
+      },
+      {
+        "release": "litany",
+        "phase": 4,
+        "t": 192.45
+      },
+      {
+        "release": "litany",
+        "phase": 4,
+        "t": 197.7
+      }
+    ],
+    "interrupted": 0,
+    "initialIntegrity": 100,
+    "finalIntegrity": 100,
+    "samples": [
+      {
+        "t": 30,
+        "boss": 711,
+        "phase": 2,
+        "uses": 6,
+        "player": 92,
+        "mana": 3,
+        "distance": 145,
+        "visible": true,
+        "otherLiving": 0
+      },
+      {
+        "t": 60,
+        "boss": 597,
+        "phase": 2,
+        "uses": 11,
+        "player": 92,
+        "mana": 9,
+        "distance": 145,
+        "visible": true,
+        "otherLiving": 0
+      },
+      {
+        "t": 90,
+        "boss": 449,
+        "phase": 3,
+        "uses": 17,
+        "player": 92,
+        "mana": 8,
+        "distance": 145,
+        "visible": true,
+        "otherLiving": 0
+      },
+      {
+        "t": 120,
+        "boss": 322,
+        "phase": 3,
+        "uses": 23,
+        "player": 92,
+        "mana": 6,
+        "distance": 145,
+        "visible": true,
+        "otherLiving": 0
+      },
+      {
+        "t": 150,
+        "boss": 208,
+        "phase": 4,
+        "uses": 28,
+        "player": 92,
+        "mana": 7,
+        "distance": 145,
+        "visible": true,
+        "otherLiving": 0
+      },
+      {
+        "t": 180,
+        "boss": 81,
+        "phase": 4,
+        "uses": 34,
+        "player": 92,
+        "mana": 5,
+        "distance": 145,
+        "visible": true,
+        "otherLiving": 0
+      }
+    ]
+  }
+]

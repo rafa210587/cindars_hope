@@ -1,0 +1,127 @@
+{
+  "hash": "21c57442b8192f47d572d693fb0109a933c9f507c451fb3b2ddef97674f16aa4",
+  "rows": [
+    {
+      "action": "Início",
+      "wall": 0.001,
+      "t": 99554.63530007866,
+      "scene": "cave",
+      "floor": 75,
+      "run": 188,
+      "hp": 145,
+      "mana": 163,
+      "v": 54.30800000000001,
+      "x": 0.2231524635456204,
+      "y": 0.9013824157926805,
+      "dead": false,
+      "pack": [
+        [
+          "188-75-e34",
+          50
+        ],
+        [
+          "188-75-e35",
+          50
+        ],
+        [
+          "188-75-e36",
+          50
+        ],
+        [
+          "188-75-e37",
+          50
+        ],
+        [
+          "188-75-e38",
+          96
+        ]
+      ],
+      "sight": true,
+      "nearest": "188-75-e35",
+      "dx": -17.74986456651078,
+      "dy": -7.52779623694596,
+      "d": 19.280181750036814,
+      "threat": 0.3800000000046566,
+      "manaCasting": false,
+      "commands": [
+        "av:light",
+        "av:heavy",
+        "av:charge",
+        "av:block",
+        "av:dodge",
+        "av:magic",
+        "av:breathe",
+        "av:slot:0",
+        "av:slot:1",
+        "av:slot:2",
+        "av:slot:3"
+      ],
+      "potions": 17,
+      "quick": 0,
+      "gold": 230071,
+      "kills": 8793,
+      "panel": ""
+    },
+    {
+      "action": "Vigor abaixo de 32",
+      "wall": 0.882,
+      "t": 99555.51920007866,
+      "scene": "cave",
+      "floor": 75,
+      "run": 188,
+      "hp": 137,
+      "mana": 166,
+      "v": 27.39779999989271,
+      "x": 0.2231524635456204,
+      "y": 0.9013824157926805,
+      "dead": false,
+      "pack": [
+        [
+          "188-75-e34",
+          50
+        ],
+        [
+          "188-75-e35",
+          50
+        ],
+        [
+          "188-75-e36",
+          50
+        ],
+        [
+          "188-75-e37",
+          50
+        ],
+        [
+          "188-75-e38",
+          96
+        ]
+      ],
+      "sight": true,
+      "nearest": "188-75-e37",
+      "dx": 9.933972015225152,
+      "dy": -9.1233699912259,
+      "d": 13.487760377322756,
+      "threat": 0.3800000000046566,
+      "manaCasting": false,
+      "commands": [
+        "av:light",
+        "av:heavy",
+        "av:charge",
+        "av:block",
+        "av:dodge",
+        "av:magic",
+        "av:breathe",
+        "av:slot:0",
+        "av:slot:1",
+        "av:slot:2",
+        "av:slot:3"
+      ],
+      "potions": 17,
+      "quick": 0,
+      "gold": 230071,
+      "kills": 8793,
+      "panel": ""
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "scenario": "Checkpoint real antes da escolha, transições por ações do domínio em cópia",
+  "ceremonialHp": 32,
+  "phases": [
+    1
+  ],
+  "branchRestored": true,
+  "barrierPerDay": 30,
+  "sameDaySecondGrant": 0,
+  "spentOnDisarmed90": false,
+  "disarmed95": true,
+  "steppingOn95DidDamage": false,
+  "unaffected85": true,
+  "steppingOn85SpentBarrier": 1,
+  "steppingOn85DidHpDamage": false,
+  "reloadedCharge": true,
+  "nextDayRenewed": true
+}

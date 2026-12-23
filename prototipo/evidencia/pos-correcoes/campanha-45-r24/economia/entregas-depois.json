@@ -1,0 +1,21 @@
+{
+  "before": {
+    "room": 0,
+    "label": "Recolher · Cogumelo luminoso×31 · Libere espaço para este item.",
+    "blocked": true,
+    "bag": 0,
+    "pending": 31,
+    "stock": 46,
+    "gold": 16268
+  },
+  "after": {
+    "room": 0,
+    "label": "Recolher · Cogumelo luminoso×31 · Libere espaço para este item.",
+    "blocked": true,
+    "bag": 0,
+    "pending": 31,
+    "stock": 46,
+    "gold": 16268
+  },
+  "toast": ""
+}

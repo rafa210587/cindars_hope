@@ -1,0 +1,82 @@
+[
+  {
+    "level": 1,
+    "gear": "weapon_staff_apprentice",
+    "catalogDamage": 8,
+    "lightDamage": 18,
+    "heavyDamage": 32,
+    "spell": "spell_fireball",
+    "spellDamage": 25,
+    "spellMana": 28
+  },
+  {
+    "level": 1,
+    "gear": "weapon_staff_meteoric",
+    "catalogDamage": 8,
+    "lightDamage": 19,
+    "heavyDamage": 33,
+    "spell": "spell_fireball",
+    "spellDamage": 25,
+    "spellMana": 28
+  },
+  {
+    "level": 1,
+    "gear": "weapon_bow_meteoric",
+    "catalogDamage": 8,
+    "lightDamage": 29,
+    "heavyDamage": 51,
+    "spell": "spell_fireball",
+    "spellDamage": 25,
+    "spellMana": 28
+  },
+  {
+    "level": 1,
+    "gear": "weapon_sword_steel",
+    "catalogDamage": 15,
+    "lightDamage": 26,
+    "heavyDamage": 46,
+    "spell": "spell_fireball",
+    "spellDamage": 25,
+    "spellMana": 28
+  },
+  {
+    "level": 64,
+    "gear": "weapon_staff_apprentice",
+    "catalogDamage": 8,
+    "lightDamage": 59,
+    "heavyDamage": 103,
+    "spell": "spell_fireball",
+    "spellDamage": 25,
+    "spellMana": 28
+  },
+  {
+    "level": 64,
+    "gear": "weapon_staff_meteoric",
+    "catalogDamage": 8,
+    "lightDamage": 60,
+    "heavyDamage": 105,
+    "spell": "spell_fireball",
+    "spellDamage": 25,
+    "spellMana": 28
+  },
+  {
+    "level": 64,
+    "gear": "weapon_bow_meteoric",
+    "catalogDamage": 8,
+    "lightDamage": 70,
+    "heavyDamage": 123,
+    "spell": "spell_fireball",
+    "spellDamage": 25,
+    "spellMana": 28
+  },
+  {
+    "level": 64,
+    "gear": "weapon_sword_steel",
+    "catalogDamage": 15,
+    "lightDamage": 67,
+    "heavyDamage": 117,
+    "spell": "spell_fireball",
+    "spellDamage": 25,
+    "spellMana": 28
+  }
+]

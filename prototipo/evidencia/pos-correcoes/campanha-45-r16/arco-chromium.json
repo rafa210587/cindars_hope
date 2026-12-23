@@ -1,0 +1,48 @@
+{
+  "viewport": [
+    412,
+    850
+  ],
+  "initial": {
+    "held": false,
+    "arrows": 15,
+    "energy": 100,
+    "clock": 0,
+    "selected": "longe",
+    "marks": [],
+    "cooldown": 0
+  },
+  "marked": {
+    "held": false,
+    "arrows": 15,
+    "energy": 90,
+    "clock": 0,
+    "selected": "longe",
+    "marks": [
+      "perto"
+    ],
+    "cooldown": 0
+  },
+  "held": {
+    "held": true,
+    "arrows": 15,
+    "energy": 90.322,
+    "clock": 0.161,
+    "selected": "longe",
+    "marks": [
+      "perto"
+    ],
+    "cooldown": 0
+  },
+  "released": {
+    "held": false,
+    "arrows": 14,
+    "energy": 67.29359999990464,
+    "clock": 1.6467999999523162,
+    "selected": "longe",
+    "marks": [
+      "perto"
+    ],
+    "cooldown": 7.646799999952316
+  }
+}

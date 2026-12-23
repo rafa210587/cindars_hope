@@ -1,0 +1,43 @@
+{
+  "method": "Cópias do save R15, mesmo corredor a 500 px, demais oponentes isolados. Fixar alvo versus uma flecha. Distâncias em pixels a cada meio segundo de jogo.",
+  "selection": {
+    "type": "enemy_draconic_ashspitter",
+    "run": 24,
+    "floor": 95,
+    "level": 63,
+    "move": "movement_kite_ranged",
+    "hpBefore": 117,
+    "hpAfter": 117,
+    "ammo": 6,
+    "points": [
+      499.99999999999994,
+      493.7621029245309,
+      490.8404546106218,
+      493.7621029245309,
+      496.8160930602666,
+      498.39196016508305,
+      498.39196016508305
+    ],
+    "feedback": "Alvo · Draconic Ashspitter"
+  },
+  "shot": {
+    "type": "enemy_draconic_ashspitter",
+    "run": 24,
+    "floor": 95,
+    "level": 63,
+    "move": "movement_kite_ranged",
+    "hpBefore": 117,
+    "hpAfter": 52,
+    "ammo": 5,
+    "points": [
+      499.99999999999994,
+      418.7148800000038,
+      337.4297600000077,
+      256.1446400000117,
+      174.85952000001555,
+      93.57440000001948,
+      32.610560000022424
+    ],
+    "feedback": "Draconic Ashspitter · −65 PV"
+  }
+}

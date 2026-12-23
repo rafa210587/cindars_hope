@@ -1,0 +1,74 @@
+[
+  {
+    "place": "Estrada da fazenda",
+    "variant": 0,
+    "width": 1320,
+    "fps": 59.2,
+    "p95": 16.8,
+    "worst": 33,
+    "slow": 1,
+    "transition": 150,
+    "warmReads": 15,
+    "reads": 0
+  },
+  {
+    "place": "Estrada da fazenda",
+    "variant": 1,
+    "width": 1320,
+    "fps": 59.9,
+    "p95": 16.8,
+    "worst": 17,
+    "slow": 0,
+    "transition": 84,
+    "warmReads": 13,
+    "reads": 0
+  },
+  {
+    "place": "Estrada da fazenda",
+    "variant": 2,
+    "width": 1320,
+    "fps": 59.9,
+    "p95": 16.8,
+    "worst": 17,
+    "slow": 0,
+    "transition": 17,
+    "warmReads": 5,
+    "reads": 0
+  },
+  {
+    "place": "Praça da fonte",
+    "variant": 0,
+    "width": 1920,
+    "fps": 59.9,
+    "p95": 16.8,
+    "worst": 17,
+    "slow": 0,
+    "transition": 233,
+    "warmReads": 18,
+    "reads": 0
+  },
+  {
+    "place": "Praça da fonte",
+    "variant": 1,
+    "width": 1920,
+    "fps": 59.9,
+    "p95": 16.8,
+    "worst": 17,
+    "slow": 0,
+    "transition": 50,
+    "warmReads": 14,
+    "reads": 0
+  },
+  {
+    "place": "Praça da fonte",
+    "variant": 2,
+    "width": 1920,
+    "fps": 59.9,
+    "p95": 16.8,
+    "worst": 17,
+    "slow": 0,
+    "transition": 17,
+    "warmReads": 6,
+    "reads": 0
+  }
+]

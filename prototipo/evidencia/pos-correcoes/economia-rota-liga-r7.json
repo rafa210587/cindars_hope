@@ -1,0 +1,241 @@
+{
+  "sourceR6": "campanha-45-r6/partida-final.json",
+  "origin": {
+    "day": 299,
+    "floor": 65,
+    "gold": 141,
+    "alloy": 81,
+    "mithrilSwordCondition": 2
+  },
+  "milestones": [
+    {
+      "key": "16/66/false",
+      "run": 16,
+      "floor": 66,
+      "day": 301,
+      "level": 38,
+      "gold": 328,
+      "corpseGold": 0,
+      "alloy": 81,
+      "accessible": false,
+      "swordIntegrity": 100,
+      "timestamp": "2026-12-07T06:35:09.051Z",
+      "checkpoint": "prototipo\\evidencia\\pos-correcoes\\campanha-45-r7\\sessao.json"
+    },
+    {
+      "key": "16/67/false",
+      "run": 16,
+      "floor": 67,
+      "day": 305,
+      "level": 38,
+      "gold": 88,
+      "corpseGold": 0,
+      "alloy": 84,
+      "accessible": false,
+      "swordIntegrity": 100,
+      "timestamp": "2026-12-07T06:39:00.352Z",
+      "checkpoint": "prototipo\\evidencia\\pos-correcoes\\campanha-45-r7\\sessao.json"
+    },
+    {
+      "key": "16/68/false",
+      "run": 16,
+      "floor": 68,
+      "day": 309,
+      "level": 39,
+      "gold": 312,
+      "corpseGold": 0,
+      "alloy": 86,
+      "accessible": false,
+      "swordIntegrity": 36,
+      "timestamp": "2026-12-07T06:42:51.768Z",
+      "checkpoint": "prototipo\\evidencia\\pos-correcoes\\campanha-45-r7\\sessao.json"
+    },
+    {
+      "key": "16/69/false",
+      "run": 16,
+      "floor": 69,
+      "day": 312,
+      "level": 39,
+      "gold": 78,
+      "corpseGold": 0,
+      "alloy": 86,
+      "accessible": false,
+      "swordIntegrity": 87,
+      "timestamp": "2026-12-07T06:45:25.054Z",
+      "checkpoint": "prototipo\\evidencia\\pos-correcoes\\campanha-45-r7\\sessao.json"
+    },
+    {
+      "key": "16/70/false",
+      "run": 16,
+      "floor": 70,
+      "day": 316,
+      "level": 40,
+      "gold": 239,
+      "corpseGold": 0,
+      "alloy": 86,
+      "accessible": false,
+      "swordIntegrity": 83,
+      "timestamp": "2026-12-07T06:49:13.532Z",
+      "checkpoint": "prototipo\\evidencia\\pos-correcoes\\campanha-45-r7\\sessao.json"
+    },
+    {
+      "key": "16/71/false",
+      "run": 16,
+      "floor": 71,
+      "day": 319,
+      "level": 40,
+      "gold": 79,
+      "corpseGold": 0,
+      "alloy": 86,
+      "accessible": false,
+      "swordIntegrity": 29,
+      "timestamp": "2026-12-07T06:52:19.402Z",
+      "checkpoint": "prototipo\\evidencia\\pos-correcoes\\campanha-45-r7\\sessao.json"
+    },
+    {
+      "key": "16/72/false",
+      "run": 16,
+      "floor": 72,
+      "day": 327,
+      "level": 41,
+      "gold": 512,
+      "corpseGold": 0,
+      "alloy": 86,
+      "accessible": false,
+      "swordIntegrity": 37,
+      "timestamp": "2026-12-07T06:58:30.856Z",
+      "checkpoint": "prototipo\\evidencia\\pos-correcoes\\campanha-45-r7\\sessao.json"
+    },
+    {
+      "key": "16/73/false",
+      "run": 16,
+      "floor": 73,
+      "day": 335,
+      "level": 41,
+      "gold": 19,
+      "corpseGold": 0,
+      "alloy": 86,
+      "accessible": false,
+      "swordIntegrity": 100,
+      "timestamp": "2026-12-07T07:06:03.879Z",
+      "checkpoint": "prototipo\\evidencia\\pos-correcoes\\campanha-45-r7\\sessao.json"
+    },
+    {
+      "key": "16/74/false",
+      "run": 16,
+      "floor": 74,
+      "day": 343,
+      "level": 42,
+      "gold": 397,
+      "corpseGold": 0,
+      "alloy": 86,
+      "accessible": false,
+      "swordIntegrity": 86,
+      "timestamp": "2026-12-07T07:12:57.645Z",
+      "checkpoint": "prototipo\\evidencia\\pos-correcoes\\campanha-45-r7\\sessao.json"
+    },
+    {
+      "key": "17/1/false",
+      "run": 17,
+      "floor": 1,
+      "day": 345,
+      "level": 42,
+      "gold": 147,
+      "corpseGold": 0,
+      "alloy": 86,
+      "accessible": false,
+      "swordIntegrity": 65,
+      "timestamp": "2026-12-07T07:14:07.919Z",
+      "checkpoint": "prototipo\\evidencia\\pos-correcoes\\campanha-45-r7\\sessao.json"
+    },
+    {
+      "key": "17/70/false",
+      "run": 17,
+      "floor": 70,
+      "day": 345,
+      "level": 42,
+      "gold": 147,
+      "corpseGold": 0,
+      "alloy": 86,
+      "accessible": false,
+      "swordIntegrity": 64,
+      "timestamp": "2026-12-07T07:14:14.266Z",
+      "checkpoint": "prototipo\\evidencia\\pos-correcoes\\campanha-45-r7\\sessao.json"
+    },
+    {
+      "key": "17/71/false",
+      "run": 17,
+      "floor": 71,
+      "day": 348,
+      "level": 42,
+      "gold": 325,
+      "corpseGold": 0,
+      "alloy": 86,
+      "accessible": false,
+      "swordIntegrity": 9,
+      "timestamp": "2026-12-07T07:17:06.817Z",
+      "checkpoint": "prototipo\\evidencia\\pos-correcoes\\campanha-45-r7\\sessao.json"
+    },
+    {
+      "key": "17/72/false",
+      "run": 17,
+      "floor": 72,
+      "day": 356,
+      "level": 43,
+      "gold": 549,
+      "corpseGold": 0,
+      "alloy": 86,
+      "accessible": false,
+      "swordIntegrity": 2,
+      "timestamp": "2026-12-07T07:23:13.949Z",
+      "checkpoint": "prototipo\\evidencia\\pos-correcoes\\campanha-45-r7\\sessao.json"
+    }
+  ],
+  "latest": {
+    "key": "17/72/false",
+    "run": 17,
+    "floor": 72,
+    "day": 357,
+    "level": 43,
+    "gold": 387,
+    "corpseGold": 0,
+    "alloy": 86,
+    "accessible": false,
+    "swordIntegrity": 100,
+    "timestamp": "2026-12-07T07:23:36.567Z",
+    "checkpoint": "prototipo\\evidencia\\pos-correcoes\\campanha-45-r7\\sessao.json"
+  },
+  "transactionTotals": {
+    "Vendas": {
+      "n": 44,
+      "gold": 6027
+    },
+    "Reparar Espada de aço": {
+      "n": 2,
+      "gold": -29
+    },
+    "Reparar Espada de mithril": {
+      "n": 7,
+      "gold": -1018
+    },
+    "Arco básico": {
+      "n": 1,
+      "gold": -35
+    },
+    "Compras": {
+      "n": 130,
+      "gold": -4620
+    },
+    "Reparar Arco básico": {
+      "n": 5,
+      "gold": -29
+    },
+    "Pedir recuperação a Anya": {
+      "n": 1,
+      "gold": -50
+    }
+  },
+  "transactionsNet": 246,
+  "otherGoldChange": 0,
+  "note": "Amostras de checkpoints. As categorias vêm do ledger. Os valores incluem moedas da bolsa e do corpo antes e depois de cada transação. O resíduo inclui outros ganhos ou perdas e não identifica sua causa por si só. Receitas da liga consomem 5 unidades e exigem derrota do guardião 75."
+}

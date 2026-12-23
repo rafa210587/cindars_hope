@@ -1,0 +1,50 @@
+{
+  "id": "House_Inn",
+  "interactions": [
+    {
+      "route": "interior",
+      "panel": "interior",
+      "title": "Interior"
+    },
+    {
+      "route": "furniture:counter_npc_orlan",
+      "panel": "market",
+      "title": "Mercado"
+    },
+    {
+      "route": "furniture:counter_npc_gruta",
+      "panel": "market",
+      "title": "Mercado"
+    },
+    {
+      "route": "furniture:Station_CookingStation",
+      "panel": "workshop",
+      "title": "Oficina"
+    },
+    {
+      "route": "furniture:service_orlan_daily_dish",
+      "panel": "services",
+      "title": "Serviços da cidade"
+    },
+    {
+      "route": "furniture:service_gruta_thermal_bath",
+      "panel": "services",
+      "title": "Serviços da cidade"
+    },
+    {
+      "route": "furniture:GuestBed_Inn",
+      "panel": "tavern",
+      "title": "Hospedaria"
+    },
+    {
+      "route": "furniture:GuestBed_Inn_02",
+      "panel": "tavern",
+      "title": "Hospedaria"
+    }
+  ],
+  "failures": [],
+  "entered": true,
+  "walkPx": 50,
+  "returnPx": 0,
+  "exited": true
+}

@@ -1,0 +1,33 @@
+{
+  "sementeLunar": {
+    "mensagem": "Semente especial adquirida.",
+    "local": "town",
+    "day": 1,
+    "hora": 10,
+    "ouroGasto": 20,
+    "nyx": false,
+    "detalhe": "20 ouro"
+  },
+  "queijo": {
+    "input": "item_animal_goat_milk",
+    "qty": 2,
+    "output": "item_consumable_food_goat_cheese",
+    "imediato": 1,
+    "demorado": 1,
+    "dias": 1,
+    "bloqueioNoInicio": "Processamento em andamento."
+  },
+  "vinho": {
+    "input": "item_crop_brigandini_grape",
+    "qty": 5,
+    "output": "item_consumable_food_vale_wine",
+    "imediato": 1,
+    "demorado": 1,
+    "dias": 2,
+    "bloqueioNoInicio": "Processamento em andamento."
+  },
+  "agua": {
+    "finalGold": 110,
+    "pago": 10
+  }
+}

@@ -1,0 +1,942 @@
+[
+  {
+    "action": "Fazenda nova",
+    "day": 1,
+    "hour": 8,
+    "weather": "Sol",
+    "gold": 100,
+    "energy": 100,
+    "water": 5,
+    "plots": [
+      [
+        null,
+        0,
+        false,
+        false
+      ],
+      [
+        null,
+        0,
+        false,
+        false
+      ],
+      [
+        null,
+        0,
+        false,
+        false
+      ],
+      [
+        null,
+        0,
+        false,
+        false
+      ]
+    ],
+    "bag": {
+      "item_seed_wheat": 4,
+      "item_seed_carrot": 2,
+      "fertilizer_simple": 1,
+      "item_animal_feed": 5
+    },
+    "herd": {},
+    "homes": [],
+    "building": null,
+    "process": {},
+    "shipment": {},
+    "receipt": 0,
+    "seconds": 0
+  },
+  {
+    "action": "Diagnóstico",
+    "day": 1,
+    "hour": 8.333333333333332,
+    "weather": "Sol",
+    "gold": 100,
+    "energy": 81,
+    "water": 4,
+    "plots": [
+      [
+        "item_seed_wheat",
+        0,
+        true,
+        true
+      ],
+      [
+        null,
+        0,
+        false,
+        false
+      ],
+      [
+        null,
+        0,
+        false,
+        false
+      ],
+      [
+        null,
+        0,
+        false,
+        false
+      ]
+    ],
+    "bag": {
+      "item_seed_wheat": 3,
+      "item_seed_carrot": 2,
+      "item_animal_feed": 5,
+      "item_material_wood": 8
+    },
+    "herd": {},
+    "homes": [],
+    "building": null,
+    "process": {},
+    "shipment": {},
+    "receipt": 0,
+    "seconds": 36
+  },
+  {
+    "action": "Retomada orgânica",
+    "day": 1,
+    "hour": 8.333333333333332,
+    "weather": "Sol",
+    "gold": 100,
+    "energy": 81,
+    "water": 4,
+    "plots": [
+      [
+        "item_seed_wheat",
+        0,
+        true,
+        true
+      ],
+      [
+        null,
+        0,
+        false,
+        false
+      ],
+      [
+        null,
+        0,
+        false,
+        false
+      ],
+      [
+        null,
+        0,
+        false,
+        false
+      ]
+    ],
+    "bag": {
+      "item_seed_wheat": 3,
+      "item_seed_carrot": 2,
+      "item_animal_feed": 5,
+      "item_material_wood": 8
+    },
+    "herd": {},
+    "homes": [],
+    "building": null,
+    "process": {},
+    "shipment": {},
+    "receipt": 0,
+    "seconds": 0
+  },
+  {
+    "action": "Quatro canteiros cuidados",
+    "day": 1,
+    "hour": 8.333333333333332,
+    "weather": "Sol",
+    "gold": 100,
+    "energy": 60,
+    "water": 1,
+    "plots": [
+      [
+        "item_seed_wheat",
+        0,
+        true,
+        true
+      ],
+      [
+        "item_seed_wheat",
+        0,
+        true,
+        false
+      ],
+      [
+        "item_seed_wheat",
+        0,
+        true,
+        false
+      ],
+      [
+        "item_seed_wheat",
+        0,
+        true,
+        false
+      ]
+    ],
+    "bag": {
+      "item_seed_carrot": 2,
+      "item_animal_feed": 5,
+      "item_material_wood": 8
+    },
+    "herd": {},
+    "homes": [],
+    "building": null,
+    "process": {},
+    "shipment": {},
+    "receipt": 0,
+    "seconds": 2
+  },
+  {
+    "action": "Safra em crescimento após reabrir",
+    "day": 2,
+    "hour": 8,
+    "weather": "Sol",
+    "gold": 100,
+    "energy": 100,
+    "water": 1,
+    "plots": [
+      [
+        "item_seed_wheat",
+        1,
+        false,
+        true
+      ],
+      [
+        "item_seed_wheat",
+        1,
+        false,
+        false
+      ],
+      [
+        "item_seed_wheat",
+        1,
+        false,
+        false
+      ],
+      [
+        "item_seed_wheat",
+        1,
+        false,
+        false
+      ]
+    ],
+    "bag": {
+      "item_seed_carrot": 2,
+      "item_animal_feed": 5,
+      "item_material_wood": 8
+    },
+    "herd": {},
+    "homes": [],
+    "building": null,
+    "process": {},
+    "shipment": {},
+    "receipt": 0,
+    "seconds": 9
+  },
+  {
+    "action": "Quatro canteiros cuidados",
+    "day": 2,
+    "hour": 8.666666666666664,
+    "weather": "Sol",
+    "gold": 100,
+    "energy": 92,
+    "water": 1,
+    "plots": [
+      [
+        "item_seed_wheat",
+        1,
+        true,
+        true
+      ],
+      [
+        "item_seed_wheat",
+        1,
+        true,
+        false
+      ],
+      [
+        "item_seed_wheat",
+        1,
+        true,
+        false
+      ],
+      [
+        "item_seed_wheat",
+        1,
+        true,
+        false
+      ]
+    ],
+    "bag": {
+      "item_seed_carrot": 2,
+      "item_animal_feed": 5,
+      "item_material_wood": 8
+    },
+    "herd": {},
+    "homes": [],
+    "building": null,
+    "process": {},
+    "shipment": {},
+    "receipt": 0,
+    "seconds": 27
+  },
+  {
+    "action": "Quatro canteiros cuidados",
+    "day": 3,
+    "hour": 8.666666666666664,
+    "weather": "Sol",
+    "gold": 100,
+    "energy": 92,
+    "water": 1,
+    "plots": [
+      [
+        "item_seed_wheat",
+        2,
+        true,
+        true
+      ],
+      [
+        "item_seed_wheat",
+        2,
+        true,
+        false
+      ],
+      [
+        "item_seed_wheat",
+        2,
+        true,
+        false
+      ],
+      [
+        "item_seed_wheat",
+        2,
+        true,
+        false
+      ]
+    ],
+    "bag": {
+      "item_seed_carrot": 2,
+      "item_animal_feed": 5,
+      "item_material_wood": 8
+    },
+    "herd": {},
+    "homes": [],
+    "building": null,
+    "process": {},
+    "shipment": {},
+    "receipt": 0,
+    "seconds": 54
+  },
+  {
+    "action": "Trigo colhido",
+    "day": 4,
+    "hour": 8.333333333333332,
+    "weather": "Tempestade",
+    "gold": 100,
+    "energy": 92,
+    "water": 1,
+    "plots": [
+      [
+        null,
+        0,
+        false,
+        false
+      ],
+      [
+        null,
+        0,
+        false,
+        false
+      ],
+      [
+        null,
+        0,
+        false,
+        false
+      ],
+      [
+        null,
+        0,
+        false,
+        false
+      ]
+    ],
+    "bag": {
+      "item_seed_carrot": 2,
+      "item_animal_feed": 5,
+      "item_material_wood": 8,
+      "item_crop_wheat_silver": 4,
+      "item_crop_wheat": 9
+    },
+    "herd": {},
+    "homes": [],
+    "building": null,
+    "process": {},
+    "shipment": {},
+    "receipt": 0,
+    "seconds": 70
+  },
+  {
+    "action": "Pão produzido",
+    "day": 4,
+    "hour": 8.666666666666664,
+    "weather": "Tempestade",
+    "gold": 100,
+    "energy": 92,
+    "water": 1,
+    "plots": [
+      [
+        null,
+        0,
+        false,
+        false
+      ],
+      [
+        null,
+        0,
+        false,
+        false
+      ],
+      [
+        null,
+        0,
+        false,
+        false
+      ],
+      [
+        null,
+        0,
+        false,
+        false
+      ]
+    ],
+    "bag": {
+      "item_seed_carrot": 2,
+      "item_animal_feed": 5,
+      "item_material_wood": 8,
+      "item_crop_wheat_silver": 4,
+      "item_crop_wheat": 7,
+      "item_consumable_food_bread": 1
+    },
+    "herd": {},
+    "homes": [],
+    "building": null,
+    "process": {},
+    "shipment": {},
+    "receipt": 0,
+    "seconds": 76
+  },
+  {
+    "action": "Pão e trigo despachados",
+    "day": 4,
+    "hour": 8.83333333333333,
+    "weather": "Tempestade",
+    "gold": 100,
+    "energy": 92,
+    "water": 1,
+    "plots": [
+      [
+        null,
+        0,
+        false,
+        false
+      ],
+      [
+        null,
+        0,
+        false,
+        false
+      ],
+      [
+        null,
+        0,
+        false,
+        false
+      ],
+      [
+        null,
+        0,
+        false,
+        false
+      ]
+    ],
+    "bag": {
+      "item_seed_carrot": 2,
+      "item_animal_feed": 5,
+      "item_material_wood": 8
+    },
+    "herd": {},
+    "homes": [],
+    "building": null,
+    "process": {},
+    "shipment": {
+      "item_consumable_food_bread": 1,
+      "item_crop_wheat": 7,
+      "item_crop_wheat_silver": 4
+    },
+    "receipt": 0,
+    "seconds": 79
+  },
+  {
+    "action": "Receita agrícola recebida",
+    "day": 5,
+    "hour": 8,
+    "weather": "Chuva",
+    "gold": 276,
+    "energy": 100,
+    "water": 1,
+    "plots": [
+      [
+        null,
+        0,
+        true,
+        false
+      ],
+      [
+        null,
+        0,
+        true,
+        false
+      ],
+      [
+        null,
+        0,
+        true,
+        false
+      ],
+      [
+        null,
+        0,
+        true,
+        false
+      ]
+    ],
+    "bag": {
+      "item_seed_carrot": 2,
+      "item_animal_feed": 5,
+      "item_material_wood": 8
+    },
+    "herd": {},
+    "homes": [],
+    "building": null,
+    "process": {},
+    "shipment": {},
+    "receipt": 176,
+    "seconds": 88
+  },
+  {
+    "action": "Celeiro encomendado",
+    "day": 5,
+    "hour": 8.166666666666666,
+    "weather": "Chuva",
+    "gold": 206,
+    "energy": 100,
+    "water": 1,
+    "plots": [
+      [
+        null,
+        0,
+        true,
+        false
+      ],
+      [
+        null,
+        0,
+        true,
+        false
+      ],
+      [
+        null,
+        0,
+        true,
+        false
+      ],
+      [
+        null,
+        0,
+        true,
+        false
+      ]
+    ],
+    "bag": {
+      "item_seed_carrot": 2,
+      "item_animal_feed": 5
+    },
+    "herd": {},
+    "homes": [],
+    "building": {
+      "id": "barn",
+      "ready": 6
+    },
+    "process": {},
+    "shipment": {},
+    "receipt": 176,
+    "seconds": 93
+  },
+  {
+    "action": "Cabra adotada",
+    "day": 6,
+    "hour": 8.499999999999998,
+    "weather": "Sol",
+    "gold": 26,
+    "energy": 100,
+    "water": 1,
+    "plots": [
+      [
+        null,
+        0,
+        false,
+        false
+      ],
+      [
+        null,
+        0,
+        false,
+        false
+      ],
+      [
+        null,
+        0,
+        false,
+        false
+      ],
+      [
+        null,
+        0,
+        false,
+        false
+      ]
+    ],
+    "bag": {
+      "item_seed_carrot": 2,
+      "item_animal_feed": 5
+    },
+    "herd": {
+      "animal_goat": {
+        "fed": 0,
+        "neglect": 0,
+        "days": 0,
+        "stock": 0
+      }
+    },
+    "homes": [
+      "barn"
+    ],
+    "building": null,
+    "process": {},
+    "shipment": {},
+    "receipt": 0,
+    "seconds": 111
+  },
+  {
+    "action": "Leite recolhido",
+    "day": 8,
+    "hour": 8.666666666666664,
+    "weather": "Sol",
+    "gold": 26,
+    "energy": 100,
+    "water": 1,
+    "plots": [
+      [
+        null,
+        0,
+        false,
+        false
+      ],
+      [
+        null,
+        0,
+        false,
+        false
+      ],
+      [
+        null,
+        0,
+        false,
+        false
+      ],
+      [
+        null,
+        0,
+        false,
+        false
+      ]
+    ],
+    "bag": {
+      "item_seed_carrot": 2,
+      "item_animal_feed": 3,
+      "item_animal_goat_milk": 2
+    },
+    "herd": {
+      "animal_goat": {
+        "fed": 7,
+        "neglect": 0,
+        "days": 0,
+        "stock": 0,
+        "bond": 2,
+        "remainder": 0,
+        "premium": 0
+      }
+    },
+    "homes": [
+      "barn"
+    ],
+    "building": null,
+    "process": {},
+    "shipment": {},
+    "receipt": 0,
+    "seconds": 165
+  },
+  {
+    "action": "Queijo em maturação física",
+    "day": 8,
+    "hour": 8.999999999999996,
+    "weather": "Sol",
+    "gold": 26,
+    "energy": 100,
+    "water": 1,
+    "plots": [
+      [
+        null,
+        0,
+        false,
+        false
+      ],
+      [
+        null,
+        0,
+        false,
+        false
+      ],
+      [
+        null,
+        0,
+        false,
+        false
+      ],
+      [
+        null,
+        0,
+        false,
+        false
+      ]
+    ],
+    "bag": {
+      "item_seed_carrot": 2,
+      "item_animal_feed": 3,
+      "item_animal_goat_milk": 1
+    },
+    "herd": {
+      "animal_goat": {
+        "fed": 7,
+        "neglect": 0,
+        "days": 0,
+        "stock": 0,
+        "bond": 2,
+        "remainder": 0,
+        "premium": 0
+      }
+    },
+    "homes": [
+      "barn"
+    ],
+    "building": null,
+    "process": {
+      "cheese": {
+        "ready": 9
+      }
+    },
+    "annex": "cheese",
+    "shipment": {},
+    "receipt": 0,
+    "seconds": 174
+  },
+  {
+    "action": "Lote preservado após reabrir",
+    "day": 8,
+    "hour": 8.999999999999996,
+    "weather": "Sol",
+    "gold": 26,
+    "energy": 100,
+    "water": 1,
+    "plots": [
+      [
+        null,
+        0,
+        false,
+        false
+      ],
+      [
+        null,
+        0,
+        false,
+        false
+      ],
+      [
+        null,
+        0,
+        false,
+        false
+      ],
+      [
+        null,
+        0,
+        false,
+        false
+      ]
+    ],
+    "bag": {
+      "item_seed_carrot": 2,
+      "item_animal_feed": 3,
+      "item_animal_goat_milk": 1
+    },
+    "herd": {
+      "animal_goat": {
+        "fed": 7,
+        "neglect": 0,
+        "days": 0,
+        "stock": 0,
+        "bond": 2,
+        "remainder": 0,
+        "premium": 0
+      }
+    },
+    "homes": [
+      "barn"
+    ],
+    "building": null,
+    "process": {
+      "cheese": {
+        "ready": 9
+      }
+    },
+    "annex": "cheese",
+    "shipment": {},
+    "receipt": 0,
+    "seconds": 174
+  },
+  {
+    "action": "Queijo recolhido",
+    "day": 9,
+    "hour": 8.499999999999998,
+    "weather": "Nublado",
+    "gold": 26,
+    "energy": 100,
+    "water": 1,
+    "plots": [
+      [
+        null,
+        0,
+        false,
+        false
+      ],
+      [
+        null,
+        0,
+        false,
+        false
+      ],
+      [
+        null,
+        0,
+        false,
+        false
+      ],
+      [
+        null,
+        0,
+        false,
+        false
+      ]
+    ],
+    "bag": {
+      "item_seed_carrot": 2,
+      "item_animal_feed": 3,
+      "item_animal_goat_milk": 1,
+      "item_consumable_food_goat_cheese": 1
+    },
+    "herd": {
+      "animal_goat": {
+        "fed": 7,
+        "neglect": 1,
+        "days": 0,
+        "stock": 0,
+        "bond": 0,
+        "remainder": 0,
+        "premium": 0
+      }
+    },
+    "homes": [
+      "barn"
+    ],
+    "building": null,
+    "process": {},
+    "annex": "cheese",
+    "shipment": {},
+    "receipt": 0,
+    "seconds": 200
+  },
+  {
+    "action": "Ciclo concluído",
+    "day": 10,
+    "hour": 8,
+    "weather": "Nublado",
+    "gold": 91,
+    "energy": 100,
+    "water": 1,
+    "plots": [
+      [
+        null,
+        0,
+        false,
+        false
+      ],
+      [
+        null,
+        0,
+        false,
+        false
+      ],
+      [
+        null,
+        0,
+        false,
+        false
+      ],
+      [
+        null,
+        0,
+        false,
+        false
+      ]
+    ],
+    "bag": {
+      "item_seed_carrot": 2,
+      "item_animal_feed": 3,
+      "item_animal_goat_milk": 1
+    },
+    "herd": {
+      "animal_goat": {
+        "fed": 7,
+        "neglect": 2,
+        "days": 0,
+        "stock": 0,
+        "bond": 0,
+        "remainder": 0,
+        "premium": 0
+      }
+    },
+    "homes": [
+      "barn"
+    ],
+    "building": null,
+    "process": {},
+    "shipment": {},
+    "receipt": 65,
+    "seconds": 220
+  }
+]

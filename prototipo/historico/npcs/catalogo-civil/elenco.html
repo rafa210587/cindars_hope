@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="pt-BR"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Companheiros de Vaalara · Cindar’s Hope</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at top left,#1c3332,transparent 60%),#0c171b;color:#fff3db;font:15px/1.4 "Segoe UI",sans-serif;min-height:100vh}main{max-width:1450px;margin:auto;padding:30px 4vw}header,nav,.line{display:flex;align-items:center;flex-wrap:wrap;gap:12px;justify-content:space-between}small{color:#e5b76d;letter-spacing:.2em;font-size:11px;font-weight:700}h1,h2{font:normal clamp(29px,4vw,49px)/1.15 Georgia,serif;margin:6px 0 8px}h2{font-size:26px}p{margin:0;color:#bbcec7}button,input,select,a{color:#d7e5dd;border:1px solid #415756;border-radius:7px;background:#17272b;padding:9px 13px;font:600 14px "Segoe UI",sans-serif;cursor:pointer;text-decoration:none}input{cursor:text;width:225px}input::placeholder{color:#9eb7b3}button:hover,a:hover,select:hover{border-color:#eac380;color:#ffe6ac}button[aria-pressed=true]{background:#f4cb85;color:#2b2519;border-color:#f4cb85}nav{margin:23px 0 15px;border-block:1px solid #354a48;padding:13px 0;gap:10px}.group{display:flex;gap:4px;flex-wrap:wrap}#dirs button{padding:9px 10px;min-width:38px}#grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:14px}.card{padding:0;border-radius:10px;overflow:hidden;background:#15272a;border-color:#354b49;display:block;box-shadow:0 4px 14px #0002}.card:hover{transform:translateY(-2px);border-color:#f3c77a}.scene{display:grid;place-items:center;background:#45584b;position:relative}.scene:after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse,#122b2200 46%,#10272255 100%);pointer-events:none}.scene span{position:absolute;left:10px;top:8px;font:12px monospace;color:#dcebd6aa;z-index:1}canvas{width:100%;max-width:220px;image-rendering:pixelated}.card strong{display:block;font:600 15px "Segoe UI";padding:11px 4px 4px}.card em{font:13px "Segoe UI";color:#a3cabb;display:block;padding:0 0 12px}.card[hidden], [hidden]{display:none!important}dialog{background:#101f24;border:1px solid #697867;color:#fff1d6;border-radius:14px;padding:18px;width:min(890px,96vw)}dialog::backdrop{background:#050d10db}video{display:block;background:#122025;width:100%;max-height:60vh;margin:14px auto;image-rendering:pixelated}dialog nav{margin:6px 0}select{max-width:100%}footer{margin-top:22px;color:#aec4bf}#empty{padding-block:32px}#count{color:#9ecdbb}.line{justify-content:flex-start}#close{font-size:19px;padding:4px 11px}#zoom{accent-color:#f4cb85;width:100px}#pause{min-width:100px}
+@media(max-width:1180px){#grid{grid-template-columns:repeat(5,1fr)}}@media(max-width:960px){#grid{grid-template-columns:repeat(4,1fr)}}@media(max-width:740px){#grid{grid-template-columns:repeat(3,1fr)}main{padding:18px 12px}#dirs button{padding:9px 6px;min-width:32px}}@media(max-width:540px){#grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.card strong{font-size:13px}.card em{font-size:12px}#search{width:100%}}
+</style>
+<main>
+<header><div><small>CINDAR’S HOPE &nbsp; / &nbsp; VAALARA</small><h1>Histórico · Versão civil</h1><p>Escolha um personagem para ver as lutas, as 12 habilidades e as trocas de equipamento.</p></div>
+<div class="line"><span id="count"></span><input type="search" id="search" placeholder="Buscar nome, arma ou ofício" aria-label="Buscar nome, arma ou ofício"></div></header>
+<nav><div class="group"><button id="walk">Andando</button><button id="work">Trabalhando</button></div><div id="dirs" class="group" aria-label="Direção"></div><div class="group"><button id="pause"></button><button id="step" title="Avançar um quadro" aria-label="Avançar um quadro">+1 quadro</button></div></nav>
+<div id="grid"></div><p id="empty" hidden>Nenhum companheiro encontrado. Tente outro nome, arma ou ofício.</p>
+<footer>Marcha e ofícios em oito direções · 24 quadros por ciclo · <a href="../../../personagens.html">Galeria de auditoria ↗</a></footer>
+</main>
+<dialog id="detail"><header><div><small id="occupation"></small><h2 id="name"></h2></div><button id="close" aria-label="Fechar">×</button></header>
+<nav><div class="group"><button id="combat">Habilidades</button><button id="ai">Combate da IA</button><button id="gear">Equipamentos</button></div><select id="tech" aria-label="Habilidade"></select></nav>
+<video id="movie" muted controls playsinline loop></video><p id="note"></p>
+<nav><div class="group"><button id="prev">← Anterior</button><button id="next">Próximo →</button></div><a id="more">Ver auditoria completa ↗</a></nav></dialog>
+<script src="../../../evidencia/elenco-rig/elenco.js"></script><script src="evidencia/elenco-visual/oficios.js"></script><script src="../../../evidencia/ciclos-elenco/videos.js"></script>
+<script>
+const $=id=>document.getElementById(id),pressed=(b,on)=>b.setAttribute('aria-pressed',String(on));
+const clean=t=>t.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
+const actors=elencoEquipado,dialog=$('detail'),movie=$('movie');
+let dir=6,mode='andar',paused=matchMedia('(prefers-reduced-motion: reduce)').matches,frame=0,last=0,current,tab='combat';
+const cards=actors.map((a,i)=>{
+ const b=document.createElement('button'),pic=new Image(),weapon=a.labels[0].split('/')[0].trim(),job=oficios[a.key];
+ b.className='card';b.innerHTML='<div class="scene"><span>'+String(i+1).padStart(2,'0')+'</span><canvas width="128" height="128"></canvas></div><strong></strong><em></em>';
+ b.querySelector('strong').textContent=a.name;b.querySelector('em').textContent=job+' · '+weapon;
+ b.onclick=()=>openActor(a);$('grid').append(b);
+ const ctx=b.querySelector('canvas').getContext('2d');
+ pic.onload=()=>render();pic.onerror=()=>b.querySelector('em').textContent='Falha ao carregar imagem';
+ function render(){
+   if(!pic.complete||!pic.naturalWidth||b.hidden)return;
+   ctx.drawImage(pic,frame%12*128,(dir*2+Math.floor(frame/12))*128,128,128,0,0,128,128);
+ }
+ return {a,b,pic,render,query:clean([a.name,weapon,job].join(' '))};
+});
+function update(){cards.forEach(c=>c.render());pressed($('walk'),mode==='andar');pressed($('work'),mode==='oficio');[...$('dirs').children].forEach((b,i)=>pressed(b,i===dir));$('pause').textContent=paused?'Reproduzir':'Pausar'}
+function load(action){mode=action;frame=0;cards.forEach(c=>c.pic.src='evidencia/elenco-visual/'+c.a.key+'-'+mode+'.png');update()}
+function filter(){const q=clean($('search').value.trim());let count=0;cards.forEach(c=>{c.b.hidden=!c.query.includes(q);if(!c.b.hidden)count++});$('count').textContent=count+' de '+cards.length;$('empty').hidden=!!count;update()}
+$('search').oninput=filter;
+['L','NE','N','NO','O','SO','S','SE'].forEach((label,i)=>{const b=document.createElement('button');b.textContent=label;b.onclick=()=>{dir=i;update()};$('dirs').append(b)});
+$('walk').onclick=()=>load('andar');$('work').onclick=()=>load('oficio');
+$('pause').onclick=()=>{paused=!paused;update()};$('step').onclick=()=>{paused=true;frame=(frame+1)%24;update()};
+function tick(t){if(!paused&&!dialog.open&&t-last>=60){const n=Math.floor((t-last)/60);last+=n*60;frame=(frame+n)%24;cards.forEach(c=>c.render())}else if(paused||dialog.open)last=t;requestAnimationFrame(tick)}
+function showVideo(id){
+ tab=id;for(const item of ['combat','ai','gear'])pressed($(item),item===id);
+ $('tech').hidden=id!=='combat';const key=current.key,code=$('tech').value;
+ movie.src='../../../evidencia/'+(id==='combat'?'ciclos-elenco/'+key+'-'+code:id==='gear'?'elenco-rig/'+key:'ia-elenco/'+key)+'.mp4';
+ $('more').href='../../../personagens.html?ciclo='+key+'&tecnica='+code;
+ $('note').textContent=id==='combat'?'Antes à esquerda, depois à direita. Os trechos acelerados estão marcados com 5×.':id==='gear'?'Cinco conjuntos de equipamento nas oito direções.':'Golpe leve, golpe pesado e técnica escolhida pela IA.';
+ movie.play().catch(()=>{});
+}
+function openActor(a){
+ current=a;$('name').textContent=a.name;$('occupation').textContent=oficios[a.key].toUpperCase();
+ $('tech').replaceChildren(...ciclosFilmados[a.key].map(r=>new Option(r.id+' · '+r.name,r.id)));
+ if(!dialog.open)dialog.showModal();showVideo(tab);
+}
+for(const id of ['combat','ai','gear'])$(id).onclick=()=>showVideo(id);
+$('tech').onchange=()=>showVideo('combat');
+function change(d){const list=cards.filter(c=>!c.b.hidden).map(c=>c.a);openActor(list[(list.indexOf(current)+d+list.length)%list.length])}
+$('prev').onclick=()=>change(-1);$('next').onclick=()=>change(1);
+$('close').onclick=()=>dialog.close();dialog.onclose=()=>{movie.pause();movie.removeAttribute('src');movie.load()};
+load('andar');filter();requestAnimationFrame(tick);
+</script></html>

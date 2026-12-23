@@ -1,0 +1,474 @@
+{
+  "variant": "origem",
+  "hash": "c28303a0ea7f5d41a9b9e2c5dac6b60986433d17742ea52dcd92642ad8cbc2ad",
+  "steps": [
+    {
+      "action": "Retomada",
+      "state": {
+        "scene": "town",
+        "clock": 54940.4994000287,
+        "x": 0.278,
+        "y": 0.504,
+        "hp": 100,
+        "level": 64,
+        "gold": 35947,
+        "energy": 100,
+        "run": 94,
+        "floor": 1,
+        "dead": false,
+        "shop": "shop_general_store",
+        "ring": "item_acc_ring_alihana",
+        "free": 0,
+        "root": 0,
+        "speed": 1,
+        "sprouts": []
+      }
+    },
+    {
+      "action": "Chegada pela fazenda",
+      "state": {
+        "scene": "cave",
+        "clock": 54940.97570002865,
+        "x": 0.21354166666666666,
+        "y": 0.798828125,
+        "hp": 100,
+        "level": 64,
+        "gold": 35947,
+        "energy": 100,
+        "run": 94,
+        "floor": 1,
+        "dead": false,
+        "shop": "shop_general_store",
+        "ring": "item_acc_ring_alihana",
+        "free": 0,
+        "root": 0,
+        "speed": 1,
+        "sprouts": [
+          {
+            "id": "94-1-e0",
+            "x": 0.203125,
+            "y": 0.3046875,
+            "hp": 22,
+            "dist": 1013,
+            "pending": "",
+            "uses": 0
+          },
+          {
+            "id": "94-1-e2",
+            "x": 0.22395833333333334,
+            "y": 0.3046875,
+            "hp": 22,
+            "dist": 1013,
+            "pending": "",
+            "uses": 0
+          },
+          {
+            "id": "94-1-e1",
+            "x": 0.203125,
+            "y": 0.2734375,
+            "hp": 22,
+            "dist": 1076,
+            "pending": "",
+            "uses": 0
+          },
+          {
+            "id": "94-1-e3",
+            "x": 0.22395833333333334,
+            "y": 0.2734375,
+            "hp": 22,
+            "dist": 1076,
+            "pending": "",
+            "uses": 0
+          }
+        ]
+      }
+    },
+    {
+      "action": "Aproximação",
+      "state": {
+        "scene": "cave",
+        "clock": 54940.97570002865,
+        "x": 0.21354166666666666,
+        "y": 0.798828125,
+        "hp": 100,
+        "level": 64,
+        "gold": 35947,
+        "energy": 100,
+        "run": 94,
+        "floor": 1,
+        "dead": false,
+        "shop": "shop_general_store",
+        "ring": "item_acc_ring_alihana",
+        "free": 0,
+        "root": 0,
+        "speed": 1,
+        "sprouts": [
+          {
+            "id": "94-1-e0",
+            "x": 0.203125,
+            "y": 0.3046875,
+            "hp": 22,
+            "dist": 1013,
+            "pending": "",
+            "uses": 0
+          },
+          {
+            "id": "94-1-e2",
+            "x": 0.22395833333333334,
+            "y": 0.3046875,
+            "hp": 22,
+            "dist": 1013,
+            "pending": "",
+            "uses": 0
+          },
+          {
+            "id": "94-1-e1",
+            "x": 0.203125,
+            "y": 0.2734375,
+            "hp": 22,
+            "dist": 1076,
+            "pending": "",
+            "uses": 0
+          },
+          {
+            "id": "94-1-e3",
+            "x": 0.22395833333333334,
+            "y": 0.2734375,
+            "hp": 22,
+            "dist": 1076,
+            "pending": "",
+            "uses": 0
+          }
+        ]
+      }
+    },
+    {
+      "action": "Aproximação",
+      "state": {
+        "scene": "cave",
+        "clock": 54944.16550002885,
+        "x": 0.24981804389101891,
+        "y": 0.6271891714439439,
+        "hp": 99,
+        "level": 64,
+        "gold": 35947,
+        "energy": 100,
+        "run": 94,
+        "floor": 1,
+        "dead": false,
+        "shop": "shop_general_store",
+        "ring": "item_acc_ring_alihana",
+        "free": 0,
+        "root": 0,
+        "speed": 1,
+        "sprouts": [
+          {
+            "id": "94-1-e2",
+            "x": 0.20999923721669767,
+            "y": 0.3125177809791393,
+            "hp": 22,
+            "dist": 656,
+            "pending": "",
+            "uses": 0
+          },
+          {
+            "id": "94-1-e0",
+            "x": 0.1907101550097635,
+            "y": 0.31741208573690605,
+            "hp": 22,
+            "dist": 660,
+            "pending": "",
+            "uses": 0
+          },
+          {
+            "id": "94-1-e3",
+            "x": 0.21240967668380678,
+            "y": 0.2878574944031595,
+            "hp": 22,
+            "dist": 704,
+            "pending": "",
+            "uses": 0
+          },
+          {
+            "id": "94-1-e1",
+            "x": 0.19493624141390953,
+            "y": 0.291652838185924,
+            "hp": 22,
+            "dist": 708,
+            "pending": "",
+            "uses": 0
+          }
+        ]
+      }
+    },
+    {
+      "action": "Aproximação",
+      "state": {
+        "scene": "cave",
+        "clock": 54947.463500028854,
+        "x": 0.24999999999999117,
+        "y": 0.43518050522899526,
+        "hp": 96,
+        "level": 64,
+        "gold": 35947,
+        "energy": 100,
+        "run": 94,
+        "floor": 1,
+        "dead": false,
+        "shop": "shop_general_store",
+        "ring": "item_acc_ring_alihana",
+        "free": 0,
+        "root": 0,
+        "speed": 1,
+        "sprouts": [
+          {
+            "id": "94-1-e2",
+            "x": 0.1960535785901786,
+            "y": 0.3258155065612578,
+            "hp": 22,
+            "dist": 279,
+            "pending": "",
+            "uses": 0
+          },
+          {
+            "id": "94-1-e0",
+            "x": 0.18327878614604445,
+            "y": 0.32502886148588495,
+            "hp": 22,
+            "dist": 305,
+            "pending": "",
+            "uses": 0
+          },
+          {
+            "id": "94-1-e3",
+            "x": 0.19658011785119214,
+            "y": 0.30496114294655224,
+            "hp": 22,
+            "dist": 313,
+            "pending": "",
+            "uses": 0
+          },
+          {
+            "id": "94-1-e1",
+            "x": 0.18288915122483995,
+            "y": 0.30511545395567036,
+            "hp": 22,
+            "dist": 337,
+            "pending": "",
+            "uses": 0
+          }
+        ]
+      }
+    },
+    {
+      "action": "Aproximação",
+      "state": {
+        "scene": "cave",
+        "clock": 54950.76540002871,
+        "x": 0.23058206232769218,
+        "y": 0.32890015113040016,
+        "hp": 89,
+        "level": 64,
+        "gold": 35947,
+        "energy": 97.1027999997139,
+        "run": 94,
+        "floor": 1,
+        "dead": false,
+        "shop": "shop_general_store",
+        "ring": "item_acc_ring_alihana",
+        "free": 0,
+        "root": 0,
+        "speed": 1,
+        "sprouts": [
+          {
+            "id": "94-1-e3",
+            "x": 0.22320501450044294,
+            "y": 0.3150469856809983,
+            "hp": 22,
+            "dist": 36,
+            "pending": "",
+            "uses": 1
+          },
+          {
+            "id": "94-1-e0",
+            "x": 0.21267713281010442,
+            "y": 0.3283370957760623,
+            "hp": 22,
+            "dist": 55,
+            "pending": "",
+            "uses": 1
+          },
+          {
+            "id": "94-1-e1",
+            "x": 0.2126771328101044,
+            "y": 0.3080245957760623,
+            "hp": 22,
+            "dist": 70,
+            "pending": "",
+            "uses": 0
+          }
+        ]
+      }
+    },
+    {
+      "action": "Após agarrão",
+      "state": {
+        "scene": "cave",
+        "clock": 54954.51230002881,
+        "x": 0.23058206232769218,
+        "y": 0.32890015113040016,
+        "hp": 78,
+        "level": 64,
+        "gold": 35947,
+        "energy": 100,
+        "run": 94,
+        "floor": 1,
+        "dead": false,
+        "shop": "shop_general_store",
+        "ring": "item_acc_ring_alihana",
+        "free": 0,
+        "root": 0.002599999905214645,
+        "speed": 0,
+        "sprouts": [
+          {
+            "id": "94-1-e3",
+            "x": 0.22320501450044294,
+            "y": 0.3150469856809983,
+            "hp": 22,
+            "dist": 36,
+            "pending": "",
+            "uses": 2
+          },
+          {
+            "id": "94-1-e0",
+            "x": 0.20966334783377627,
+            "y": 0.3353594856809983,
+            "hp": 22,
+            "dist": 66,
+            "pending": "",
+            "uses": 1
+          },
+          {
+            "id": "94-1-e1",
+            "x": 0.20966334783377627,
+            "y": 0.3150469856809983,
+            "hp": 22,
+            "dist": 70,
+            "pending": "",
+            "uses": 0
+          }
+        ]
+      }
+    },
+    {
+      "action": "Final",
+      "state": {
+        "scene": "cave",
+        "clock": 54954.96460002876,
+        "x": 0.23058206232769218,
+        "y": 0.32890015113040016,
+        "hp": 76,
+        "level": 64,
+        "gold": 35947,
+        "energy": 100,
+        "run": 94,
+        "floor": 1,
+        "dead": false,
+        "shop": "shop_general_store",
+        "ring": "item_acc_ring_alihana",
+        "free": 0,
+        "root": 0,
+        "speed": 1,
+        "sprouts": [
+          {
+            "id": "94-1-e3",
+            "x": 0.22320501450044294,
+            "y": 0.3150469856809983,
+            "hp": 22,
+            "dist": 36,
+            "pending": "action_blackroot_sprout_melee",
+            "uses": 2
+          },
+          {
+            "id": "94-1-e0",
+            "x": 0.20966334783377627,
+            "y": 0.3353594856809983,
+            "hp": 22,
+            "dist": 66,
+            "pending": "",
+            "uses": 1
+          },
+          {
+            "id": "94-1-e1",
+            "x": 0.20966334783377627,
+            "y": 0.3150469856809983,
+            "hp": 22,
+            "dist": 70,
+            "pending": "",
+            "uses": 0
+          }
+        ]
+      }
+    }
+  ],
+  "errors": [],
+  "events": [
+    {
+      "clock": 54949.86300002885,
+      "kind": "impact",
+      "actor": "player",
+      "target": "94-1-e2",
+      "art": "weapon_staff_meteoric",
+      "amount": 22,
+      "hp": 93,
+      "root": 0,
+      "x": 0.23058206232769218,
+      "y": 0.32890015113040016
+    },
+    {
+      "clock": 54952.413400028716,
+      "kind": "windup",
+      "actor": "94-1-e3",
+      "target": "player",
+      "art": "action_blackroot_sprout_special",
+      "hp": 84,
+      "root": 0,
+      "x": 0.23058206232769218,
+      "y": 0.32890015113040016
+    },
+    {
+      "clock": 54953.01490002871,
+      "kind": "release",
+      "actor": "94-1-e3",
+      "target": "action_blackroot_sprout_special",
+      "art": "action_blackroot_sprout_special",
+      "hp": 81,
+      "root": 1.5,
+      "x": 0.23058206232769218,
+      "y": 0.32890015113040016
+    },
+    {
+      "clock": 54953.01490002871,
+      "kind": "impact",
+      "actor": "94-1-e3",
+      "target": "player",
+      "art": "action_blackroot_sprout_special",
+      "amount": 1,
+      "hp": 81,
+      "root": 1.5,
+      "x": 0.23058206232769218,
+      "y": 0.32890015113040016
+    },
+    {
+      "clock": 54953.01490002871,
+      "kind": "hit",
+      "actor": "94-1-e3",
+      "target": "player",
+      "art": "action_blackroot_sprout_special",
+      "hp": 81,
+      "root": 1.5,
+      "x": 0.23058206232769218,
+      "y": 0.32890015113040016
+    }
+  ]
+}

@@ -1,0 +1,363 @@
+{
+  "start": {
+    "world": 1492271417,
+    "run": 188,
+    "floor": 75,
+    "scene": "cave",
+    "day": 1837,
+    "level": 74,
+    "xp": 851,
+    "points": 0,
+    "kills": 8793,
+    "gold": 230071,
+    "mana": 163,
+    "hp": 145,
+    "energy": 54.08380000001193,
+    "checkpoints": [
+      1,
+      5,
+      10,
+      15,
+      20,
+      25,
+      30,
+      35,
+      40,
+      45,
+      50,
+      55,
+      60,
+      65,
+      70,
+      75,
+      80,
+      85,
+      90,
+      95,
+      100,
+      101
+    ],
+    "ranks": {
+      "magic_mana_well": 4,
+      "magic_arcane_edge": 5,
+      "magic_fire_spark": 3,
+      "magic_quick_channel": 2,
+      "magic_ice_bind": 1,
+      "magic_lightning_chain": 2,
+      "magic_toxic_cloud": 3,
+      "magic_elemental_ward": 1,
+      "ranged_steady_hand": 4,
+      "ranged_marked_prey": 3,
+      "ranged_long_sight": 1,
+      "ranged_charged_shot": 3,
+      "ranged_quick_nock": 2,
+      "ranged_line_piercer": 1,
+      "melee_iron_grip": 2,
+      "melee_guarded_stance": 2,
+      "ranged_bleeding_arrow": 3
+    },
+    "equipment": {
+      "right": "weapon_staff_meteoric",
+      "left": null,
+      "worn": {
+        "armor": "item_armor_robe_meteoric",
+        "ring": "item_acc_ring_alihana",
+        "amulet": "item_acc_amulet_senya"
+      },
+      "durability": {
+        "weapon_sword_steel": 86,
+        "weapon_sword_iron": 0,
+        "weapon_dagger_copper": 93,
+        "weapon_sword_mithril": 0,
+        "weapon_bow_basic": 11,
+        "weapon_axe_blackstone": 4,
+        "weapon_bow_meteoric": 69,
+        "weapon_staff_meteoric": 92
+      }
+    },
+    "bag": {
+      "item_blackstone_corrupted_shard": 297,
+      "item_essence_fire": 126,
+      "item_material_bromecian_alloy": 182,
+      "item_shop_armor_leather": 1,
+      "item_armor_medium_bromecian": 2,
+      "item_essence_void": 193,
+      "item_relic_kanthor": 2,
+      "item_fruto_mana": 1,
+      "item_acc_amulet_kanthor": 2,
+      "item_seed_wheat": 1,
+      "item_veil_that_does_not_exist": 1,
+      "item_crop_brigandini_grape": 15,
+      "item_gift_candle": 2,
+      "item_animal_wool": 29,
+      "item_animal_wool_premium": 5,
+      "item_essence_arcane": 58,
+      "item_consumable_food_bread": 3,
+      "item_ammo_arrow_wood": 46,
+      "item_material_stone": 533,
+      "item_material_wyrmling_scale": 311,
+      "item_material_void_ichor": 503,
+      "item_acc_ring_thoren": 1,
+      "item_material_night_essence": 159,
+      "item_dish_vigil_soup": 1,
+      "item_material_rot_gland": 163,
+      "item_acc_amulet_nyx": 1,
+      "item_shield_bromecian_kite": 1,
+      "item_consumable_potion_hp_small": 17
+    },
+    "egg": false,
+    "eggDay": null,
+    "hatched": true
+  },
+  "end": {
+    "world": 1492271417,
+    "run": 188,
+    "floor": 80,
+    "scene": "cave",
+    "day": 1873,
+    "level": 75,
+    "xp": 28163,
+    "points": 0,
+    "kills": 9070,
+    "gold": 224520,
+    "mana": 8,
+    "hp": 117,
+    "energy": 77.49259999999398,
+    "checkpoints": [
+      1,
+      5,
+      10,
+      15,
+      20,
+      25,
+      30,
+      35,
+      40,
+      45,
+      50,
+      55,
+      60,
+      65,
+      70,
+      75,
+      80,
+      85,
+      90,
+      95,
+      100,
+      101
+    ],
+    "ranks": {
+      "magic_mana_well": 4,
+      "magic_arcane_edge": 5,
+      "magic_fire_spark": 3,
+      "magic_quick_channel": 2,
+      "magic_ice_bind": 1,
+      "magic_lightning_chain": 2,
+      "magic_toxic_cloud": 3,
+      "magic_elemental_ward": 1,
+      "ranged_steady_hand": 4,
+      "ranged_marked_prey": 3,
+      "ranged_long_sight": 1,
+      "ranged_charged_shot": 3,
+      "ranged_quick_nock": 2,
+      "ranged_line_piercer": 1,
+      "melee_iron_grip": 2,
+      "melee_guarded_stance": 2,
+      "ranged_bleeding_arrow": 3
+    },
+    "equipment": {
+      "right": "weapon_staff_meteoric",
+      "left": null,
+      "worn": {
+        "armor": "item_armor_robe_meteoric",
+        "ring": "item_acc_ring_alihana",
+        "amulet": "item_acc_amulet_senya"
+      },
+      "durability": {
+        "weapon_sword_steel": 76,
+        "weapon_sword_iron": 0,
+        "weapon_dagger_copper": 93,
+        "weapon_sword_mithril": 0,
+        "weapon_bow_basic": 11,
+        "weapon_axe_blackstone": 4,
+        "weapon_bow_meteoric": 80,
+        "weapon_staff_meteoric": 44
+      }
+    },
+    "bag": {
+      "item_blackstone_corrupted_shard": 297,
+      "item_essence_fire": 126,
+      "item_material_bromecian_alloy": 183,
+      "item_shop_armor_leather": 1,
+      "item_armor_medium_bromecian": 2,
+      "item_essence_void": 198,
+      "item_relic_kanthor": 2,
+      "item_fruto_mana": 1,
+      "item_acc_amulet_kanthor": 2,
+      "item_seed_wheat": 1,
+      "item_veil_that_does_not_exist": 1,
+      "item_crop_brigandini_grape": 16,
+      "item_gift_candle": 2,
+      "item_animal_wool": 29,
+      "item_animal_wool_premium": 5,
+      "item_essence_arcane": 62,
+      "item_consumable_food_bread": 3,
+      "item_ammo_arrow_wood": 68,
+      "item_material_stone": 594,
+      "item_material_wyrmling_scale": 328,
+      "item_material_void_ichor": 653,
+      "item_acc_ring_thoren": 1,
+      "item_material_night_essence": 212,
+      "item_dish_vigil_soup": 1,
+      "item_material_rot_gland": 174,
+      "item_acc_amulet_nyx": 1,
+      "item_consumable_potion_hp_small": 5,
+      "item_shield_bromecian_kite": 1
+    },
+    "egg": false,
+    "eggDay": null,
+    "hatched": true
+  },
+  "activeMs": 2700554.0426000105,
+  "wallMinutes": 62.262116666666664,
+  "xpLossObserved": {
+    "defeatsWithReceipt": 0,
+    "total": 0,
+    "allDefeatsCovered": true
+  },
+  "floors": {
+    "70": {
+      "activeMs": 971456,
+      "level": 74,
+      "run": 188
+    },
+    "71": {
+      "activeMs": 1431108,
+      "level": 74,
+      "run": 188
+    },
+    "72": {
+      "activeMs": 1694768,
+      "level": 74,
+      "run": 188
+    },
+    "75": {
+      "activeMs": 0,
+      "level": 74,
+      "run": 188
+    },
+    "76": {
+      "activeMs": 115196,
+      "level": 74,
+      "run": 188
+    },
+    "77": {
+      "activeMs": 189864,
+      "level": 74,
+      "run": 188
+    },
+    "78": {
+      "activeMs": 511092,
+      "level": 74,
+      "run": 188
+    },
+    "79": {
+      "activeMs": 608763,
+      "level": 74,
+      "run": 188
+    },
+    "80": {
+      "activeMs": 741080,
+      "level": 74,
+      "run": 188
+    }
+  },
+  "adjacentDescents": [
+    {
+      "run": 188,
+      "from": 75,
+      "to": 76,
+      "activeMs": 115196
+    },
+    {
+      "run": 188,
+      "from": 76,
+      "to": 77,
+      "activeMs": 189864
+    },
+    {
+      "run": 188,
+      "from": 77,
+      "to": 78,
+      "activeMs": 511092
+    },
+    {
+      "run": 188,
+      "from": 78,
+      "to": 79,
+      "activeMs": 608763
+    },
+    {
+      "run": 188,
+      "from": 79,
+      "to": 80,
+      "activeMs": 741080
+    },
+    {
+      "run": 188,
+      "from": 70,
+      "to": 71,
+      "activeMs": 1431108
+    },
+    {
+      "run": 188,
+      "from": 71,
+      "to": 72,
+      "activeMs": 1694768
+    },
+    {
+      "run": 188,
+      "from": 75,
+      "to": 76,
+      "activeMs": 1880456
+    },
+    {
+      "run": 188,
+      "from": 76,
+      "to": 77,
+      "activeMs": 1932108
+    },
+    {
+      "run": 188,
+      "from": 77,
+      "to": 78,
+      "activeMs": 1970829
+    },
+    {
+      "run": 188,
+      "from": 78,
+      "to": 79,
+      "activeMs": 2289685
+    },
+    {
+      "run": 188,
+      "from": 79,
+      "to": 80,
+      "activeMs": 2514555
+    }
+  ],
+  "spells": {},
+  "training": [],
+  "nests": [],
+  "defeatsCount": 0,
+  "defeatsByRun": [],
+  "potions": {
+    "attempts": 112,
+    "correctCountAndHp": 112,
+    "hpRestored": 5918
+  },
+  "timeCorrections": [],
+  "restored": true,
+  "sha256": "812e8d6d1423d9e000deb65241e73b7a3b27a93d7091a140777d9fe15d1bd68e"
+}

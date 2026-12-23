@@ -1,0 +1,5653 @@
+{
+  "method": "Bancada determinística isolada. Saves reais de R8/9/12/15. Quatro sementes, aberturas 0 e 1 s, entrada de ataque a cada 0,5 s e cap de 75 s. Vigor/mana/PV cheios. Arco e magia começam a 190 px; espada e híbrido a 36. Sem outros habitantes iniciais, armadilha, esquiva, bloqueio, regeneração de recursos ou consumível artificial; invocações do chefe preservadas.",
+  "summary": [
+    {
+      "style": "espada",
+      "total": 8,
+      "wins": 8,
+      "kos": 0,
+      "ttk": [
+        6,
+        6.5
+      ],
+      "resolutions": [
+        3,
+        3
+      ],
+      "resolvedPhase": [
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "style": "arco",
+      "total": 8,
+      "wins": 8,
+      "kos": 0,
+      "ttk": [
+        6.5,
+        7
+      ],
+      "resolutions": [
+        3,
+        3
+      ],
+      "resolvedPhase": [
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "style": "magia",
+      "total": 8,
+      "wins": 0,
+      "kos": 8,
+      "ttk": null,
+      "resolutions": [
+        4,
+        4
+      ],
+      "resolvedPhase": [
+        1
+      ]
+    },
+    {
+      "style": "híbrido",
+      "total": 8,
+      "wins": 8,
+      "kos": 0,
+      "ttk": [
+        6,
+        6
+      ],
+      "resolutions": [
+        3,
+        3
+      ],
+      "resolvedPhase": [
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "style": "arco e gelo",
+      "total": 8,
+      "wins": 8,
+      "kos": 0,
+      "ttk": [
+        6,
+        6
+      ],
+      "resolutions": [
+        3,
+        3
+      ],
+      "resolvedPhase": [
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "style": "gelo",
+      "total": 8,
+      "wins": 0,
+      "kos": 0,
+      "ttk": null,
+      "resolutions": [
+        13,
+        13
+      ],
+      "resolvedPhase": [
+        1
+      ]
+    },
+    {
+      "style": "grimório e corrente",
+      "total": 8,
+      "wins": 0,
+      "kos": 0,
+      "ttk": null,
+      "resolutions": [
+        13,
+        13
+      ],
+      "resolvedPhase": [
+        1
+      ]
+    }
+  ],
+  "trials": [
+    {
+      "round": 15,
+      "style": "espada",
+      "seed": 1492271417,
+      "opening": 0,
+      "level": 63,
+      "weapon": "weapon_sword_steel",
+      "spell": "spell_heal",
+      "durability": 80,
+      "arrows": 3,
+      "baseHp": 830,
+      "won": true,
+      "dead": false,
+      "time": 6.55,
+      "ttk": 6.5,
+      "hpLeft": 0,
+      "phases": [
+        1,
+        2,
+        3
+      ],
+      "starts": 3,
+      "completed": 3,
+      "phaseMoves": [
+        {
+          "stage": "preparo",
+          "phase": 1,
+          "id": "action_draconic_elder_melee",
+          "time": 0.05
+        },
+        {
+          "stage": "resolução",
+          "phase": 1,
+          "id": "action_draconic_elder_melee",
+          "time": 0.55
+        },
+        {
+          "stage": "preparo",
+          "phase": 2,
+          "id": "pounce",
+          "time": 3
+        },
+        {
+          "stage": "resolução",
+          "phase": 2,
+          "id": "pounce",
+          "time": 3.85
+        },
+        {
+          "stage": "preparo",
+          "phase": 3,
+          "id": "action_draconic_elder_special",
+          "time": 5
+        },
+        {
+          "stage": "resolução",
+          "phase": 3,
+          "id": "action_draconic_elder_special",
+          "time": 5.8
+        }
+      ],
+      "damage": 88
+    },
+    {
+      "round": 15,
+      "style": "espada",
+      "seed": 1492271417,
+      "opening": 1,
+      "level": 63,
+      "weapon": "weapon_sword_steel",
+      "spell": "spell_heal",
+      "durability": 80,
+      "arrows": 3,
+      "baseHp": 830,
+      "won": true,
+      "dead": false,
+      "time": 6.05,
+      "ttk": 6,
+      "hpLeft": 0,
+      "phases": [
+        1,
+        2,
+        3
+      ],
+      "starts": 3,
+      "completed": 3,
+      "phaseMoves": [
+        {
+          "stage": "preparo",
+          "phase": 1,
+          "id": "action_draconic_elder_melee",
+          "time": 1
+        },
+        {
+          "stage": "resolução",
+          "phase": 1,
+          "id": "action_draconic_elder_melee",
+          "time": 1.5
+        },
+        {
+          "stage": "preparo",
+          "phase": 2,
+          "id": "pounce",
+          "time": 3
+        },
+        {
+          "stage": "resolução",
+          "phase": 2,
+          "id": "pounce",
+          "time": 3.85
+        },
+        {
+          "stage": "preparo",
+          "phase": 3,
+          "id": "action_draconic_elder_special",
+          "time": 5
+        },
+        {
+          "stage": "resolução",
+          "phase": 3,
+          "id": "action_draconic_elder_special",
+          "time": 5.8
+        }
+      ],
+      "damage": 70
+    },
+    {
+      "round": 15,
+      "style": "espada",
+      "seed": 1377371928,
+      "opening": 0,
+      "level": 63,
+      "weapon": "weapon_sword_steel",
+      "spell": "spell_heal",
+      "durability": 80,
+      "arrows": 3,
+      "baseHp": 830,
+      "won": true,
+      "dead": false,
+      "time": 6.55,
+      "ttk": 6.5,
+      "hpLeft": 0,
+      "phases": [
+        1,
+        2,
+        3
+      ],
+      "starts": 3,
+      "completed": 3,
+      "phaseMoves": [
+        {
+          "stage": "preparo",
+          "phase": 1,
+          "id": "action_draconic_elder_melee",
+          "time": 0.05
+        },
+        {
+          "stage": "resolução",
+          "phase": 1,
+          "id": "action_draconic_elder_melee",
+          "time": 0.55
+        },
+        {
+          "stage": "preparo",
+          "phase": 2,
+          "id": "pounce",
+          "time": 3
+        },
+        {
+          "stage": "resolução",
+          "phase": 2,
+          "id": "pounce",
+          "time": 3.85
+        },
+        {
+          "stage": "preparo",
+          "phase": 3,
+          "id": "action_draconic_elder_special",
+          "time": 5
+        },
+        {
+          "stage": "resolução",
+          "phase": 3,
+          "id": "action_draconic_elder_special",
+          "time": 5.8
+        }
+      ],
+      "damage": 88
+    },
+    {
+      "round": 15,
+      "style": "espada",
+      "seed": 1377371928,
+      "opening": 1,
+      "level": 63,
+      "weapon": "weapon_sword_steel",
+      "spell": "spell_heal",
+      "durability": 80,
+      "arrows": 3,
+      "baseHp": 830,
+      "won": true,
+      "dead": false,
+      "time": 6.05,
+      "ttk": 6,
+      "hpLeft": 0,
+      "phases": [
+        1,
+        2,
+        3
+      ],
+      "starts": 3,
+      "completed": 3,
+      "phaseMoves": [
+        {
+          "stage": "preparo",
+          "phase": 1,
+          "id": "action_draconic_elder_melee",
+          "time": 1
+        },
+        {
+          "stage": "resolução",
+          "phase": 1,
+          "id": "action_draconic_elder_melee",
+          "time": 1.5
+        },
+        {
+          "stage": "preparo",
+          "phase": 2,
+          "id": "pounce",
+          "time": 3
+        },
+        {
+          "stage": "resolução",
+          "phase": 2,
+          "id": "pounce",
+          "time": 3.85
+        },
+        {
+          "stage": "preparo",
+          "phase": 3,
+          "id": "action_draconic_elder_special",
+          "time": 5
+        },
+        {
+          "stage": "resolução",
+          "phase": 3,
+          "id": "action_draconic_elder_special",
+          "time": 5.8
+        }
+      ],
+      "damage": 70
+    },
+    {
+      "round": 15,
+      "style": "espada",
+      "seed": 1933287346,
+      "opening": 0,
+      "level": 63,
+      "weapon": "weapon_sword_steel",
+      "spell": "spell_heal",
+      "durability": 80,
+      "arrows": 3,
+      "baseHp": 830,
+      "won": true,
+      "dead": false,
+      "time": 6.55,
+      "ttk": 6.5,
+      "hpLeft": 0,
+      "phases": [
+        1,
+        2,
+        3
+      ],
+      "starts": 3,
+      "completed": 3,
+      "phaseMoves": [
+        {
+          "stage": "preparo",
+          "phase": 1,
+          "id": "action_draconic_elder_melee",
+          "time": 0.05
+        },
+        {
+          "stage": "resolução",
+          "phase": 1,
+          "id": "action_draconic_elder_melee",
+          "time": 0.55
+        },
+        {
+          "stage": "preparo",
+          "phase": 2,
+          "id": "pounce",
+          "time": 3
+        },
+        {
+          "stage": "resolução",
+          "phase": 2,
+          "id": "pounce",
+          "time": 3.85
+        },
+        {
+          "stage": "preparo",
+          "phase": 3,
+          "id": "action_draconic_elder_special",
+          "time": 5
+        },
+        {
+          "stage": "resolução",
+          "phase": 3,
+          "id": "action_draconic_elder_special",
+          "time": 5.8
+        }
+      ],
+      "damage": 88
+    },
+    {
+      "round": 15,
+      "style": "espada",
+      "seed": 1933287346,
+      "opening": 1,
+      "level": 63,
+      "weapon": "weapon_sword_steel",
+      "spell": "spell_heal",
+      "durability": 80,
+      "arrows": 3,
+      "baseHp": 830,
+      "won": true,
+      "dead": false,
+      "time": 6.05,
+      "ttk": 6,
+      "hpLeft": 0,
+      "phases": [
+        1,
+        2,
+        3
+      ],
+      "starts": 3,
+      "completed": 3,
+      "phaseMoves": [
+        {
+          "stage": "preparo",
+          "phase": 1,
+          "id": "action_draconic_elder_melee",
+          "time": 1
+        },
+        {
+          "stage": "resolução",
+          "phase": 1,
+          "id": "action_draconic_elder_melee",
+          "time": 1.5
+        },
+        {
+          "stage": "preparo",
+          "phase": 2,
+          "id": "pounce",
+          "time": 3
+        },
+        {
+          "stage": "resolução",
+          "phase": 2,
+          "id": "pounce",
+          "time": 3.85
+        },
+        {
+          "stage": "preparo",
+          "phase": 3,
+          "id": "action_draconic_elder_special",
+          "time": 5
+        },
+        {
+          "stage": "resolução",
+          "phase": 3,
+          "id": "action_draconic_elder_special",
+          "time": 5.8
+        }
+      ],
+      "damage": 70
+    },
+    {
+      "round": 15,
+      "style": "espada",
+      "seed": 900624490,
+      "opening": 0,
+      "level": 63,
+      "weapon": "weapon_sword_steel",
+      "spell": "spell_heal",
+      "durability": 80,
+      "arrows": 3,
+      "baseHp": 830,
+      "won": true,
+      "dead": false,
+      "time": 6.55,
+      "ttk": 6.5,
+      "hpLeft": 0,
+      "phases": [
+        1,
+        2,
+        3
+      ],
+      "starts": 3,
+      "completed": 3,
+      "phaseMoves": [
+        {
+          "stage": "preparo",
+          "phase": 1,
+          "id": "action_draconic_elder_melee",
+          "time": 0.05
+        },
+        {
+          "stage": "resolução",
+          "phase": 1,
+          "id": "action_draconic_elder_melee",
+          "time": 0.55
+        },
+        {
+          "stage": "preparo",
+          "phase": 2,
+          "id": "pounce",
+          "time": 3
+        },
+        {
+          "stage": "resolução",
+          "phase": 2,
+          "id": "pounce",
+          "time": 3.85
+        },
+        {
+          "stage": "preparo",
+          "phase": 3,
+          "id": "action_draconic_elder_special",
+          "time": 5
+        },
+        {
+          "stage": "resolução",
+          "phase": 3,
+          "id": "action_draconic_elder_special",
+          "time": 5.8
+        }
+      ],
+      "damage": 88
+    },
+    {
+      "round": 15,
+      "style": "espada",
+      "seed": 900624490,
+      "opening": 1,
+      "level": 63,
+      "weapon": "weapon_sword_steel",
+      "spell": "spell_heal",
+      "durability": 80,
+      "arrows": 3,
+      "baseHp": 830,
+      "won": true,
+      "dead": false,
+      "time": 6.05,
+      "ttk": 6,
+      "hpLeft": 0,
+      "phases": [
+        1,
+        2,
+        3
+      ],
+      "starts": 3,
+      "completed": 3,
+      "phaseMoves": [
+        {
+          "stage": "preparo",
+          "phase": 1,
+          "id": "action_draconic_elder_melee",
+          "time": 1
+        },
+        {
+          "stage": "resolução",
+          "phase": 1,
+          "id": "action_draconic_elder_melee",
+          "time": 1.5
+        },
+        {
+          "stage": "preparo",
+          "phase": 2,
+          "id": "pounce",
+          "time": 3
+        },
+        {
+          "stage": "resolução",
+          "phase": 2,
+          "id": "pounce",
+          "time": 3.85
+        },
+        {
+          "stage": "preparo",
+          "phase": 3,
+          "id": "action_draconic_elder_special",
+          "time": 5
+        },
+        {
+          "stage": "resolução",
+          "phase": 3,
+          "id": "action_draconic_elder_special",
+          "time": 5.8
+        }
+      ],
+      "damage": 70
+    },
+    {
+      "round": 9,
+      "style": "arco",
+      "seed": 1492271417,
+      "opening": 0,
+      "level": 50,
+      "weapon": "weapon_bow_basic",
+      "spell": "spell_ice_spike",
+      "durability": 31,
+      "arrows": 21,
+      "baseHp": 830,
+      "won": true,
+      "dead": false,
+      "time": 7.05,
+      "ttk": 7,
+      "hpLeft": 0,
+      "phases": [
+        1,
+        2,
+        3
+      ],
+      "starts": 3,
+      "completed": 3,
+      "phaseMoves": [
+        {
+          "stage": "preparo",
+          "phase": 1,
+          "id": "action_draconic_elder_kin_elder_breath",
+          "time": 0.45
+        },
+        {
+          "stage": "resolução",
+          "phase": 1,
+          "id": "action_draconic_elder_kin_elder_breath",
+          "time": 1.3
+        },
+        {
+          "stage": "preparo",
+          "phase": 2,
+          "id": "pounce",
+          "time": 3.05
+        },
+        {
+          "stage": "resolução",
+          "phase": 2,
+          "id": "pounce",
+          "time": 3.95
+        },
+        {
+          "stage": "preparo",
+          "phase": 3,
+          "id": "action_draconic_elder_special",
+          "time": 5.55
+        },
+        {
+          "stage": "resolução",
+          "phase": 3,
+          "id": "action_draconic_elder_special",
+          "time": 6.4
+        }
+      ],
+      "damage": 72
+    },
+    {
+      "round": 9,
+      "style": "arco",
+      "seed": 1492271417,
+      "opening": 1,
+      "level": 50,
+      "weapon": "weapon_bow_basic",
+      "spell": "spell_ice_spike",
+      "durability": 31,
+      "arrows": 21,
+      "baseHp": 830,
+      "won": true,
+      "dead": false,
+      "time": 7.05,
+      "ttk": 7,
+      "hpLeft": 0,
+      "phases": [
+        1,
+        2,
+        3
+      ],
+      "starts": 3,
+      "completed": 3,
+      "phaseMoves": [
+        {
+          "stage": "preparo",
+          "phase": 1,
+          "id": "action_draconic_elder_kin_elder_breath",
+          "time": 1.05
+        },
+        {
+          "stage": "resolução",
+          "phase": 1,
+          "id": "action_draconic_elder_kin_elder_breath",
+          "time": 1.9
+        },
+        {
+          "stage": "preparo",
+          "phase": 2,
+          "id": "pounce",
+          "time": 3.55
+        },
+        {
+          "stage": "resolução",
+          "phase": 2,
+          "id": "pounce",
+          "time": 4.45
+        },
+        {
+          "stage": "preparo",
+          "phase": 3,
+          "id": "action_draconic_elder_special",
+          "time": 5.55
+        },
+        {
+          "stage": "resolução",
+          "phase": 3,
+          "id": "action_draconic_elder_special",
+          "time": 6.4
+        }
+      ],
+      "damage": 81
+    },
+    {
+      "round": 9,
+      "style": "arco",
+      "seed": 1377371928,
+      "opening": 0,
+      "level": 50,
+      "weapon": "weapon_bow_basic",
+      "spell": "spell_ice_spike",
+      "durability": 31,
+      "arrows": 21,
+      "baseHp": 830,
+      "won": true,
+      "dead": false,
+      "time": 7.05,
+      "ttk": 7,
+      "hpLeft": 0,
+      "phases": [
+        1,
+        2,
+        3
+      ],
+      "starts": 3,
+      "completed": 3,
+      "phaseMoves": [
+        {
+          "stage": "preparo",
+          "phase": 1,
+          "id": "action_draconic_elder_kin_elder_breath",
+          "time": 0.45
+        },
+        {
+          "stage": "resolução",
+          "phase": 1,
+          "id": "action_draconic_elder_kin_elder_breath",
+          "time": 1.3
+        },
+        {
+          "stage": "preparo",
+          "phase": 2,
+          "id": "pounce",
+          "time": 3.05
+        },
+        {
+          "stage": "resolução",
+          "phase": 2,
+          "id": "pounce",
+          "time": 3.95
+        },
+        {
+          "stage": "preparo",
+          "phase": 3,
+          "id": "action_draconic_elder_special",
+          "time": 5.55
+        },
+        {
+          "stage": "resolução",
+          "phase": 3,
+          "id": "action_draconic_elder_special",
+          "time": 6.4
+        }
+      ],
+      "damage": 72
+    },
+    {
+      "round": 9,
+      "style": "arco",
+      "seed": 1377371928,
+      "opening": 1,
+      "level": 50,
+      "weapon": "weapon_bow_basic",
+      "spell": "spell_ice_spike",
+      "durability": 31,
+      "arrows": 21,
+      "baseHp": 830,
+      "won": true,
+      "dead": false,
+      "time": 7.05,
+      "ttk": 7,
+      "hpLeft": 0,
+      "phases": [
+        1,
+        2,
+        3
+      ],
+      "starts": 3,
+      "completed": 3,
+      "phaseMoves": [
+        {
+          "stage": "preparo",
+          "phase": 1,
+          "id": "action_draconic_elder_kin_elder_breath",
+          "time": 1.05
+        },
+        {
+          "stage": "resolução",
+          "phase": 1,
+          "id": "action_draconic_elder_kin_elder_breath",
+          "time": 1.9
+        },
+        {
+          "stage": "preparo",
+          "phase": 2,
+          "id": "pounce",
+          "time": 3.05
+        },
+        {
+          "stage": "resolução",
+          "phase": 2,
+          "id": "pounce",
+          "time": 3.95
+        },
+        {
+          "stage": "preparo",
+          "phase": 3,
+          "id": "action_draconic_elder_special",
+          "time": 5.55
+        },
+        {
+          "stage": "resolução",
+          "phase": 3,
+          "id": "action_draconic_elder_special",
+          "time": 6.4
+        }
+      ],
+      "damage": 72
+    },
+    {
+      "round": 9,
+      "style": "arco",
+      "seed": 1933287346,
+      "opening": 0,
+      "level": 50,
+      "weapon": "weapon_bow_basic",
+      "spell": "spell_ice_spike",
+      "durability": 31,
+      "arrows": 21,
+      "baseHp": 830,
+      "won": true,
+      "dead": false,
+      "time": 7.05,
+      "ttk": 7,
+      "hpLeft": 0,
+      "phases": [
+        1,
+        2,
+        3
+      ],
+      "starts": 3,
+      "completed": 3,
+      "phaseMoves": [
+        {
+          "stage": "preparo",
+          "phase": 1,
+          "id": "action_draconic_elder_kin_elder_breath",
+          "time": 0.45
+        },
+        {
+          "stage": "resolução",
+          "phase": 1,
+          "id": "action_draconic_elder_kin_elder_breath",
+          "time": 1.3
+        },
+        {
+          "stage": "preparo",
+          "phase": 2,
+          "id": "pounce",
+          "time": 3.05
+        },
+        {
+          "stage": "resolução",
+          "phase": 2,
+          "id": "pounce",
+          "time": 3.95
+        },
+        {
+          "stage": "preparo",
+          "phase": 3,
+          "id": "action_draconic_elder_special",
+          "time": 5.55
+        },
+        {
+          "stage": "resolução",
+          "phase": 3,
+          "id": "action_draconic_elder_special",
+          "time": 6.4
+        }
+      ],
+      "damage": 81
+    },
+    {
+      "round": 9,
+      "style": "arco",
+      "seed": 1933287346,
+      "opening": 1,
+      "level": 50,
+      "weapon": "weapon_bow_basic",
+      "spell": "spell_ice_spike",
+      "durability": 31,
+      "arrows": 21,
+      "baseHp": 830,
+      "won": true,
+      "dead": false,
+      "time": 7.05,
+      "ttk": 7,
+      "hpLeft": 0,
+      "phases": [
+        1,
+        2,
+        3
+      ],
+      "starts": 3,
+      "completed": 3,
+      "phaseMoves": [
+        {
+          "stage": "preparo",
+          "phase": 1,
+          "id": "action_draconic_elder_kin_elder_breath",
+          "time": 1.05
+        },
+        {
+          "stage": "resolução",
+          "phase": 1,
+          "id": "action_draconic_elder_kin_elder_breath",
+          "time": 1.9
+        },
+        {
+          "stage": "preparo",
+          "phase": 2,
+          "id": "pounce",
+          "time": 3.55
+        },
+        {
+          "stage": "resolução",
+          "phase": 2,
+          "id": "pounce",
+          "time": 4.45
+        },
+        {
+          "stage": "preparo",
+          "phase": 3,
+          "id": "action_draconic_elder_special",
+          "time": 5.55
+        },
+        {
+          "stage": "resolução",
+          "phase": 3,
+          "id": "action_draconic_elder_special",
+          "time": 6.4
+        }
+      ],
+      "damage": 81
+    },
+    {
+      "round": 9,
+      "style": "arco",
+      "seed": 900624490,
+      "opening": 0,
+      "level": 50,
+      "weapon": "weapon_bow_basic",
+      "spell": "spell_ice_spike",
+      "durability": 31,
+      "arrows": 21,
+      "baseHp": 830,
+      "won": true,
+      "dead": false,
+      "time": 6.55,
+      "ttk": 6.5,
+      "hpLeft": 0,
+      "phases": [
+        1,
+        2,
+        3
+      ],
+      "starts": 3,
+      "completed": 3,
+      "phaseMoves": [
+        {
+          "stage": "preparo",
+          "phase": 1,
+          "id": "action_draconic_elder_kin_elder_breath",
+          "time": 0.45
+        },
+        {
+          "stage": "resolução",
+          "phase": 1,
+          "id": "action_draconic_elder_kin_elder_breath",
+          "time": 1.3
+        },
+        {
+          "stage": "preparo",
+          "phase": 2,
+          "id": "pounce",
+          "time": 3.05
+        },
+        {
+          "stage": "resolução",
+          "phase": 2,
+          "id": "pounce",
+          "time": 3.95
+        },
+        {
+          "stage": "preparo",
+          "phase": 3,
+          "id": "action_draconic_elder_special",
+          "time": 5.55
+        },
+        {
+          "stage": "resolução",
+          "phase": 3,
+          "id": "action_draconic_elder_special",
+          "time": 6.4
+        }
+      ],
+      "damage": 63
+    },
+    {
+      "round": 9,
+      "style": "arco",
+      "seed": 900624490,
+      "opening": 1,
+      "level": 50,
+      "weapon": "weapon_bow_basic",
+      "spell": "spell_ice_spike",
+      "durability": 31,
+      "arrows": 21,
+      "baseHp": 830,
+      "won": true,
+      "dead": false,
+      "time": 6.55,
+      "ttk": 6.5,
+      "hpLeft": 0,
+      "phases": [
+        1,
+        2,
+        3
+      ],
+      "starts": 3,
+      "completed": 3,
+      "phaseMoves": [
+        {
+          "stage": "preparo",
+          "phase": 1,
+          "id": "action_draconic_elder_kin_elder_breath",
+          "time": 1.05
+        },
+        {
+          "stage": "resolução",
+          "phase": 1,
+          "id": "action_draconic_elder_kin_elder_breath",
+          "time": 1.9
+        },
+        {
+          "stage": "preparo",
+          "phase": 2,
+          "id": "pounce",
+          "time": 3.05
+        },
+        {
+          "stage": "resolução",
+          "phase": 2,
+          "id": "pounce",
+          "time": 3.95
+        },
+        {
+          "stage": "preparo",
+          "phase": 3,
+          "id": "action_draconic_elder_special",
+          "time": 5.55
+        },
+        {
+          "stage": "resolução",
+          "phase": 3,
+          "id": "action_draconic_elder_special",
+          "time": 6.4
+        }
+      ],
+      "damage": 63
+    },
+    {
+      "round": 12,
+      "style": "magia",
+      "seed": 1492271417,
+      "opening": 0,
+      "level": 60,
+      "weapon": "weapon_axe_blackstone",
+      "spell": "spell_fireball",
+      "durability": 71,
+      "arrows": 58,
+      "baseHp": 830,
+      "won": false,
+      "dead": true,
+      "time": 18.65,
+      "ttk": null,
+      "hpLeft": 698,
+      "phases": [
+        1
+      ],
+      "starts": 4,
+      "completed": 4,
+      "phaseMoves": [
+        {
+          "stage": "preparo",
+          "phase": 1,
+          "id": "action_draconic_elder_kin_elder_breath",
+          "time": 0.45
+        },
+        {
+          "stage": "resolução",
+          "phase": 1,
+          "id": "action_draconic_elder_kin_elder_breath",
+          "time": 1.25
+        },
+        {
+          "stage": "preparo",
+          "phase": 1,
+          "id": "action_draconic_elder_kin_elder_breath",
+          "time": 6.25
+        },
+        {
+          "stage": "resolução",
+          "phase": 1,
+          "id": "action_draconic_elder_kin_elder_breath",
+          "time": 7.05
+        },
+        {
+          "stage": "preparo",
+          "phase": 1,
+          "id": "action_draconic_elder_kin_elder_breath",
+          "time": 12.05
+        },
+        {
+          "stage": "resolução",
+          "phase": 1,
+          "id": "action_draconic_elder_kin_elder_breath",
+          "time": 12.85
+        },
+        {
+          "stage": "preparo",
+          "phase": 1,
+          "id": "action_draconic_elder_kin_elder_breath",
+          "time": 17.85
+        },
+        {
+          "stage": "resolução",
+          "phase": 1,
+          "id": "action_draconic_elder_kin_elder_breath",
+          "time": 18.65
+        }
+      ],
+      "damage": 100
+    },
+    {
+      "round": 12,
+      "style": "magia",
+      "seed": 1492271417,
+      "opening": 1,
+      "level": 60,
+      "weapon": "weapon_axe_blackstone",
+      "spell": "spell_fireball",
+      "durability": 71,
+      "arrows": 58,
+      "baseHp": 830,
+      "won": false,
+      "dead": true,
+      "time": 19.2,
+      "ttk": null,
+      "hpLeft": 693,
+      "phases": [
+        1
+      ],
+      "starts": 4,
+      "completed": 4,
+      "phaseMoves": [
+        {
+          "stage": "preparo",
+          "phase": 1,
+          "id": "action_draconic_elder_kin_elder_breath",
+          "time": 1
+        },
+        {
+          "stage": "resolução",
+          "phase": 1,
+          "id": "action_draconic_elder_kin_elder_breath",
+          "time": 1.8
+        },
+        {
+          "stage": "preparo",
+          "phase": 1,
+          "id": "action_draconic_elder_kin_elder_breath",
+          "time": 6.8
+        },
+        {
+          "stage": "resolução",
+          "phase": 1,
+          "id": "action_draconic_elder_kin_elder_breath",
+          "time": 7.6
+        },
+        {
+          "stage": "preparo",
+          "phase": 1,
+          "id": "action_draconic_elder_kin_elder_breath",
+          "time": 12.6
+        },
+        {
+          "stage": "resolução",
+          "phase": 1,
+          "id": "action_draconic_elder_kin_elder_breath",
+          "time": 13.4
+        },
+        {
+          "stage": "preparo",
+          "phase": 1,
+          "id": "action_draconic_elder_kin_elder_breath",
+          "time": 18.4
+        },
+        {
+          "stage": "resolução",
+          "phase": 1,
+          "id": "action_draconic_elder_kin_elder_breath",
+          "time": 19.2
+        }
+      ],
+      "damage": 100
+    },
+    {
+      "round": 12,
+      "style": "magia",
+      "seed": 1377371928,
+      "opening": 0,
+      "level": 60,
+      "weapon": "weapon_axe_blackstone",
+      "spell": "spell_fireball",
+      "durability": 71,
+      "arrows": 58,
+      "baseHp": 830,
+      "won": false,
+      "dead": true,
+      "time": 18.65,
+      "ttk": null,
+      "hpLeft": 698,
+      "phases": [
+        1
+      ],
+      "starts": 4,
+      "completed": 4,
+      "phaseMoves": [
+        {
+          "stage": "preparo",
+          "phase": 1,
+          "id": "action_draconic_elder_kin_elder_breath",
+          "time": 0.45
+        },
+        {
+          "stage": "resolução",
+          "phase": 1,
+          "id": "action_draconic_elder_kin_elder_breath",
+          "time": 1.25
+        },
+        {
+          "stage": "preparo",
+          "phase": 1,
+          "id": "action_draconic_elder_kin_elder_breath",
+          "time": 6.25
+        },
+        {
+          "stage": "resolução",
+          "phase": 1,
+          "id": "action_draconic_elder_kin_elder_breath",
+          "time": 7.05
+        },
+        {
+          "stage": "preparo",
+          "phase": 1,
+          "id": "action_draconic_elder_kin_elder_breath",
+          "time": 12.05
+        },
+        {
+          "stage": "resolução",
+          "phase": 1,
+          "id": "action_draconic_elder_kin_elder_breath",
+          "time": 12.85
+        },
+        {
+          "stage": "preparo",
+          "phase": 1,
+          "id": "action_draconic_elder_kin_elder_breath",
+          "time": 17.85
+        },
+        {
+          "stage": "resolução",
+          "phase": 1,
+          "id": "action_draconic_elder_kin_elder_breath",
+          "time": 18.65
+        }
+      ],
+      "damage": 100
+    },
+    {
+      "round": 12,
+      "style": "magia",
+      "seed": 1377371928,
+      "opening": 1,
+      "level": 60,
+      "weapon": "weapon_axe_blackstone",
+      "spell": "spell_fireball",
+      "durability": 71,
+      "arrows": 58,
+      "baseHp": 830,
+      "won": false,
+      "dead": true,
+      "time": 19.2,
+      "ttk": null,
+      "hpLeft": 693,
+      "phases": [
+        1
+      ],
+      "starts": 4,
+      "completed": 4,
+      "phaseMoves": [
+        {
+          "stage": "preparo",
+          "phase": 1,
+          "id": "action_draconic_elder_kin_elder_breath",
+          "time": 1
+        },
+        {
+          "stage": "resolução",
+          "phase": 1,
+          "id": "action_draconic_elder_kin_elder_breath",
+          "time": 1.8
+        },
+        {
+          "stage": "preparo",
+          "phase": 1,
+          "id": "action_draconic_elder_kin_elder_breath",
+          "time": 6.8
+        },
+        {
+          "stage": "resolução",
+          "phase": 1,
+          "id": "action_draconic_elder_kin_elder_breath",
+          "time": 7.6
+        },
+        {
+          "stage": "preparo",
+          "phase": 1,
+          "id": "action_draconic_elder_kin_elder_breath",
+          "time": 12.6
+        },
+        {
+          "stage": "resolução",
+          "phase": 1,
+          "id": "action_draconic_elder_kin_elder_breath",
+          "time": 13.4
+        },
+        {
+          "stage": "preparo",
+          "phase": 1,
+          "id": "action_draconic_elder_kin_elder_breath",
+          "time": 18.4
+        },
+        {
+          "stage": "resolução",
+          "phase": 1,
+          "id": "action_draconic_elder_kin_elder_breath",
+          "time": 19.2
+        }
+      ],
+      "damage": 100
+    },
+    {
+      "round": 12,
+      "style": "magia",
+      "seed": 1933287346,
+      "opening": 0,
+      "level": 60,
+      "weapon": "weapon_axe_blackstone",
+      "spell": "spell_fireball",
+      "durability": 71,
+      "arrows": 58,
+      "baseHp": 830,
+      "won": false,
+      "dead": true,
+      "time": 18.65,
+      "ttk": null,
+      "hpLeft": 698,
+      "phases": [
+        1
+      ],
+      "starts": 4,
+      "completed": 4,
+      "phaseMoves": [
+        {
+          "stage": "preparo",
+          "phase": 1,
+          "id": "action_draconic_elder_kin_elder_breath",
+          "time": 0.45
+        },
+        {
+          "stage": "resolução",
+          "phase": 1,
+          "id": "action_draconic_elder_kin_elder_breath",
+          "time": 1.25
+        },
+        {
+          "stage": "preparo",
+          "phase": 1,
+          "id": "action_draconic_elder_kin_elder_breath",
+          "time": 6.25
+        },
+        {
+          "stage": "resolução",
+          "phase": 1,
+          "id": "action_draconic_elder_kin_elder_breath",
+          "time": 7.05
+        },
+        {
+          "stage": "preparo",
+          "phase": 1,
+          "id": "action_draconic_elder_kin_elder_breath",
+          "time": 12.05
+        },
+        {
+          "stage": "resolução",
+          "phase": 1,
+          "id": "action_draconic_elder_kin_elder_breath",
+          "time": 12.85
+        },
+        {
+          "stage": "preparo",
+          "phase": 1,
+          "id": "action_draconic_elder_kin_elder_breath",
+          "time": 17.85
+        },
+        {
+          "stage": "resolução",
+          "phase": 1,
+          "id": "action_draconic_elder_kin_elder_breath",
+          "time": 18.65
+        }
+      ],
+      "damage": 100
+    },
+    {
+      "round": 12,
+      "style": "magia",
+      "seed": 1933287346,
+      "opening": 1,
+      "level": 60,
+      "weapon": "weapon_axe_blackstone",
+      "spell": "spell_fireball",
+      "durability": 71,
+      "arrows": 58,
+      "baseHp": 830,
+      "won": false,
+      "dead": true,
+      "time": 19.2,
+      "ttk": null,
+      "hpLeft": 693,
+      "phases": [
+        1
+      ],
+      "starts": 4,
+      "completed": 4,
+      "phaseMoves": [
+        {
+          "stage": "preparo",
+          "phase": 1,
+          "id": "action_draconic_elder_kin_elder_breath",
+          "time": 1
+        },
+        {
+          "stage": "resolução",
+          "phase": 1,
+          "id": "action_draconic_elder_kin_elder_breath",
+          "time": 1.8
+        },
+        {
+          "stage": "preparo",
+          "phase": 1,
+          "id": "action_draconic_elder_kin_elder_breath",
+          "time": 6.8
+        },
+        {
+          "stage": "resolução",
+          "phase": 1,
+          "id": "action_draconic_elder_kin_elder_breath",
+          "time": 7.6
+        },
+        {
+          "stage": "preparo",
+          "phase": 1,
+          "id": "action_draconic_elder_kin_elder_breath",
+          "time": 12.6
+        },
+        {
+          "stage": "resolução",
+          "phase": 1,
+          "id": "action_draconic_elder_kin_elder_breath",
+          "time": 13.4
+        },
+        {
+          "stage": "preparo",
+          "phase": 1,
+          "id": "action_draconic_elder_kin_elder_breath",
+          "time": 18.4
+        },
+        {
+          "stage": "resolução",
+          "phase": 1,
+          "id": "action_draconic_elder_kin_elder_breath",
+          "time": 19.2
+        }
+      ],
+      "damage": 100
+    },
+    {
+      "round": 12,
+      "style": "magia",
+      "seed": 900624490,
+      "opening": 0,
+      "level": 60,
+      "weapon": "weapon_axe_blackstone",
+      "spell": "spell_fireball",
+      "durability": 71,
+      "arrows": 58,
+      "baseHp": 830,
+      "won": false,
+      "dead": true,
+      "time": 18.65,
+      "ttk": null,
+      "hpLeft": 698,
+      "phases": [
+        1
+      ],
+      "starts": 4,
+      "completed": 4,
+      "phaseMoves": [
+        {
+          "stage": "preparo",
+          "phase": 1,
+          "id": "action_draconic_elder_kin_elder_breath",
+          "time": 0.45
+        },
+        {
+          "stage": "resolução",
+          "phase": 1,
+          "id": "action_draconic_elder_kin_elder_breath",
+          "time": 1.25
+        },
+        {
+          "stage": "preparo",
+          "phase": 1,
+          "id": "action_draconic_elder_kin_elder_breath",
+          "time": 6.25
+        },
+        {
+          "stage": "resolução",
+          "phase": 1,
+          "id": "action_draconic_elder_kin_elder_breath",
+          "time": 7.05
+        },
+        {
+          "stage": "preparo",
+          "phase": 1,
+          "id": "action_draconic_elder_kin_elder_breath",
+          "time": 12.05
+        },
+        {
+          "stage": "resolução",
+          "phase": 1,
+          "id": "action_draconic_elder_kin_elder_breath",
+          "time": 12.85
+        },
+        {
+          "stage": "preparo",
+          "phase": 1,
+          "id": "action_draconic_elder_kin_elder_breath",
+          "time": 17.85
+        },
+        {
+          "stage": "resolução",
+          "phase": 1,
+          "id": "action_draconic_elder_kin_elder_breath",
+          "time": 18.65
+        }
+      ],
+      "damage": 100
+    },
+    {
+      "round": 12,
+      "style": "magia",
+      "seed": 900624490,
+      "opening": 1,
+      "level": 60,
+      "weapon": "weapon_axe_blackstone",
+      "spell": "spell_fireball",
+      "durability": 71,
+      "arrows": 58,
+      "baseHp": 830,
+      "won": false,
+      "dead": true,
+      "time": 19.2,
+      "ttk": null,
+      "hpLeft": 693,
+      "phases": [
+        1
+      ],
+      "starts": 4,
+      "completed": 4,
+      "phaseMoves": [
+        {
+          "stage": "preparo",
+          "phase": 1,
+          "id": "action_draconic_elder_kin_elder_breath",
+          "time": 1
+        },
+        {
+          "stage": "resolução",
+          "phase": 1,
+          "id": "action_draconic_elder_kin_elder_breath",
+          "time": 1.8
+        },
+        {
+          "stage": "preparo",
+          "phase": 1,
+          "id": "action_draconic_elder_kin_elder_breath",
+          "time": 6.8
+        },
+        {
+          "stage": "resolução",
+          "phase": 1,
+          "id": "action_draconic_elder_kin_elder_breath",
+          "time": 7.6
+        },
+        {
+          "stage": "preparo",
+          "phase": 1,
+          "id": "action_draconic_elder_kin_elder_breath",
+          "time": 12.6
+        },
+        {
+          "stage": "resolução",
+          "phase": 1,
+          "id": "action_draconic_elder_kin_elder_breath",
+          "time": 13.4
+        },
+        {
+          "stage": "preparo",
+          "phase": 1,
+          "id": "action_draconic_elder_kin_elder_breath",
+          "time": 18.4
+        },
+        {
+          "stage": "resolução",
+          "phase": 1,
+          "id": "action_draconic_elder_kin_elder_breath",
+          "time": 19.2
+        }
+      ],
+      "damage": 100
+    },
+    {
+      "round": 8,
+      "style": "híbrido",
+      "seed": 1492271417,
+      "opening": 0,
+      "level": 47,
+      "weapon": "weapon_sword_mithril",
+      "spell": "spell_fireball",
+      "durability": 79,
+      "arrows": 59,
+      "baseHp": 830,
+      "won": true,
+      "dead": false,
+      "time": 6.05,
+      "ttk": 6,
+      "hpLeft": 0,
+      "phases": [
+        1,
+        2,
+        3
+      ],
+      "starts": 3,
+      "completed": 3,
+      "phaseMoves": [
+        {
+          "stage": "preparo",
+          "phase": 1,
+          "id": "action_draconic_elder_melee",
+          "time": 0.05
+        },
+        {
+          "stage": "resolução",
+          "phase": 1,
+          "id": "action_draconic_elder_melee",
+          "time": 0.6
+        },
+        {
+          "stage": "preparo",
+          "phase": 2,
+          "id": "pounce",
+          "time": 3.05
+        },
+        {
+          "stage": "resolução",
+          "phase": 2,
+          "id": "pounce",
+          "time": 3.95
+        },
+        {
+          "stage": "preparo",
+          "phase": 3,
+          "id": "action_draconic_elder_special",
+          "time": 5.05
+        },
+        {
+          "stage": "resolução",
+          "phase": 3,
+          "id": "action_draconic_elder_special",
+          "time": 5.9
+        }
+      ],
+      "damage": 66
+    },
+    {
+      "round": 8,
+      "style": "híbrido",
+      "seed": 1492271417,
+      "opening": 1,
+      "level": 47,
+      "weapon": "weapon_sword_mithril",
+      "spell": "spell_fireball",
+      "durability": 79,
+      "arrows": 59,
+      "baseHp": 830,
+      "won": true,
+      "dead": false,
+      "time": 6.05,
+      "ttk": 6,
+      "hpLeft": 0,
+      "phases": [
+        1,
+        2,
+        3
+      ],
+      "starts": 3,
+      "completed": 3,
+      "phaseMoves": [
+        {
+          "stage": "preparo",
+          "phase": 1,
+          "id": "action_draconic_elder_melee",
+          "time": 1.05
+        },
+        {
+          "stage": "resolução",
+          "phase": 1,
+          "id": "action_draconic_elder_melee",
+          "time": 1.6
+        },
+        {
+          "stage": "preparo",
+          "phase": 2,
+          "id": "pounce",
+          "time": 3.05
+        },
+        {
+          "stage": "resolução",
+          "phase": 2,
+          "id": "pounce",
+          "time": 3.95
+        },
+        {
+          "stage": "preparo",
+          "phase": 3,
+          "id": "action_draconic_elder_special",
+          "time": 5.05
+        },
+        {
+          "stage": "resolução",
+          "phase": 3,
+          "id": "action_draconic_elder_special",
+          "time": 5.9
+        }
+      ],
+      "damage": 66
+    },
+    {
+      "round": 8,
+      "style": "híbrido",
+      "seed": 1377371928,
+      "opening": 0,
+      "level": 47,
+      "weapon": "weapon_sword_mithril",
+      "spell": "spell_fireball",
+      "durability": 79,
+      "arrows": 59,
+      "baseHp": 830,
+      "won": true,
+      "dead": false,
+      "time": 6.05,
+      "ttk": 6,
+      "hpLeft": 0,
+      "phases": [
+        1,
+        2,
+        3
+      ],
+      "starts": 3,
+      "completed": 3,
+      "phaseMoves": [
+        {
+          "stage": "preparo",
+          "phase": 1,
+          "id": "action_draconic_elder_melee",
+          "time": 0.05
+        },
+        {
+          "stage": "resolução",
+          "phase": 1,
+          "id": "action_draconic_elder_melee",
+          "time": 0.6
+        },
+        {
+          "stage": "preparo",
+          "phase": 2,
+          "id": "pounce",
+          "time": 3.05
+        },
+        {
+          "stage": "resolução",
+          "phase": 2,
+          "id": "pounce",
+          "time": 3.95
+        },
+        {
+          "stage": "preparo",
+          "phase": 3,
+          "id": "action_draconic_elder_special",
+          "time": 5.05
+        },
+        {
+          "stage": "resolução",
+          "phase": 3,
+          "id": "action_draconic_elder_special",
+          "time": 5.9
+        }
+      ],
+      "damage": 66
+    },
+    {
+      "round": 8,
+      "style": "híbrido",
+      "seed": 1377371928,
+      "opening": 1,
+      "level": 47,
+      "weapon": "weapon_sword_mithril",
+      "spell": "spell_fireball",
+      "durability": 79,
+      "arrows": 59,
+      "baseHp": 830,
+      "won": true,
+      "dead": false,
+      "time": 6.05,
+      "ttk": 6,
+      "hpLeft": 0,
+      "phases": [
+        1,
+        2,
+        3
+      ],
+      "starts": 3,
+      "completed": 3,
+      "phaseMoves": [
+        {
+          "stage": "preparo",
+          "phase": 1,
+          "id": "action_draconic_elder_melee",
+          "time": 1.05
+        },
+        {
+          "stage": "resolução",
+          "phase": 1,
+          "id": "action_draconic_elder_melee",
+          "time": 1.6
+        },
+        {
+          "stage": "preparo",
+          "phase": 2,
+          "id": "pounce",
+          "time": 3.05
+        },
+        {
+          "stage": "resolução",
+          "phase": 2,
+          "id": "pounce",
+          "time": 3.95
+        },
+        {
+          "stage": "preparo",
+          "phase": 3,
+          "id": "action_draconic_elder_special",
+          "time": 5.05
+        },
+        {
+          "stage": "resolução",
+          "phase": 3,
+          "id": "action_draconic_elder_special",
+          "time": 5.9
+        }
+      ],
+      "damage": 66
+    },
+    {
+      "round": 8,
+      "style": "híbrido",
+      "seed": 1933287346,
+      "opening": 0,
+      "level": 47,
+      "weapon": "weapon_sword_mithril",
+      "spell": "spell_fireball",
+      "durability": 79,
+      "arrows": 59,
+      "baseHp": 830,
+      "won": true,
+      "dead": false,
+      "time": 6.05,
+      "ttk": 6,
+      "hpLeft": 0,
+      "phases": [
+        1,
+        2,
+        3
+      ],
+      "starts": 3,
+      "completed": 3,
+      "phaseMoves": [
+        {
+          "stage": "preparo",
+          "phase": 1,
+          "id": "action_draconic_elder_melee",
+          "time": 0.05
+        },
+        {
+          "stage": "resolução",
+          "phase": 1,
+          "id": "action_draconic_elder_melee",
+          "time": 0.6
+        },
+        {
+          "stage": "preparo",
+          "phase": 2,
+          "id": "pounce",
+          "time": 3.05
+        },
+        {
+          "stage": "resolução",
+          "phase": 2,
+          "id": "pounce",
+          "time": 3.95
+        },
+        {
+          "stage": "preparo",
+          "phase": 3,
+          "id": "action_draconic_elder_special",
+          "time": 5.05
+        },
+        {
+          "stage": "resolução",
+          "phase": 3,
+          "id": "action_draconic_elder_special",
+          "time": 5.9
+        }
+      ],
+      "damage": 66
+    },
+    {
+      "round": 8,
+      "style": "híbrido",
+      "seed": 1933287346,
+      "opening": 1,
+      "level": 47,
+      "weapon": "weapon_sword_mithril",
+      "spell": "spell_fireball",
+      "durability": 79,
+      "arrows": 59,
+      "baseHp": 830,
+      "won": true,
+      "dead": false,
+      "time": 6.05,
+      "ttk": 6,
+      "hpLeft": 0,
+      "phases": [
+        1,
+        2,
+        3
+      ],
+      "starts": 3,
+      "completed": 3,
+      "phaseMoves": [
+        {
+          "stage": "preparo",
+          "phase": 1,
+          "id": "action_draconic_elder_melee",
+          "time": 1.05
+        },
+        {
+          "stage": "resolução",
+          "phase": 1,
+          "id": "action_draconic_elder_melee",
+          "time": 1.6
+        },
+        {
+          "stage": "preparo",
+          "phase": 2,
+          "id": "pounce",
+          "time": 3.05
+        },
+        {
+          "stage": "resolução",
+          "phase": 2,
+          "id": "pounce",
+          "time": 3.95
+        },
+        {
+          "stage": "preparo",
+          "phase": 3,
+          "id": "action_draconic_elder_special",
+          "time": 5.05
+        },
+        {
+          "stage": "resolução",
+          "phase": 3,
+          "id": "action_draconic_elder_special",
+          "time": 5.9
+        }
+      ],
+      "damage": 66
+    },
+    {
+      "round": 8,
+      "style": "híbrido",
+      "seed": 900624490,
+      "opening": 0,
+      "level": 47,
+      "weapon": "weapon_sword_mithril",
+      "spell": "spell_fireball",
+      "durability": 79,
+      "arrows": 59,
+      "baseHp": 830,
+      "won": true,
+      "dead": false,
+      "time": 6.05,
+      "ttk": 6,
+      "hpLeft": 0,
+      "phases": [
+        1,
+        2,
+        3
+      ],
+      "starts": 3,
+      "completed": 3,
+      "phaseMoves": [
+        {
+          "stage": "preparo",
+          "phase": 1,
+          "id": "action_draconic_elder_melee",
+          "time": 0.05
+        },
+        {
+          "stage": "resolução",
+          "phase": 1,
+          "id": "action_draconic_elder_melee",
+          "time": 0.6
+        },
+        {
+          "stage": "preparo",
+          "phase": 2,
+          "id": "pounce",
+          "time": 3.05
+        },
+        {
+          "stage": "resolução",
+          "phase": 2,
+          "id": "pounce",
+          "time": 3.95
+        },
+        {
+          "stage": "preparo",
+          "phase": 3,
+          "id": "action_draconic_elder_special",
+          "time": 5.05
+        },
+        {
+          "stage": "resolução",
+          "phase": 3,
+          "id": "action_draconic_elder_special",
+          "time": 5.9
+        }
+      ],
+      "damage": 66
+    },
+    {
+      "round": 8,
+      "style": "híbrido",
+      "seed": 900624490,
+      "opening": 1,
+      "level": 47,
+      "weapon": "weapon_sword_mithril",
+      "spell": "spell_fireball",
+      "durability": 79,
+      "arrows": 59,
+      "baseHp": 830,
+      "won": true,
+      "dead": false,
+      "time": 6.05,
+      "ttk": 6,
+      "hpLeft": 0,
+      "phases": [
+        1,
+        2,
+        3
+      ],
+      "starts": 3,
+      "completed": 3,
+      "phaseMoves": [
+        {
+          "stage": "preparo",
+          "phase": 1,
+          "id": "action_draconic_elder_melee",
+          "time": 1.05
+        },
+        {
+          "stage": "resolução",
+          "phase": 1,
+          "id": "action_draconic_elder_melee",
+          "time": 1.6
+        },
+        {
+          "stage": "preparo",
+          "phase": 2,
+          "id": "pounce",
+          "time": 3.05
+        },
+        {
+          "stage": "resolução",
+          "phase": 2,
+          "id": "pounce",
+          "time": 3.95
+        },
+        {
+          "stage": "preparo",
+          "phase": 3,
+          "id": "action_draconic_elder_special",
+          "time": 5.05
+        },
+        {
+          "stage": "resolução",
+          "phase": 3,
+          "id": "action_draconic_elder_special",
+          "time": 5.9
+        }
+      ],
+      "damage": 66
+    },
+    {
+      "round": 9,
+      "style": "arco e gelo",
+      "guard": true,
+      "seed": 1492271417,
+      "opening": 0,
+      "level": 50,
+      "weapon": "weapon_bow_basic",
+      "spell": "spell_ice_spike",
+      "durability": 31,
+      "arrows": 21,
+      "baseHp": 830,
+      "won": true,
+      "dead": false,
+      "time": 6.05,
+      "ttk": 6,
+      "hpLeft": 0,
+      "phases": [
+        1,
+        2,
+        3
+      ],
+      "starts": 3,
+      "completed": 3,
+      "phaseMoves": [
+        {
+          "stage": "preparo",
+          "phase": 1,
+          "id": "action_draconic_elder_kin_elder_breath",
+          "time": 0.45
+        },
+        {
+          "stage": "resolução",
+          "phase": 1,
+          "id": "action_draconic_elder_kin_elder_breath",
+          "time": 1.3
+        },
+        {
+          "stage": "preparo",
+          "phase": 2,
+          "id": "pounce",
+          "time": 3.05
+        },
+        {
+          "stage": "resolução",
+          "phase": 2,
+          "id": "pounce",
+          "time": 3.95
+        },
+        {
+          "stage": "preparo",
+          "phase": 3,
+          "id": "action_draconic_elder_special",
+          "time": 5.05
+        },
+        {
+          "stage": "resolução",
+          "phase": 3,
+          "id": "action_draconic_elder_special",
+          "time": 5.9
+        }
+      ],
+      "damage": 0
+    },
+    {
+      "round": 9,
+      "style": "arco e gelo",
+      "guard": true,
+      "seed": 1492271417,
+      "opening": 1,
+      "level": 50,
+      "weapon": "weapon_bow_basic",
+      "spell": "spell_ice_spike",
+      "durability": 31,
+      "arrows": 21,
+      "baseHp": 830,
+      "won": true,
+      "dead": false,
+      "time": 6.05,
+      "ttk": 6,
+      "hpLeft": 0,
+      "phases": [
+        1,
+        2,
+        3
+      ],
+      "starts": 3,
+      "completed": 3,
+      "phaseMoves": [
+        {
+          "stage": "preparo",
+          "phase": 1,
+          "id": "action_draconic_elder_kin_elder_breath",
+          "time": 1.05
+        },
+        {
+          "stage": "resolução",
+          "phase": 1,
+          "id": "action_draconic_elder_kin_elder_breath",
+          "time": 1.9
+        },
+        {
+          "stage": "preparo",
+          "phase": 2,
+          "id": "pounce",
+          "time": 3.05
+        },
+        {
+          "stage": "resolução",
+          "phase": 2,
+          "id": "pounce",
+          "time": 3.95
+        },
+        {
+          "stage": "preparo",
+          "phase": 3,
+          "id": "action_draconic_elder_special",
+          "time": 5.05
+        },
+        {
+          "stage": "resolução",
+          "phase": 3,
+          "id": "action_draconic_elder_special",
+          "time": 5.9
+        }
+      ],
+      "damage": 17
+    },
+    {
+      "round": 9,
+      "style": "arco e gelo",
+      "guard": true,
+      "seed": 1377371928,
+      "opening": 0,
+      "level": 50,
+      "weapon": "weapon_bow_basic",
+      "spell": "spell_ice_spike",
+      "durability": 31,
+      "arrows": 21,
+      "baseHp": 830,
+      "won": true,
+      "dead": false,
+      "time": 6.05,
+      "ttk": 6,
+      "hpLeft": 0,
+      "phases": [
+        1,
+        2,
+        3
+      ],
+      "starts": 3,
+      "completed": 3,
+      "phaseMoves": [
+        {
+          "stage": "preparo",
+          "phase": 1,
+          "id": "action_draconic_elder_kin_elder_breath",
+          "time": 0.45
+        },
+        {
+          "stage": "resolução",
+          "phase": 1,
+          "id": "action_draconic_elder_kin_elder_breath",
+          "time": 1.3
+        },
+        {
+          "stage": "preparo",
+          "phase": 2,
+          "id": "pounce",
+          "time": 2.55
+        },
+        {
+          "stage": "resolução",
+          "phase": 2,
+          "id": "pounce",
+          "time": 3.45
+        },
+        {
+          "stage": "preparo",
+          "phase": 3,
+          "id": "action_draconic_elder_special",
+          "time": 5.05
+        },
+        {
+          "stage": "resolução",
+          "phase": 3,
+          "id": "action_draconic_elder_special",
+          "time": 5.9
+        }
+      ],
+      "damage": 17
+    },
+    {
+      "round": 9,
+      "style": "arco e gelo",
+      "guard": true,
+      "seed": 1377371928,
+      "opening": 1,
+      "level": 50,
+      "weapon": "weapon_bow_basic",
+      "spell": "spell_ice_spike",
+      "durability": 31,
+      "arrows": 21,
+      "baseHp": 830,
+      "won": true,
+      "dead": false,
+      "time": 6.05,
+      "ttk": 6,
+      "hpLeft": 0,
+      "phases": [
+        1,
+        2,
+        3
+      ],
+      "starts": 3,
+      "completed": 3,
+      "phaseMoves": [
+        {
+          "stage": "preparo",
+          "phase": 1,
+          "id": "action_draconic_elder_kin_elder_breath",
+          "time": 1.05
+        },
+        {
+          "stage": "resolução",
+          "phase": 1,
+          "id": "action_draconic_elder_kin_elder_breath",
+          "time": 1.9
+        },
+        {
+          "stage": "preparo",
+          "phase": 2,
+          "id": "pounce",
+          "time": 3.05
+        },
+        {
+          "stage": "resolução",
+          "phase": 2,
+          "id": "pounce",
+          "time": 3.95
+        },
+        {
+          "stage": "preparo",
+          "phase": 3,
+          "id": "action_draconic_elder_special",
+          "time": 5.05
+        },
+        {
+          "stage": "resolução",
+          "phase": 3,
+          "id": "action_draconic_elder_special",
+          "time": 5.9
+        }
+      ],
+      "damage": 17
+    },
+    {
+      "round": 9,
+      "style": "arco e gelo",
+      "guard": true,
+      "seed": 1933287346,
+      "opening": 0,
+      "level": 50,
+      "weapon": "weapon_bow_basic",
+      "spell": "spell_ice_spike",
+      "durability": 31,
+      "arrows": 21,
+      "baseHp": 830,
+      "won": true,
+      "dead": false,
+      "time": 6.05,
+      "ttk": 6,
+      "hpLeft": 0,
+      "phases": [
+        1,
+        2,
+        3
+      ],
+      "starts": 3,
+      "completed": 3,
+      "phaseMoves": [
+        {
+          "stage": "preparo",
+          "phase": 1,
+          "id": "action_draconic_elder_kin_elder_breath",
+          "time": 0.45
+        },
+        {
+          "stage": "resolução",
+          "phase": 1,
+          "id": "action_draconic_elder_kin_elder_breath",
+          "time": 1.3
+        },
+        {
+          "stage": "preparo",
+          "phase": 2,
+          "id": "pounce",
+          "time": 3.05
+        },
+        {
+          "stage": "resolução",
+          "phase": 2,
+          "id": "pounce",
+          "time": 3.95
+        },
+        {
+          "stage": "preparo",
+          "phase": 3,
+          "id": "action_draconic_elder_special",
+          "time": 5.05
+        },
+        {
+          "stage": "resolução",
+          "phase": 3,
+          "id": "action_draconic_elder_special",
+          "time": 5.9
+        }
+      ],
+      "damage": 0
+    },
+    {
+      "round": 9,
+      "style": "arco e gelo",
+      "guard": true,
+      "seed": 1933287346,
+      "opening": 1,
+      "level": 50,
+      "weapon": "weapon_bow_basic",
+      "spell": "spell_ice_spike",
+      "durability": 31,
+      "arrows": 21,
+      "baseHp": 830,
+      "won": true,
+      "dead": false,
+      "time": 6.05,
+      "ttk": 6,
+      "hpLeft": 0,
+      "phases": [
+        1,
+        2,
+        3
+      ],
+      "starts": 3,
+      "completed": 3,
+      "phaseMoves": [
+        {
+          "stage": "preparo",
+          "phase": 1,
+          "id": "action_draconic_elder_kin_elder_breath",
+          "time": 1.05
+        },
+        {
+          "stage": "resolução",
+          "phase": 1,
+          "id": "action_draconic_elder_kin_elder_breath",
+          "time": 1.9
+        },
+        {
+          "stage": "preparo",
+          "phase": 2,
+          "id": "pounce",
+          "time": 3.05
+        },
+        {
+          "stage": "resolução",
+          "phase": 2,
+          "id": "pounce",
+          "time": 3.95
+        },
+        {
+          "stage": "preparo",
+          "phase": 3,
+          "id": "action_draconic_elder_special",
+          "time": 5.05
+        },
+        {
+          "stage": "resolução",
+          "phase": 3,
+          "id": "action_draconic_elder_special",
+          "time": 5.9
+        }
+      ],
+      "damage": 17
+    },
+    {
+      "round": 9,
+      "style": "arco e gelo",
+      "guard": true,
+      "seed": 900624490,
+      "opening": 0,
+      "level": 50,
+      "weapon": "weapon_bow_basic",
+      "spell": "spell_ice_spike",
+      "durability": 31,
+      "arrows": 21,
+      "baseHp": 830,
+      "won": true,
+      "dead": false,
+      "time": 6.05,
+      "ttk": 6,
+      "hpLeft": 0,
+      "phases": [
+        1,
+        2,
+        3
+      ],
+      "starts": 3,
+      "completed": 3,
+      "phaseMoves": [
+        {
+          "stage": "preparo",
+          "phase": 1,
+          "id": "action_draconic_elder_kin_elder_breath",
+          "time": 0.45
+        },
+        {
+          "stage": "resolução",
+          "phase": 1,
+          "id": "action_draconic_elder_kin_elder_breath",
+          "time": 1.3
+        },
+        {
+          "stage": "preparo",
+          "phase": 2,
+          "id": "pounce",
+          "time": 2.55
+        },
+        {
+          "stage": "resolução",
+          "phase": 2,
+          "id": "pounce",
+          "time": 3.45
+        },
+        {
+          "stage": "preparo",
+          "phase": 3,
+          "id": "action_draconic_elder_special",
+          "time": 5.05
+        },
+        {
+          "stage": "resolução",
+          "phase": 3,
+          "id": "action_draconic_elder_special",
+          "time": 5.9
+        }
+      ],
+      "damage": 17
+    },
+    {
+      "round": 9,
+      "style": "arco e gelo",
+      "guard": true,
+      "seed": 900624490,
+      "opening": 1,
+      "level": 50,
+      "weapon": "weapon_bow_basic",
+      "spell": "spell_ice_spike",
+      "durability": 31,
+      "arrows": 21,
+      "baseHp": 830,
+      "won": true,
+      "dead": false,
+      "time": 6.05,
+      "ttk": 6,
+      "hpLeft": 0,
+      "phases": [
+        1,
+        2,
+        3
+      ],
+      "starts": 3,
+      "completed": 3,
+      "phaseMoves": [
+        {
+          "stage": "preparo",
+          "phase": 1,
+          "id": "action_draconic_elder_kin_elder_breath",
+          "time": 1.05
+        },
+        {
+          "stage": "resolução",
+          "phase": 1,
+          "id": "action_draconic_elder_kin_elder_breath",
+          "time": 1.9
+        },
+        {
+          "stage": "preparo",
+          "phase": 2,
+          "id": "pounce",
+          "time": 3.05
+        },
+        {
+          "stage": "resolução",
+          "phase": 2,
+          "id": "pounce",
+          "time": 3.95
+        },
+        {
+          "stage": "preparo",
+          "phase": 3,
+          "id": "action_draconic_elder_special",
+          "time": 5.05
+        },
+        {
+          "stage": "resolução",
+          "phase": 3,
+          "id": "action_draconic_elder_special",
+          "time": 5.9
+        }
+      ],
+      "damage": 17
+    },
+    {
+      "round": 9,
+      "style": "gelo",
+      "guard": true,
+      "seed": 1492271417,
+      "opening": 0,
+      "level": 50,
+      "weapon": "weapon_bow_basic",
+      "spell": "spell_ice_spike",
+      "durability": 31,
+      "arrows": 21,
+      "baseHp": 830,
+      "won": false,
+      "dead": false,
+      "time": 75,
+      "ttk": null,
+      "hpLeft": 625,
+      "phases": [
+        1
+      ],
+      "starts": 13,
+      "completed": 13,
+      "phaseMoves": [
+        {
+          "stage": "preparo",
+          "phase": 1,
+          "id": "action_draconic_elder_kin_elder_breath",
+          "time": 0.45
+        },
+        {
+          "stage": "resolução",
+          "phase": 1,
+          "id": "action_draconic_elder_kin_elder_breath",
+          "time": 1.3
+        },
+        {
+          "stage": "preparo",
+          "phase": 1,
+          "id": "action_draconic_elder_kin_elder_breath",
+          "time": 6.35
+        },
+        {
+          "stage": "resolução",
+          "phase": 1,
+          "id": "action_draconic_elder_kin_elder_breath",
+          "time": 7.2
+        },
+        {
+          "stage": "preparo",
+          "phase": 1,
+          "id": "action_draconic_elder_kin_elder_breath",
+          "time": 12.25
+        },
+        {
+          "stage": "resolução",
+          "phase": 1,
+          "id": "action_draconic_elder_kin_elder_breath",
+          "time": 13.1
+        },
+        {
+          "stage": "preparo",
+          "phase": 1,
+          "id": "action_draconic_elder_kin_elder_breath",
+          "time": 18.15
+        },
+        {
+          "stage": "resolução",
+          "phase": 1,
+          "id": "action_draconic_elder_kin_elder_breath",
+          "time": 19
+        },
+        {
+          "stage": "preparo",
+          "phase": 1,
+          "id": "action_draconic_elder_kin_elder_breath",
+          "time": 24.05
+        },
+        {
+          "stage": "resolução",
+          "phase": 1,
+          "id": "action_draconic_elder_kin_elder_breath",
+          "time": 24.9
+        },
+        {
+          "stage": "preparo",
+          "phase": 1,
+          "id": "action_draconic_elder_kin_elder_breath",
+          "time": 29.95
+        },
+        {
+          "stage": "resolução",
+          "phase": 1,
+          "id": "action_draconic_elder_kin_elder_breath",
+          "time": 30.8
+        },
+        {
+          "stage": "preparo",
+          "phase": 1,
+          "id": "action_draconic_elder_kin_elder_breath",
+          "time": 35.85
+        },
+        {
+          "stage": "resolução",
+          "phase": 1,
+          "id": "action_draconic_elder_kin_elder_breath",
+          "time": 36.7
+        },
+        {
+          "stage": "preparo",
+          "phase": 1,
+          "id": "action_draconic_elder_kin_elder_breath",
+          "time": 41.75
+        },
+        {
+          "stage": "resolução",
+          "phase": 1,
+          "id": "action_draconic_elder_kin_elder_breath",
+          "time": 42.6
+        },
+        {
+          "stage": "preparo",
+          "phase": 1,
+          "id": "action_draconic_elder_kin_elder_breath",
+          "time": 47.65
+        },
+        {
+          "stage": "resolução",
+          "phase": 1,
+          "id": "action_draconic_elder_kin_elder_breath",
+          "time": 48.5
+        },
+        {
+          "stage": "preparo",
+          "phase": 1,
+          "id": "action_draconic_elder_kin_elder_breath",
+          "time": 53.55
+        },
+        {
+          "stage": "resolução",
+          "phase": 1,
+          "id": "action_draconic_elder_kin_elder_breath",
+          "time": 54.4
+        },
+        {
+          "stage": "preparo",
+          "phase": 1,
+          "id": "action_draconic_elder_kin_elder_breath",
+          "time": 59.45
+        },
+        {
+          "stage": "resolução",
+          "phase": 1,
+          "id": "action_draconic_elder_kin_elder_breath",
+          "time": 60.3
+        },
+        {
+          "stage": "preparo",
+          "phase": 1,
+          "id": "action_draconic_elder_kin_elder_breath",
+          "time": 65.35
+        },
+        {
+          "stage": "resolução",
+          "phase": 1,
+          "id": "action_draconic_elder_kin_elder_breath",
+          "time": 66.2
+        },
+        {
+          "stage": "preparo",
+          "phase": 1,
+          "id": "action_draconic_elder_kin_elder_breath",
+          "time": 71.25
+        },
+        {
+          "stage": "resolução",
+          "phase": 1,
+          "id": "action_draconic_elder_kin_elder_breath",
+          "time": 72.1
+        }
+      ],
+      "damage": 0
+    },
+    {
+      "round": 9,
+      "style": "gelo",
+      "guard": true,
+      "seed": 1492271417,
+      "opening": 1,
+      "level": 50,
+      "weapon": "weapon_bow_basic",
+      "spell": "spell_ice_spike",
+      "durability": 31,
+      "arrows": 21,
+      "baseHp": 830,
+      "won": false,
+      "dead": false,
+      "time": 75,
+      "ttk": null,
+      "hpLeft": 640,
+      "phases": [
+        1
+      ],
+      "starts": 13,
+      "completed": 13,
+      "phaseMoves": [
+        {
+          "stage": "preparo",
+          "phase": 1,
+          "id": "action_draconic_elder_kin_elder_breath",
+          "time": 1.05
+        },
+        {
+          "stage": "resolução",
+          "phase": 1,
+          "id": "action_draconic_elder_kin_elder_breath",
+          "time": 1.9
+        },
+        {
+          "stage": "preparo",
+          "phase": 1,
+          "id": "action_draconic_elder_kin_elder_breath",
+          "time": 6.95
+        },
+        {
+          "stage": "resolução",
+          "phase": 1,
+          "id": "action_draconic_elder_kin_elder_breath",
+          "time": 7.8
+        },
+        {
+          "stage": "preparo",
+          "phase": 1,
+          "id": "action_draconic_elder_kin_elder_breath",
+          "time": 12.85
+        },
+        {
+          "stage": "resolução",
+          "phase": 1,
+          "id": "action_draconic_elder_kin_elder_breath",
+          "time": 13.7
+        },
+        {
+          "stage": "preparo",
+          "phase": 1,
+          "id": "action_draconic_elder_kin_elder_breath",
+          "time": 18.75
+        },
+        {
+          "stage": "resolução",
+          "phase": 1,
+          "id": "action_draconic_elder_kin_elder_breath",
+          "time": 19.6
+        },
+        {
+          "stage": "preparo",
+          "phase": 1,
+          "id": "action_draconic_elder_kin_elder_breath",
+          "time": 24.65
+        },
+        {
+          "stage": "resolução",
+          "phase": 1,
+          "id": "action_draconic_elder_kin_elder_breath",
+          "time": 25.5
+        },
+        {
+          "stage": "preparo",
+          "phase": 1,
+          "id": "action_draconic_elder_kin_elder_breath",
+          "time": 30.55
+        },
+        {
+          "stage": "resolução",
+          "phase": 1,
+          "id": "action_draconic_elder_kin_elder_breath",
+          "time": 31.4
+        },
+        {
+          "stage": "preparo",
+          "phase": 1,
+          "id": "action_draconic_elder_kin_elder_breath",
+          "time": 36.45
+        },
+        {
+          "stage": "resolução",
+          "phase": 1,
+          "id": "action_draconic_elder_kin_elder_breath",
+          "time": 37.3
+        },
+        {
+          "stage": "preparo",
+          "phase": 1,
+          "id": "action_draconic_elder_kin_elder_breath",
+          "time": 42.35
+        },
+        {
+          "stage": "resolução",
+          "phase": 1,
+          "id": "action_draconic_elder_kin_elder_breath",
+          "time": 43.2
+        },
+        {
+          "stage": "preparo",
+          "phase": 1,
+          "id": "action_draconic_elder_kin_elder_breath",
+          "time": 48.25
+        },
+        {
+          "stage": "resolução",
+          "phase": 1,
+          "id": "action_draconic_elder_kin_elder_breath",
+          "time": 49.1
+        },
+        {
+          "stage": "preparo",
+          "phase": 1,
+          "id": "action_draconic_elder_kin_elder_breath",
+          "time": 54.15
+        },
+        {
+          "stage": "resolução",
+          "phase": 1,
+          "id": "action_draconic_elder_kin_elder_breath",
+          "time": 55
+        },
+        {
+          "stage": "preparo",
+          "phase": 1,
+          "id": "action_draconic_elder_kin_elder_breath",
+          "time": 60.05
+        },
+        {
+          "stage": "resolução",
+          "phase": 1,
+          "id": "action_draconic_elder_kin_elder_breath",
+          "time": 60.9
+        },
+        {
+          "stage": "preparo",
+          "phase": 1,
+          "id": "action_draconic_elder_kin_elder_breath",
+          "time": 65.95
+        },
+        {
+          "stage": "resolução",
+          "phase": 1,
+          "id": "action_draconic_elder_kin_elder_breath",
+          "time": 66.8
+        },
+        {
+          "stage": "preparo",
+          "phase": 1,
+          "id": "action_draconic_elder_kin_elder_breath",
+          "time": 71.85
+        },
+        {
+          "stage": "resolução",
+          "phase": 1,
+          "id": "action_draconic_elder_kin_elder_breath",
+          "time": 72.7
+        }
+      ],
+      "damage": 0
+    },
+    {
+      "round": 9,
+      "style": "gelo",
+      "guard": true,
+      "seed": 1377371928,
+      "opening": 0,
+      "level": 50,
+      "weapon": "weapon_bow_basic",
+      "spell": "spell_ice_spike",
+      "durability": 31,
+      "arrows": 21,
+      "baseHp": 830,
+      "won": false,
+      "dead": false,
+      "time": 75,
+      "ttk": null,
+      "hpLeft": 625,
+      "phases": [
+        1
+      ],
+      "starts": 13,
+      "completed": 13,
+      "phaseMoves": [
+        {
+          "stage": "preparo",
+          "phase": 1,
+          "id": "action_draconic_elder_kin_elder_breath",
+          "time": 0.45
+        },
+        {
+          "stage": "resolução",
+          "phase": 1,
+          "id": "action_draconic_elder_kin_elder_breath",
+          "time": 1.3
+        },
+        {
+          "stage": "preparo",
+          "phase": 1,
+          "id": "action_draconic_elder_kin_elder_breath",
+          "time": 6.35
+        },
+        {
+          "stage": "resolução",
+          "phase": 1,
+          "id": "action_draconic_elder_kin_elder_breath",
+          "time": 7.2
+        },
+        {
+          "stage": "preparo",
+          "phase": 1,
+          "id": "action_draconic_elder_kin_elder_breath",
+          "time": 12.25
+        },
+        {
+          "stage": "resolução",
+          "phase": 1,
+          "id": "action_draconic_elder_kin_elder_breath",
+          "time": 13.1
+        },
+        {
+          "stage": "preparo",
+          "phase": 1,
+          "id": "action_draconic_elder_kin_elder_breath",
+          "time": 18.15
+        },
+        {
+          "stage": "resolução",
+          "phase": 1,
+          "id": "action_draconic_elder_kin_elder_breath",
+          "time": 19
+        },
+        {
+          "stage": "preparo",
+          "phase": 1,
+          "id": "action_draconic_elder_kin_elder_breath",
+          "time": 24.05
+        },
+        {
+          "stage": "resolução",
+          "phase": 1,
+          "id": "action_draconic_elder_kin_elder_breath",
+          "time": 24.9
+        },
+        {
+          "stage": "preparo",
+          "phase": 1,
+          "id": "action_draconic_elder_kin_elder_breath",
+          "time": 29.95
+        },
+        {
+          "stage": "resolução",
+          "phase": 1,
+          "id": "action_draconic_elder_kin_elder_breath",
+          "time": 30.8
+        },
+        {
+          "stage": "preparo",
+          "phase": 1,
+          "id": "action_draconic_elder_kin_elder_breath",
+          "time": 35.85
+        },
+        {
+          "stage": "resolução",
+          "phase": 1,
+          "id": "action_draconic_elder_kin_elder_breath",
+          "time": 36.7
+        },
+        {
+          "stage": "preparo",
+          "phase": 1,
+          "id": "action_draconic_elder_kin_elder_breath",
+          "time": 41.75
+        },
+        {
+          "stage": "resolução",
+          "phase": 1,
+          "id": "action_draconic_elder_kin_elder_breath",
+          "time": 42.6
+        },
+        {
+          "stage": "preparo",
+          "phase": 1,
+          "id": "action_draconic_elder_kin_elder_breath",
+          "time": 47.65
+        },
+        {
+          "stage": "resolução",
+          "phase": 1,
+          "id": "action_draconic_elder_kin_elder_breath",
+          "time": 48.5
+        },
+        {
+          "stage": "preparo",
+          "phase": 1,
+          "id": "action_draconic_elder_kin_elder_breath",
+          "time": 53.55
+        },
+        {
+          "stage": "resolução",
+          "phase": 1,
+          "id": "action_draconic_elder_kin_elder_breath",
+          "time": 54.4
+        },
+        {
+          "stage": "preparo",
+          "phase": 1,
+          "id": "action_draconic_elder_kin_elder_breath",
+          "time": 59.45
+        },
+        {
+          "stage": "resolução",
+          "phase": 1,
+          "id": "action_draconic_elder_kin_elder_breath",
+          "time": 60.3
+        },
+        {
+          "stage": "preparo",
+          "phase": 1,
+          "id": "action_draconic_elder_kin_elder_breath",
+          "time": 65.35
+        },
+        {
+          "stage": "resolução",
+          "phase": 1,
+          "id": "action_draconic_elder_kin_elder_breath",
+          "time": 66.2
+        },
+        {
+          "stage": "preparo",
+          "phase": 1,
+          "id": "action_draconic_elder_kin_elder_breath",
+          "time": 71.25
+        },
+        {
+          "stage": "resolução",
+          "phase": 1,
+          "id": "action_draconic_elder_kin_elder_breath",
+          "time": 72.1
+        }
+      ],
+      "damage": 0
+    },
+    {
+      "round": 9,
+      "style": "gelo",
+      "guard": true,
+      "seed": 1377371928,
+      "opening": 1,
+      "level": 50,
+      "weapon": "weapon_bow_basic",
+      "spell": "spell_ice_spike",
+      "durability": 31,
+      "arrows": 21,
+      "baseHp": 830,
+      "won": false,
+      "dead": false,
+      "time": 75,
+      "ttk": null,
+      "hpLeft": 640,
+      "phases": [
+        1
+      ],
+      "starts": 13,
+      "completed": 13,
+      "phaseMoves": [
+        {
+          "stage": "preparo",
+          "phase": 1,
+          "id": "action_draconic_elder_kin_elder_breath",
+          "time": 1.05
+        },
+        {
+          "stage": "resolução",
+          "phase": 1,
+          "id": "action_draconic_elder_kin_elder_breath",
+          "time": 1.9
+        },
+        {
+          "stage": "preparo",
+          "phase": 1,
+          "id": "action_draconic_elder_kin_elder_breath",
+          "time": 6.95
+        },
+        {
+          "stage": "resolução",
+          "phase": 1,
+          "id": "action_draconic_elder_kin_elder_breath",
+          "time": 7.8
+        },
+        {
+          "stage": "preparo",
+          "phase": 1,
+          "id": "action_draconic_elder_kin_elder_breath",
+          "time": 12.85
+        },
+        {
+          "stage": "resolução",
+          "phase": 1,
+          "id": "action_draconic_elder_kin_elder_breath",
+          "time": 13.7
+        },
+        {
+          "stage": "preparo",
+          "phase": 1,
+          "id": "action_draconic_elder_kin_elder_breath",
+          "time": 18.75
+        },
+        {
+          "stage": "resolução",
+          "phase": 1,
+          "id": "action_draconic_elder_kin_elder_breath",
+          "time": 19.6
+        },
+        {
+          "stage": "preparo",
+          "phase": 1,
+          "id": "action_draconic_elder_kin_elder_breath",
+          "time": 24.65
+        },
+        {
+          "stage": "resolução",
+          "phase": 1,
+          "id": "action_draconic_elder_kin_elder_breath",
+          "time": 25.5
+        },
+        {
+          "stage": "preparo",
+          "phase": 1,
+          "id": "action_draconic_elder_kin_elder_breath",
+          "time": 30.55
+        },
+        {
+          "stage": "resolução",
+          "phase": 1,
+          "id": "action_draconic_elder_kin_elder_breath",
+          "time": 31.4
+        },
+        {
+          "stage": "preparo",
+          "phase": 1,
+          "id": "action_draconic_elder_kin_elder_breath",
+          "time": 36.45
+        },
+        {
+          "stage": "resolução",
+          "phase": 1,
+          "id": "action_draconic_elder_kin_elder_breath",
+          "time": 37.3
+        },
+        {
+          "stage": "preparo",
+          "phase": 1,
+          "id": "action_draconic_elder_kin_elder_breath",
+          "time": 42.35
+        },
+        {
+          "stage": "resolução",
+          "phase": 1,
+          "id": "action_draconic_elder_kin_elder_breath",
+          "time": 43.2
+        },
+        {
+          "stage": "preparo",
+          "phase": 1,
+          "id": "action_draconic_elder_kin_elder_breath",
+          "time": 48.25
+        },
+        {
+          "stage": "resolução",
+          "phase": 1,
+          "id": "action_draconic_elder_kin_elder_breath",
+          "time": 49.1
+        },
+        {
+          "stage": "preparo",
+          "phase": 1,
+          "id": "action_draconic_elder_kin_elder_breath",
+          "time": 54.15
+        },
+        {
+          "stage": "resolução",
+          "phase": 1,
+          "id": "action_draconic_elder_kin_elder_breath",
+          "time": 55
+        },
+        {
+          "stage": "preparo",
+          "phase": 1,
+          "id": "action_draconic_elder_kin_elder_breath",
+          "time": 60.05
+        },
+        {
+          "stage": "resolução",
+          "phase": 1,
+          "id": "action_draconic_elder_kin_elder_breath",
+          "time": 60.9
+        },
+        {
+          "stage": "preparo",
+          "phase": 1,
+          "id": "action_draconic_elder_kin_elder_breath",
+          "time": 65.95
+        },
+        {
+          "stage": "resolução",
+          "phase": 1,
+          "id": "action_draconic_elder_kin_elder_breath",
+          "time": 66.8
+        },
+        {
+          "stage": "preparo",
+          "phase": 1,
+          "id": "action_draconic_elder_kin_elder_breath",
+          "time": 71.85
+        },
+        {
+          "stage": "resolução",
+          "phase": 1,
+          "id": "action_draconic_elder_kin_elder_breath",
+          "time": 72.7
+        }
+      ],
+      "damage": 0
+    },
+    {
+      "round": 9,
+      "style": "gelo",
+      "guard": true,
+      "seed": 1933287346,
+      "opening": 0,
+      "level": 50,
+      "weapon": "weapon_bow_basic",
+      "spell": "spell_ice_spike",
+      "durability": 31,
+      "arrows": 21,
+      "baseHp": 830,
+      "won": false,
+      "dead": false,
+      "time": 75,
+      "ttk": null,
+      "hpLeft": 625,
+      "phases": [
+        1
+      ],
+      "starts": 13,
+      "completed": 13,
+      "phaseMoves": [
+        {
+          "stage": "preparo",
+          "phase": 1,
+          "id": "action_draconic_elder_kin_elder_breath",
+          "time": 0.45
+        },
+        {
+          "stage": "resolução",
+          "phase": 1,
+          "id": "action_draconic_elder_kin_elder_breath",
+          "time": 1.3
+        },
+        {
+          "stage": "preparo",
+          "phase": 1,
+          "id": "action_draconic_elder_kin_elder_breath",
+          "time": 6.35
+        },
+        {
+          "stage": "resolução",
+          "phase": 1,
+          "id": "action_draconic_elder_kin_elder_breath",
+          "time": 7.2
+        },
+        {
+          "stage": "preparo",
+          "phase": 1,
+          "id": "action_draconic_elder_kin_elder_breath",
+          "time": 12.25
+        },
+        {
+          "stage": "resolução",
+          "phase": 1,
+          "id": "action_draconic_elder_kin_elder_breath",
+          "time": 13.1
+        },
+        {
+          "stage": "preparo",
+          "phase": 1,
+          "id": "action_draconic_elder_kin_elder_breath",
+          "time": 18.15
+        },
+        {
+          "stage": "resolução",
+          "phase": 1,
+          "id": "action_draconic_elder_kin_elder_breath",
+          "time": 19
+        },
+        {
+          "stage": "preparo",
+          "phase": 1,
+          "id": "action_draconic_elder_kin_elder_breath",
+          "time": 24.05
+        },
+        {
+          "stage": "resolução",
+          "phase": 1,
+          "id": "action_draconic_elder_kin_elder_breath",
+          "time": 24.9
+        },
+        {
+          "stage": "preparo",
+          "phase": 1,
+          "id": "action_draconic_elder_kin_elder_breath",
+          "time": 29.95
+        },
+        {
+          "stage": "resolução",
+          "phase": 1,
+          "id": "action_draconic_elder_kin_elder_breath",
+          "time": 30.8
+        },
+        {
+          "stage": "preparo",
+          "phase": 1,
+          "id": "action_draconic_elder_kin_elder_breath",
+          "time": 35.85
+        },
+        {
+          "stage": "resolução",
+          "phase": 1,
+          "id": "action_draconic_elder_kin_elder_breath",
+          "time": 36.7
+        },
+        {
+          "stage": "preparo",
+          "phase": 1,
+          "id": "action_draconic_elder_kin_elder_breath",
+          "time": 41.75
+        },
+        {
+          "stage": "resolução",
+          "phase": 1,
+          "id": "action_draconic_elder_kin_elder_breath",
+          "time": 42.6
+        },
+        {
+          "stage": "preparo",
+          "phase": 1,
+          "id": "action_draconic_elder_kin_elder_breath",
+          "time": 47.65
+        },
+        {
+          "stage": "resolução",
+          "phase": 1,
+          "id": "action_draconic_elder_kin_elder_breath",
+          "time": 48.5
+        },
+        {
+          "stage": "preparo",
+          "phase": 1,
+          "id": "action_draconic_elder_kin_elder_breath",
+          "time": 53.55
+        },
+        {
+          "stage": "resolução",
+          "phase": 1,
+          "id": "action_draconic_elder_kin_elder_breath",
+          "time": 54.4
+        },
+        {
+          "stage": "preparo",
+          "phase": 1,
+          "id": "action_draconic_elder_kin_elder_breath",
+          "time": 59.45
+        },
+        {
+          "stage": "resolução",
+          "phase": 1,
+          "id": "action_draconic_elder_kin_elder_breath",
+          "time": 60.3
+        },
+        {
+          "stage": "preparo",
+          "phase": 1,
+          "id": "action_draconic_elder_kin_elder_breath",
+          "time": 65.35
+        },
+        {
+          "stage": "resolução",
+          "phase": 1,
+          "id": "action_draconic_elder_kin_elder_breath",
+          "time": 66.2
+        },
+        {
+          "stage": "preparo",
+          "phase": 1,
+          "id": "action_draconic_elder_kin_elder_breath",
+          "time": 71.25
+        },
+        {
+          "stage": "resolução",
+          "phase": 1,
+          "id": "action_draconic_elder_kin_elder_breath",
+          "time": 72.1
+        }
+      ],
+      "damage": 0
+    },
+    {
+      "round": 9,
+      "style": "gelo",
+      "guard": true,
+      "seed": 1933287346,
+      "opening": 1,
+      "level": 50,
+      "weapon": "weapon_bow_basic",
+      "spell": "spell_ice_spike",
+      "durability": 31,
+      "arrows": 21,
+      "baseHp": 830,
+      "won": false,
+      "dead": false,
+      "time": 75,
+      "ttk": null,
+      "hpLeft": 640,
+      "phases": [
+        1
+      ],
+      "starts": 13,
+      "completed": 13,
+      "phaseMoves": [
+        {
+          "stage": "preparo",
+          "phase": 1,
+          "id": "action_draconic_elder_kin_elder_breath",
+          "time": 1.05
+        },
+        {
+          "stage": "resolução",
+          "phase": 1,
+          "id": "action_draconic_elder_kin_elder_breath",
+          "time": 1.9
+        },
+        {
+          "stage": "preparo",
+          "phase": 1,
+          "id": "action_draconic_elder_kin_elder_breath",
+          "time": 6.95
+        },
+        {
+          "stage": "resolução",
+          "phase": 1,
+          "id": "action_draconic_elder_kin_elder_breath",
+          "time": 7.8
+        },
+        {
+          "stage": "preparo",
+          "phase": 1,
+          "id": "action_draconic_elder_kin_elder_breath",
+          "time": 12.85
+        },
+        {
+          "stage": "resolução",
+          "phase": 1,
+          "id": "action_draconic_elder_kin_elder_breath",
+          "time": 13.7
+        },
+        {
+          "stage": "preparo",
+          "phase": 1,
+          "id": "action_draconic_elder_kin_elder_breath",
+          "time": 18.75
+        },
+        {
+          "stage": "resolução",
+          "phase": 1,
+          "id": "action_draconic_elder_kin_elder_breath",
+          "time": 19.6
+        },
+        {
+          "stage": "preparo",
+          "phase": 1,
+          "id": "action_draconic_elder_kin_elder_breath",
+          "time": 24.65
+        },
+        {
+          "stage": "resolução",
+          "phase": 1,
+          "id": "action_draconic_elder_kin_elder_breath",
+          "time": 25.5
+        },
+        {
+          "stage": "preparo",
+          "phase": 1,
+          "id": "action_draconic_elder_kin_elder_breath",
+          "time": 30.55
+        },
+        {
+          "stage": "resolução",
+          "phase": 1,
+          "id": "action_draconic_elder_kin_elder_breath",
+          "time": 31.4
+        },
+        {
+          "stage": "preparo",
+          "phase": 1,
+          "id": "action_draconic_elder_kin_elder_breath",
+          "time": 36.45
+        },
+        {
+          "stage": "resolução",
+          "phase": 1,
+          "id": "action_draconic_elder_kin_elder_breath",
+          "time": 37.3
+        },
+        {
+          "stage": "preparo",
+          "phase": 1,
+          "id": "action_draconic_elder_kin_elder_breath",
+          "time": 42.35
+        },
+        {
+          "stage": "resolução",
+          "phase": 1,
+          "id": "action_draconic_elder_kin_elder_breath",
+          "time": 43.2
+        },
+        {
+          "stage": "preparo",
+          "phase": 1,
+          "id": "action_draconic_elder_kin_elder_breath",
+          "time": 48.25
+        },
+        {
+          "stage": "resolução",
+          "phase": 1,
+          "id": "action_draconic_elder_kin_elder_breath",
+          "time": 49.1
+        },
+        {
+          "stage": "preparo",
+          "phase": 1,
+          "id": "action_draconic_elder_kin_elder_breath",
+          "time": 54.15
+        },
+        {
+          "stage": "resolução",
+          "phase": 1,
+          "id": "action_draconic_elder_kin_elder_breath",
+          "time": 55
+        },
+        {
+          "stage": "preparo",
+          "phase": 1,
+          "id": "action_draconic_elder_kin_elder_breath",
+          "time": 60.05
+        },
+        {
+          "stage": "resolução",
+          "phase": 1,
+          "id": "action_draconic_elder_kin_elder_breath",
+          "time": 60.9
+        },
+        {
+          "stage": "preparo",
+          "phase": 1,
+          "id": "action_draconic_elder_kin_elder_breath",
+          "time": 65.95
+        },
+        {
+          "stage": "resolução",
+          "phase": 1,
+          "id": "action_draconic_elder_kin_elder_breath",
+          "time": 66.8
+        },
+        {
+          "stage": "preparo",
+          "phase": 1,
+          "id": "action_draconic_elder_kin_elder_breath",
+          "time": 71.85
+        },
+        {
+          "stage": "resolução",
+          "phase": 1,
+          "id": "action_draconic_elder_kin_elder_breath",
+          "time": 72.7
+        }
+      ],
+      "damage": 0
+    },
+    {
+      "round": 9,
+      "style": "gelo",
+      "guard": true,
+      "seed": 900624490,
+      "opening": 0,
+      "level": 50,
+      "weapon": "weapon_bow_basic",
+      "spell": "spell_ice_spike",
+      "durability": 31,
+      "arrows": 21,
+      "baseHp": 830,
+      "won": false,
+      "dead": false,
+      "time": 75,
+      "ttk": null,
+      "hpLeft": 625,
+      "phases": [
+        1
+      ],
+      "starts": 13,
+      "completed": 13,
+      "phaseMoves": [
+        {
+          "stage": "preparo",
+          "phase": 1,
+          "id": "action_draconic_elder_kin_elder_breath",
+          "time": 0.45
+        },
+        {
+          "stage": "resolução",
+          "phase": 1,
+          "id": "action_draconic_elder_kin_elder_breath",
+          "time": 1.3
+        },
+        {
+          "stage": "preparo",
+          "phase": 1,
+          "id": "action_draconic_elder_kin_elder_breath",
+          "time": 6.35
+        },
+        {
+          "stage": "resolução",
+          "phase": 1,
+          "id": "action_draconic_elder_kin_elder_breath",
+          "time": 7.2
+        },
+        {
+          "stage": "preparo",
+          "phase": 1,
+          "id": "action_draconic_elder_kin_elder_breath",
+          "time": 12.25
+        },
+        {
+          "stage": "resolução",
+          "phase": 1,
+          "id": "action_draconic_elder_kin_elder_breath",
+          "time": 13.1
+        },
+        {
+          "stage": "preparo",
+          "phase": 1,
+          "id": "action_draconic_elder_kin_elder_breath",
+          "time": 18.15
+        },
+        {
+          "stage": "resolução",
+          "phase": 1,
+          "id": "action_draconic_elder_kin_elder_breath",
+          "time": 19
+        },
+        {
+          "stage": "preparo",
+          "phase": 1,
+          "id": "action_draconic_elder_kin_elder_breath",
+          "time": 24.05
+        },
+        {
+          "stage": "resolução",
+          "phase": 1,
+          "id": "action_draconic_elder_kin_elder_breath",
+          "time": 24.9
+        },
+        {
+          "stage": "preparo",
+          "phase": 1,
+          "id": "action_draconic_elder_kin_elder_breath",
+          "time": 29.95
+        },
+        {
+          "stage": "resolução",
+          "phase": 1,
+          "id": "action_draconic_elder_kin_elder_breath",
+          "time": 30.8
+        },
+        {
+          "stage": "preparo",
+          "phase": 1,
+          "id": "action_draconic_elder_kin_elder_breath",
+          "time": 35.85
+        },
+        {
+          "stage": "resolução",
+          "phase": 1,
+          "id": "action_draconic_elder_kin_elder_breath",
+          "time": 36.7
+        },
+        {
+          "stage": "preparo",
+          "phase": 1,
+          "id": "action_draconic_elder_kin_elder_breath",
+          "time": 41.75
+        },
+        {
+          "stage": "resolução",
+          "phase": 1,
+          "id": "action_draconic_elder_kin_elder_breath",
+          "time": 42.6
+        },
+        {
+          "stage": "preparo",
+          "phase": 1,
+          "id": "action_draconic_elder_kin_elder_breath",
+          "time": 47.65
+        },
+        {
+          "stage": "resolução",
+          "phase": 1,
+          "id": "action_draconic_elder_kin_elder_breath",
+          "time": 48.5
+        },
+        {
+          "stage": "preparo",
+          "phase": 1,
+          "id": "action_draconic_elder_kin_elder_breath",
+          "time": 53.55
+        },
+        {
+          "stage": "resolução",
+          "phase": 1,
+          "id": "action_draconic_elder_kin_elder_breath",
+          "time": 54.4
+        },
+        {
+          "stage": "preparo",
+          "phase": 1,
+          "id": "action_draconic_elder_kin_elder_breath",
+          "time": 59.45
+        },
+        {
+          "stage": "resolução",
+          "phase": 1,
+          "id": "action_draconic_elder_kin_elder_breath",
+          "time": 60.3
+        },
+        {
+          "stage": "preparo",
+          "phase": 1,
+          "id": "action_draconic_elder_kin_elder_breath",
+          "time": 65.35
+        },
+        {
+          "stage": "resolução",
+          "phase": 1,
+          "id": "action_draconic_elder_kin_elder_breath",
+          "time": 66.2
+        },
+        {
+          "stage": "preparo",
+          "phase": 1,
+          "id": "action_draconic_elder_kin_elder_breath",
+          "time": 71.25
+        },
+        {
+          "stage": "resolução",
+          "phase": 1,
+          "id": "action_draconic_elder_kin_elder_breath",
+          "time": 72.1
+        }
+      ],
+      "damage": 0
+    },
+    {
+      "round": 9,
+      "style": "gelo",
+      "guard": true,
+      "seed": 900624490,
+      "opening": 1,
+      "level": 50,
+      "weapon": "weapon_bow_basic",
+      "spell": "spell_ice_spike",
+      "durability": 31,
+      "arrows": 21,
+      "baseHp": 830,
+      "won": false,
+      "dead": false,
+      "time": 75,
+      "ttk": null,
+      "hpLeft": 640,
+      "phases": [
+        1
+      ],
+      "starts": 13,
+      "completed": 13,
+      "phaseMoves": [
+        {
+          "stage": "preparo",
+          "phase": 1,
+          "id": "action_draconic_elder_kin_elder_breath",
+          "time": 1.05
+        },
+        {
+          "stage": "resolução",
+          "phase": 1,
+          "id": "action_draconic_elder_kin_elder_breath",
+          "time": 1.9
+        },
+        {
+          "stage": "preparo",
+          "phase": 1,
+          "id": "action_draconic_elder_kin_elder_breath",
+          "time": 6.95
+        },
+        {
+          "stage": "resolução",
+          "phase": 1,
+          "id": "action_draconic_elder_kin_elder_breath",
+          "time": 7.8
+        },
+        {
+          "stage": "preparo",
+          "phase": 1,
+          "id": "action_draconic_elder_kin_elder_breath",
+          "time": 12.85
+        },
+        {
+          "stage": "resolução",
+          "phase": 1,
+          "id": "action_draconic_elder_kin_elder_breath",
+          "time": 13.7
+        },
+        {
+          "stage": "preparo",
+          "phase": 1,
+          "id": "action_draconic_elder_kin_elder_breath",
+          "time": 18.75
+        },
+        {
+          "stage": "resolução",
+          "phase": 1,
+          "id": "action_draconic_elder_kin_elder_breath",
+          "time": 19.6
+        },
+        {
+          "stage": "preparo",
+          "phase": 1,
+          "id": "action_draconic_elder_kin_elder_breath",
+          "time": 24.65
+        },
+        {
+          "stage": "resolução",
+          "phase": 1,
+          "id": "action_draconic_elder_kin_elder_breath",
+          "time": 25.5
+        },
+        {
+          "stage": "preparo",
+          "phase": 1,
+          "id": "action_draconic_elder_kin_elder_breath",
+          "time": 30.55
+        },
+        {
+          "stage": "resolução",
+          "phase": 1,
+          "id": "action_draconic_elder_kin_elder_breath",
+          "time": 31.4
+        },
+        {
+          "stage": "preparo",
+          "phase": 1,
+          "id": "action_draconic_elder_kin_elder_breath",
+          "time": 36.45
+        },
+        {
+          "stage": "resolução",
+          "phase": 1,
+          "id": "action_draconic_elder_kin_elder_breath",
+          "time": 37.3
+        },
+        {
+          "stage": "preparo",
+          "phase": 1,
+          "id": "action_draconic_elder_kin_elder_breath",
+          "time": 42.35
+        },
+        {
+          "stage": "resolução",
+          "phase": 1,
+          "id": "action_draconic_elder_kin_elder_breath",
+          "time": 43.2
+        },
+        {
+          "stage": "preparo",
+          "phase": 1,
+          "id": "action_draconic_elder_kin_elder_breath",
+          "time": 48.25
+        },
+        {
+          "stage": "resolução",
+          "phase": 1,
+          "id": "action_draconic_elder_kin_elder_breath",
+          "time": 49.1
+        },
+        {
+          "stage": "preparo",
+          "phase": 1,
+          "id": "action_draconic_elder_kin_elder_breath",
+          "time": 54.15
+        },
+        {
+          "stage": "resolução",
+          "phase": 1,
+          "id": "action_draconic_elder_kin_elder_breath",
+          "time": 55
+        },
+        {
+          "stage": "preparo",
+          "phase": 1,
+          "id": "action_draconic_elder_kin_elder_breath",
+          "time": 60.05
+        },
+        {
+          "stage": "resolução",
+          "phase": 1,
+          "id": "action_draconic_elder_kin_elder_breath",
+          "time": 60.9
+        },
+        {
+          "stage": "preparo",
+          "phase": 1,
+          "id": "action_draconic_elder_kin_elder_breath",
+          "time": 65.95
+        },
+        {
+          "stage": "resolução",
+          "phase": 1,
+          "id": "action_draconic_elder_kin_elder_breath",
+          "time": 66.8
+        },
+        {
+          "stage": "preparo",
+          "phase": 1,
+          "id": "action_draconic_elder_kin_elder_breath",
+          "time": 71.85
+        },
+        {
+          "stage": "resolução",
+          "phase": 1,
+          "id": "action_draconic_elder_kin_elder_breath",
+          "time": 72.7
+        }
+      ],
+      "damage": 0
+    },
+    {
+      "round": 12,
+      "style": "grimório e corrente",
+      "guard": true,
+      "seed": 1492271417,
+      "opening": 0,
+      "level": 60,
+      "weapon": "weapon_axe_blackstone",
+      "spell": "spell_fireball",
+      "durability": 71,
+      "arrows": 58,
+      "baseHp": 830,
+      "won": false,
+      "dead": false,
+      "time": 75,
+      "ttk": null,
+      "hpLeft": 545,
+      "phases": [
+        1,
+        2
+      ],
+      "starts": 13,
+      "completed": 13,
+      "phaseMoves": [
+        {
+          "stage": "preparo",
+          "phase": 1,
+          "id": "action_draconic_elder_kin_elder_breath",
+          "time": 0.45
+        },
+        {
+          "stage": "resolução",
+          "phase": 1,
+          "id": "action_draconic_elder_kin_elder_breath",
+          "time": 1.25
+        },
+        {
+          "stage": "preparo",
+          "phase": 1,
+          "id": "action_draconic_elder_kin_elder_breath",
+          "time": 6.25
+        },
+        {
+          "stage": "resolução",
+          "phase": 1,
+          "id": "action_draconic_elder_kin_elder_breath",
+          "time": 7.05
+        },
+        {
+          "stage": "preparo",
+          "phase": 1,
+          "id": "action_draconic_elder_kin_elder_breath",
+          "time": 12.05
+        },
+        {
+          "stage": "resolução",
+          "phase": 1,
+          "id": "action_draconic_elder_kin_elder_breath",
+          "time": 12.85
+        },
+        {
+          "stage": "preparo",
+          "phase": 1,
+          "id": "action_draconic_elder_kin_elder_breath",
+          "time": 17.85
+        },
+        {
+          "stage": "resolução",
+          "phase": 1,
+          "id": "action_draconic_elder_kin_elder_breath",
+          "time": 18.65
+        },
+        {
+          "stage": "preparo",
+          "phase": 1,
+          "id": "action_draconic_elder_kin_elder_breath",
+          "time": 23.65
+        },
+        {
+          "stage": "resolução",
+          "phase": 1,
+          "id": "action_draconic_elder_kin_elder_breath",
+          "time": 24.45
+        },
+        {
+          "stage": "preparo",
+          "phase": 1,
+          "id": "action_draconic_elder_kin_elder_breath",
+          "time": 29.45
+        },
+        {
+          "stage": "resolução",
+          "phase": 1,
+          "id": "action_draconic_elder_kin_elder_breath",
+          "time": 30.25
+        },
+        {
+          "stage": "preparo",
+          "phase": 1,
+          "id": "action_draconic_elder_kin_elder_breath",
+          "time": 35.25
+        },
+        {
+          "stage": "resolução",
+          "phase": 1,
+          "id": "action_draconic_elder_kin_elder_breath",
+          "time": 36.05
+        },
+        {
+          "stage": "preparo",
+          "phase": 1,
+          "id": "action_draconic_elder_kin_elder_breath",
+          "time": 41.05
+        },
+        {
+          "stage": "resolução",
+          "phase": 1,
+          "id": "action_draconic_elder_kin_elder_breath",
+          "time": 41.85
+        },
+        {
+          "stage": "preparo",
+          "phase": 1,
+          "id": "action_draconic_elder_kin_elder_breath",
+          "time": 46.85
+        },
+        {
+          "stage": "resolução",
+          "phase": 1,
+          "id": "action_draconic_elder_kin_elder_breath",
+          "time": 47.65
+        },
+        {
+          "stage": "preparo",
+          "phase": 1,
+          "id": "action_draconic_elder_kin_elder_breath",
+          "time": 52.65
+        },
+        {
+          "stage": "resolução",
+          "phase": 1,
+          "id": "action_draconic_elder_kin_elder_breath",
+          "time": 53.45
+        },
+        {
+          "stage": "preparo",
+          "phase": 1,
+          "id": "action_draconic_elder_kin_elder_breath",
+          "time": 58.45
+        },
+        {
+          "stage": "resolução",
+          "phase": 1,
+          "id": "action_draconic_elder_kin_elder_breath",
+          "time": 59.25
+        },
+        {
+          "stage": "preparo",
+          "phase": 1,
+          "id": "action_draconic_elder_kin_elder_breath",
+          "time": 64.25
+        },
+        {
+          "stage": "resolução",
+          "phase": 1,
+          "id": "action_draconic_elder_kin_elder_breath",
+          "time": 65.05
+        },
+        {
+          "stage": "preparo",
+          "phase": 1,
+          "id": "action_draconic_elder_kin_elder_breath",
+          "time": 70.05
+        },
+        {
+          "stage": "resolução",
+          "phase": 1,
+          "id": "action_draconic_elder_kin_elder_breath",
+          "time": 70.85
+        }
+      ],
+      "damage": 0
+    },
+    {
+      "round": 12,
+      "style": "grimório e corrente",
+      "guard": true,
+      "seed": 1492271417,
+      "opening": 1,
+      "level": 60,
+      "weapon": "weapon_axe_blackstone",
+      "spell": "spell_fireball",
+      "durability": 71,
+      "arrows": 58,
+      "baseHp": 830,
+      "won": false,
+      "dead": false,
+      "time": 75,
+      "ttk": null,
+      "hpLeft": 537,
+      "phases": [
+        1,
+        2
+      ],
+      "starts": 13,
+      "completed": 13,
+      "phaseMoves": [
+        {
+          "stage": "preparo",
+          "phase": 1,
+          "id": "action_draconic_elder_kin_elder_breath",
+          "time": 1
+        },
+        {
+          "stage": "resolução",
+          "phase": 1,
+          "id": "action_draconic_elder_kin_elder_breath",
+          "time": 1.8
+        },
+        {
+          "stage": "preparo",
+          "phase": 1,
+          "id": "action_draconic_elder_kin_elder_breath",
+          "time": 6.8
+        },
+        {
+          "stage": "resolução",
+          "phase": 1,
+          "id": "action_draconic_elder_kin_elder_breath",
+          "time": 7.6
+        },
+        {
+          "stage": "preparo",
+          "phase": 1,
+          "id": "action_draconic_elder_kin_elder_breath",
+          "time": 12.6
+        },
+        {
+          "stage": "resolução",
+          "phase": 1,
+          "id": "action_draconic_elder_kin_elder_breath",
+          "time": 13.4
+        },
+        {
+          "stage": "preparo",
+          "phase": 1,
+          "id": "action_draconic_elder_kin_elder_breath",
+          "time": 18.4
+        },
+        {
+          "stage": "resolução",
+          "phase": 1,
+          "id": "action_draconic_elder_kin_elder_breath",
+          "time": 19.2
+        },
+        {
+          "stage": "preparo",
+          "phase": 1,
+          "id": "action_draconic_elder_kin_elder_breath",
+          "time": 24.2
+        },
+        {
+          "stage": "resolução",
+          "phase": 1,
+          "id": "action_draconic_elder_kin_elder_breath",
+          "time": 25
+        },
+        {
+          "stage": "preparo",
+          "phase": 1,
+          "id": "action_draconic_elder_kin_elder_breath",
+          "time": 30
+        },
+        {
+          "stage": "resolução",
+          "phase": 1,
+          "id": "action_draconic_elder_kin_elder_breath",
+          "time": 30.8
+        },
+        {
+          "stage": "preparo",
+          "phase": 1,
+          "id": "action_draconic_elder_kin_elder_breath",
+          "time": 35.8
+        },
+        {
+          "stage": "resolução",
+          "phase": 1,
+          "id": "action_draconic_elder_kin_elder_breath",
+          "time": 36.6
+        },
+        {
+          "stage": "preparo",
+          "phase": 1,
+          "id": "action_draconic_elder_kin_elder_breath",
+          "time": 41.6
+        },
+        {
+          "stage": "resolução",
+          "phase": 1,
+          "id": "action_draconic_elder_kin_elder_breath",
+          "time": 42.4
+        },
+        {
+          "stage": "preparo",
+          "phase": 1,
+          "id": "action_draconic_elder_kin_elder_breath",
+          "time": 47.4
+        },
+        {
+          "stage": "resolução",
+          "phase": 1,
+          "id": "action_draconic_elder_kin_elder_breath",
+          "time": 48.2
+        },
+        {
+          "stage": "preparo",
+          "phase": 1,
+          "id": "action_draconic_elder_kin_elder_breath",
+          "time": 53.2
+        },
+        {
+          "stage": "resolução",
+          "phase": 1,
+          "id": "action_draconic_elder_kin_elder_breath",
+          "time": 54
+        },
+        {
+          "stage": "preparo",
+          "phase": 1,
+          "id": "action_draconic_elder_kin_elder_breath",
+          "time": 59
+        },
+        {
+          "stage": "resolução",
+          "phase": 1,
+          "id": "action_draconic_elder_kin_elder_breath",
+          "time": 59.8
+        },
+        {
+          "stage": "preparo",
+          "phase": 1,
+          "id": "action_draconic_elder_kin_elder_breath",
+          "time": 64.8
+        },
+        {
+          "stage": "resolução",
+          "phase": 1,
+          "id": "action_draconic_elder_kin_elder_breath",
+          "time": 65.6
+        },
+        {
+          "stage": "preparo",
+          "phase": 1,
+          "id": "action_draconic_elder_kin_elder_breath",
+          "time": 70.6
+        },
+        {
+          "stage": "resolução",
+          "phase": 1,
+          "id": "action_draconic_elder_kin_elder_breath",
+          "time": 71.4
+        }
+      ],
+      "damage": 0
+    },
+    {
+      "round": 12,
+      "style": "grimório e corrente",
+      "guard": true,
+      "seed": 1377371928,
+      "opening": 0,
+      "level": 60,
+      "weapon": "weapon_axe_blackstone",
+      "spell": "spell_fireball",
+      "durability": 71,
+      "arrows": 58,
+      "baseHp": 830,
+      "won": false,
+      "dead": false,
+      "time": 75,
+      "ttk": null,
+      "hpLeft": 545,
+      "phases": [
+        1,
+        2
+      ],
+      "starts": 13,
+      "completed": 13,
+      "phaseMoves": [
+        {
+          "stage": "preparo",
+          "phase": 1,
+          "id": "action_draconic_elder_kin_elder_breath",
+          "time": 0.45
+        },
+        {
+          "stage": "resolução",
+          "phase": 1,
+          "id": "action_draconic_elder_kin_elder_breath",
+          "time": 1.25
+        },
+        {
+          "stage": "preparo",
+          "phase": 1,
+          "id": "action_draconic_elder_kin_elder_breath",
+          "time": 6.25
+        },
+        {
+          "stage": "resolução",
+          "phase": 1,
+          "id": "action_draconic_elder_kin_elder_breath",
+          "time": 7.05
+        },
+        {
+          "stage": "preparo",
+          "phase": 1,
+          "id": "action_draconic_elder_kin_elder_breath",
+          "time": 12.05
+        },
+        {
+          "stage": "resolução",
+          "phase": 1,
+          "id": "action_draconic_elder_kin_elder_breath",
+          "time": 12.85
+        },
+        {
+          "stage": "preparo",
+          "phase": 1,
+          "id": "action_draconic_elder_kin_elder_breath",
+          "time": 17.85
+        },
+        {
+          "stage": "resolução",
+          "phase": 1,
+          "id": "action_draconic_elder_kin_elder_breath",
+          "time": 18.65
+        },
+        {
+          "stage": "preparo",
+          "phase": 1,
+          "id": "action_draconic_elder_kin_elder_breath",
+          "time": 23.65
+        },
+        {
+          "stage": "resolução",
+          "phase": 1,
+          "id": "action_draconic_elder_kin_elder_breath",
+          "time": 24.45
+        },
+        {
+          "stage": "preparo",
+          "phase": 1,
+          "id": "action_draconic_elder_kin_elder_breath",
+          "time": 29.45
+        },
+        {
+          "stage": "resolução",
+          "phase": 1,
+          "id": "action_draconic_elder_kin_elder_breath",
+          "time": 30.25
+        },
+        {
+          "stage": "preparo",
+          "phase": 1,
+          "id": "action_draconic_elder_kin_elder_breath",
+          "time": 35.25
+        },
+        {
+          "stage": "resolução",
+          "phase": 1,
+          "id": "action_draconic_elder_kin_elder_breath",
+          "time": 36.05
+        },
+        {
+          "stage": "preparo",
+          "phase": 1,
+          "id": "action_draconic_elder_kin_elder_breath",
+          "time": 41.05
+        },
+        {
+          "stage": "resolução",
+          "phase": 1,
+          "id": "action_draconic_elder_kin_elder_breath",
+          "time": 41.85
+        },
+        {
+          "stage": "preparo",
+          "phase": 1,
+          "id": "action_draconic_elder_kin_elder_breath",
+          "time": 46.85
+        },
+        {
+          "stage": "resolução",
+          "phase": 1,
+          "id": "action_draconic_elder_kin_elder_breath",
+          "time": 47.65
+        },
+        {
+          "stage": "preparo",
+          "phase": 1,
+          "id": "action_draconic_elder_kin_elder_breath",
+          "time": 52.65
+        },
+        {
+          "stage": "resolução",
+          "phase": 1,
+          "id": "action_draconic_elder_kin_elder_breath",
+          "time": 53.45
+        },
+        {
+          "stage": "preparo",
+          "phase": 1,
+          "id": "action_draconic_elder_kin_elder_breath",
+          "time": 58.45
+        },
+        {
+          "stage": "resolução",
+          "phase": 1,
+          "id": "action_draconic_elder_kin_elder_breath",
+          "time": 59.25
+        },
+        {
+          "stage": "preparo",
+          "phase": 1,
+          "id": "action_draconic_elder_kin_elder_breath",
+          "time": 64.25
+        },
+        {
+          "stage": "resolução",
+          "phase": 1,
+          "id": "action_draconic_elder_kin_elder_breath",
+          "time": 65.05
+        },
+        {
+          "stage": "preparo",
+          "phase": 1,
+          "id": "action_draconic_elder_kin_elder_breath",
+          "time": 70.05
+        },
+        {
+          "stage": "resolução",
+          "phase": 1,
+          "id": "action_draconic_elder_kin_elder_breath",
+          "time": 70.85
+        }
+      ],
+      "damage": 0
+    },
+    {
+      "round": 12,
+      "style": "grimório e corrente",
+      "guard": true,
+      "seed": 1377371928,
+      "opening": 1,
+      "level": 60,
+      "weapon": "weapon_axe_blackstone",
+      "spell": "spell_fireball",
+      "durability": 71,
+      "arrows": 58,
+      "baseHp": 830,
+      "won": false,
+      "dead": false,
+      "time": 75,
+      "ttk": null,
+      "hpLeft": 537,
+      "phases": [
+        1,
+        2
+      ],
+      "starts": 13,
+      "completed": 13,
+      "phaseMoves": [
+        {
+          "stage": "preparo",
+          "phase": 1,
+          "id": "action_draconic_elder_kin_elder_breath",
+          "time": 1
+        },
+        {
+          "stage": "resolução",
+          "phase": 1,
+          "id": "action_draconic_elder_kin_elder_breath",
+          "time": 1.8
+        },
+        {
+          "stage": "preparo",
+          "phase": 1,
+          "id": "action_draconic_elder_kin_elder_breath",
+          "time": 6.8
+        },
+        {
+          "stage": "resolução",
+          "phase": 1,
+          "id": "action_draconic_elder_kin_elder_breath",
+          "time": 7.6
+        },
+        {
+          "stage": "preparo",
+          "phase": 1,
+          "id": "action_draconic_elder_kin_elder_breath",
+          "time": 12.6
+        },
+        {
+          "stage": "resolução",
+          "phase": 1,
+          "id": "action_draconic_elder_kin_elder_breath",
+          "time": 13.4
+        },
+        {
+          "stage": "preparo",
+          "phase": 1,
+          "id": "action_draconic_elder_kin_elder_breath",
+          "time": 18.4
+        },
+        {
+          "stage": "resolução",
+          "phase": 1,
+          "id": "action_draconic_elder_kin_elder_breath",
+          "time": 19.2
+        },
+        {
+          "stage": "preparo",
+          "phase": 1,
+          "id": "action_draconic_elder_kin_elder_breath",
+          "time": 24.2
+        },
+        {
+          "stage": "resolução",
+          "phase": 1,
+          "id": "action_draconic_elder_kin_elder_breath",
+          "time": 25
+        },
+        {
+          "stage": "preparo",
+          "phase": 1,
+          "id": "action_draconic_elder_kin_elder_breath",
+          "time": 30
+        },
+        {
+          "stage": "resolução",
+          "phase": 1,
+          "id": "action_draconic_elder_kin_elder_breath",
+          "time": 30.8
+        },
+        {
+          "stage": "preparo",
+          "phase": 1,
+          "id": "action_draconic_elder_kin_elder_breath",
+          "time": 35.8
+        },
+        {
+          "stage": "resolução",
+          "phase": 1,
+          "id": "action_draconic_elder_kin_elder_breath",
+          "time": 36.6
+        },
+        {
+          "stage": "preparo",
+          "phase": 1,
+          "id": "action_draconic_elder_kin_elder_breath",
+          "time": 41.6
+        },
+        {
+          "stage": "resolução",
+          "phase": 1,
+          "id": "action_draconic_elder_kin_elder_breath",
+          "time": 42.4
+        },
+        {
+          "stage": "preparo",
+          "phase": 1,
+          "id": "action_draconic_elder_kin_elder_breath",
+          "time": 47.4
+        },
+        {
+          "stage": "resolução",
+          "phase": 1,
+          "id": "action_draconic_elder_kin_elder_breath",
+          "time": 48.2
+        },
+        {
+          "stage": "preparo",
+          "phase": 1,
+          "id": "action_draconic_elder_kin_elder_breath",
+          "time": 53.2
+        },
+        {
+          "stage": "resolução",
+          "phase": 1,
+          "id": "action_draconic_elder_kin_elder_breath",
+          "time": 54
+        },
+        {
+          "stage": "preparo",
+          "phase": 1,
+          "id": "action_draconic_elder_kin_elder_breath",
+          "time": 59
+        },
+        {
+          "stage": "resolução",
+          "phase": 1,
+          "id": "action_draconic_elder_kin_elder_breath",
+          "time": 59.8
+        },
+        {
+          "stage": "preparo",
+          "phase": 1,
+          "id": "action_draconic_elder_kin_elder_breath",
+          "time": 64.8
+        },
+        {
+          "stage": "resolução",
+          "phase": 1,
+          "id": "action_draconic_elder_kin_elder_breath",
+          "time": 65.6
+        },
+        {
+          "stage": "preparo",
+          "phase": 1,
+          "id": "action_draconic_elder_kin_elder_breath",
+          "time": 70.6
+        },
+        {
+          "stage": "resolução",
+          "phase": 1,
+          "id": "action_draconic_elder_kin_elder_breath",
+          "time": 71.4
+        }
+      ],
+      "damage": 0
+    },
+    {
+      "round": 12,
+      "style": "grimório e corrente",
+      "guard": true,
+      "seed": 1933287346,
+      "opening": 0,
+      "level": 60,
+      "weapon": "weapon_axe_blackstone",
+      "spell": "spell_fireball",
+      "durability": 71,
+      "arrows": 58,
+      "baseHp": 830,
+      "won": false,
+      "dead": false,
+      "time": 75,
+      "ttk": null,
+      "hpLeft": 545,
+      "phases": [
+        1,
+        2
+      ],
+      "starts": 13,
+      "completed": 13,
+      "phaseMoves": [
+        {
+          "stage": "preparo",
+          "phase": 1,
+          "id": "action_draconic_elder_kin_elder_breath",
+          "time": 0.45
+        },
+        {
+          "stage": "resolução",
+          "phase": 1,
+          "id": "action_draconic_elder_kin_elder_breath",
+          "time": 1.25
+        },
+        {
+          "stage": "preparo",
+          "phase": 1,
+          "id": "action_draconic_elder_kin_elder_breath",
+          "time": 6.25
+        },
+        {
+          "stage": "resolução",
+          "phase": 1,
+          "id": "action_draconic_elder_kin_elder_breath",
+          "time": 7.05
+        },
+        {
+          "stage": "preparo",
+          "phase": 1,
+          "id": "action_draconic_elder_kin_elder_breath",
+          "time": 12.05
+        },
+        {
+          "stage": "resolução",
+          "phase": 1,
+          "id": "action_draconic_elder_kin_elder_breath",
+          "time": 12.85
+        },
+        {
+          "stage": "preparo",
+          "phase": 1,
+          "id": "action_draconic_elder_kin_elder_breath",
+          "time": 17.85
+        },
+        {
+          "stage": "resolução",
+          "phase": 1,
+          "id": "action_draconic_elder_kin_elder_breath",
+          "time": 18.65
+        },
+        {
+          "stage": "preparo",
+          "phase": 1,
+          "id": "action_draconic_elder_kin_elder_breath",
+          "time": 23.65
+        },
+        {
+          "stage": "resolução",
+          "phase": 1,
+          "id": "action_draconic_elder_kin_elder_breath",
+          "time": 24.45
+        },
+        {
+          "stage": "preparo",
+          "phase": 1,
+          "id": "action_draconic_elder_kin_elder_breath",
+          "time": 29.45
+        },
+        {
+          "stage": "resolução",
+          "phase": 1,
+          "id": "action_draconic_elder_kin_elder_breath",
+          "time": 30.25
+        },
+        {
+          "stage": "preparo",
+          "phase": 1,
+          "id": "action_draconic_elder_kin_elder_breath",
+          "time": 35.25
+        },
+        {
+          "stage": "resolução",
+          "phase": 1,
+          "id": "action_draconic_elder_kin_elder_breath",
+          "time": 36.05
+        },
+        {
+          "stage": "preparo",
+          "phase": 1,
+          "id": "action_draconic_elder_kin_elder_breath",
+          "time": 41.05
+        },
+        {
+          "stage": "resolução",
+          "phase": 1,
+          "id": "action_draconic_elder_kin_elder_breath",
+          "time": 41.85
+        },
+        {
+          "stage": "preparo",
+          "phase": 1,
+          "id": "action_draconic_elder_kin_elder_breath",
+          "time": 46.85
+        },
+        {
+          "stage": "resolução",
+          "phase": 1,
+          "id": "action_draconic_elder_kin_elder_breath",
+          "time": 47.65
+        },
+        {
+          "stage": "preparo",
+          "phase": 1,
+          "id": "action_draconic_elder_kin_elder_breath",
+          "time": 52.65
+        },
+        {
+          "stage": "resolução",
+          "phase": 1,
+          "id": "action_draconic_elder_kin_elder_breath",
+          "time": 53.45
+        },
+        {
+          "stage": "preparo",
+          "phase": 1,
+          "id": "action_draconic_elder_kin_elder_breath",
+          "time": 58.45
+        },
+        {
+          "stage": "resolução",
+          "phase": 1,
+          "id": "action_draconic_elder_kin_elder_breath",
+          "time": 59.25
+        },
+        {
+          "stage": "preparo",
+          "phase": 1,
+          "id": "action_draconic_elder_kin_elder_breath",
+          "time": 64.25
+        },
+        {
+          "stage": "resolução",
+          "phase": 1,
+          "id": "action_draconic_elder_kin_elder_breath",
+          "time": 65.05
+        },
+        {
+          "stage": "preparo",
+          "phase": 1,
+          "id": "action_draconic_elder_kin_elder_breath",
+          "time": 70.05
+        },
+        {
+          "stage": "resolução",
+          "phase": 1,
+          "id": "action_draconic_elder_kin_elder_breath",
+          "time": 70.85
+        }
+      ],
+      "damage": 0
+    },
+    {
+      "round": 12,
+      "style": "grimório e corrente",
+      "guard": true,
+      "seed": 1933287346,
+      "opening": 1,
+      "level": 60,
+      "weapon": "weapon_axe_blackstone",
+      "spell": "spell_fireball",
+      "durability": 71,
+      "arrows": 58,
+      "baseHp": 830,
+      "won": false,
+      "dead": false,
+      "time": 75,
+      "ttk": null,
+      "hpLeft": 537,
+      "phases": [
+        1,
+        2
+      ],
+      "starts": 13,
+      "completed": 13,
+      "phaseMoves": [
+        {
+          "stage": "preparo",
+          "phase": 1,
+          "id": "action_draconic_elder_kin_elder_breath",
+          "time": 1
+        },
+        {
+          "stage": "resolução",
+          "phase": 1,
+          "id": "action_draconic_elder_kin_elder_breath",
+          "time": 1.8
+        },
+        {
+          "stage": "preparo",
+          "phase": 1,
+          "id": "action_draconic_elder_kin_elder_breath",
+          "time": 6.8
+        },
+        {
+          "stage": "resolução",
+          "phase": 1,
+          "id": "action_draconic_elder_kin_elder_breath",
+          "time": 7.6
+        },
+        {
+          "stage": "preparo",
+          "phase": 1,
+          "id": "action_draconic_elder_kin_elder_breath",
+          "time": 12.6
+        },
+        {
+          "stage": "resolução",
+          "phase": 1,
+          "id": "action_draconic_elder_kin_elder_breath",
+          "time": 13.4
+        },
+        {
+          "stage": "preparo",
+          "phase": 1,
+          "id": "action_draconic_elder_kin_elder_breath",
+          "time": 18.4
+        },
+        {
+          "stage": "resolução",
+          "phase": 1,
+          "id": "action_draconic_elder_kin_elder_breath",
+          "time": 19.2
+        },
+        {
+          "stage": "preparo",
+          "phase": 1,
+          "id": "action_draconic_elder_kin_elder_breath",
+          "time": 24.2
+        },
+        {
+          "stage": "resolução",
+          "phase": 1,
+          "id": "action_draconic_elder_kin_elder_breath",
+          "time": 25
+        },
+        {
+          "stage": "preparo",
+          "phase": 1,
+          "id": "action_draconic_elder_kin_elder_breath",
+          "time": 30
+        },
+        {
+          "stage": "resolução",
+          "phase": 1,
+          "id": "action_draconic_elder_kin_elder_breath",
+          "time": 30.8
+        },
+        {
+          "stage": "preparo",
+          "phase": 1,
+          "id": "action_draconic_elder_kin_elder_breath",
+          "time": 35.8
+        },
+        {
+          "stage": "resolução",
+          "phase": 1,
+          "id": "action_draconic_elder_kin_elder_breath",
+          "time": 36.6
+        },
+        {
+          "stage": "preparo",
+          "phase": 1,
+          "id": "action_draconic_elder_kin_elder_breath",
+          "time": 41.6
+        },
+        {
+          "stage": "resolução",
+          "phase": 1,
+          "id": "action_draconic_elder_kin_elder_breath",
+          "time": 42.4
+        },
+        {
+          "stage": "preparo",
+          "phase": 1,
+          "id": "action_draconic_elder_kin_elder_breath",
+          "time": 47.4
+        },
+        {
+          "stage": "resolução",
+          "phase": 1,
+          "id": "action_draconic_elder_kin_elder_breath",
+          "time": 48.2
+        },
+        {
+          "stage": "preparo",
+          "phase": 1,
+          "id": "action_draconic_elder_kin_elder_breath",
+          "time": 53.2
+        },
+        {
+          "stage": "resolução",
+          "phase": 1,
+          "id": "action_draconic_elder_kin_elder_breath",
+          "time": 54
+        },
+        {
+          "stage": "preparo",
+          "phase": 1,
+          "id": "action_draconic_elder_kin_elder_breath",
+          "time": 59
+        },
+        {
+          "stage": "resolução",
+          "phase": 1,
+          "id": "action_draconic_elder_kin_elder_breath",
+          "time": 59.8
+        },
+        {
+          "stage": "preparo",
+          "phase": 1,
+          "id": "action_draconic_elder_kin_elder_breath",
+          "time": 64.8
+        },
+        {
+          "stage": "resolução",
+          "phase": 1,
+          "id": "action_draconic_elder_kin_elder_breath",
+          "time": 65.6
+        },
+        {
+          "stage": "preparo",
+          "phase": 1,
+          "id": "action_draconic_elder_kin_elder_breath",
+          "time": 70.6
+        },
+        {
+          "stage": "resolução",
+          "phase": 1,
+          "id": "action_draconic_elder_kin_elder_breath",
+          "time": 71.4
+        }
+      ],
+      "damage": 0
+    },
+    {
+      "round": 12,
+      "style": "grimório e corrente",
+      "guard": true,
+      "seed": 900624490,
+      "opening": 0,
+      "level": 60,
+      "weapon": "weapon_axe_blackstone",
+      "spell": "spell_fireball",
+      "durability": 71,
+      "arrows": 58,
+      "baseHp": 830,
+      "won": false,
+      "dead": false,
+      "time": 75,
+      "ttk": null,
+      "hpLeft": 545,
+      "phases": [
+        1,
+        2
+      ],
+      "starts": 13,
+      "completed": 13,
+      "phaseMoves": [
+        {
+          "stage": "preparo",
+          "phase": 1,
+          "id": "action_draconic_elder_kin_elder_breath",
+          "time": 0.45
+        },
+        {
+          "stage": "resolução",
+          "phase": 1,
+          "id": "action_draconic_elder_kin_elder_breath",
+          "time": 1.25
+        },
+        {
+          "stage": "preparo",
+          "phase": 1,
+          "id": "action_draconic_elder_kin_elder_breath",
+          "time": 6.25
+        },
+        {
+          "stage": "resolução",
+          "phase": 1,
+          "id": "action_draconic_elder_kin_elder_breath",
+          "time": 7.05
+        },
+        {
+          "stage": "preparo",
+          "phase": 1,
+          "id": "action_draconic_elder_kin_elder_breath",
+          "time": 12.05
+        },
+        {
+          "stage": "resolução",
+          "phase": 1,
+          "id": "action_draconic_elder_kin_elder_breath",
+          "time": 12.85
+        },
+        {
+          "stage": "preparo",
+          "phase": 1,
+          "id": "action_draconic_elder_kin_elder_breath",
+          "time": 17.85
+        },
+        {
+          "stage": "resolução",
+          "phase": 1,
+          "id": "action_draconic_elder_kin_elder_breath",
+          "time": 18.65
+        },
+        {
+          "stage": "preparo",
+          "phase": 1,
+          "id": "action_draconic_elder_kin_elder_breath",
+          "time": 23.65
+        },
+        {
+          "stage": "resolução",
+          "phase": 1,
+          "id": "action_draconic_elder_kin_elder_breath",
+          "time": 24.45
+        },
+        {
+          "stage": "preparo",
+          "phase": 1,
+          "id": "action_draconic_elder_kin_elder_breath",
+          "time": 29.45
+        },
+        {
+          "stage": "resolução",
+          "phase": 1,
+          "id": "action_draconic_elder_kin_elder_breath",
+          "time": 30.25
+        },
+        {
+          "stage": "preparo",
+          "phase": 1,
+          "id": "action_draconic_elder_kin_elder_breath",
+          "time": 35.25
+        },
+        {
+          "stage": "resolução",
+          "phase": 1,
+          "id": "action_draconic_elder_kin_elder_breath",
+          "time": 36.05
+        },
+        {
+          "stage": "preparo",
+          "phase": 1,
+          "id": "action_draconic_elder_kin_elder_breath",
+          "time": 41.05
+        },
+        {
+          "stage": "resolução",
+          "phase": 1,
+          "id": "action_draconic_elder_kin_elder_breath",
+          "time": 41.85
+        },
+        {
+          "stage": "preparo",
+          "phase": 1,
+          "id": "action_draconic_elder_kin_elder_breath",
+          "time": 46.85
+        },
+        {
+          "stage": "resolução",
+          "phase": 1,
+          "id": "action_draconic_elder_kin_elder_breath",
+          "time": 47.65
+        },
+        {
+          "stage": "preparo",
+          "phase": 1,
+          "id": "action_draconic_elder_kin_elder_breath",
+          "time": 52.65
+        },
+        {
+          "stage": "resolução",
+          "phase": 1,
+          "id": "action_draconic_elder_kin_elder_breath",
+          "time": 53.45
+        },
+        {
+          "stage": "preparo",
+          "phase": 1,
+          "id": "action_draconic_elder_kin_elder_breath",
+          "time": 58.45
+        },
+        {
+          "stage": "resolução",
+          "phase": 1,
+          "id": "action_draconic_elder_kin_elder_breath",
+          "time": 59.25
+        },
+        {
+          "stage": "preparo",
+          "phase": 1,
+          "id": "action_draconic_elder_kin_elder_breath",
+          "time": 64.25
+        },
+        {
+          "stage": "resolução",
+          "phase": 1,
+          "id": "action_draconic_elder_kin_elder_breath",
+          "time": 65.05
+        },
+        {
+          "stage": "preparo",
+          "phase": 1,
+          "id": "action_draconic_elder_kin_elder_breath",
+          "time": 70.05
+        },
+        {
+          "stage": "resolução",
+          "phase": 1,
+          "id": "action_draconic_elder_kin_elder_breath",
+          "time": 70.85
+        }
+      ],
+      "damage": 0
+    },
+    {
+      "round": 12,
+      "style": "grimório e corrente",
+      "guard": true,
+      "seed": 900624490,
+      "opening": 1,
+      "level": 60,
+      "weapon": "weapon_axe_blackstone",
+      "spell": "spell_fireball",
+      "durability": 71,
+      "arrows": 58,
+      "baseHp": 830,
+      "won": false,
+      "dead": false,
+      "time": 75,
+      "ttk": null,
+      "hpLeft": 537,
+      "phases": [
+        1,
+        2
+      ],
+      "starts": 13,
+      "completed": 13,
+      "phaseMoves": [
+        {
+          "stage": "preparo",
+          "phase": 1,
+          "id": "action_draconic_elder_kin_elder_breath",
+          "time": 1
+        },
+        {
+          "stage": "resolução",
+          "phase": 1,
+          "id": "action_draconic_elder_kin_elder_breath",
+          "time": 1.8
+        },
+        {
+          "stage": "preparo",
+          "phase": 1,
+          "id": "action_draconic_elder_kin_elder_breath",
+          "time": 6.8
+        },
+        {
+          "stage": "resolução",
+          "phase": 1,
+          "id": "action_draconic_elder_kin_elder_breath",
+          "time": 7.6
+        },
+        {
+          "stage": "preparo",
+          "phase": 1,
+          "id": "action_draconic_elder_kin_elder_breath",
+          "time": 12.6
+        },
+        {
+          "stage": "resolução",
+          "phase": 1,
+          "id": "action_draconic_elder_kin_elder_breath",
+          "time": 13.4
+        },
+        {
+          "stage": "preparo",
+          "phase": 1,
+          "id": "action_draconic_elder_kin_elder_breath",
+          "time": 18.4
+        },
+        {
+          "stage": "resolução",
+          "phase": 1,
+          "id": "action_draconic_elder_kin_elder_breath",
+          "time": 19.2
+        },
+        {
+          "stage": "preparo",
+          "phase": 1,
+          "id": "action_draconic_elder_kin_elder_breath",
+          "time": 24.2
+        },
+        {
+          "stage": "resolução",
+          "phase": 1,
+          "id": "action_draconic_elder_kin_elder_breath",
+          "time": 25
+        },
+        {
+          "stage": "preparo",
+          "phase": 1,
+          "id": "action_draconic_elder_kin_elder_breath",
+          "time": 30
+        },
+        {
+          "stage": "resolução",
+          "phase": 1,
+          "id": "action_draconic_elder_kin_elder_breath",
+          "time": 30.8
+        },
+        {
+          "stage": "preparo",
+          "phase": 1,
+          "id": "action_draconic_elder_kin_elder_breath",
+          "time": 35.8
+        },
+        {
+          "stage": "resolução",
+          "phase": 1,
+          "id": "action_draconic_elder_kin_elder_breath",
+          "time": 36.6
+        },
+        {
+          "stage": "preparo",
+          "phase": 1,
+          "id": "action_draconic_elder_kin_elder_breath",
+          "time": 41.6
+        },
+        {
+          "stage": "resolução",
+          "phase": 1,
+          "id": "action_draconic_elder_kin_elder_breath",
+          "time": 42.4
+        },
+        {
+          "stage": "preparo",
+          "phase": 1,
+          "id": "action_draconic_elder_kin_elder_breath",
+          "time": 47.4
+        },
+        {
+          "stage": "resolução",
+          "phase": 1,
+          "id": "action_draconic_elder_kin_elder_breath",
+          "time": 48.2
+        },
+        {
+          "stage": "preparo",
+          "phase": 1,
+          "id": "action_draconic_elder_kin_elder_breath",
+          "time": 53.2
+        },
+        {
+          "stage": "resolução",
+          "phase": 1,
+          "id": "action_draconic_elder_kin_elder_breath",
+          "time": 54
+        },
+        {
+          "stage": "preparo",
+          "phase": 1,
+          "id": "action_draconic_elder_kin_elder_breath",
+          "time": 59
+        },
+        {
+          "stage": "resolução",
+          "phase": 1,
+          "id": "action_draconic_elder_kin_elder_breath",
+          "time": 59.8
+        },
+        {
+          "stage": "preparo",
+          "phase": 1,
+          "id": "action_draconic_elder_kin_elder_breath",
+          "time": 64.8
+        },
+        {
+          "stage": "resolução",
+          "phase": 1,
+          "id": "action_draconic_elder_kin_elder_breath",
+          "time": 65.6
+        },
+        {
+          "stage": "preparo",
+          "phase": 1,
+          "id": "action_draconic_elder_kin_elder_breath",
+          "time": 70.6
+        },
+        {
+          "stage": "resolução",
+          "phase": 1,
+          "id": "action_draconic_elder_kin_elder_breath",
+          "time": 71.4
+        }
+      ],
+      "damage": 0
+    }
+  ]
+}

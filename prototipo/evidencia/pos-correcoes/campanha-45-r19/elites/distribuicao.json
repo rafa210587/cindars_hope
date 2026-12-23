@@ -1,0 +1,268 @@
+{
+  "worldSeeds": [
+    1,
+    24
+  ],
+  "run": 77,
+  "maps": 408,
+  "eligibleSlots": 19186,
+  "named": 1493,
+  "percent": 7.781715834462629,
+  "rows": [
+    {
+      "depth": 1,
+      "slots": 768,
+      "named": 0,
+      "intrinsic": 0,
+      "both": 0,
+      "withoutNamed": 24,
+      "byAffix": {
+        "Frenzied": 0,
+        "Armored": 0,
+        "Vampiric": 0,
+        "Volatile": 0,
+        "Warded": 0
+      }
+    },
+    {
+      "depth": 5,
+      "slots": 792,
+      "named": 0,
+      "intrinsic": 0,
+      "both": 0,
+      "withoutNamed": 24,
+      "byAffix": {
+        "Frenzied": 0,
+        "Armored": 0,
+        "Vampiric": 0,
+        "Volatile": 0,
+        "Warded": 0
+      }
+    },
+    {
+      "depth": 6,
+      "slots": 816,
+      "named": 63,
+      "intrinsic": 0,
+      "both": 0,
+      "withoutNamed": 2,
+      "byAffix": {
+        "Frenzied": 16,
+        "Armored": 11,
+        "Vampiric": 20,
+        "Volatile": 9,
+        "Warded": 7
+      }
+    },
+    {
+      "depth": 10,
+      "slots": 799,
+      "named": 59,
+      "intrinsic": 0,
+      "both": 0,
+      "withoutNamed": 2,
+      "byAffix": {
+        "Frenzied": 11,
+        "Armored": 12,
+        "Vampiric": 11,
+        "Volatile": 13,
+        "Warded": 12
+      }
+    },
+    {
+      "depth": 25,
+      "slots": 972,
+      "named": 75,
+      "intrinsic": 0,
+      "both": 0,
+      "withoutNamed": 1,
+      "byAffix": {
+        "Frenzied": 13,
+        "Armored": 15,
+        "Vampiric": 16,
+        "Volatile": 15,
+        "Warded": 16
+      }
+    },
+    {
+      "depth": 40,
+      "slots": 1072,
+      "named": 83,
+      "intrinsic": 0,
+      "both": 0,
+      "withoutNamed": 0,
+      "byAffix": {
+        "Frenzied": 24,
+        "Armored": 16,
+        "Vampiric": 14,
+        "Volatile": 14,
+        "Warded": 15
+      }
+    },
+    {
+      "depth": 55,
+      "slots": 1216,
+      "named": 70,
+      "intrinsic": 104,
+      "both": 7,
+      "withoutNamed": 2,
+      "byAffix": {
+        "Frenzied": 12,
+        "Armored": 15,
+        "Vampiric": 13,
+        "Volatile": 17,
+        "Warded": 13
+      }
+    },
+    {
+      "depth": 56,
+      "slots": 1248,
+      "named": 117,
+      "intrinsic": 0,
+      "both": 0,
+      "withoutNamed": 0,
+      "byAffix": {
+        "Frenzied": 29,
+        "Armored": 17,
+        "Vampiric": 31,
+        "Volatile": 22,
+        "Warded": 18
+      }
+    },
+    {
+      "depth": 65,
+      "slots": 1320,
+      "named": 113,
+      "intrinsic": 113,
+      "both": 7,
+      "withoutNamed": 0,
+      "byAffix": {
+        "Frenzied": 32,
+        "Armored": 24,
+        "Vampiric": 13,
+        "Volatile": 29,
+        "Warded": 15
+      }
+    },
+    {
+      "depth": 70,
+      "slots": 1338,
+      "named": 89,
+      "intrinsic": 161,
+      "both": 17,
+      "withoutNamed": 2,
+      "byAffix": {
+        "Frenzied": 18,
+        "Armored": 16,
+        "Vampiric": 17,
+        "Volatile": 22,
+        "Warded": 16
+      }
+    },
+    {
+      "depth": 71,
+      "slots": 1368,
+      "named": 110,
+      "intrinsic": 60,
+      "both": 4,
+      "withoutNamed": 0,
+      "byAffix": {
+        "Frenzied": 24,
+        "Armored": 28,
+        "Vampiric": 25,
+        "Volatile": 23,
+        "Warded": 10
+      }
+    },
+    {
+      "depth": 75,
+      "slots": 1392,
+      "named": 107,
+      "intrinsic": 116,
+      "both": 8,
+      "withoutNamed": 0,
+      "byAffix": {
+        "Frenzied": 23,
+        "Armored": 18,
+        "Vampiric": 24,
+        "Volatile": 19,
+        "Warded": 23
+      }
+    },
+    {
+      "depth": 80,
+      "slots": 1412,
+      "named": 105,
+      "intrinsic": 109,
+      "both": 9,
+      "withoutNamed": 0,
+      "byAffix": {
+        "Frenzied": 16,
+        "Armored": 20,
+        "Vampiric": 21,
+        "Volatile": 24,
+        "Warded": 24
+      }
+    },
+    {
+      "depth": 85,
+      "slots": 1484,
+      "named": 117,
+      "intrinsic": 66,
+      "both": 7,
+      "withoutNamed": 1,
+      "byAffix": {
+        "Frenzied": 26,
+        "Armored": 30,
+        "Vampiric": 27,
+        "Volatile": 20,
+        "Warded": 14
+      }
+    },
+    {
+      "depth": 99,
+      "slots": 1593,
+      "named": 117,
+      "intrinsic": 0,
+      "both": 0,
+      "withoutNamed": 0,
+      "byAffix": {
+        "Frenzied": 25,
+        "Armored": 26,
+        "Vampiric": 15,
+        "Volatile": 29,
+        "Warded": 22
+      }
+    },
+    {
+      "depth": 100,
+      "slots": 1596,
+      "named": 129,
+      "intrinsic": 0,
+      "both": 0,
+      "withoutNamed": 0,
+      "byAffix": {
+        "Frenzied": 25,
+        "Armored": 18,
+        "Vampiric": 25,
+        "Volatile": 25,
+        "Warded": 36
+      }
+    },
+    {
+      "depth": 101,
+      "slots": 1560,
+      "named": 139,
+      "intrinsic": 0,
+      "both": 0,
+      "withoutNamed": 0,
+      "byAffix": {
+        "Frenzied": 25,
+        "Armored": 33,
+        "Vampiric": 28,
+        "Volatile": 27,
+        "Warded": 26
+      }
+    }
+  ]
+}

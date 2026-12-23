@@ -1,0 +1,252 @@
+[
+  {
+    "start": "2026-12-07T20:22:38.405Z",
+    "resumed": "2026-12-07T20:22:53.259Z",
+    "before": {
+      "activeMs": 300519,
+      "level": 64,
+      "run": 79,
+      "floor": 80,
+      "scene": "cave",
+      "gold": 43305,
+      "hp": 91,
+      "kills": 6392
+    },
+    "after": {
+      "activeMs": 300519,
+      "level": 64,
+      "run": 79,
+      "floor": 80,
+      "scene": "cave",
+      "gold": 43305,
+      "hp": 91,
+      "kills": 6392
+    },
+    "match": true
+  },
+  {
+    "start": "2026-12-07T20:25:17.604Z",
+    "resumed": "2026-12-07T20:25:31.997Z",
+    "before": {
+      "activeMs": 419139,
+      "level": 64,
+      "run": 80,
+      "floor": 1,
+      "scene": "farm",
+      "gold": 42315,
+      "hp": 100,
+      "kills": 6392
+    },
+    "after": {
+      "activeMs": 419139,
+      "level": 64,
+      "run": 80,
+      "floor": 1,
+      "scene": "farm",
+      "gold": 42315,
+      "hp": 100,
+      "kills": 6392
+    },
+    "match": true
+  },
+  {
+    "start": "2026-12-07T20:27:13.606Z",
+    "resumed": "2026-12-07T20:27:46.466Z",
+    "before": {
+      "activeMs": 508340,
+      "level": 64,
+      "run": 80,
+      "floor": 1,
+      "scene": "town",
+      "gold": 42655,
+      "hp": 100,
+      "kills": 6392
+    },
+    "after": {
+      "activeMs": 508340,
+      "level": 64,
+      "run": 80,
+      "floor": 1,
+      "scene": "town",
+      "gold": 42655,
+      "hp": 100,
+      "kills": 6392
+    },
+    "match": true
+  },
+  {
+    "start": "2026-12-07T20:29:44.472Z",
+    "resumed": "2026-12-07T20:29:55.214Z",
+    "before": {
+      "activeMs": 605584,
+      "level": 64,
+      "run": 81,
+      "floor": 1,
+      "scene": "town",
+      "gold": 42505,
+      "hp": 100,
+      "kills": 6395
+    },
+    "after": {
+      "activeMs": 605584,
+      "level": 64,
+      "run": 81,
+      "floor": 1,
+      "scene": "town",
+      "gold": 42505,
+      "hp": 100,
+      "kills": 6395
+    },
+    "match": true
+  },
+  {
+    "start": "2026-12-07T20:31:49.475Z",
+    "resumed": "2026-12-07T20:32:15.828Z",
+    "before": {
+      "activeMs": 705681,
+      "level": 64,
+      "run": 81,
+      "floor": 1,
+      "scene": "town",
+      "gold": 42425,
+      "hp": 100,
+      "kills": 6395
+    },
+    "after": {
+      "activeMs": 705681,
+      "level": 64,
+      "run": 81,
+      "floor": 1,
+      "scene": "town",
+      "gold": 42425,
+      "hp": 100,
+      "kills": 6395
+    },
+    "match": true
+  },
+  {
+    "start": "2026-12-07T20:36:46.294Z",
+    "resumed": "2026-12-07T20:37:00.929Z",
+    "before": {
+      "activeMs": 946161,
+      "level": 64,
+      "run": 82,
+      "floor": 1,
+      "scene": "town",
+      "gold": 40335,
+      "hp": 100,
+      "kills": 6395
+    },
+    "after": {
+      "activeMs": 946161,
+      "level": 64,
+      "run": 82,
+      "floor": 1,
+      "scene": "town",
+      "gold": 40335,
+      "hp": 100,
+      "kills": 6395
+    },
+    "match": true
+  },
+  {
+    "start": "2026-12-07T20:50:31.333Z",
+    "resumed": "2026-12-07T20:51:21.062Z",
+    "before": {
+      "activeMs": 1661481,
+      "level": 64,
+      "run": 84,
+      "floor": 82,
+      "scene": "farm",
+      "gold": 35743,
+      "hp": 63,
+      "kills": 6439
+    },
+    "after": {
+      "activeMs": 1661481,
+      "level": 64,
+      "run": 84,
+      "floor": 82,
+      "scene": "farm",
+      "gold": 35743,
+      "hp": 63,
+      "kills": 6439
+    },
+    "match": true
+  },
+  {
+    "start": "2026-12-07T20:58:10.235Z",
+    "resumed": "2026-12-07T20:58:26.058Z",
+    "before": {
+      "activeMs": 1989545,
+      "level": 64,
+      "run": 86,
+      "floor": 1,
+      "scene": "town",
+      "gold": 42343,
+      "hp": 100,
+      "kills": 6454
+    },
+    "after": {
+      "activeMs": 1989545,
+      "level": 64,
+      "run": 86,
+      "floor": 1,
+      "scene": "town",
+      "gold": 42343,
+      "hp": 100,
+      "kills": 6454
+    },
+    "match": true
+  },
+  {
+    "start": "2026-12-07T21:02:20.344Z",
+    "resumed": "2026-12-07T21:02:58.953Z",
+    "before": {
+      "activeMs": 2174126,
+      "level": 64,
+      "run": 88,
+      "floor": 1,
+      "scene": "town",
+      "gold": 0,
+      "hp": 100,
+      "kills": 6464
+    },
+    "after": {
+      "activeMs": 2174126,
+      "level": 64,
+      "run": 88,
+      "floor": 1,
+      "scene": "town",
+      "gold": 0,
+      "hp": 100,
+      "kills": 6464
+    },
+    "match": true
+  },
+  {
+    "start": "2026-12-07T21:09:10.255Z",
+    "resumed": "2026-12-07T21:09:44.631Z",
+    "before": {
+      "activeMs": 2451354,
+      "level": 64,
+      "run": 90,
+      "floor": 1,
+      "scene": "town",
+      "gold": 39454,
+      "hp": 100,
+      "kills": 6469
+    },
+    "after": {
+      "activeMs": 2451354,
+      "level": 64,
+      "run": 90,
+      "floor": 1,
+      "scene": "town",
+      "gold": 39454,
+      "hp": 100,
+      "kills": 6469
+    },
+    "match": true
+  }
+]

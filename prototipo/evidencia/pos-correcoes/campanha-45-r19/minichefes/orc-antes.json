@@ -1,0 +1,865 @@
+{
+  "source": "campanha-45-r9/partida-final.json",
+  "hash": "29782e1bd7adf535abf4f3dfa01c3cc7d7571387cb5c6a5296a5e140e13f840f",
+  "config": {
+    "round": 9,
+    "floor": 80,
+    "type": "enemy_orc_warlord"
+  },
+  "inputs": [
+    {
+      "key": "m"
+    },
+    {
+      "pointer": {
+        "x": 0.5740740740740741,
+        "y": 0.4722222222222222,
+        "target": false
+      },
+      "clock": 28061.661300004966
+    },
+    {
+      "pointer": {
+        "x": 0.6666666666666666,
+        "y": 0.5,
+        "target": false
+      },
+      "clock": 28062.37860000492
+    },
+    {
+      "pointer": {
+        "x": 0.6851851851851852,
+        "y": 0.5277777777777778,
+        "target": false
+      },
+      "clock": 28062.97090000487
+    },
+    {
+      "pointer": {
+        "x": 0.7037037037037037,
+        "y": 0.625,
+        "target": false
+      },
+      "clock": 28063.728400004875
+    },
+    {
+      "pointer": {
+        "x": 0.7037037037037037,
+        "y": 0.5833333333333334,
+        "target": false
+      },
+      "clock": 28064.319400004875
+    },
+    {
+      "pointer": {
+        "x": 0.7037037037037037,
+        "y": 0.5555555555555556,
+        "target": false
+      },
+      "clock": 28065.078400004877
+    },
+    {
+      "pointer": {
+        "x": 0.6759259259259259,
+        "y": 0.5138888888888888,
+        "target": false
+      },
+      "clock": 28065.679100004927
+    },
+    {
+      "pointer": {
+        "x": 0.6574074074074074,
+        "y": 0.4861111111111111,
+        "target": false
+      },
+      "clock": 28066.42860000493
+    },
+    {
+      "pointer": {
+        "x": 0.6574074074074074,
+        "y": 0.4861111111111111,
+        "target": false
+      },
+      "clock": 28067.17740000488
+    },
+    {
+      "key": "q"
+    },
+    {
+      "key": "q"
+    },
+    {
+      "key": "q"
+    },
+    {
+      "key": "q"
+    },
+    {
+      "key": "q"
+    },
+    {
+      "pointer": {
+        "x": 0.6666666666666666,
+        "y": 0.5,
+        "target": false
+      },
+      "clock": 28067.928000004787
+    },
+    {
+      "key": "q"
+    },
+    {
+      "key": "q"
+    },
+    {
+      "key": "q"
+    },
+    {
+      "key": "q"
+    },
+    {
+      "key": "q"
+    },
+    {
+      "pointer": {
+        "x": 0.6851851851851852,
+        "y": 0.5277777777777778,
+        "target": false
+      },
+      "clock": 28068.529900004884
+    },
+    {
+      "key": "q"
+    },
+    {
+      "key": "q"
+    },
+    {
+      "key": "q"
+    },
+    {
+      "key": "q"
+    },
+    {
+      "key": "q"
+    },
+    {
+      "pointer": {
+        "x": 0.7037037037037037,
+        "y": 0.5694444444444444,
+        "target": false
+      },
+      "clock": 28069.28010000493
+    },
+    {
+      "key": "q"
+    },
+    {
+      "key": "q"
+    },
+    {
+      "key": "q"
+    },
+    {
+      "key": "q"
+    },
+    {
+      "key": "q"
+    },
+    {
+      "key": "q"
+    },
+    {
+      "pointer": {
+        "x": 0.7037037037037037,
+        "y": 0.5972222222222222,
+        "target": false
+      },
+      "clock": 28070.020700004836
+    },
+    {
+      "key": "q"
+    },
+    {
+      "key": "q"
+    },
+    {
+      "key": "q"
+    },
+    {
+      "key": "Shift"
+    },
+    {
+      "key": "q"
+    },
+    {
+      "key": "q"
+    },
+    {
+      "pointer": {
+        "x": 0.7037037037037037,
+        "y": 0.625,
+        "target": false
+      },
+      "clock": 28070.62980000498
+    },
+    {
+      "key": "q"
+    },
+    {
+      "key": "q"
+    },
+    {
+      "key": "q"
+    },
+    {
+      "key": "q"
+    },
+    {
+      "key": "q"
+    },
+    {
+      "key": "f"
+    },
+    {
+      "pointer": {
+        "x": 0.7239583333333334,
+        "y": 0.6640625,
+        "target": true
+      },
+      "clock": 28071.229500004785
+    },
+    {
+      "key": "q"
+    },
+    {
+      "key": "f"
+    },
+    {
+      "key": "q"
+    },
+    {
+      "key": "f"
+    },
+    {
+      "key": "q"
+    },
+    {
+      "key": "f"
+    },
+    {
+      "key": "q"
+    }
+  ],
+  "events": [
+    {
+      "scene": "cave",
+      "run": 18,
+      "floor": 80,
+      "hp": 86,
+      "mana": 90.303344,
+      "energy": 53.85743000009061,
+      "x": 0.5,
+      "y": 0.6,
+      "clock": 28061.661300004966,
+      "xp": 8006,
+      "level": 50,
+      "gold": 142,
+      "weapon": "weapon_bow_basic",
+      "integrity": 31,
+      "dead": false,
+      "guard": false,
+      "bag": {
+        "item_material_leather": 399,
+        "item_blackstone_corrupted_shard": 118,
+        "item_material_fiber": 275,
+        "item_material_sinew": 76,
+        "item_material_grub_meat": 23,
+        "item_material_frost_core": 127,
+        "item_material_void_ichor": 466,
+        "item_material_rot_gland": 183,
+        "item_material_shade_ash": 101,
+        "item_material_night_essence": 203,
+        "item_material_iron_ore": 151,
+        "item_material_abyssal_fang": 47,
+        "item_material_phantom_essence": 39,
+        "item_material_copper_ore": 87,
+        "item_material_chitin": 129,
+        "item_crop_wheat": 27,
+        "item_material_stone": 142,
+        "item_material_ember_fang": 119,
+        "item_essence_fire": 56,
+        "item_material_gears": 239,
+        "item_material_spark_dust": 162,
+        "item_material_magma_chitin": 61,
+        "item_material_turret_core": 29,
+        "item_material_wyrmling_scale": 139,
+        "item_material_bromecian_alloy": 76,
+        "item_ammo_arrow_wood": 21,
+        "item_material_lurker_eye": 150,
+        "item_seed_wheat": 1,
+        "item_shop_armor_leather": 1,
+        "item_armor_medium_bromecian": 1,
+        "item_essence_void": 30,
+        "item_acc_amulet_kanthor": 1,
+        "item_consumable_potion_hp_small": 5
+      },
+      "carried": [],
+      "kills": 0,
+      "totalKills": 3960,
+      "nearby": 0,
+      "imminent": false,
+      "enemy": {
+        "id": "18-80-enemy_orc_warlord0",
+        "hp": 137,
+        "max": 137,
+        "uses": 0,
+        "pending": null,
+        "sealed": false,
+        "distance": 700.3980582497358,
+        "sight": false
+      }
+    },
+    {
+      "scene": "cave",
+      "run": 18,
+      "floor": 80,
+      "hp": 82,
+      "mana": 113.303344,
+      "energy": 28.212030000090607,
+      "x": 0.6793567450515453,
+      "y": 0.5190351175773181,
+      "clock": 28070.79530000498,
+      "xp": 8583,
+      "level": 50,
+      "gold": 142,
+      "weapon": "weapon_bow_basic",
+      "integrity": 27,
+      "dead": false,
+      "guard": true,
+      "bag": {
+        "item_material_leather": 400,
+        "item_blackstone_corrupted_shard": 118,
+        "item_material_fiber": 276,
+        "item_material_sinew": 76,
+        "item_material_grub_meat": 23,
+        "item_material_frost_core": 127,
+        "item_material_void_ichor": 467,
+        "item_material_rot_gland": 183,
+        "item_material_shade_ash": 101,
+        "item_material_night_essence": 203,
+        "item_material_iron_ore": 151,
+        "item_material_abyssal_fang": 47,
+        "item_material_phantom_essence": 39,
+        "item_material_copper_ore": 87,
+        "item_material_chitin": 129,
+        "item_crop_wheat": 27,
+        "item_material_stone": 142,
+        "item_material_ember_fang": 119,
+        "item_essence_fire": 56,
+        "item_material_gears": 239,
+        "item_material_spark_dust": 162,
+        "item_material_magma_chitin": 61,
+        "item_material_turret_core": 29,
+        "item_material_wyrmling_scale": 139,
+        "item_material_bromecian_alloy": 76,
+        "item_ammo_arrow_wood": 17,
+        "item_material_lurker_eye": 151,
+        "item_seed_wheat": 1,
+        "item_shop_armor_leather": 1,
+        "item_armor_medium_bromecian": 1,
+        "item_essence_void": 30,
+        "item_acc_amulet_kanthor": 1,
+        "item_consumable_potion_hp_small": 5
+      },
+      "carried": [],
+      "kills": 0,
+      "totalKills": 3962,
+      "nearby": 10,
+      "imminent": false,
+      "enemy": {
+        "id": "18-80-enemy_orc_warlord0",
+        "hp": 137,
+        "max": 137,
+        "uses": 0,
+        "pending": null,
+        "sealed": false,
+        "distance": 327.09625076438266,
+        "sight": true
+      }
+    },
+    {
+      "scene": "cave",
+      "run": 18,
+      "floor": 80,
+      "hp": 78,
+      "mana": 115.303344,
+      "energy": 29.60283000009061,
+      "x": 0.699345423641935,
+      "y": 0.5490181354629027,
+      "clock": 28071.52730000498,
+      "xp": 8583,
+      "level": 50,
+      "gold": 142,
+      "weapon": "weapon_bow_basic",
+      "integrity": 27,
+      "dead": false,
+      "guard": true,
+      "bag": {
+        "item_material_leather": 400,
+        "item_blackstone_corrupted_shard": 118,
+        "item_material_fiber": 276,
+        "item_material_sinew": 76,
+        "item_material_grub_meat": 23,
+        "item_material_frost_core": 127,
+        "item_material_void_ichor": 467,
+        "item_material_rot_gland": 183,
+        "item_material_shade_ash": 101,
+        "item_material_night_essence": 203,
+        "item_material_iron_ore": 151,
+        "item_material_abyssal_fang": 47,
+        "item_material_phantom_essence": 39,
+        "item_material_copper_ore": 87,
+        "item_material_chitin": 129,
+        "item_crop_wheat": 27,
+        "item_material_stone": 142,
+        "item_material_ember_fang": 119,
+        "item_essence_fire": 56,
+        "item_material_gears": 239,
+        "item_material_spark_dust": 162,
+        "item_material_magma_chitin": 61,
+        "item_material_turret_core": 29,
+        "item_material_wyrmling_scale": 139,
+        "item_material_bromecian_alloy": 76,
+        "item_ammo_arrow_wood": 17,
+        "item_material_lurker_eye": 151,
+        "item_seed_wheat": 1,
+        "item_shop_armor_leather": 1,
+        "item_armor_medium_bromecian": 1,
+        "item_essence_void": 30,
+        "item_acc_amulet_kanthor": 1,
+        "item_consumable_potion_hp_small": 5
+      },
+      "carried": [],
+      "kills": 0,
+      "totalKills": 3962,
+      "nearby": 10,
+      "imminent": true,
+      "enemy": {
+        "id": "18-80-enemy_orc_warlord0",
+        "hp": 137,
+        "max": 137,
+        "uses": 0,
+        "pending": null,
+        "sealed": false,
+        "distance": 247.44591047543034,
+        "sight": true
+      }
+    },
+    {
+      "scene": "cave",
+      "run": 18,
+      "floor": 80,
+      "hp": 78,
+      "mana": 95.303344,
+      "energy": 23.195250000000012,
+      "x": 0.7037037037037037,
+      "y": 0.5594246250868056,
+      "clock": 28071.83910000493,
+      "xp": 8583,
+      "level": 50,
+      "gold": 142,
+      "weapon": "weapon_bow_basic",
+      "integrity": 26,
+      "dead": false,
+      "guard": true,
+      "bag": {
+        "item_material_leather": 400,
+        "item_blackstone_corrupted_shard": 118,
+        "item_material_fiber": 276,
+        "item_material_sinew": 76,
+        "item_material_grub_meat": 23,
+        "item_material_frost_core": 127,
+        "item_material_void_ichor": 467,
+        "item_material_rot_gland": 183,
+        "item_material_shade_ash": 101,
+        "item_material_night_essence": 203,
+        "item_material_iron_ore": 151,
+        "item_material_abyssal_fang": 47,
+        "item_material_phantom_essence": 39,
+        "item_material_copper_ore": 87,
+        "item_material_chitin": 129,
+        "item_crop_wheat": 27,
+        "item_material_stone": 142,
+        "item_material_ember_fang": 119,
+        "item_essence_fire": 56,
+        "item_material_gears": 239,
+        "item_material_spark_dust": 162,
+        "item_material_magma_chitin": 61,
+        "item_material_turret_core": 29,
+        "item_material_wyrmling_scale": 139,
+        "item_material_bromecian_alloy": 76,
+        "item_ammo_arrow_wood": 16,
+        "item_material_lurker_eye": 151,
+        "item_seed_wheat": 1,
+        "item_shop_armor_leather": 1,
+        "item_armor_medium_bromecian": 1,
+        "item_essence_void": 30,
+        "item_acc_amulet_kanthor": 1,
+        "item_consumable_potion_hp_small": 5
+      },
+      "carried": [],
+      "kills": 0,
+      "totalKills": 3962,
+      "nearby": 10,
+      "imminent": false,
+      "enemy": {
+        "id": "18-80-enemy_orc_warlord0",
+        "hp": 83,
+        "max": 137,
+        "uses": 0,
+        "pending": null,
+        "sealed": false,
+        "distance": 223.14881892929668,
+        "sight": true
+      }
+    },
+    {
+      "scene": "cave",
+      "run": 18,
+      "floor": 80,
+      "hp": 78,
+      "mana": 98.303344,
+      "energy": 14.060509999728216,
+      "x": 0.7037037037037037,
+      "y": 0.5594246250868056,
+      "clock": 28072.294500004784,
+      "xp": 8983,
+      "level": 50,
+      "gold": 142,
+      "weapon": "weapon_bow_basic",
+      "integrity": 25,
+      "dead": false,
+      "guard": true,
+      "bag": {
+        "item_material_leather": 400,
+        "item_blackstone_corrupted_shard": 118,
+        "item_material_fiber": 276,
+        "item_material_sinew": 76,
+        "item_material_grub_meat": 23,
+        "item_material_frost_core": 127,
+        "item_material_void_ichor": 467,
+        "item_material_rot_gland": 183,
+        "item_material_shade_ash": 101,
+        "item_material_night_essence": 203,
+        "item_material_iron_ore": 152,
+        "item_material_abyssal_fang": 47,
+        "item_material_phantom_essence": 39,
+        "item_material_copper_ore": 87,
+        "item_material_chitin": 129,
+        "item_crop_wheat": 27,
+        "item_material_stone": 142,
+        "item_material_ember_fang": 119,
+        "item_essence_fire": 56,
+        "item_material_gears": 239,
+        "item_material_spark_dust": 162,
+        "item_material_magma_chitin": 61,
+        "item_material_turret_core": 29,
+        "item_material_wyrmling_scale": 139,
+        "item_material_bromecian_alloy": 76,
+        "item_ammo_arrow_wood": 15,
+        "item_material_lurker_eye": 151,
+        "item_seed_wheat": 1,
+        "item_shop_armor_leather": 1,
+        "item_armor_medium_bromecian": 1,
+        "item_essence_void": 30,
+        "item_acc_amulet_kanthor": 1,
+        "item_consumable_potion_hp_small": 5
+      },
+      "carried": [],
+      "kills": 1,
+      "totalKills": 3963,
+      "nearby": 10,
+      "imminent": false,
+      "enemy": {
+        "id": "18-80-enemy_orc_warlord0",
+        "hp": 0,
+        "max": 137,
+        "uses": 0,
+        "pending": null,
+        "sealed": false,
+        "distance": 223.14881892929668,
+        "sight": true
+      }
+    }
+  ],
+  "errors": [],
+  "start": {
+    "scene": "cave",
+    "run": 18,
+    "floor": 84,
+    "hp": 86,
+    "mana": 71.303344,
+    "energy": 39.2464300000906,
+    "x": 0.37304144413921314,
+    "y": 0.5515489449022916,
+    "clock": 28053.971300004945,
+    "xp": 8006,
+    "level": 50,
+    "gold": 142,
+    "weapon": "weapon_bow_basic",
+    "integrity": 31,
+    "dead": false,
+    "guard": false,
+    "bag": {
+      "item_material_leather": 399,
+      "item_blackstone_corrupted_shard": 118,
+      "item_material_fiber": 275,
+      "item_material_sinew": 76,
+      "item_material_grub_meat": 23,
+      "item_material_frost_core": 127,
+      "item_material_void_ichor": 466,
+      "item_material_rot_gland": 183,
+      "item_material_shade_ash": 101,
+      "item_material_night_essence": 203,
+      "item_material_iron_ore": 151,
+      "item_material_abyssal_fang": 47,
+      "item_material_phantom_essence": 39,
+      "item_material_copper_ore": 87,
+      "item_material_chitin": 129,
+      "item_crop_wheat": 27,
+      "item_material_stone": 142,
+      "item_material_ember_fang": 119,
+      "item_essence_fire": 56,
+      "item_material_gears": 239,
+      "item_material_spark_dust": 162,
+      "item_material_magma_chitin": 61,
+      "item_material_turret_core": 29,
+      "item_material_wyrmling_scale": 139,
+      "item_material_bromecian_alloy": 76,
+      "item_ammo_arrow_wood": 21,
+      "item_material_lurker_eye": 150,
+      "item_seed_wheat": 1,
+      "item_shop_armor_leather": 1,
+      "item_armor_medium_bromecian": 1,
+      "item_essence_void": 30,
+      "item_acc_amulet_kanthor": 1,
+      "item_consumable_potion_hp_small": 5
+    },
+    "carried": [],
+    "kills": 0,
+    "totalKills": 3960,
+    "nearby": 1,
+    "imminent": false,
+    "enemy": null
+  },
+  "arrival": {
+    "scene": "cave",
+    "run": 18,
+    "floor": 80,
+    "hp": 86,
+    "mana": 90.303344,
+    "energy": 53.85743000009061,
+    "x": 0.5,
+    "y": 0.6,
+    "clock": 28061.661300004966,
+    "xp": 8006,
+    "level": 50,
+    "gold": 142,
+    "weapon": "weapon_bow_basic",
+    "integrity": 31,
+    "dead": false,
+    "guard": false,
+    "bag": {
+      "item_material_leather": 399,
+      "item_blackstone_corrupted_shard": 118,
+      "item_material_fiber": 275,
+      "item_material_sinew": 76,
+      "item_material_grub_meat": 23,
+      "item_material_frost_core": 127,
+      "item_material_void_ichor": 466,
+      "item_material_rot_gland": 183,
+      "item_material_shade_ash": 101,
+      "item_material_night_essence": 203,
+      "item_material_iron_ore": 151,
+      "item_material_abyssal_fang": 47,
+      "item_material_phantom_essence": 39,
+      "item_material_copper_ore": 87,
+      "item_material_chitin": 129,
+      "item_crop_wheat": 27,
+      "item_material_stone": 142,
+      "item_material_ember_fang": 119,
+      "item_essence_fire": 56,
+      "item_material_gears": 239,
+      "item_material_spark_dust": 162,
+      "item_material_magma_chitin": 61,
+      "item_material_turret_core": 29,
+      "item_material_wyrmling_scale": 139,
+      "item_material_bromecian_alloy": 76,
+      "item_ammo_arrow_wood": 21,
+      "item_material_lurker_eye": 150,
+      "item_seed_wheat": 1,
+      "item_shop_armor_leather": 1,
+      "item_armor_medium_bromecian": 1,
+      "item_essence_void": 30,
+      "item_acc_amulet_kanthor": 1,
+      "item_consumable_potion_hp_small": 5
+    },
+    "carried": [],
+    "kills": 0,
+    "totalKills": 3960,
+    "nearby": 0,
+    "imminent": false,
+    "enemy": {
+      "id": "18-80-enemy_orc_warlord0",
+      "hp": 137,
+      "max": 137,
+      "uses": 0,
+      "pending": null,
+      "sealed": false,
+      "distance": 700.3980582497358,
+      "sight": false
+    }
+  },
+  "final": {
+    "scene": "cave",
+    "run": 18,
+    "floor": 80,
+    "hp": 78,
+    "mana": 98.303344,
+    "energy": 14.060509999728216,
+    "x": 0.7037037037037037,
+    "y": 0.5594246250868056,
+    "clock": 28072.294500004784,
+    "xp": 8983,
+    "level": 50,
+    "gold": 142,
+    "weapon": "weapon_bow_basic",
+    "integrity": 25,
+    "dead": false,
+    "guard": true,
+    "bag": {
+      "item_material_leather": 400,
+      "item_blackstone_corrupted_shard": 118,
+      "item_material_fiber": 276,
+      "item_material_sinew": 76,
+      "item_material_grub_meat": 23,
+      "item_material_frost_core": 127,
+      "item_material_void_ichor": 467,
+      "item_material_rot_gland": 183,
+      "item_material_shade_ash": 101,
+      "item_material_night_essence": 203,
+      "item_material_iron_ore": 152,
+      "item_material_abyssal_fang": 47,
+      "item_material_phantom_essence": 39,
+      "item_material_copper_ore": 87,
+      "item_material_chitin": 129,
+      "item_crop_wheat": 27,
+      "item_material_stone": 142,
+      "item_material_ember_fang": 119,
+      "item_essence_fire": 56,
+      "item_material_gears": 239,
+      "item_material_spark_dust": 162,
+      "item_material_magma_chitin": 61,
+      "item_material_turret_core": 29,
+      "item_material_wyrmling_scale": 139,
+      "item_material_bromecian_alloy": 76,
+      "item_ammo_arrow_wood": 15,
+      "item_material_lurker_eye": 151,
+      "item_seed_wheat": 1,
+      "item_shop_armor_leather": 1,
+      "item_armor_medium_bromecian": 1,
+      "item_essence_void": 30,
+      "item_acc_amulet_kanthor": 1,
+      "item_consumable_potion_hp_small": 5
+    },
+    "carried": [],
+    "kills": 1,
+    "totalKills": 3963,
+    "nearby": 10,
+    "imminent": false,
+    "enemy": {
+      "id": "18-80-enemy_orc_warlord0",
+      "hp": 0,
+      "max": 137,
+      "uses": 0,
+      "pending": null,
+      "sealed": false,
+      "distance": 223.14881892929668,
+      "sight": true
+    }
+  },
+  "saved": {
+    "xp": 8983,
+    "kills": 1,
+    "foe": 0
+  },
+  "restored": {
+    "scene": "cave",
+    "run": 18,
+    "floor": 80,
+    "hp": 78,
+    "mana": 98.303344,
+    "energy": 15.134769999909414,
+    "x": 0.7037037037037037,
+    "y": 0.5594246250868056,
+    "clock": 28072.85990000488,
+    "xp": 8983,
+    "level": 50,
+    "gold": 142,
+    "weapon": "weapon_bow_basic",
+    "integrity": 25,
+    "dead": false,
+    "guard": false,
+    "bag": {
+      "item_material_leather": 400,
+      "item_blackstone_corrupted_shard": 118,
+      "item_material_fiber": 276,
+      "item_material_sinew": 76,
+      "item_material_grub_meat": 23,
+      "item_material_frost_core": 127,
+      "item_material_void_ichor": 467,
+      "item_material_rot_gland": 183,
+      "item_material_shade_ash": 101,
+      "item_material_night_essence": 203,
+      "item_material_iron_ore": 152,
+      "item_material_abyssal_fang": 47,
+      "item_material_phantom_essence": 39,
+      "item_material_copper_ore": 87,
+      "item_material_chitin": 129,
+      "item_crop_wheat": 27,
+      "item_material_stone": 142,
+      "item_material_ember_fang": 119,
+      "item_essence_fire": 56,
+      "item_material_gears": 239,
+      "item_material_spark_dust": 162,
+      "item_material_magma_chitin": 61,
+      "item_material_turret_core": 29,
+      "item_material_wyrmling_scale": 139,
+      "item_material_bromecian_alloy": 76,
+      "item_ammo_arrow_wood": 15,
+      "item_material_lurker_eye": 151,
+      "item_seed_wheat": 1,
+      "item_shop_armor_leather": 1,
+      "item_armor_medium_bromecian": 1,
+      "item_essence_void": 30,
+      "item_acc_amulet_kanthor": 1,
+      "item_consumable_potion_hp_small": 5
+    },
+    "carried": [],
+    "kills": 1,
+    "totalKills": 3963,
+    "nearby": 10,
+    "imminent": true,
+    "enemy": {
+      "id": "18-80-enemy_orc_warlord0",
+      "hp": 0,
+      "max": 137,
+      "uses": 0,
+      "pending": null,
+      "sealed": false,
+      "distance": 223.14881892929668,
+      "sight": true
+    }
+  }
+}

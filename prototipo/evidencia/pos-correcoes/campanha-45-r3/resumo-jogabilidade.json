@@ -1,0 +1,242 @@
+{
+  "activeMs": 2700228.221399999,
+  "wallMinutes": 67.34653333333333,
+  "source": {
+    "level": 19,
+    "xp": 473,
+    "points": 0,
+    "gold": 78,
+    "run": 5,
+    "floor": 35,
+    "checkpoints": [
+      1,
+      5,
+      10,
+      15,
+      20,
+      25,
+      30,
+      35
+    ],
+    "kills": 1200,
+    "ranks": {
+      "melee_iron_grip": 2,
+      "melee_dual_wield_flow": 2,
+      "melee_guarded_stance": 1,
+      "melee.avanco_aco": 3,
+      "ranged_steady_hand": 1,
+      "magic_mana_well": 1,
+      "ranged_quick_nock": 1
+    },
+    "grimoire": [
+      "arcane_projectile",
+      "spell_minor_heal",
+      "anya_echo",
+      "senya_rupture",
+      "spell_arcane_barrier",
+      "spell_fireball"
+    ],
+    "equipment": {
+      "main": "weapon_bow_basic",
+      "left": null,
+      "worn": {
+        "armor": "item_shop_armor_leather"
+      }
+    },
+    "day": 71
+  },
+  "final": {
+    "level": 23,
+    "xp": 4077,
+    "points": 0,
+    "gold": 33,
+    "run": 10,
+    "floor": 41,
+    "checkpoints": [
+      1,
+      5,
+      10,
+      15,
+      20,
+      25,
+      30,
+      35,
+      40
+    ],
+    "kills": 1605,
+    "ranks": {
+      "melee_iron_grip": 2,
+      "melee_dual_wield_flow": 2,
+      "melee_guarded_stance": 1,
+      "melee.avanco_aco": 3,
+      "ranged_steady_hand": 1,
+      "magic_mana_well": 1,
+      "ranged_quick_nock": 1,
+      "magic_arcane_edge": 1,
+      "magic_fire_spark": 1
+    },
+    "grimoire": [
+      "arcane_projectile",
+      "spell_minor_heal",
+      "anya_echo",
+      "senya_rupture",
+      "spell_arcane_barrier",
+      "spell_fireball",
+      "spell_ice_spike",
+      "spell_ice_nova"
+    ],
+    "equipment": {
+      "main": "weapon_sword_steel",
+      "left": null,
+      "worn": {
+        "armor": "item_shop_armor_leather"
+      }
+    },
+    "day": 130
+  },
+  "firstFloor": {
+    "1": {
+      "activeMs": 72835,
+      "kills": 1210,
+      "level": 19
+    },
+    "35": {
+      "activeMs": 697,
+      "kills": 1200,
+      "level": 19
+    },
+    "36": {
+      "activeMs": 272067,
+      "kills": 1268,
+      "level": 19
+    },
+    "37": {
+      "activeMs": 464357,
+      "kills": 1292,
+      "level": 20
+    },
+    "38": {
+      "activeMs": 1426829,
+      "kills": 1401,
+      "level": 21
+    },
+    "39": {
+      "activeMs": 1607667,
+      "kills": 1425,
+      "level": 21
+    },
+    "40": {
+      "activeMs": 2410255,
+      "kills": 1554,
+      "level": 22
+    },
+    "41": {
+      "activeMs": 2593379,
+      "kills": 1587,
+      "level": 23
+    }
+  },
+  "spells": {
+    "spell_fireball": {
+      "attempts": 38,
+      "observedManaDecrease": 36,
+      "observedHpIncrease": 0
+    },
+    "spell_minor_heal": {
+      "attempts": 39,
+      "observedManaDecrease": 16,
+      "observedHpIncrease": 15
+    },
+    "spell_arcane_barrier": {
+      "attempts": 6,
+      "observedManaDecrease": 5,
+      "observedHpIncrease": 0
+    },
+    "spell_ice_nova": {
+      "attempts": 44,
+      "observedManaDecrease": 36,
+      "observedHpIncrease": 0
+    },
+    "spell_ice_spike": {
+      "attempts": 59,
+      "observedManaDecrease": 59,
+      "observedHpIncrease": 0
+    }
+  },
+  "defeatsByRun": 5,
+  "observedDefeats": [
+    {
+      "floor": 35,
+      "kills": 1209,
+      "activeMs": 62656,
+      "corpseGold": 78,
+      "history": [
+        "Cura Menor · conjurando",
+        "Cura Menor preparada.",
+        "Fireball · Frost Gnawer · −20 PV"
+      ]
+    },
+    {
+      "floor": 37,
+      "kills": 1310,
+      "activeMs": 605859,
+      "corpseGold": 45,
+      "history": [
+        "Nova de Gelo · conjurando",
+        "Nova de Gelo preparada.",
+        "Frost Gnawer · −40 PV"
+      ]
+    },
+    {
+      "floor": 35,
+      "kills": 1310,
+      "activeMs": 616687,
+      "corpseGold": 0,
+      "history": [
+        "Nova de Gelo · conjurando",
+        "Nova de Gelo preparada.",
+        "Fireball preparada."
+      ]
+    },
+    {
+      "floor": 35,
+      "kills": 1318,
+      "activeMs": 668012,
+      "corpseGold": 0,
+      "history": [
+        "Cura Menor · conjurando",
+        "Cura Menor preparada.",
+        "Rime Stalker · −21 PV"
+      ]
+    },
+    {
+      "floor": 39,
+      "kills": 1430,
+      "activeMs": 1636197,
+      "corpseGold": 113,
+      "history": [
+        "Cura Menor · conjurando",
+        "Cura Menor preparada.",
+        "Nova de Gelo · conjurando"
+      ]
+    }
+  ],
+  "training": [
+    "magic_arcane_edge",
+    "magic_fire_spark"
+  ],
+  "restored": true,
+  "guardian": {
+    "floor": 40,
+    "snapshot": "10-40",
+    "enemy": [
+      {
+        "type": "enemy_glacier_maw",
+        "hp": 0
+      }
+    ],
+    "totalEnemies": 46
+  },
+  "excludedRouteTimeMs": 117628.83149999566,
+  "finalSaveSha256": "55ce21937c5237f1d33cf9ad48fe2847befb335b7c13a76ab156207da3e46a7c"
+}

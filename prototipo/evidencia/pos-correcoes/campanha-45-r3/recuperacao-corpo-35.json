@@ -1,0 +1,33 @@
+{
+  "source": "corpo-andar35-run9.json",
+  "original": {
+    "x": 0.21333387651322766,
+    "y": 0.6544096861858264
+  },
+  "player": {
+    "x": 0.21296296296296297,
+    "y": 0.6805555555555556
+  },
+  "facts": {
+    "clear": false,
+    "sight": false
+  },
+  "resolved": {
+    "x": 0.21296296296296297,
+    "y": 0.6805555555555556
+  },
+  "negative": {
+    "message": "Aproxime-se do corpo.",
+    "preserved": true
+  },
+  "returned": {
+    "item_material_rot_gland": 1,
+    "item_material_iron_ore": 2,
+    "item_material_void_ichor": 1,
+    "item_material_lurker_eye": 1,
+    "item_material_frost_core": 3,
+    "item_material_white_pelt": 1
+  },
+  "stableFloorHash": "53c939d9374cb916f23527db10183ca88c81f0c6f4258ea3c716ed60a6fd910a",
+  "persisted": true
+}

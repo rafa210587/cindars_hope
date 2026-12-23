@@ -1,0 +1,149 @@
+[
+  {
+    "response": "parado",
+    "config": {
+      "id": "188-75-e0",
+      "key": "w",
+      "weaponReady": 99450.1410667452,
+      "enemyHP": 96,
+      "floor": 75,
+      "run": 188,
+      "hp": 145,
+      "corruption": 1905
+    },
+    "events": [
+      {
+        "kind": "windup",
+        "art": "shadeGrasp",
+        "time": 99555.63810007866,
+        "displacement": 0,
+        "rootTime": 0,
+        "confusion": 0,
+        "dot": "status_burn",
+        "vigorChange": 0.30420000001787884,
+        "wearChange": 0
+      },
+      {
+        "kind": "release",
+        "art": "shadeGrasp",
+        "time": 99556.53630007863,
+        "displacement": 0,
+        "rootTime": 0,
+        "confusion": 2,
+        "dot": "status_burn",
+        "vigorChange": 0.3005999999940414,
+        "wearChange": 0,
+        "returnSwing": false
+      },
+      {
+        "kind": "impact",
+        "art": "shadeGrasp",
+        "amount": 11,
+        "time": 99556.53630007863,
+        "displacement": 0,
+        "rootTime": 0,
+        "confusion": 2,
+        "dot": "status_burn",
+        "vigorChange": 0.3005999999940414,
+        "wearChange": 0,
+        "returnSwing": false
+      },
+      {
+        "kind": "hit",
+        "art": "shadeGrasp",
+        "time": 99556.53630007863,
+        "displacement": 0,
+        "rootTime": 0,
+        "confusion": 2,
+        "dot": "status_burn",
+        "vigorChange": 0.3005999999940414,
+        "wearChange": 0,
+        "returnSwing": false
+      }
+    ],
+    "last": {
+      "enemyHP": 96,
+      "hp": 133,
+      "x": 0.44895764756327033,
+      "y": 0.24535416658410164,
+      "clock": 99557.13940007864,
+      "pending": null,
+      "dot": "status_burn",
+      "corruption": 1905,
+      "shadowBlind": 1.3968999999924563,
+      "weakness": 0,
+      "silenced": false
+    },
+    "target": {
+      "id": "shadeGrasp",
+      "form": 0,
+      "element": "arcane",
+      "at": 99556.45810007867,
+      "duration": 0.82,
+      "x": 0.44895764756327033,
+      "y": 0.24535416658410164,
+      "sweepPx": 48
+    }
+  },
+  {
+    "response": "lateral",
+    "config": {
+      "id": "188-75-e0",
+      "key": "w",
+      "weaponReady": 99450.1410667452,
+      "enemyHP": 96,
+      "floor": 75,
+      "run": 188,
+      "hp": 145,
+      "corruption": 1905
+    },
+    "events": [
+      {
+        "kind": "windup",
+        "art": "shadeGrasp",
+        "time": 99555.64360007863,
+        "displacement": 0,
+        "rootTime": 0,
+        "confusion": 0,
+        "dot": "status_burn",
+        "vigorChange": 0.30259999999403675,
+        "wearChange": 0
+      },
+      {
+        "kind": "release",
+        "art": "shadeGrasp",
+        "time": 99556.54210007863,
+        "displacement": 0,
+        "rootTime": 0,
+        "confusion": 0,
+        "dot": "status_burn",
+        "vigorChange": 0.2959999999999994,
+        "wearChange": 0,
+        "returnSwing": false
+      }
+    ],
+    "last": {
+      "enemyHP": 96,
+      "hp": 144,
+      "x": 0.44895764756327033,
+      "y": 0.2236946939278515,
+      "clock": 99557.14700007864,
+      "pending": null,
+      "dot": "status_burn",
+      "corruption": 1905,
+      "shadowBlind": 0,
+      "weakness": 0,
+      "silenced": false
+    },
+    "target": {
+      "id": "shadeGrasp",
+      "form": 0,
+      "element": "arcane",
+      "at": 99556.46360007864,
+      "duration": 0.82,
+      "x": 0.44895764756327033,
+      "y": 0.24535416658410164,
+      "sweepPx": 48
+    }
+  }
+]

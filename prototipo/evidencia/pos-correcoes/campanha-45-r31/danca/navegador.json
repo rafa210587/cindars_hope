@@ -1,0 +1,211 @@
+[
+  {
+    "response": "parado",
+    "config": {
+      "id": "143-81-e58",
+      "key": "s",
+      "floor": 81,
+      "run": 143,
+      "hp": 147,
+      "corruption": 1110
+    },
+    "events": [
+      {
+        "kind": "windup",
+        "art": "shadowDance",
+        "time": 71214.5615000542,
+        "displacement": 0,
+        "rootTime": 0,
+        "confusion": 0,
+        "dot": "status_burn"
+      },
+      {
+        "kind": "release",
+        "art": "shadowDance",
+        "time": 71215.3128000542,
+        "displacement": 0,
+        "rootTime": 0,
+        "confusion": 0,
+        "dot": "status_burn",
+        "returnSwing": false
+      },
+      {
+        "kind": "impact",
+        "art": "shadowDance",
+        "amount": 3,
+        "time": 71215.3128000542,
+        "displacement": 0,
+        "rootTime": 0,
+        "confusion": 0,
+        "dot": "status_burn",
+        "returnSwing": false
+      },
+      {
+        "kind": "hit",
+        "art": "shadowDance",
+        "time": 71215.3128000542,
+        "displacement": 0,
+        "rootTime": 0,
+        "confusion": 0,
+        "dot": "status_burn",
+        "returnSwing": false
+      },
+      {
+        "kind": "release",
+        "art": "shadowDance",
+        "time": 71215.76200005421,
+        "displacement": 0,
+        "rootTime": 0,
+        "confusion": 0,
+        "dot": "status_burn",
+        "returnSwing": true
+      },
+      {
+        "kind": "impact",
+        "art": "shadowDance",
+        "amount": 1,
+        "time": 71215.76200005421,
+        "displacement": 0,
+        "rootTime": 0,
+        "confusion": 0,
+        "dot": "status_burn",
+        "returnSwing": true
+      },
+      {
+        "kind": "hit",
+        "art": "shadowDance",
+        "time": 71215.76200005421,
+        "displacement": 0,
+        "rootTime": 0,
+        "confusion": 0,
+        "dot": "status_burn",
+        "returnSwing": true
+      },
+      {
+        "kind": "release",
+        "art": "shadowDance",
+        "time": 71216.2120000542,
+        "displacement": 0,
+        "rootTime": 0,
+        "confusion": 0,
+        "dot": "status_bleed",
+        "returnSwing": false
+      },
+      {
+        "kind": "impact",
+        "art": "shadowDance",
+        "amount": 1,
+        "time": 71216.2120000542,
+        "displacement": 0,
+        "rootTime": 0,
+        "confusion": 0,
+        "dot": "status_bleed",
+        "returnSwing": false
+      },
+      {
+        "kind": "hit",
+        "art": "shadowDance",
+        "time": 71216.2120000542,
+        "displacement": 0,
+        "rootTime": 0,
+        "confusion": 0,
+        "dot": "status_bleed",
+        "returnSwing": false
+      }
+    ],
+    "last": {
+      "hp": 139,
+      "x": 0.5911458333333334,
+      "y": 0.4453125,
+      "clock": 71216.5128000542,
+      "pending": null,
+      "dot": "status_bleed",
+      "corruption": 1110,
+      "silenced": false
+    },
+    "target": {
+      "id": "shadowDance",
+      "form": 8,
+      "element": "physical",
+      "at": 71215.2815000542,
+      "duration": 0.72,
+      "x": 0.5911458333333334,
+      "y": 0.4453125,
+      "sweepPx": 48,
+      "returnSwing": false
+    }
+  },
+  {
+    "response": "lateral",
+    "config": {
+      "id": "143-81-e58",
+      "key": "s",
+      "floor": 81,
+      "run": 143,
+      "hp": 147,
+      "corruption": 1110
+    },
+    "events": [
+      {
+        "kind": "windup",
+        "art": "shadowDance",
+        "time": 71214.49940005418,
+        "displacement": 0,
+        "rootTime": 0,
+        "confusion": 0,
+        "dot": "status_burn"
+      },
+      {
+        "kind": "release",
+        "art": "shadowDance",
+        "time": 71215.24010005419,
+        "displacement": 0,
+        "rootTime": 0,
+        "confusion": 0,
+        "dot": "status_burn",
+        "returnSwing": false
+      },
+      {
+        "kind": "release",
+        "art": "shadowDance",
+        "time": 71215.6909000542,
+        "displacement": 0,
+        "rootTime": 0,
+        "confusion": 0,
+        "dot": "status_burn",
+        "returnSwing": true
+      },
+      {
+        "kind": "release",
+        "art": "shadowDance",
+        "time": 71216.1515000542,
+        "displacement": 0,
+        "rootTime": 0,
+        "confusion": 0,
+        "dot": "status_burn",
+        "returnSwing": false
+      }
+    ],
+    "last": {
+      "hp": 144,
+      "x": 0.5911458333333334,
+      "y": 0.4664060896874997,
+      "clock": 71216.29240005418,
+      "pending": null,
+      "dot": "status_burn",
+      "corruption": 1110,
+      "silenced": false
+    },
+    "target": {
+      "id": "shadowDance",
+      "form": 8,
+      "element": "physical",
+      "at": 71215.21940005418,
+      "duration": 0.72,
+      "x": 0.5911458333333334,
+      "y": 0.4453125,
+      "sweepPx": 48,
+      "returnSwing": false
+    }
+  }
+]

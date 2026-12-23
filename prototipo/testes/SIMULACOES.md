@@ -949,6 +949,8 @@ Mundo 713, batedor kobold de 200 PV, recargas isoladas, resposta do batedor adia
 
 ## Referência visual v1
 
+**Consolidação da etapa 2B.** A conferência integral encontrou duas divergências de código entre a referência e o jogo. Em `combate-animado.js` mudaram os efeitos dos inimigos, incluindo pilares e sopro. Em `grimorio.js` mudaram os deslocamentos e as recargas das técnicas. O manifesto e os 1.008 arquivos congelados foram preservados. A execução com `--conferir-v1` reproduziu as 480 folhas de caminhada e trabalho. A revisão visual dos ciclos de combate continua pendente. O resultado histórico abaixo se refere à captura original.
+
 Na raiz, execute `node prototipo/testes/dupla/referencia30.cjs`. O SHA-256 do manifesto e dos 1.008 arquivos da cópia local em `prototipo/historico/npcs/referencia-v1/` deve conferir com a versão ativa. A verificação passou. Como controle negativo, as folhas anteriores da Savra em `antes-atlas27` produziram 16 divergências. Preserve o histórico fora das pastas de publicação. Não substitua a v1.
 
 Execute `node prototipo/testes/piloto-protagonista.cjs --jogo --hitboxes --elenco-rig --ia-elenco --grade-campo --conferir-v1`. Resultado esperado e observado de 480 folhas idênticas, 30 NPCs × 8 direções × caminhada e trabalho, 24 quadros por folha. Esse modo encerra antes da publicação. Se divergir, inspecione os candidatos em `Library/GradeCampo`. Para combate compare também gravações novas com os vídeos congelados. Um vídeo preservado não demonstra que o jogo atual o reproduz.

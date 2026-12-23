@@ -1,0 +1,130 @@
+[
+  {
+    "action": "Campanha nova",
+    "day": 1,
+    "scene": "farm",
+    "gold": 100,
+    "friendship": 0,
+    "wood": 0,
+    "pocketLevel": 0,
+    "service": false,
+    "coop": false,
+    "construction": null,
+    "quests": [
+      false,
+      false,
+      false
+    ]
+  },
+  {
+    "action": "Entrega de dez madeiras",
+    "day": 1,
+    "scene": "interior",
+    "house": "House_Workshop",
+    "gold": 135,
+    "friendship": 21,
+    "wood": 11,
+    "pocketLevel": 0,
+    "service": false,
+    "coop": false,
+    "construction": null,
+    "quests": [
+      true,
+      false,
+      false
+    ]
+  },
+  {
+    "action": "Amostra encontrada no bosque e entregue",
+    "day": 2,
+    "scene": "interior",
+    "house": "House_Workshop",
+    "gold": 317,
+    "friendship": 42,
+    "wood": 10,
+    "pocketLevel": 0,
+    "service": false,
+    "coop": false,
+    "construction": null,
+    "quests": [
+      true,
+      true,
+      false
+    ]
+  },
+  {
+    "action": "Nível de bolso recebido",
+    "day": 4,
+    "scene": "interior",
+    "house": "House_Workshop",
+    "gold": 673,
+    "friendship": 76,
+    "wood": 8,
+    "pocketLevel": 1,
+    "service": true,
+    "coop": false,
+    "construction": null,
+    "quests": [
+      true,
+      true,
+      true
+    ]
+  },
+  {
+    "action": "Retomada do serviço",
+    "day": 4,
+    "scene": "interior",
+    "house": "House_Workshop",
+    "gold": 673,
+    "friendship": 76,
+    "wood": 8,
+    "pocketLevel": 1,
+    "service": true,
+    "coop": false,
+    "construction": null,
+    "quests": [
+      true,
+      true,
+      true
+    ]
+  },
+  {
+    "action": "Obra comprada com o nível de bolso",
+    "day": 4,
+    "scene": "farm",
+    "house": null,
+    "gold": 645,
+    "friendship": 76,
+    "wood": 4,
+    "pocketLevel": 1,
+    "service": true,
+    "coop": false,
+    "construction": {
+      "id": "coop",
+      "ready": 5
+    },
+    "quests": [
+      true,
+      true,
+      true
+    ]
+  },
+  {
+    "action": "Galinheiro entregue após reabrir",
+    "day": 5,
+    "scene": "farm",
+    "house": null,
+    "gold": 645,
+    "friendship": 76,
+    "wood": 4,
+    "pocketLevel": 1,
+    "service": true,
+    "coop": true,
+    "construction": null,
+    "quests": [
+      true,
+      true,
+      true
+    ]
+  }
+]

@@ -1,0 +1,17 @@
+{
+  "model": "claude-fable-5-2",
+  "usageModels": [
+    "claude-fable-5-2"
+  ],
+  "session": "eac9ae71-6a38-4f7e-aed2-4e49aa904e08",
+  "sources": [
+    {
+      "f": "prototipo/evidencia/cidade-componentes/vegetacao-oficinas.webp",
+      "sha256": "335e80e95a8a27ec5eb0c2c4935aa6628a5ff3da84282d3ba8bfd625ce2e798a"
+    },
+    {
+      "f": "prototipo/evidencia/cidade-componentes/arvores-antes-depois.webp",
+      "sha256": "f4bf616eb79ce9cf7e235b0a149e539d665ab952d66a95cfff6a495c29ffdfac"
+    }
+  ]
+}

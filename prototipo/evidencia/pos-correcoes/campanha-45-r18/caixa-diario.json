@@ -1,0 +1,1094 @@
+{
+  "firstDay": 840,
+  "lastDay": 906,
+  "daysObserved": 67,
+  "daysWithActivity": 58,
+  "opening": 57072,
+  "closing": 45340,
+  "income": 198799,
+  "outgo": 210531,
+  "net": -11732,
+  "perObservedDay": {
+    "income": 2967.1492537313434,
+    "outgo": 3142.2537313432836,
+    "net": -175.1044776119403
+  },
+  "days": [
+    {
+      "day": 840,
+      "income": 0,
+      "outgo": 0,
+      "transactions": 0,
+      "groups": {},
+      "opening": 57072,
+      "closing": 57072
+    },
+    {
+      "day": 841,
+      "income": 0,
+      "outgo": 30,
+      "transactions": 1,
+      "groups": {
+        "Reparar Espada de aço": {
+          "income": 0,
+          "outgo": 30,
+          "transactions": 1
+        }
+      },
+      "opening": 57072,
+      "closing": 57042
+    },
+    {
+      "day": 842,
+      "income": 0,
+      "outgo": 237,
+      "transactions": 6,
+      "groups": {
+        "Reparar Espada de aço": {
+          "income": 0,
+          "outgo": 37,
+          "transactions": 1
+        },
+        "Comprar · Poção de vida": {
+          "income": 0,
+          "outgo": 200,
+          "transactions": 5
+        }
+      },
+      "opening": 57042,
+      "closing": 56805
+    },
+    {
+      "day": 843,
+      "income": 100,
+      "outgo": 200,
+      "transactions": 6,
+      "groups": {
+        "Aguardar 1 hora": {
+          "income": 100,
+          "outgo": 0,
+          "transactions": 1
+        },
+        "Comprar · Poção de vida": {
+          "income": 0,
+          "outgo": 200,
+          "transactions": 5
+        }
+      },
+      "opening": 56805,
+      "closing": 56705
+    },
+    {
+      "day": 844,
+      "income": 0,
+      "outgo": 200,
+      "transactions": 5,
+      "groups": {
+        "Comprar · Poção de vida": {
+          "income": 0,
+          "outgo": 200,
+          "transactions": 5
+        }
+      },
+      "opening": 56705,
+      "closing": 56505
+    },
+    {
+      "day": 845,
+      "income": 0,
+      "outgo": 120,
+      "transactions": 3,
+      "groups": {
+        "Comprar · Poção de vida": {
+          "income": 0,
+          "outgo": 120,
+          "transactions": 3
+        }
+      },
+      "opening": 56505,
+      "closing": 56385
+    },
+    {
+      "day": 846,
+      "income": 0,
+      "outgo": 0,
+      "transactions": 0,
+      "groups": {},
+      "opening": 56385,
+      "closing": 56385
+    },
+    {
+      "day": 847,
+      "income": 0,
+      "outgo": 242,
+      "transactions": 6,
+      "groups": {
+        "Reparar Espada de aço": {
+          "income": 0,
+          "outgo": 42,
+          "transactions": 1
+        },
+        "Comprar · Poção de vida": {
+          "income": 0,
+          "outgo": 200,
+          "transactions": 5
+        }
+      },
+      "opening": 56385,
+      "closing": 56143
+    },
+    {
+      "day": 848,
+      "income": 0,
+      "outgo": 200,
+      "transactions": 5,
+      "groups": {
+        "Comprar · Poção de vida": {
+          "income": 0,
+          "outgo": 200,
+          "transactions": 5
+        }
+      },
+      "opening": 56143,
+      "closing": 55943
+    },
+    {
+      "day": 849,
+      "income": 0,
+      "outgo": 200,
+      "transactions": 5,
+      "groups": {
+        "Comprar · Poção de vida": {
+          "income": 0,
+          "outgo": 200,
+          "transactions": 5
+        }
+      },
+      "opening": 55943,
+      "closing": 55743
+    },
+    {
+      "day": 850,
+      "income": 0,
+      "outgo": 120,
+      "transactions": 3,
+      "groups": {
+        "Comprar · Poção de vida": {
+          "income": 0,
+          "outgo": 120,
+          "transactions": 3
+        }
+      },
+      "opening": 55743,
+      "closing": 55623
+    },
+    {
+      "day": 851,
+      "income": 0,
+      "outgo": 0,
+      "transactions": 0,
+      "groups": {},
+      "opening": 55623,
+      "closing": 55623
+    },
+    {
+      "day": 852,
+      "income": 0,
+      "outgo": 251,
+      "transactions": 6,
+      "groups": {
+        "Reparar Espada de aço": {
+          "income": 0,
+          "outgo": 51,
+          "transactions": 1
+        },
+        "Comprar · Poção de vida": {
+          "income": 0,
+          "outgo": 200,
+          "transactions": 5
+        }
+      },
+      "opening": 55623,
+      "closing": 55372
+    },
+    {
+      "day": 853,
+      "income": 40,
+      "outgo": 200,
+      "transactions": 6,
+      "groups": {
+        "Aguardar 1 hora": {
+          "income": 40,
+          "outgo": 0,
+          "transactions": 1
+        },
+        "Comprar · Poção de vida": {
+          "income": 0,
+          "outgo": 200,
+          "transactions": 5
+        }
+      },
+      "opening": 55372,
+      "closing": 55212
+    },
+    {
+      "day": 854,
+      "income": 0,
+      "outgo": 200,
+      "transactions": 5,
+      "groups": {
+        "Comprar · Poção de vida": {
+          "income": 0,
+          "outgo": 200,
+          "transactions": 5
+        }
+      },
+      "opening": 55212,
+      "closing": 55012
+    },
+    {
+      "day": 855,
+      "income": 0,
+      "outgo": 120,
+      "transactions": 3,
+      "groups": {
+        "Comprar · Poção de vida": {
+          "income": 0,
+          "outgo": 120,
+          "transactions": 3
+        }
+      },
+      "opening": 55012,
+      "closing": 54892
+    },
+    {
+      "day": 856,
+      "income": 0,
+      "outgo": 0,
+      "transactions": 0,
+      "groups": {},
+      "opening": 54892,
+      "closing": 54892
+    },
+    {
+      "day": 857,
+      "income": 0,
+      "outgo": 352,
+      "transactions": 6,
+      "groups": {
+        "Reparar Arco de ferro meteórico": {
+          "income": 0,
+          "outgo": 152,
+          "transactions": 1
+        },
+        "Comprar · Poção de vida": {
+          "income": 0,
+          "outgo": 200,
+          "transactions": 5
+        }
+      },
+      "opening": 54892,
+      "closing": 54540
+    },
+    {
+      "day": 858,
+      "income": 0,
+      "outgo": 200,
+      "transactions": 5,
+      "groups": {
+        "Comprar · Poção de vida": {
+          "income": 0,
+          "outgo": 200,
+          "transactions": 5
+        }
+      },
+      "opening": 54540,
+      "closing": 54340
+    },
+    {
+      "day": 859,
+      "income": 0,
+      "outgo": 200,
+      "transactions": 5,
+      "groups": {
+        "Comprar · Poção de vida": {
+          "income": 0,
+          "outgo": 200,
+          "transactions": 5
+        }
+      },
+      "opening": 54340,
+      "closing": 54140
+    },
+    {
+      "day": 860,
+      "income": 0,
+      "outgo": 120,
+      "transactions": 3,
+      "groups": {
+        "Comprar · Poção de vida": {
+          "income": 0,
+          "outgo": 120,
+          "transactions": 3
+        }
+      },
+      "opening": 54140,
+      "closing": 54020
+    },
+    {
+      "day": 861,
+      "income": 0,
+      "outgo": 0,
+      "transactions": 0,
+      "groups": {},
+      "opening": 54020,
+      "closing": 54020
+    },
+    {
+      "day": 862,
+      "income": 0,
+      "outgo": 660,
+      "transactions": 13,
+      "groups": {
+        "Reparar Arco de ferro meteórico": {
+          "income": 0,
+          "outgo": 320,
+          "transactions": 1
+        },
+        "Comprar · Flecha de madeira ×10": {
+          "income": 0,
+          "outgo": 140,
+          "transactions": 7
+        },
+        "Comprar · Poção de vida": {
+          "income": 0,
+          "outgo": 200,
+          "transactions": 5
+        }
+      },
+      "opening": 54020,
+      "closing": 53360
+    },
+    {
+      "day": 863,
+      "income": 0,
+      "outgo": 200,
+      "transactions": 5,
+      "groups": {
+        "Comprar · Poção de vida": {
+          "income": 0,
+          "outgo": 200,
+          "transactions": 5
+        }
+      },
+      "opening": 53360,
+      "closing": 53160
+    },
+    {
+      "day": 864,
+      "income": 0,
+      "outgo": 200,
+      "transactions": 5,
+      "groups": {
+        "Comprar · Poção de vida": {
+          "income": 0,
+          "outgo": 200,
+          "transactions": 5
+        }
+      },
+      "opening": 53160,
+      "closing": 52960
+    },
+    {
+      "day": 865,
+      "income": 0,
+      "outgo": 40,
+      "transactions": 1,
+      "groups": {
+        "Comprar · Poção de vida": {
+          "income": 0,
+          "outgo": 40,
+          "transactions": 1
+        }
+      },
+      "opening": 52960,
+      "closing": 52920
+    },
+    {
+      "day": 866,
+      "income": 0,
+      "outgo": 0,
+      "transactions": 0,
+      "groups": {},
+      "opening": 52920,
+      "closing": 52920
+    },
+    {
+      "day": 867,
+      "income": 0,
+      "outgo": 624,
+      "transactions": 13,
+      "groups": {
+        "Reparar Arco de ferro meteórico": {
+          "income": 0,
+          "outgo": 284,
+          "transactions": 1
+        },
+        "Comprar · Flecha de madeira ×10": {
+          "income": 0,
+          "outgo": 140,
+          "transactions": 7
+        },
+        "Comprar · Poção de vida": {
+          "income": 0,
+          "outgo": 200,
+          "transactions": 5
+        }
+      },
+      "opening": 52920,
+      "closing": 52296
+    },
+    {
+      "day": 868,
+      "income": 0,
+      "outgo": 200,
+      "transactions": 5,
+      "groups": {
+        "Comprar · Poção de vida": {
+          "income": 0,
+          "outgo": 200,
+          "transactions": 5
+        }
+      },
+      "opening": 52296,
+      "closing": 52096
+    },
+    {
+      "day": 869,
+      "income": 0,
+      "outgo": 200,
+      "transactions": 5,
+      "groups": {
+        "Comprar · Poção de vida": {
+          "income": 0,
+          "outgo": 200,
+          "transactions": 5
+        }
+      },
+      "opening": 52096,
+      "closing": 51896
+    },
+    {
+      "day": 870,
+      "income": 0,
+      "outgo": 40,
+      "transactions": 1,
+      "groups": {
+        "Comprar · Poção de vida": {
+          "income": 0,
+          "outgo": 40,
+          "transactions": 1
+        }
+      },
+      "opening": 51896,
+      "closing": 51856
+    },
+    {
+      "day": 871,
+      "income": 0,
+      "outgo": 0,
+      "transactions": 0,
+      "groups": {},
+      "opening": 51856,
+      "closing": 51856
+    },
+    {
+      "day": 872,
+      "income": 0,
+      "outgo": 620,
+      "transactions": 13,
+      "groups": {
+        "Reparar Arco de ferro meteórico": {
+          "income": 0,
+          "outgo": 280,
+          "transactions": 1
+        },
+        "Comprar · Flecha de madeira ×10": {
+          "income": 0,
+          "outgo": 140,
+          "transactions": 7
+        },
+        "Comprar · Poção de vida": {
+          "income": 0,
+          "outgo": 200,
+          "transactions": 5
+        }
+      },
+      "opening": 51856,
+      "closing": 51236
+    },
+    {
+      "day": 873,
+      "income": 0,
+      "outgo": 200,
+      "transactions": 5,
+      "groups": {
+        "Comprar · Poção de vida": {
+          "income": 0,
+          "outgo": 200,
+          "transactions": 5
+        }
+      },
+      "opening": 51236,
+      "closing": 51036
+    },
+    {
+      "day": 874,
+      "income": 0,
+      "outgo": 120,
+      "transactions": 3,
+      "groups": {
+        "Comprar · Poção de vida": {
+          "income": 0,
+          "outgo": 120,
+          "transactions": 3
+        }
+      },
+      "opening": 51036,
+      "closing": 50916
+    },
+    {
+      "day": 875,
+      "income": 50649,
+      "outgo": 51116,
+      "transactions": 8,
+      "groups": {
+        "Reparar Cajado de ferro meteórico": {
+          "income": 0,
+          "outgo": 237,
+          "transactions": 1
+        },
+        "Derrota · ouro nos pertences": {
+          "income": 0,
+          "outgo": 50679,
+          "transactions": 1
+        },
+        "Pedir recuperação a Anya": {
+          "income": 50649,
+          "outgo": 0,
+          "transactions": 1
+        },
+        "Comprar · Poção de vida": {
+          "income": 0,
+          "outgo": 200,
+          "transactions": 5
+        }
+      },
+      "opening": 50916,
+      "closing": 50449
+    },
+    {
+      "day": 876,
+      "income": 0,
+      "outgo": 200,
+      "transactions": 5,
+      "groups": {
+        "Comprar · Poção de vida": {
+          "income": 0,
+          "outgo": 200,
+          "transactions": 5
+        }
+      },
+      "opening": 50449,
+      "closing": 50249
+    },
+    {
+      "day": 877,
+      "income": 0,
+      "outgo": 200,
+      "transactions": 5,
+      "groups": {
+        "Comprar · Poção de vida": {
+          "income": 0,
+          "outgo": 200,
+          "transactions": 5
+        }
+      },
+      "opening": 50249,
+      "closing": 50049
+    },
+    {
+      "day": 878,
+      "income": 0,
+      "outgo": 120,
+      "transactions": 3,
+      "groups": {
+        "Comprar · Poção de vida": {
+          "income": 0,
+          "outgo": 120,
+          "transactions": 3
+        }
+      },
+      "opening": 50049,
+      "closing": 49929
+    },
+    {
+      "day": 879,
+      "income": 49899,
+      "outgo": 49929,
+      "transactions": 2,
+      "groups": {
+        "Derrota · ouro nos pertences": {
+          "income": 0,
+          "outgo": 49929,
+          "transactions": 1
+        },
+        "Pedir recuperação a Anya": {
+          "income": 49899,
+          "outgo": 0,
+          "transactions": 1
+        }
+      },
+      "opening": 49929,
+      "closing": 49899
+    },
+    {
+      "day": 880,
+      "income": 0,
+      "outgo": 396,
+      "transactions": 6,
+      "groups": {
+        "Reparar Cajado de ferro meteórico": {
+          "income": 0,
+          "outgo": 196,
+          "transactions": 1
+        },
+        "Comprar · Poção de vida": {
+          "income": 0,
+          "outgo": 200,
+          "transactions": 5
+        }
+      },
+      "opening": 49899,
+      "closing": 49503
+    },
+    {
+      "day": 881,
+      "income": 300,
+      "outgo": 200,
+      "transactions": 6,
+      "groups": {
+        "Aguardar 1 hora": {
+          "income": 300,
+          "outgo": 0,
+          "transactions": 1
+        },
+        "Comprar · Poção de vida": {
+          "income": 0,
+          "outgo": 200,
+          "transactions": 5
+        }
+      },
+      "opening": 49503,
+      "closing": 49603
+    },
+    {
+      "day": 882,
+      "income": 0,
+      "outgo": 200,
+      "transactions": 5,
+      "groups": {
+        "Comprar · Poção de vida": {
+          "income": 0,
+          "outgo": 200,
+          "transactions": 5
+        }
+      },
+      "opening": 49603,
+      "closing": 49403
+    },
+    {
+      "day": 883,
+      "income": 0,
+      "outgo": 120,
+      "transactions": 3,
+      "groups": {
+        "Comprar · Poção de vida": {
+          "income": 0,
+          "outgo": 120,
+          "transactions": 3
+        }
+      },
+      "opening": 49403,
+      "closing": 49283
+    },
+    {
+      "day": 884,
+      "income": 49253,
+      "outgo": 49588,
+      "transactions": 8,
+      "groups": {
+        "Derrota · ouro nos pertences": {
+          "income": 0,
+          "outgo": 49283,
+          "transactions": 1
+        },
+        "Pedir recuperação a Anya": {
+          "income": 49253,
+          "outgo": 0,
+          "transactions": 1
+        },
+        "Reparar Cajado de ferro meteórico": {
+          "income": 0,
+          "outgo": 105,
+          "transactions": 1
+        },
+        "Comprar · Poção de vida": {
+          "income": 0,
+          "outgo": 200,
+          "transactions": 5
+        }
+      },
+      "opening": 49283,
+      "closing": 48948
+    },
+    {
+      "day": 885,
+      "income": 0,
+      "outgo": 200,
+      "transactions": 5,
+      "groups": {
+        "Comprar · Poção de vida": {
+          "income": 0,
+          "outgo": 200,
+          "transactions": 5
+        }
+      },
+      "opening": 48948,
+      "closing": 48748
+    },
+    {
+      "day": 886,
+      "income": 0,
+      "outgo": 200,
+      "transactions": 5,
+      "groups": {
+        "Comprar · Poção de vida": {
+          "income": 0,
+          "outgo": 200,
+          "transactions": 5
+        }
+      },
+      "opening": 48748,
+      "closing": 48548
+    },
+    {
+      "day": 887,
+      "income": 0,
+      "outgo": 120,
+      "transactions": 3,
+      "groups": {
+        "Comprar · Poção de vida": {
+          "income": 0,
+          "outgo": 120,
+          "transactions": 3
+        }
+      },
+      "opening": 48548,
+      "closing": 48428
+    },
+    {
+      "day": 888,
+      "income": 48398,
+      "outgo": 48428,
+      "transactions": 2,
+      "groups": {
+        "Derrota · ouro nos pertences": {
+          "income": 0,
+          "outgo": 48428,
+          "transactions": 1
+        },
+        "Pedir recuperação a Anya": {
+          "income": 48398,
+          "outgo": 0,
+          "transactions": 1
+        }
+      },
+      "opening": 48428,
+      "closing": 48398
+    },
+    {
+      "day": 889,
+      "income": 0,
+      "outgo": 359,
+      "transactions": 6,
+      "groups": {
+        "Reparar Cajado de ferro meteórico": {
+          "income": 0,
+          "outgo": 159,
+          "transactions": 1
+        },
+        "Comprar · Poção de vida": {
+          "income": 0,
+          "outgo": 200,
+          "transactions": 5
+        }
+      },
+      "opening": 48398,
+      "closing": 48039
+    },
+    {
+      "day": 890,
+      "income": 160,
+      "outgo": 200,
+      "transactions": 6,
+      "groups": {
+        "Aguardar 1 hora": {
+          "income": 160,
+          "outgo": 0,
+          "transactions": 1
+        },
+        "Comprar · Poção de vida": {
+          "income": 0,
+          "outgo": 200,
+          "transactions": 5
+        }
+      },
+      "opening": 48039,
+      "closing": 47999
+    },
+    {
+      "day": 891,
+      "income": 0,
+      "outgo": 200,
+      "transactions": 5,
+      "groups": {
+        "Comprar · Poção de vida": {
+          "income": 0,
+          "outgo": 200,
+          "transactions": 5
+        }
+      },
+      "opening": 47999,
+      "closing": 47799
+    },
+    {
+      "day": 892,
+      "income": 0,
+      "outgo": 200,
+      "transactions": 5,
+      "groups": {
+        "Comprar · Poção de vida": {
+          "income": 0,
+          "outgo": 200,
+          "transactions": 5
+        }
+      },
+      "opening": 47799,
+      "closing": 47599
+    },
+    {
+      "day": 893,
+      "income": 0,
+      "outgo": 200,
+      "transactions": 5,
+      "groups": {
+        "Comprar · Poção de vida": {
+          "income": 0,
+          "outgo": 200,
+          "transactions": 5
+        }
+      },
+      "opening": 47599,
+      "closing": 47399
+    },
+    {
+      "day": 894,
+      "income": 0,
+      "outgo": 200,
+      "transactions": 5,
+      "groups": {
+        "Comprar · Poção de vida": {
+          "income": 0,
+          "outgo": 200,
+          "transactions": 5
+        }
+      },
+      "opening": 47399,
+      "closing": 47199
+    },
+    {
+      "day": 895,
+      "income": 0,
+      "outgo": 200,
+      "transactions": 5,
+      "groups": {
+        "Comprar · Poção de vida": {
+          "income": 0,
+          "outgo": 200,
+          "transactions": 5
+        }
+      },
+      "opening": 47199,
+      "closing": 46999
+    },
+    {
+      "day": 896,
+      "income": 0,
+      "outgo": 40,
+      "transactions": 1,
+      "groups": {
+        "Comprar · Poção de vida": {
+          "income": 0,
+          "outgo": 40,
+          "transactions": 1
+        }
+      },
+      "opening": 46999,
+      "closing": 46959
+    },
+    {
+      "day": 897,
+      "income": 0,
+      "outgo": 0,
+      "transactions": 0,
+      "groups": {},
+      "opening": 46959,
+      "closing": 46959
+    },
+    {
+      "day": 898,
+      "income": 0,
+      "outgo": 379,
+      "transactions": 6,
+      "groups": {
+        "Reparar Cajado de ferro meteórico": {
+          "income": 0,
+          "outgo": 179,
+          "transactions": 1
+        },
+        "Comprar · Poção de vida": {
+          "income": 0,
+          "outgo": 200,
+          "transactions": 5
+        }
+      },
+      "opening": 46959,
+      "closing": 46580
+    },
+    {
+      "day": 899,
+      "income": 0,
+      "outgo": 200,
+      "transactions": 5,
+      "groups": {
+        "Comprar · Poção de vida": {
+          "income": 0,
+          "outgo": 200,
+          "transactions": 5
+        }
+      },
+      "opening": 46580,
+      "closing": 46380
+    },
+    {
+      "day": 900,
+      "income": 0,
+      "outgo": 200,
+      "transactions": 5,
+      "groups": {
+        "Comprar · Poção de vida": {
+          "income": 0,
+          "outgo": 200,
+          "transactions": 5
+        }
+      },
+      "opening": 46380,
+      "closing": 46180
+    },
+    {
+      "day": 901,
+      "income": 0,
+      "outgo": 200,
+      "transactions": 5,
+      "groups": {
+        "Comprar · Poção de vida": {
+          "income": 0,
+          "outgo": 200,
+          "transactions": 5
+        }
+      },
+      "opening": 46180,
+      "closing": 45980
+    },
+    {
+      "day": 902,
+      "income": 0,
+      "outgo": 200,
+      "transactions": 5,
+      "groups": {
+        "Comprar · Poção de vida": {
+          "income": 0,
+          "outgo": 200,
+          "transactions": 5
+        }
+      },
+      "opening": 45980,
+      "closing": 45780
+    },
+    {
+      "day": 903,
+      "income": 0,
+      "outgo": 200,
+      "transactions": 5,
+      "groups": {
+        "Comprar · Poção de vida": {
+          "income": 0,
+          "outgo": 200,
+          "transactions": 5
+        }
+      },
+      "opening": 45780,
+      "closing": 45580
+    },
+    {
+      "day": 904,
+      "income": 0,
+      "outgo": 200,
+      "transactions": 5,
+      "groups": {
+        "Comprar · Poção de vida": {
+          "income": 0,
+          "outgo": 200,
+          "transactions": 5
+        }
+      },
+      "opening": 45580,
+      "closing": 45380
+    },
+    {
+      "day": 905,
+      "income": 0,
+      "outgo": 40,
+      "transactions": 1,
+      "groups": {
+        "Comprar · Poção de vida": {
+          "income": 0,
+          "outgo": 40,
+          "transactions": 1
+        }
+      },
+      "opening": 45380,
+      "closing": 45340
+    },
+    {
+      "day": 906,
+      "income": 0,
+      "outgo": 0,
+      "transactions": 0,
+      "groups": {},
+      "opening": 45340,
+      "closing": 45340
+    }
+  ]
+}

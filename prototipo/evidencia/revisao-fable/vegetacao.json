@@ -1,0 +1,13 @@
+{
+  "model": "claude-fable-5-2",
+  "usageModels": [
+    "claude-fable-5-2"
+  ],
+  "session": "7e4d4866-8db6-4914-81a5-66d209fe7e37",
+  "sources": [
+    {
+      "f": "prototipo/evidencia/revisao-fable/vegetacao-comparativo.png",
+      "sha256": "70c5dd4645fc427b53b511668cb2e6239d28d9dd9455c185b55fe43fae755fce"
+    }
+  ]
+}

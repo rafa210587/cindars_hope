@@ -1,0 +1,41 @@
+{
+  "model": "claude-fable-5-2",
+  "usageModels": [
+    "claude-fable-5-2"
+  ],
+  "session": "97364ce1-3585-4c10-9619-aaab0d0e8fba",
+  "sources": [
+    {
+      "f": ".specs/a_implementar/town_interiors_hybrid_v1/spec_town_interior_catalog_v1.md",
+      "sha256": "bb51a2b5e3d23c5eb0de3fc990ec0dd01d62d1f78ad49ccd9f4674608ee958c7"
+    },
+    {
+      "f": ".specs/a_implementar/town_interiors_hybrid_v1/spec_town_interior_materialization_v1.md",
+      "sha256": "d7d599e3eac11e7a231e6ee96e94d1cb4a8ff692d4b0be92e6220f85466338e4"
+    },
+    {
+      "f": "prototipo/mundo.js",
+      "sha256": "f3e4803206690fa770b9f2cf80b1fd6244dab1c19d9dd41d30c20053a7b395ed"
+    },
+    {
+      "f": "prototipo/interiores-programa.js",
+      "sha256": "1fe19d0f318983c7b8e228e3e0a3958f909a34178ee057d69e3c3b6b5cbaf0f1"
+    },
+    {
+      "f": "prototipo/evidencia/casa-Residential_2.webp",
+      "sha256": "03550beffc6876b7346c2a87a8810972816ae61dad4399e5b719198a1fc13a3f"
+    },
+    {
+      "f": "prototipo/evidencia/casa-CarvalhoTorto.webp",
+      "sha256": "9f62e6e846e9ef3d50fe1f568a8c7985271372d9b16d4766b6f59d9fb14763d6"
+    },
+    {
+      "f": "prototipo/evidencia/casa-GateKeeper.webp",
+      "sha256": "7eec6f6931a016bd2ff9f9bb223995cb2083bc6acba4e9750d98a0f7b912c859"
+    },
+    {
+      "f": "prototipo/evidencia/casa-Inn.webp",
+      "sha256": "b16b81d2fe87cd11ea9b84356a480ee862f909faa0c12ae1cf78371599703f68"
+    }
+  ]
+}

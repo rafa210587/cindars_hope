@@ -1,0 +1,640 @@
+{
+  "opening": 425,
+  "closing": 5670,
+  "accounted": 5670,
+  "matches": true,
+  "continuous": true,
+  "gaps": [],
+  "groups": {
+    "Derrota · ouro nos pertences": {
+      "count": 1,
+      "net": -425
+    },
+    "Pedir recuperação a Anya": {
+      "count": 1,
+      "net": 375
+    },
+    "Comprar · Poção de vida": {
+      "count": 5,
+      "net": -200
+    },
+    "Comprar · Semente de trigo": {
+      "count": 2,
+      "net": -10
+    },
+    "Concluir pedido 1/3": {
+      "count": 2,
+      "net": 109
+    },
+    "Concluir pedido 2/3": {
+      "count": 1,
+      "net": 220
+    },
+    "Concluir pedido 3/3": {
+      "count": 1,
+      "net": 484
+    },
+    "Comprar · Flecha de madeira ×10": {
+      "count": 22,
+      "net": -440
+    },
+    "Construir · Estufa": {
+      "count": 1,
+      "net": -100
+    },
+    "Ampliar oficina · nível 2": {
+      "count": 1,
+      "net": -25
+    },
+    "Remessa liquidada ao amanhecer": {
+      "count": 4,
+      "net": 2756
+    },
+    "Semente especial · Semente de Uva Brigandini": {
+      "count": 2,
+      "net": -40
+    },
+    "Adquirir o véu dos ausentes": {
+      "count": 1,
+      "net": -15
+    },
+    "Entregar · Festival dos Véus": {
+      "count": 1,
+      "net": 60
+    },
+    "Item na remessa.": {
+      "count": 1,
+      "net": 2800
+    },
+    "Reparar Arco de ferro meteórico": {
+      "count": 1,
+      "net": -304
+    }
+  },
+  "entries": [
+    {
+      "timestamp": "2026-12-07T14:18:27.597Z",
+      "activeMs": 45120,
+      "action": "Derrota · ouro nos pertences",
+      "before": 425,
+      "after": 0,
+      "delta": -425,
+      "beforeXP": 2739,
+      "afterXP": 0,
+      "level": 60,
+      "source": "turno"
+    },
+    {
+      "timestamp": "2026-12-07T14:18:33.818Z",
+      "activeMs": 51772,
+      "action": "Pedir recuperação a Anya",
+      "before": 0,
+      "after": 375,
+      "delta": 375,
+      "beforeXP": 0,
+      "afterXP": 0,
+      "level": 60,
+      "source": "comando"
+    },
+    {
+      "timestamp": "2026-12-07T14:19:14.970Z",
+      "activeMs": 86498,
+      "action": "Comprar · Poção de vida",
+      "before": 375,
+      "after": 335,
+      "delta": -40,
+      "beforeXP": 12353,
+      "afterXP": 12353,
+      "level": 60,
+      "source": "comando"
+    },
+    {
+      "timestamp": "2026-12-07T14:19:15.337Z",
+      "activeMs": 86813,
+      "action": "Comprar · Poção de vida",
+      "before": 335,
+      "after": 295,
+      "delta": -40,
+      "beforeXP": 12353,
+      "afterXP": 12353,
+      "level": 60,
+      "source": "comando"
+    },
+    {
+      "timestamp": "2026-12-07T14:19:15.716Z",
+      "activeMs": 87144,
+      "action": "Comprar · Poção de vida",
+      "before": 295,
+      "after": 255,
+      "delta": -40,
+      "beforeXP": 12353,
+      "afterXP": 12353,
+      "level": 60,
+      "source": "comando"
+    },
+    {
+      "timestamp": "2026-12-07T14:19:16.066Z",
+      "activeMs": 87476,
+      "action": "Comprar · Poção de vida",
+      "before": 255,
+      "after": 215,
+      "delta": -40,
+      "beforeXP": 12353,
+      "afterXP": 12353,
+      "level": 60,
+      "source": "comando"
+    },
+    {
+      "timestamp": "2026-12-07T14:19:16.419Z",
+      "activeMs": 87807,
+      "action": "Comprar · Poção de vida",
+      "before": 215,
+      "after": 175,
+      "delta": -40,
+      "beforeXP": 12353,
+      "afterXP": 12353,
+      "level": 60,
+      "source": "comando"
+    },
+    {
+      "timestamp": "2026-12-07T14:19:28.985Z",
+      "activeMs": 99138,
+      "action": "Comprar · Semente de trigo",
+      "before": 175,
+      "after": 170,
+      "delta": -5,
+      "beforeXP": 12353,
+      "afterXP": 12353,
+      "level": 60,
+      "source": "comando"
+    },
+    {
+      "timestamp": "2026-12-07T14:19:29.031Z",
+      "activeMs": 99138,
+      "action": "Comprar · Semente de trigo",
+      "before": 170,
+      "after": 165,
+      "delta": -5,
+      "beforeXP": 12353,
+      "afterXP": 12353,
+      "level": 60,
+      "source": "comando"
+    },
+    {
+      "timestamp": "2026-12-07T14:20:38.581Z",
+      "activeMs": 128605,
+      "action": "Concluir pedido 1/3",
+      "before": 165,
+      "after": 209,
+      "delta": 44,
+      "beforeXP": 14882,
+      "afterXP": 14926,
+      "level": 60,
+      "source": "comando"
+    },
+    {
+      "timestamp": "2026-12-07T14:23:27.231Z",
+      "activeMs": 247374,
+      "action": "Concluir pedido 2/3",
+      "before": 209,
+      "after": 429,
+      "delta": 220,
+      "beforeXP": 14926,
+      "afterXP": 15202,
+      "level": 60,
+      "source": "comando"
+    },
+    {
+      "timestamp": "2026-12-07T14:31:06.549Z",
+      "activeMs": 370686,
+      "action": "Concluir pedido 3/3",
+      "before": 429,
+      "after": 913,
+      "delta": 484,
+      "beforeXP": 18215,
+      "afterXP": 18942,
+      "level": 60,
+      "source": "comando"
+    },
+    {
+      "timestamp": "2026-12-07T14:50:34.687Z",
+      "activeMs": 1117003,
+      "action": "Comprar · Flecha de madeira ×10",
+      "before": 913,
+      "after": 893,
+      "delta": -20,
+      "beforeXP": 22417,
+      "afterXP": 22417,
+      "level": 60,
+      "source": "comando"
+    },
+    {
+      "timestamp": "2026-12-07T14:50:35.068Z",
+      "activeMs": 1117339,
+      "action": "Comprar · Flecha de madeira ×10",
+      "before": 893,
+      "after": 873,
+      "delta": -20,
+      "beforeXP": 22417,
+      "afterXP": 22417,
+      "level": 60,
+      "source": "comando"
+    },
+    {
+      "timestamp": "2026-12-07T14:50:35.465Z",
+      "activeMs": 1117679,
+      "action": "Comprar · Flecha de madeira ×10",
+      "before": 873,
+      "after": 853,
+      "delta": -20,
+      "beforeXP": 22417,
+      "afterXP": 22417,
+      "level": 60,
+      "source": "comando"
+    },
+    {
+      "timestamp": "2026-12-07T14:50:35.890Z",
+      "activeMs": 1118035,
+      "action": "Comprar · Flecha de madeira ×10",
+      "before": 853,
+      "after": 833,
+      "delta": -20,
+      "beforeXP": 22417,
+      "afterXP": 22417,
+      "level": 60,
+      "source": "comando"
+    },
+    {
+      "timestamp": "2026-12-07T14:50:36.286Z",
+      "activeMs": 1118387,
+      "action": "Comprar · Flecha de madeira ×10",
+      "before": 833,
+      "after": 813,
+      "delta": -20,
+      "beforeXP": 22417,
+      "afterXP": 22417,
+      "level": 60,
+      "source": "comando"
+    },
+    {
+      "timestamp": "2026-12-07T14:53:31.476Z",
+      "activeMs": 1252935,
+      "action": "Comprar · Flecha de madeira ×10",
+      "before": 813,
+      "after": 793,
+      "delta": -20,
+      "beforeXP": 26686,
+      "afterXP": 26686,
+      "level": 60,
+      "source": "comando"
+    },
+    {
+      "timestamp": "2026-12-07T14:53:31.843Z",
+      "activeMs": 1253272,
+      "action": "Comprar · Flecha de madeira ×10",
+      "before": 793,
+      "after": 773,
+      "delta": -20,
+      "beforeXP": 26686,
+      "afterXP": 26686,
+      "level": 60,
+      "source": "comando"
+    },
+    {
+      "timestamp": "2026-12-07T14:53:32.212Z",
+      "activeMs": 1253613,
+      "action": "Comprar · Flecha de madeira ×10",
+      "before": 773,
+      "after": 753,
+      "delta": -20,
+      "beforeXP": 26686,
+      "afterXP": 26686,
+      "level": 60,
+      "source": "comando"
+    },
+    {
+      "timestamp": "2026-12-07T14:53:32.578Z",
+      "activeMs": 1253945,
+      "action": "Comprar · Flecha de madeira ×10",
+      "before": 753,
+      "after": 733,
+      "delta": -20,
+      "beforeXP": 26686,
+      "afterXP": 26686,
+      "level": 60,
+      "source": "comando"
+    },
+    {
+      "timestamp": "2026-12-07T14:53:32.946Z",
+      "activeMs": 1254283,
+      "action": "Comprar · Flecha de madeira ×10",
+      "before": 733,
+      "after": 713,
+      "delta": -20,
+      "beforeXP": 26686,
+      "afterXP": 26686,
+      "level": 60,
+      "source": "comando"
+    },
+    {
+      "timestamp": "2026-12-07T14:57:04.485Z",
+      "activeMs": 1339554,
+      "action": "Construir · Estufa",
+      "before": 713,
+      "after": 613,
+      "delta": -100,
+      "beforeXP": 4180,
+      "afterXP": 4180,
+      "level": 61,
+      "source": "comando"
+    },
+    {
+      "timestamp": "2026-12-07T14:57:19.760Z",
+      "activeMs": 1354084,
+      "action": "Ampliar oficina · nível 2",
+      "before": 613,
+      "after": 588,
+      "delta": -25,
+      "beforeXP": 4180,
+      "afterXP": 4180,
+      "level": 61,
+      "source": "comando"
+    },
+    {
+      "timestamp": "2026-12-07T14:58:49.092Z",
+      "activeMs": 1415463,
+      "action": "Remessa liquidada ao amanhecer",
+      "before": 588,
+      "after": 636,
+      "delta": 48,
+      "beforeXP": 4180,
+      "afterXP": 4180,
+      "level": 61,
+      "source": "comando"
+    },
+    {
+      "timestamp": "2026-12-07T15:00:17.805Z",
+      "activeMs": 1472188,
+      "action": "Remessa liquidada ao amanhecer",
+      "before": 636,
+      "after": 732,
+      "delta": 96,
+      "beforeXP": 4180,
+      "afterXP": 4180,
+      "level": 61,
+      "source": "comando"
+    },
+    {
+      "timestamp": "2026-12-07T15:00:45.495Z",
+      "activeMs": 1479965,
+      "action": "Semente especial · Semente de Uva Brigandini",
+      "before": 732,
+      "after": 712,
+      "delta": -20,
+      "beforeXP": 4180,
+      "afterXP": 4180,
+      "level": 61,
+      "source": "comando"
+    },
+    {
+      "timestamp": "2026-12-07T15:00:45.897Z",
+      "activeMs": 1480323,
+      "action": "Semente especial · Semente de Uva Brigandini",
+      "before": 712,
+      "after": 692,
+      "delta": -20,
+      "beforeXP": 4180,
+      "afterXP": 4180,
+      "level": 61,
+      "source": "comando"
+    },
+    {
+      "timestamp": "2026-12-07T15:05:13.584Z",
+      "activeMs": 1670161,
+      "action": "Adquirir o véu dos ausentes",
+      "before": 692,
+      "after": 677,
+      "delta": -15,
+      "beforeXP": 4180,
+      "afterXP": 4180,
+      "level": 61,
+      "source": "comando"
+    },
+    {
+      "timestamp": "2026-12-07T15:05:17.735Z",
+      "activeMs": 1670534,
+      "action": "Entregar · Festival dos Véus",
+      "before": 677,
+      "after": 737,
+      "delta": 60,
+      "beforeXP": 4180,
+      "afterXP": 4260,
+      "level": 61,
+      "source": "comando"
+    },
+    {
+      "timestamp": "2026-12-07T15:06:42.012Z",
+      "activeMs": 1702172,
+      "action": "Item na remessa.",
+      "before": 737,
+      "after": 3537,
+      "delta": 2800,
+      "beforeXP": 4260,
+      "afterXP": 4260,
+      "level": 61,
+      "source": "turno"
+    },
+    {
+      "timestamp": "2026-12-07T15:07:44.152Z",
+      "activeMs": 1717256,
+      "action": "Remessa liquidada ao amanhecer",
+      "before": 3537,
+      "after": 5789,
+      "delta": 2252,
+      "beforeXP": 4260,
+      "afterXP": 4260,
+      "level": 61,
+      "source": "comando"
+    },
+    {
+      "timestamp": "2026-12-07T15:08:36.501Z",
+      "activeMs": 1751532,
+      "action": "Remessa liquidada ao amanhecer",
+      "before": 5789,
+      "after": 6149,
+      "delta": 360,
+      "beforeXP": 4260,
+      "afterXP": 4260,
+      "level": 61,
+      "source": "comando"
+    },
+    {
+      "timestamp": "2026-12-07T15:16:27.444Z",
+      "activeMs": 2051215,
+      "action": "Concluir pedido 1/3",
+      "before": 6149,
+      "after": 6214,
+      "delta": 65,
+      "beforeXP": 4887,
+      "afterXP": 4952,
+      "level": 61,
+      "source": "comando"
+    },
+    {
+      "timestamp": "2026-12-07T15:16:47.598Z",
+      "activeMs": 2070011,
+      "action": "Comprar · Flecha de madeira ×10",
+      "before": 6214,
+      "after": 6194,
+      "delta": -20,
+      "beforeXP": 4952,
+      "afterXP": 4952,
+      "level": 61,
+      "source": "comando"
+    },
+    {
+      "timestamp": "2026-12-07T15:16:47.997Z",
+      "activeMs": 2070346,
+      "action": "Comprar · Flecha de madeira ×10",
+      "before": 6194,
+      "after": 6174,
+      "delta": -20,
+      "beforeXP": 4952,
+      "afterXP": 4952,
+      "level": 61,
+      "source": "comando"
+    },
+    {
+      "timestamp": "2026-12-07T15:16:48.415Z",
+      "activeMs": 2070694,
+      "action": "Comprar · Flecha de madeira ×10",
+      "before": 6174,
+      "after": 6154,
+      "delta": -20,
+      "beforeXP": 4952,
+      "afterXP": 4952,
+      "level": 61,
+      "source": "comando"
+    },
+    {
+      "timestamp": "2026-12-07T15:16:50.640Z",
+      "activeMs": 2071052,
+      "action": "Comprar · Flecha de madeira ×10",
+      "before": 6154,
+      "after": 6134,
+      "delta": -20,
+      "beforeXP": 4952,
+      "afterXP": 4952,
+      "level": 61,
+      "source": "comando"
+    },
+    {
+      "timestamp": "2026-12-07T15:16:51.026Z",
+      "activeMs": 2071398,
+      "action": "Comprar · Flecha de madeira ×10",
+      "before": 6134,
+      "after": 6114,
+      "delta": -20,
+      "beforeXP": 4952,
+      "afterXP": 4952,
+      "level": 61,
+      "source": "comando"
+    },
+    {
+      "timestamp": "2026-12-07T15:17:45.958Z",
+      "activeMs": 2112211,
+      "action": "Reparar Arco de ferro meteórico",
+      "before": 6114,
+      "after": 5810,
+      "delta": -304,
+      "beforeXP": 7886,
+      "afterXP": 7886,
+      "level": 61,
+      "source": "comando"
+    },
+    {
+      "timestamp": "2026-12-07T15:17:50.019Z",
+      "activeMs": 2112647,
+      "action": "Comprar · Flecha de madeira ×10",
+      "before": 5810,
+      "after": 5790,
+      "delta": -20,
+      "beforeXP": 7886,
+      "afterXP": 7886,
+      "level": 61,
+      "source": "comando"
+    },
+    {
+      "timestamp": "2026-12-07T15:17:50.421Z",
+      "activeMs": 2113001,
+      "action": "Comprar · Flecha de madeira ×10",
+      "before": 5790,
+      "after": 5770,
+      "delta": -20,
+      "beforeXP": 7886,
+      "afterXP": 7886,
+      "level": 61,
+      "source": "comando"
+    },
+    {
+      "timestamp": "2026-12-07T15:19:37.836Z",
+      "activeMs": 2203707,
+      "action": "Comprar · Flecha de madeira ×10",
+      "before": 5770,
+      "after": 5750,
+      "delta": -20,
+      "beforeXP": 15068,
+      "afterXP": 15068,
+      "level": 61,
+      "source": "comando"
+    },
+    {
+      "timestamp": "2026-12-07T15:19:38.224Z",
+      "activeMs": 2204041,
+      "action": "Comprar · Flecha de madeira ×10",
+      "before": 5750,
+      "after": 5730,
+      "delta": -20,
+      "beforeXP": 15068,
+      "afterXP": 15068,
+      "level": 61,
+      "source": "comando"
+    },
+    {
+      "timestamp": "2026-12-07T15:19:38.643Z",
+      "activeMs": 2204386,
+      "action": "Comprar · Flecha de madeira ×10",
+      "before": 5730,
+      "after": 5710,
+      "delta": -20,
+      "beforeXP": 15068,
+      "afterXP": 15068,
+      "level": 61,
+      "source": "comando"
+    },
+    {
+      "timestamp": "2026-12-07T15:19:39.135Z",
+      "activeMs": 2204737,
+      "action": "Comprar · Flecha de madeira ×10",
+      "before": 5710,
+      "after": 5690,
+      "delta": -20,
+      "beforeXP": 15068,
+      "afterXP": 15068,
+      "level": 61,
+      "source": "comando"
+    },
+    {
+      "timestamp": "2026-12-07T15:19:39.540Z",
+      "activeMs": 2205119,
+      "action": "Comprar · Flecha de madeira ×10",
+      "before": 5690,
+      "after": 5670,
+      "delta": -20,
+      "beforeXP": 15068,
+      "afterXP": 15068,
+      "level": 61,
+      "source": "comando"
+    }
+  ]
+}

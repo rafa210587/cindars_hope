@@ -1,0 +1,115 @@
+[
+  {
+    "response": "parado",
+    "config": {
+      "id": "187-75-e0",
+      "key": "s",
+      "weaponReady": 98922.717566745,
+      "enemyHP": 1,
+      "floor": 75,
+      "run": 187,
+      "hp": 129,
+      "corruption": 1896
+    },
+    "events": [
+      {
+        "kind": "release",
+        "art": "blackstoneBurst",
+        "radius": 48,
+        "time": 98923.74200007836,
+        "displacement": 0,
+        "rootTime": 0,
+        "confusion": 0,
+        "dot": "status_poison",
+        "vigorChange": 0.30119999998808566,
+        "wearChange": 0
+      },
+      {
+        "kind": "impact",
+        "art": "blackstoneBurst",
+        "amount": 12,
+        "radius": 48,
+        "time": 98923.74200007836,
+        "displacement": 0,
+        "rootTime": 0,
+        "confusion": 0,
+        "dot": "status_poison",
+        "vigorChange": 0.30119999998808566,
+        "wearChange": 0
+      }
+    ],
+    "last": {
+      "enemyHP": 0,
+      "hp": 117,
+      "x": 0.20963541666666666,
+      "y": 0.5859375,
+      "clock": 98924.49110007838,
+      "dot": "status_poison",
+      "corruption": 1897,
+      "shadowBlind": 0,
+      "weakness": 0,
+      "silenced": false
+    },
+    "target": {
+      "art": "blackstoneBurst",
+      "id": "187-75-e0",
+      "creature": "enemy_blackstone_thrall",
+      "x": 0.203125,
+      "y": 0.5859375,
+      "remaining": 0.7015999999940395,
+      "duration": 0.85,
+      "radiusPx": 48,
+      "damage": 23
+    }
+  },
+  {
+    "response": "lateral",
+    "config": {
+      "id": "187-75-e0",
+      "key": "s",
+      "weaponReady": 98922.717566745,
+      "enemyHP": 1,
+      "floor": 75,
+      "run": 187,
+      "hp": 129,
+      "corruption": 1896
+    },
+    "events": [
+      {
+        "kind": "release",
+        "art": "blackstoneBurst",
+        "radius": 48,
+        "time": 98923.73640007836,
+        "displacement": 0,
+        "rootTime": 0,
+        "confusion": 0,
+        "dot": "status_poison",
+        "vigorChange": 0.2982000000178857,
+        "wearChange": 0
+      }
+    ],
+    "last": {
+      "enemyHP": 0,
+      "hp": 129,
+      "x": 0.20963541666666666,
+      "y": 0.6227642163085942,
+      "clock": 98924.33910007836,
+      "dot": "status_poison",
+      "corruption": 1896,
+      "shadowBlind": 0,
+      "weakness": 0,
+      "silenced": false
+    },
+    "target": {
+      "art": "blackstoneBurst",
+      "id": "187-75-e0",
+      "creature": "enemy_blackstone_thrall",
+      "x": 0.203125,
+      "y": 0.5859375,
+      "remaining": 0.7018000000119209,
+      "duration": 0.85,
+      "radiusPx": 48,
+      "damage": 23
+    }
+  }
+]

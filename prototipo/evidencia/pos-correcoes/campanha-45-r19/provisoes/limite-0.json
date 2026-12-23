@@ -1,0 +1,184 @@
+{
+  "source": "partida-final.json",
+  "sha256": "c955155702a2b720ac6bf0dbf4b94e1a7f55cab957200d455dc8710661065969",
+  "initial": {
+    "floor": 80,
+    "run": 77,
+    "scene": "cave",
+    "hp": 79,
+    "energy": 23.45429999909403,
+    "mana": 17,
+    "clock": 53155.92500002662,
+    "level": 64,
+    "xp": 12078,
+    "weapon": "weapon_staff_meteoric",
+    "potions": 11,
+    "boss": 400,
+    "bossMax": 656,
+    "bossRange": 169.06147630821962,
+    "kills": 6378,
+    "dead": false,
+    "near": 59.457268247381414,
+    "enemy": "77-80-boss-add22-1",
+    "position": [
+      0.45874410995370324,
+      0.4861111111111111
+    ],
+    "panel": ""
+  },
+  "start": {
+    "floor": 80,
+    "run": 77,
+    "scene": "cave",
+    "hp": 79,
+    "energy": 23.45429999909403,
+    "mana": 17,
+    "clock": 53155.92500002662,
+    "level": 64,
+    "xp": 12078,
+    "weapon": "weapon_staff_meteoric",
+    "potions": 11,
+    "boss": 400,
+    "bossMax": 656,
+    "bossRange": 169.06147630821962,
+    "kills": 6378,
+    "dead": false,
+    "near": 59.457268247381414,
+    "enemy": "77-80-boss-add22-1",
+    "position": [
+      0.45874410995370324,
+      0.4861111111111111
+    ],
+    "panel": ""
+  },
+  "end": {
+    "floor": 80,
+    "run": 77,
+    "scene": "cave",
+    "hp": 0,
+    "energy": 3.842589998912832,
+    "mana": 14,
+    "clock": 53164.024100026545,
+    "level": 64,
+    "xp": 0,
+    "weapon": null,
+    "potions": 0,
+    "boss": 111,
+    "bossMax": 656,
+    "bossRange": 35.07372009050783,
+    "kills": 6379,
+    "dead": true,
+    "near": 31.686093695160306,
+    "enemy": "77-80-boss-add20-1",
+    "position": [
+      0.4736022770027922,
+      0.5298478599486329
+    ],
+    "panel": "corpse"
+  },
+  "reason": "derrota",
+  "budget": 0,
+  "used": 0,
+  "steps": 59,
+  "duration": 8.1,
+  "kills": 1,
+  "events": [
+    {
+      "clock": 53155.86820002666,
+      "hp": 79,
+      "boss": 400,
+      "uses": 23
+    },
+    {
+      "clock": 53156.97540002648,
+      "hp": 79,
+      "boss": 312,
+      "uses": 23
+    },
+    {
+      "clock": 53157.41360002653,
+      "hp": 79,
+      "boss": 312,
+      "uses": 24
+    },
+    {
+      "clock": 53157.87600002663,
+      "hp": 79,
+      "boss": 242,
+      "uses": 24
+    },
+    {
+      "clock": 53158.025500026626,
+      "hp": 72,
+      "boss": 242,
+      "uses": 24
+    },
+    {
+      "clock": 53158.46510002653,
+      "hp": 72,
+      "boss": 227,
+      "uses": 24
+    },
+    {
+      "clock": 53158.624400026485,
+      "hp": 65,
+      "boss": 227,
+      "uses": 24
+    },
+    {
+      "clock": 53158.77580002658,
+      "hp": 59,
+      "boss": 227,
+      "uses": 24
+    },
+    {
+      "clock": 53159.37490002649,
+      "hp": 52,
+      "boss": 227,
+      "uses": 24
+    },
+    {
+      "clock": 53159.52400002663,
+      "hp": 52,
+      "boss": 169,
+      "uses": 24
+    },
+    {
+      "clock": 53161.024600026525,
+      "hp": 38,
+      "boss": 169,
+      "uses": 24
+    },
+    {
+      "clock": 53161.77450002662,
+      "hp": 31,
+      "boss": 169,
+      "uses": 24
+    },
+    {
+      "clock": 53161.92440002648,
+      "hp": 24,
+      "boss": 169,
+      "uses": 24
+    },
+    {
+      "clock": 53162.224900026486,
+      "hp": 24,
+      "boss": 111,
+      "uses": 24
+    },
+    {
+      "clock": 53163.41530002659,
+      "hp": 17,
+      "boss": 111,
+      "uses": 24
+    },
+    {
+      "clock": 53164.024100026545,
+      "hp": 0,
+      "boss": 111,
+      "uses": 25
+    }
+  ],
+  "errors": []
+}

@@ -1,0 +1,1 @@
+Retomar aproximação quando o contador ativo para entre pressionamentos

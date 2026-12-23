@@ -1,0 +1,271 @@
+{
+  "sha": "cf54f87b16c0569b8756507d91f079d72e565dca8cac59b063846d479c6bed59",
+  "kind": "arco",
+  "repeat": 1,
+  "initial": {
+    "clock": 58662.27340003277,
+    "level": 64,
+    "world": 1492271417,
+    "run": 115,
+    "floor": 46,
+    "scene": "cave",
+    "day": 1094,
+    "gold": 37148,
+    "xp": 2495,
+    "hp": 100,
+    "energy": 100,
+    "mana": 140,
+    "x": 0.22764813026610972,
+    "y": 0.7574289524118679,
+    "weapon": "weapon_bow_meteoric",
+    "armor": {
+      "armor": "item_armor_medium_bromecian",
+      "ring": "item_acc_ring_alihana",
+      "amulet": "item_acc_amulet_senya"
+    },
+    "integrity": 40,
+    "arrows": 25,
+    "potions": 12,
+    "spell": "spell_ice_nova",
+    "skills": [
+      "skill_ranged_marked_prey",
+      "skill_ranged_charged_shot",
+      "skill_ranged_bleeding_arrow",
+      "skill_magic_fire_spark"
+    ],
+    "selected": null,
+    "dead": false,
+    "target": "115-46-e46",
+    "foe": "enemy_furnace_warden",
+    "foeHP": 114,
+    "max": 114,
+    "foeX": 0.265625,
+    "foeY": 0.6796875,
+    "distance": 197.382786454594,
+    "sight": true,
+    "grace": 2,
+    "ready": true,
+    "spark": true,
+    "nova": true,
+    "spellReady": true
+  },
+  "firstCommand": {
+    "clock": 58664.37150003268,
+    "level": 64,
+    "world": 1492271417,
+    "run": 115,
+    "floor": 46,
+    "scene": "cave",
+    "day": 1094,
+    "gold": 37148,
+    "xp": 2495,
+    "hp": 100,
+    "energy": 100,
+    "mana": 140,
+    "x": 0.22764813026610972,
+    "y": 0.7574289524118679,
+    "weapon": "weapon_bow_meteoric",
+    "armor": {
+      "armor": "item_armor_medium_bromecian",
+      "ring": "item_acc_ring_alihana",
+      "amulet": "item_acc_amulet_senya"
+    },
+    "integrity": 40,
+    "arrows": 25,
+    "potions": 12,
+    "spell": "spell_ice_nova",
+    "skills": [
+      "skill_ranged_marked_prey",
+      "skill_ranged_charged_shot",
+      "skill_ranged_bleeding_arrow",
+      "skill_magic_fire_spark"
+    ],
+    "selected": null,
+    "dead": false,
+    "target": "115-46-e46",
+    "foe": "enemy_furnace_warden",
+    "foeHP": 114,
+    "max": 114,
+    "foeX": 0.265625,
+    "foeY": 0.6796875,
+    "distance": 197.382786454594,
+    "sight": true,
+    "grace": 0,
+    "ready": true,
+    "spark": true,
+    "nova": true,
+    "spellReady": true
+  },
+  "end": {
+    "clock": 58664.83090003278,
+    "level": 64,
+    "world": 1492271417,
+    "run": 115,
+    "floor": 46,
+    "scene": "cave",
+    "day": 1094,
+    "gold": 37148,
+    "xp": 2537,
+    "hp": 99,
+    "energy": 86.8728600001812,
+    "mana": 140,
+    "x": 0.22764813026610972,
+    "y": 0.7574289524118679,
+    "weapon": "weapon_bow_meteoric",
+    "armor": {
+      "armor": "item_armor_medium_bromecian",
+      "ring": "item_acc_ring_alihana",
+      "amulet": "item_acc_amulet_senya"
+    },
+    "integrity": 38,
+    "arrows": 23,
+    "potions": 12,
+    "spell": "spell_ice_nova",
+    "skills": [
+      "skill_ranged_marked_prey",
+      "skill_ranged_charged_shot",
+      "skill_ranged_bleeding_arrow",
+      "skill_magic_fire_spark"
+    ],
+    "selected": null,
+    "dead": false,
+    "target": "115-46-e46",
+    "foe": "enemy_furnace_warden",
+    "foeHP": 0,
+    "max": 114,
+    "foeX": 0.265625,
+    "foeY": 0.6796875,
+    "distance": 197.382786454594,
+    "sight": true,
+    "grace": 0,
+    "ready": false,
+    "spark": true,
+    "nova": true,
+    "spellReady": true
+  },
+  "actions": [
+    {
+      "id": "av:target:115-46-e46",
+      "t": 2.0980999999082997,
+      "result": "Alvo · Furnace Warden",
+      "mana": 0,
+      "vigor": 0,
+      "arrows": 0,
+      "integrity": 0,
+      "target": "115-46-e46"
+    },
+    {
+      "id": "av:light",
+      "t": 2.0980999999082997,
+      "result": "Furnace Warden · −71 PV",
+      "mana": 0,
+      "vigor": 7,
+      "arrows": 1,
+      "integrity": 1,
+      "target": "115-46-e46"
+    },
+    {
+      "id": "av:light",
+      "t": 2.5575000000098953,
+      "result": "Furnace Warden derrotado · +42 XP",
+      "mana": 0,
+      "vigor": 7,
+      "arrows": 1,
+      "integrity": 1,
+      "target": null
+    }
+  ],
+  "events": [
+    {
+      "t": 0.44720000005327165,
+      "kind": "windup",
+      "art": "action_veilkin_pyrecaller_special",
+      "actor": "115-46-e6",
+      "target": "player"
+    },
+    {
+      "t": 0.8997000000599655,
+      "kind": "windup",
+      "art": "action_veilkin_pyrecaller_special",
+      "actor": "115-46-e4",
+      "target": "player"
+    },
+    {
+      "t": 1.3572999999596504,
+      "kind": "deflect",
+      "art": "action_veilkin_pyrecaller_special",
+      "actor": "115-46-e6",
+      "target": "player",
+      "amount": 0
+    },
+    {
+      "t": 1.6487999999590102,
+      "kind": "windup",
+      "art": "action_orc_berserker_special",
+      "actor": "115-46-e15",
+      "target": "player"
+    },
+    {
+      "t": 1.8070999999108608,
+      "kind": "deflect",
+      "art": "action_veilkin_pyrecaller_special",
+      "actor": "115-46-e4",
+      "target": "player",
+      "amount": 0
+    },
+    {
+      "t": 2.0980999999082997,
+      "kind": "windup",
+      "art": "action_orc_berserker_special",
+      "actor": "115-46-e16",
+      "target": "player"
+    },
+    {
+      "t": 2.0980999999082997,
+      "kind": "light",
+      "art": "weapon_bow_meteoric",
+      "actor": "player",
+      "target": "115-46-e46"
+    },
+    {
+      "t": 2.0980999999082997,
+      "kind": "impact",
+      "art": "weapon_bow_meteoric",
+      "actor": "player",
+      "target": "115-46-e46",
+      "amount": 71,
+      "critical": false
+    },
+    {
+      "t": 2.2562000000543776,
+      "kind": "impact",
+      "art": "action_orc_berserker_special",
+      "actor": "115-46-e15",
+      "target": "player",
+      "amount": 1
+    },
+    {
+      "t": 2.2562000000543776,
+      "kind": "hit",
+      "art": "action_orc_berserker_special",
+      "actor": "115-46-e15",
+      "target": "player"
+    },
+    {
+      "t": 2.5575000000098953,
+      "kind": "light",
+      "art": "weapon_bow_meteoric",
+      "actor": "player",
+      "target": "115-46-e46"
+    },
+    {
+      "t": 2.5575000000098953,
+      "kind": "impact",
+      "art": "weapon_bow_meteoric",
+      "actor": "player",
+      "target": "115-46-e46",
+      "amount": 43,
+      "critical": false
+    }
+  ]
+}

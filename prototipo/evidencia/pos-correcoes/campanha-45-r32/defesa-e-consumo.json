@@ -1,0 +1,127 @@
+{
+  "method": "Comandos por janela de quinze minutos. Impactos por arma equipada no piso observado. Deflexões sem marca de guarda têm causa indeterminada. A variação de PV no intervalo da poção pode incluir dano simultâneo.",
+  "groups": [
+    {
+      "phase": "espada",
+      "weapon": "weapon_sword_steel",
+      "directionalGuardInputs": 70,
+      "dodgeCommands": 154,
+      "dodgeFeedback": 154,
+      "guardedWithDamage": 28,
+      "guardedWithoutDamage": 9,
+      "otherDeflections": 284,
+      "observedGuardExamples": [
+        {
+          "run": 184,
+          "floor": 75,
+          "creature": "enemy_blackstone_thrall",
+          "art": "action_blackstone_thrall_melee",
+          "kind": "impact",
+          "damage": 2
+        },
+        {
+          "run": 184,
+          "floor": 75,
+          "creature": "enemy_blackstone_thrall",
+          "art": "action_blackstone_thrall_special",
+          "kind": "impact",
+          "damage": 2
+        }
+      ],
+      "potionCount": 30,
+      "netHpAcrossPotionInputs": 1197,
+      "fastestSameFloorPotionIntervalMs": 325,
+      "intervalsUnderFourSeconds": 3
+    },
+    {
+      "phase": "arco",
+      "weapon": "weapon_bow_meteoric",
+      "directionalGuardInputs": 0,
+      "dodgeCommands": 202,
+      "dodgeFeedback": 202,
+      "guardedWithDamage": 0,
+      "guardedWithoutDamage": 0,
+      "otherDeflections": 195,
+      "observedGuardExamples": [],
+      "potionCount": 55,
+      "netHpAcrossPotionInputs": 2253,
+      "fastestSameFloorPotionIntervalMs": 1917,
+      "intervalsUnderFourSeconds": 7
+    },
+    {
+      "phase": "magia",
+      "weapon": "weapon_staff_meteoric",
+      "directionalGuardInputs": 0,
+      "dodgeCommands": 206,
+      "dodgeFeedback": 205,
+      "guardedWithDamage": 0,
+      "guardedWithoutDamage": 0,
+      "otherDeflections": 195,
+      "observedGuardExamples": [],
+      "potionCount": 82,
+      "netHpAcrossPotionInputs": 3601,
+      "fastestSameFloorPotionIntervalMs": 316,
+      "intervalsUnderFourSeconds": 38
+    }
+  ],
+  "festival": [
+    {
+      "timestamp": "2026-12-12T07:49:01.300Z",
+      "activeMs": 561047,
+      "action": "Visita ao estande do festival",
+      "day": 1722,
+      "festival": "Festival das Luas",
+      "panel": "festival",
+      "enrolled": true,
+      "gift": false,
+      "feedback": "Inscrição feita. Escute três ecos na Fonte durante a noite"
+    },
+    {
+      "timestamp": "2026-12-12T08:04:47.299Z",
+      "activeMs": 1233692,
+      "action": "Visita ao estande do festival",
+      "day": 1736,
+      "festival": "Festival do Torneio",
+      "panel": "festival",
+      "enrolled": true,
+      "gift": false,
+      "feedback": "Inscrição feita. Vença três duelos de Alaric junto ao portão sul"
+    },
+    {
+      "timestamp": "2026-12-12T08:22:21.640Z",
+      "activeMs": 2028498,
+      "action": "Visita ao estande do festival",
+      "day": 1757,
+      "festival": "Festival dos Véus",
+      "panel": "festival",
+      "enrolled": true,
+      "gift": false,
+      "feedback": "Inscrição feita. Compre o véu na feira"
+    }
+  ],
+  "conversation": [
+    {
+      "timestamp": "2026-12-12T07:58:13.242Z",
+      "activeMs": 944049,
+      "action": "Entrega da colheita ao morador",
+      "day": 1728,
+      "talk": "Conversar com Ser Alaric Veyr",
+      "gift": "Presentear · Uva Brigandini",
+      "before": {
+        "id": "npc_alaric",
+        "value": 33
+      },
+      "spoken": {
+        "id": "npc_alaric",
+        "value": 34
+      },
+      "after": {
+        "id": "npc_alaric",
+        "value": 36
+      },
+      "grapesBefore": 15,
+      "grapesAfter": 14,
+      "feedback": "Ser Alaric Veyr · amizade +2."
+    }
+  ]
+}

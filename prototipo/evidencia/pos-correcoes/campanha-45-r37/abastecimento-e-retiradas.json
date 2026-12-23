@@ -1,0 +1,241 @@
+{
+  "scope": "Visitas delimitadas por quadros de cidade, com compras conciliadas aos movimentos de ouro. Uma compra de flechas pode conter várias unidades.",
+  "phases": [
+    {
+      "build": "espada",
+      "retreats": 22,
+      "arrived": 22,
+      "KO": 0,
+      "open": 0,
+      "reasons": {
+        "dois inimigos próximos e menos de 32 de vigor": 10,
+        "dois inimigos próximos e PV abaixo de 73%": 5,
+        "dois inimigos próximos e PV abaixo de 55% com reservas": 7
+      },
+      "townVisits": 7,
+      "visitsWithPurchases": 4,
+      "potionTransactions": 27,
+      "buyTransactions": 31,
+      "totalCost": 1146
+    },
+    {
+      "build": "arco",
+      "retreats": 14,
+      "arrived": 14,
+      "KO": 0,
+      "open": 0,
+      "reasons": {
+        "dois inimigos próximos e menos de 32 de vigor": 9,
+        "dois inimigos próximos e PV abaixo de 55% com reservas": 3,
+        "dois inimigos próximos e PV abaixo de 73%": 2
+      },
+      "townVisits": 15,
+      "visitsWithPurchases": 12,
+      "potionTransactions": 50,
+      "buyTransactions": 69,
+      "totalCost": 2380
+    },
+    {
+      "build": "magia",
+      "retreats": 22,
+      "arrived": 22,
+      "KO": 0,
+      "open": 0,
+      "reasons": {
+        "dois inimigos próximos e PV abaixo de 73%": 2,
+        "dois inimigos próximos e PV abaixo de 55% com reservas": 20
+      },
+      "townVisits": 7,
+      "visitsWithPurchases": 7,
+      "potionTransactions": 78,
+      "buyTransactions": 86,
+      "totalCost": 3280
+    }
+  ],
+  "visitsWithPurchases": [
+    {
+      "phase": 0,
+      "startMs": 12033,
+      "purchases": 1,
+      "potions": 0,
+      "cost": 6
+    },
+    {
+      "phase": 0,
+      "startMs": 292016,
+      "purchases": 9,
+      "potions": 8,
+      "cost": 340
+    },
+    {
+      "phase": 0,
+      "startMs": 568925,
+      "purchases": 8,
+      "potions": 7,
+      "cost": 300
+    },
+    {
+      "phase": 0,
+      "startMs": 687722,
+      "purchases": 13,
+      "potions": 12,
+      "cost": 500
+    },
+    {
+      "phase": 1,
+      "startMs": 927943,
+      "purchases": 10,
+      "potions": 8,
+      "cost": 360
+    },
+    {
+      "phase": 1,
+      "startMs": 1054158,
+      "purchases": 7,
+      "potions": 5,
+      "cost": 240
+    },
+    {
+      "phase": 1,
+      "startMs": 1184880,
+      "purchases": 9,
+      "potions": 6,
+      "cost": 300
+    },
+    {
+      "phase": 1,
+      "startMs": 1302019,
+      "purchases": 8,
+      "potions": 6,
+      "cost": 280
+    },
+    {
+      "phase": 1,
+      "startMs": 1364521,
+      "purchases": 3,
+      "potions": 2,
+      "cost": 100
+    },
+    {
+      "phase": 1,
+      "startMs": 1387956,
+      "purchases": 2,
+      "potions": 1,
+      "cost": 60
+    },
+    {
+      "phase": 1,
+      "startMs": 1535650,
+      "purchases": 14,
+      "potions": 12,
+      "cost": 520
+    },
+    {
+      "phase": 1,
+      "startMs": 1620689,
+      "purchases": 6,
+      "potions": 5,
+      "cost": 220
+    },
+    {
+      "phase": 1,
+      "startMs": 1649640,
+      "purchases": 2,
+      "potions": 1,
+      "cost": 60
+    },
+    {
+      "phase": 1,
+      "startMs": 1678100,
+      "purchases": 1,
+      "potions": 0,
+      "cost": 20
+    },
+    {
+      "phase": 1,
+      "startMs": 1705143,
+      "purchases": 2,
+      "potions": 1,
+      "cost": 60
+    },
+    {
+      "phase": 1,
+      "startMs": 1739978,
+      "purchases": 5,
+      "potions": 3,
+      "cost": 160
+    },
+    {
+      "phase": 2,
+      "startMs": 1878995,
+      "purchases": 16,
+      "potions": 15,
+      "cost": 620
+    },
+    {
+      "phase": 2,
+      "startMs": 1938154,
+      "purchases": 2,
+      "potions": 1,
+      "cost": 60
+    },
+    {
+      "phase": 2,
+      "startMs": 2069468,
+      "purchases": 13,
+      "potions": 12,
+      "cost": 500
+    },
+    {
+      "phase": 2,
+      "startMs": 2176500,
+      "purchases": 14,
+      "potions": 13,
+      "cost": 540
+    },
+    {
+      "phase": 2,
+      "startMs": 2296854,
+      "purchases": 14,
+      "potions": 13,
+      "cost": 540
+    },
+    {
+      "phase": 2,
+      "startMs": 2429615,
+      "purchases": 16,
+      "potions": 14,
+      "cost": 600
+    },
+    {
+      "phase": 2,
+      "startMs": 2615578,
+      "purchases": 11,
+      "potions": 10,
+      "cost": 420
+    }
+  ],
+  "movement": [
+    {
+      "build": "espada",
+      "steps": 42,
+      "gainedWithoutHPDrop": 39,
+      "hpDropped": 3,
+      "noGain": 0
+    },
+    {
+      "build": "arco",
+      "steps": 82,
+      "gainedWithoutHPDrop": 67,
+      "hpDropped": 15,
+      "noGain": 0
+    },
+    {
+      "build": "magia",
+      "steps": 0,
+      "gainedWithoutHPDrop": 0,
+      "hpDropped": 0,
+      "noGain": 0
+    }
+  ]
+}

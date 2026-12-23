@@ -1,0 +1,247 @@
+{
+  "before": {
+    "attributes": {
+      "strength": 12,
+      "constitution": 10
+    },
+    "rows": {
+      "lightDamage": 37,
+      "heavyDamage": 65,
+      "baseCrit": 5,
+      "arrows": 67,
+      "arrowDamage": 2,
+      "attackEnergy": 7,
+      "attackCooldown": 0.61,
+      "reach": 208,
+      "durability": 79,
+      "durabilityMax": 80,
+      "spellDamage": 20,
+      "spellMana": 25,
+      "hp": 150,
+      "mana": 140,
+      "manaRegen": 2.32,
+      "energy": 100,
+      "vigorRegen": 1.9,
+      "defense": 17,
+      "fireMitigation": 0,
+      "iceMitigation": 0,
+      "physicalResist": 6,
+      "blockReduction": 50,
+      "dodgeCost": 6,
+      "dodgeRecovery": 1.26,
+      "dodgeDistance": 51.3,
+      "speed": 96,
+      "buyDiscount": 0,
+      "saleBonus": 0,
+      "healing": 0,
+      "food": 0,
+      "sturdiness": 0,
+      "loot": 10,
+      "posture": 0,
+      "knockback": 0,
+      "fatigue": 0,
+      "produce": 0,
+      "guardHeal": 0,
+      "magicBonus": 10,
+      "manaSurcharge": 10,
+      "root": 0,
+      "chill": 0,
+      "ember": 0,
+      "exposure": 0,
+      "livingWater": 0,
+      "trapSight": 0
+    },
+    "level": 64,
+    "gold": 27083,
+    "skills": 0,
+    "ranks": {
+      "ranged_steady_hand": 5,
+      "ranged_marked_prey": 3,
+      "ranged_long_sight": 1,
+      "ranged_charged_shot": 3,
+      "ranged_quick_nock": 3,
+      "ranged_line_piercer": 1,
+      "ranged_bleeding_arrow": 3,
+      "melee_iron_grip": 2,
+      "magic_mana_well": 4,
+      "magic_arcane_edge": 4,
+      "magic_fire_spark": 4,
+      "magic_quick_channel": 2,
+      "melee_guarded_stance": 2
+    },
+    "weapon": "weapon_bow_meteoric",
+    "hp": 150,
+    "mana": 140,
+    "energy": 100
+  },
+  "purchases": [
+    {
+      "id": "dexterity",
+      "before": 0,
+      "after": 1
+    },
+    {
+      "id": "dexterity",
+      "before": 1,
+      "after": 2
+    },
+    {
+      "id": "dexterity",
+      "before": 2,
+      "after": 3
+    },
+    {
+      "id": "dexterity",
+      "before": 3,
+      "after": 4
+    },
+    {
+      "id": "dexterity",
+      "before": 4,
+      "after": 5
+    },
+    {
+      "id": "dexterity",
+      "before": 5,
+      "after": 6
+    },
+    {
+      "id": "dexterity",
+      "before": 6,
+      "after": 7
+    },
+    {
+      "id": "dexterity",
+      "before": 7,
+      "after": 8
+    },
+    {
+      "id": "dexterity",
+      "before": 8,
+      "after": 9
+    },
+    {
+      "id": "dexterity",
+      "before": 9,
+      "after": 10
+    },
+    {
+      "id": "breath",
+      "before": 0,
+      "after": 1
+    },
+    {
+      "id": "breath",
+      "before": 1,
+      "after": 2
+    },
+    {
+      "id": "breath",
+      "before": 2,
+      "after": 3
+    },
+    {
+      "id": "breath",
+      "before": 3,
+      "after": 4
+    },
+    {
+      "id": "breath",
+      "before": 4,
+      "after": 5
+    },
+    {
+      "id": "breath",
+      "before": 5,
+      "after": 6
+    },
+    {
+      "id": "breath",
+      "before": 6,
+      "after": 7
+    },
+    {
+      "id": "breath",
+      "before": 7,
+      "after": 8
+    }
+  ],
+  "after": {
+    "attributes": {
+      "strength": 12,
+      "constitution": 10,
+      "dexterity": 10,
+      "breath": 8
+    },
+    "rows": {
+      "lightDamage": 46,
+      "heavyDamage": 81,
+      "baseCrit": 5,
+      "arrows": 67,
+      "arrowDamage": 2,
+      "attackEnergy": 7,
+      "attackCooldown": 0.61,
+      "reach": 208,
+      "durability": 79,
+      "durabilityMax": 80,
+      "spellDamage": 20,
+      "spellMana": 25,
+      "hp": 150,
+      "mana": 140,
+      "manaRegen": 2.32,
+      "energy": 116,
+      "vigorRegen": 1.9,
+      "defense": 17,
+      "fireMitigation": 0,
+      "iceMitigation": 0,
+      "physicalResist": 6,
+      "blockReduction": 50,
+      "dodgeCost": 6,
+      "dodgeRecovery": 1.26,
+      "dodgeDistance": 51.3,
+      "speed": 96,
+      "buyDiscount": 0,
+      "saleBonus": 0,
+      "healing": 0,
+      "food": 0,
+      "sturdiness": 0,
+      "loot": 10,
+      "posture": 0,
+      "knockback": 0,
+      "fatigue": 0,
+      "produce": 0,
+      "guardHeal": 0,
+      "magicBonus": 10,
+      "manaSurcharge": 10,
+      "root": 0,
+      "chill": 0,
+      "ember": 0,
+      "exposure": 0,
+      "livingWater": 0,
+      "trapSight": 0
+    },
+    "level": 64,
+    "gold": 27083,
+    "skills": 0,
+    "ranks": {
+      "ranged_steady_hand": 5,
+      "ranged_marked_prey": 3,
+      "ranged_long_sight": 1,
+      "ranged_charged_shot": 3,
+      "ranged_quick_nock": 3,
+      "ranged_line_piercer": 1,
+      "ranged_bleeding_arrow": 3,
+      "melee_iron_grip": 2,
+      "magic_mana_well": 4,
+      "magic_arcane_edge": 4,
+      "magic_fire_spark": 4,
+      "magic_quick_channel": 2,
+      "melee_guarded_stance": 2
+    },
+    "weapon": "weapon_bow_meteoric",
+    "hp": 150,
+    "mana": 140,
+    "energy": 100,
+    "display": "Distribuir atributos · 23 pontos\nInvestir em Força\n13 → 14 · Ataque físico\nInvestir em Destreza\n11 → 12 · Dano de armas de destreza\nInvestir em Inteligência\n1 → 2 · Dano mágico e de cajados\nInvestir em Vontade\n1 → 2 · +4 mana máxima\nInvestir em Constituição\n11 → 12 · +5 vida máxima\nInvestir em Fôlego\n9 → 10 · +2 vigor máximo"
+  }
+}

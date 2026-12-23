@@ -1,0 +1,346 @@
+{
+  "method": "Tempo do primeiro dano observado até a morte. Ilusões e mortes atribuídas a rivais ficam fora dos duelos. O relógio de jogo desconta pausas. A distribuição requer vida cheia na primeira redução observada e nenhum retorno de um outro andar ou cena. Uma leitura por tick pode agrupar efeitos simultâneos.",
+  "captured": 221,
+  "observedDeaths": 221,
+  "illusions": 0,
+  "rivalDeaths": [],
+  "duplicates": 0,
+  "interrupted": 92,
+  "alreadyDamaged": 16,
+  "eligible": {
+    "samples": 114,
+    "singleSampleKills": 2,
+    "medianGameMs": 7650,
+    "p90GameMs": 18028,
+    "medianWallMs": 7649
+  },
+  "perRole": {
+    "ordinary": {
+      "samples": 110,
+      "singleSampleKills": 2,
+      "medianGameMs": 6750,
+      "p90GameMs": 18028,
+      "medianWallMs": 7044
+    },
+    "elite": {
+      "samples": 4,
+      "singleSampleKills": 0,
+      "medianGameMs": 12912,
+      "p90GameMs": 15748,
+      "medianWallMs": 13204
+    },
+    "miniboss": {
+      "samples": 0,
+      "singleSampleKills": 0,
+      "medianGameMs": null,
+      "p90GameMs": null,
+      "medianWallMs": null
+    },
+    "guardian": {
+      "samples": 0,
+      "singleSampleKills": 0,
+      "medianGameMs": null,
+      "p90GameMs": null,
+      "medianWallMs": null
+    }
+  },
+  "eliteOrigins": {
+    "species": {
+      "samples": 3,
+      "singleSampleKills": 0,
+      "medianGameMs": 14711,
+      "p90GameMs": 15748,
+      "medianWallMs": 15003
+    },
+    "affixed": {
+      "samples": 2,
+      "singleSampleKills": 0,
+      "medianGameMs": 3158,
+      "p90GameMs": 12912,
+      "medianWallMs": 3301
+    },
+    "both": {
+      "samples": 1,
+      "singleSampleKills": 0,
+      "medianGameMs": 12912,
+      "p90GameMs": 12912,
+      "medianWallMs": 13204
+    },
+    "observationsWithAffixField": 114
+  },
+  "multipleHits": {
+    "samples": 112,
+    "singleSampleKills": 0,
+    "medianGameMs": 7798,
+    "p90GameMs": 18028,
+    "medianWallMs": 7798
+  },
+  "perSpecies": {
+    "enemy_abyssal_lurker": {
+      "samples": 1,
+      "singleSampleKills": 0,
+      "medianGameMs": 1342,
+      "p90GameMs": 1342,
+      "medianWallMs": 1341
+    },
+    "enemy_abyssal_riftstalker": {
+      "samples": 13,
+      "singleSampleKills": 0,
+      "medianGameMs": 7942,
+      "p90GameMs": 23243,
+      "medianWallMs": 7942
+    },
+    "enemy_abyssal_void_reaver": {
+      "samples": 10,
+      "singleSampleKills": 0,
+      "medianGameMs": 5999,
+      "p90GameMs": 13020,
+      "medianWallMs": 5999
+    },
+    "enemy_corrupt_pseudowyrm": {
+      "samples": 1,
+      "singleSampleKills": 0,
+      "medianGameMs": 1349,
+      "p90GameMs": 1349,
+      "medianWallMs": 1349
+    },
+    "enemy_deep_angler": {
+      "samples": 2,
+      "singleSampleKills": 0,
+      "medianGameMs": 10190,
+      "p90GameMs": 10190,
+      "medianWallMs": 10351
+    },
+    "enemy_draconic_elder_kin": {
+      "samples": 4,
+      "singleSampleKills": 0,
+      "medianGameMs": 3453,
+      "p90GameMs": 20248,
+      "medianWallMs": 3453
+    },
+    "enemy_draconic_wyrmling": {
+      "samples": 4,
+      "singleSampleKills": 0,
+      "medianGameMs": 3300,
+      "p90GameMs": 15455,
+      "medianWallMs": 3449
+    },
+    "enemy_drow_arcane_adept": {
+      "samples": 12,
+      "singleSampleKills": 0,
+      "medianGameMs": 14850,
+      "p90GameMs": 18449,
+      "medianWallMs": 14850
+    },
+    "enemy_drow_shadow_warden": {
+      "samples": 3,
+      "singleSampleKills": 0,
+      "medianGameMs": 14711,
+      "p90GameMs": 15748,
+      "medianWallMs": 15003
+    },
+    "enemy_drow_shadowblade": {
+      "samples": 6,
+      "singleSampleKills": 1,
+      "medianGameMs": 8700,
+      "p90GameMs": 21584,
+      "medianWallMs": 8705
+    },
+    "enemy_goblin_grashnaar_scavenger": {
+      "samples": 1,
+      "singleSampleKills": 0,
+      "medianGameMs": 4349,
+      "p90GameMs": 4349,
+      "medianWallMs": 4348
+    },
+    "enemy_ninrorin_echo_shade": {
+      "samples": 13,
+      "singleSampleKills": 0,
+      "medianGameMs": 6750,
+      "p90GameMs": 18028,
+      "medianWallMs": 6902
+    },
+    "enemy_ninrorin_phasewalker": {
+      "samples": 2,
+      "singleSampleKills": 0,
+      "medianGameMs": 2701,
+      "p90GameMs": 9900,
+      "medianWallMs": 2701
+    },
+    "enemy_ninrorin_void_acolyte": {
+      "samples": 3,
+      "singleSampleKills": 0,
+      "medianGameMs": 5551,
+      "p90GameMs": 5551,
+      "medianWallMs": 5551
+    },
+    "enemy_nyx_shade_elemental": {
+      "samples": 6,
+      "singleSampleKills": 0,
+      "medianGameMs": 1801,
+      "p90GameMs": 14851,
+      "medianWallMs": 1801
+    },
+    "enemy_shadow_sentinel": {
+      "samples": 4,
+      "singleSampleKills": 0,
+      "medianGameMs": 1642,
+      "p90GameMs": 9445,
+      "medianWallMs": 1642
+    },
+    "enemy_veilkin_skirmisher": {
+      "samples": 10,
+      "singleSampleKills": 1,
+      "medianGameMs": 4199,
+      "p90GameMs": 12455,
+      "medianWallMs": 4349
+    },
+    "enemy_void_tendril_watcher": {
+      "samples": 1,
+      "singleSampleKills": 0,
+      "medianGameMs": 1050,
+      "p90GameMs": 1050,
+      "medianWallMs": 1050
+    },
+    "enemy_void_tick": {
+      "samples": 11,
+      "singleSampleKills": 0,
+      "medianGameMs": 10800,
+      "p90GameMs": 16163,
+      "medianWallMs": 10801
+    },
+    "enemy_whisper_of_veyraath": {
+      "samples": 7,
+      "singleSampleKills": 0,
+      "medianGameMs": 10051,
+      "p90GameMs": 20977,
+      "medianWallMs": 10206
+    }
+  },
+  "perFloor": {
+    "80": {
+      "samples": 5,
+      "singleSampleKills": 0,
+      "medianGameMs": 18028,
+      "p90GameMs": 20398,
+      "medianWallMs": 18618,
+      "multipleHits": {
+        "samples": 5,
+        "singleSampleKills": 0,
+        "medianGameMs": 18028,
+        "p90GameMs": 20398,
+        "medianWallMs": 18618
+      }
+    },
+    "81": {
+      "samples": 27,
+      "singleSampleKills": 0,
+      "medianGameMs": 10800,
+      "p90GameMs": 22339,
+      "medianWallMs": 10801,
+      "multipleHits": {
+        "samples": 27,
+        "singleSampleKills": 0,
+        "medianGameMs": 10800,
+        "p90GameMs": 22339,
+        "medianWallMs": 10801
+      }
+    },
+    "82": {
+      "samples": 12,
+      "singleSampleKills": 0,
+      "medianGameMs": 4801,
+      "p90GameMs": 15450,
+      "medianWallMs": 4801,
+      "multipleHits": {
+        "samples": 12,
+        "singleSampleKills": 0,
+        "medianGameMs": 4801,
+        "p90GameMs": 15450,
+        "medianWallMs": 4801
+      }
+    },
+    "83": {
+      "samples": 14,
+      "singleSampleKills": 0,
+      "medianGameMs": 8700,
+      "p90GameMs": 14991,
+      "medianWallMs": 8705,
+      "multipleHits": {
+        "samples": 14,
+        "singleSampleKills": 0,
+        "medianGameMs": 8700,
+        "p90GameMs": 14991,
+        "medianWallMs": 8705
+      }
+    },
+    "84": {
+      "samples": 8,
+      "singleSampleKills": 0,
+      "medianGameMs": 14850,
+      "p90GameMs": 14850,
+      "medianWallMs": 14850,
+      "multipleHits": {
+        "samples": 8,
+        "singleSampleKills": 0,
+        "medianGameMs": 14850,
+        "p90GameMs": 14850,
+        "medianWallMs": 14850
+      }
+    },
+    "85": {
+      "samples": 36,
+      "singleSampleKills": 2,
+      "medianGameMs": 4202,
+      "p90GameMs": 14711,
+      "medianWallMs": 4351,
+      "multipleHits": {
+        "samples": 34,
+        "singleSampleKills": 0,
+        "medianGameMs": 4950,
+        "p90GameMs": 14711,
+        "medianWallMs": 4950
+      }
+    },
+    "86": {
+      "samples": 12,
+      "singleSampleKills": 0,
+      "medianGameMs": 3453,
+      "p90GameMs": 15455,
+      "medianWallMs": 3453,
+      "multipleHits": {
+        "samples": 12,
+        "singleSampleKills": 0,
+        "medianGameMs": 3453,
+        "p90GameMs": 15455,
+        "medianWallMs": 3453
+      }
+    }
+  },
+  "bosses": [
+    {
+      "id": "188-80/188-80-boss",
+      "species": "enemy_abyssal_gatekeeper",
+      "illusion": false,
+      "boss": true,
+      "eliteAffix": null,
+      "run": 188,
+      "floor": 80,
+      "maxHp": 656,
+      "startHp": 272,
+      "first": 34582.39999999106,
+      "firstClock": 102994.33570007943,
+      "interrupted": true,
+      "hits": 6,
+      "wallMs": 54014,
+      "gameMs": 49985,
+      "weapon": "weapon_sword_steel",
+      "spell": "spell_ice_nova",
+      "feedback": "Abyssal Gatekeeper derrotado · +2520 XP · Saque aguardando retirada no inventário.",
+      "counterDeltaSinceSample": 1,
+      "sameSpeciesDeathsAtSample": 1,
+      "time": "2026-12-12T10:52:54.956Z",
+      "activeMs": 122453
+    }
+  ]
+}

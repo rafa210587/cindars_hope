@@ -1,0 +1,266 @@
+[
+  {
+    "depth": 80,
+    "fraction": 1,
+    "mode": "parado",
+    "build": "weapon_sword_steel",
+    "armor": "item_armor_medium_bromecian",
+    "maxHp": 656,
+    "hit": 78,
+    "phaseAfterBlow": 1,
+    "phase": 1,
+    "windups": [
+      {
+        "id": "action_abyssal_gatekeeper_melee",
+        "form": 0,
+        "element": "arcane",
+        "at": 53589.432700025325,
+        "duration": 0.5,
+        "x": 0.5110862634217337,
+        "y": 0.4912497344933357
+      }
+    ],
+    "releases": [
+      {
+        "art": "action_abyssal_gatekeeper_melee",
+        "time": 0.53,
+        "hp": 80
+      }
+    ],
+    "result": {
+      "before": {
+        "x": 0.5110862634217337,
+        "y": 0.4912497344933357,
+        "hp": 100
+      },
+      "after": {
+        "x": 0.5110862634217337,
+        "y": 0.4912497344933357,
+        "hp": 80
+      },
+      "eye": false,
+      "confusion": false,
+      "adds": 2
+    }
+  },
+  {
+    "depth": 80,
+    "fraction": 0.73,
+    "mode": "parado",
+    "build": "weapon_sword_steel",
+    "armor": "item_armor_medium_bromecian",
+    "maxHp": 656,
+    "hit": 78,
+    "phaseAfterBlow": 2,
+    "phase": 2,
+    "windups": [
+      {
+        "id": "action_abyssal_gatekeeper_melee",
+        "form": 0,
+        "element": "arcane",
+        "at": 53589.432700025325,
+        "duration": 0.5,
+        "x": 0.5110862634217337,
+        "y": 0.4912497344933357
+      }
+    ],
+    "releases": [
+      {
+        "art": "action_abyssal_gatekeeper_melee",
+        "time": 0.53,
+        "hp": 77
+      }
+    ],
+    "result": {
+      "before": {
+        "x": 0.5110862634217337,
+        "y": 0.4912497344933357,
+        "hp": 100
+      },
+      "after": {
+        "x": 0.5110862634217337,
+        "y": 0.4912497344933357,
+        "hp": 77
+      },
+      "eye": false,
+      "confusion": false,
+      "adds": 2
+    }
+  },
+  {
+    "depth": 80,
+    "fraction": 0.41,
+    "mode": "parado",
+    "build": "weapon_sword_steel",
+    "armor": "item_armor_medium_bromecian",
+    "maxHp": 656,
+    "hit": 78,
+    "phaseAfterBlow": 3,
+    "phase": 3,
+    "windups": [
+      {
+        "id": "action_abyssal_gatekeeper_melee",
+        "form": 0,
+        "element": "arcane",
+        "at": 53589.432700025325,
+        "duration": 0.5,
+        "x": 0.5110862634217337,
+        "y": 0.4912497344933357
+      }
+    ],
+    "releases": [
+      {
+        "art": "action_abyssal_gatekeeper_melee",
+        "time": 0.53,
+        "hp": 74
+      }
+    ],
+    "result": {
+      "before": {
+        "x": 0.5110862634217337,
+        "y": 0.4912497344933357,
+        "hp": 100
+      },
+      "after": {
+        "x": 0.5110862634217337,
+        "y": 0.4912497344933357,
+        "hp": 74
+      },
+      "eye": false,
+      "confusion": false,
+      "adds": 2
+    }
+  },
+  {
+    "depth": 90,
+    "fraction": 1,
+    "mode": "parado",
+    "build": "weapon_sword_steel",
+    "armor": "item_armor_medium_bromecian",
+    "maxHp": 743,
+    "hit": 65,
+    "phaseAfterBlow": 1,
+    "phase": 1,
+    "windups": [
+      {
+        "id": "action_void_herald_melee",
+        "form": 0,
+        "element": "arcane",
+        "at": 53589.432700025325,
+        "duration": 0.5,
+        "x": 0.4752604166666667,
+        "y": 0.4296875
+      }
+    ],
+    "releases": [
+      {
+        "art": "action_void_herald_melee",
+        "time": 0.53,
+        "hp": 73
+      }
+    ],
+    "result": {
+      "before": {
+        "x": 0.4752604166666667,
+        "y": 0.4296875,
+        "hp": 100
+      },
+      "after": {
+        "x": 0.4752604166666667,
+        "y": 0.4296875,
+        "hp": 73
+      },
+      "eye": false,
+      "confusion": false,
+      "adds": 0
+    }
+  },
+  {
+    "depth": 90,
+    "fraction": 0.73,
+    "mode": "parado",
+    "build": "weapon_sword_steel",
+    "armor": "item_armor_medium_bromecian",
+    "maxHp": 743,
+    "hit": 65,
+    "phaseAfterBlow": 2,
+    "phase": 2,
+    "windups": [
+      {
+        "id": "action_void_herald_melee",
+        "form": 0,
+        "element": "arcane",
+        "at": 53589.432700025325,
+        "duration": 0.5,
+        "x": 0.4752604166666667,
+        "y": 0.4296875
+      }
+    ],
+    "releases": [
+      {
+        "art": "action_void_herald_melee",
+        "time": 0.53,
+        "hp": 70
+      }
+    ],
+    "result": {
+      "before": {
+        "x": 0.4752604166666667,
+        "y": 0.4296875,
+        "hp": 100
+      },
+      "after": {
+        "x": 0.4752604166666667,
+        "y": 0.4296875,
+        "hp": 70
+      },
+      "eye": false,
+      "confusion": false,
+      "adds": 0
+    }
+  },
+  {
+    "depth": 90,
+    "fraction": 0.41,
+    "mode": "parado",
+    "build": "weapon_sword_steel",
+    "armor": "item_armor_medium_bromecian",
+    "maxHp": 743,
+    "hit": 65,
+    "phaseAfterBlow": 3,
+    "phase": 3,
+    "windups": [
+      {
+        "id": "action_void_herald_melee",
+        "form": 0,
+        "element": "arcane",
+        "at": 53589.432700025325,
+        "duration": 0.5,
+        "x": 0.4752604166666667,
+        "y": 0.4296875
+      }
+    ],
+    "releases": [
+      {
+        "art": "action_void_herald_melee",
+        "time": 0.53,
+        "hp": 66
+      }
+    ],
+    "result": {
+      "before": {
+        "x": 0.4752604166666667,
+        "y": 0.4296875,
+        "hp": 100
+      },
+      "after": {
+        "x": 0.4752604166666667,
+        "y": 0.4296875,
+        "hp": 66
+      },
+      "eye": false,
+      "confusion": false,
+      "adds": 0
+    }
+  }
+]

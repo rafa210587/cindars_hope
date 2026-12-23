@@ -1,0 +1,35 @@
+{
+  "viewport": [
+    412,
+    850
+  ],
+  "mode": "Três compras na árvore pelo Chromium, afinidade e atalho da Presa Marcada em encontro isolado.",
+  "before": {
+    "rank": 0,
+    "points": 20,
+    "variant": null,
+    "reach": 779.52,
+    "mark": null
+  },
+  "after": {
+    "rank": 3,
+    "points": 17,
+    "variant": "alihana",
+    "reach": 779.52,
+    "mark": null
+  },
+  "marked": {
+    "rank": 3,
+    "points": 17,
+    "variant": "alihana",
+    "reach": 904.24,
+    "mark": "presa"
+  },
+  "restored": {
+    "rank": 3,
+    "points": 17,
+    "variant": "alihana",
+    "reach": 904.24,
+    "mark": "presa"
+  }
+}

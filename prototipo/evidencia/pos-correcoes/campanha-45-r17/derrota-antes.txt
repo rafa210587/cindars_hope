@@ -1,0 +1,30 @@
+✖ painel de derrota mostra o XP efetivamente perdido e a informação sobrevive à recarga (52.0124ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 0
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 240.366
+
+✖ failing tests:
+
+test at prototipo\testes\derrota-xp-r17.test.cjs:4:1
+✖ painel de derrota mostra o XP efetivamente perdido e a informação sobrevive à recarga (52.0124ms)
+  AssertionError [ERR_ASSERTION]: The input did not match the regular expression /213 XP/. Input:
+  
+  'Andar 1 · 100 moedas deixadas Arma principal deixada · Espada de ferro Na bolsa · 4 × Semente de trigo, 2 × Semente de cenoura, 1 × Adubo simples e mais 1 tipos de item Volte ao andar 1 para recolher os pertences ou peça a Anya na Fonte por 50 moedas. O ouro do corpo pode cobrir a taxa. Uma nova derrota substitui estes pertences pelos da próxima queda.'
+  
+      at TestContext.<anonymous> (C:\projetos\codex-6-projetos-leve-20261019\restaurados\Cindars-Hope\prototipo\testes\derrota-xp-r17.test.cjs:8:10)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.start (node:internal/test_runner/test:1262:17)
+      at startSubtestAfterBootstrap (node:internal/test_runner/harness:387:17) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'Andar 1 · 100 moedas deixadas Arma principal deixada · Espada de ferro Na bolsa · 4 × Semente de trigo, 2 × Semente de cenoura, 1 × Adubo simples e mais 1 tipos de item Volte ao andar 1 para recolher os pertences ou peça a Anya na Fonte por 50 moedas. O ouro do corpo pode cobrir a taxa. Uma nova derrota substitui estes pertences pelos da próxima queda.',
+    expected: /213 XP/,
+    operator: 'match',
+    diff: 'simple'
+  }

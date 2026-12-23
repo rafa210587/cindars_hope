@@ -1,0 +1,123 @@
+{
+  "source": "campanha-45-r9/partida-final.json",
+  "setup": "Cópia integral orgânica da R9 no slot de teste.",
+  "rows": [
+    {
+      "action": "Retomada no andar 84",
+      "floor": 84,
+      "scene": "cave",
+      "day": 453,
+      "hp": 86,
+      "gold": 142,
+      "potions": 5,
+      "fiber": 275,
+      "glowcap": 0,
+      "delivered": 0,
+      "kills": 3960,
+      "free": 4,
+      "targets": 0,
+      "hist": "Ice Spike · Drow Shadow Warden · −22 PV"
+    },
+    {
+      "action": "Alquimia mostrou a falta dos dois cogumelos",
+      "floor": 84,
+      "scene": "farm",
+      "day": 453,
+      "hp": 86,
+      "gold": 142,
+      "potions": 5,
+      "fiber": 275,
+      "glowcap": 0,
+      "delivered": 0,
+      "kills": 3960,
+      "free": 4,
+      "targets": 0,
+      "hist": "Alquimia"
+    },
+    {
+      "action": "Óleo de fogo fabricado e preservado após recarga",
+      "floor": 84,
+      "scene": "farm",
+      "day": 453,
+      "hp": 86,
+      "gold": 142,
+      "potions": 5,
+      "fiber": 274,
+      "glowcap": 0,
+      "delivered": 0,
+      "kills": 3960,
+      "free": 3,
+      "targets": 0,
+      "hist": "Trabalho recolhido."
+    },
+    {
+      "action": "Mercador do andar 5 entregou cinco pães por 45",
+      "floor": 5,
+      "scene": "cave",
+      "day": 453,
+      "hp": 84,
+      "gold": 97,
+      "potions": 5,
+      "fiber": 274,
+      "glowcap": 0,
+      "delivered": 0,
+      "kills": 3960,
+      "free": 2,
+      "targets": 0,
+      "hist": "Provisão comprada · 5 × Pão.",
+      "stock": [
+        [
+          "item_consumable_food_bread",
+          5,
+          45
+        ],
+        [
+          "item_consumable_repair_kit_basic",
+          1,
+          45
+        ],
+        [
+          "item_consumable_food_miners_ration",
+          2,
+          90
+        ]
+      ],
+      "merchant": {
+        "x": 0.7135416666666666,
+        "y": 0.2890625
+      }
+    },
+    {
+      "action": "Mercador, oferta e compra confirmados após recarregar",
+      "floor": 5,
+      "scene": "cave",
+      "day": 453,
+      "hp": 84,
+      "gold": 97,
+      "potions": 5,
+      "fiber": 274,
+      "glowcap": 0,
+      "delivered": 0,
+      "kills": 3960,
+      "free": 2,
+      "targets": 0,
+      "hist": "Provisão comprada · 5 × Pão."
+    },
+    {
+      "action": "Lote de duas poções comprado no andar 26 e preservado após recarga",
+      "floor": 26,
+      "scene": "cave",
+      "day": 453,
+      "hp": 73,
+      "gold": 37,
+      "potions": 7,
+      "fiber": 274,
+      "glowcap": 0,
+      "delivered": 0,
+      "kills": 3960,
+      "free": 2,
+      "targets": 0,
+      "hist": "Provisão comprada · 2 × Poção de vida."
+    }
+  ]
+}

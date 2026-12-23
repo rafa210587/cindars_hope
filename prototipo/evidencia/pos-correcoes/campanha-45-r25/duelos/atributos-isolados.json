@@ -1,0 +1,82 @@
+[
+  {
+    "kit": "espada",
+    "investido": "nenhum",
+    "pontos": 0,
+    "alcance": 40,
+    "recarga": 0.32,
+    "danoFicha": 21,
+    "retorno": "Draconic Guardian · −8 PV",
+    "danoNoGuardiao": 8
+  },
+  {
+    "kit": "espada",
+    "investido": "strength",
+    "pontos": 32,
+    "alcance": 40,
+    "recarga": 0.32,
+    "danoFicha": 72,
+    "retorno": "Draconic Guardian · −31 PV",
+    "danoNoGuardiao": 31
+  },
+  {
+    "kit": "espada",
+    "investido": "dexterity",
+    "pontos": 32,
+    "alcance": 40,
+    "recarga": 0.32,
+    "danoFicha": 30,
+    "retorno": "Draconic Guardian · −12 PV",
+    "danoNoGuardiao": 12
+  },
+  {
+    "kit": "espada",
+    "investido": "breath",
+    "pontos": 32,
+    "alcance": 40,
+    "recarga": 0.32,
+    "danoFicha": 21,
+    "retorno": "Draconic Guardian · −8 PV",
+    "danoNoGuardiao": 8
+  },
+  {
+    "kit": "arco",
+    "investido": "nenhum",
+    "pontos": 0,
+    "alcance": 208,
+    "recarga": 0.61,
+    "danoFicha": 25,
+    "retorno": "Draconic Guardian · −9 PV",
+    "danoNoGuardiao": 9
+  },
+  {
+    "kit": "arco",
+    "investido": "strength",
+    "pontos": 32,
+    "alcance": 208,
+    "recarga": 0.61,
+    "danoFicha": 57,
+    "retorno": "Draconic Guardian · −24 PV",
+    "danoNoGuardiao": 24
+  },
+  {
+    "kit": "arco",
+    "investido": "dexterity",
+    "pontos": 32,
+    "alcance": 208,
+    "recarga": 0.61,
+    "danoFicha": 47,
+    "retorno": "Draconic Guardian · −19 PV",
+    "danoNoGuardiao": 19
+  },
+  {
+    "kit": "arco",
+    "investido": "breath",
+    "pontos": 32,
+    "alcance": 208,
+    "recarga": 0.61,
+    "danoFicha": 31,
+    "retorno": "Draconic Guardian · −12 PV",
+    "danoNoGuardiao": 12
+  }
+]

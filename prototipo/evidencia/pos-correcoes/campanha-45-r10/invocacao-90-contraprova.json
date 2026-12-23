@@ -1,0 +1,12 @@
+{
+  "fixture": "Cópia do snapshot orgânico R18/90; chefe reaberto e seu tempo de invocação reiniciado apenas na cópia",
+  "originalPopulation": 64,
+  "recordsBefore": 68,
+  "deadTemporaryAtStart": 4,
+  "afterHusks": [
+    "enemy_void_husk",
+    "enemy_void_husk"
+  ],
+  "recordsAfter": 68,
+  "originalIdsPreserved": true
+}

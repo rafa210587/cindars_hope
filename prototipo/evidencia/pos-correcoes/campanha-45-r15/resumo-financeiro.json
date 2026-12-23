@@ -1,0 +1,276 @@
+{
+  "opening": 5670,
+  "closing": 4420,
+  "accounted": 4420,
+  "matches": true,
+  "continuous": true,
+  "gaps": [],
+  "groups": {
+    "Aprender Cone de Chamas": {
+      "count": 1,
+      "net": -25
+    },
+    "Aprender Heal": {
+      "count": 1,
+      "net": -25
+    },
+    "Derrota · ouro nos pertences": {
+      "count": 5,
+      "net": -24250
+    },
+    "Pedir recuperação a Anya": {
+      "count": 5,
+      "net": 24000
+    },
+    "Confirmar redistribuição": {
+      "count": 2,
+      "net": -500
+    },
+    "Reparar Espada de aço": {
+      "count": 6,
+      "net": -450
+    }
+  },
+  "entries": [
+    {
+      "timestamp": "2026-12-07T15:33:58.470Z",
+      "activeMs": 28043,
+      "action": "Aprender Cone de Chamas",
+      "before": 5670,
+      "after": 5645,
+      "delta": -25,
+      "beforeXP": 18648,
+      "afterXP": 18648,
+      "level": 62,
+      "source": "comando"
+    },
+    {
+      "timestamp": "2026-12-07T15:33:58.860Z",
+      "activeMs": 28388,
+      "action": "Aprender Heal",
+      "before": 5645,
+      "after": 5620,
+      "delta": -25,
+      "beforeXP": 18648,
+      "afterXP": 18648,
+      "level": 62,
+      "source": "comando"
+    },
+    {
+      "timestamp": "2026-12-07T15:34:20.215Z",
+      "activeMs": 44844,
+      "action": "Derrota · ouro nos pertences",
+      "before": 5620,
+      "after": 0,
+      "delta": -5620,
+      "beforeXP": 18978,
+      "afterXP": 0,
+      "level": 62,
+      "source": "turno"
+    },
+    {
+      "timestamp": "2026-12-07T15:34:26.636Z",
+      "activeMs": 52666,
+      "action": "Pedir recuperação a Anya",
+      "before": 0,
+      "after": 5570,
+      "delta": 5570,
+      "beforeXP": 0,
+      "afterXP": 0,
+      "level": 62,
+      "source": "comando"
+    },
+    {
+      "timestamp": "2026-12-07T15:36:38.267Z",
+      "activeMs": 132029,
+      "action": "Confirmar redistribuição",
+      "before": 5570,
+      "after": 5320,
+      "delta": -250,
+      "beforeXP": 262,
+      "afterXP": 262,
+      "level": 62,
+      "source": "comando"
+    },
+    {
+      "timestamp": "2026-12-07T15:58:53.392Z",
+      "activeMs": 1041842,
+      "action": "Reparar Espada de aço",
+      "before": 5320,
+      "after": 5245,
+      "delta": -75,
+      "beforeXP": 7009,
+      "afterXP": 7009,
+      "level": 62,
+      "source": "comando"
+    },
+    {
+      "timestamp": "2026-12-07T16:07:57.931Z",
+      "activeMs": 1387874,
+      "action": "Reparar Espada de aço",
+      "before": 5245,
+      "after": 5170,
+      "delta": -75,
+      "beforeXP": 14992,
+      "afterXP": 14992,
+      "level": 62,
+      "source": "comando"
+    },
+    {
+      "timestamp": "2026-12-07T16:09:42.852Z",
+      "activeMs": 1456462,
+      "action": "Confirmar redistribuição",
+      "before": 5170,
+      "after": 4920,
+      "delta": -250,
+      "beforeXP": 16996,
+      "afterXP": 16996,
+      "level": 62,
+      "source": "comando"
+    },
+    {
+      "timestamp": "2026-12-07T16:16:35.968Z",
+      "activeMs": 1715903,
+      "action": "Reparar Espada de aço",
+      "before": 4920,
+      "after": 4845,
+      "delta": -75,
+      "beforeXP": 23781,
+      "afterXP": 23781,
+      "level": 62,
+      "source": "comando"
+    },
+    {
+      "timestamp": "2026-12-07T16:22:00.231Z",
+      "activeMs": 1967162,
+      "action": "Derrota · ouro nos pertences",
+      "before": 4845,
+      "after": 0,
+      "delta": -4845,
+      "beforeXP": 5326,
+      "afterXP": 0,
+      "level": 63,
+      "source": "turno"
+    },
+    {
+      "timestamp": "2026-12-07T16:22:07.149Z",
+      "activeMs": 1975495,
+      "action": "Pedir recuperação a Anya",
+      "before": 0,
+      "after": 4795,
+      "delta": 4795,
+      "beforeXP": 0,
+      "afterXP": 0,
+      "level": 63,
+      "source": "comando"
+    },
+    {
+      "timestamp": "2026-12-07T16:22:39.962Z",
+      "activeMs": 2005207,
+      "action": "Reparar Espada de aço",
+      "before": 4795,
+      "after": 4720,
+      "delta": -75,
+      "beforeXP": 764,
+      "afterXP": 764,
+      "level": 63,
+      "source": "comando"
+    },
+    {
+      "timestamp": "2026-12-07T16:28:26.882Z",
+      "activeMs": 2276445,
+      "action": "Reparar Espada de aço",
+      "before": 4720,
+      "after": 4645,
+      "delta": -75,
+      "beforeXP": 11269,
+      "afterXP": 11269,
+      "level": 63,
+      "source": "comando"
+    },
+    {
+      "timestamp": "2026-12-07T16:28:44.152Z",
+      "activeMs": 2289988,
+      "action": "Derrota · ouro nos pertences",
+      "before": 4645,
+      "after": 0,
+      "delta": -4645,
+      "beforeXP": 11429,
+      "afterXP": 0,
+      "level": 63,
+      "source": "turno"
+    },
+    {
+      "timestamp": "2026-12-07T16:28:50.607Z",
+      "activeMs": 2297931,
+      "action": "Pedir recuperação a Anya",
+      "before": 0,
+      "after": 4595,
+      "delta": 4595,
+      "beforeXP": 0,
+      "afterXP": 0,
+      "level": 63,
+      "source": "comando"
+    },
+    {
+      "timestamp": "2026-12-07T16:32:47.059Z",
+      "activeMs": 2497388,
+      "action": "Derrota · ouro nos pertences",
+      "before": 4595,
+      "after": 0,
+      "delta": -4595,
+      "beforeXP": 6710,
+      "afterXP": 0,
+      "level": 63,
+      "source": "turno"
+    },
+    {
+      "timestamp": "2026-12-07T16:32:53.357Z",
+      "activeMs": 2505087,
+      "action": "Pedir recuperação a Anya",
+      "before": 0,
+      "after": 4545,
+      "delta": 4545,
+      "beforeXP": 0,
+      "afterXP": 0,
+      "level": 63,
+      "source": "comando"
+    },
+    {
+      "timestamp": "2026-12-07T16:34:28.809Z",
+      "activeMs": 2586114,
+      "action": "Derrota · ouro nos pertences",
+      "before": 4545,
+      "after": 0,
+      "delta": -4545,
+      "beforeXP": 3803,
+      "afterXP": 0,
+      "level": 63,
+      "source": "turno"
+    },
+    {
+      "timestamp": "2026-12-07T16:34:35.232Z",
+      "activeMs": 2593617,
+      "action": "Pedir recuperação a Anya",
+      "before": 0,
+      "after": 4495,
+      "delta": 4495,
+      "beforeXP": 0,
+      "afterXP": 0,
+      "level": 63,
+      "source": "comando"
+    },
+    {
+      "timestamp": "2026-12-07T16:35:14.004Z",
+      "activeMs": 2627728,
+      "action": "Reparar Espada de aço",
+      "before": 4495,
+      "after": 4420,
+      "delta": -75,
+      "beforeXP": 736,
+      "afterXP": 736,
+      "level": 63,
+      "source": "comando"
+    }
+  ]
+}

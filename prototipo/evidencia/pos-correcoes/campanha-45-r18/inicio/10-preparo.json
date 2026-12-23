@@ -1,0 +1,32 @@
+{
+  "source": "campanha-45/partida-final.json",
+  "mode": "10-preparo",
+  "keys": {},
+  "rows": [
+    {
+      "action": "Checkpoint sem alterações",
+      "scene": "cave",
+      "floor": 18,
+      "clock": 4011.9640999999046,
+      "run": 5,
+      "day": 38,
+      "world": 1492271417,
+      "hp": 59,
+      "mana": 14.510560000038128,
+      "energy": 7.6884000005721465,
+      "gold": 32,
+      "level": 13,
+      "xp": 664,
+      "weapon": "weapon_sword_iron",
+      "durability": 45,
+      "spell": "arcane_projectile",
+      "potions": 0,
+      "dead": false,
+      "kills": 741,
+      "near": 6,
+      "min": 18.010460076621413,
+      "prep": true,
+      "guard": false
+    }
+  ]
+}

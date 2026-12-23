@@ -1,0 +1,94 @@
+{
+  "mode": "Controle isolado em Chromium 412 × 850. Pré-requisitos preparados, três compras e conjurações pelos controles do jogo.",
+  "before": {
+    "points": 17,
+    "rank": 3,
+    "variant": "anya",
+    "price": 20,
+    "barrier": 0,
+    "hp": 10,
+    "mana": 100.02817280009461,
+    "clock": 0.02840000009536743
+  },
+  "barrier": {
+    "points": 17,
+    "rank": 3,
+    "variant": "anya",
+    "price": 20,
+    "barrier": 40,
+    "hp": 10,
+    "mana": 80.63269760018922,
+    "clock": 0.6378000001907348,
+    "seed": {
+      "ledger": [
+        {
+          "time": 0.6378000001907348,
+          "mana": 20
+        }
+      ],
+      "maxMana": 150
+    }
+  },
+  "armed": {
+    "points": 17,
+    "rank": 3,
+    "variant": "anya",
+    "price": 9,
+    "barrier": 40,
+    "hp": 70,
+    "mana": 37.528969600189214,
+    "clock": 1.5413000001907349,
+    "seed": {
+      "ledger": [],
+      "maxMana": 150,
+      "rank": 3,
+      "until": 11.541300000190734
+    }
+  },
+  "consumed": {
+    "points": 17,
+    "rank": 3,
+    "variant": "anya",
+    "price": 18,
+    "barrier": 40,
+    "hp": 100,
+    "mana": 29.86013440028382,
+    "clock": 2.883200000286102,
+    "seed": {
+      "ledger": [],
+      "maxMana": 150,
+      "rank": 0,
+      "until": 0,
+      "lockout": 27.883200000286102,
+      "echo": {
+        "start": 2.883200000286102,
+        "duration": 4,
+        "total": 3,
+        "delivered": 0
+      }
+    }
+  },
+  "restored": {
+    "points": 17,
+    "rank": 3,
+    "variant": "anya",
+    "price": 18,
+    "barrier": 40,
+    "hp": 100,
+    "mana": 30.065776000236518,
+    "clock": 3.090500000238418,
+    "seed": {
+      "ledger": [],
+      "maxMana": 150,
+      "rank": 0,
+      "until": 0,
+      "lockout": 27.883200000286102,
+      "echo": {
+        "start": 2.883200000286102,
+        "duration": 4,
+        "total": 3,
+        "delivered": 0
+      }
+    }
+  }
+}

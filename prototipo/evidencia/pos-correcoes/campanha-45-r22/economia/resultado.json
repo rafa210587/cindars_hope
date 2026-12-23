@@ -1,0 +1,144 @@
+{
+  "setup": "Chromium 412x840. Cópia R21 no mercado público; teste de golpe no andar original sobre o mesmo alvo usando Recuperar o fôlego. Dois níveis de PV controlados para a curva de cura.",
+  "receipt": {
+    "disabled": true,
+    "reason": "Comprar · Armadura de couroMochila cheia. Guarde um item no baú para liberar espaço.",
+    "receipt": "Preço\n35 moedas\nSaldo disponível\n31.530 moedas"
+  },
+  "market": {
+    "fullBefore": {
+      "gold": 31530,
+      "quantity": 1,
+      "stockUsed": 0,
+      "hp": 90,
+      "capacity": 0
+    },
+    "fullMessage": "Mochila cheia. Guarde um item no baú para liberar espaço.",
+    "fullAfter": {
+      "gold": 31530,
+      "quantity": 1,
+      "stockUsed": 0,
+      "hp": 90,
+      "capacity": 0
+    },
+    "sell": "Venda concluída · +21 ouro.",
+    "before": {
+      "gold": 31551,
+      "quantity": 0,
+      "stockUsed": 0,
+      "hp": 90,
+      "capacity": 1
+    },
+    "purchased": "Compra concluída · Armadura de couro.",
+    "bought": {
+      "gold": 31516,
+      "quantity": 1,
+      "stockUsed": 1,
+      "hp": 90,
+      "capacity": 0
+    },
+    "wear": "Armadura de couro equipado.",
+    "equipped": "item_shop_armor_leather",
+    "restored": "item_shop_armor_leather",
+    "potionBefore": {
+      "gold": 31516,
+      "quantity": 8,
+      "stockUsed": 0,
+      "hp": 90,
+      "capacity": 91
+    },
+    "potionMessage": "Compra concluída · Poção de vida.",
+    "potionAfter": {
+      "gold": 31476,
+      "quantity": 9,
+      "stockUsed": 1,
+      "hp": 90,
+      "capacity": 90
+    },
+    "max": 100,
+    "heals": [
+      {
+        "before": {
+          "gold": 31476,
+          "quantity": 9,
+          "stockUsed": 1,
+          "hp": 90,
+          "capacity": 90
+        },
+        "preview": {
+          "hp": 10
+        },
+        "msg": "Consumido · Poção pequena de vida",
+        "after": {
+          "gold": 31476,
+          "quantity": 8,
+          "stockUsed": 1,
+          "hp": 100,
+          "capacity": 91
+        }
+      },
+      {
+        "before": {
+          "gold": 31476,
+          "quantity": 8,
+          "stockUsed": 1,
+          "hp": 50,
+          "capacity": 91
+        },
+        "preview": {
+          "hp": 35
+        },
+        "msg": "Consumido · Poção pequena de vida",
+        "after": {
+          "gold": 31476,
+          "quantity": 7,
+          "stockUsed": 1,
+          "hp": 85,
+          "capacity": 92
+        }
+      },
+      {
+        "before": {
+          "gold": 31476,
+          "quantity": 7,
+          "stockUsed": 1,
+          "hp": 100,
+          "capacity": 92
+        },
+        "preview": {},
+        "msg": "Este item não recuperaria nenhum ponto agora.",
+        "after": {
+          "gold": 31476,
+          "quantity": 7,
+          "stockUsed": 1,
+          "hp": 100,
+          "capacity": 92
+        }
+      }
+    ]
+  },
+  "defense": {
+    "creature": "enemy_veilkin_pyromancer",
+    "enemy": "121-46-e23",
+    "hits": [
+      {
+        "id": "item_armor_robe_meteoric",
+        "stat": 11,
+        "result": "Fôlego recuperado. Reação do inimigo: −1 PV.",
+        "loss": 1
+      },
+      {
+        "id": "item_shop_armor_leather",
+        "stat": 6,
+        "result": "Fôlego recuperado. Reação do inimigo: −4 PV.",
+        "loss": 4
+      },
+      {
+        "id": "item_armor_medium_bromecian",
+        "stat": 17,
+        "result": "Fôlego recuperado. Reação do inimigo: −1 PV.",
+        "loss": 1
+      }
+    ]
+  }
+}

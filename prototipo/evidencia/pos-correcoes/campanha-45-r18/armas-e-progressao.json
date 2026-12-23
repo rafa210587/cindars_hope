@@ -1,0 +1,636 @@
+{
+  "method": "Campanha sequencial; cada estatística de duração inclui criaturas observadas com PV inicial integral, sem interrupção e sem ilusões. Um único registro de dano significa duração observada de zero entre primeiro e último dano, podendo encobrir outros eventos no mesmo tick. As janelas usam andares, recurso e nível diferentes. Telegraph conta início visível pelo estado pending, sem inferir resolução.",
+  "talents": [
+    {
+      "id": "melee_iron_grip",
+      "rank": [
+        0,
+        1
+      ],
+      "points": [
+        23,
+        22
+      ],
+      "weapon": "weapon_sword_steel",
+      "changes": {
+        "lightDamage": [
+          64,
+          65
+        ],
+        "heavyDamage": [
+          112,
+          114
+        ]
+      }
+    },
+    {
+      "id": "melee_iron_grip",
+      "rank": [
+        1,
+        2
+      ],
+      "points": [
+        22,
+        21
+      ],
+      "weapon": "weapon_sword_steel",
+      "changes": {
+        "lightDamage": [
+          65,
+          66
+        ],
+        "heavyDamage": [
+          114,
+          116
+        ]
+      }
+    },
+    {
+      "id": "ranged_bleeding_arrow",
+      "rank": [
+        1,
+        2
+      ],
+      "points": [
+        21,
+        20
+      ],
+      "weapon": "weapon_bow_meteoric",
+      "changes": {}
+    },
+    {
+      "id": "ranged_bleeding_arrow",
+      "rank": [
+        2,
+        3
+      ],
+      "points": [
+        20,
+        19
+      ],
+      "weapon": "weapon_bow_meteoric",
+      "changes": {}
+    },
+    {
+      "id": "ranged_steady_hand",
+      "rank": [
+        1,
+        2
+      ],
+      "points": [
+        19,
+        18
+      ],
+      "weapon": "weapon_bow_meteoric",
+      "changes": {
+        "lightDamage": [
+          66,
+          67
+        ],
+        "heavyDamage": [
+          116,
+          117
+        ]
+      }
+    },
+    {
+      "id": "ranged_steady_hand",
+      "rank": [
+        2,
+        3
+      ],
+      "points": [
+        18,
+        17
+      ],
+      "weapon": "weapon_bow_meteoric",
+      "changes": {
+        "lightDamage": [
+          67,
+          68
+        ],
+        "heavyDamage": [
+          117,
+          119
+        ]
+      }
+    },
+    {
+      "id": "ranged_steady_hand",
+      "rank": [
+        3,
+        4
+      ],
+      "points": [
+        17,
+        16
+      ],
+      "weapon": "weapon_bow_meteoric",
+      "changes": {
+        "lightDamage": [
+          68,
+          69
+        ],
+        "heavyDamage": [
+          119,
+          121
+        ]
+      }
+    },
+    {
+      "id": "magic_mana_well",
+      "rank": [
+        0,
+        1
+      ],
+      "points": [
+        17,
+        16
+      ],
+      "weapon": "weapon_staff_meteoric",
+      "changes": {
+        "mana": [
+          100,
+          110
+        ]
+      }
+    },
+    {
+      "id": "magic_arcane_edge",
+      "rank": [
+        0,
+        1
+      ],
+      "points": [
+        16,
+        15
+      ],
+      "weapon": "weapon_staff_meteoric",
+      "changes": {}
+    },
+    {
+      "id": "magic_arcane_edge",
+      "rank": [
+        1,
+        2
+      ],
+      "points": [
+        15,
+        14
+      ],
+      "weapon": "weapon_staff_meteoric",
+      "changes": {}
+    },
+    {
+      "id": "magic_fire_spark",
+      "rank": [
+        0,
+        1
+      ],
+      "points": [
+        14,
+        13
+      ],
+      "weapon": "weapon_staff_meteoric",
+      "changes": {}
+    },
+    {
+      "id": "magic_fire_spark",
+      "rank": [
+        1,
+        2
+      ],
+      "points": [
+        13,
+        12
+      ],
+      "weapon": "weapon_staff_meteoric",
+      "changes": {}
+    },
+    {
+      "id": "magic_arcane_edge",
+      "rank": [
+        2,
+        3
+      ],
+      "points": [
+        12,
+        11
+      ],
+      "weapon": "weapon_staff_meteoric",
+      "changes": {}
+    },
+    {
+      "id": "magic_fire_spark",
+      "rank": [
+        2,
+        3
+      ],
+      "points": [
+        11,
+        10
+      ],
+      "weapon": "weapon_staff_meteoric",
+      "changes": {}
+    },
+    {
+      "id": "magic_mana_well",
+      "rank": [
+        1,
+        2
+      ],
+      "points": [
+        10,
+        9
+      ],
+      "weapon": "weapon_staff_meteoric",
+      "changes": {
+        "mana": [
+          110,
+          120
+        ]
+      }
+    },
+    {
+      "id": "magic_mana_well",
+      "rank": [
+        2,
+        3
+      ],
+      "points": [
+        9,
+        8
+      ],
+      "weapon": "weapon_staff_meteoric",
+      "changes": {
+        "mana": [
+          120,
+          130
+        ]
+      }
+    },
+    {
+      "id": "magic_quick_channel",
+      "rank": [
+        0,
+        1
+      ],
+      "points": [
+        8,
+        7
+      ],
+      "weapon": "weapon_staff_meteoric",
+      "changes": {
+        "manaRegen": [
+          2,
+          2.16
+        ]
+      }
+    }
+  ],
+  "byWeapon": {
+    "weapon_sword_steel": {
+      "count": 72,
+      "oneSample": 0,
+      "medianMs": 4021,
+      "p90Ms": 20972,
+      "floors": [
+        60,
+        61,
+        62,
+        63,
+        64,
+        65,
+        66,
+        67,
+        68,
+        69
+      ]
+    },
+    "weapon_bow_meteoric": {
+      "count": 68,
+      "oneSample": 8,
+      "medianMs": 1501,
+      "p90Ms": 7327,
+      "floors": [
+        60,
+        61,
+        62,
+        63,
+        64,
+        65,
+        66,
+        67,
+        68,
+        69
+      ]
+    },
+    "weapon_staff_meteoric": {
+      "count": 114,
+      "oneSample": 0,
+      "medianMs": 3301,
+      "p90Ms": 13943,
+      "floors": [
+        80
+      ]
+    }
+  },
+  "guardians": {
+    "73/60/73-60-boss": {
+      "species": "enemy_gravedelver_artificer_lord",
+      "initialObservedHp": 146,
+      "phases": [
+        1,
+        2,
+        3
+      ],
+      "telegraphs": [
+        {
+          "action": "action_gravedelver_artificer_lord_special",
+          "gameClock": 50502.19860002391,
+          "heroHP": 83
+        },
+        {
+          "action": "action_gravedelver_artificer_lord_special",
+          "gameClock": 50509.10210002366,
+          "heroHP": 95
+        }
+      ],
+      "lastHp": 0,
+      "lastAction": null
+    },
+    "73/70/73-70-boss": {
+      "species": "enemy_draconic_guardian",
+      "initialObservedHp": 165,
+      "phases": [
+        1
+      ],
+      "telegraphs": [],
+      "lastHp": 165,
+      "lastAction": null
+    },
+    "73/80/73-80-boss": {
+      "species": "enemy_abyssal_gatekeeper",
+      "initialObservedHp": 656,
+      "phases": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "telegraphs": [
+        {
+          "action": "action_abyssal_gatekeeper_special",
+          "gameClock": 52361.57060002444,
+          "heroHP": 99
+        },
+        {
+          "action": "action_abyssal_gatekeeper_special",
+          "gameClock": 52368.61290002441,
+          "heroHP": 76
+        }
+      ],
+      "lastHp": 0,
+      "lastAction": null
+    },
+    "74/80/74-80-boss": {
+      "species": "enemy_abyssal_gatekeeper",
+      "initialObservedHp": 656,
+      "phases": [
+        1
+      ],
+      "telegraphs": [],
+      "lastHp": 656,
+      "lastAction": null
+    },
+    "75/80/75-80-boss": {
+      "species": "enemy_abyssal_gatekeeper",
+      "initialObservedHp": 656,
+      "phases": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "telegraphs": [
+        {
+          "action": "action_abyssal_gatekeeper_special",
+          "gameClock": 52585.98140002506,
+          "heroHP": 83
+        },
+        {
+          "action": "action_abyssal_gatekeeper_special",
+          "gameClock": 52593.03050002519,
+          "heroHP": 75
+        },
+        {
+          "action": "action_abyssal_gatekeeper_melee",
+          "gameClock": 52599.92930002513,
+          "heroHP": 85
+        },
+        {
+          "action": "action_abyssal_gatekeeper_special",
+          "gameClock": 52603.08040002527,
+          "heroHP": 99
+        },
+        {
+          "action": "action_abyssal_gatekeeper_melee",
+          "gameClock": 52609.99960002531,
+          "heroHP": 78
+        },
+        {
+          "action": "action_abyssal_gatekeeper_special",
+          "gameClock": 52613.00660002556,
+          "heroHP": 82
+        },
+        {
+          "action": "action_abyssal_gatekeeper_melee",
+          "gameClock": 52619.923400025495,
+          "heroHP": 80
+        },
+        {
+          "action": "action_abyssal_gatekeeper_special",
+          "gameClock": 52622.92410002579,
+          "heroHP": 90
+        },
+        {
+          "action": "action_abyssal_gatekeeper_melee",
+          "gameClock": 52629.849100025545,
+          "heroHP": 86
+        },
+        {
+          "action": "action_abyssal_gatekeeper_special",
+          "gameClock": 52632.8603000256,
+          "heroHP": 57
+        }
+      ],
+      "lastHp": 74,
+      "lastAction": null
+    },
+    "76/80/76-80-boss": {
+      "species": "enemy_abyssal_gatekeeper",
+      "initialObservedHp": 656,
+      "phases": [
+        1
+      ],
+      "telegraphs": [],
+      "lastHp": 656,
+      "lastAction": null
+    },
+    "77/80/77-80-boss": {
+      "species": "enemy_abyssal_gatekeeper",
+      "initialObservedHp": 656,
+      "phases": [
+        1,
+        2
+      ],
+      "telegraphs": [
+        {
+          "action": "action_abyssal_gatekeeper_special",
+          "gameClock": 52836.37870002604,
+          "heroHP": 85
+        },
+        {
+          "action": "action_abyssal_gatekeeper_special",
+          "gameClock": 52843.42610002615,
+          "heroHP": 84
+        },
+        {
+          "action": "action_abyssal_gatekeeper_melee",
+          "gameClock": 52850.47570002607,
+          "heroHP": 92
+        },
+        {
+          "action": "action_abyssal_gatekeeper_special",
+          "gameClock": 52853.47500002626,
+          "heroHP": 86
+        },
+        {
+          "action": "action_abyssal_gatekeeper_melee",
+          "gameClock": 52860.38270002632,
+          "heroHP": 65
+        },
+        {
+          "action": "action_abyssal_gatekeeper_special",
+          "gameClock": 52863.38200002652,
+          "heroHP": 73
+        },
+        {
+          "action": "action_abyssal_gatekeeper_melee",
+          "gameClock": 52870.41090002639,
+          "heroHP": 86
+        },
+        {
+          "action": "action_abyssal_gatekeeper_special",
+          "gameClock": 52873.41920002659,
+          "heroHP": 80
+        },
+        {
+          "action": "action_abyssal_gatekeeper_special",
+          "gameClock": 52880.46050002655,
+          "heroHP": 100
+        },
+        {
+          "action": "action_abyssal_gatekeeper_special",
+          "gameClock": 52887.48960002674,
+          "heroHP": 100
+        },
+        {
+          "action": "action_abyssal_gatekeeper_melee",
+          "gameClock": 52894.394400026926,
+          "heroHP": 93
+        },
+        {
+          "action": "action_abyssal_gatekeeper_special",
+          "gameClock": 52897.54190002694,
+          "heroHP": 80
+        },
+        {
+          "action": "action_abyssal_gatekeeper_melee",
+          "gameClock": 52904.43890002674,
+          "heroHP": 72
+        },
+        {
+          "action": "action_abyssal_gatekeeper_special",
+          "gameClock": 52907.43460002679,
+          "heroHP": 93
+        },
+        {
+          "action": "action_abyssal_gatekeeper_melee",
+          "gameClock": 52914.47430002708,
+          "heroHP": 86
+        },
+        {
+          "action": "action_abyssal_gatekeeper_special",
+          "gameClock": 52917.48230002709,
+          "heroHP": 73
+        },
+        {
+          "action": "action_abyssal_gatekeeper_melee",
+          "gameClock": 52924.53290002724,
+          "heroHP": 93
+        },
+        {
+          "action": "action_abyssal_gatekeeper_special",
+          "gameClock": 52927.66950002737,
+          "heroHP": 93
+        },
+        {
+          "action": "action_abyssal_gatekeeper_melee",
+          "gameClock": 52934.71500002738,
+          "heroHP": 86
+        },
+        {
+          "action": "action_abyssal_gatekeeper_special",
+          "gameClock": 52937.86040002747,
+          "heroHP": 87
+        },
+        {
+          "action": "action_abyssal_gatekeeper_melee",
+          "gameClock": 52944.900200027674,
+          "heroHP": 100
+        },
+        {
+          "action": "action_abyssal_gatekeeper_special",
+          "gameClock": 52948.04350002741,
+          "heroHP": 100
+        },
+        {
+          "action": "action_abyssal_gatekeeper_melee",
+          "gameClock": 52955.08660002733,
+          "heroHP": 93
+        }
+      ],
+      "lastHp": 400,
+      "lastAction": null
+    }
+  },
+  "levelUps": [
+    {
+      "activeMs": 1328383,
+      "level": 64,
+      "xp": 176,
+      "day": 866,
+      "floor": 67
+    }
+  ],
+  "bread": {
+    "crafted": 18,
+    "eaten": 18,
+    "firstMeal": {
+      "timestamp": "2026-12-07T19:40:13.855Z",
+      "activeMs": 1296367,
+      "action": "Pão da fazenda consumido",
+      "floor": 67,
+      "scene": "farm",
+      "day": 865,
+      "before": 0,
+      "after": 30,
+      "energyBefore": 100,
+      "energyAfter": 100
+    }
+  },
+  "supplies": {
+    "successfulPotions": 252
+  }
+}

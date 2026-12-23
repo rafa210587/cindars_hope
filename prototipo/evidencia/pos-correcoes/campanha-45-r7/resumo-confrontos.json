@@ -1,0 +1,307 @@
+{
+  "method": "Tempo do primeiro dano observado até a morte. O relógio de jogo desconta pausas. A distribuição requer vida cheia na primeira redução observada e nenhum retorno de um outro andar ou cena. Uma leitura por tick pode agrupar efeitos simultâneos.",
+  "captured": 419,
+  "observedDeaths": 436,
+  "illusions": 17,
+  "duplicates": 0,
+  "interrupted": 124,
+  "alreadyDamaged": 4,
+  "eligible": {
+    "samples": 291,
+    "singleSampleKills": 0,
+    "medianGameMs": 1050,
+    "p90GameMs": 4785,
+    "medianWallMs": 1050
+  },
+  "multipleHits": {
+    "samples": 291,
+    "singleSampleKills": 0,
+    "medianGameMs": 1050,
+    "p90GameMs": 4785,
+    "medianWallMs": 1050
+  },
+  "perSpecies": {
+    "enemy_abyssal_lurker": {
+      "samples": 3,
+      "singleSampleKills": 0,
+      "medianGameMs": 1933,
+      "p90GameMs": 2396,
+      "medianWallMs": 1927
+    },
+    "enemy_abyssal_riftstalker": {
+      "samples": 11,
+      "singleSampleKills": 0,
+      "medianGameMs": 2401,
+      "p90GameMs": 4033,
+      "medianWallMs": 2401
+    },
+    "enemy_abyssal_void_reaver": {
+      "samples": 15,
+      "singleSampleKills": 0,
+      "medianGameMs": 743,
+      "p90GameMs": 3750,
+      "medianWallMs": 743
+    },
+    "enemy_blackstone_thrall": {
+      "samples": 9,
+      "singleSampleKills": 0,
+      "medianGameMs": 1050,
+      "p90GameMs": 13643,
+      "medianWallMs": 1050
+    },
+    "enemy_clockwork_guard": {
+      "samples": 3,
+      "singleSampleKills": 0,
+      "medianGameMs": 2246,
+      "p90GameMs": 11100,
+      "medianWallMs": 2246
+    },
+    "enemy_construct_sentry": {
+      "samples": 2,
+      "singleSampleKills": 0,
+      "medianGameMs": 2551,
+      "p90GameMs": 4801,
+      "medianWallMs": 2551
+    },
+    "enemy_corrupted_orc_champion": {
+      "samples": 7,
+      "singleSampleKills": 0,
+      "medianGameMs": 1497,
+      "p90GameMs": 6006,
+      "medianWallMs": 1497
+    },
+    "enemy_deep_angler": {
+      "samples": 3,
+      "singleSampleKills": 0,
+      "medianGameMs": 600,
+      "p90GameMs": 1050,
+      "medianWallMs": 749
+    },
+    "enemy_draconic_guardian": {
+      "samples": 2,
+      "singleSampleKills": 0,
+      "medianGameMs": 5248,
+      "p90GameMs": 5713,
+      "medianWallMs": 5248
+    },
+    "enemy_draconic_wyrmling": {
+      "samples": 14,
+      "singleSampleKills": 0,
+      "medianGameMs": 1495,
+      "p90GameMs": 2852,
+      "medianWallMs": 1496
+    },
+    "enemy_drow_arcane_adept": {
+      "samples": 14,
+      "singleSampleKills": 0,
+      "medianGameMs": 1050,
+      "p90GameMs": 8399,
+      "medianWallMs": 1051
+    },
+    "enemy_drow_shadow_warden": {
+      "samples": 3,
+      "singleSampleKills": 0,
+      "medianGameMs": 745,
+      "p90GameMs": 9128,
+      "medianWallMs": 745
+    },
+    "enemy_drow_shadowblade": {
+      "samples": 9,
+      "singleSampleKills": 0,
+      "medianGameMs": 751,
+      "p90GameMs": 7802,
+      "medianWallMs": 751
+    },
+    "enemy_gnome_gem_madcap": {
+      "samples": 19,
+      "singleSampleKills": 0,
+      "medianGameMs": 1199,
+      "p90GameMs": 4785,
+      "medianWallMs": 1199
+    },
+    "enemy_gnomorin_rune_tinker": {
+      "samples": 21,
+      "singleSampleKills": 0,
+      "medianGameMs": 749,
+      "p90GameMs": 2241,
+      "medianWallMs": 749
+    },
+    "enemy_gravedelver_runepriest": {
+      "samples": 8,
+      "singleSampleKills": 0,
+      "medianGameMs": 746,
+      "p90GameMs": 4049,
+      "medianWallMs": 746
+    },
+    "enemy_hoardmaw": {
+      "samples": 1,
+      "singleSampleKills": 0,
+      "medianGameMs": 3751,
+      "p90GameMs": 3751,
+      "medianWallMs": 3751
+    },
+    "enemy_mindbound_thrall": {
+      "samples": 3,
+      "singleSampleKills": 0,
+      "medianGameMs": 608,
+      "p90GameMs": 1049,
+      "medianWallMs": 607
+    },
+    "enemy_mirror_adept": {
+      "samples": 30,
+      "singleSampleKills": 0,
+      "medianGameMs": 760,
+      "p90GameMs": 3297,
+      "medianWallMs": 759
+    },
+    "enemy_night_haunt": {
+      "samples": 3,
+      "singleSampleKills": 0,
+      "medianGameMs": 307,
+      "p90GameMs": 1358,
+      "medianWallMs": 307
+    },
+    "enemy_ninrorin_echo_shade": {
+      "samples": 11,
+      "singleSampleKills": 0,
+      "medianGameMs": 750,
+      "p90GameMs": 2548,
+      "medianWallMs": 750
+    },
+    "enemy_ninrorin_phasewalker": {
+      "samples": 14,
+      "singleSampleKills": 0,
+      "medianGameMs": 742,
+      "p90GameMs": 2860,
+      "medianWallMs": 742
+    },
+    "enemy_oathless_shade": {
+      "samples": 18,
+      "singleSampleKills": 0,
+      "medianGameMs": 1050,
+      "p90GameMs": 7649,
+      "medianWallMs": 1050
+    },
+    "enemy_puzzle_golem": {
+      "samples": 19,
+      "singleSampleKills": 0,
+      "medianGameMs": 759,
+      "p90GameMs": 4185,
+      "medianWallMs": 759
+    },
+    "enemy_ruin_warden": {
+      "samples": 3,
+      "singleSampleKills": 0,
+      "medianGameMs": 2250,
+      "p90GameMs": 5850,
+      "medianWallMs": 2249
+    },
+    "enemy_rune_shard": {
+      "samples": 3,
+      "singleSampleKills": 0,
+      "medianGameMs": 601,
+      "p90GameMs": 9599,
+      "medianWallMs": 601
+    },
+    "enemy_runic_warbeast": {
+      "samples": 4,
+      "singleSampleKills": 0,
+      "medianGameMs": 1048,
+      "p90GameMs": 2551,
+      "medianWallMs": 1048
+    },
+    "enemy_sealed_knight": {
+      "samples": 2,
+      "singleSampleKills": 0,
+      "medianGameMs": 1949,
+      "p90GameMs": 1960,
+      "medianWallMs": 1949
+    },
+    "enemy_shadow_sentinel": {
+      "samples": 2,
+      "singleSampleKills": 0,
+      "medianGameMs": 1790,
+      "p90GameMs": 2102,
+      "medianWallMs": 1950
+    },
+    "enemy_undead_lich_acolyte": {
+      "samples": 1,
+      "singleSampleKills": 0,
+      "medianGameMs": 3451,
+      "p90GameMs": 3451,
+      "medianWallMs": 3452
+    },
+    "enemy_veilkin_skirmisher": {
+      "samples": 3,
+      "singleSampleKills": 0,
+      "medianGameMs": 752,
+      "p90GameMs": 1194,
+      "medianWallMs": 755
+    },
+    "enemy_void_brood_larva": {
+      "samples": 13,
+      "singleSampleKills": 0,
+      "medianGameMs": 759,
+      "p90GameMs": 3600,
+      "medianWallMs": 759
+    },
+    "enemy_void_spitter": {
+      "samples": 9,
+      "singleSampleKills": 0,
+      "medianGameMs": 1348,
+      "p90GameMs": 8557,
+      "medianWallMs": 1348
+    },
+    "enemy_void_tick": {
+      "samples": 9,
+      "singleSampleKills": 0,
+      "medianGameMs": 1036,
+      "p90GameMs": 3301,
+      "medianWallMs": 1036
+    }
+  },
+  "bosses": [
+    {
+      "id": "16-70/16-70-boss",
+      "species": "enemy_draconic_guardian",
+      "illusion": false,
+      "boss": true,
+      "run": 16,
+      "floor": 70,
+      "maxHp": 165,
+      "startHp": 165,
+      "first": 722618.0999999046,
+      "firstClock": 20462.461799994468,
+      "interrupted": false,
+      "hits": 4,
+      "wallMs": 5713,
+      "gameMs": 5713,
+      "weapon": "weapon_sword_mithril",
+      "spell": "spell_ice_nova",
+      "feedback": "Nova de Gelo · conjurando",
+      "time": "2026-12-07T06:50:08.408Z",
+      "activeMs": 926296
+    },
+    {
+      "id": "17-70/17-70-boss",
+      "species": "enemy_draconic_guardian",
+      "illusion": false,
+      "boss": true,
+      "run": 17,
+      "floor": 70,
+      "maxHp": 165,
+      "startHp": 165,
+      "first": 2173724.7999999523,
+      "firstClock": 21794.623599996616,
+      "interrupted": false,
+      "hits": 4,
+      "wallMs": 5248,
+      "gameMs": 5248,
+      "weapon": "weapon_sword_mithril",
+      "spell": "spell_ice_nova",
+      "feedback": "Draconic Guardian derrotado · +1100 XP",
+      "time": "2026-12-07T07:14:17.996Z",
+      "activeMs": 2207409
+    }
+  ]
+}

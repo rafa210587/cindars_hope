@@ -1,0 +1,1502 @@
+[
+  {
+    "id": "registro",
+    "w": 1280,
+    "title": "Registro de fazenda",
+    "area": "services",
+    "over": 0,
+    "height": 387,
+    "preview": "Mara Vellum\n\n+5% nas remessas\n\nTaxa de emissão\n100 moedas\nSeu saldo\n100 moedas\nEmitir por 100 moedas\nAnotar es",
+    "count": 1
+  },
+  {
+    "id": "registro",
+    "w": 360,
+    "title": "Registro de fazenda",
+    "area": "services",
+    "over": 0,
+    "height": 341,
+    "preview": "Mara Vellum\n\n+5% nas remessas\n\nTaxa de emissão\n100 moedas\nSeu saldo\n100 moedas\nEmitir por 100 moedas\nAnotar es",
+    "count": 1
+  },
+  {
+    "id": "licenca",
+    "w": 1280,
+    "title": "Licença de barraca",
+    "area": "services",
+    "over": 0,
+    "height": 369,
+    "preview": "Tovin Mãos-de-Selo\n\nHabilita venda na banca urbana\n\nTaxa de emissão\n200 moedas\nSeu saldo\n100 moedas\n\nOuro insu",
+    "count": 1
+  },
+  {
+    "id": "licenca",
+    "w": 360,
+    "title": "Licença de barraca",
+    "area": "services",
+    "over": 0,
+    "height": 323,
+    "preview": "Tovin Mãos-de-Selo\n\nHabilita venda na banca urbana\n\nTaxa de emissão\n200 moedas\nSeu saldo\n100 moedas\n\nOuro insu",
+    "count": 1
+  },
+  {
+    "id": "title",
+    "w": 1280,
+    "title": "Cindar’s Hope",
+    "area": "title",
+    "over": 0,
+    "height": 800,
+    "preview": "VAALARA\nCindar’s\nHope\nIniciar campanha\n→\nIdioma\nPortuguês\nEnglish\nEscolher jornada de teste\nComparar animações",
+    "count": 3
+  },
+  {
+    "id": "title",
+    "w": 360,
+    "title": "Cindar’s Hope",
+    "area": "title",
+    "over": 0,
+    "height": 800,
+    "preview": "VAALARA\nCindar’s\nHope\nIniciar campanha\n→\nIdioma\nPortuguês\nEnglish\nEscolher jornada de teste\nComparar animações",
+    "count": 3
+  },
+  {
+    "id": "nyx",
+    "w": 1280,
+    "title": "Vigília de Nyx · proteção da lavoura",
+    "area": "nyx",
+    "over": 0,
+    "height": 618,
+    "preview": "Nyx · 21 de Semeio · Ano 1 às 18h · Noite tranquila\n\nVigília ativa · chegue perto do canteiro marcado e pressi",
+    "count": 9
+  },
+  {
+    "id": "nyx",
+    "w": 360,
+    "title": "Vigília de Nyx · proteção da lavoura",
+    "area": "nyx",
+    "over": 0,
+    "height": 912,
+    "preview": "Nyx · 21 de Semeio · Ano 1 às 18h · Noite tranquila\n\nVigília ativa · chegue perto do canteiro marcado e pressi",
+    "count": 9
+  },
+  {
+    "id": "lunar",
+    "w": 1280,
+    "title": "Jardim lunar · Dagna e Maelor",
+    "area": "lunar",
+    "over": 0,
+    "height": 398,
+    "preview": "Orquídea lunar · 0 colhidas · lente em Dagna\n\nPicos às 18h nos dias 7, 14, 21 e 28. Sem bônus de adubo. Venda ",
+    "count": 5
+  },
+  {
+    "id": "lunar",
+    "w": 360,
+    "title": "Jardim lunar · Dagna e Maelor",
+    "area": "lunar",
+    "over": 0,
+    "height": 399,
+    "preview": "Orquídea lunar · 0 colhidas · lente em Dagna\n\nPicos às 18h nos dias 7, 14, 21 e 28. Sem bônus de adubo. Venda ",
+    "count": 5
+  },
+  {
+    "id": "ruralOrders",
+    "w": 1280,
+    "title": "Encomendas e livro de safras",
+    "area": "ruralOrders",
+    "over": 0,
+    "height": 633,
+    "preview": "Safra 1\nRenko · 7 dias\nTrigo · 8/6 próprias · mínimo comum\n82 ouro · remessa 72 · prêmio 10\n\nSemana 1 · até D7",
+    "count": 13
+  },
+  {
+    "id": "ruralOrders",
+    "w": 360,
+    "title": "Encomendas e livro de safras",
+    "area": "ruralOrders",
+    "over": 0,
+    "height": 748,
+    "preview": "Safra 1\nRenko · 7 dias\nTrigo · 8/6 próprias · mínimo comum\n82 ouro · remessa 72 · prêmio 10\n\nSemana 1 · até D7",
+    "count": 13
+  },
+  {
+    "id": "domestic",
+    "w": 1280,
+    "title": "Atividades da casa",
+    "area": "domestic",
+    "over": 0,
+    "height": 178,
+    "preview": "Geladeira · ao preparar, autorize a retirada indicada do baú.\n\nAnotar esta situação",
+    "count": 2
+  },
+  {
+    "id": "domestic",
+    "w": 360,
+    "title": "Atividades da casa",
+    "area": "domestic",
+    "over": 0,
+    "height": 158,
+    "preview": "Geladeira · ao preparar, autorize a retirada indicada do baú.\n\nAnotar esta situação",
+    "count": 2
+  },
+  {
+    "id": "home",
+    "w": 1280,
+    "title": "Casa · cômodos e móveis",
+    "area": "home",
+    "over": 0,
+    "height": 463,
+    "preview": "Geladeira, mesa, banho e biblioteca\n\nTérreo · 100 ouro · 0 madeiras\n\nIr · Térreo\nEntrada da casa\nSuíte · 1200 ",
+    "count": 4
+  },
+  {
+    "id": "home",
+    "w": 360,
+    "title": "Casa · cômodos e móveis",
+    "area": "home",
+    "over": 0,
+    "height": 611,
+    "preview": "Geladeira, mesa, banho e biblioteca\n\nTérreo · 100 ouro · 0 madeiras\n\nIr · Térreo\nEntrada da casa\nSuíte · 1200 ",
+    "count": 4
+  },
+  {
+    "id": "decor",
+    "w": 1280,
+    "title": "Organizar · pisos e jardim",
+    "area": "decor",
+    "over": 0,
+    "height": 1169,
+    "preview": "Terra batida\nTábuas\nLaje\nCerca\nPorteira\nLampião\nBanco\nVaso\nJardineira\nIpê ornamental\nTraçar por pontos · direc",
+    "count": 6
+  },
+  {
+    "id": "decor",
+    "w": 360,
+    "title": "Organizar · pisos e jardim",
+    "area": "decor",
+    "over": 0,
+    "height": 1637,
+    "preview": "Terra batida\nTábuas\nLaje\nCerca\nPorteira\nLampião\nBanco\nVaso\nJardineira\nIpê ornamental\nTraçar por pontos · direc",
+    "count": 6
+  },
+  {
+    "id": "move",
+    "w": 1280,
+    "title": "Realocar e pintar",
+    "area": "move",
+    "over": 0,
+    "height": 741,
+    "preview": "Vale Sul · fique na futura entrada e selecione o prédio.\n\nNa sede, selecione o anexo para trazê-lo de volta.\n\n",
+    "count": 4
+  },
+  {
+    "id": "move",
+    "w": 360,
+    "title": "Realocar e pintar",
+    "area": "move",
+    "over": 0,
+    "height": 1215,
+    "preview": "Vale Sul · fique na futura entrada e selecione o prédio.\n\nNa sede, selecione o anexo para trazê-lo de volta.\n\n",
+    "count": 4
+  },
+  {
+    "id": "pond",
+    "w": 1280,
+    "title": "Viveiro",
+    "area": "pond",
+    "over": 0,
+    "height": 243,
+    "preview": "Pesque no píer e traga 2 a 6 peixes próprios da mesma espécie.\n\nRação reservada · 0/7 · 0/3 noites alimentadas",
+    "count": 4
+  },
+  {
+    "id": "pond",
+    "w": 360,
+    "title": "Viveiro",
+    "area": "pond",
+    "over": 0,
+    "height": 235,
+    "preview": "Pesque no píer e traga 2 a 6 peixes próprios da mesma espécie.\n\nRação reservada · 0/7 · 0/3 noites alimentadas",
+    "count": 4
+  },
+  {
+    "id": "industry",
+    "w": 1280,
+    "title": "Máquinas e lotes",
+    "area": "industry",
+    "over": 0,
+    "height": 212,
+    "preview": "Resíduos · 0/24 · Bases ocupadas · 0/6\n\nLotes comuns e de primeira são separados. O preço de revenda respeita ",
+    "count": 3
+  },
+  {
+    "id": "industry",
+    "w": 360,
+    "title": "Máquinas e lotes",
+    "area": "industry",
+    "over": 0,
+    "height": 198,
+    "preview": "Resíduos · 0/24 · Bases ocupadas · 0/6\n\nLotes comuns e de primeira são separados. O preço de revenda respeita ",
+    "count": 3
+  },
+  {
+    "id": "crops",
+    "w": 1280,
+    "title": "Cultivos especiais",
+    "area": "crops",
+    "over": 0,
+    "height": 170,
+    "preview": "Montar espantalho\nFaltam materiais.\nAnotar esta situação",
+    "count": 2
+  },
+  {
+    "id": "crops",
+    "w": 360,
+    "title": "Cultivos especiais",
+    "area": "crops",
+    "over": 0,
+    "height": 156,
+    "preview": "Montar espantalho\nFaltam materiais.\nAnotar esta situação",
+    "count": 2
+  },
+  {
+    "id": "orchard",
+    "w": 1280,
+    "title": "Pomar e apiário",
+    "area": "orchard",
+    "over": 0,
+    "height": 441,
+    "preview": "Muda · reserve 3 × 3 células. Sacuda a árvore para recolher até 3 frutos.\n\nColmeias no Vale Sul · 0/4 · deixe ",
+    "count": 4
+  },
+  {
+    "id": "orchard",
+    "w": 360,
+    "title": "Pomar e apiário",
+    "area": "orchard",
+    "over": 0,
+    "height": 457,
+    "preview": "Muda · reserve 3 × 3 células. Sacuda a árvore para recolher até 3 frutos.\n\nColmeias no Vale Sul · 0/4 · deixe ",
+    "count": 4
+  },
+  {
+    "id": "south",
+    "w": 1280,
+    "title": "Vale Sul · estrada e manejo",
+    "area": "south",
+    "over": 0,
+    "height": 294,
+    "preview": "Vale Sul · estrada gratuita ao sul do celeiro\n\nCampo de feno a leste · 0/32 semeados. Use capim e foice.\n\nSela",
+    "count": 4
+  },
+  {
+    "id": "south",
+    "w": 360,
+    "title": "Vale Sul · estrada e manejo",
+    "area": "south",
+    "over": 0,
+    "height": 279,
+    "preview": "Vale Sul · estrada gratuita ao sul do celeiro\n\nCampo de feno a leste · 0/32 semeados. Use capim e foice.\n\nSela",
+    "count": 4
+  },
+  {
+    "id": "projects",
+    "w": 1280,
+    "title": "Projetos · ampliações e Vale Sul",
+    "area": "projects",
+    "over": 0,
+    "height": 747,
+    "preview": "Uma obra por vez · 100 ouro · 0 madeiras · 0 pedras\n\nGalinheiro 1 · Celeiro 1 · Estufa 1 · Queijaria 1 · Viníc",
+    "count": 4
+  },
+  {
+    "id": "projects",
+    "w": 360,
+    "title": "Projetos · ampliações e Vale Sul",
+    "area": "projects",
+    "over": 0,
+    "height": 1246,
+    "preview": "Uma obra por vez · 100 ouro · 0 madeiras · 0 pedras\n\nGalinheiro 1 · Celeiro 1 · Estufa 1 · Queijaria 1 · Viníc",
+    "count": 4
+  },
+  {
+    "id": "care",
+    "w": 1280,
+    "title": "Manejo e reprodução",
+    "area": "care",
+    "over": 0,
+    "height": 333,
+    "preview": "Rebanho · 0 animais · afeto até +4 por dia\n\nComprar · Escova\n60 ouro\nComprar · Sino\n90 ouro\nIncubar · Galinha\n",
+    "count": 3
+  },
+  {
+    "id": "care",
+    "w": 360,
+    "title": "Manejo e reprodução",
+    "area": "care",
+    "over": 0,
+    "height": 446,
+    "preview": "Rebanho · 0 animais · afeto até +4 por dia\n\nComprar · Escova\n60 ouro\nComprar · Sino\n90 ouro\nIncubar · Galinha\n",
+    "count": 3
+  },
+  {
+    "id": "hay",
+    "w": 1280,
+    "title": "Silo e forragem",
+    "area": "hay",
+    "over": 0,
+    "height": 649,
+    "preview": "Manutenção da fazenda · 0 ouro por noite · abrigos 0 · estufa 0. Quatro animais isentos. Demais 10 por animal,",
+    "count": 7
+  },
+  {
+    "id": "hay",
+    "w": 360,
+    "title": "Silo e forragem",
+    "area": "hay",
+    "over": 0,
+    "height": 1115,
+    "preview": "Manutenção da fazenda · 0 ouro por noite · abrigos 0 · estufa 0. Quatro animais isentos. Demais 10 por animal,",
+    "count": 7
+  },
+  {
+    "id": "tools",
+    "w": 1280,
+    "title": "Ferraria · ferramentas",
+    "area": "tools",
+    "over": 0,
+    "height": 475,
+    "preview": "Ferraria de Dagna · um pedido por vez. A ferramenta atual continua disponível.\n\nRegador · Inicial / Enxada · I",
+    "count": 5
+  },
+  {
+    "id": "tools",
+    "w": 360,
+    "title": "Ferraria · ferramentas",
+    "area": "tools",
+    "over": 0,
+    "height": 765,
+    "preview": "Ferraria de Dagna · um pedido por vez. A ferramenta atual continua disponível.\n\nRegador · Inicial / Enxada · I",
+    "count": 5
+  },
+  {
+    "id": "irrigation",
+    "w": 1280,
+    "title": "Irrigação e reservatórios",
+    "area": "irrigation",
+    "over": 0,
+    "height": 795,
+    "preview": "Instalação aos seus pés · 736, 600 · 0 peças em uso · 0 guardadas\n\nUse solo livre. Ligue as peças por canais e",
+    "count": 5
+  },
+  {
+    "id": "irrigation",
+    "w": 360,
+    "title": "Irrigação e reservatórios",
+    "area": "irrigation",
+    "over": 0,
+    "height": 1329,
+    "preview": "Instalação aos seus pés · 736, 600 · 0 peças em uso · 0 guardadas\n\nUse solo livre. Ligue as peças por canais e",
+    "count": 5
+  },
+  {
+    "id": "well",
+    "w": 1280,
+    "title": "Poço da fazenda",
+    "area": "well",
+    "over": 0,
+    "height": 178,
+    "preview": "Regador · 5/5 cargas · Água na mochila · 0\n\nAnotar esta situação",
+    "count": 2
+  },
+  {
+    "id": "well",
+    "w": 360,
+    "title": "Poço da fazenda",
+    "area": "well",
+    "over": 0,
+    "height": 148,
+    "preview": "Regador · 5/5 cargas · Água na mochila · 0\n\nAnotar esta situação",
+    "count": 2
+  },
+  {
+    "id": "plots",
+    "w": 1280,
+    "title": "Canteiros",
+    "area": "plots",
+    "over": 0,
+    "height": 443,
+    "preview": "Canteiro 1 de 18 · terra firme\n\nCanteiro anterior\nPróximo canteiro\nPreparar a terra\nEnxada · 3 energia\nOferece",
+    "count": 4
+  },
+  {
+    "id": "plots",
+    "w": 360,
+    "title": "Canteiros",
+    "area": "plots",
+    "over": 0,
+    "height": 413,
+    "preview": "Canteiro 1 de 18 · terra firme\n\nCanteiro anterior\nPróximo canteiro\nPreparar a terra\nEnxada · 3 energia\nOferece",
+    "count": 4
+  },
+  {
+    "id": "animals",
+    "w": 1280,
+    "title": "Criação de animais",
+    "area": "animals",
+    "over": 0,
+    "height": 1262,
+    "preview": "0 animais · 5 rações na mochila.\n\nManutenção da fazenda · 0 ouro por noite · abrigos 0 · estufa 0. Quatro anim",
+    "count": 5
+  },
+  {
+    "id": "animals",
+    "w": 360,
+    "title": "Criação de animais",
+    "area": "animals",
+    "over": 0,
+    "height": 1954,
+    "preview": "0 animais · 5 rações na mochila.\n\nManutenção da fazenda · 0 ouro por noite · abrigos 0 · estufa 0. Quatro anim",
+    "count": 5
+  },
+  {
+    "id": "water",
+    "w": 1280,
+    "title": "Pesca",
+    "area": "water",
+    "over": 0,
+    "height": 486,
+    "preview": "Lago da fazenda · Água tranquila\n\nEncher o regador\nAproxime-se do píer.\nColher água para receitas\nAproxime-se ",
+    "count": 4
+  },
+  {
+    "id": "water",
+    "w": 360,
+    "title": "Pesca",
+    "area": "water",
+    "over": 0,
+    "height": 456,
+    "preview": "Lago da fazenda · Água tranquila\n\nEncher o regador\nAproxime-se do píer.\nColher água para receitas\nAproxime-se ",
+    "count": 4
+  },
+  {
+    "id": "chest",
+    "w": 1280,
+    "title": "Baú da casa",
+    "area": "chest",
+    "over": 0,
+    "height": 514,
+    "preview": "Mochila\n5 / 40 ESPAÇOS\nEspaço 1 · ×4\nSemente de trigo\nGuardar\nTudo\nEspaço 2 · ×2\nSemente de cenoura\nGuardar\nTu",
+    "count": 2
+  },
+  {
+    "id": "chest",
+    "w": 360,
+    "title": "Baú da casa",
+    "area": "chest",
+    "over": 0,
+    "height": 596,
+    "preview": "Mochila\n5 / 40 ESPAÇOS\nEspaço 1 · ×4\nSemente de trigo\nGuardar\nTudo\nEspaço 2 · ×2\nSemente de cenoura\nGuardar\nTu",
+    "count": 2
+  },
+  {
+    "id": "workshop",
+    "w": 1280,
+    "title": "Oficina",
+    "area": "workshop",
+    "over": 0,
+    "height": 1237,
+    "preview": "Bancada\nOficina nível 1\nBomba de fogo\nIndisponível\nBomba de gelo\nIndisponível\nBomba de impacto\nFaltam materiai",
+    "count": 4
+  },
+  {
+    "id": "workshop",
+    "w": 360,
+    "title": "Oficina",
+    "area": "workshop",
+    "over": 0,
+    "height": 1719,
+    "preview": "Bancada\nOficina nível 1\nBomba de fogo\nIndisponível\nBomba de gelo\nIndisponível\nBomba de impacto\nFaltam materiai",
+    "count": 4
+  },
+  {
+    "id": "farmhouse",
+    "w": 1280,
+    "title": "Fazenda",
+    "area": "game",
+    "over": 0,
+    "height": 738,
+    "preview": "DORNÉCIA\nFazenda\nDia 1 de Semeio\n12h00\nAlihana · 1/3\nNv. 1\nColono\nVida\n100\n/ 100\nMana\n100\n/ 100\nVigor\n100\n/ 10",
+    "count": 5
+  },
+  {
+    "id": "farmhouse",
+    "w": 360,
+    "title": "Fazenda",
+    "area": "game",
+    "over": 0,
+    "height": 749,
+    "preview": "DORNÉCIA\nFazenda\nDia 1 de Semeio\n12h00\nAlihana · 1/3\nNv. 1\nColono\nVida\n100\n/ 100\nMana\n100\n/ 100\nVigor\n100\n/ 10",
+    "count": 5
+  },
+  {
+    "id": "greenhouse",
+    "w": 1280,
+    "title": "Fazenda",
+    "area": "game",
+    "over": 0,
+    "height": 738,
+    "preview": "DORNÉCIA\nFazenda\nDia 1 de Semeio\n12h00\nAlihana · 1/3\nNv. 1\nColono\nVida\n100\n/ 100\nMana\n100\n/ 100\nVigor\n100\n/ 10",
+    "count": 5
+  },
+  {
+    "id": "greenhouse",
+    "w": 360,
+    "title": "Fazenda",
+    "area": "game",
+    "over": 0,
+    "height": 749,
+    "preview": "DORNÉCIA\nFazenda\nDia 1 de Semeio\n12h00\nAlihana · 1/3\nNv. 1\nColono\nVida\n100\n/ 100\nMana\n100\n/ 100\nVigor\n100\n/ 10",
+    "count": 5
+  },
+  {
+    "id": "farmLetter",
+    "w": 1280,
+    "title": "Carta da fazenda",
+    "area": "farmLetter",
+    "over": 0,
+    "height": 178,
+    "preview": "Bem-vindo a Cindar’s Hope. Se lê isto, a terra agora é sua. Procure Corvus, no templo da cidade. Ele guarda o ",
+    "count": 2
+  },
+  {
+    "id": "farmLetter",
+    "w": 360,
+    "title": "Carta da fazenda",
+    "area": "farmLetter",
+    "over": 0,
+    "height": 218,
+    "preview": "Bem-vindo a Cindar’s Hope. Se lê isto, a terra agora é sua. Procure Corvus, no templo da cidade. Ele guarda o ",
+    "count": 2
+  },
+  {
+    "id": "pocket",
+    "w": 1280,
+    "title": "Produção de bolso",
+    "area": "pocket",
+    "over": 0,
+    "height": 486,
+    "preview": "Fabricação de bolso\nOficina nível 1\nMadeira beneficiada\nFaltam materiais\nMadeira beneficiada\nFaltam materiais\n",
+    "count": 2
+  },
+  {
+    "id": "pocket",
+    "w": 360,
+    "title": "Produção de bolso",
+    "area": "pocket",
+    "over": 0,
+    "height": 556,
+    "preview": "Fabricação de bolso\nOficina nível 1\nMadeira beneficiada\nFaltam materiais\nMadeira beneficiada\nFaltam materiais\n",
+    "count": 2
+  },
+  {
+    "id": "bed",
+    "w": 1280,
+    "title": "Descanso",
+    "area": "bed",
+    "over": 0,
+    "height": 329,
+    "preview": "Próxima manhã · Sol · Visita de Gruta Panela-Funda\n\nDormir até amanhã\nRecupera vida, mana e energia\nAguardar 1",
+    "count": 3
+  },
+  {
+    "id": "bed",
+    "w": 360,
+    "title": "Descanso",
+    "area": "bed",
+    "over": 0,
+    "height": 299,
+    "preview": "Próxima manhã · Sol · Visita de Gruta Panela-Funda\n\nDormir até amanhã\nRecupera vida, mana e energia\nAguardar 1",
+    "count": 3
+  },
+  {
+    "id": "shipping",
+    "w": 1280,
+    "title": "Caixa de remessas",
+    "area": "shipping",
+    "over": 0,
+    "height": 516,
+    "preview": "Encomendas e livro de safras\nManifesto da fazenda\n\nPagamento ao amanhecer do dia 2 de Semeio · Ano 1\n\nProcura ",
+    "count": 5
+  },
+  {
+    "id": "shipping",
+    "w": 360,
+    "title": "Caixa de remessas",
+    "area": "shipping",
+    "over": 0,
+    "height": 708,
+    "preview": "Encomendas e livro de safras\nManifesto da fazenda\n\nPagamento ao amanhecer do dia 2 de Semeio · Ano 1\n\nProcura ",
+    "count": 5
+  },
+  {
+    "id": "forest",
+    "w": 1280,
+    "title": "Bosque",
+    "area": "forest",
+    "over": 0,
+    "height": 405,
+    "preview": "Bosque e afloramentos · 10 coletas disponíveis hoje.\n\nDerrubar árvore\n4 madeiras · 6 vigor · rebrota em 7 dias",
+    "count": 3
+  },
+  {
+    "id": "forest",
+    "w": 360,
+    "title": "Bosque",
+    "area": "forest",
+    "over": 0,
+    "height": 513,
+    "preview": "Bosque e afloramentos · 10 coletas disponíveis hoje.\n\nDerrubar árvore\n4 madeiras · 6 vigor · rebrota em 7 dias",
+    "count": 3
+  },
+  {
+    "id": "buildings",
+    "w": 1280,
+    "title": "Construções",
+    "area": "buildings",
+    "over": 0,
+    "height": 879,
+    "preview": "Projetos · ampliações e Vale Sul\n100 ouro · 0 madeiras\nUma obra por vez. O preço inclui as ferramentas.\nConstr",
+    "count": 4
+  },
+  {
+    "id": "buildings",
+    "w": 360,
+    "title": "Construções",
+    "area": "buildings",
+    "over": 0,
+    "height": 1768,
+    "preview": "Projetos · ampliações e Vale Sul\n100 ouro · 0 madeiras\nUma obra por vez. O preço inclui as ferramentas.\nConstr",
+    "count": 4
+  },
+  {
+    "id": "market",
+    "w": 1280,
+    "title": "Mercado",
+    "area": "market",
+    "over": 0,
+    "height": 821,
+    "preview": "Banca de mantimentos\nABERTO · 09H–22H\nSEU OURO\n100\nSemente de Sineta solar\n8 moedas\nÁgua\n1 moeda\nPoção média d",
+    "count": 4
+  },
+  {
+    "id": "market",
+    "w": 360,
+    "title": "Mercado",
+    "area": "market",
+    "over": 0,
+    "height": 941,
+    "preview": "Banca de mantimentos\nABERTO · 09H–22H\nSEU OURO\n100\nSemente de Sineta solar\n8 moedas\nÁgua\n1 moeda\nPoção média d",
+    "count": 4
+  },
+  {
+    "id": "tavern",
+    "w": 1280,
+    "title": "Hospedaria",
+    "area": "tavern",
+    "over": 0,
+    "height": 305,
+    "preview": "Estalagem Panela-Funda · o salão público abre 24 horas.\n\nIr à Estalagem\nHospedagem nos quartos do salão.\nPagar",
+    "count": 3
+  },
+  {
+    "id": "tavern",
+    "w": 360,
+    "title": "Hospedaria",
+    "area": "tavern",
+    "over": 0,
+    "height": 453,
+    "preview": "Estalagem Panela-Funda · o salão público abre 24 horas.\n\nIr à Estalagem\nHospedagem nos quartos do salão.\nPagar",
+    "count": 3
+  },
+  {
+    "id": "residents",
+    "w": 1280,
+    "title": "Moradores",
+    "area": "residents",
+    "over": 0,
+    "height": 808,
+    "preview": "Ser Alaric Veyr\nNeste local\nBrumdar Ferro-Quieto\nFerraria\nPadre Corvus\nTemplo de Kanthor\nDagna Rocha-Morna\nNes",
+    "count": 1
+  },
+  {
+    "id": "residents",
+    "w": 360,
+    "title": "Moradores",
+    "area": "residents",
+    "over": 0,
+    "height": 2326,
+    "preview": "Ser Alaric Veyr\nNeste local\nBrumdar Ferro-Quieto\nFerraria\nPadre Corvus\nTemplo de Kanthor\nDagna Rocha-Morna\nNes",
+    "count": 1
+  },
+  {
+    "id": "services",
+    "w": 1280,
+    "title": "Serviços da cidade",
+    "area": "services",
+    "over": 0,
+    "height": 1195,
+    "preview": "Consulte os endereços e caminhe até o atendimento.\n\nEstabelecimentos\nIr a Arquivo de Thalindra\nServiços no int",
+    "count": 4
+  },
+  {
+    "id": "services",
+    "w": 360,
+    "title": "Serviços da cidade",
+    "area": "services",
+    "over": 0,
+    "height": 2065,
+    "preview": "Consulte os endereços e caminhe até o atendimento.\n\nEstabelecimentos\nIr a Arquivo de Thalindra\nServiços no int",
+    "count": 4
+  },
+  {
+    "id": "quests",
+    "w": 1280,
+    "title": "Diário de missões",
+    "area": "quests",
+    "over": 0,
+    "height": 426,
+    "preview": "Missões4\nConcluídas0\n◇\nCAMPANHA\nCartas de Cindar’s Hope\nEm andamento\n◇\nCIDADE\nSuprimentos para Cindar\nDisponív",
+    "count": 1
+  },
+  {
+    "id": "quests",
+    "w": 360,
+    "title": "Diário de missões",
+    "area": "quests",
+    "over": 0,
+    "height": 562,
+    "preview": "Missões4\nConcluídas0\nCartas de Cindar’s Hope\nSuprimentos para Cindar\nFerramentas para a Cidade\nEco das Caverna",
+    "count": 1
+  },
+  {
+    "id": "festival",
+    "w": 1280,
+    "title": "Barraca do festival",
+    "area": "festival",
+    "over": 0,
+    "height": 290,
+    "preview": "Encomendas e livro de safras\n\nFestival do Plantio\n\nSylveth · Separa as sementes de trigo Thandra para o planti",
+    "count": 5
+  },
+  {
+    "id": "festival",
+    "w": 360,
+    "title": "Barraca do festival",
+    "area": "festival",
+    "over": 0,
+    "height": 288,
+    "preview": "Encomendas e livro de safras\n\nFestival do Plantio\n\nSylveth · Separa as sementes de trigo Thandra para o planti",
+    "count": 5
+  },
+  {
+    "id": "calendar",
+    "w": 1280,
+    "title": "Calendário",
+    "area": "calendar",
+    "over": 0,
+    "height": 581,
+    "preview": "Dia 7\nAlihana\nDia 14\nSenya\nDia 21\nNyx\nDia 28\nConvergência\n\nAno 1 · Semeio 1 · Dia da semana 1\n\nLua Nova · Sol ",
+    "count": 12
+  },
+  {
+    "id": "calendar",
+    "w": 360,
+    "title": "Calendário",
+    "area": "calendar",
+    "over": 0,
+    "height": 672,
+    "preview": "Dia 7\nAlihana\nDia 14\nSenya\nDia 21\nNyx\nDia 28\nConvergência\n\nAno 1 · Semeio 1 · Dia da semana 1\n\nLua Nova · Sol ",
+    "count": 12
+  },
+  {
+    "id": "companions",
+    "w": 1280,
+    "title": "Companheiros",
+    "area": "companions",
+    "over": 0,
+    "height": 331,
+    "preview": "Caverna 0/1 · Sem acompanhante\n\nFazenda 0/3 · Escolha um morador e atribua um trabalho ao amanhecer.\n\nPrimeiro",
+    "count": 6
+  },
+  {
+    "id": "companions",
+    "w": 360,
+    "title": "Companheiros",
+    "area": "companions",
+    "over": 0,
+    "height": 406,
+    "preview": "Caverna 0/1 · Sem acompanhante\n\nFazenda 0/3 · Escolha um morador e atribua um trabalho ao amanhecer.\n\nPrimeiro",
+    "count": 6
+  },
+  {
+    "id": "battle",
+    "w": 1280,
+    "title": "Combate",
+    "area": "battle",
+    "over": 0,
+    "height": 635,
+    "preview": "Andar 26 · Caverna de Gelo\n\nVolátil · Tiquetaque da Geleira · Nv. 26 · 58/58 PV\n\nEspada de ferro · Projétil Ar",
+    "count": 8
+  },
+  {
+    "id": "battle",
+    "w": 360,
+    "title": "Combate",
+    "area": "battle",
+    "over": 0,
+    "height": 1100,
+    "preview": "Andar 26 · Caverna de Gelo\n\nVolátil · Tiquetaque da Geleira · Nv. 26 · 58/58 PV\n\nEspada de ferro · Projétil Ar",
+    "count": 8
+  },
+  {
+    "id": "mine",
+    "w": 1280,
+    "title": "Mineração",
+    "area": "mine",
+    "over": 0,
+    "height": 808,
+    "preview": "Picareta grau 1 · Um grau abaixo permite retirar uma pedra por veio a cada incursão, sem gastar o minério.\n\nVe",
+    "count": 4
+  },
+  {
+    "id": "mine",
+    "w": 360,
+    "title": "Mineração",
+    "area": "mine",
+    "over": 0,
+    "height": 1249,
+    "preview": "Picareta grau 1 · Um grau abaixo permite retirar uma pedra por veio a cada incursão, sem gastar o minério.\n\nVe",
+    "count": 4
+  },
+  {
+    "id": "descent",
+    "w": 1280,
+    "title": "Descer um andar",
+    "area": "descent",
+    "over": 0,
+    "height": 266,
+    "preview": "Andar 26 · 1 marcos descobertos.\n\nDescer ao andar 27\nNível recomendado: 20 · Seu nível: 30\nAnotar esta situaçã",
+    "count": 3
+  },
+  {
+    "id": "descent",
+    "w": 360,
+    "title": "Descer um andar",
+    "area": "descent",
+    "over": 0,
+    "height": 248,
+    "preview": "Andar 26 · 1 marcos descobertos.\n\nDescer ao andar 27\nNível recomendado: 20 · Seu nível: 30\nAnotar esta situaçã",
+    "count": 3
+  },
+  {
+    "id": "ascent",
+    "w": 1280,
+    "title": "Subir um andar",
+    "area": "ascent",
+    "over": 0,
+    "height": 359,
+    "preview": "Andar 26 · 1 marcos descobertos.\n\nSubir ao andar 25\nO estado do andar fica salvo\nRetornar à superfície\nAproxim",
+    "count": 3
+  },
+  {
+    "id": "ascent",
+    "w": 360,
+    "title": "Subir um andar",
+    "area": "ascent",
+    "over": 0,
+    "height": 397,
+    "preview": "Andar 26 · 1 marcos descobertos.\n\nSubir ao andar 25\nO estado do andar fica salvo\nRetornar à superfície\nAproxim",
+    "count": 3
+  },
+  {
+    "id": "wanderingMerchant",
+    "w": 1280,
+    "title": "Mercador errante",
+    "area": "wanderingMerchant",
+    "over": 0,
+    "height": 282,
+    "preview": "Comprar · Essência de gelo\n1 × Essência de gelo · 65 ouro\nComprar · Pedra\n5 × Pedra · 25 ouro\nComprar · Madeir",
+    "count": 2
+  },
+  {
+    "id": "wanderingMerchant",
+    "w": 360,
+    "title": "Mercador errante",
+    "area": "wanderingMerchant",
+    "over": 0,
+    "height": 417,
+    "preview": "Comprar · Essência de gelo\n1 × Essência de gelo · 65 ouro\nComprar · Pedra\n5 × Pedra · 25 ouro\nComprar · Madeir",
+    "count": 2
+  },
+  {
+    "id": "caveChest",
+    "w": 1280,
+    "title": "Achados da câmara",
+    "area": "caveChest",
+    "over": 0,
+    "height": 250,
+    "preview": "Oferenda ao Guardião do Silêncio\nRequer Água Viva.\nAnotar esta situação",
+    "count": 2
+  },
+  {
+    "id": "caveChest",
+    "w": 360,
+    "title": "Achados da câmara",
+    "area": "caveChest",
+    "over": 0,
+    "height": 236,
+    "preview": "Oferenda ao Guardião do Silêncio\nRequer Água Viva.\nAnotar esta situação",
+    "count": 2
+  },
+  {
+    "id": "shrine",
+    "w": 1280,
+    "title": "Fonte de Anya",
+    "area": "shrine",
+    "over": 0,
+    "height": 743,
+    "preview": "Ato 1 · Fonte adormecida\n\nFragmentos guardados: nenhum\n\nDestino da Fonte\nRituais disponíveis\nOferecer Trigo a ",
+    "count": 2
+  },
+  {
+    "id": "shrine",
+    "w": 360,
+    "title": "Fonte de Anya",
+    "area": "shrine",
+    "over": 0,
+    "height": 1100,
+    "preview": "Ato 1 · Fonte adormecida\n\nFragmentos guardados: nenhum\n\nDestino da Fonte\nRituais disponíveis\nOferecer Trigo a ",
+    "count": 2
+  },
+  {
+    "id": "corpse",
+    "w": 1280,
+    "title": "Recuperação",
+    "area": "corpse",
+    "over": 0,
+    "height": 839,
+    "preview": "Andar 5 · 100 moedas deixadas\n\nPerda na derrota · 60 XP. Seu nível foi preservado.\n\nArma principal deixada · E",
+    "count": 9
+  },
+  {
+    "id": "corpse",
+    "w": 360,
+    "title": "Recuperação",
+    "area": "corpse",
+    "over": 0,
+    "height": 654,
+    "preview": "Andar 5 · 100 moedas deixadas\n\nPerda na derrota · 60 XP. Seu nível foi preservado.\n\nArma principal deixada · E",
+    "count": 9
+  },
+  {
+    "id": "character",
+    "w": 1280,
+    "title": "Personagem",
+    "area": "character",
+    "over": 0,
+    "height": 1634,
+    "preview": "Mochila\nPersonagem\nTalentos\nNível 1\n0 / 60 XP\nMão principal\nEspada de ferro\nMão secundária\nArmadura\nCapa\nAmule",
+    "count": 6
+  },
+  {
+    "id": "character",
+    "w": 360,
+    "title": "Personagem",
+    "area": "character",
+    "over": 0,
+    "height": 2115,
+    "preview": "Mochila\nPersonagem\nTalentos\nNível 1\n0 / 60 XP\nMão principal\nEspada de ferro\nMão secundária\nArmadura\nCapa\nAmule",
+    "count": 6
+  },
+  {
+    "id": "inventory",
+    "w": 1280,
+    "title": "Inventário",
+    "area": "inventory",
+    "over": 0,
+    "height": 659,
+    "preview": "Mochila\nPersonagem\nTalentos\nItens\nEquipamento e reparo\n5 / 40 espaços ocupados\nOcultar vazios\n×4\n×2\n×1\n×5\n×8\n\n",
+    "count": 5
+  },
+  {
+    "id": "inventory",
+    "w": 360,
+    "title": "Inventário",
+    "area": "inventory",
+    "over": 0,
+    "height": 966,
+    "preview": "Mochila\nPersonagem\nTalentos\nItens\nEquipamento e reparo\n5 / 40 espaços ocupados\nOcultar vazios\n×4\n×2\n×1\n×5\n×8\n\n",
+    "count": 5
+  },
+  {
+    "id": "skills",
+    "w": 1280,
+    "title": "Habilidades",
+    "area": "skills",
+    "over": 0,
+    "height": 1430,
+    "preview": "Mochila\nPersonagem\nTalentos\nTreinos anteriores e especializações\nAnotar esta situação",
+    "count": 4
+  },
+  {
+    "id": "skills",
+    "w": 360,
+    "title": "Habilidades",
+    "area": "skills",
+    "over": 0,
+    "height": 2290,
+    "preview": "Mochila\nPersonagem\nTalentos\nTreinos anteriores e especializações\nAnotar esta situação",
+    "count": 4
+  },
+  {
+    "id": "bestiary",
+    "w": 1280,
+    "title": "Bestiário",
+    "area": "bestiary",
+    "over": 0,
+    "height": 243,
+    "preview": "0 espécies encontradas · 0 vitórias\n\nVer catálogo completo\nAnotar esta situação",
+    "count": 3
+  },
+  {
+    "id": "bestiary",
+    "w": 360,
+    "title": "Bestiário",
+    "area": "bestiary",
+    "over": 0,
+    "height": 229,
+    "preview": "0 espécies encontradas · 0 vitórias\n\nVer catálogo completo\nAnotar esta situação",
+    "count": 3
+  },
+  {
+    "id": "interior",
+    "w": 1280,
+    "title": "Interior",
+    "area": "interior",
+    "over": 0,
+    "height": 885,
+    "preview": "Templo de Kanthor\n\nEntrada\n\nPadre Corvus\n\nVisitar · Vestíbulo\nTemplo de Kanthor\nVisitar · Nave central\nTemplo ",
+    "count": 6
+  },
+  {
+    "id": "interior",
+    "w": 360,
+    "title": "Interior",
+    "area": "interior",
+    "over": 0,
+    "height": 844,
+    "preview": "Templo de Kanthor\n\nEntrada\n\nPadre Corvus\n\nVisitar · Vestíbulo\nTemplo de Kanthor\nVisitar · Nave central\nTemplo ",
+    "count": 6
+  },
+  {
+    "id": "menu",
+    "w": 1280,
+    "title": "Jogo pausado",
+    "area": "menu",
+    "over": 0,
+    "height": 451,
+    "preview": "CAMPANHA\nFazenda\nDia 1 · 12h00 · Nível 1\nRetomar jogo\nCampanha\nSalvar agora\nDiário de ações\nBestiário\nCalendár",
+    "count": 8
+  },
+  {
+    "id": "menu",
+    "w": 360,
+    "title": "Jogo pausado",
+    "area": "menu",
+    "over": 0,
+    "height": 589,
+    "preview": "CAMPANHA\nFazenda\nDia 1 · 12h00 · Nível 1\nRetomar jogo\nCampanha\nSalvar agora\nDiário de ações\nBestiário\nCalendár",
+    "count": 8
+  },
+  {
+    "id": "controls",
+    "w": 1280,
+    "title": "Controles",
+    "area": "controls",
+    "over": 0,
+    "height": 2432,
+    "preview": "Use o direcional ou o analógico para navegar. A confirma, B volta, LB/RB percorrem opções e X/Y rolam a página",
+    "count": 15
+  },
+  {
+    "id": "controls",
+    "w": 360,
+    "title": "Controles",
+    "area": "controls",
+    "over": 0,
+    "height": 3614,
+    "preview": "Use o direcional ou o analógico para navegar. A confirma, B volta, LB/RB percorrem opções e X/Y rolam a página",
+    "count": 15
+  },
+  {
+    "id": "jump",
+    "w": 1280,
+    "title": "Escolher jornada",
+    "area": "jump",
+    "over": 0,
+    "height": 1943,
+    "preview": "Ir para uma seção…\nFazenda\nCindar’s Hope\nInterior\nCaverna\nPersonagem\nBiomas da caverna\nVida em Dornécia\nMarcos",
+    "count": 24
+  },
+  {
+    "id": "jump",
+    "w": 360,
+    "title": "Escolher jornada",
+    "area": "jump",
+    "over": 0,
+    "height": 3761,
+    "preview": "Ir para uma seção…\nFazenda\nCindar’s Hope\nInterior\nCaverna\nPersonagem\nBiomas da caverna\nVida em Dornécia\nMarcos",
+    "count": 24
+  },
+  {
+    "id": "notes",
+    "w": 1280,
+    "title": "Anotações",
+    "area": "notes",
+    "over": 0,
+    "height": 330,
+    "preview": "Observação para Fazenda · mundo\nGuardar anotação\n\nSuas observações de playtest aparecem aqui.",
+    "count": 3
+  },
+  {
+    "id": "notes",
+    "w": 360,
+    "title": "Anotações",
+    "area": "notes",
+    "over": 0,
+    "height": 316,
+    "preview": "Observação para Fazenda · mundo\nGuardar anotação\n\nSuas observações de playtest aparecem aqui.",
+    "count": 3
+  },
+  {
+    "id": "reference",
+    "w": 1280,
+    "title": "Comparar com o jogo",
+    "area": "reference",
+    "over": 0,
+    "height": 1202,
+    "preview": "Unidade do Jogador · Fazenda · SessionVideo, quadro 30\nReferência de composição",
+    "count": 3
+  },
+  {
+    "id": "reference",
+    "w": 360,
+    "title": "Comparar com o jogo",
+    "area": "reference",
+    "over": 0,
+    "height": 481,
+    "preview": "Unidade do Jogador · Fazenda · SessionVideo, quadro 30\nReferência de composição",
+    "count": 3
+  },
+  {
+    "id": "animation",
+    "w": 1280,
+    "title": "Comparar animações",
+    "area": "animation",
+    "over": 0,
+    "height": 649,
+    "preview": "Guarda com escudo\nSopro em área\nNova de gelo\nAtaque do cão de brasas\nInvestida do morcego\nMordida do besouro\nM",
+    "count": 2
+  },
+  {
+    "id": "animation",
+    "w": 360,
+    "title": "Comparar animações",
+    "area": "animation",
+    "over": 0,
+    "height": 377,
+    "preview": "Guarda com escudo\nSopro em área\nNova de gelo\nAtaque do cão de brasas\nInvestida do morcego\nMordida do besouro\nM",
+    "count": 2
+  },
+  {
+    "id": "powers",
+    "w": 1280,
+    "title": "Golpes e poderes",
+    "area": "powers",
+    "over": 0,
+    "height": 645,
+    "preview": "Magias\nHabilidades especiais\nAtaques leves\nAtaques pesados\nGolpes de criaturas\nEco de Anya\nProjétil Arcano\nRup",
+    "count": 3
+  },
+  {
+    "id": "powers",
+    "w": 360,
+    "title": "Golpes e poderes",
+    "area": "powers",
+    "over": 0,
+    "height": 435,
+    "preview": "Magias\nHabilidades especiais\nAtaques leves\nAtaques pesados\nGolpes de criaturas\nEco de Anya\nProjétil Arcano\nRup",
+    "count": 3
+  },
+  {
+    "id": "history",
+    "w": 1280,
+    "title": "Diário da campanha",
+    "area": "history",
+    "over": 0,
+    "height": 97,
+    "preview": "Dia 1 · 12h00 — Fazenda · Dia de Semeio",
+    "count": 1
+  },
+  {
+    "id": "history",
+    "w": 360,
+    "title": "Diário da campanha",
+    "area": "history",
+    "over": 0,
+    "height": 83,
+    "preview": "Dia 1 · 12h00 — Fazenda · Dia de Semeio",
+    "count": 1
+  },
+  {
+    "id": "reset",
+    "w": 1280,
+    "title": "Iniciar nova campanha",
+    "area": "reset",
+    "over": 0,
+    "height": 265,
+    "preview": "Uma nova campanha substitui a partida principal salva neste navegador. As anotações ficam guardadas.\n\nComeçar ",
+    "count": 3
+  },
+  {
+    "id": "reset",
+    "w": 360,
+    "title": "Iniciar nova campanha",
+    "area": "reset",
+    "over": 0,
+    "height": 311,
+    "preview": "Uma nova campanha substitui a partida principal salva neste navegador. As anotações ficam guardadas.\n\nComeçar ",
+    "count": 3
+  },
+  {
+    "id": "travel",
+    "w": 1280,
+    "title": "Atlas de Dornécia",
+    "area": "travel",
+    "over": 0,
+    "height": 1217,
+    "preview": "Fazenda · organizar, produzir e ampliar\nIr ao Vale Sul\nFazenda\nFazenda\nCindar’s Hope\n1\n2\n3\n4\n5\n6\n7\n8\n9\n10\nA\nB\n",
+    "count": 8
+  },
+  {
+    "id": "travel",
+    "w": 360,
+    "title": "Atlas de Dornécia",
+    "area": "travel",
+    "over": 0,
+    "height": 2155,
+    "preview": "Fazenda · organizar, produzir e ampliar\nIr ao Vale Sul\nFazenda\nFazenda\nCindar’s Hope\n1\n2\n3\n4\n5\n6\n7\n8\n9\n10\nA\nB\n",
+    "count": 8
+  },
+  {
+    "id": "doors",
+    "w": 1280,
+    "title": "Distritos e endereços",
+    "area": "doors",
+    "over": 0,
+    "height": 401,
+    "preview": "Praça central\n\nMercado oeste\nVer endereços\nResidências do leste\nVer endereços\nTemplo e fonte\nVer endereços\nCur",
+    "count": 3
+  },
+  {
+    "id": "doors",
+    "w": 360,
+    "title": "Distritos e endereços",
+    "area": "doors",
+    "over": 0,
+    "height": 852,
+    "preview": "Praça central\n\nMercado oeste\nVer endereços\nResidências do leste\nVer endereços\nTemplo e fonte\nVer endereços\nCur",
+    "count": 3
+  },
+  {
+    "id": "visitors",
+    "w": 1280,
+    "title": "Visitas na fazenda",
+    "area": "visitors",
+    "over": 0,
+    "height": 178,
+    "preview": "Ninguém por aqui neste horário.\n\nAnotar esta situação",
+    "count": 2
+  },
+  {
+    "id": "visitors",
+    "w": 360,
+    "title": "Visitas na fazenda",
+    "area": "visitors",
+    "over": 0,
+    "height": 148,
+    "preview": "Ninguém por aqui neste horário.\n\nAnotar esta situação",
+    "count": 2
+  },
+  {
+    "id": "system",
+    "w": 1280,
+    "title": "Som e tela",
+    "area": "system",
+    "over": 0,
+    "height": 565,
+    "preview": "Idioma\nPortuguês\nEnglish\nAtivar som\nGeral · 80%\nEfeitos · 60%\nMúsica · 70%\nAlternar tela cheia",
+    "count": 6
+  },
+  {
+    "id": "system",
+    "w": 360,
+    "title": "Som e tela",
+    "area": "system",
+    "over": 0,
+    "height": 551,
+    "preview": "Idioma\nPortuguês\nEnglish\nAtivar som\nGeral · 80%\nEfeitos · 60%\nMúsica · 70%\nAlternar tela cheia",
+    "count": 6
+  },
+  {
+    "id": "intro",
+    "w": 1280,
+    "title": "A chegada",
+    "area": "intro",
+    "over": 0,
+    "height": 480,
+    "preview": "A estrada terminou aqui. Depois de dias de viagem, você chega a uma fazenda esquecida nos arredores de Cindar’",
+    "count": 3
+  },
+  {
+    "id": "intro",
+    "w": 360,
+    "title": "A chegada",
+    "area": "intro",
+    "over": 0,
+    "height": 489,
+    "preview": "A estrada terminou aqui. Depois de dias de viagem, você chega a uma fazenda esquecida nos arredores de Cindar’",
+    "count": 3
+  },
+  {
+    "id": "catalog",
+    "w": 1280,
+    "title": "Catálogos do jogo",
+    "area": "catalog",
+    "over": 0,
+    "height": 2336,
+    "preview": "Itens\nReceitas\nLojas\nMoradores\nAnimais\nInteriores\nInimigos\nArmas\nMagias\nÁrvore de habilidades\n\n485 registros ·",
+    "count": 3
+  },
+  {
+    "id": "catalog",
+    "w": 360,
+    "title": "Catálogos do jogo",
+    "area": "catalog",
+    "over": 0,
+    "height": 2522,
+    "preview": "Itens\nReceitas\nLojas\nMoradores\nAnimais\nInteriores\nInimigos\nArmas\nMagias\nÁrvore de habilidades\n\n485 registros ·",
+    "count": 3
+  },
+  {
+    "id": "marks",
+    "w": 1280,
+    "title": "Marcas dos deuses",
+    "area": "marks",
+    "over": 0,
+    "height": 282,
+    "preview": "Orar · Poço Sem Lua\nNyx · Chance de item secreto +5%\nAnotar esta situação",
+    "count": 2
+  },
+  {
+    "id": "marks",
+    "w": 360,
+    "title": "Marcas dos deuses",
+    "area": "marks",
+    "over": 0,
+    "height": 268,
+    "preview": "Orar · Poço Sem Lua\nNyx · Chance de item secreto +5%\nAnotar esta situação",
+    "count": 2
+  },
+  {
+    "id": "training",
+    "w": 1280,
+    "title": "Treino de companheiros",
+    "area": "training",
+    "over": 0,
+    "height": 832,
+    "preview": "Equipar e salvar\n\nO conjunto é pessoal e não consome itens da mochila. A arma determina o alcance e o dano.",
+    "count": 3
+  },
+  {
+    "id": "training",
+    "w": 360,
+    "title": "Treino de companheiros",
+    "area": "training",
+    "over": 0,
+    "height": 1356,
+    "preview": "Equipar e salvar\n\nO conjunto é pessoal e não consome itens da mochila. A arma determina o alcance e o dano.",
+    "count": 3
+  },
+  {
+    "id": "bagDiscard",
+    "w": 1280,
+    "title": "Descartar esta pilha?",
+    "area": "bagDiscard",
+    "over": 0,
+    "height": 291,
+    "preview": "Espaço 5\nTrigo\n×8\nQuantidade descartada\n8\nRestante deste item na mochila\n0\n\nA pilha será removida permanenteme",
+    "count": 4
+  },
+  {
+    "id": "bagDiscard",
+    "w": 360,
+    "title": "Descartar esta pilha?",
+    "area": "bagDiscard",
+    "over": 0,
+    "height": 291,
+    "preview": "Espaço 5\nTrigo\n×8\nQuantidade descartada\n8\nRestante deste item na mochila\n0\n\nA pilha será removida permanenteme",
+    "count": 4
+  },
+  {
+    "id": "conversa",
+    "w": 1280,
+    "title": "Moradores",
+    "area": "residents",
+    "over": 0,
+    "height": 526,
+    "preview": "Padre Corvus\nNeutro\nAmizade nível 0\n0 / 10\nQue Kanthor pese seus passos com justiça.\n\nOuve quem chegou para um",
+    "count": 2
+  },
+  {
+    "id": "conversa",
+    "w": 360,
+    "title": "Moradores",
+    "area": "residents",
+    "over": 0,
+    "height": 769,
+    "preview": "Padre Corvus\nNeutro\nAmizade nível 0\n0 / 10\nQue Kanthor pese seus passos com justiça.\n\nOuve quem chegou para um",
+    "count": 2
+  },
+  {
+    "id": "reservatorio",
+    "w": 1280,
+    "title": "Reservatório da estufa",
+    "area": "well",
+    "over": 0,
+    "height": 178,
+    "preview": "Regador · 5/5 cargas · Água na mochila · 0\n\nAnotar esta situação",
+    "count": 2
+  },
+  {
+    "id": "reservatorio",
+    "w": 360,
+    "title": "Reservatório da estufa",
+    "area": "well",
+    "over": 0,
+    "height": 148,
+    "preview": "Regador · 5/5 cargas · Água na mochila · 0\n\nAnotar esta situação",
+    "count": 2
+  }
+]

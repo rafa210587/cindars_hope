@@ -1,0 +1,1081 @@
+{
+  "source": "campanha-45-r5/partida-final.json",
+  "hash": "fbf48cbb28729cb3676be51bd4c5a65876df15733b93934e88a87ddb74ea4097",
+  "config": {
+    "round": 5,
+    "floor": 55,
+    "type": "enemy_ashwing_matriarch"
+  },
+  "inputs": [
+    {
+      "key": "m"
+    },
+    {
+      "pointer": {
+        "x": 0.6481481481481481,
+        "y": 0.5972222222222222,
+        "target": false
+      },
+      "clock": 16618.280899986545
+    },
+    {
+      "pointer": {
+        "x": 0.6759259259259259,
+        "y": 0.5972222222222222,
+        "target": false
+      },
+      "clock": 16618.987599986354
+    },
+    {
+      "pointer": {
+        "x": 0.7037037037037037,
+        "y": 0.5972222222222222,
+        "target": false
+      },
+      "clock": 16619.58749998645
+    },
+    {
+      "pointer": {
+        "x": 0.7314814814814815,
+        "y": 0.5833333333333334,
+        "target": false
+      },
+      "clock": 16620.334499986453
+    },
+    {
+      "pointer": {
+        "x": 0.7592592592592593,
+        "y": 0.5416666666666666,
+        "target": false
+      },
+      "clock": 16621.084599986356
+    },
+    {
+      "pointer": {
+        "x": 0.765625,
+        "y": 0.5234375,
+        "target": true
+      },
+      "clock": 16621.685899986547
+    },
+    {
+      "pointer": {
+        "x": 0.7581865102164601,
+        "y": 0.5394473287751657,
+        "target": true
+      },
+      "clock": 16622.43439998655
+    },
+    {
+      "key": "q"
+    },
+    {
+      "key": "f"
+    },
+    {
+      "pointer": {
+        "x": 0.7424460734157268,
+        "y": 0.5521483375618647,
+        "target": true
+      },
+      "clock": 16622.7356999865
+    },
+    {
+      "key": "q"
+    },
+    {
+      "key": "f"
+    },
+    {
+      "key": "q"
+    },
+    {
+      "key": "f"
+    },
+    {
+      "key": "q"
+    },
+    {
+      "key": "f"
+    },
+    {
+      "key": "q"
+    },
+    {
+      "key": "f"
+    },
+    {
+      "key": "q"
+    },
+    {
+      "key": "f"
+    },
+    {
+      "key": "f"
+    },
+    {
+      "pointer": {
+        "x": 0.7238397541796374,
+        "y": 0.5544143825517437,
+        "target": true
+      },
+      "clock": 16623.78699998646
+    },
+    {
+      "key": "f"
+    },
+    {
+      "key": "f"
+    },
+    {
+      "key": "q"
+    },
+    {
+      "key": "f"
+    },
+    {
+      "key": "f"
+    },
+    {
+      "key": "f"
+    },
+    {
+      "key": "f"
+    },
+    {
+      "pointer": {
+        "x": 0.711709124380039,
+        "y": 0.5677147393280566,
+        "target": true
+      },
+      "clock": 16624.53689998656
+    },
+    {
+      "key": "q"
+    },
+    {
+      "key": "f"
+    },
+    {
+      "key": "q"
+    },
+    {
+      "key": "f"
+    },
+    {
+      "key": "q"
+    },
+    {
+      "key": "f"
+    },
+    {
+      "key": "q"
+    },
+    {
+      "key": "f"
+    },
+    {
+      "key": "q"
+    },
+    {
+      "key": "f"
+    },
+    {
+      "pointer": {
+        "x": 0.7126327756108258,
+        "y": 0.573878155353209,
+        "target": true
+      },
+      "clock": 16625.136299986418
+    },
+    {
+      "key": "q"
+    },
+    {
+      "key": "f"
+    },
+    {
+      "key": "q"
+    },
+    {
+      "key": "f"
+    },
+    {
+      "key": "q"
+    },
+    {
+      "key": "f"
+    },
+    {
+      "key": "q"
+    },
+    {
+      "key": "f"
+    },
+    {
+      "key": "q"
+    },
+    {
+      "key": "f"
+    },
+    {
+      "key": "q"
+    },
+    {
+      "key": "f"
+    },
+    {
+      "pointer": {
+        "x": 0.712297067009482,
+        "y": 0.5755336183647307,
+        "target": true
+      },
+      "clock": 16625.921399986564
+    },
+    {
+      "key": "q"
+    },
+    {
+      "key": "Shift"
+    },
+    {
+      "key": "f"
+    },
+    {
+      "key": "q"
+    },
+    {
+      "key": "f"
+    },
+    {
+      "key": "q"
+    },
+    {
+      "key": "f"
+    },
+    {
+      "key": "q"
+    },
+    {
+      "key": "f"
+    },
+    {
+      "key": "q"
+    },
+    {
+      "key": "f"
+    },
+    {
+      "pointer": {
+        "x": 0.7130831809213065,
+        "y": 0.5768010922022879,
+        "target": true
+      },
+      "clock": 16626.641999986467
+    },
+    {
+      "key": "q"
+    },
+    {
+      "key": "f"
+    },
+    {
+      "key": "q"
+    },
+    {
+      "key": "f"
+    },
+    {
+      "key": "q"
+    },
+    {
+      "key": "f"
+    },
+    {
+      "key": "q"
+    },
+    {
+      "key": "f"
+    },
+    {
+      "key": "q"
+    },
+    {
+      "key": "f"
+    },
+    {
+      "pointer": {
+        "x": 0.7117358277579704,
+        "y": 0.5813107192722352,
+        "target": true
+      },
+      "clock": 16627.387499986467
+    },
+    {
+      "key": "q"
+    },
+    {
+      "key": "f"
+    },
+    {
+      "key": "q"
+    },
+    {
+      "key": "f"
+    },
+    {
+      "key": "q"
+    },
+    {
+      "key": "f"
+    },
+    {
+      "key": "q"
+    },
+    {
+      "key": "f"
+    },
+    {
+      "key": "q"
+    },
+    {
+      "key": "f"
+    },
+    {
+      "key": "q"
+    },
+    {
+      "key": "f"
+    },
+    {
+      "pointer": {
+        "x": 0.7113374050414049,
+        "y": 0.5811232627812297,
+        "target": true
+      },
+      "clock": 16628.136099986372
+    },
+    {
+      "key": "q"
+    }
+  ],
+  "events": [
+    {
+      "scene": "cave",
+      "run": 15,
+      "floor": 55,
+      "hp": 100,
+      "mana": 75.09417919995886,
+      "energy": 24.601400000095357,
+      "x": 0.5,
+      "y": 0.6,
+      "clock": 16618.280899986545,
+      "xp": 9406,
+      "level": 32,
+      "gold": 265,
+      "weapon": "weapon_sword_steel",
+      "integrity": 77,
+      "dead": false,
+      "guard": false,
+      "bag": {
+        "item_material_leather": 144,
+        "item_blackstone_corrupted_shard": 29,
+        "item_material_fiber": 80,
+        "item_material_sinew": 56,
+        "item_material_grub_meat": 22,
+        "item_material_frost_core": 127,
+        "item_material_void_ichor": 69,
+        "item_material_white_pelt": 22,
+        "item_material_lurker_eye": 3,
+        "item_essence_void": 5,
+        "item_material_rot_gland": 68,
+        "item_material_shade_ash": 86,
+        "item_material_night_essence": 13,
+        "item_material_iron_ore": 50,
+        "item_material_abyssal_fang": 26,
+        "item_material_phantom_essence": 8,
+        "item_material_copper_ore": 22,
+        "item_material_chitin": 129,
+        "item_essence_arcane": 2,
+        "item_crop_wheat": 18,
+        "item_material_stone": 128,
+        "item_material_ember_fang": 119,
+        "item_essence_fire": 53,
+        "item_material_gears": 135,
+        "item_material_spark_dust": 117,
+        "item_acc_charm_thandra": 1,
+        "item_material_magma_chitin": 59,
+        "item_essence_lightning": 8,
+        "item_material_chitin_plate": 9,
+        "item_material_warden_core": 7,
+        "item_acc_amulet_senya": 1,
+        "item_material_turret_core": 11,
+        "item_material_wyrmling_scale": 59,
+        "item_material_bromecian_alloy": 45,
+        "item_acc_amulet_anya": 1,
+        "item_acc_ring_rootguard": 1,
+        "item_consumable_potion_hp_small": 1
+      },
+      "carried": [],
+      "kills": 0,
+      "totalKills": 2454,
+      "nearby": 0,
+      "imminent": false,
+      "enemy": {
+        "id": "15-55-enemy_ashwing_matriarch0",
+        "hp": 95,
+        "max": 95,
+        "uses": 0,
+        "pending": null,
+        "sealed": false,
+        "distance": 830.9285408505355,
+        "sight": true
+      }
+    },
+    {
+      "scene": "cave",
+      "run": 15,
+      "floor": 55,
+      "hp": 100,
+      "mana": 68.09417919995886,
+      "energy": 3.5114000000953682,
+      "x": 0.7055586160431796,
+      "y": 0.5944398537130086,
+      "clock": 16624.235899986557,
+      "xp": 9406,
+      "level": 32,
+      "gold": 265,
+      "weapon": "weapon_sword_steel",
+      "integrity": 74,
+      "dead": false,
+      "guard": false,
+      "bag": {
+        "item_material_leather": 144,
+        "item_blackstone_corrupted_shard": 29,
+        "item_material_fiber": 80,
+        "item_material_sinew": 56,
+        "item_material_grub_meat": 22,
+        "item_material_frost_core": 127,
+        "item_material_void_ichor": 69,
+        "item_material_white_pelt": 22,
+        "item_material_lurker_eye": 3,
+        "item_essence_void": 5,
+        "item_material_rot_gland": 68,
+        "item_material_shade_ash": 86,
+        "item_material_night_essence": 13,
+        "item_material_iron_ore": 50,
+        "item_material_abyssal_fang": 26,
+        "item_material_phantom_essence": 8,
+        "item_material_copper_ore": 22,
+        "item_material_chitin": 129,
+        "item_essence_arcane": 2,
+        "item_crop_wheat": 18,
+        "item_material_stone": 128,
+        "item_material_ember_fang": 119,
+        "item_essence_fire": 53,
+        "item_material_gears": 135,
+        "item_material_spark_dust": 117,
+        "item_acc_charm_thandra": 1,
+        "item_material_magma_chitin": 59,
+        "item_essence_lightning": 8,
+        "item_material_chitin_plate": 9,
+        "item_material_warden_core": 7,
+        "item_acc_amulet_senya": 1,
+        "item_material_turret_core": 11,
+        "item_material_wyrmling_scale": 59,
+        "item_material_bromecian_alloy": 45,
+        "item_acc_amulet_anya": 1,
+        "item_acc_ring_rootguard": 1,
+        "item_consumable_potion_hp_small": 1
+      },
+      "carried": [],
+      "kills": 0,
+      "totalKills": 2454,
+      "nearby": 4,
+      "imminent": false,
+      "enemy": {
+        "id": "15-55-enemy_ashwing_matriarch0",
+        "hp": 13,
+        "max": 95,
+        "uses": 0,
+        "pending": null,
+        "sealed": false,
+        "distance": 63.83325367214393,
+        "sight": true
+      }
+    },
+    {
+      "scene": "cave",
+      "run": 15,
+      "floor": 55,
+      "hp": 100,
+      "mana": 71.09417919995886,
+      "energy": 5.612599999904634,
+      "x": 0.7055586160431796,
+      "y": 0.5944398537130086,
+      "clock": 16625.286499986465,
+      "xp": 9406,
+      "level": 32,
+      "gold": 265,
+      "weapon": "weapon_sword_steel",
+      "integrity": 74,
+      "dead": false,
+      "guard": false,
+      "bag": {
+        "item_material_leather": 144,
+        "item_blackstone_corrupted_shard": 29,
+        "item_material_fiber": 80,
+        "item_material_sinew": 56,
+        "item_material_grub_meat": 22,
+        "item_material_frost_core": 127,
+        "item_material_void_ichor": 69,
+        "item_material_white_pelt": 22,
+        "item_material_lurker_eye": 3,
+        "item_essence_void": 5,
+        "item_material_rot_gland": 68,
+        "item_material_shade_ash": 86,
+        "item_material_night_essence": 13,
+        "item_material_iron_ore": 50,
+        "item_material_abyssal_fang": 26,
+        "item_material_phantom_essence": 8,
+        "item_material_copper_ore": 22,
+        "item_material_chitin": 129,
+        "item_essence_arcane": 2,
+        "item_crop_wheat": 18,
+        "item_material_stone": 128,
+        "item_material_ember_fang": 119,
+        "item_essence_fire": 53,
+        "item_material_gears": 135,
+        "item_material_spark_dust": 117,
+        "item_acc_charm_thandra": 1,
+        "item_material_magma_chitin": 59,
+        "item_essence_lightning": 8,
+        "item_material_chitin_plate": 9,
+        "item_material_warden_core": 7,
+        "item_acc_amulet_senya": 1,
+        "item_material_turret_core": 11,
+        "item_material_wyrmling_scale": 59,
+        "item_material_bromecian_alloy": 45,
+        "item_acc_amulet_anya": 1,
+        "item_acc_ring_rootguard": 1,
+        "item_consumable_potion_hp_small": 1
+      },
+      "carried": [],
+      "kills": 0,
+      "totalKills": 2454,
+      "nearby": 5,
+      "imminent": false,
+      "enemy": {
+        "id": "15-55-enemy_ashwing_matriarch0",
+        "hp": 13,
+        "max": 95,
+        "uses": 0,
+        "pending": "action_ashwing_matriarch_melee",
+        "sealed": false,
+        "distance": 47.387278810839334,
+        "sight": true
+      }
+    },
+    {
+      "scene": "cave",
+      "run": 15,
+      "floor": 55,
+      "hp": 100,
+      "mana": 71.09417919995886,
+      "energy": 6.514199999809266,
+      "x": 0.7055586160431796,
+      "y": 0.5944398537130086,
+      "clock": 16625.73729998642,
+      "xp": 9406,
+      "level": 32,
+      "gold": 265,
+      "weapon": "weapon_sword_steel",
+      "integrity": 74,
+      "dead": false,
+      "guard": false,
+      "bag": {
+        "item_material_leather": 144,
+        "item_blackstone_corrupted_shard": 29,
+        "item_material_fiber": 80,
+        "item_material_sinew": 56,
+        "item_material_grub_meat": 22,
+        "item_material_frost_core": 127,
+        "item_material_void_ichor": 69,
+        "item_material_white_pelt": 22,
+        "item_material_lurker_eye": 3,
+        "item_essence_void": 5,
+        "item_material_rot_gland": 68,
+        "item_material_shade_ash": 86,
+        "item_material_night_essence": 13,
+        "item_material_iron_ore": 50,
+        "item_material_abyssal_fang": 26,
+        "item_material_phantom_essence": 8,
+        "item_material_copper_ore": 22,
+        "item_material_chitin": 129,
+        "item_essence_arcane": 2,
+        "item_crop_wheat": 18,
+        "item_material_stone": 128,
+        "item_material_ember_fang": 119,
+        "item_essence_fire": 53,
+        "item_material_gears": 135,
+        "item_material_spark_dust": 117,
+        "item_acc_charm_thandra": 1,
+        "item_material_magma_chitin": 59,
+        "item_essence_lightning": 8,
+        "item_material_chitin_plate": 9,
+        "item_material_warden_core": 7,
+        "item_acc_amulet_senya": 1,
+        "item_material_turret_core": 11,
+        "item_material_wyrmling_scale": 59,
+        "item_material_bromecian_alloy": 45,
+        "item_acc_amulet_anya": 1,
+        "item_acc_ring_rootguard": 1,
+        "item_consumable_potion_hp_small": 1
+      },
+      "carried": [],
+      "kills": 0,
+      "totalKills": 2454,
+      "nearby": 5,
+      "imminent": false,
+      "enemy": {
+        "id": "15-55-enemy_ashwing_matriarch0",
+        "hp": 13,
+        "max": 95,
+        "uses": 1,
+        "pending": null,
+        "sealed": false,
+        "distance": 47.387278810839334,
+        "sight": true
+      }
+    },
+    {
+      "scene": "cave",
+      "run": 15,
+      "floor": 55,
+      "hp": 100,
+      "mana": 75.09417919995886,
+      "energy": 7.451199999809267,
+      "x": 0.7055586160431796,
+      "y": 0.5944398537130086,
+      "clock": 16627.70579998642,
+      "xp": 9406,
+      "level": 32,
+      "gold": 265,
+      "weapon": "weapon_sword_steel",
+      "integrity": 74,
+      "dead": false,
+      "guard": true,
+      "bag": {
+        "item_material_leather": 144,
+        "item_blackstone_corrupted_shard": 29,
+        "item_material_fiber": 80,
+        "item_material_sinew": 56,
+        "item_material_grub_meat": 22,
+        "item_material_frost_core": 127,
+        "item_material_void_ichor": 69,
+        "item_material_white_pelt": 22,
+        "item_material_lurker_eye": 3,
+        "item_essence_void": 5,
+        "item_material_rot_gland": 68,
+        "item_material_shade_ash": 86,
+        "item_material_night_essence": 13,
+        "item_material_iron_ore": 50,
+        "item_material_abyssal_fang": 26,
+        "item_material_phantom_essence": 8,
+        "item_material_copper_ore": 22,
+        "item_material_chitin": 129,
+        "item_essence_arcane": 2,
+        "item_crop_wheat": 18,
+        "item_material_stone": 128,
+        "item_material_ember_fang": 119,
+        "item_essence_fire": 53,
+        "item_material_gears": 135,
+        "item_material_spark_dust": 117,
+        "item_acc_charm_thandra": 1,
+        "item_material_magma_chitin": 59,
+        "item_essence_lightning": 8,
+        "item_material_chitin_plate": 9,
+        "item_material_warden_core": 7,
+        "item_acc_amulet_senya": 1,
+        "item_material_turret_core": 11,
+        "item_material_wyrmling_scale": 59,
+        "item_material_bromecian_alloy": 45,
+        "item_acc_amulet_anya": 1,
+        "item_acc_ring_rootguard": 1,
+        "item_consumable_potion_hp_small": 1
+      },
+      "carried": [],
+      "kills": 0,
+      "totalKills": 2454,
+      "nearby": 6,
+      "imminent": false,
+      "enemy": {
+        "id": "15-55-enemy_ashwing_matriarch0",
+        "hp": 13,
+        "max": 95,
+        "uses": 1,
+        "pending": "action_ashwing_matriarch_special",
+        "sealed": false,
+        "distance": 32.541231279249686,
+        "sight": true
+      }
+    },
+    {
+      "scene": "cave",
+      "run": 15,
+      "floor": 55,
+      "hp": 100,
+      "mana": 77.09417919995886,
+      "energy": 0.6230000000000021,
+      "x": 0.7055586160431796,
+      "y": 0.5944398537130086,
+      "clock": 16628.291699986516,
+      "xp": 9616,
+      "level": 32,
+      "gold": 265,
+      "weapon": "weapon_sword_steel",
+      "integrity": 73,
+      "dead": false,
+      "guard": false,
+      "bag": {
+        "item_material_leather": 144,
+        "item_blackstone_corrupted_shard": 29,
+        "item_material_fiber": 80,
+        "item_material_sinew": 57,
+        "item_material_grub_meat": 22,
+        "item_material_frost_core": 127,
+        "item_material_void_ichor": 69,
+        "item_material_white_pelt": 22,
+        "item_material_lurker_eye": 3,
+        "item_essence_void": 5,
+        "item_material_rot_gland": 68,
+        "item_material_shade_ash": 86,
+        "item_material_night_essence": 13,
+        "item_material_iron_ore": 50,
+        "item_material_abyssal_fang": 26,
+        "item_material_phantom_essence": 8,
+        "item_material_copper_ore": 22,
+        "item_material_chitin": 129,
+        "item_essence_arcane": 2,
+        "item_crop_wheat": 18,
+        "item_material_stone": 128,
+        "item_material_ember_fang": 119,
+        "item_essence_fire": 53,
+        "item_material_gears": 135,
+        "item_material_spark_dust": 117,
+        "item_acc_charm_thandra": 1,
+        "item_material_magma_chitin": 59,
+        "item_essence_lightning": 8,
+        "item_material_chitin_plate": 9,
+        "item_material_warden_core": 7,
+        "item_acc_amulet_senya": 1,
+        "item_material_turret_core": 11,
+        "item_material_wyrmling_scale": 59,
+        "item_material_bromecian_alloy": 45,
+        "item_acc_amulet_anya": 1,
+        "item_acc_ring_rootguard": 1,
+        "item_consumable_potion_hp_small": 1
+      },
+      "carried": [],
+      "kills": 1,
+      "totalKills": 2455,
+      "nearby": 5,
+      "imminent": false,
+      "enemy": {
+        "id": "15-55-enemy_ashwing_matriarch0",
+        "hp": 0,
+        "max": 95,
+        "uses": 1,
+        "pending": "action_ashwing_matriarch_special",
+        "sealed": false,
+        "distance": 32.541231279249686,
+        "sight": true
+      }
+    }
+  ],
+  "errors": [],
+  "start": {
+    "scene": "cave",
+    "run": 15,
+    "floor": 57,
+    "hp": 100,
+    "mana": 63.09417919995886,
+    "energy": 12.666,
+    "x": 0.35463700551472854,
+    "y": 0.7319333806167962,
+    "clock": 16612.31319998649,
+    "xp": 9406,
+    "level": 32,
+    "gold": 265,
+    "weapon": "weapon_sword_steel",
+    "integrity": 77,
+    "dead": false,
+    "guard": false,
+    "bag": {
+      "item_material_leather": 144,
+      "item_blackstone_corrupted_shard": 29,
+      "item_material_fiber": 80,
+      "item_material_sinew": 56,
+      "item_material_grub_meat": 22,
+      "item_material_frost_core": 127,
+      "item_material_void_ichor": 69,
+      "item_material_white_pelt": 22,
+      "item_material_lurker_eye": 3,
+      "item_essence_void": 5,
+      "item_material_rot_gland": 68,
+      "item_material_shade_ash": 86,
+      "item_material_night_essence": 13,
+      "item_material_iron_ore": 50,
+      "item_material_abyssal_fang": 26,
+      "item_material_phantom_essence": 8,
+      "item_material_copper_ore": 22,
+      "item_material_chitin": 129,
+      "item_essence_arcane": 2,
+      "item_crop_wheat": 18,
+      "item_material_stone": 128,
+      "item_material_ember_fang": 119,
+      "item_essence_fire": 53,
+      "item_material_gears": 135,
+      "item_material_spark_dust": 117,
+      "item_acc_charm_thandra": 1,
+      "item_material_magma_chitin": 59,
+      "item_essence_lightning": 8,
+      "item_material_chitin_plate": 9,
+      "item_material_warden_core": 7,
+      "item_acc_amulet_senya": 1,
+      "item_material_turret_core": 11,
+      "item_material_wyrmling_scale": 59,
+      "item_material_bromecian_alloy": 45,
+      "item_acc_amulet_anya": 1,
+      "item_acc_ring_rootguard": 1,
+      "item_consumable_potion_hp_small": 1
+    },
+    "carried": [],
+    "kills": 0,
+    "totalKills": 2454,
+    "nearby": 3,
+    "imminent": true,
+    "enemy": null
+  },
+  "arrival": {
+    "scene": "cave",
+    "run": 15,
+    "floor": 55,
+    "hp": 100,
+    "mana": 75.09417919995886,
+    "energy": 24.601400000095357,
+    "x": 0.5,
+    "y": 0.6,
+    "clock": 16618.280899986545,
+    "xp": 9406,
+    "level": 32,
+    "gold": 265,
+    "weapon": "weapon_sword_steel",
+    "integrity": 77,
+    "dead": false,
+    "guard": false,
+    "bag": {
+      "item_material_leather": 144,
+      "item_blackstone_corrupted_shard": 29,
+      "item_material_fiber": 80,
+      "item_material_sinew": 56,
+      "item_material_grub_meat": 22,
+      "item_material_frost_core": 127,
+      "item_material_void_ichor": 69,
+      "item_material_white_pelt": 22,
+      "item_material_lurker_eye": 3,
+      "item_essence_void": 5,
+      "item_material_rot_gland": 68,
+      "item_material_shade_ash": 86,
+      "item_material_night_essence": 13,
+      "item_material_iron_ore": 50,
+      "item_material_abyssal_fang": 26,
+      "item_material_phantom_essence": 8,
+      "item_material_copper_ore": 22,
+      "item_material_chitin": 129,
+      "item_essence_arcane": 2,
+      "item_crop_wheat": 18,
+      "item_material_stone": 128,
+      "item_material_ember_fang": 119,
+      "item_essence_fire": 53,
+      "item_material_gears": 135,
+      "item_material_spark_dust": 117,
+      "item_acc_charm_thandra": 1,
+      "item_material_magma_chitin": 59,
+      "item_essence_lightning": 8,
+      "item_material_chitin_plate": 9,
+      "item_material_warden_core": 7,
+      "item_acc_amulet_senya": 1,
+      "item_material_turret_core": 11,
+      "item_material_wyrmling_scale": 59,
+      "item_material_bromecian_alloy": 45,
+      "item_acc_amulet_anya": 1,
+      "item_acc_ring_rootguard": 1,
+      "item_consumable_potion_hp_small": 1
+    },
+    "carried": [],
+    "kills": 0,
+    "totalKills": 2454,
+    "nearby": 0,
+    "imminent": false,
+    "enemy": {
+      "id": "15-55-enemy_ashwing_matriarch0",
+      "hp": 95,
+      "max": 95,
+      "uses": 0,
+      "pending": null,
+      "sealed": false,
+      "distance": 830.9285408505355,
+      "sight": true
+    }
+  },
+  "final": {
+    "scene": "cave",
+    "run": 15,
+    "floor": 55,
+    "hp": 100,
+    "mana": 77.09417919995886,
+    "energy": 0.6230000000000021,
+    "x": 0.7055586160431796,
+    "y": 0.5944398537130086,
+    "clock": 16628.291699986516,
+    "xp": 9616,
+    "level": 32,
+    "gold": 265,
+    "weapon": "weapon_sword_steel",
+    "integrity": 73,
+    "dead": false,
+    "guard": false,
+    "bag": {
+      "item_material_leather": 144,
+      "item_blackstone_corrupted_shard": 29,
+      "item_material_fiber": 80,
+      "item_material_sinew": 57,
+      "item_material_grub_meat": 22,
+      "item_material_frost_core": 127,
+      "item_material_void_ichor": 69,
+      "item_material_white_pelt": 22,
+      "item_material_lurker_eye": 3,
+      "item_essence_void": 5,
+      "item_material_rot_gland": 68,
+      "item_material_shade_ash": 86,
+      "item_material_night_essence": 13,
+      "item_material_iron_ore": 50,
+      "item_material_abyssal_fang": 26,
+      "item_material_phantom_essence": 8,
+      "item_material_copper_ore": 22,
+      "item_material_chitin": 129,
+      "item_essence_arcane": 2,
+      "item_crop_wheat": 18,
+      "item_material_stone": 128,
+      "item_material_ember_fang": 119,
+      "item_essence_fire": 53,
+      "item_material_gears": 135,
+      "item_material_spark_dust": 117,
+      "item_acc_charm_thandra": 1,
+      "item_material_magma_chitin": 59,
+      "item_essence_lightning": 8,
+      "item_material_chitin_plate": 9,
+      "item_material_warden_core": 7,
+      "item_acc_amulet_senya": 1,
+      "item_material_turret_core": 11,
+      "item_material_wyrmling_scale": 59,
+      "item_material_bromecian_alloy": 45,
+      "item_acc_amulet_anya": 1,
+      "item_acc_ring_rootguard": 1,
+      "item_consumable_potion_hp_small": 1
+    },
+    "carried": [],
+    "kills": 1,
+    "totalKills": 2455,
+    "nearby": 5,
+    "imminent": false,
+    "enemy": {
+      "id": "15-55-enemy_ashwing_matriarch0",
+      "hp": 0,
+      "max": 95,
+      "uses": 1,
+      "pending": "action_ashwing_matriarch_special",
+      "sealed": false,
+      "distance": 32.541231279249686,
+      "sight": true
+    }
+  },
+  "saved": {
+    "xp": 9616,
+    "kills": 1,
+    "foe": 0
+  },
+  "restored": {
+    "scene": "cave",
+    "run": 15,
+    "floor": 55,
+    "hp": 90,
+    "mana": 77.09417919995886,
+    "energy": 1.8258000001907368,
+    "x": 0.7055586160431796,
+    "y": 0.5944398537130086,
+    "clock": 16628.89309998661,
+    "xp": 9616,
+    "level": 32,
+    "gold": 265,
+    "weapon": "weapon_sword_steel",
+    "integrity": 73,
+    "dead": false,
+    "guard": false,
+    "bag": {
+      "item_material_leather": 144,
+      "item_blackstone_corrupted_shard": 29,
+      "item_material_fiber": 80,
+      "item_material_sinew": 57,
+      "item_material_grub_meat": 22,
+      "item_material_frost_core": 127,
+      "item_material_void_ichor": 69,
+      "item_material_white_pelt": 22,
+      "item_material_lurker_eye": 3,
+      "item_essence_void": 5,
+      "item_material_rot_gland": 68,
+      "item_material_shade_ash": 86,
+      "item_material_night_essence": 13,
+      "item_material_iron_ore": 50,
+      "item_material_abyssal_fang": 26,
+      "item_material_phantom_essence": 8,
+      "item_material_copper_ore": 22,
+      "item_material_chitin": 129,
+      "item_essence_arcane": 2,
+      "item_crop_wheat": 18,
+      "item_material_stone": 128,
+      "item_material_ember_fang": 119,
+      "item_essence_fire": 53,
+      "item_material_gears": 135,
+      "item_material_spark_dust": 117,
+      "item_acc_charm_thandra": 1,
+      "item_material_magma_chitin": 59,
+      "item_essence_lightning": 8,
+      "item_material_chitin_plate": 9,
+      "item_material_warden_core": 7,
+      "item_acc_amulet_senya": 1,
+      "item_material_turret_core": 11,
+      "item_material_wyrmling_scale": 59,
+      "item_material_bromecian_alloy": 45,
+      "item_acc_amulet_anya": 1,
+      "item_acc_ring_rootguard": 1,
+      "item_consumable_potion_hp_small": 1
+    },
+    "carried": [],
+    "kills": 1,
+    "totalKills": 2455,
+    "nearby": 5,
+    "imminent": false,
+    "enemy": {
+      "id": "15-55-enemy_ashwing_matriarch0",
+      "hp": 0,
+      "max": 95,
+      "uses": 1,
+      "pending": "action_ashwing_matriarch_special",
+      "sealed": false,
+      "distance": 32.541231279249686,
+      "sight": true
+    }
+  }
+}

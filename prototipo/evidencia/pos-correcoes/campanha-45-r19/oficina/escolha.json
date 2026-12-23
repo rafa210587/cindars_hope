@@ -1,0 +1,156 @@
+{
+  "source": "prototipo/evidencia/pos-correcoes/campanha-45-r19/oficina/apos-producao.json",
+  "hash": "cecb6aeeb65f86fc7db0b0b56493cd0895dfb5d44329e97efd712684189c75b5",
+  "mode": "escolha",
+  "steps": [
+    {
+      "action": "Checkpoint de origem",
+      "state": {
+        "scene": "interior",
+        "house": "House_AlchemyLab",
+        "door": null,
+        "panel": "",
+        "floor": 41,
+        "run": 19,
+        "x": 0.4722222222222222,
+        "y": 0.6541979166666666,
+        "hp": 53,
+        "mana": 100,
+        "energy": 100,
+        "day": 667,
+        "clock": 40057.60360001185,
+        "dead": false,
+        "gold": 5670,
+        "level": 62,
+        "xp": 18696,
+        "weapon": "weapon_sword_steel",
+        "integrity": 99,
+        "station": 4,
+        "fang": 214,
+        "fiber": 333,
+        "oil": 1,
+        "free": 1,
+        "arrows": 3,
+        "kills": {
+          "hound": 46,
+          "shambler": 114
+        },
+        "target": null
+      }
+    },
+    {
+      "action": "Chegada à sombra do juramento no andar 65",
+      "state": {
+        "scene": "cave",
+        "house": null,
+        "door": null,
+        "panel": "",
+        "floor": 65,
+        "run": 19,
+        "x": 0.7134068050506789,
+        "y": 0.47155645909064825,
+        "hp": 90,
+        "mana": 100,
+        "energy": 87.7075299996376,
+        "day": 668,
+        "clock": 40076.02460001159,
+        "dead": false,
+        "gold": 6120,
+        "level": 62,
+        "xp": 18923,
+        "weapon": "weapon_bow_basic",
+        "integrity": 9,
+        "station": 4,
+        "fang": 214,
+        "fiber": 333,
+        "oil": 1,
+        "free": 0,
+        "arrows": 1,
+        "kills": {
+          "hound": 46,
+          "shambler": 114
+        },
+        "target": null,
+        "enemies": [
+          {
+            "id": "19-65-e5",
+            "hp": 0,
+            "max": 87,
+            "type": "enemy_oathless_shade",
+            "distance": 41.659601680184366,
+            "sight": true,
+            "inReach": false,
+            "recover": 40076.02600001169,
+            "screen": true
+          },
+          {
+            "id": "19-65-e6",
+            "hp": 87,
+            "max": 87,
+            "type": "enemy_oathless_shade",
+            "distance": 69.66624178835424,
+            "sight": true,
+            "inReach": true,
+            "recover": 38806.103500009485,
+            "screen": true
+          },
+          {
+            "id": "19-65-e7",
+            "hp": 87,
+            "max": 87,
+            "type": "enemy_oathless_shade",
+            "distance": 30.878994890111496,
+            "sight": true,
+            "inReach": true,
+            "recover": 38805.19750000948,
+            "screen": true
+          },
+          {
+            "id": "19-65-e8",
+            "hp": 0,
+            "max": 87,
+            "type": "enemy_oathless_shade",
+            "distance": 23.653695800524535,
+            "sight": true,
+            "inReach": false,
+            "screen": true
+          },
+          {
+            "id": "19-65-e9",
+            "hp": 87,
+            "max": 87,
+            "type": "enemy_oathless_shade",
+            "distance": 330.3406178701598,
+            "sight": false,
+            "inReach": false,
+            "screen": false
+          },
+          {
+            "id": "19-65-e10",
+            "hp": 21,
+            "max": 87,
+            "type": "enemy_oathless_shade",
+            "distance": 576.3315543932649,
+            "sight": false,
+            "inReach": false,
+            "recover": 38802.20150000947,
+            "screen": false
+          },
+          {
+            "id": "19-65-e52",
+            "hp": 0,
+            "max": 87,
+            "type": "enemy_oathless_shade",
+            "distance": 1405.0087552082935,
+            "sight": true,
+            "inReach": false,
+            "recover": 37991.78880000655,
+            "screen": false
+          }
+        ]
+      }
+    }
+  ],
+  "errors": [],
+  "enemy": "19-65-e6"
+}

@@ -1,0 +1,1594 @@
+{
+  "trees": [
+    {
+      "name": "Corpo a corpo",
+      "title": "Aço profundo",
+      "desc": "Ler a guarda, abrir uma brecha e escolher entre proteger e avançar.",
+      "color": "#f2a469",
+      "nodes": [
+        {
+          "id": 1,
+          "label": "Avanço de Aço",
+          "effect": "Dê um passo até o alcance da arma e freie no primeiro alvo.",
+          "fx": "O pé dianteiro finca e a lâmina deixa um risco curto."
+        },
+        {
+          "id": 2,
+          "label": "Pegada de Ferro",
+          "effect": "O primeiro ataque após uma esquiva custa menos vigor."
+        },
+        {
+          "id": 3,
+          "label": "Guarda de Travessia",
+          "effect": "Cubra um aliado próximo até o próximo impacto.",
+          "fx": "Deslize de lado e forme uma cunha azul com o antebraço."
+        },
+        {
+          "id": 4,
+          "label": "Fluxo de Duas Lâminas",
+          "effect": "Alternar as mãos acelera a recuperação do segundo golpe."
+        },
+        {
+          "id": 5,
+          "label": "Corte Giratório",
+          "effect": "Afaste inimigos ao redor sem deslocar chefes.",
+          "fx": "Giro com pivô no calcanhar e meia-lua de poeira."
+        },
+        {
+          "id": 6,
+          "label": "Corte da Mão Secundária",
+          "effect": "Interrompa uma preparação leve com a mão livre ou o pomo.",
+          "fx": "O tronco cruza a guarda e uma faísca pontual assinala a interrupção."
+        },
+        {
+          "id": 7,
+          "label": "Base de Pedra",
+          "effect": "Manter a posição contra um impacto reduz a perda de postura."
+        },
+        {
+          "id": 8,
+          "label": "Grito de Desafio",
+          "effect": "Desvie para si a atenção de um agressor comum por 2 s.",
+          "fx": "O peito se abre e três ondas curtas alcançam a criatura."
+        },
+        {
+          "id": 9,
+          "label": "Ímpeto de Duas Mãos",
+          "effect": "Acertar com a ponta do arco de uma arma pesada aumenta a quebra de postura."
+        },
+        {
+          "id": 10,
+          "label": "Martelo da Muralha",
+          "effect": "Golpeie o chão e rompa a postura em uma faixa frontal. Chefes acumulam desequilíbrio.",
+          "fx": "Erga a arma com os dois braços. A queda levanta placas de rocha em sequência."
+        },
+        {
+          "id": 11,
+          "label": "Arrancada de Combate",
+          "effect": "Atravesse uma abertura e saia em guarda.",
+          "fx": "Inclinação baixa, dois apoios rápidos e uma freada lateral."
+        },
+        {
+          "id": 12,
+          "label": "Treino de Esquiva",
+          "effect": "Esquiva precisa devolve parte do vigor gasto, uma vez por ataque."
+        },
+        {
+          "id": 13,
+          "label": "Salto Devastador",
+          "effect": "Salte para uma célula livre e empurre inimigos menores para fora do centro.",
+          "fx": "Agachamento, sombra no destino e aterrissagem assimétrica."
+        },
+        {
+          "id": 14,
+          "label": "Postura Guardada",
+          "effect": "O primeiro bloqueio depois de parar recebe estabilidade extra."
+        },
+        {
+          "id": 15,
+          "label": "Sentença do Pomo",
+          "effect": "Ataque um inimigo vulnerável e prolongue a abertura uma vez.",
+          "fx": "Inverta a empunhadura e marque o ponto de choque com um losango."
+        },
+        {
+          "id": 16,
+          "label": "Investida Quebra-Guarda",
+          "effect": "Atravesse a primeira defesa e detenha-se diante da segunda.",
+          "fx": "Ombro à frente, fragmentos de guarda voam para trás."
+        },
+        {
+          "id": 17,
+          "label": "Ritmo de Batalha",
+          "effect": "Três acertos alternados preparam uma recuperação curta no golpe seguinte."
+        },
+        {
+          "id": 18,
+          "label": "Mesa Virada",
+          "effect": "Apare um projétil simples e devolva-o na direção da mira.",
+          "fx": "Incline a arma e mostre o desvio em dois traços unidos."
+        },
+        {
+          "id": 19,
+          "label": "Sangue Frio",
+          "effect": "Uma aparada perfeita impede o próximo recuo leve."
+        },
+        {
+          "id": 20,
+          "label": "Segundo Ímpeto",
+          "effect": "Após acertar, encadeie outra técnica sem a recuperação da primeira. Não reinicia recargas.",
+          "fx": "A postura congela por um instante. Uma silhueta de cobre termina o gesto anterior enquanto o herói já mudou de apoio."
+        },
+        {
+          "id": 21,
+          "label": "Círculo de Ferro",
+          "effect": "Faça guarda móvel em torno de um aliado por 3 s.",
+          "fx": "Desloque-se em arco com a arma atravessada entre os dois."
+        },
+        {
+          "id": 22,
+          "label": "Fio Persistente",
+          "effect": "O último golpe de uma sequência rota deixa postura parcial no alvo."
+        },
+        {
+          "id": 23,
+          "label": "Fenda Ascendente",
+          "effect": "Levante um alvo leve e exponha o ponto fraco de um grande.",
+          "fx": "Ponta baixa, extensão dos joelhos e corte vertical âmbar."
+        },
+        {
+          "id": 24,
+          "label": "Mestre do Compasso",
+          "effect": "Mudar de alvo no tempo certo preserva uma carga de ritmo."
+        },
+        {
+          "id": 25,
+          "label": "Passo do Guardião",
+          "effect": "Intercepte a próxima investida que cruzar a linha escolhida.",
+          "fx": "Pé de trás trava e uma barreira estreita inclina com o choque."
+        },
+        {
+          "id": 26,
+          "label": "Cerco Curto",
+          "effect": "Imobilize a rota lateral de um inimigo com duas investidas oblíquas.",
+          "fx": "Dois passos desenham uma tesoura no piso."
+        },
+        {
+          "id": 27,
+          "label": "Julgamento Sereno",
+          "effect": "Aparar durante uma abertura restaura vigor em vez de gerar mais dano."
+        },
+        {
+          "id": 28,
+          "label": "Quebra de Linha",
+          "effect": "Atravesse dois alvos já desequilibrados e una as brechas.",
+          "fx": "A capa acompanha o giro. Duas marcas se partem simultaneamente."
+        },
+        {
+          "id": 29,
+          "label": "Fúria Contida",
+          "effect": "Guardas rompidas fortalecem a primeira pancada pesada, sem acumular."
+        },
+        {
+          "id": 30,
+          "label": "Voto do Aço Profundo",
+          "effect": "Por 8 s, Kanthor converte aparadas em proteção ou Kaand converte quebras em golpes extras. Escolha um voto no descanso.",
+          "fx": "Crave a arma, sele o voto e erga o corpo. Escudos azuis se fecham ou fissuras rubras avançam a cada golpe."
+        }
+      ]
+    },
+    {
+      "name": "À distância",
+      "title": "Três Luas",
+      "desc": "Marcar uma presa e usar a geometria do cenário para escolher o disparo.",
+      "color": "#a3d895",
+      "nodes": [
+        {
+          "id": 1,
+          "label": "Presa Marcada",
+          "effect": "Marque um alvo visível por 8 s. O próximo disparo mostra o ponto de entrada.",
+          "fx": "Estenda dois dedos e feche um crescente sobre a presa."
+        },
+        {
+          "id": 2,
+          "label": "Mira Longa",
+          "effect": "A mira estabiliza mais cedo se o arqueiro não se mover."
+        },
+        {
+          "id": 3,
+          "label": "Disparo Carregado",
+          "effect": "Segure para aumentar a penetração e solte antes de perder firmeza.",
+          "fx": "O cotovelo recua, a corda tensiona e o ombro cede ao soltar."
+        },
+        {
+          "id": 4,
+          "label": "Encaixe Rápido",
+          "effect": "Após atingir uma marca, a próxima preparação de flecha é mais curta."
+        },
+        {
+          "id": 5,
+          "label": "Tiro Triplo",
+          "effect": "Abra um leque que só atinge cada inimigo uma vez.",
+          "fx": "Três penas se abrem na mão e os rastros se separam."
+        },
+        {
+          "id": 6,
+          "label": "Flecha Sangrante",
+          "effect": "Aplique uma ferida que reage ao deslocamento do alvo.",
+          "fx": "Gire a haste e mostre dois cortes curtos no impacto."
+        },
+        {
+          "id": 7,
+          "label": "Mão Firme",
+          "effect": "Tomar um golpe leve mantém parte da carga da mira."
+        },
+        {
+          "id": 8,
+          "label": "Linha Perfurante",
+          "effect": "Perfure até três inimigos alinhados, com dano decrescente.",
+          "fx": "Abaixe o centro de peso e solte um traço de ponta branca."
+        },
+        {
+          "id": 9,
+          "label": "Passos de Caça",
+          "effect": "Caminhar lateralmente com a mira erguida custa menos vigor."
+        },
+        {
+          "id": 10,
+          "label": "Chuva da Lua Nova",
+          "effect": "Cubra uma área com duas salvas. A segunda segue a presa marcada dentro da zona.",
+          "fx": "Aponte para cima. Sombras pontilham o chão antes das duas quedas diagonais."
+        },
+        {
+          "id": 11,
+          "label": "Tiro de Recuo",
+          "effect": "Salte um passo para trás e dispare ao aterrissar.",
+          "fx": "O pé empurra o chão e a corda solta quando o calcanhar toca o piso."
+        },
+        {
+          "id": 12,
+          "label": "Olho de Trilheiro",
+          "effect": "A marca persiste por mais tempo ao perder visão, sem permitir tiro por paredes."
+        },
+        {
+          "id": 13,
+          "label": "Pino da Caçada",
+          "effect": "Prenda um inimigo leve ao chão. Grandes sofrem lentidão.",
+          "fx": "Um tiro baixo costura a sombra ao piso."
+        },
+        {
+          "id": 14,
+          "label": "Afinação de Projétil",
+          "effect": "A primeira colisão reduz menos o dano de tiros perfurantes."
+        },
+        {
+          "id": 15,
+          "label": "Flecha de Sino",
+          "effect": "Atraia patrulhas para o impacto longe do grupo.",
+          "fx": "Uma ponta oca vibra e anéis curtos batem na parede."
+        },
+        {
+          "id": 16,
+          "label": "Ricochete Lunar",
+          "effect": "Escolha uma superfície e faça um disparo com um único desvio visível.",
+          "fx": "Incline o arco. Uma prévia quebrada confirma o ângulo."
+        },
+        {
+          "id": 17,
+          "label": "Foco da Águia",
+          "effect": "Acertar a marca sem sofrer dano recupera parte da precisão."
+        },
+        {
+          "id": 18,
+          "label": "Flecha de Bruma",
+          "effect": "Erga uma cortina que atrapalha tiros hostis de fora.",
+          "fx": "Um facho baixo se desfaz numa faixa de névoa rente ao chão."
+        },
+        {
+          "id": 19,
+          "label": "Contagem de Penas",
+          "effect": "O último tiro de uma série retorna parte do vigor se atingir uma presa."
+        },
+        {
+          "id": 20,
+          "label": "Eclipse de Caça",
+          "effect": "Consuma uma marca para atingir três ângulos da mesma presa e espalhar marcas menores.",
+          "fx": "As três luas alinham-se. A primeira seta projeta duas sombras que retornam pelos lados."
+        },
+        {
+          "id": 21,
+          "label": "Tiro de Cobertura",
+          "effect": "Interrompa a investida contra um aliado ou proteja a própria retirada.",
+          "fx": "Troque o apoio e solte pela lateral do corpo."
+        },
+        {
+          "id": 22,
+          "label": "Pulso do Batedor",
+          "effect": "Tiros lançados após uma corrida curta recuperam estabilidade mais rápido."
+        },
+        {
+          "id": 23,
+          "label": "Corda de Resgate",
+          "effect": "Puxe o herói até um ponto seguro visível, sem atravessar terreno bloqueado.",
+          "fx": "Uma linha estica, o quadril acompanha e os pés deslizam ao chegar."
+        },
+        {
+          "id": 24,
+          "label": "Olho do Vendaval",
+          "effect": "Alvos em movimento transversal recebem marcas mais duradouras."
+        },
+        {
+          "id": 25,
+          "label": "Ponta de Cristal",
+          "effect": "Quebre uma ponta no piso para revelar criaturas ocultas por um instante.",
+          "fx": "O cristal abre em pétalas baixas que iluminam pegadas."
+        },
+        {
+          "id": 26,
+          "label": "Caçada em Espiral",
+          "effect": "Dispare em movimento contra até três presas já marcadas.",
+          "fx": "Três giros de ombro formam arcos independentes."
+        },
+        {
+          "id": 27,
+          "label": "Geometria Lunar",
+          "effect": "Ricochete em alvo marcado preserva a marca uma vez."
+        },
+        {
+          "id": 28,
+          "label": "Disparo do Horizonte",
+          "effect": "Canalize uma flecha de longo alcance que atravessa uma fileira visível.",
+          "fx": "A câmera fica estável e o rastro afina à medida que avança."
+        },
+        {
+          "id": 29,
+          "label": "Fôlego da Vigília",
+          "effect": "Derrubar uma presa recupera vigor com recarga interna."
+        },
+        {
+          "id": 30,
+          "label": "Caçada das Três Luas",
+          "effect": "Durante 8 s, três disparos contra a presa deixam ecos. O terceiro reúne os ecos em um impacto e transfere a marca se ela cair.",
+          "fx": "Três crescentes orbitam a presa e se apagam um por disparo. No fim, as órbitas fecham em um único ponto."
+        }
+      ]
+    },
+    {
+      "name": "Magia",
+      "title": "Sementes arcanas",
+      "desc": "Preparar um elemento e transformá-lo com o próximo feitiço ou proteger a dupla.",
+      "color": "#b7afff",
+      "nodes": [
+        {
+          "id": 1,
+          "label": "Fagulha Ígnea",
+          "effect": "Acenda um foco de calor no primeiro alvo atingido.",
+          "fx": "Uma pinça dos dedos lança uma brasa com cauda quebrada."
+        },
+        {
+          "id": 2,
+          "label": "Fio Arcano",
+          "effect": "Alternar elementos reduz o custo da próxima magia básica."
+        },
+        {
+          "id": 3,
+          "label": "Laço de Gelo",
+          "effect": "Prenda pés de inimigos leves e freie os maiores.",
+          "fx": "Puxe as mãos em sentidos opostos e feche cristais nos tornozelos."
+        },
+        {
+          "id": 4,
+          "label": "Poço de Mana",
+          "effect": "Fora de perigo, a primeira pausa de canalização restaura mana."
+        },
+        {
+          "id": 5,
+          "label": "Chama Breve",
+          "effect": "Varra um cone curto que consome gelo para gerar vapor.",
+          "fx": "A mão varre de baixo para cima em três línguas de fogo."
+        },
+        {
+          "id": 6,
+          "label": "Guarda Elemental",
+          "effect": "Erga um escudo do último elemento usado por 3 s.",
+          "fx": "Gire o pulso e dobre uma placa translúcida sobre o antebraço."
+        },
+        {
+          "id": 7,
+          "label": "Canalização Rápida",
+          "effect": "Depois de dissipar um efeito, reduza o preparo do próximo feitiço."
+        },
+        {
+          "id": 8,
+          "label": "Rajada Gélida",
+          "effect": "Projete uma onda fria que desacelera a frente inimiga.",
+          "fx": "Abra os braços e faça lâminas de gelo inclinarem na direção do fluxo."
+        },
+        {
+          "id": 9,
+          "label": "Domínio do Raio Arcano",
+          "effect": "Acertos consecutivos com o raio estabilizam seu custo."
+        },
+        {
+          "id": 10,
+          "label": "Corrente Relâmpago",
+          "effect": "Salte por até quatro alvos. Superfícies molhadas ampliam um salto, sem repetir alvos.",
+          "fx": "Dois dedos traçam um zigue-zague. Cada bifurcação nasce apenas quando a anterior atinge."
+        },
+        {
+          "id": 11,
+          "label": "Nuvem Tóxica",
+          "effect": "Crie uma nuvem sustentada que contorna o herói e o aliado.",
+          "fx": "Quebre uma esfera na palma. A fumaça espirala ao redor de duas ilhas limpas."
+        },
+        {
+          "id": 12,
+          "label": "Escultura Arcana",
+          "effect": "Áreas persistentes deixam uma pequena passagem de saída ao aliado."
+        },
+        {
+          "id": 13,
+          "label": "Sigilos Lentificantes",
+          "effect": "Coloque duas runas que formam uma faixa de lentidão.",
+          "fx": "Desenhe dois pontos com as mãos e una-os por linhas no piso."
+        },
+        {
+          "id": 14,
+          "label": "Memória do Gelo",
+          "effect": "O degelo prolonga o estado molhado, sem repetir imobilização."
+        },
+        {
+          "id": 15,
+          "label": "Sopro de Anya",
+          "effect": "Consuma um foco elemental para curar o herói ou seu aliado ferido.",
+          "fx": "A mão recolhe uma luz do alvo e a abre como folha sobre a ferida."
+        },
+        {
+          "id": 16,
+          "label": "Passagem de Cinza",
+          "effect": "Desloque-se para uma posição visível e deixe uma brasa no ponto de saída.",
+          "fx": "O manto fecha e reabre apontando para a nova direção."
+        },
+        {
+          "id": 17,
+          "label": "Vontade Ancorada",
+          "effect": "O primeiro dano leve não quebra a concentração."
+        },
+        {
+          "id": 18,
+          "label": "Cúpula de Vidro",
+          "effect": "Sustente uma barreira frontal que armazena um projétil mágico simples.",
+          "fx": "Erga as palmas e revele o impacto como uma trinca circular."
+        },
+        {
+          "id": 19,
+          "label": "Equilíbrio Térmico",
+          "effect": "Uma reação entre opostos devolve mana uma vez por alvo."
+        },
+        {
+          "id": 20,
+          "label": "Confluência Elemental",
+          "effect": "Combine os últimos dois elementos. Gelo e raio criam uma tempestade, fogo e gelo criam vapor, fogo e raio causam ruptura.",
+          "fx": "As mãos sustentam formas diferentes que colidem no chão e deixam um símbolo legível para cada reação."
+        },
+        {
+          "id": 21,
+          "label": "Purificação da Fonte",
+          "effect": "Remova um efeito negativo e deixe um campo curto de resistência.",
+          "fx": "Ajoelhe e expulse manchas escuras por uma onda branca."
+        },
+        {
+          "id": 22,
+          "label": "Raiz Serena",
+          "effect": "Ao concluir uma canalização, ganhe estabilidade contra interrupção."
+        },
+        {
+          "id": 23,
+          "label": "Lança de Aurora",
+          "effect": "Perfure uma linha e quebre proteções mágicas frágeis.",
+          "fx": "Junte as mãos acima do ombro e estenda uma ponta luminosa."
+        },
+        {
+          "id": 24,
+          "label": "Eco de Senya",
+          "effect": "Consumir calor em um alvo vulnerável aumenta o próximo pulso."
+        },
+        {
+          "id": 25,
+          "label": "Ruptura de Cristal",
+          "effect": "Desfaça gelo próximo para lançar estilhaços em direção à mira.",
+          "fx": "Feche o punho e faça cada cristal se partir do centro para fora."
+        },
+        {
+          "id": 26,
+          "label": "Véu de Anya",
+          "effect": "Compartilhe uma barreira com o aliado ou concentre-a em si.",
+          "fx": "Dois arcos verdes se unem por um fio de luz."
+        },
+        {
+          "id": 27,
+          "label": "Pacto de Quietude",
+          "effect": "Manter um campo até o fim reduz o custo do próximo campo."
+        },
+        {
+          "id": 28,
+          "label": "Estrela Cadente",
+          "effect": "Marque uma célula e derrube nela um núcleo de energia após um aviso curto.",
+          "fx": "Dedo aponta para o piso. Uma sombra contrai antes do clarão vertical."
+        },
+        {
+          "id": 29,
+          "label": "Reserva Astral",
+          "effect": "Gastar mana em sequência prepara um desconto, sem acúmulo infinito."
+        },
+        {
+          "id": 30,
+          "label": "Semente Arcana",
+          "effect": "Depois de gastar 35% da mana, invoque Anya para purificar e proteger ou Senya para amplificar e repetir a próxima reação. Escolha no descanso.",
+          "fx": "A semente cresce entre as mãos. Uma árvore branca cobre a dupla ou uma flor violeta implode sobre a área escolhida."
+        }
+      ]
+    },
+    {
+      "name": "Sobrevivência",
+      "title": "Trilha de Telisandra",
+      "desc": "Usar o ambiente para preparar passagem, resgatar e inverter uma emboscada.",
+      "color": "#6cd5c2",
+      "nodes": [
+        {
+          "id": 1,
+          "label": "Instinto de Sobrevivência",
+          "effect": "Leia pegadas, perigos e um abrigo próximo no chão explorado.",
+          "fx": "Ajoelhe e toque o piso. As pegadas aparecem em ordem de passagem."
+        },
+        {
+          "id": 2,
+          "label": "Pulmões da Caverna",
+          "effect": "Reduza a perda de vigor em corredores hostis."
+        },
+        {
+          "id": 3,
+          "label": "Isca Improvisada",
+          "effect": "Consuma uma isca para afastar inimigos distraíveis.",
+          "fx": "Jogue por baixo e mostre o quique seguido de círculos de cheiro."
+        },
+        {
+          "id": 4,
+          "label": "Pele Dura",
+          "effect": "O primeiro contato com espinhos causa menos dano."
+        },
+        {
+          "id": 5,
+          "label": "Kit de Emergência",
+          "effect": "Consuma uma bandagem para estancar sangramento em si ou no aliado.",
+          "fx": "Aperte o pano e faça o nó acompanhar o membro ferido."
+        },
+        {
+          "id": 6,
+          "label": "Sinal de Retirada",
+          "effect": "Chame o companheiro e ganhe um breve impulso de fuga.",
+          "fx": "Assobie, aponte para trás e abra uma seta de poeira."
+        },
+        {
+          "id": 7,
+          "label": "Passo Seguro",
+          "effect": "Pisos instáveis demoram mais para punir o primeiro passo."
+        },
+        {
+          "id": 8,
+          "label": "Laço de Raízes",
+          "effect": "Prepare uma única armadilha vegetal que prende o primeiro perseguidor.",
+          "fx": "Estique um cordão e enterre as pontas. Raízes sobem só ao contato."
+        },
+        {
+          "id": 9,
+          "label": "Rações Curtas",
+          "effect": "O primeiro alimento após um combate prolongado sustenta por mais tempo."
+        },
+        {
+          "id": 10,
+          "label": "Campo Seguro",
+          "effect": "Monte uma área sustentada que corta o primeiro efeito de terreno e acelera recuperação fora de combate.",
+          "fx": "Firme três estacas. O triângulo cresce no piso e apaga a borda contaminada."
+        },
+        {
+          "id": 11,
+          "label": "Passo na Névoa",
+          "effect": "Escape de um cerco com uma esquiva que encobre a saída por 1 s.",
+          "fx": "O corpo rola e um leque de pó cobre as pegadas."
+        },
+        {
+          "id": 12,
+          "label": "Hábito do Frio",
+          "effect": "Recupere velocidade mais cedo ao sair do gelo."
+        },
+        {
+          "id": 13,
+          "label": "Unguento Antídoto",
+          "effect": "Gaste um preparado para limpar veneno e deixar imunidade breve à reaplicação.",
+          "fx": "Quebre o lacre com o polegar e espalhe um traço verde."
+        },
+        {
+          "id": 14,
+          "label": "Têmpera do Calor",
+          "effect": "O primeiro contato com calor intenso acumula menos exposição."
+        },
+        {
+          "id": 15,
+          "label": "Facho de Resgate",
+          "effect": "Ilumine uma rota curta até o aliado ou o último ponto seguro.",
+          "fx": "Erga uma luz baixa e faça fachos marcarem os apoios."
+        },
+        {
+          "id": 16,
+          "label": "Cordão de Vida",
+          "effect": "Vincule-se ao aliado por 4 s para dividir uma cura. Sozinho, receba a segunda parte depois.",
+          "fx": "Um nó de luz acompanha a respiração e estica entre duas posições."
+        },
+        {
+          "id": 17,
+          "label": "Senso Tóxico",
+          "effect": "Identifique o limite de gases antes de pisar neles."
+        },
+        {
+          "id": 18,
+          "label": "Cortina de Espinhos",
+          "effect": "Levante uma faixa que pune perseguição, sem bloquear a passagem do jogador.",
+          "fx": "Raspe o chão e desenrole os espinhos em fileira."
+        },
+        {
+          "id": 19,
+          "label": "Recuperação Instintiva",
+          "effect": "Sair de uma zona hostil com esquiva precisa recupera vigor."
+        },
+        {
+          "id": 20,
+          "label": "Último Fôlego",
+          "effect": "Ao cair abaixo de 30% de vida, abra uma janela para quebrar a lentidão, recuperar vigor e escapar. Uma vez por encontro.",
+          "fx": "O corpo cede sobre um joelho, respira e ergue-se em uma coluna de vento prateado."
+        },
+        {
+          "id": 21,
+          "label": "Refúgio de Musgo",
+          "effect": "Cultive um campo que absorve um pulso de dano ambiental e depois murcha.",
+          "fx": "Abra a mão no chão. O musgo perde cor à medida que absorve."
+        },
+        {
+          "id": 22,
+          "label": "Olhos do Escuro",
+          "effect": "Ao apagar a luz, conserve por alguns segundos os contornos já vistos."
+        },
+        {
+          "id": 23,
+          "label": "Trilha Falsa",
+          "effect": "Deixe uma sequência de passos que atrai uma patrulha sem alerta.",
+          "fx": "Varra o solo com a bota e faça pegadas luminosas se afastarem."
+        },
+        {
+          "id": 24,
+          "label": "Nascido da Caverna",
+          "effect": "A primeira armadilha revelada no andar concede resistência curta."
+        },
+        {
+          "id": 25,
+          "label": "Manto de Chuva",
+          "effect": "Apague fogo na dupla e encharque a área próxima.",
+          "fx": "Sacuda o manto e derrame arcos finos que se acumulam no piso."
+        },
+        {
+          "id": 26,
+          "label": "Pulso da Mata",
+          "effect": "Consuma uma armadilha ativa para imobilizar perseguidores próximos.",
+          "fx": "O pulso percorre o cordão e abre raízes radialmente."
+        },
+        {
+          "id": 27,
+          "label": "Vigília Conjunta",
+          "effect": "Quando o companheiro alerta para perigo, ganhe estabilidade. Sozinho, vale a primeira ameaça detectada."
+        },
+        {
+          "id": 28,
+          "label": "Volta pelo Fio",
+          "effect": "Refaça alguns passos recentes até terreno livre sem cruzar paredes ou sair do andar.",
+          "fx": "Uma linha desenrola para trás e cada pegada se apaga ao ser alcançada."
+        },
+        {
+          "id": 29,
+          "label": "Sangue de Pedra",
+          "effect": "Durante a fuga em vida crítica reduza o primeiro dano contínuo."
+        },
+        {
+          "id": 30,
+          "label": "Sopro de Telisandra",
+          "effect": "Uma vez por expedição, abra por 10 s uma rota de resgate que limpa a dupla, reduz custos de fuga e protege contra um golpe fatal. Sem ressuscitar.",
+          "fx": "O herói finca o pé, uma espiral de folhas varre o caminho e duas asas de vento se desfazem ao absorver o golpe."
+        }
+      ]
+    },
+    {
+      "name": "Ofício",
+      "title": "Forja de Thoren",
+      "desc": "Transformar recursos da fazenda em soluções de campo sem fabricar itens de graça.",
+      "color": "#ecc76c",
+      "nodes": [
+        {
+          "id": 1,
+          "label": "Remendo de Campo",
+          "effect": "Gaste um retalho para recuperar parte da durabilidade fora de perigo.",
+          "fx": "Gire o equipamento e passe uma tira pelas duas partes danificadas."
+        },
+        {
+          "id": 2,
+          "label": "Mãos Ágeis",
+          "effect": "A primeira troca de ferramenta depois de colher é mais rápida."
+        },
+        {
+          "id": 3,
+          "label": "Bomba Improvisada",
+          "effect": "Consuma uma carga e desestabilize inimigos em uma área pequena.",
+          "fx": "Lance por cima do ombro e marque o quique com uma centelha."
+        },
+        {
+          "id": 4,
+          "label": "Olho de Material",
+          "effect": "Mostre o recurso abundante em um veio já examinado."
+        },
+        {
+          "id": 5,
+          "label": "Irrigador Portátil",
+          "effect": "Consuma água e molhe três canteiros contíguos ou um pequeno arco no chão da caverna.",
+          "fx": "Desdobre o tubo e regue em leque com três jatos."
+        },
+        {
+          "id": 6,
+          "label": "Reparo Rápido",
+          "effect": "Consuma uma peça para restaurar um equipamento durante uma janela curta.",
+          "fx": "Prenda a peça e dê duas pancadas em tempos distintos."
+        },
+        {
+          "id": 7,
+          "label": "Mochila Ordenada",
+          "effect": "A primeira retirada de um consumível após trocar de sala é mais rápida."
+        },
+        {
+          "id": 8,
+          "label": "Grampo de Aço",
+          "effect": "Fixe uma armadilha mecânica com uma carga e recolha-a se ainda não disparou.",
+          "fx": "Feche a mola e solte a trava com o calcanhar."
+        },
+        {
+          "id": 9,
+          "label": "Cuidado no Reparo",
+          "effect": "Remendos feitos fora de combate preservam mais durabilidade."
+        },
+        {
+          "id": 10,
+          "label": "Bigorna de Marcha",
+          "effect": "Monte uma bancada temporária para reparar a dupla ou reforçar o próximo lote. Requer um kit e materiais.",
+          "fx": "Bata no estojo. Três pernas se abrem e uma bigorna encaixa com chuva de fagulhas."
+        },
+        {
+          "id": 11,
+          "label": "Frasco de Breu",
+          "effect": "Cubra o chão com óleo que reduz velocidade e pode ser aceso uma vez.",
+          "fx": "Gire o frasco e espalhe uma mancha em forma de gota."
+        },
+        {
+          "id": 12,
+          "label": "Foco de Bancada",
+          "effect": "Um lote sem interrupção conserva o ajuste da ferramenta para a próxima peça."
+        },
+        {
+          "id": 13,
+          "label": "Estaca Condutora",
+          "effect": "Crave um condutor que pode receber um salto de raio e descarregar no chão.",
+          "fx": "A estaca vibra e levanta um pequeno arco entre dois dentes."
+        },
+        {
+          "id": 14,
+          "label": "Método de Salvamento",
+          "effect": "Desmontar material comum preserva melhor uma peça, sem duplicar valor."
+        },
+        {
+          "id": 15,
+          "label": "Marca de Eficiência",
+          "effect": "Marque o próximo serviço para poupar desgaste de uma ferramenta.",
+          "fx": "Risque a peça com giz e encaixe uma régua luminosa."
+        },
+        {
+          "id": 16,
+          "label": "Tela de Cobre",
+          "effect": "Monte uma rede que absorve um projétil comum antes de cair.",
+          "fx": "Abra a armação em sanfona e tensione a malha."
+        },
+        {
+          "id": 17,
+          "label": "Acabamento Durável",
+          "effect": "Equipamento finalizado na bancada ganha durabilidade adicional limitada."
+        },
+        {
+          "id": 18,
+          "label": "Tônico de Fornalha",
+          "effect": "Ative um preparado que acelera o próximo gesto pesado e depois exige recuperação.",
+          "fx": "Erga o frasco, expire vapor e firme os ombros."
+        },
+        {
+          "id": 19,
+          "label": "Senso de Mercado",
+          "effect": "Mostre a margem líquida do lote antes de gastar material."
+        },
+        {
+          "id": 20,
+          "label": "Engenho de Cerco",
+          "effect": "Converta uma engenhoca montada em três pulsos de ruptura. Consome a montagem e respeita terreno.",
+          "fx": "Vire uma manivela, alinhe três pistões e descarregue em tempos alternados."
+        },
+        {
+          "id": 21,
+          "label": "Extrator de Veio",
+          "effect": "Gaste uma broca para trabalhar dois pontos do mesmo veio, limitado à reserva existente.",
+          "fx": "Gire o punho e faça a broca saltar entre duas rachaduras."
+        },
+        {
+          "id": 22,
+          "label": "Medida Justa",
+          "effect": "Ao fabricar consumíveis em lote, concentre o bônus nas primeiras unidades."
+        },
+        {
+          "id": 23,
+          "label": "Semeador de Roda",
+          "effect": "Plante até cinco espaços preparados, consumindo uma semente por parcela válida.",
+          "fx": "Empurre uma roda e abra as pás individualmente sobre os canteiros."
+        },
+        {
+          "id": 24,
+          "label": "Tratamento Térmico",
+          "effect": "A primeira exposição a calor depois de um reparo desgasta menos o equipamento."
+        },
+        {
+          "id": 25,
+          "label": "Ponte de Faíscas",
+          "effect": "Una dois mecanismos por um cabo e conduza a próxima descarga uma única vez.",
+          "fx": "Desenrole um fio de cobre e deixe a luz viajar entre os pontos."
+        },
+        {
+          "id": 26,
+          "label": "Prensa de Campo",
+          "effect": "Comprima materiais comuns em uma carga de emergência com receita e custo visíveis.",
+          "fx": "Feche duas alavancas e retire uma cápsula fumegante."
+        },
+        {
+          "id": 27,
+          "label": "Mestre Artesão",
+          "effect": "Veja a consequência de qualidade de cada variante antes de fechar um lote."
+        },
+        {
+          "id": 28,
+          "label": "Autômato de Resgate",
+          "effect": "Ative um mecanismo de uso único que leva um kit ao aliado ou o traz ao herói.",
+          "fx": "Solte uma pequena aranha de latão que dobra as pernas ao entregar."
+        },
+        {
+          "id": 29,
+          "label": "Economia de Calor",
+          "effect": "A primeira montagem após desmontar um engenho usa menos vigor."
+        },
+        {
+          "id": 30,
+          "label": "Forja Viva de Thoren",
+          "effect": "Uma vez por dia, escolha entre acabamento excepcional de um lote ou despertar um engenho para proteger a dupla e romper postura. Mesmo uso diário.",
+          "fx": "Martele três vezes. A bigorna se ergue como um colosso de brasas que sela a peça ou cobre o grupo com os braços."
+        }
+      ]
+    }
+  ],
+  "rows": [
+    [
+      1
+    ],
+    [
+      2,
+      3,
+      4
+    ],
+    [
+      5,
+      6,
+      7,
+      8,
+      9
+    ],
+    [
+      11,
+      12,
+      10,
+      13,
+      14,
+      15
+    ],
+    [
+      16,
+      17,
+      20,
+      18,
+      19,
+      21
+    ],
+    [
+      22,
+      23,
+      24,
+      25,
+      26,
+      27,
+      28,
+      29
+    ],
+    [
+      30
+    ]
+  ],
+  "needs": [
+    null,
+    [],
+    [
+      1
+    ],
+    [
+      1
+    ],
+    [
+      1
+    ],
+    [
+      2
+    ],
+    [
+      2,
+      3
+    ],
+    [
+      3
+    ],
+    [
+      3,
+      4
+    ],
+    [
+      4
+    ],
+    [
+      5,
+      6,
+      7,
+      8,
+      9
+    ],
+    [
+      5
+    ],
+    [
+      5,
+      6
+    ],
+    [
+      6,
+      7
+    ],
+    [
+      7,
+      8
+    ],
+    [
+      8,
+      9
+    ],
+    [
+      11,
+      12
+    ],
+    [
+      12,
+      13
+    ],
+    [
+      13,
+      14
+    ],
+    [
+      14,
+      15
+    ],
+    [
+      11,
+      12,
+      13,
+      14,
+      15
+    ],
+    [
+      15
+    ],
+    [
+      16
+    ],
+    [
+      16,
+      17
+    ],
+    [
+      17
+    ],
+    [
+      17,
+      18
+    ],
+    [
+      18
+    ],
+    [
+      18,
+      19
+    ],
+    [
+      19,
+      21
+    ],
+    [
+      21
+    ],
+    [
+      22,
+      23,
+      24,
+      25,
+      26,
+      27,
+      28,
+      29
+    ]
+  ],
+  "kits": [
+    {
+      "key": "alaric",
+      "name": "Ser Alaric Veyr",
+      "role": "Guardião do portão",
+      "ids": [
+        "C03",
+        "C02",
+        "C01",
+        "C08",
+        "C14",
+        "C10",
+        "C21",
+        "S27",
+        "C25"
+      ],
+      "combo": "Intercepção expõe a guarda para o seu Martelo da Muralha."
+    },
+    {
+      "key": "brumdar",
+      "name": "Brumdar Ferro-Quieto",
+      "role": "Ferreiro de ruptura",
+      "ids": [
+        "C01",
+        "O04",
+        "O06",
+        "C10",
+        "C09",
+        "O10",
+        "C16",
+        "O17",
+        "O20"
+      ],
+      "combo": "Quebra de postura dá tempo de armar sua Estaca Condutora."
+    },
+    {
+      "key": "corvus",
+      "name": "Padre Corvus",
+      "role": "Curandeiro do templo",
+      "ids": [
+        "M15",
+        "M04",
+        "S05",
+        "M06",
+        "M17",
+        "M21",
+        "S16",
+        "S19",
+        "M26"
+      ],
+      "combo": "A purificação deixa você sustentar sua próxima barreira sem interrupção leve."
+    },
+    {
+      "key": "dagna",
+      "name": "Dagna Rocha-Morna",
+      "role": "Prospectora",
+      "ids": [
+        "S01",
+        "O04",
+        "O21",
+        "C10",
+        "S24",
+        "O13",
+        "O03",
+        "O24",
+        "O20"
+      ],
+      "combo": "O veio revelado mostra um ponto de ruptura para seu golpe pesado."
+    },
+    {
+      "key": "eiran",
+      "name": "Eiran Valeclaro",
+      "role": "Vigia dos animais",
+      "ids": [
+        "S03",
+        "S07",
+        "S06",
+        "D13",
+        "S09",
+        "S08",
+        "S15",
+        "D12",
+        "S20"
+      ],
+      "combo": "O chamado puxa a dupla para fora da sua área de espinhos."
+    },
+    {
+      "key": "gruta",
+      "name": "Gruta Panela-Funda",
+      "role": "Cozinheira de campanha",
+      "ids": [
+        "S05",
+        "S09",
+        "O18",
+        "S13",
+        "O22",
+        "S10",
+        "S25",
+        "S29",
+        "S20"
+      ],
+      "combo": "A chuva de Gruta prepara sua Corrente Relâmpago."
+    },
+    {
+      "key": "gurd",
+      "name": "Gurd Carvalho-Torto",
+      "role": "Construtor de vanguarda",
+      "ids": [
+        "C01",
+        "C09",
+        "C05",
+        "O06",
+        "O17",
+        "C10",
+        "C13",
+        "C19",
+        "C20"
+      ],
+      "combo": "O salto reúne a atenção do grupo antes da sua Chuva da Lua Nova."
+    },
+    {
+      "key": "hess",
+      "name": "Hess Couro-Fundo",
+      "role": "Coureiro defensivo",
+      "ids": [
+        "O01",
+        "C07",
+        "C03",
+        "O08",
+        "O09",
+        "O16",
+        "C18",
+        "O17",
+        "C25"
+      ],
+      "combo": "Uma defesa da rede dá a você a abertura para Disparo Carregado."
+    },
+    {
+      "key": "hund",
+      "name": "Hund Carvalho-Torto",
+      "role": "Sentinela noturno",
+      "ids": [
+        "C03",
+        "S07",
+        "S01",
+        "C08",
+        "C14",
+        "C18",
+        "C15",
+        "S22",
+        "C25"
+      ],
+      "combo": "A provocação alinha o perseguidor à sua Linha Perfurante."
+    },
+    {
+      "key": "liora",
+      "name": "Liora Canta-Rio",
+      "role": "Barda da Fonte",
+      "ids": [
+        "S06",
+        "M04",
+        "M15",
+        "M06",
+        "M17",
+        "S16",
+        "M21",
+        "S27",
+        "M26"
+      ],
+      "combo": "Cordão de Vida reparte a sua cura com Liora."
+    },
+    {
+      "key": "maelor",
+      "name": "Maelor Cinza",
+      "role": "Guia do Véu",
+      "ids": [
+        "S01",
+        "M02",
+        "M13",
+        "S15",
+        "S22",
+        "M16",
+        "D25",
+        "M17",
+        "M20"
+      ],
+      "combo": "A revelação remove a camuflagem antes de sua marca."
+    },
+    {
+      "key": "mara",
+      "name": "Mara Vellum",
+      "role": "Coordenadora de rotas",
+      "ids": [
+        "S06",
+        "O07",
+        "D01",
+        "O15",
+        "O19",
+        "S10",
+        "O16",
+        "S27",
+        "D21"
+      ],
+      "combo": "A marca de Mara direciona o seu Tiro Triplo."
+    },
+    {
+      "key": "mella",
+      "name": "Mella Forno-Quente",
+      "role": "Padeira de campo",
+      "ids": [
+        "S05",
+        "S09",
+        "M01",
+        "O18",
+        "O22",
+        "S10",
+        "S13",
+        "S19",
+        "M15"
+      ],
+      "combo": "O tônico antecipa a preparação do seu próximo golpe pesado."
+    },
+    {
+      "key": "mirela",
+      "name": "Mirela dos Laços",
+      "role": "Tecelã de proteção",
+      "ids": [
+        "O01",
+        "O02",
+        "S08",
+        "M06",
+        "O09",
+        "S16",
+        "O16",
+        "M17",
+        "M26"
+      ],
+      "combo": "A rede protege sua concentração ao preparar magia."
+    },
+    {
+      "key": "nimble",
+      "name": "Nimble Galhobaixo",
+      "role": "Engenheiro de bolso",
+      "ids": [
+        "O03",
+        "O02",
+        "O08",
+        "O06",
+        "O07",
+        "O10",
+        "O13",
+        "O29",
+        "O20"
+      ],
+      "combo": "Sua descarga percorre a estaca de Nimble uma vez."
+    },
+    {
+      "key": "orlan",
+      "name": "Orlan Pouso-Curto",
+      "role": "Mestre de provisões",
+      "ids": [
+        "S03",
+        "S09",
+        "O11",
+        "S05",
+        "O12",
+        "O18",
+        "S10",
+        "O22",
+        "S25"
+      ],
+      "combo": "Incendie o breu de Orlan com a sua Fagulha Ígnea."
+    },
+    {
+      "key": "ozzra",
+      "name": "Ozzra Fumacazul",
+      "role": "Alquimista",
+      "ids": [
+        "M01",
+        "M02",
+        "O03",
+        "M11",
+        "S17",
+        "S13",
+        "O11",
+        "M24",
+        "M20"
+      ],
+      "combo": "A bruma e o breu delimitam onde sua chama pode se propagar."
+    },
+    {
+      "key": "pip",
+      "name": "Pip Semente-Solta",
+      "role": "Explorador iniciante",
+      "ids": [
+        "D01",
+        "S07",
+        "S03",
+        "S06",
+        "D12",
+        "D13",
+        "S15",
+        "S22",
+        "D21"
+      ],
+      "combo": "Pip marca o alvo antes do seu primeiro disparo e sinaliza uma saída segura."
+    },
+    {
+      "key": "renko",
+      "name": "Renko Três-Sorrisos",
+      "role": "Mercador de distrações",
+      "ids": [
+        "S03",
+        "O07",
+        "D15",
+        "O03",
+        "O19",
+        "D11",
+        "S23",
+        "D22",
+        "D21"
+      ],
+      "combo": "A flecha sonora conduz a patrulha até o seu Grampo de Aço."
+    },
+    {
+      "key": "sael",
+      "name": "Sael Maré-Quieta",
+      "role": "Pescador do cais",
+      "ids": [
+        "D13",
+        "D04",
+        "S03",
+        "D08",
+        "S07",
+        "O05",
+        "D23",
+        "S17",
+        "D20"
+      ],
+      "combo": "O jato de água prepara seus feitiços de gelo e raio."
+    },
+    {
+      "key": "savra",
+      "name": "Savra Escama-Verde",
+      "role": "Guardiã das escamas",
+      "ids": [
+        "C03",
+        "C07",
+        "M06",
+        "C05",
+        "S14",
+        "M18",
+        "S25",
+        "C19",
+        "C20"
+      ],
+      "combo": "A barreira absorve o primeiro tiro enquanto você fecha a distância."
+    },
+    {
+      "key": "sylveth",
+      "name": "Sylveth",
+      "role": "Cultivadora e arqueira",
+      "ids": [
+        "D01",
+        "D02",
+        "D03",
+        "S08",
+        "D07",
+        "D10",
+        "S18",
+        "D17",
+        "D20"
+      ],
+      "combo": "As raízes mantêm o alvo dentro da sua nuvem."
+    },
+    {
+      "key": "thalindra",
+      "name": "Thalindra Véu-de-Lua",
+      "role": "Arcanista do arquivo",
+      "ids": [
+        "M03",
+        "M04",
+        "M05",
+        "M13",
+        "M12",
+        "M10",
+        "M18",
+        "M29",
+        "M20"
+      ],
+      "combo": "Seu fogo transforma o gelo de Thalindra em vapor de cobertura."
+    },
+    {
+      "key": "tibbet",
+      "name": "Tibbet Vela-Torta",
+      "role": "Zelador das velas",
+      "ids": [
+        "M01",
+        "S22",
+        "S15",
+        "M15",
+        "S09",
+        "M21",
+        "S10",
+        "M27",
+        "S20"
+      ],
+      "combo": "A luz do resgate denuncia a silhueta para seu tiro."
+    },
+    {
+      "key": "tovin",
+      "name": "Tovin Mãos-de-Selo",
+      "role": "Intendente",
+      "ids": [
+        "O15",
+        "O04",
+        "O01",
+        "D01",
+        "O19",
+        "O10",
+        "O16",
+        "O12",
+        "D21"
+      ],
+      "combo": "A proteção da rede permite completar um reparo sob pressão."
+    },
+    {
+      "key": "vaalara_wanderer_01",
+      "name": "Peregrino de Vaalara",
+      "role": "Guia das estradas",
+      "ids": [
+        "S01",
+        "S07",
+        "D15",
+        "S06",
+        "S12",
+        "S23",
+        "D23",
+        "S22",
+        "S28"
+      ],
+      "combo": "A trilha falsa compra tempo para você montar o Campo Seguro."
+    },
+    {
+      "key": "nymiriano",
+      "name": "Nymirian",
+      "role": "Memória da Fonte",
+      "ids": [
+        "M15",
+        "M04",
+        "M03",
+        "M13",
+        "M17",
+        "S16",
+        "M21",
+        "M27",
+        "M26"
+      ],
+      "combo": "A cura compartilhada renova a proteção da sua rota de fuga."
+    },
+    {
+      "key": "velorin",
+      "name": "Ancião Velorin",
+      "role": "Ancião estrategista",
+      "ids": [
+        "S06",
+        "S09",
+        "D01",
+        "M06",
+        "M12",
+        "S10",
+        "M21",
+        "S27",
+        "M26"
+      ],
+      "combo": "O ancião marca o primeiro agressor que entrar no seu campo."
+    },
+    {
+      "key": "yael",
+      "name": "Yael Noite-Mansa",
+      "role": "Infiltrador lunar",
+      "ids": [
+        "D01",
+        "D09",
+        "D06",
+        "C11",
+        "S22",
+        "D16",
+        "D18",
+        "D24",
+        "D20"
+      ],
+      "combo": "A ferida reage quando seu giro empurra a presa."
+    },
+    {
+      "key": "zrix",
+      "name": "Zrix das Estradas",
+      "role": "Batedora das estradas",
+      "ids": [
+        "S01",
+        "D02",
+        "D01",
+        "D08",
+        "S07",
+        "D10",
+        "S23",
+        "D17",
+        "D26"
+      ],
+      "combo": "A marca destaca quem deve receber sua flecha perfurante."
+    }
+  ],
+  "levels": [
+    1,
+    3,
+    6,
+    10,
+    15,
+    22,
+    30,
+    40,
+    55
+  ],
+  "gates": [
+    0,
+    1,
+    2,
+    4,
+    8,
+    16,
+    32
+  ],
+  "requiredAlso": {
+    "20": 10,
+    "30": 20
+  },
+  "legend": {
+    "codes": "CDMSO",
+    "needs": "Índice numérico do nó. Exige pelo menos um dos IDs listados, além de requiredAlso e do investimento mínimo gates por camada.",
+    "fx": "A presença deste campo indica uma ativa. As outras são passivas.",
+    "maxRanks": 2,
+    "maxPoints": 50,
+    "prototype": true
+  }
+}

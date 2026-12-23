@@ -1,0 +1,124 @@
+{
+  "mode": "guarda",
+  "id": "115-45-e21",
+  "key": "w",
+  "events": [
+    {
+      "t": 0.661,
+      "art": "action_ember_scorpion_special",
+      "kind": "windup",
+      "actor": "115-45-e21",
+      "target": "player",
+      "root": false,
+      "burn": 0,
+      "exposed": false
+    },
+    {
+      "t": 0.804,
+      "kind": "block",
+      "actor": "player",
+      "root": false,
+      "burn": 0,
+      "exposed": false
+    },
+    {
+      "t": 1.712,
+      "art": "action_ember_scorpion_special",
+      "kind": "release",
+      "actor": "115-45-e21",
+      "target": "action_ember_scorpion_special",
+      "root": false,
+      "burn": 4,
+      "exposed": false
+    },
+    {
+      "t": 1.712,
+      "art": "action_ember_scorpion_special",
+      "kind": "impact",
+      "actor": "115-45-e21",
+      "target": "player",
+      "amount": 1,
+      "root": false,
+      "burn": 4,
+      "exposed": false
+    },
+    {
+      "t": 2.16,
+      "art": "action_ember_scorpion_special",
+      "kind": "release",
+      "actor": "115-45-e21",
+      "target": "action_ember_scorpion_special",
+      "root": false,
+      "burn": 4,
+      "exposed": false
+    },
+    {
+      "t": 2.16,
+      "art": "action_ember_scorpion_special",
+      "kind": "impact",
+      "actor": "115-45-e21",
+      "target": "player",
+      "amount": 1,
+      "root": false,
+      "burn": 4,
+      "exposed": false
+    },
+    {
+      "t": 2.61,
+      "art": "action_ember_scorpion_special",
+      "kind": "release",
+      "actor": "115-45-e21",
+      "target": "action_ember_scorpion_special",
+      "root": false,
+      "burn": 4,
+      "exposed": false
+    },
+    {
+      "t": 2.61,
+      "art": "action_ember_scorpion_special",
+      "kind": "impact",
+      "actor": "115-45-e21",
+      "target": "player",
+      "amount": 1,
+      "root": false,
+      "burn": 4,
+      "exposed": false
+    }
+  ],
+  "done": true,
+  "start": 58653.29810003257,
+  "initial": {
+    "hp": 100,
+    "enemyHP": 56,
+    "energy": 100,
+    "pos": [
+      0.8065188091149159,
+      0.328621036264815
+    ],
+    "foePos": [
+      0.8175865174482493,
+      0.328621036264815
+    ]
+  },
+  "t": 3.212,
+  "last": {
+    "t": 3.212,
+    "hp": 97,
+    "enemyHP": 56,
+    "energy": 50.08200000000001,
+    "pos": [
+      0.7885188091149162,
+      0.328621036264815
+    ],
+    "foePos": [
+      0.7941263903562257,
+      0.328621036264815
+    ],
+    "exposed": false
+  },
+  "tell": {
+    "t": 0.661,
+    "duration": 0.9,
+    "at": 1.561299999950279
+  }
+}

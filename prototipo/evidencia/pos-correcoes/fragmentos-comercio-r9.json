@@ -1,0 +1,10 @@
+{
+  "source": "campanha-45-r8/partida-final.json",
+  "setup": "Cópia integral da R8, sem alterar inventário, ouro, posição ou relógio.",
+  "raw": "item_blackstone_corrupted_shard",
+  "amount": 103,
+  "gold": 424,
+  "listedAtShipping": false,
+  "listedAtMarket": false,
+  "storedAndRetrievedAfterReload": true
+}

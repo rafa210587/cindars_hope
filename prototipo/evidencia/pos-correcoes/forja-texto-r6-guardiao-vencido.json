@@ -1,0 +1,83 @@
+{
+  "source": "prototipo/evidencia/pos-correcoes/campanha-45-r6/sessao.json",
+  "setup": "Cópia de teste situada na fazenda. Inventário, marcos e receitas preservados.",
+  "floor": 60,
+  "unlocked": true,
+  "rows": [
+    {
+      "name": "Fabricar · Machado de pedra negra",
+      "caption": "Fabricar · Machado de pedra negra\nDerrote o guardião do andar 90 da caverna.",
+      "reason": ""
+    },
+    {
+      "name": "Fabricar · Armadura pesada de pedra negra",
+      "caption": "Fabricar · Armadura pesada de pedra negra\nDerrote o guardião do andar 90 da caverna.",
+      "reason": ""
+    },
+    {
+      "name": "Fabricar · Espada de pedra negra",
+      "caption": "Fabricar · Espada de pedra negra\nDerrote o guardião do andar 90 da caverna.",
+      "reason": ""
+    },
+    {
+      "name": "Fabricar · Martelo de liga bromeciana",
+      "caption": "Fabricar · Martelo de liga bromeciana\nDerrote o guardião do andar 75 da caverna.",
+      "reason": ""
+    },
+    {
+      "name": "Fabricar · Escudo de pipa de liga bromeciana",
+      "caption": "Fabricar · Escudo de pipa de liga bromeciana\nDerrote o guardião do andar 75 da caverna.",
+      "reason": ""
+    },
+    {
+      "name": "Fabricar · Armadura média de liga bromeciana",
+      "caption": "Fabricar · Armadura média de liga bromeciana\nDerrote o guardião do andar 75 da caverna.",
+      "reason": ""
+    },
+    {
+      "name": "Fabricar · Lança de liga bromeciana",
+      "caption": "Fabricar · Lança de liga bromeciana\nDerrote o guardião do andar 75 da caverna.",
+      "reason": ""
+    },
+    {
+      "name": "Fabricar · Arco de ferro meteórico",
+      "caption": "Fabricar · Arco de ferro meteórico\nDerrote o guardião do andar 100 da caverna.",
+      "reason": ""
+    },
+    {
+      "name": "Fabricar · Veste de ferro meteórico",
+      "caption": "Fabricar · Veste de ferro meteórico\nDerrote o guardião do andar 100 da caverna.",
+      "reason": ""
+    },
+    {
+      "name": "Fabricar · Cajado de ferro meteórico",
+      "caption": "Fabricar · Cajado de ferro meteórico\nDerrote o guardião do andar 100 da caverna.",
+      "reason": ""
+    },
+    {
+      "name": "Fabricar · Espada de ferro meteórico",
+      "caption": "Fabricar · Espada de ferro meteórico\nDerrote o guardião do andar 100 da caverna.",
+      "reason": ""
+    },
+    {
+      "name": "Fabricar · Adaga de mithril",
+      "caption": "Fabricar · Adaga de mithril\nFalta 5 × Minério de mithril.",
+      "reason": ""
+    },
+    {
+      "name": "Fabricar · Armadura leve de mithril",
+      "caption": "Fabricar · Armadura leve de mithril\nFalta 5 × Minério de mithril.",
+      "reason": ""
+    },
+    {
+      "name": "Fabricar · Espada de mithril",
+      "caption": "Fabricar · Espada de mithril\nFalta 5 × Minério de mithril.",
+      "reason": ""
+    },
+    {
+      "name": "Fabricar · Espada de ferro",
+      "caption": "Fabricar · Espada de ferro\n2 × Minério de ferro → ×1 · 4 s",
+      "reason": ""
+    }
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "segment": "retomada-cartorio",
+  "firstCheckpoint": "sessao.json",
+  "firstCheckpointSha256": "1632cd6a0900c12089fce98b6ec7bc75202868d75943aa28fae1fa6ee4c166de",
+  "creditedBeforeResumeMs": 810842,
+  "originalRecordedMs": 927588.7072000019,
+  "excludedMs": 116746.70720000193,
+  "reason": "O roteiro refez a viagem ao diretório depois de caminhar até a porta; excluído desde a aceitação do Livro-Razão. O checkpoint original foi preservado.",
+  "lastAcceptedTimestamp": "2026-12-07T13:07:54.353Z",
+  "pausedAt": "2026-12-07T13:10:11.241Z",
+  "exclusions": [
+    {
+      "start": "2026-12-07T13:11:02.431Z",
+      "end": "2026-12-07T13:11:40.119Z",
+      "ms": 36157.94870000005,
+      "reason": "A mochila cheia fez a transação da primeira página reverter; tentativas sem progresso foram excluídas."
+    },
+    {
+      "start": "2026-12-07T13:48:14.323Z",
+      "end": "2026-12-07T13:48:54.622Z",
+      "ms": 39540.84550000029,
+      "reason": "O roteiro alternou espada de aço e machado sem objetivo após a segunda pesca; tempo desse intervalo removido."
+    },
+    {
+      "start": "2026-12-07T13:55:21.041Z",
+      "end": "2026-12-07T13:57:38.777Z",
+      "ms": 123310.75800000154,
+      "reason": "Repetições do mesmo trajeto entre cama e andar 81, sem novo abate ou avanço; o primeiro recuo permanece documentado."
+    }
+  ],
+  "additionalExcludedMs": 199009.5522000019
+}

@@ -1,0 +1,83 @@
+[
+  {
+    "action": "Compra e equipamento",
+    "gold": 45,
+    "bag": 9,
+    "quiver": "item_ammo_arrow_wood",
+    "weapon": "weapon_bow_basic",
+    "dead": false,
+    "corpse": null
+  },
+  {
+    "action": "Primeiro disparo",
+    "gold": 45,
+    "bag": 8,
+    "quiver": "item_ammo_arrow_wood",
+    "weapon": "weapon_bow_basic",
+    "dead": false,
+    "corpse": null
+  },
+  {
+    "action": "KO controlado",
+    "gold": 0,
+    "bag": 0,
+    "quiver": null,
+    "weapon": null,
+    "dead": true,
+    "corpse": {
+      "coins": 45,
+      "arrows": 8
+    }
+  },
+  {
+    "action": "Restaurar e despertar",
+    "gold": 0,
+    "bag": 0,
+    "quiver": null,
+    "weapon": null,
+    "dead": false,
+    "corpse": {
+      "coins": 45,
+      "arrows": 8
+    }
+  },
+  {
+    "action": "Resgate sem saldo",
+    "gold": 0,
+    "bag": 0,
+    "quiver": null,
+    "weapon": null,
+    "dead": false,
+    "corpse": {
+      "coins": 45,
+      "arrows": 8
+    }
+  },
+  {
+    "action": "Recolher corpo e tentar novamente",
+    "gold": 45,
+    "bag": 8,
+    "quiver": "item_ammo_arrow_wood",
+    "weapon": "weapon_bow_basic",
+    "dead": false,
+    "corpse": null
+  },
+  {
+    "action": "Repor dez flechas",
+    "gold": 25,
+    "bag": 18,
+    "quiver": "item_ammo_arrow_wood",
+    "weapon": "weapon_bow_basic",
+    "dead": false,
+    "corpse": null
+  },
+  {
+    "action": "Reabrir estoque",
+    "gold": 25,
+    "bag": 18,
+    "quiver": "item_ammo_arrow_wood",
+    "weapon": "weapon_bow_basic",
+    "dead": false,
+    "corpse": null
+  }
+]

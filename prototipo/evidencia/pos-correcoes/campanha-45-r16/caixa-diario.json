@@ -1,0 +1,1052 @@
+{
+  "firstDay": 706,
+  "lastDay": 771,
+  "daysObserved": 66,
+  "daysWithActivity": 40,
+  "opening": 4420,
+  "closing": 39474,
+  "income": 769677,
+  "outgo": 734623,
+  "net": 35054,
+  "perObservedDay": {
+    "income": 11661.772727272728,
+    "outgo": 11130.651515151516,
+    "net": 531.1212121212121
+  },
+  "days": [
+    {
+      "day": 706,
+      "income": 0,
+      "outgo": 0,
+      "transactions": 0,
+      "groups": {},
+      "opening": 4420,
+      "closing": 4420
+    },
+    {
+      "day": 707,
+      "income": 0,
+      "outgo": 0,
+      "transactions": 0,
+      "groups": {},
+      "opening": 4420,
+      "closing": 4420
+    },
+    {
+      "day": 708,
+      "income": 0,
+      "outgo": 0,
+      "transactions": 0,
+      "groups": {},
+      "opening": 4420,
+      "closing": 4420
+    },
+    {
+      "day": 709,
+      "income": 4370,
+      "outgo": 4420,
+      "transactions": 2,
+      "groups": {
+        "Derrota · ouro nos pertences": {
+          "income": 0,
+          "outgo": 4420,
+          "transactions": 1
+        },
+        "Pedir recuperação a Anya": {
+          "income": 4370,
+          "outgo": 0,
+          "transactions": 1
+        }
+      },
+      "opening": 4420,
+      "closing": 4370
+    },
+    {
+      "day": 710,
+      "income": 0,
+      "outgo": 0,
+      "transactions": 0,
+      "groups": {},
+      "opening": 4370,
+      "closing": 4370
+    },
+    {
+      "day": 711,
+      "income": 0,
+      "outgo": 0,
+      "transactions": 0,
+      "groups": {},
+      "opening": 4370,
+      "closing": 4370
+    },
+    {
+      "day": 712,
+      "income": 0,
+      "outgo": 0,
+      "transactions": 0,
+      "groups": {},
+      "opening": 4370,
+      "closing": 4370
+    },
+    {
+      "day": 713,
+      "income": 0,
+      "outgo": 0,
+      "transactions": 0,
+      "groups": {},
+      "opening": 4370,
+      "closing": 4370
+    },
+    {
+      "day": 714,
+      "income": 0,
+      "outgo": 0,
+      "transactions": 0,
+      "groups": {},
+      "opening": 4370,
+      "closing": 4370
+    },
+    {
+      "day": 715,
+      "income": 35605,
+      "outgo": 36330,
+      "transactions": 24,
+      "groups": {
+        "Reparar Espada de aço": {
+          "income": 0,
+          "outgo": 75,
+          "transactions": 1
+        },
+        "Derrota · ouro nos pertences": {
+          "income": 0,
+          "outgo": 36055,
+          "transactions": 9
+        },
+        "Pedir recuperação a Anya": {
+          "income": 35605,
+          "outgo": 0,
+          "transactions": 9
+        },
+        "Comprar · Poção de vida": {
+          "income": 0,
+          "outgo": 200,
+          "transactions": 5
+        }
+      },
+      "opening": 4370,
+      "closing": 3645
+    },
+    {
+      "day": 716,
+      "income": 3395,
+      "outgo": 3645,
+      "transactions": 7,
+      "groups": {
+        "Comprar · Poção de vida": {
+          "income": 0,
+          "outgo": 200,
+          "transactions": 5
+        },
+        "Derrota · ouro nos pertences": {
+          "income": 0,
+          "outgo": 3445,
+          "transactions": 1
+        },
+        "Pedir recuperação a Anya": {
+          "income": 3395,
+          "outgo": 0,
+          "transactions": 1
+        }
+      },
+      "opening": 3645,
+      "closing": 3395
+    },
+    {
+      "day": 717,
+      "income": 14070,
+      "outgo": 8895,
+      "transactions": 9,
+      "groups": {
+        "Aguardar 1 hora": {
+          "income": 5500,
+          "outgo": 0,
+          "transactions": 1
+        },
+        "Comprar · Poção de vida": {
+          "income": 0,
+          "outgo": 200,
+          "transactions": 5
+        },
+        "Reparar Espada de aço": {
+          "income": 0,
+          "outgo": 75,
+          "transactions": 1
+        },
+        "Derrota · ouro nos pertences": {
+          "income": 0,
+          "outgo": 8620,
+          "transactions": 1
+        },
+        "Pedir recuperação a Anya": {
+          "income": 8570,
+          "outgo": 0,
+          "transactions": 1
+        }
+      },
+      "opening": 3395,
+      "closing": 8570
+    },
+    {
+      "day": 718,
+      "income": 8320,
+      "outgo": 8570,
+      "transactions": 7,
+      "groups": {
+        "Comprar · Poção de vida": {
+          "income": 0,
+          "outgo": 200,
+          "transactions": 5
+        },
+        "Derrota · ouro nos pertences": {
+          "income": 0,
+          "outgo": 8370,
+          "transactions": 1
+        },
+        "Pedir recuperação a Anya": {
+          "income": 8320,
+          "outgo": 0,
+          "transactions": 1
+        }
+      },
+      "opening": 8570,
+      "closing": 8320
+    },
+    {
+      "day": 719,
+      "income": 0,
+      "outgo": 200,
+      "transactions": 5,
+      "groups": {
+        "Comprar · Poção de vida": {
+          "income": 0,
+          "outgo": 200,
+          "transactions": 5
+        }
+      },
+      "opening": 8320,
+      "closing": 8120
+    },
+    {
+      "day": 720,
+      "income": 0,
+      "outgo": 200,
+      "transactions": 5,
+      "groups": {
+        "Comprar · Poção de vida": {
+          "income": 0,
+          "outgo": 200,
+          "transactions": 5
+        }
+      },
+      "opening": 8120,
+      "closing": 7920
+    },
+    {
+      "day": 721,
+      "income": 0,
+      "outgo": 200,
+      "transactions": 5,
+      "groups": {
+        "Comprar · Poção de vida": {
+          "income": 0,
+          "outgo": 200,
+          "transactions": 5
+        }
+      },
+      "opening": 7920,
+      "closing": 7720
+    },
+    {
+      "day": 722,
+      "income": 7630,
+      "outgo": 7720,
+      "transactions": 3,
+      "groups": {
+        "Comprar · Poção de vida": {
+          "income": 0,
+          "outgo": 40,
+          "transactions": 1
+        },
+        "Derrota da run 37 · ouro transferido aos pertences (checkpoint)": {
+          "income": 0,
+          "outgo": 7680,
+          "transactions": 1
+        },
+        "Pedir recuperação a Anya": {
+          "income": 7630,
+          "outgo": 0,
+          "transactions": 1
+        }
+      },
+      "opening": 7720,
+      "closing": 7630
+    },
+    {
+      "day": 723,
+      "income": 7299,
+      "outgo": 75,
+      "transactions": 2,
+      "groups": {
+        "Remessa liquidada ao amanhecer": {
+          "income": 7299,
+          "outgo": 0,
+          "transactions": 1
+        },
+        "Reparar Espada de aço": {
+          "income": 0,
+          "outgo": 75,
+          "transactions": 1
+        }
+      },
+      "opening": 7630,
+      "closing": 14854
+    },
+    {
+      "day": 724,
+      "income": 152,
+      "outgo": 200,
+      "transactions": 6,
+      "groups": {
+        "Remessa liquidada ao amanhecer": {
+          "income": 152,
+          "outgo": 0,
+          "transactions": 1
+        },
+        "Comprar · Poção de vida": {
+          "income": 0,
+          "outgo": 200,
+          "transactions": 5
+        }
+      },
+      "opening": 14854,
+      "closing": 14806
+    },
+    {
+      "day": 725,
+      "income": 21748,
+      "outgo": 200,
+      "transactions": 6,
+      "groups": {
+        "Aguardar 1 hora": {
+          "income": 21748,
+          "outgo": 0,
+          "transactions": 1
+        },
+        "Comprar · Poção de vida": {
+          "income": 0,
+          "outgo": 200,
+          "transactions": 5
+        }
+      },
+      "opening": 14806,
+      "closing": 36354
+    },
+    {
+      "day": 726,
+      "income": 36184,
+      "outgo": 36434,
+      "transactions": 7,
+      "groups": {
+        "Comprar · Poção de vida": {
+          "income": 0,
+          "outgo": 200,
+          "transactions": 5
+        },
+        "Derrota · ouro nos pertences": {
+          "income": 0,
+          "outgo": 36234,
+          "transactions": 1
+        },
+        "Pedir recuperação a Anya": {
+          "income": 36184,
+          "outgo": 0,
+          "transactions": 1
+        }
+      },
+      "opening": 36354,
+      "closing": 36104
+    },
+    {
+      "day": 727,
+      "income": 0,
+      "outgo": 200,
+      "transactions": 5,
+      "groups": {
+        "Comprar · Poção de vida": {
+          "income": 0,
+          "outgo": 200,
+          "transactions": 5
+        }
+      },
+      "opening": 36104,
+      "closing": 35904
+    },
+    {
+      "day": 728,
+      "income": 0,
+      "outgo": 200,
+      "transactions": 5,
+      "groups": {
+        "Comprar · Poção de vida": {
+          "income": 0,
+          "outgo": 200,
+          "transactions": 5
+        }
+      },
+      "opening": 35904,
+      "closing": 35704
+    },
+    {
+      "day": 729,
+      "income": 35494,
+      "outgo": 35744,
+      "transactions": 7,
+      "groups": {
+        "Comprar · Poção de vida": {
+          "income": 0,
+          "outgo": 200,
+          "transactions": 5
+        },
+        "Derrota · ouro nos pertences": {
+          "income": 0,
+          "outgo": 35544,
+          "transactions": 1
+        },
+        "Pedir recuperação a Anya": {
+          "income": 35494,
+          "outgo": 0,
+          "transactions": 1
+        }
+      },
+      "opening": 35704,
+      "closing": 35454
+    },
+    {
+      "day": 730,
+      "income": 0,
+      "outgo": 200,
+      "transactions": 5,
+      "groups": {
+        "Comprar · Poção de vida": {
+          "income": 0,
+          "outgo": 200,
+          "transactions": 5
+        }
+      },
+      "opening": 35454,
+      "closing": 35254
+    },
+    {
+      "day": 731,
+      "income": 0,
+      "outgo": 200,
+      "transactions": 5,
+      "groups": {
+        "Comprar · Poção de vida": {
+          "income": 0,
+          "outgo": 200,
+          "transactions": 5
+        }
+      },
+      "opening": 35254,
+      "closing": 35054
+    },
+    {
+      "day": 732,
+      "income": 34804,
+      "outgo": 35054,
+      "transactions": 7,
+      "groups": {
+        "Comprar · Poção de vida": {
+          "income": 0,
+          "outgo": 200,
+          "transactions": 5
+        },
+        "Derrota · ouro nos pertences": {
+          "income": 0,
+          "outgo": 34854,
+          "transactions": 1
+        },
+        "Pedir recuperação a Anya": {
+          "income": 34804,
+          "outgo": 0,
+          "transactions": 1
+        }
+      },
+      "opening": 35054,
+      "closing": 34804
+    },
+    {
+      "day": 733,
+      "income": 0,
+      "outgo": 200,
+      "transactions": 5,
+      "groups": {
+        "Comprar · Poção de vida": {
+          "income": 0,
+          "outgo": 200,
+          "transactions": 5
+        }
+      },
+      "opening": 34804,
+      "closing": 34604
+    },
+    {
+      "day": 734,
+      "income": 0,
+      "outgo": 200,
+      "transactions": 5,
+      "groups": {
+        "Comprar · Poção de vida": {
+          "income": 0,
+          "outgo": 200,
+          "transactions": 5
+        }
+      },
+      "opening": 34604,
+      "closing": 34404
+    },
+    {
+      "day": 735,
+      "income": 0,
+      "outgo": 200,
+      "transactions": 5,
+      "groups": {
+        "Comprar · Poção de vida": {
+          "income": 0,
+          "outgo": 200,
+          "transactions": 5
+        }
+      },
+      "opening": 34404,
+      "closing": 34204
+    },
+    {
+      "day": 736,
+      "income": 34114,
+      "outgo": 34364,
+      "transactions": 7,
+      "groups": {
+        "Comprar · Poção de vida": {
+          "income": 0,
+          "outgo": 200,
+          "transactions": 5
+        },
+        "Derrota · ouro nos pertences": {
+          "income": 0,
+          "outgo": 34164,
+          "transactions": 1
+        },
+        "Pedir recuperação a Anya": {
+          "income": 34114,
+          "outgo": 0,
+          "transactions": 1
+        }
+      },
+      "opening": 34204,
+      "closing": 33954
+    },
+    {
+      "day": 737,
+      "income": 0,
+      "outgo": 200,
+      "transactions": 5,
+      "groups": {
+        "Comprar · Poção de vida": {
+          "income": 0,
+          "outgo": 200,
+          "transactions": 5
+        }
+      },
+      "opening": 33954,
+      "closing": 33754
+    },
+    {
+      "day": 738,
+      "income": 0,
+      "outgo": 200,
+      "transactions": 5,
+      "groups": {
+        "Comprar · Poção de vida": {
+          "income": 0,
+          "outgo": 200,
+          "transactions": 5
+        }
+      },
+      "opening": 33754,
+      "closing": 33554
+    },
+    {
+      "day": 739,
+      "income": 33424,
+      "outgo": 33674,
+      "transactions": 7,
+      "groups": {
+        "Comprar · Poção de vida": {
+          "income": 0,
+          "outgo": 200,
+          "transactions": 5
+        },
+        "Derrota · ouro nos pertences": {
+          "income": 0,
+          "outgo": 33474,
+          "transactions": 1
+        },
+        "Pedir recuperação a Anya": {
+          "income": 33424,
+          "outgo": 0,
+          "transactions": 1
+        }
+      },
+      "opening": 33554,
+      "closing": 33304
+    },
+    {
+      "day": 740,
+      "income": 0,
+      "outgo": 200,
+      "transactions": 5,
+      "groups": {
+        "Comprar · Poção de vida": {
+          "income": 0,
+          "outgo": 200,
+          "transactions": 5
+        }
+      },
+      "opening": 33304,
+      "closing": 33104
+    },
+    {
+      "day": 741,
+      "income": 0,
+      "outgo": 200,
+      "transactions": 5,
+      "groups": {
+        "Comprar · Poção de vida": {
+          "income": 0,
+          "outgo": 200,
+          "transactions": 5
+        }
+      },
+      "opening": 33104,
+      "closing": 32904
+    },
+    {
+      "day": 742,
+      "income": 32396,
+      "outgo": 32984,
+      "transactions": 8,
+      "groups": {
+        "Reparar Cajado de ferro meteórico": {
+          "income": 0,
+          "outgo": 338,
+          "transactions": 1
+        },
+        "Comprar · Poção de vida": {
+          "income": 0,
+          "outgo": 200,
+          "transactions": 5
+        },
+        "Derrota · ouro nos pertences": {
+          "income": 0,
+          "outgo": 32446,
+          "transactions": 1
+        },
+        "Pedir recuperação a Anya": {
+          "income": 32396,
+          "outgo": 0,
+          "transactions": 1
+        }
+      },
+      "opening": 32904,
+      "closing": 32316
+    },
+    {
+      "day": 743,
+      "income": 0,
+      "outgo": 200,
+      "transactions": 5,
+      "groups": {
+        "Comprar · Poção de vida": {
+          "income": 0,
+          "outgo": 200,
+          "transactions": 5
+        }
+      },
+      "opening": 32316,
+      "closing": 32116
+    },
+    {
+      "day": 744,
+      "income": 0,
+      "outgo": 200,
+      "transactions": 5,
+      "groups": {
+        "Comprar · Poção de vida": {
+          "income": 0,
+          "outgo": 200,
+          "transactions": 5
+        }
+      },
+      "opening": 32116,
+      "closing": 31916
+    },
+    {
+      "day": 745,
+      "income": 31706,
+      "outgo": 31956,
+      "transactions": 7,
+      "groups": {
+        "Comprar · Poção de vida": {
+          "income": 0,
+          "outgo": 200,
+          "transactions": 5
+        },
+        "Derrota · ouro nos pertences": {
+          "income": 0,
+          "outgo": 31756,
+          "transactions": 1
+        },
+        "Pedir recuperação a Anya": {
+          "income": 31706,
+          "outgo": 0,
+          "transactions": 1
+        }
+      },
+      "opening": 31916,
+      "closing": 31666
+    },
+    {
+      "day": 746,
+      "income": 0,
+      "outgo": 200,
+      "transactions": 5,
+      "groups": {
+        "Comprar · Poção de vida": {
+          "income": 0,
+          "outgo": 200,
+          "transactions": 5
+        }
+      },
+      "opening": 31666,
+      "closing": 31466
+    },
+    {
+      "day": 747,
+      "income": 0,
+      "outgo": 200,
+      "transactions": 5,
+      "groups": {
+        "Comprar · Poção de vida": {
+          "income": 0,
+          "outgo": 200,
+          "transactions": 5
+        }
+      },
+      "opening": 31466,
+      "closing": 31266
+    },
+    {
+      "day": 748,
+      "income": 31016,
+      "outgo": 31900,
+      "transactions": 14,
+      "groups": {
+        "Comprar · Poção de vida": {
+          "income": 0,
+          "outgo": 200,
+          "transactions": 5
+        },
+        "Derrota · ouro nos pertences": {
+          "income": 0,
+          "outgo": 31066,
+          "transactions": 1
+        },
+        "Pedir recuperação a Anya": {
+          "income": 31016,
+          "outgo": 0,
+          "transactions": 1
+        },
+        "Confirmar redistribuição": {
+          "income": 0,
+          "outgo": 250,
+          "transactions": 1
+        },
+        "Comprar · Flecha de madeira ×10": {
+          "income": 0,
+          "outgo": 100,
+          "transactions": 5
+        },
+        "Reparar Arco de ferro meteórico": {
+          "income": 0,
+          "outgo": 284,
+          "transactions": 1
+        }
+      },
+      "opening": 31266,
+      "closing": 30382
+    },
+    {
+      "day": 749,
+      "income": 387840,
+      "outgo": 388858,
+      "transactions": 36,
+      "groups": {
+        "Derrota · ouro nos pertences": {
+          "income": 0,
+          "outgo": 388490,
+          "transactions": 13
+        },
+        "Pedir recuperação a Anya": {
+          "income": 387840,
+          "outgo": 0,
+          "transactions": 13
+        },
+        "Comprar · Flecha de madeira ×10": {
+          "income": 0,
+          "outgo": 180,
+          "transactions": 9
+        },
+        "Reparar Arco de ferro meteórico": {
+          "income": 0,
+          "outgo": 188,
+          "transactions": 1
+        }
+      },
+      "opening": 30382,
+      "closing": 29364
+    },
+    {
+      "day": 750,
+      "income": 0,
+      "outgo": 0,
+      "transactions": 0,
+      "groups": {},
+      "opening": 29364,
+      "closing": 29364
+    },
+    {
+      "day": 751,
+      "income": 0,
+      "outgo": 0,
+      "transactions": 0,
+      "groups": {},
+      "opening": 29364,
+      "closing": 29364
+    },
+    {
+      "day": 752,
+      "income": 0,
+      "outgo": 0,
+      "transactions": 0,
+      "groups": {},
+      "opening": 29364,
+      "closing": 29364
+    },
+    {
+      "day": 753,
+      "income": 0,
+      "outgo": 0,
+      "transactions": 0,
+      "groups": {},
+      "opening": 29364,
+      "closing": 29364
+    },
+    {
+      "day": 754,
+      "income": 0,
+      "outgo": 0,
+      "transactions": 0,
+      "groups": {},
+      "opening": 29364,
+      "closing": 29364
+    },
+    {
+      "day": 755,
+      "income": 0,
+      "outgo": 0,
+      "transactions": 0,
+      "groups": {},
+      "opening": 29364,
+      "closing": 29364
+    },
+    {
+      "day": 756,
+      "income": 0,
+      "outgo": 0,
+      "transactions": 0,
+      "groups": {},
+      "opening": 29364,
+      "closing": 29364
+    },
+    {
+      "day": 757,
+      "income": 0,
+      "outgo": 0,
+      "transactions": 0,
+      "groups": {},
+      "opening": 29364,
+      "closing": 29364
+    },
+    {
+      "day": 758,
+      "income": 0,
+      "outgo": 0,
+      "transactions": 0,
+      "groups": {},
+      "opening": 29364,
+      "closing": 29364
+    },
+    {
+      "day": 759,
+      "income": 0,
+      "outgo": 0,
+      "transactions": 0,
+      "groups": {},
+      "opening": 29364,
+      "closing": 29364
+    },
+    {
+      "day": 760,
+      "income": 0,
+      "outgo": 0,
+      "transactions": 0,
+      "groups": {},
+      "opening": 29364,
+      "closing": 29364
+    },
+    {
+      "day": 761,
+      "income": 0,
+      "outgo": 0,
+      "transactions": 0,
+      "groups": {},
+      "opening": 29364,
+      "closing": 29364
+    },
+    {
+      "day": 762,
+      "income": 1590,
+      "outgo": 0,
+      "transactions": 1,
+      "groups": {
+        "Remessa liquidada ao amanhecer": {
+          "income": 1590,
+          "outgo": 0,
+          "transactions": 1
+        }
+      },
+      "opening": 29364,
+      "closing": 30954
+    },
+    {
+      "day": 763,
+      "income": 6880,
+      "outgo": 0,
+      "transactions": 1,
+      "groups": {
+        "Remessa liquidada ao amanhecer": {
+          "income": 6880,
+          "outgo": 0,
+          "transactions": 1
+        }
+      },
+      "opening": 30954,
+      "closing": 37834
+    },
+    {
+      "day": 764,
+      "income": 0,
+      "outgo": 0,
+      "transactions": 0,
+      "groups": {},
+      "opening": 37834,
+      "closing": 37834
+    },
+    {
+      "day": 765,
+      "income": 0,
+      "outgo": 0,
+      "transactions": 0,
+      "groups": {},
+      "opening": 37834,
+      "closing": 37834
+    },
+    {
+      "day": 766,
+      "income": 1610,
+      "outgo": 0,
+      "transactions": 1,
+      "groups": {
+        "Remessa liquidada ao amanhecer": {
+          "income": 1610,
+          "outgo": 0,
+          "transactions": 1
+        }
+      },
+      "opening": 37834,
+      "closing": 39444
+    },
+    {
+      "day": 767,
+      "income": 0,
+      "outgo": 0,
+      "transactions": 0,
+      "groups": {},
+      "opening": 39444,
+      "closing": 39444
+    },
+    {
+      "day": 768,
+      "income": 0,
+      "outgo": 0,
+      "transactions": 0,
+      "groups": {},
+      "opening": 39444,
+      "closing": 39444
+    },
+    {
+      "day": 769,
+      "income": 0,
+      "outgo": 0,
+      "transactions": 0,
+      "groups": {},
+      "opening": 39444,
+      "closing": 39444
+    },
+    {
+      "day": 770,
+      "income": 30,
+      "outgo": 0,
+      "transactions": 1,
+      "groups": {
+        "Entregar · Festival da Vigília": {
+          "income": 30,
+          "outgo": 0,
+          "transactions": 1
+        }
+      },
+      "opening": 39444,
+      "closing": 39474
+    },
+    {
+      "day": 771,
+      "income": 0,
+      "outgo": 0,
+      "transactions": 0,
+      "groups": {},
+      "opening": 39474,
+      "closing": 39474
+    }
+  ]
+}

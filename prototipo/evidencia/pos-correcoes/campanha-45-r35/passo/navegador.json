@@ -1,0 +1,151 @@
+[
+  {
+    "response": "parado",
+    "config": {
+      "id": "188-75-e28",
+      "key": "s",
+      "weaponReady": 101915.44746674583,
+      "enemyHP": 99,
+      "floor": 75,
+      "run": 188,
+      "hp": 129,
+      "corruption": 1946
+    },
+    "events": [
+      {
+        "kind": "windup",
+        "art": "phaseBackstab",
+        "time": 101917.09140007915,
+        "displacement": 0,
+        "rootTime": 0,
+        "confusion": 0,
+        "dot": "status_bleed",
+        "vigorChange": 0.3211999999880817,
+        "wearChange": 0
+      },
+      {
+        "kind": "release",
+        "art": "phaseBackstab",
+        "radius": 32,
+        "time": 101917.98420007914,
+        "displacement": 0,
+        "rootTime": 0,
+        "confusion": 0,
+        "dot": "status_bleed",
+        "vigorChange": 0.28559999999403374,
+        "wearChange": 0
+      },
+      {
+        "kind": "impact",
+        "art": "phaseBackstab",
+        "amount": 43,
+        "radius": 32,
+        "time": 101917.98420007914,
+        "displacement": 0,
+        "rootTime": 0,
+        "confusion": 0,
+        "dot": "status_bleed",
+        "vigorChange": 0.28559999999403374,
+        "wearChange": 0
+      },
+      {
+        "kind": "hit",
+        "art": "phaseBackstab",
+        "radius": 32,
+        "time": 101917.98420007914,
+        "displacement": 0,
+        "rootTime": 0,
+        "confusion": 0,
+        "dot": "status_bleed",
+        "vigorChange": 0.28559999999403374,
+        "wearChange": 0
+      }
+    ],
+    "last": {
+      "enemyHP": 99,
+      "hp": 86,
+      "x": 0.30918405447862285,
+      "y": 0.37099828916181077,
+      "clock": 101918.59020007914,
+      "pending": null,
+      "dot": "status_bleed",
+      "corruption": 1946,
+      "shadowBlind": 0,
+      "weakness": 0,
+      "silenced": false
+    },
+    "target": {
+      "id": "phaseBackstab",
+      "form": 7,
+      "element": "arcane",
+      "at": 101917.94140007916,
+      "duration": 0.85,
+      "x": 0.30137155447862285,
+      "y": 0.3756857891618108,
+      "flank": true,
+      "radiusPx": 32
+    }
+  },
+  {
+    "response": "lateral",
+    "config": {
+      "id": "188-75-e28",
+      "key": "s",
+      "weaponReady": 101915.44746674583,
+      "enemyHP": 99,
+      "floor": 75,
+      "run": 188,
+      "hp": 129,
+      "corruption": 1946
+    },
+    "events": [
+      {
+        "kind": "windup",
+        "art": "phaseBackstab",
+        "time": 101917.09720007917,
+        "displacement": 0,
+        "rootTime": 0,
+        "confusion": 0,
+        "dot": "status_bleed",
+        "vigorChange": 0.30100000000000193,
+        "wearChange": 0
+      },
+      {
+        "kind": "release",
+        "art": "phaseBackstab",
+        "radius": 32,
+        "time": 101918.00090007916,
+        "displacement": 0,
+        "rootTime": 0,
+        "confusion": 0,
+        "dot": "status_bleed",
+        "vigorChange": 0.2960000000000065,
+        "wearChange": 0
+      }
+    ],
+    "last": {
+      "enemyHP": 99,
+      "hp": 129,
+      "x": 0.30918405447862285,
+      "y": 0.392657761818061,
+      "clock": 101918.59740007916,
+      "pending": null,
+      "dot": "status_bleed",
+      "corruption": 1946,
+      "shadowBlind": 0,
+      "weakness": 0,
+      "silenced": false
+    },
+    "target": {
+      "id": "phaseBackstab",
+      "form": 7,
+      "element": "arcane",
+      "at": 101917.94720007917,
+      "duration": 0.85,
+      "x": 0.30137155447862285,
+      "y": 0.3756857891618108,
+      "flank": true,
+      "radiusPx": 32
+    }
+  }
+]

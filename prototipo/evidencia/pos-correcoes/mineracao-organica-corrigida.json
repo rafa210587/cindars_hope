@@ -1,0 +1,457 @@
+[
+  {
+    "action": "Chegada pela fazenda",
+    "hp": 100,
+    "dead": false,
+    "kills": {},
+    "range": 357.6143173867625,
+    "x": 0.21354166666666666,
+    "y": 0.798828125,
+    "day": 1,
+    "scene": "cave",
+    "world": 1482186832,
+    "floor": 1,
+    "gold": 100,
+    "energy": 100,
+    "bag": {
+      "item_seed_wheat": 4,
+      "item_seed_carrot": 2,
+      "fertilizer_simple": 1,
+      "item_animal_feed": 5
+    },
+    "pick": 1,
+    "ores": [
+      {
+        "id": "1-1-n0",
+        "type": "resnode_ore_iron_b0",
+        "remaining": 3
+      },
+      {
+        "id": "1-1-n1",
+        "type": "resnode_ore_copper_b0",
+        "remaining": 2
+      },
+      {
+        "id": "1-1-n2",
+        "type": "resnode_ore_iron_b0",
+        "remaining": 3
+      },
+      {
+        "id": "1-1-n3",
+        "type": "resnode_ore_copper_b0",
+        "remaining": 2
+      },
+      {
+        "id": "1-1-n4",
+        "type": "resnode_ore_copper_b0",
+        "remaining": 2
+      }
+    ],
+    "feedback": "Chegada · Caverna"
+  },
+  {
+    "action": "Conferência de aproximação",
+    "hp": 98,
+    "dead": false,
+    "kills": {
+      "enemy_spore_crawler": 1
+    },
+    "range": 199.46133508454616,
+    "x": 0.2777777777777778,
+    "y": 0.6329806857638888,
+    "day": 1,
+    "scene": "cave",
+    "world": 1482186832,
+    "floor": 1,
+    "gold": 100,
+    "energy": 89,
+    "bag": {
+      "item_seed_wheat": 4,
+      "item_seed_carrot": 2,
+      "fertilizer_simple": 1,
+      "item_animal_feed": 5,
+      "item_material_spores": 1
+    },
+    "pick": 1,
+    "ores": [
+      {
+        "id": "1-1-n0",
+        "type": "resnode_ore_iron_b0",
+        "remaining": 3
+      },
+      {
+        "id": "1-1-n1",
+        "type": "resnode_ore_copper_b0",
+        "remaining": 2
+      },
+      {
+        "id": "1-1-n2",
+        "type": "resnode_ore_iron_b0",
+        "remaining": 3
+      },
+      {
+        "id": "1-1-n3",
+        "type": "resnode_ore_copper_b0",
+        "remaining": 2
+      },
+      {
+        "id": "1-1-n4",
+        "type": "resnode_ore_copper_b0",
+        "remaining": 2
+      }
+    ],
+    "feedback": "Guarda erguida."
+  },
+  {
+    "action": "Veio de Cobre",
+    "hp": 92,
+    "dead": false,
+    "kills": {
+      "enemy_spore_crawler": 5,
+      "enemy_cracked_bone": 1,
+      "enemy_glimmer_centipede": 1
+    },
+    "range": 358.5234062924256,
+    "x": 0.40604127362874065,
+    "y": 0.265938089556889,
+    "day": 1,
+    "scene": "cave",
+    "world": 1482186832,
+    "floor": 1,
+    "gold": 100,
+    "energy": 43.414599999904624,
+    "bag": {
+      "item_seed_wheat": 4,
+      "item_seed_carrot": 2,
+      "fertilizer_simple": 1,
+      "item_animal_feed": 5,
+      "item_material_spores": 5,
+      "item_material_rot_gland": 3,
+      "item_material_chitin": 1
+    },
+    "pick": 1,
+    "ores": [
+      {
+        "id": "1-1-n0",
+        "type": "resnode_ore_iron_b0",
+        "remaining": 3
+      },
+      {
+        "id": "1-1-n1",
+        "type": "resnode_ore_copper_b0",
+        "remaining": 2
+      },
+      {
+        "id": "1-1-n2",
+        "type": "resnode_ore_iron_b0",
+        "remaining": 3
+      },
+      {
+        "id": "1-1-n3",
+        "type": "resnode_ore_copper_b0",
+        "remaining": 2
+      },
+      {
+        "id": "1-1-n4",
+        "type": "resnode_ore_copper_b0",
+        "remaining": 1
+      }
+    ],
+    "feedback": "Veio de Cobre · faltam 1 golpes."
+  },
+  {
+    "action": "Veio de Cobre",
+    "hp": 92,
+    "dead": false,
+    "kills": {
+      "enemy_spore_crawler": 5,
+      "enemy_cracked_bone": 1,
+      "enemy_glimmer_centipede": 1
+    },
+    "range": 358.5234062924256,
+    "x": 0.40604127362874065,
+    "y": 0.265938089556889,
+    "day": 1,
+    "scene": "cave",
+    "world": 1482186832,
+    "floor": 1,
+    "gold": 100,
+    "energy": 42.414599999904624,
+    "bag": {
+      "item_seed_wheat": 4,
+      "item_seed_carrot": 2,
+      "fertilizer_simple": 1,
+      "item_animal_feed": 5,
+      "item_material_spores": 5,
+      "item_material_rot_gland": 3,
+      "item_material_chitin": 1,
+      "item_material_copper_ore": 1,
+      "item_material_stone": 1
+    },
+    "pick": 1,
+    "ores": [
+      {
+        "id": "1-1-n0",
+        "type": "resnode_ore_iron_b0",
+        "remaining": 3
+      },
+      {
+        "id": "1-1-n1",
+        "type": "resnode_ore_copper_b0",
+        "remaining": 2
+      },
+      {
+        "id": "1-1-n2",
+        "type": "resnode_ore_iron_b0",
+        "remaining": 3
+      },
+      {
+        "id": "1-1-n3",
+        "type": "resnode_ore_copper_b0",
+        "remaining": 2
+      },
+      {
+        "id": "1-1-n4",
+        "type": "resnode_ore_copper_b0",
+        "remaining": 0
+      }
+    ],
+    "feedback": "Veio extraído · Copper Ore"
+  },
+  {
+    "action": "Veio de Cobre",
+    "hp": 92,
+    "dead": false,
+    "kills": {
+      "enemy_spore_crawler": 5,
+      "enemy_cracked_bone": 1,
+      "enemy_glimmer_centipede": 1
+    },
+    "range": 186.66033920157236,
+    "x": 0.4495496311084974,
+    "y": 0.2562311088928095,
+    "day": 1,
+    "scene": "cave",
+    "world": 1482186832,
+    "floor": 1,
+    "gold": 100,
+    "energy": 43.51480000019073,
+    "bag": {
+      "item_seed_wheat": 4,
+      "item_seed_carrot": 2,
+      "fertilizer_simple": 1,
+      "item_animal_feed": 5,
+      "item_material_spores": 5,
+      "item_material_rot_gland": 3,
+      "item_material_chitin": 1,
+      "item_material_copper_ore": 1,
+      "item_material_stone": 1
+    },
+    "pick": 1,
+    "ores": [
+      {
+        "id": "1-1-n0",
+        "type": "resnode_ore_iron_b0",
+        "remaining": 3
+      },
+      {
+        "id": "1-1-n1",
+        "type": "resnode_ore_copper_b0",
+        "remaining": 1
+      },
+      {
+        "id": "1-1-n2",
+        "type": "resnode_ore_iron_b0",
+        "remaining": 3
+      },
+      {
+        "id": "1-1-n3",
+        "type": "resnode_ore_copper_b0",
+        "remaining": 2
+      },
+      {
+        "id": "1-1-n4",
+        "type": "resnode_ore_copper_b0",
+        "remaining": 0
+      }
+    ],
+    "feedback": "Veio de Cobre · faltam 1 golpes."
+  },
+  {
+    "action": "Veio de Cobre",
+    "hp": 92,
+    "dead": false,
+    "kills": {
+      "enemy_spore_crawler": 5,
+      "enemy_cracked_bone": 1,
+      "enemy_glimmer_centipede": 1
+    },
+    "range": 186.66033920157236,
+    "x": 0.4495496311084974,
+    "y": 0.2562311088928095,
+    "day": 1,
+    "scene": "cave",
+    "world": 1482186832,
+    "floor": 1,
+    "gold": 100,
+    "energy": 42.51480000019073,
+    "bag": {
+      "item_seed_wheat": 4,
+      "item_seed_carrot": 2,
+      "fertilizer_simple": 1,
+      "item_animal_feed": 5,
+      "item_material_spores": 5,
+      "item_material_rot_gland": 3,
+      "item_material_chitin": 1,
+      "item_material_copper_ore": 2,
+      "item_material_stone": 2
+    },
+    "pick": 1,
+    "ores": [
+      {
+        "id": "1-1-n0",
+        "type": "resnode_ore_iron_b0",
+        "remaining": 3
+      },
+      {
+        "id": "1-1-n1",
+        "type": "resnode_ore_copper_b0",
+        "remaining": 0
+      },
+      {
+        "id": "1-1-n2",
+        "type": "resnode_ore_iron_b0",
+        "remaining": 3
+      },
+      {
+        "id": "1-1-n3",
+        "type": "resnode_ore_copper_b0",
+        "remaining": 2
+      },
+      {
+        "id": "1-1-n4",
+        "type": "resnode_ore_copper_b0",
+        "remaining": 0
+      }
+    ],
+    "feedback": "Veio extraído · Copper Ore"
+  },
+  {
+    "action": "Melhoria comprada na oficina",
+    "hp": 92,
+    "dead": false,
+    "kills": {
+      "enemy_spore_crawler": 5,
+      "enemy_cracked_bone": 1,
+      "enemy_glimmer_centipede": 1
+    },
+    "range": 9999,
+    "x": 0.705,
+    "y": 0.493,
+    "day": 1,
+    "scene": "farm",
+    "world": 1482186832,
+    "floor": 1,
+    "gold": 80,
+    "energy": 42.51480000019073,
+    "bag": {
+      "item_seed_wheat": 4,
+      "item_seed_carrot": 2,
+      "fertilizer_simple": 1,
+      "item_animal_feed": 5,
+      "item_material_spores": 5,
+      "item_material_rot_gland": 3,
+      "item_material_chitin": 1,
+      "item_material_copper_ore": 2,
+      "item_material_stone": 0
+    },
+    "pick": 2,
+    "ores": [
+      {
+        "id": "1-1-n0",
+        "type": "resnode_ore_iron_b0",
+        "remaining": 3
+      },
+      {
+        "id": "1-1-n1",
+        "type": "resnode_ore_copper_b0",
+        "remaining": 0
+      },
+      {
+        "id": "1-1-n2",
+        "type": "resnode_ore_iron_b0",
+        "remaining": 3
+      },
+      {
+        "id": "1-1-n3",
+        "type": "resnode_ore_copper_b0",
+        "remaining": 2
+      },
+      {
+        "id": "1-1-n4",
+        "type": "resnode_ore_copper_b0",
+        "remaining": 0
+      }
+    ],
+    "feedback": "Picareta grau 2."
+  },
+  {
+    "action": "Retomada",
+    "hp": 92,
+    "dead": false,
+    "kills": {
+      "enemy_spore_crawler": 5,
+      "enemy_cracked_bone": 1,
+      "enemy_glimmer_centipede": 1
+    },
+    "range": 9999,
+    "x": 0.705,
+    "y": 0.493,
+    "day": 1,
+    "scene": "farm",
+    "world": 1482186832,
+    "floor": 1,
+    "gold": 80,
+    "energy": 42.51480000019073,
+    "bag": {
+      "item_seed_wheat": 4,
+      "item_seed_carrot": 2,
+      "fertilizer_simple": 1,
+      "item_animal_feed": 5,
+      "item_material_spores": 5,
+      "item_material_rot_gland": 3,
+      "item_material_chitin": 1,
+      "item_material_copper_ore": 2,
+      "item_material_stone": 0
+    },
+    "pick": 2,
+    "ores": [
+      {
+        "id": "1-1-n0",
+        "type": "resnode_ore_iron_b0",
+        "remaining": 3
+      },
+      {
+        "id": "1-1-n1",
+        "type": "resnode_ore_copper_b0",
+        "remaining": 0
+      },
+      {
+        "id": "1-1-n2",
+        "type": "resnode_ore_iron_b0",
+        "remaining": 3
+      },
+      {
+        "id": "1-1-n3",
+        "type": "resnode_ore_copper_b0",
+        "remaining": 2
+      },
+      {
+        "id": "1-1-n4",
+        "type": "resnode_ore_copper_b0",
+        "remaining": 0
+      }
+    ],
+    "feedback": "Picareta grau 2."
+  }
+]

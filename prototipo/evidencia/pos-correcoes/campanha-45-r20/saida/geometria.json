@@ -1,0 +1,794 @@
+[
+  {
+    "world": 1492271417,
+    "run": 77,
+    "floor": 80,
+    "enemies": 60,
+    "groups": 10,
+    "boss": "enemy_abyssal_gatekeeper",
+    "bossX": 0.515625,
+    "bossY": 0.4140625,
+    "approach": {
+      "distance": 1618,
+      "steps": 47,
+      "lastGap": 10.4,
+      "lastVisible": true
+    },
+    "escape": {
+      "distance": 1388,
+      "steps": 41,
+      "lastGap": 0,
+      "lastVisible": true
+    }
+  },
+  {
+    "world": 1492271417,
+    "run": 78,
+    "floor": 80,
+    "enemies": 60,
+    "groups": 11,
+    "boss": "enemy_abyssal_gatekeeper",
+    "bossX": 0.4739583333333333,
+    "bossY": 0.7734375,
+    "approach": {
+      "distance": 1710,
+      "steps": 53,
+      "lastGap": 10.4,
+      "lastVisible": true
+    },
+    "escape": {
+      "distance": 2048,
+      "steps": 61,
+      "lastGap": 0,
+      "lastVisible": true
+    }
+  },
+  {
+    "world": 1492271417,
+    "run": 79,
+    "floor": 80,
+    "enemies": 60,
+    "groups": 9,
+    "boss": "enemy_abyssal_gatekeeper",
+    "bossX": 0.578125,
+    "bossY": 0.4609375,
+    "approach": {
+      "distance": 1593,
+      "steps": 46,
+      "lastGap": 13.5,
+      "lastVisible": true
+    },
+    "escape": {
+      "distance": 1176,
+      "steps": 36,
+      "lastGap": 0,
+      "lastVisible": true
+    }
+  },
+  {
+    "world": 1492271417,
+    "run": 80,
+    "floor": 80,
+    "enemies": 60,
+    "groups": 11,
+    "boss": "enemy_abyssal_gatekeeper",
+    "bossX": 0.5260416666666666,
+    "bossY": 0.3984375,
+    "approach": {
+      "distance": 1732,
+      "steps": 51,
+      "lastGap": 10.4,
+      "lastVisible": true
+    },
+    "escape": {
+      "distance": 1381,
+      "steps": 39,
+      "lastGap": 0,
+      "lastVisible": true
+    }
+  },
+  {
+    "world": 1492271417,
+    "run": 81,
+    "floor": 80,
+    "enemies": 60,
+    "groups": 11,
+    "boss": "enemy_abyssal_gatekeeper",
+    "bossX": 0.5052083333333334,
+    "bossY": 0.4140625,
+    "approach": {
+      "distance": 1640,
+      "steps": 49,
+      "lastGap": 13.5,
+      "lastVisible": true
+    },
+    "escape": {
+      "distance": 1408,
+      "steps": 40,
+      "lastGap": 0,
+      "lastVisible": true
+    }
+  },
+  {
+    "world": 1492271417,
+    "run": 82,
+    "floor": 80,
+    "enemies": 60,
+    "groups": 10,
+    "boss": "enemy_abyssal_gatekeeper",
+    "bossX": 0.4635416666666667,
+    "bossY": 0.4140625,
+    "approach": {
+      "distance": 1517,
+      "steps": 45,
+      "lastGap": 5.6,
+      "lastVisible": true
+    },
+    "escape": {
+      "distance": 1558,
+      "steps": 46,
+      "lastGap": 0,
+      "lastVisible": true
+    }
+  },
+  {
+    "world": 1492271417,
+    "run": 83,
+    "floor": 80,
+    "enemies": 60,
+    "groups": 10,
+    "boss": "enemy_abyssal_gatekeeper",
+    "bossX": 0.4635416666666667,
+    "bossY": 0.7734375,
+    "approach": {
+      "distance": 1558,
+      "steps": 46,
+      "lastGap": 9.1,
+      "lastVisible": true
+    },
+    "escape": {
+      "distance": 1858,
+      "steps": 56,
+      "lastGap": 0,
+      "lastVisible": true
+    }
+  },
+  {
+    "world": 1492271417,
+    "run": 84,
+    "floor": 80,
+    "enemies": 60,
+    "groups": 10,
+    "boss": "enemy_abyssal_gatekeeper",
+    "bossX": 0.390625,
+    "bossY": 0.5078125,
+    "approach": {
+      "distance": 970,
+      "steps": 27,
+      "lastGap": 13.5,
+      "lastVisible": true
+    },
+    "escape": {
+      "distance": 1836,
+      "steps": 55,
+      "lastGap": 0,
+      "lastVisible": true
+    }
+  },
+  {
+    "world": 1492271417,
+    "run": 85,
+    "floor": 80,
+    "enemies": 60,
+    "groups": 10,
+    "boss": "enemy_abyssal_gatekeeper",
+    "bossX": 0.5885416666666666,
+    "bossY": 0.4765625,
+    "approach": {
+      "distance": 1775,
+      "steps": 52,
+      "lastGap": 15.3,
+      "lastVisible": true
+    },
+    "escape": {
+      "distance": 1134,
+      "steps": 34,
+      "lastGap": 0,
+      "lastVisible": true
+    }
+  },
+  {
+    "world": 1492271417,
+    "run": 86,
+    "floor": 80,
+    "enemies": 60,
+    "groups": 11,
+    "boss": "enemy_abyssal_gatekeeper",
+    "bossX": 0.609375,
+    "bossY": 0.4921875,
+    "approach": {
+      "distance": 1807,
+      "steps": 56,
+      "lastGap": 13.5,
+      "lastVisible": true
+    },
+    "escape": {
+      "distance": 1141,
+      "steps": 35,
+      "lastGap": 0,
+      "lastVisible": true
+    }
+  },
+  {
+    "world": 1492271417,
+    "run": 87,
+    "floor": 80,
+    "enemies": 60,
+    "groups": 11,
+    "boss": "enemy_abyssal_gatekeeper",
+    "bossX": 0.453125,
+    "bossY": 0.4296875,
+    "approach": {
+      "distance": 1413,
+      "steps": 43,
+      "lastGap": 2.5,
+      "lastVisible": true
+    },
+    "escape": {
+      "distance": 1504,
+      "steps": 44,
+      "lastGap": 0,
+      "lastVisible": true
+    }
+  },
+  {
+    "world": 1492271417,
+    "run": 88,
+    "floor": 80,
+    "enemies": 60,
+    "groups": 10,
+    "boss": "enemy_abyssal_gatekeeper",
+    "bossX": 0.5052083333333334,
+    "bossY": 0.4140625,
+    "approach": {
+      "distance": 1663,
+      "steps": 49,
+      "lastGap": 13.5,
+      "lastVisible": true
+    },
+    "escape": {
+      "distance": 1389,
+      "steps": 40,
+      "lastGap": 0,
+      "lastVisible": true
+    }
+  },
+  {
+    "world": 1492271417,
+    "run": 89,
+    "floor": 80,
+    "enemies": 60,
+    "groups": 11,
+    "boss": "enemy_abyssal_gatekeeper",
+    "bossX": 0.5364583333333334,
+    "bossY": 0.4296875,
+    "approach": {
+      "distance": 1697,
+      "steps": 51,
+      "lastGap": 2.5,
+      "lastVisible": true
+    },
+    "escape": {
+      "distance": 1251,
+      "steps": 38,
+      "lastGap": 0,
+      "lastVisible": true
+    }
+  },
+  {
+    "world": 1492271417,
+    "run": 90,
+    "floor": 80,
+    "enemies": 60,
+    "groups": 10,
+    "boss": "enemy_abyssal_gatekeeper",
+    "bossX": 0.5885416666666666,
+    "bossY": 0.4765625,
+    "approach": {
+      "distance": 1755,
+      "steps": 55,
+      "lastGap": 15.3,
+      "lastVisible": true
+    },
+    "escape": {
+      "distance": 1078,
+      "steps": 32,
+      "lastGap": 0,
+      "lastVisible": true
+    }
+  },
+  {
+    "world": 1492271417,
+    "run": 91,
+    "floor": 80,
+    "enemies": 60,
+    "groups": 11,
+    "boss": "enemy_abyssal_gatekeeper",
+    "bossX": 0.421875,
+    "bossY": 0.7421875,
+    "approach": {
+      "distance": 1596,
+      "steps": 49,
+      "lastGap": 17.6,
+      "lastVisible": true
+    },
+    "escape": {
+      "distance": 1917,
+      "steps": 53,
+      "lastGap": 0,
+      "lastVisible": true
+    }
+  },
+  {
+    "world": 1492271417,
+    "run": 92,
+    "floor": 80,
+    "enemies": 60,
+    "groups": 10,
+    "boss": "enemy_abyssal_gatekeeper",
+    "bossX": 0.453125,
+    "bossY": 0.4140625,
+    "approach": {
+      "distance": 1486,
+      "steps": 44,
+      "lastGap": 5.6,
+      "lastVisible": true
+    },
+    "escape": {
+      "distance": 1533,
+      "steps": 45,
+      "lastGap": 0,
+      "lastVisible": true
+    }
+  },
+  {
+    "world": 1492271417,
+    "run": 93,
+    "floor": 80,
+    "enemies": 60,
+    "groups": 10,
+    "boss": "enemy_abyssal_gatekeeper",
+    "bossX": 0.546875,
+    "bossY": 0.3984375,
+    "approach": {
+      "distance": 1749,
+      "steps": 52,
+      "lastGap": 9.1,
+      "lastVisible": true
+    },
+    "escape": {
+      "distance": 1367,
+      "steps": 41,
+      "lastGap": 0,
+      "lastVisible": true
+    }
+  },
+  {
+    "world": 1492271417,
+    "run": 94,
+    "floor": 80,
+    "enemies": 60,
+    "groups": 11,
+    "boss": "enemy_abyssal_gatekeeper",
+    "bossX": 0.5885416666666666,
+    "bossY": 0.4765625,
+    "approach": {
+      "distance": 1868,
+      "steps": 59,
+      "lastGap": 15.3,
+      "lastVisible": true
+    },
+    "escape": {
+      "distance": 1226,
+      "steps": 35,
+      "lastGap": 0,
+      "lastVisible": true
+    }
+  },
+  {
+    "world": 1492271417,
+    "run": 77,
+    "floor": 90,
+    "enemies": 64,
+    "groups": 11,
+    "boss": "enemy_void_herald",
+    "bossX": 0.453125,
+    "bossY": 0.4296875,
+    "approach": {
+      "distance": 1240,
+      "steps": 34,
+      "lastGap": 2.5,
+      "lastVisible": true
+    },
+    "escape": {
+      "distance": 1393,
+      "steps": 43,
+      "lastGap": 0,
+      "lastVisible": true
+    }
+  },
+  {
+    "world": 1492271417,
+    "run": 78,
+    "floor": 90,
+    "enemies": 64,
+    "groups": 12,
+    "boss": "enemy_void_herald",
+    "bossX": 0.546875,
+    "bossY": 0.4296875,
+    "approach": {
+      "distance": 1531,
+      "steps": 43,
+      "lastGap": 2.5,
+      "lastVisible": true
+    },
+    "escape": {
+      "distance": 1082,
+      "steps": 33,
+      "lastGap": 0,
+      "lastVisible": true
+    }
+  },
+  {
+    "world": 1492271417,
+    "run": 79,
+    "floor": 90,
+    "enemies": 64,
+    "groups": 11,
+    "boss": "enemy_void_herald",
+    "bossX": 0.4635416666666667,
+    "bossY": 0.4296875,
+    "approach": {
+      "distance": 1285,
+      "steps": 36,
+      "lastGap": 2.5,
+      "lastVisible": true
+    },
+    "escape": {
+      "distance": 1385,
+      "steps": 42,
+      "lastGap": 0,
+      "lastVisible": true
+    }
+  },
+  {
+    "world": 1492271417,
+    "run": 80,
+    "floor": 90,
+    "enemies": 64,
+    "groups": 10,
+    "boss": "enemy_void_herald",
+    "bossX": 0.4322916666666667,
+    "bossY": 0.4453125,
+    "approach": {
+      "distance": 1315,
+      "steps": 38,
+      "lastGap": 9.1,
+      "lastVisible": true
+    },
+    "escape": {
+      "distance": 1462,
+      "steps": 46,
+      "lastGap": 0,
+      "lastVisible": true
+    }
+  },
+  {
+    "world": 1492271417,
+    "run": 81,
+    "floor": 90,
+    "enemies": 64,
+    "groups": 10,
+    "boss": "enemy_void_herald",
+    "bossX": 0.4635416666666667,
+    "bossY": 0.4296875,
+    "approach": {
+      "distance": 1368,
+      "steps": 41,
+      "lastGap": 2.5,
+      "lastVisible": true
+    },
+    "escape": {
+      "distance": 1338,
+      "steps": 42,
+      "lastGap": 0,
+      "lastVisible": true
+    }
+  },
+  {
+    "world": 1492271417,
+    "run": 82,
+    "floor": 90,
+    "enemies": 64,
+    "groups": 11,
+    "boss": "enemy_void_herald",
+    "bossX": 0.515625,
+    "bossY": 0.4140625,
+    "approach": {
+      "distance": 1434,
+      "steps": 40,
+      "lastGap": 10.4,
+      "lastVisible": true
+    },
+    "escape": {
+      "distance": 1166,
+      "steps": 36,
+      "lastGap": 0,
+      "lastVisible": true
+    }
+  },
+  {
+    "world": 1492271417,
+    "run": 83,
+    "floor": 90,
+    "enemies": 64,
+    "groups": 11,
+    "boss": "enemy_void_herald",
+    "bossX": 0.5052083333333334,
+    "bossY": 0.4140625,
+    "approach": {
+      "distance": 1633,
+      "steps": 50,
+      "lastGap": 13.5,
+      "lastVisible": true
+    },
+    "escape": {
+      "distance": 1198,
+      "steps": 37,
+      "lastGap": 0,
+      "lastVisible": true
+    }
+  },
+  {
+    "world": 1492271417,
+    "run": 84,
+    "floor": 90,
+    "enemies": 64,
+    "groups": 10,
+    "boss": "enemy_void_herald",
+    "bossX": 0.515625,
+    "bossY": 0.4140625,
+    "approach": {
+      "distance": 1401,
+      "steps": 38,
+      "lastGap": 10.4,
+      "lastVisible": true
+    },
+    "escape": {
+      "distance": 1166,
+      "steps": 36,
+      "lastGap": 0,
+      "lastVisible": true
+    }
+  },
+  {
+    "world": 1492271417,
+    "run": 85,
+    "floor": 90,
+    "enemies": 64,
+    "groups": 11,
+    "boss": "enemy_void_herald",
+    "bossX": 0.4114583333333333,
+    "bossY": 0.4765625,
+    "approach": {
+      "distance": 1029,
+      "steps": 27,
+      "lastGap": 15.3,
+      "lastVisible": true
+    },
+    "escape": {
+      "distance": 1535,
+      "steps": 48,
+      "lastGap": 0,
+      "lastVisible": true
+    }
+  },
+  {
+    "world": 1492271417,
+    "run": 86,
+    "floor": 90,
+    "enemies": 64,
+    "groups": 10,
+    "boss": "enemy_void_herald",
+    "bossX": 0.4427083333333333,
+    "bossY": 0.4453125,
+    "approach": {
+      "distance": 1310,
+      "steps": 37,
+      "lastGap": 5.6,
+      "lastVisible": true
+    },
+    "escape": {
+      "distance": 1413,
+      "steps": 44,
+      "lastGap": 0,
+      "lastVisible": true
+    }
+  },
+  {
+    "world": 1492271417,
+    "run": 87,
+    "floor": 90,
+    "enemies": 64,
+    "groups": 11,
+    "boss": "enemy_void_herald",
+    "bossX": 0.4635416666666667,
+    "bossY": 0.4296875,
+    "approach": {
+      "distance": 1346,
+      "steps": 37,
+      "lastGap": 2.5,
+      "lastVisible": true
+    },
+    "escape": {
+      "distance": 1338,
+      "steps": 42,
+      "lastGap": 0,
+      "lastVisible": true
+    }
+  },
+  {
+    "world": 1492271417,
+    "run": 88,
+    "floor": 90,
+    "enemies": 64,
+    "groups": 11,
+    "boss": "enemy_void_herald",
+    "bossX": 0.453125,
+    "bossY": 0.4296875,
+    "approach": {
+      "distance": 1306,
+      "steps": 38,
+      "lastGap": 2.5,
+      "lastVisible": true
+    },
+    "escape": {
+      "distance": 1490,
+      "steps": 46,
+      "lastGap": 0,
+      "lastVisible": true
+    }
+  },
+  {
+    "world": 1492271417,
+    "run": 89,
+    "floor": 90,
+    "enemies": 64,
+    "groups": 11,
+    "boss": "enemy_void_herald",
+    "bossX": 0.4427083333333333,
+    "bossY": 0.4296875,
+    "approach": {
+      "distance": 1178,
+      "steps": 31,
+      "lastGap": 5.6,
+      "lastVisible": true
+    },
+    "escape": {
+      "distance": 1402,
+      "steps": 44,
+      "lastGap": 0,
+      "lastVisible": true
+    }
+  },
+  {
+    "world": 1492271417,
+    "run": 90,
+    "floor": 90,
+    "enemies": 64,
+    "groups": 11,
+    "boss": "enemy_void_herald",
+    "bossX": 0.4635416666666667,
+    "bossY": 0.4296875,
+    "approach": {
+      "distance": 1252,
+      "steps": 34,
+      "lastGap": 2.5,
+      "lastVisible": true
+    },
+    "escape": {
+      "distance": 1338,
+      "steps": 42,
+      "lastGap": 0,
+      "lastVisible": true
+    }
+  },
+  {
+    "world": 1492271417,
+    "run": 91,
+    "floor": 90,
+    "enemies": 64,
+    "groups": 11,
+    "boss": "enemy_void_herald",
+    "bossX": 0.546875,
+    "bossY": 0.4296875,
+    "approach": {
+      "distance": 1474,
+      "steps": 41,
+      "lastGap": 2.5,
+      "lastVisible": true
+    },
+    "escape": {
+      "distance": 1302,
+      "steps": 42,
+      "lastGap": 0,
+      "lastVisible": true
+    }
+  },
+  {
+    "world": 1492271417,
+    "run": 92,
+    "floor": 90,
+    "enemies": 64,
+    "groups": 11,
+    "boss": "enemy_void_herald",
+    "bossX": 0.5052083333333334,
+    "bossY": 0.4140625,
+    "approach": {
+      "distance": 1372,
+      "steps": 37,
+      "lastGap": 13.5,
+      "lastVisible": true
+    },
+    "escape": {
+      "distance": 1222,
+      "steps": 37,
+      "lastGap": 0,
+      "lastVisible": true
+    }
+  },
+  {
+    "world": 1492271417,
+    "run": 93,
+    "floor": 90,
+    "enemies": 64,
+    "groups": 11,
+    "boss": "enemy_void_herald",
+    "bossX": 0.546875,
+    "bossY": 0.4296875,
+    "approach": {
+      "distance": 1541,
+      "steps": 45,
+      "lastGap": 2.5,
+      "lastVisible": true
+    },
+    "escape": {
+      "distance": 1082,
+      "steps": 33,
+      "lastGap": 0,
+      "lastVisible": true
+    }
+  },
+  {
+    "world": 1492271417,
+    "run": 94,
+    "floor": 90,
+    "enemies": 64,
+    "groups": 11,
+    "boss": "enemy_void_herald",
+    "bossX": 0.4635416666666667,
+    "bossY": 0.4296875,
+    "approach": {
+      "distance": 1235,
+      "steps": 33,
+      "lastGap": 2.5,
+      "lastVisible": true
+    },
+    "escape": {
+      "distance": 1338,
+      "steps": 42,
+      "lastGap": 0,
+      "lastVisible": true
+    }
+  }
+]

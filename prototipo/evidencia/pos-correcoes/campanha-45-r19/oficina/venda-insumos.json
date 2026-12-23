@@ -1,0 +1,150 @@
+{
+  "source": "prototipo/evidencia/pos-correcoes/campanha-45-r19/oficina/apos-producao.json",
+  "hash": "cecb6aeeb65f86fc7db0b0b56493cd0895dfb5d44329e97efd712684189c75b5",
+  "mode": "venda-insumos",
+  "steps": [
+    {
+      "action": "Checkpoint de origem",
+      "state": {
+        "scene": "interior",
+        "house": "House_AlchemyLab",
+        "door": null,
+        "panel": "",
+        "floor": 41,
+        "run": 19,
+        "x": 0.4722222222222222,
+        "y": 0.6541979166666666,
+        "hp": 53,
+        "mana": 100,
+        "energy": 100,
+        "day": 667,
+        "clock": 40057.64450001171,
+        "dead": false,
+        "gold": 5670,
+        "level": 62,
+        "xp": 18696,
+        "weapon": "weapon_sword_steel",
+        "integrity": 99,
+        "station": 4,
+        "fang": 214,
+        "fiber": 333,
+        "oil": 1,
+        "free": 1,
+        "arrows": 3,
+        "kills": {
+          "hound": 46,
+          "shambler": 114
+        },
+        "target": null
+      }
+    },
+    {
+      "action": "Carteira antes do despacho",
+      "state": {
+        "scene": "farm",
+        "house": null,
+        "door": null,
+        "panel": "shipping",
+        "floor": 41,
+        "run": 19,
+        "x": 0.779,
+        "y": 0.403,
+        "hp": 53,
+        "mana": 100,
+        "energy": 100,
+        "day": 667,
+        "clock": 40066.475100011856,
+        "dead": false,
+        "gold": 5670,
+        "level": 62,
+        "xp": 18696,
+        "weapon": "weapon_sword_steel",
+        "integrity": 99,
+        "station": 4,
+        "fang": 214,
+        "fiber": 333,
+        "oil": 1,
+        "free": 1,
+        "arrows": 3,
+        "kills": {
+          "hound": 46,
+          "shambler": 114
+        },
+        "target": null
+      }
+    },
+    {
+      "action": "Remessa de uma receita",
+      "state": {
+        "scene": "farm",
+        "house": null,
+        "door": null,
+        "panel": "shipping",
+        "floor": 41,
+        "run": 19,
+        "x": 0.779,
+        "y": 0.403,
+        "hp": 53,
+        "mana": 100,
+        "energy": 100,
+        "day": 667,
+        "clock": 40066.475100011856,
+        "dead": false,
+        "gold": 5670,
+        "level": 62,
+        "xp": 18696,
+        "weapon": "weapon_sword_steel",
+        "integrity": 99,
+        "station": 4,
+        "fang": 213,
+        "fiber": 332,
+        "oil": 1,
+        "free": 1,
+        "arrows": 3,
+        "kills": {
+          "hound": 46,
+          "shambler": 114
+        },
+        "target": null
+      }
+    },
+    {
+      "action": "Liquidação no amanhecer",
+      "state": {
+        "scene": "farm",
+        "house": null,
+        "door": null,
+        "panel": "",
+        "floor": 41,
+        "run": 19,
+        "x": 0.6006666666666667,
+        "y": 0.263,
+        "hp": 100,
+        "mana": 100,
+        "energy": 100,
+        "day": 668,
+        "clock": 40075.76080001169,
+        "dead": false,
+        "gold": 6171,
+        "level": 62,
+        "xp": 18696,
+        "weapon": "weapon_sword_steel",
+        "integrity": 99,
+        "station": 4,
+        "fang": 213,
+        "fiber": 332,
+        "oil": 1,
+        "free": 0,
+        "arrows": 3,
+        "kills": {
+          "hound": 46,
+          "shambler": 114
+        },
+        "target": null
+      }
+    }
+  ],
+  "errors": [],
+  "beforeManifest": "Manifesto da fazenda\n\nPagamento ao amanhecer do dia 668\n\nMercadoria\nEscolha uma mercadoria\nCouro · 455 na mochila\nFibra · 333 na mochila\nTendão · 89 na mochila\nNúcleo glacial · 128 na mochila\nIcor do vazio · 605 na mochila\nGlândula putrefata · 323 na mochila\nCinza de sombra · 104 na mochila\nEssência da noite · 357 na mochila\nMinério de ferro · 128 na mochila\nPresa abissal · 109 na mochila\nMinério de cobre · 97 na mochila\nQuitina · 129 na mochila\nTrigo · 45 na mochila\nPedra · 134 na mochila\nPresa de brasa · 214 na mochila\nEssência de fogo · 75 na mochila\nEngrenagens · 239 na mochila\nPó de faísca · 162 na mochila\nQuitina de magma · 61 na mochila\nEscama de dragonete · 592 na mochila\nLiga bromeciana · 85 na mochila\nOlho de espreitador · 195 na mochila\nArmadura de couro · 1 na mochila\nArmadura média de liga bromeciana · 1 na mochila\nEssência do vazio · 59 na mochila\nPedra negra estabilizada · 26 na mochila\nRelíquia de Kanthor · 1 na mochila\nAmuleto de Kanthor · 1 na mochila\nAmuleto de Senya · 1 na mochila\nSemente de trigo · 1 na mochila\nVéu dos ausentes · 1 na mochila\nNúcleo de guardião · 1 na mochila\nFlecha de madeira · 3 na mochila\nÓleo de fogo · 1 na mochila\nQuantidade a enviar\nTudo\nFica na mochila\n—\nJá na caixa\n450 moedas\nEste envio\n—\nTotal previsto amanhã\n450 moedas\nCancelar\nConfirmar envio\nMercadorias já na caixa (1)\nAnotar esta situação",
+  "afterManifest": "Manifesto da fazenda\n\nPagamento ao amanhecer do dia 668\n\nMercadoria\nEscolha uma mercadoria\nCouro · 455 na mochila\nFibra · 332 na mochila\nTendão · 89 na mochila\nNúcleo glacial · 128 na mochila\nIcor do vazio · 605 na mochila\nGlândula putrefata · 323 na mochila\nCinza de sombra · 104 na mochila\nEssência da noite · 357 na mochila\nMinério de ferro · 128 na mochila\nPresa abissal · 109 na mochila\nMinério de cobre · 97 na mochila\nQuitina · 129 na mochila\nTrigo · 45 na mochila\nPedra · 134 na mochila\nPresa de brasa · 213 na mochila\nEssência de fogo · 75 na mochila\nEngrenagens · 239 na mochila\nPó de faísca · 162 na mochila\nQuitina de magma · 61 na mochila\nEscama de dragonete · 592 na mochila\nLiga bromeciana · 85 na mochila\nOlho de espreitador · 195 na mochila\nArmadura de couro · 1 na mochila\nArmadura média de liga bromeciana · 1 na mochila\nEssência do vazio · 59 na mochila\nPedra negra estabilizada · 26 na mochila\nRelíquia de Kanthor · 1 na mochila\nAmuleto de Kanthor · 1 na mochila\nAmuleto de Senya · 1 na mochila\nSemente de trigo · 1 na mochila\nVéu dos ausentes · 1 na mochila\nNúcleo de guardião · 1 na mochila\nFlecha de madeira · 3 na mochila\nÓleo de fogo · 1 na mochila\nQuantidade a enviar\nTudo\nFica na mochila\n—\nJá na caixa\n501 moedas\nEste envio\n—\nTotal previsto amanhã\n501 moedas\nCancelar\nConfirmar envio\nMercadorias já na caixa (3)\nAnotar esta situação"
+}

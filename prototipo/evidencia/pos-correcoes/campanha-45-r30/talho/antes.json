@@ -1,0 +1,465 @@
+{
+  "saveSha256": "33068355ee553f31aa2550b0f89e862860496274cc5789bf14a1329f5937b4c1",
+  "rows": [
+    {
+      "tactic": "parado",
+      "setup": {
+        "level": 72,
+        "run": 182,
+        "floor": 91,
+        "id": "182-91-e57",
+        "gear": {
+          "armor": "item_armor_medium_bromecian",
+          "ring": "item_acc_ring_alihana",
+          "amulet": "item_acc_amulet_senya",
+          "shield": "item_shield_bromecian_kite"
+        },
+        "hp": 137
+      },
+      "damage": 1,
+      "corruption": 1,
+      "windup": 0.8,
+      "msObserved": 880,
+      "dxAtContact": 24,
+      "dyAtContact": 0,
+      "inputs": [],
+      "start": {
+        "clock": 86430.666500074,
+        "hp": 137,
+        "corruption": 1618,
+        "energy": 95.99623310003282,
+        "x": 0.3984375,
+        "y": 0.7109375,
+        "ex": 0.390625,
+        "ey": 0.7109375,
+        "guard": 0,
+        "grace": 0,
+        "heading": "left",
+        "pending": {
+          "id": "action_corrupted_bone_knight_special",
+          "form": 9,
+          "element": "poison",
+          "at": 86431.466500074,
+          "duration": 0.8,
+          "x": 0.3984375,
+          "y": 0.7109375
+        }
+      },
+      "end": {
+        "before": {
+          "clock": 86431.39700007401,
+          "hp": 137,
+          "corruption": 1618,
+          "energy": 97.34254460003284,
+          "x": 0.3984375,
+          "y": 0.7109375,
+          "ex": 0.390625,
+          "ey": 0.7109375,
+          "guard": 0,
+          "grace": 0,
+          "heading": "left"
+        },
+        "clock": 86431.54690007401,
+        "hp": 136,
+        "corruption": 1619,
+        "energy": 97.61881030004382,
+        "x": 0.4044374999999999,
+        "y": 0.7109375,
+        "ex": 0.390625,
+        "ey": 0.7109375,
+        "guard": 0,
+        "grace": 0,
+        "heading": "left"
+      },
+      "debug": {
+        "before": {
+          "clock": 86431.39700007401,
+          "hp": 137,
+          "corruption": 1618,
+          "energy": 97.34254460003284,
+          "x": 0.3984375,
+          "y": 0.7109375,
+          "ex": 0.390625,
+          "ey": 0.7109375,
+          "guard": 0,
+          "grace": 0,
+          "heading": "left"
+        },
+        "sight": true,
+        "next": 86436.04690007401,
+        "scene": "cave",
+        "uses": 2
+      }
+    },
+    {
+      "tactic": "guarda",
+      "setup": {
+        "level": 72,
+        "run": 182,
+        "floor": 91,
+        "id": "182-91-e57",
+        "gear": {
+          "armor": "item_armor_medium_bromecian",
+          "ring": "item_acc_ring_alihana",
+          "amulet": "item_acc_amulet_senya",
+          "shield": "item_shield_bromecian_kite"
+        },
+        "hp": 137
+      },
+      "damage": 1,
+      "corruption": 1,
+      "windup": 0.8,
+      "msObserved": 900,
+      "dxAtContact": 24,
+      "dyAtContact": 0,
+      "inputs": [
+        {
+          "id": "av:block",
+          "r": "Guarda erguida."
+        }
+      ],
+      "start": {
+        "clock": 86430.653900074,
+        "hp": 137,
+        "corruption": 1618,
+        "energy": 95.97301130001634,
+        "x": 0.3984375,
+        "y": 0.7109375,
+        "ex": 0.390625,
+        "ey": 0.7109375,
+        "guard": 0,
+        "grace": 0,
+        "heading": "left",
+        "pending": {
+          "id": "action_corrupted_bone_knight_special",
+          "form": 9,
+          "element": "poison",
+          "at": 86431.453900074,
+          "duration": 0.8,
+          "x": 0.3984375,
+          "y": 0.7109375
+        }
+      },
+      "end": {
+        "before": {
+          "clock": 86431.39640007401,
+          "hp": 137,
+          "corruption": 1618,
+          "energy": 81.60801130001633,
+          "x": 0.3984375,
+          "y": 0.7109375,
+          "ex": 0.390625,
+          "ey": 0.7109375,
+          "guard": 86430.653900074,
+          "grace": 0,
+          "heading": "left"
+        },
+        "clock": 86431.55390007401,
+        "hp": 136,
+        "corruption": 1619,
+        "energy": 77.77301130001634,
+        "x": 0.4044374999999999,
+        "y": 0.7109375,
+        "ex": 0.390625,
+        "ey": 0.7109375,
+        "guard": 86430.653900074,
+        "grace": 0,
+        "heading": "left"
+      },
+      "debug": {
+        "before": {
+          "clock": 86431.39640007401,
+          "hp": 137,
+          "corruption": 1618,
+          "energy": 81.60801130001633,
+          "x": 0.3984375,
+          "y": 0.7109375,
+          "ex": 0.390625,
+          "ey": 0.7109375,
+          "guard": 86430.653900074,
+          "grace": 0,
+          "heading": "left"
+        },
+        "sight": true,
+        "next": 86436.05390007401,
+        "scene": "cave",
+        "uses": 2
+      }
+    },
+    {
+      "tactic": "recuar",
+      "setup": {
+        "level": 72,
+        "run": 182,
+        "floor": 91,
+        "id": "182-91-e57",
+        "gear": {
+          "armor": "item_armor_medium_bromecian",
+          "ring": "item_acc_ring_alihana",
+          "amulet": "item_acc_amulet_senya",
+          "shield": "item_shield_bromecian_kite"
+        },
+        "hp": 137
+      },
+      "damage": 1,
+      "corruption": 1,
+      "windup": 0.8,
+      "msObserved": 902,
+      "dxAtContact": 125.39641248000095,
+      "dyAtContact": 0,
+      "inputs": [],
+      "start": {
+        "clock": 86430.652700074,
+        "hp": 137,
+        "corruption": 1618,
+        "energy": 95.97079970003831,
+        "x": 0.3984375,
+        "y": 0.7109375,
+        "ex": 0.390625,
+        "ey": 0.7109375,
+        "guard": 0,
+        "grace": 0,
+        "heading": "left",
+        "pending": {
+          "id": "action_corrupted_bone_knight_special",
+          "form": 9,
+          "element": "poison",
+          "at": 86431.452700074,
+          "duration": 0.8,
+          "x": 0.3984375,
+          "y": 0.7109375
+        }
+      },
+      "end": {
+        "before": {
+          "clock": 86431.39740007401,
+          "hp": 137,
+          "corruption": 1618,
+          "energy": 97.34328180001634,
+          "x": 0.4314441446875003,
+          "y": 0.7109375,
+          "ex": 0.390625,
+          "ey": 0.7109375,
+          "guard": 0,
+          "grace": 0,
+          "heading": "right"
+        },
+        "clock": 86431.55480007402,
+        "hp": 136,
+        "corruption": 1619,
+        "energy": 97.63337000002733,
+        "x": 0.4374441446875002,
+        "y": 0.7109375,
+        "ex": 0.390625,
+        "ey": 0.7109375,
+        "guard": 0,
+        "grace": 0,
+        "heading": "right"
+      },
+      "debug": {
+        "before": {
+          "clock": 86431.39740007401,
+          "hp": 137,
+          "corruption": 1618,
+          "energy": 97.34328180001634,
+          "x": 0.4314441446875003,
+          "y": 0.7109375,
+          "ex": 0.390625,
+          "ey": 0.7109375,
+          "guard": 0,
+          "grace": 0,
+          "heading": "right"
+        },
+        "sight": true,
+        "next": 86436.05480007402,
+        "scene": "cave",
+        "uses": 2
+      }
+    },
+    {
+      "tactic": "esquiva",
+      "setup": {
+        "level": 72,
+        "run": 182,
+        "floor": 91,
+        "id": "182-91-e57",
+        "gear": {
+          "armor": "item_armor_medium_bromecian",
+          "ring": "item_acc_ring_alihana",
+          "amulet": "item_acc_amulet_senya",
+          "shield": "item_shield_bromecian_kite"
+        },
+        "hp": 137
+      },
+      "damage": 0,
+      "corruption": 0,
+      "windup": 0.8,
+      "msObserved": 916,
+      "dxAtContact": 24,
+      "dyAtContact": -43.40769230769092,
+      "inputs": [
+        {
+          "id": "av:dodge",
+          "r": "Esquiva."
+        }
+      ],
+      "start": {
+        "clock": 86430.65340007399,
+        "hp": 137,
+        "corruption": 1618,
+        "energy": 95.97208980001635,
+        "x": 0.3984375,
+        "y": 0.7109375,
+        "ex": 0.390625,
+        "ey": 0.7109375,
+        "guard": 0,
+        "grace": 0,
+        "heading": "left",
+        "pending": {
+          "id": "action_corrupted_bone_knight_special",
+          "form": 9,
+          "element": "poison",
+          "at": 86431.453400074,
+          "duration": 0.8,
+          "x": 0.3984375,
+          "y": 0.7109375
+        }
+      },
+      "end": {
+        "before": {
+          "clock": 86431.407900074,
+          "hp": 137,
+          "corruption": 1618,
+          "energy": 91.36263330001636,
+          "x": 0.3984375,
+          "y": 0.6897423377403853,
+          "ex": 0.390625,
+          "ey": 0.7109375,
+          "guard": 0,
+          "grace": 86431.70640007399,
+          "heading": "up"
+        },
+        "clock": 86431.56920007401,
+        "hp": 137,
+        "corruption": 1618,
+        "energy": 91.65990920003833,
+        "x": 0.3984375,
+        "y": 0.6897423377403853,
+        "ex": 0.390625,
+        "ey": 0.7109375,
+        "guard": 0,
+        "grace": 86431.70640007399,
+        "heading": "up"
+      },
+      "debug": {
+        "before": {
+          "clock": 86431.407900074,
+          "hp": 137,
+          "corruption": 1618,
+          "energy": 91.36263330001636,
+          "x": 0.3984375,
+          "y": 0.6897423377403853,
+          "ex": 0.390625,
+          "ey": 0.7109375,
+          "guard": 0,
+          "grace": 86431.70640007399,
+          "heading": "up"
+        },
+        "sight": true,
+        "next": 86436.06920007401,
+        "scene": "cave",
+        "uses": 2
+      }
+    },
+    {
+      "tactic": "flanco",
+      "setup": {
+        "level": 72,
+        "run": 182,
+        "floor": 91,
+        "id": "182-91-e57",
+        "gear": {
+          "armor": "item_armor_medium_bromecian",
+          "ring": "item_acc_ring_alihana",
+          "amulet": "item_acc_amulet_senya",
+          "shield": "item_shield_bromecian_kite"
+        },
+        "hp": 137
+      },
+      "damage": 1,
+      "corruption": 1,
+      "windup": 0.8,
+      "msObserved": 899,
+      "dxAtContact": -45.47552832000065,
+      "dyAtContact": 24.427983360000326,
+      "inputs": [],
+      "start": {
+        "clock": 86430.661400074,
+        "hp": 137,
+        "corruption": 1618,
+        "energy": 95.98683380001634,
+        "x": 0.3984375,
+        "y": 0.7109375,
+        "ex": 0.390625,
+        "ey": 0.7109375,
+        "guard": 0,
+        "grace": 0,
+        "heading": "left",
+        "pending": {
+          "id": "action_corrupted_bone_knight_special",
+          "form": 9,
+          "element": "poison",
+          "at": 86431.461400074,
+          "duration": 0.8,
+          "x": 0.3984375,
+          "y": 0.7109375
+        }
+      },
+      "end": {
+        "before": {
+          "clock": 86431.41110007401,
+          "hp": 137,
+          "corruption": 1618,
+          "energy": 97.36853090002182,
+          "x": 0.3758217681249998,
+          "y": 0.7228652262500002,
+          "ex": 0.390625,
+          "ey": 0.7109375,
+          "guard": 0,
+          "grace": 0,
+          "heading": "left"
+        },
+        "clock": 86431.56030007401,
+        "hp": 136,
+        "corruption": 1619,
+        "energy": 97.64350650002731,
+        "x": 0.3698217681249999,
+        "y": 0.72886522625,
+        "ex": 0.390625,
+        "ey": 0.7109375,
+        "guard": 0,
+        "grace": 0,
+        "heading": "left"
+      },
+      "debug": {
+        "before": {
+          "clock": 86431.41110007401,
+          "hp": 137,
+          "corruption": 1618,
+          "energy": 97.36853090002182,
+          "x": 0.3758217681249998,
+          "y": 0.7228652262500002,
+          "ex": 0.390625,
+          "ey": 0.7109375,
+          "guard": 0,
+          "grace": 0,
+          "heading": "left"
+        },
+        "sight": true,
+        "next": 86436.06030007401,
+        "scene": "cave",
+        "uses": 2
+      }
+    }
+  ]
+}

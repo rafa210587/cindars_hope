@@ -1,0 +1,379 @@
+{
+  "start": {
+    "world": 1492271417,
+    "run": 19,
+    "floor": 96,
+    "scene": "farm",
+    "day": 666,
+    "level": 62,
+    "xp": 18648,
+    "points": 2,
+    "kills": 5016,
+    "gold": 5670,
+    "mana": 15.671920000076241,
+    "hp": 23,
+    "energy": 11.73574000027179,
+    "checkpoints": [
+      1,
+      5,
+      10,
+      15,
+      20,
+      25,
+      30,
+      35,
+      40,
+      45,
+      50,
+      55,
+      60,
+      65,
+      70,
+      75,
+      80,
+      85,
+      90,
+      95,
+      100,
+      101
+    ],
+    "ranks": {
+      "ranged_steady_hand": 2,
+      "ranged_long_sight": 3,
+      "ranged_charged_shot": 5,
+      "ranged_quick_nock": 3,
+      "ranged_multishot_fan": 5,
+      "ranged_kiting_steps": 5,
+      "ranged_projectile_tuning": 5,
+      "ranged_line_piercer": 1,
+      "ranged_bleeding_arrow": 1,
+      "ranged_capstone_eagle_focus": 3,
+      "ranged_marked_prey": 1
+    },
+    "equipment": {
+      "right": "weapon_sword_mithril",
+      "left": null,
+      "worn": {
+        "armor": "item_armor_medium_bromecian",
+        "ring": "item_acc_ring_alihana"
+      },
+      "durability": {
+        "weapon_sword_steel": 100,
+        "weapon_sword_iron": 100,
+        "weapon_dagger_copper": 100,
+        "weapon_sword_mithril": 0,
+        "weapon_bow_basic": 11,
+        "weapon_axe_blackstone": 4,
+        "weapon_bow_meteoric": 9
+      }
+    },
+    "bag": {
+      "item_material_leather": 455,
+      "item_blackstone_corrupted_shard": 166,
+      "item_material_fiber": 334,
+      "item_material_sinew": 89,
+      "item_material_frost_core": 128,
+      "item_material_void_ichor": 605,
+      "item_material_rot_gland": 323,
+      "item_material_shade_ash": 104,
+      "item_material_night_essence": 357,
+      "item_material_iron_ore": 128,
+      "item_material_abyssal_fang": 109,
+      "item_material_copper_ore": 97,
+      "item_material_chitin": 129,
+      "item_crop_wheat": 45,
+      "item_material_stone": 134,
+      "item_material_ember_fang": 214,
+      "item_essence_fire": 75,
+      "item_material_gears": 239,
+      "item_material_spark_dust": 162,
+      "item_material_magma_chitin": 61,
+      "item_material_wyrmling_scale": 592,
+      "item_material_bromecian_alloy": 85,
+      "item_material_lurker_eye": 195,
+      "item_shop_armor_leather": 1,
+      "item_armor_medium_bromecian": 1,
+      "item_essence_void": 59,
+      "item_material_stabilized_blackstone": 26,
+      "item_relic_kanthor": 1,
+      "item_fruto_mana": 1,
+      "item_acc_amulet_kanthor": 1,
+      "item_acc_amulet_senya": 1,
+      "item_seed_wheat": 1,
+      "item_material_wood": 148,
+      "item_veil_that_does_not_exist": 1,
+      "item_material_warden_core": 1,
+      "item_ammo_arrow_wood": 3
+    },
+    "egg": false,
+    "eggDay": null,
+    "hatched": true
+  },
+  "end": {
+    "world": 1492271417,
+    "run": 24,
+    "floor": 95,
+    "scene": "farm",
+    "day": 706,
+    "level": 63,
+    "xp": 2406,
+    "points": 7,
+    "kills": 5601,
+    "gold": 4420,
+    "mana": 13.104460800094643,
+    "hp": 24,
+    "energy": 26.48556000018113,
+    "checkpoints": [
+      1,
+      5,
+      10,
+      15,
+      20,
+      25,
+      30,
+      35,
+      40,
+      45,
+      50,
+      55,
+      60,
+      65,
+      70,
+      75,
+      80,
+      85,
+      90,
+      95,
+      100,
+      101
+    ],
+    "ranks": {
+      "magic_mana_well": 1,
+      "magic_quick_channel": 3,
+      "magic_arcane_edge": 1,
+      "magic_fire_spark": 3,
+      "magic_ice_bind": 3,
+      "magic_lightning_chain": 5,
+      "magic_toxic_cloud": 2,
+      "magic_elemental_ward": 3,
+      "magic_slowing_sigils": 5,
+      "magic_capstone_elemental_confluence": 3
+    },
+    "equipment": {
+      "right": "weapon_sword_steel",
+      "left": null,
+      "worn": {
+        "armor": "item_armor_medium_bromecian",
+        "ring": "item_acc_ring_alihana"
+      },
+      "durability": {
+        "weapon_sword_steel": 80,
+        "weapon_sword_iron": 0,
+        "weapon_dagger_copper": 100,
+        "weapon_sword_mithril": 0,
+        "weapon_bow_basic": 11,
+        "weapon_axe_blackstone": 4,
+        "weapon_bow_meteoric": 9
+      }
+    },
+    "bag": {
+      "item_material_leather": 639,
+      "item_blackstone_corrupted_shard": 170,
+      "item_material_fiber": 373,
+      "item_material_sinew": 148,
+      "item_material_frost_core": 161,
+      "item_material_void_ichor": 720,
+      "item_material_rot_gland": 377,
+      "item_material_shade_ash": 110,
+      "item_material_night_essence": 387,
+      "item_material_iron_ore": 148,
+      "item_material_abyssal_fang": 121,
+      "item_material_copper_ore": 99,
+      "item_material_chitin": 161,
+      "item_crop_wheat": 45,
+      "item_material_stone": 159,
+      "item_material_ember_fang": 228,
+      "item_essence_fire": 83,
+      "item_material_gears": 275,
+      "item_material_spark_dust": 175,
+      "item_material_magma_chitin": 70,
+      "item_material_wyrmling_scale": 646,
+      "item_material_bromecian_alloy": 98,
+      "item_material_lurker_eye": 215,
+      "item_shop_armor_leather": 1,
+      "item_armor_medium_bromecian": 1,
+      "item_essence_void": 63,
+      "item_material_stabilized_blackstone": 32,
+      "item_relic_kanthor": 1,
+      "item_fruto_mana": 1,
+      "item_acc_amulet_kanthor": 1,
+      "item_acc_amulet_senya": 1,
+      "item_seed_wheat": 1,
+      "item_material_wood": 198,
+      "item_veil_that_does_not_exist": 1,
+      "item_material_warden_core": 1,
+      "item_ammo_arrow_wood": 3
+    },
+    "egg": false,
+    "eggDay": null,
+    "hatched": true
+  },
+  "activeMs": 2700008.0996999945,
+  "wallMinutes": 63.275416666666665,
+  "floors": {
+    "1": {
+      "activeMs": 55649,
+      "level": 62,
+      "run": 20
+    },
+    "2": {
+      "activeMs": 180623,
+      "level": 62,
+      "run": 20
+    },
+    "3": {
+      "activeMs": 287105,
+      "level": 62,
+      "run": 20
+    },
+    "4": {
+      "activeMs": 447663,
+      "level": 62,
+      "run": 20
+    },
+    "5": {
+      "activeMs": 546373,
+      "level": 62,
+      "run": 20
+    },
+    "6": {
+      "activeMs": 636284,
+      "level": 62,
+      "run": 20
+    },
+    "15": {
+      "activeMs": 697831,
+      "level": 62,
+      "run": 20
+    },
+    "16": {
+      "activeMs": 833128,
+      "level": 62,
+      "run": 20
+    },
+    "35": {
+      "activeMs": 917031,
+      "level": 62,
+      "run": 20
+    },
+    "36": {
+      "activeMs": 1079542,
+      "level": 62,
+      "run": 20
+    },
+    "37": {
+      "activeMs": 1195932,
+      "level": 62,
+      "run": 20
+    },
+    "55": {
+      "activeMs": 1206866,
+      "level": 62,
+      "run": 20
+    },
+    "56": {
+      "activeMs": 1516223,
+      "level": 62,
+      "run": 20
+    },
+    "75": {
+      "activeMs": 1629869,
+      "level": 62,
+      "run": 20
+    },
+    "95": {
+      "activeMs": 2046115,
+      "level": 63,
+      "run": 21
+    },
+    "96": {
+      "activeMs": 30402,
+      "level": 62,
+      "run": 19
+    }
+  },
+  "spells": {},
+  "training": [],
+  "nests": [],
+  "defeatsCount": 5,
+  "defeatsByRun": [
+    {
+      "run": 19,
+      "floor": 96,
+      "activeMs": 46644,
+      "kills": 5018,
+      "goldOnBody": 5620,
+      "history": [
+        "Recarga · 2.7 s",
+        "Veilkin Blademaster · −63 PV",
+        "Veilkin Blademaster derrotado · +300 XP"
+      ]
+    },
+    {
+      "run": 20,
+      "floor": 75,
+      "activeMs": 1968962,
+      "kills": 5500,
+      "goldOnBody": 4845,
+      "history": [
+        "Mana ou vigor insuficiente",
+        "Draconic Wyrmling derrotado · +160 XP",
+        "Vigor insuficiente"
+      ]
+    },
+    {
+      "run": 21,
+      "floor": 95,
+      "activeMs": 2291788,
+      "kills": 5552,
+      "goldOnBody": 4645,
+      "history": [
+        "Mana ou vigor insuficiente",
+        "Recarga · 0.0 s",
+        "Veilkin Void-Knight derrotado · +160 XP"
+      ]
+    },
+    {
+      "run": 22,
+      "floor": 95,
+      "activeMs": 2499188,
+      "kills": 5579,
+      "goldOnBody": 4595,
+      "history": [
+        "Mana ou vigor insuficiente",
+        "Draconic Wyrmling · −63 PV",
+        "Recarga · 0.0 s"
+      ]
+    },
+    {
+      "run": 23,
+      "floor": 95,
+      "activeMs": 2587914,
+      "kills": 5591,
+      "goldOnBody": 4545,
+      "history": [
+        "Mana ou vigor insuficiente",
+        "Recarga · 0.3 s",
+        "Veilkin Blademaster · −63 PV"
+      ]
+    }
+  ],
+  "potions": {
+    "attempts": 0,
+    "correctCountAndHp": 0,
+    "hpRestored": 0
+  },
+  "timeCorrections": [],
+  "restored": true,
+  "sha256": "9b7c97d00ccb7fec7d61e2e444dde7418b625e390415f4a3a2c16cd64265646e"
+}

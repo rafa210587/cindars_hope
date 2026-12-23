@@ -1,0 +1,1149 @@
+{
+  "summary": {
+    "residents": 30,
+    "scenes": 80,
+    "choices": 162,
+    "owners": 21,
+    "arcs": 22,
+    "endings": 96,
+    "meetings": 8,
+    "flags": 165,
+    "noLiteral": 95,
+    "pending": 60,
+    "pendingLabels": 121
+  },
+  "rest": [
+    {
+      "hour": 10,
+      "allowed": true,
+      "day": 1,
+      "wake": 18,
+      "hp": 100,
+      "gold": 1000
+    },
+    {
+      "hour": 21,
+      "allowed": true,
+      "day": 2,
+      "wake": 5,
+      "hp": 100,
+      "gold": 1000
+    }
+  ],
+  "pip": {
+    "place": "town",
+    "allowed": true,
+    "before": 150,
+    "after": 151
+  },
+  "roster": [
+    {
+      "id": "npc_alaric",
+      "name": "Ser Alaric Veyr",
+      "scenes": 3,
+      "choices": 6,
+      "arcs": [
+        "patrol"
+      ],
+      "endings": 4,
+      "peer": [
+        "notice"
+      ],
+      "meetings": []
+    },
+    {
+      "id": "npc_brumdar",
+      "name": "Brumdar Ferro-Quieto",
+      "scenes": 3,
+      "choices": 6,
+      "arcs": [
+        "stamp"
+      ],
+      "endings": 6,
+      "peer": [],
+      "meetings": [
+        "janela",
+        "bainha"
+      ]
+    },
+    {
+      "id": "npc_corvus",
+      "name": "Padre Corvus",
+      "scenes": 3,
+      "choices": 6,
+      "arcs": [
+        "vigil"
+      ],
+      "endings": 4,
+      "peer": [],
+      "meetings": []
+    },
+    {
+      "id": "npc_dagna",
+      "name": "Dagna Rocha-Morna",
+      "scenes": 3,
+      "choices": 6,
+      "arcs": [],
+      "endings": 0,
+      "peer": [
+        "stamp"
+      ],
+      "meetings": []
+    },
+    {
+      "id": "npc_eiran",
+      "name": "Eiran Valeclaro",
+      "scenes": 3,
+      "choices": 6,
+      "arcs": [
+        "tracks"
+      ],
+      "endings": 6,
+      "peer": [],
+      "meetings": [
+        "tigela",
+        "assobio"
+      ]
+    },
+    {
+      "id": "npc_gruta",
+      "name": "Gruta Panela-Funda",
+      "scenes": 3,
+      "choices": 6,
+      "arcs": [
+        "tables"
+      ],
+      "endings": 4,
+      "peer": [
+        "supper"
+      ],
+      "meetings": []
+    },
+    {
+      "id": "npc_gurd",
+      "name": "Gurd Carvalho-Torto",
+      "scenes": 3,
+      "choices": 6,
+      "arcs": [
+        "brace"
+      ],
+      "endings": 4,
+      "peer": [
+        "knock"
+      ],
+      "meetings": []
+    },
+    {
+      "id": "npc_hess",
+      "name": "Hess Couro-Fundo",
+      "scenes": 2,
+      "choices": 4,
+      "arcs": [
+        "leather"
+      ],
+      "endings": 6,
+      "peer": [],
+      "meetings": [
+        "reserva",
+        "ponto"
+      ]
+    },
+    {
+      "id": "npc_hund",
+      "name": "Hund Carvalho-Torto",
+      "scenes": 3,
+      "choices": 6,
+      "arcs": [
+        "knock"
+      ],
+      "endings": 4,
+      "peer": [
+        "brace"
+      ],
+      "meetings": []
+    },
+    {
+      "id": "npc_liora",
+      "name": "Liora Canta-Rio",
+      "scenes": 3,
+      "choices": 6,
+      "arcs": [],
+      "endings": 0,
+      "peer": [],
+      "meetings": []
+    },
+    {
+      "id": "npc_maelor",
+      "name": "Maelor Cinza",
+      "scenes": 3,
+      "choices": 6,
+      "arcs": [
+        "reflection"
+      ],
+      "endings": 4,
+      "peer": [
+        "margin"
+      ],
+      "meetings": []
+    },
+    {
+      "id": "npc_mara",
+      "name": "Mara Vellum",
+      "scenes": 3,
+      "choices": 6,
+      "arcs": [
+        "receipt"
+      ],
+      "endings": 4,
+      "peer": [
+        "carbon",
+        "hours"
+      ],
+      "meetings": []
+    },
+    {
+      "id": "npc_mella",
+      "name": "Mella Forno-Quente",
+      "scenes": 2,
+      "choices": 4,
+      "arcs": [],
+      "endings": 0,
+      "peer": [
+        "batch"
+      ],
+      "meetings": []
+    },
+    {
+      "id": "npc_mirela",
+      "name": "Mirela dos Laços",
+      "scenes": 3,
+      "choices": 6,
+      "arcs": [
+        "ribbon"
+      ],
+      "endings": 4,
+      "peer": [
+        "leather",
+        "coat"
+      ],
+      "meetings": []
+    },
+    {
+      "id": "npc_nimble",
+      "name": "Nimble Galhobaixo",
+      "scenes": 3,
+      "choices": 6,
+      "arcs": [],
+      "endings": 0,
+      "peer": [],
+      "meetings": []
+    },
+    {
+      "id": "npc_orlan",
+      "name": "Orlan Pouso-Curto",
+      "scenes": 3,
+      "choices": 6,
+      "arcs": [
+        "supper"
+      ],
+      "endings": 4,
+      "peer": [
+        "tables"
+      ],
+      "meetings": []
+    },
+    {
+      "id": "npc_ozzra",
+      "name": "Ozzra Fumacazul",
+      "scenes": 3,
+      "choices": 6,
+      "arcs": [
+        "tide"
+      ],
+      "endings": 4,
+      "peer": [],
+      "meetings": []
+    },
+    {
+      "id": "npc_pip",
+      "name": "Pip Semente-Solta",
+      "scenes": 3,
+      "choices": 7,
+      "arcs": [],
+      "endings": 0,
+      "peer": [],
+      "meetings": []
+    },
+    {
+      "id": "npc_renko",
+      "name": "Renko Três-Sorrisos",
+      "scenes": 3,
+      "choices": 6,
+      "arcs": [
+        "batch"
+      ],
+      "endings": 4,
+      "peer": [],
+      "meetings": []
+    },
+    {
+      "id": "npc_sael",
+      "name": "Sael Maré-Quieta",
+      "scenes": 2,
+      "choices": 4,
+      "arcs": [],
+      "endings": 0,
+      "peer": [
+        "tide"
+      ],
+      "meetings": []
+    },
+    {
+      "id": "npc_savra",
+      "name": "Savra Escama-Verde",
+      "scenes": 3,
+      "choices": 6,
+      "arcs": [
+        "hours"
+      ],
+      "endings": 4,
+      "peer": [
+        "tracks",
+        "ribbon"
+      ],
+      "meetings": []
+    },
+    {
+      "id": "npc_sylveth",
+      "name": "Sylveth",
+      "scenes": 3,
+      "choices": 6,
+      "arcs": [],
+      "endings": 0,
+      "peer": [],
+      "meetings": []
+    },
+    {
+      "id": "npc_thalindra",
+      "name": "Thalindra Véu-de-Lua",
+      "scenes": 3,
+      "choices": 6,
+      "arcs": [
+        "margin"
+      ],
+      "endings": 4,
+      "peer": [
+        "atlas"
+      ],
+      "meetings": []
+    },
+    {
+      "id": "npc_tibbet",
+      "name": "Tibbet Vela-Torta",
+      "scenes": 3,
+      "choices": 7,
+      "arcs": [],
+      "endings": 0,
+      "peer": [],
+      "meetings": []
+    },
+    {
+      "id": "npc_tovin",
+      "name": "Tovin Mãos-de-Selo",
+      "scenes": 3,
+      "choices": 6,
+      "arcs": [
+        "carbon",
+        "notice"
+      ],
+      "endings": 10,
+      "peer": [
+        "minutes"
+      ],
+      "meetings": [
+        "margem",
+        "lacre"
+      ]
+    },
+    {
+      "id": "npc_vaalara_wanderer_01",
+      "name": "Peregrino de Vaalara",
+      "scenes": 0,
+      "choices": 0,
+      "arcs": [],
+      "endings": 0,
+      "peer": [],
+      "meetings": []
+    },
+    {
+      "id": "npc_nymiriano",
+      "name": "Nymirian",
+      "scenes": 0,
+      "choices": 0,
+      "arcs": [
+        "markers"
+      ],
+      "endings": 4,
+      "peer": [],
+      "meetings": []
+    },
+    {
+      "id": "npc_velorin",
+      "name": "Ancião Velorin",
+      "scenes": 2,
+      "choices": 4,
+      "arcs": [
+        "minutes"
+      ],
+      "endings": 4,
+      "peer": [
+        "vigil",
+        "patrol"
+      ],
+      "meetings": []
+    },
+    {
+      "id": "npc_yael",
+      "name": "Yael Noite-Mansa",
+      "scenes": 3,
+      "choices": 6,
+      "arcs": [
+        "coat"
+      ],
+      "endings": 4,
+      "peer": [
+        "receipt"
+      ],
+      "meetings": []
+    },
+    {
+      "id": "npc_zrix",
+      "name": "Zrix das Estradas",
+      "scenes": 3,
+      "choices": 6,
+      "arcs": [
+        "atlas"
+      ],
+      "endings": 4,
+      "peer": [
+        "reflection",
+        "markers"
+      ],
+      "meetings": []
+    }
+  ],
+  "arcs": [
+    {
+      "key": "stamp",
+      "owner": "npc_brumdar",
+      "peer": "npc_dagna",
+      "endings": 6
+    },
+    {
+      "key": "tracks",
+      "owner": "npc_eiran",
+      "peer": "npc_savra",
+      "endings": 6
+    },
+    {
+      "key": "leather",
+      "owner": "npc_hess",
+      "peer": "npc_mirela",
+      "endings": 6
+    },
+    {
+      "key": "carbon",
+      "owner": "npc_tovin",
+      "peer": "npc_mara",
+      "endings": 6
+    },
+    {
+      "key": "batch",
+      "owner": "npc_renko",
+      "peer": "npc_mella",
+      "endings": 4
+    },
+    {
+      "key": "tide",
+      "owner": "npc_ozzra",
+      "peer": "npc_sael",
+      "endings": 4
+    },
+    {
+      "key": "vigil",
+      "owner": "npc_corvus",
+      "peer": "npc_velorin",
+      "endings": 4
+    },
+    {
+      "key": "minutes",
+      "owner": "npc_velorin",
+      "peer": "npc_tovin",
+      "endings": 4
+    },
+    {
+      "key": "notice",
+      "owner": "npc_tovin",
+      "peer": "npc_alaric",
+      "endings": 4
+    },
+    {
+      "key": "patrol",
+      "owner": "npc_alaric",
+      "peer": "npc_velorin",
+      "endings": 4
+    },
+    {
+      "key": "tables",
+      "owner": "npc_gruta",
+      "peer": "npc_orlan",
+      "endings": 4
+    },
+    {
+      "key": "supper",
+      "owner": "npc_orlan",
+      "peer": "npc_gruta",
+      "endings": 4
+    },
+    {
+      "key": "knock",
+      "owner": "npc_hund",
+      "peer": "npc_gurd",
+      "endings": 4
+    },
+    {
+      "key": "brace",
+      "owner": "npc_gurd",
+      "peer": "npc_hund",
+      "endings": 4
+    },
+    {
+      "key": "receipt",
+      "owner": "npc_mara",
+      "peer": "npc_yael",
+      "endings": 4
+    },
+    {
+      "key": "coat",
+      "owner": "npc_yael",
+      "peer": "npc_mirela",
+      "endings": 4
+    },
+    {
+      "key": "ribbon",
+      "owner": "npc_mirela",
+      "peer": "npc_savra",
+      "endings": 4
+    },
+    {
+      "key": "hours",
+      "owner": "npc_savra",
+      "peer": "npc_mara",
+      "endings": 4
+    },
+    {
+      "key": "reflection",
+      "owner": "npc_maelor",
+      "peer": "npc_zrix",
+      "endings": 4
+    },
+    {
+      "key": "margin",
+      "owner": "npc_thalindra",
+      "peer": "npc_maelor",
+      "endings": 4
+    },
+    {
+      "key": "atlas",
+      "owner": "npc_zrix",
+      "peer": "npc_thalindra",
+      "endings": 4
+    },
+    {
+      "key": "markers",
+      "owner": "npc_nymiriano",
+      "peer": "npc_zrix",
+      "endings": 4
+    }
+  ],
+  "noLiteral": [
+    "pip_jardim_pedra",
+    "pip_som_vento",
+    "gruta_prazo_fiado",
+    "pedra_ilessa_yael",
+    "oren_nome",
+    "maelor_registro_pedido",
+    "maelor_registro_guardado",
+    "tibbet_roseira_esquerda",
+    "roseira_dupla",
+    "armario_bento",
+    "hund_espera_pip",
+    "ponte_hund",
+    "hund_irmaos_sozinhos",
+    "gurd_treino_segredo",
+    "gurd_treina_hund",
+    "gurd_briga_evitada",
+    "gurd_briga",
+    "liora_verso_inventado",
+    "liora_anotou",
+    "promessa_compasso",
+    "liora_copia_sugerida",
+    "mapa_febre_savra",
+    "liora_comedia",
+    "thalindra_copia_sabida",
+    "thalindra_copia_ouvida",
+    "thalindra_segredo_guardado",
+    "mara_feijao",
+    "mara_paginas_arquivadas",
+    "mara_correcao_adiada",
+    "patente_regular",
+    "patente_guardada",
+    "alaric_aliado",
+    "alaric_apoio_condicional",
+    "camas_afastadas",
+    "savra_febre_acaso",
+    "relatorio_savra_mara",
+    "savra_aguarda_provas",
+    "prateleira_sem_dono",
+    "renko_venda_sugerida",
+    "renko_cera_testemunho",
+    "recibo_cera",
+    "hospede_abrigado",
+    "orlan_hospede_enfermaria",
+    "caixa_iria_guardada",
+    "caixa_iria_thalindra",
+    "nove_envelopes",
+    "sylveth_sementes_prometidas",
+    "sylveth_ajuda_tibbet",
+    "sylveth_competicao_tibbet",
+    "cano_bento_campo",
+    "sylveth_raiz_replantada",
+    "brumdar_cabo",
+    "brumdar_licao_fole",
+    "iniciais_aprendiz",
+    "brumdar_molde_intacto",
+    "dagna_licao_galeria",
+    "dagna_pedras_anotadas",
+    "turno_bento",
+    "dagna_consolada",
+    "dagna_pergunta_pip",
+    "escora_bento",
+    "dagna_escora_dagna",
+    "filhote_estabulo",
+    "eiran_filhote_escondido",
+    "eiran_avisou_alaric",
+    "pedra_presa",
+    "pedra_presa_ozzra",
+    "mirela_correia_curta",
+    "mirela_correia_longa",
+    "pip_leu_nomes",
+    "mirela_manga_dobrada",
+    "tabua_pip",
+    "nimble_tabua_serrada",
+    "nimble_contou_pip",
+    "nimble_serra_inverno",
+    "cristal_devolvido",
+    "cristal_estudado",
+    "cristais_camara",
+    "cristais_yael",
+    "rota_fuga",
+    "zrix_explicou_rota",
+    "zrix_bota_devolvida",
+    "rota_protegida",
+    "rota_revelada",
+    "mella_mo_nivelada",
+    "mella_marido",
+    "mella_fregues_anonimo",
+    "peixe_rio",
+    "sael_costume_questionado",
+    "cartas_maelor",
+    "sael_cartas_adiadas",
+    "hess_agradecimento_respeitado",
+    "hess_costume_ridicularizado",
+    "velorin_pedra_escolha",
+    "velorin_pedra_camara"
+  ],
+  "pending": [
+    {
+      "quest": "sq_brumdar_1",
+      "labels": [
+        "Perguntar pelo cabo novo",
+        "Pedir para ver ele trabalhar"
+      ],
+      "reason": "Consiga · 10 × Minério de ferro · 0/10"
+    },
+    {
+      "quest": "sq_brumdar_2",
+      "labels": [
+        "Perguntar de quem são as iniciais",
+        "Deixar o molde onde está"
+      ],
+      "reason": "Investigue · a bigorna da ruína rasa · 0/1"
+    },
+    {
+      "quest": "sq_brumdar_3",
+      "labels": [
+        "Dizer que ele ainda pode devolver o crédito",
+        "Guardar o segredo dele"
+      ],
+      "reason": "Derrote · Tirano da Forja · 0/1"
+    },
+    {
+      "quest": "sq_ozzra_1",
+      "labels": [
+        "Perguntar pelo cristal",
+        "Não perguntar"
+      ],
+      "reason": "Consiga · 5 × Cogumelo luminoso · 0/5"
+    },
+    {
+      "quest": "sq_ozzra_2",
+      "labels": [
+        "Dizer que ele devolva ao padre",
+        "Ajudar a estudar o cristal"
+      ],
+      "reason": "Consiga · 2 × Essência de gelo · 0/2"
+    },
+    {
+      "quest": "sq_ozzra_3",
+      "labels": [
+        "Levar à Câmara",
+        "Levar primeiro a Yael"
+      ],
+      "reason": "Derrote · bruxas do Véu · 0/1"
+    },
+    {
+      "quest": "sq_thalindra_1",
+      "labels": [
+        "Perguntar de quem é o peixe",
+        "Não perguntar"
+      ],
+      "reason": "Entregue · 3 × conjuntos de livros da biblioteca · 0/3"
+    },
+    {
+      "quest": "sq_thalindra_2",
+      "labels": [
+        "Perguntar como ela sabe o final",
+        "Fingir que não ouviu"
+      ],
+      "reason": "Consiga · 3 × amostras de criatura · 0/3"
+    },
+    {
+      "quest": "sq_thalindra_3",
+      "labels": [
+        "Dizer que Liora precisa saber por ela",
+        "Guardar o segredo dela"
+      ],
+      "reason": "Entregue · 1 × Nymirian Engraving · 0/1"
+    },
+    {
+      "quest": "sq_sylveth_1",
+      "labels": [
+        "Dizer que foi você quem mandou os envelopes",
+        "Só ouvir a história"
+      ],
+      "reason": "Colha · 10 × qualquer colheita · 0/10"
+    },
+    {
+      "quest": "sq_sylveth_2",
+      "labels": [
+        "Sugerir que ela ajude o Tibbet com o vaso",
+        "Dizer que ela pode ganhar dele"
+      ],
+      "reason": "Colha · lágrimas de Alihana · 0/1"
+    },
+    {
+      "quest": "sq_sylveth_3",
+      "labels": [
+        "Ajudar a cavar até achar o cano",
+        "Replantar longe da parede"
+      ],
+      "reason": "Plante · raiz-sombria · 0/1"
+    },
+    {
+      "quest": "sq_eiran_1",
+      "labels": [
+        "Ajudar a levar escondido",
+        "Sugerir contar ao Alaric"
+      ],
+      "reason": "Investigue · a entrada da caverna · 0/1"
+    },
+    {
+      "quest": "sq_eiran_2",
+      "labels": [
+        "Guardar a pedra para estudar",
+        "Levar a pedra a Ozzra"
+      ],
+      "reason": "Derrote · 5 × presas-sombrias · 0/5"
+    },
+    {
+      "quest": "sq_gruta_1",
+      "labels": [
+        "Contar a Liora uma coisa boa que aconteceu",
+        "Inventar o peixe com aliança"
+      ],
+      "reason": "Leve cinco uvas Brigandini dos canteiros a Gruta na estalagem. · 0/5"
+    },
+    {
+      "quest": "sq_gruta_2",
+      "labels": [
+        "Cobrar com prazo",
+        "Perdoar as dívidas das famílias doentes"
+      ],
+      "reason": "Pesque uma barbatana-espelho no lago da fazenda à noite e leve-a a Gruta. · 0/1"
+    },
+    {
+      "quest": "sq_gruta_3",
+      "labels": [
+        "Guardar o segredo dela",
+        "Levar Gruta até Pip agora"
+      ],
+      "reason": "Receba o banquete na barraca do Festival da Colheita, no dia 7 do Véu, e entregue-o a Gruta. · 0/1"
+    },
+    {
+      "quest": "sq_dagna_1",
+      "labels": [
+        "Pedir que ela mostre",
+        "Entregar e ir"
+      ],
+      "reason": "Leve oito pedras a Dagna. · 0/8"
+    },
+    {
+      "quest": "sq_dagna_2",
+      "labels": [
+        "Dizer que ela cuidou de quem precisava",
+        "Perguntar se Pip sabe"
+      ],
+      "reason": "Investigue o veio cantante no andar 15 da caverna e volte a falar com Dagna. · 0/1"
+    },
+    {
+      "quest": "sq_dagna_3",
+      "labels": [
+        "Gravar “Bento”",
+        "Gravar o nome dela"
+      ],
+      "reason": "Leve a Dagna uma pele glacial, obtida ao derrotar o Glacier Maw nos andares 36 a 40. · 0/1"
+    },
+    {
+      "quest": "sq_zrix_1",
+      "labels": [
+        "Perguntar pelo trecho apagado",
+        "Não perguntar"
+      ],
+      "reason": "Procure marcas da patrulha na escada de descida de três andares diferentes. Depois volte a falar com Zrix. · 0/3"
+    },
+    {
+      "quest": "sq_zrix_2",
+      "labels": [
+        "Perguntar o que ele sabe",
+        "Levar a bota de volta em silêncio"
+      ],
+      "reason": "Procure o equipamento da patrulha em um baú da caverna e leve a pista a Zrix. · 0/1"
+    },
+    {
+      "quest": "sq_zrix_3",
+      "labels": [
+        "Proteger a rota",
+        "Contar ao Alaric"
+      ],
+      "reason": "Investigue o baú do andar 40 e volte a falar com Zrix sobre o resgate. · 0/1"
+    },
+    {
+      "quest": "sq_hund_1",
+      "labels": [
+        "Perguntar o que ele está contando",
+        "Contar com ele em silêncio"
+      ],
+      "reason": "Volte à noite."
+    },
+    {
+      "quest": "sq_hund_2",
+      "labels": [
+        "Pedir que ele abra o armário",
+        "Dizer que ele pode esperar o dia dele"
+      ],
+      "reason": "Investigue · as pegadas · 0/1"
+    },
+    {
+      "quest": "sq_hund_3",
+      "labels": [
+        "Responder por ele: tem.",
+        "Deixar os dois sozinhos"
+      ],
+      "reason": "Derrote · Ruvash, senhor da matilha · 0/1"
+    },
+    {
+      "quest": "sq_mirela_1",
+      "labels": [
+        "Pedir para bordar um nome",
+        "Perguntar de quem é a roupa"
+      ],
+      "reason": "Leve cinco fibras a Mirela. Você pode recolhê-las no Bosque da fazenda. · 0/5"
+    },
+    {
+      "quest": "sq_mirela_2",
+      "labels": [
+        "Seguir o pedido da Liora",
+        "Seguir a Mirela"
+      ],
+      "reason": "Busque três peças de tecido de véu no Bosque da fazenda e leve-as a Mirela. · 0/3"
+    },
+    {
+      "quest": "sq_mirela_3",
+      "labels": [
+        "Contar a Pip o que os nomes significam",
+        "Deixar que ele descubra sozinho"
+      ],
+      "reason": "Retire a encomenda do vestido da meia-noite nos Serviços da cidade e entregue-a a Mirela. · 0/1"
+    },
+    {
+      "quest": "sq_tovin_1",
+      "labels": [
+        "Pedir que ele compare com outros lacres",
+        "Arquivar como está"
+      ],
+      "reason": "Busque o formulário carimbado nos Serviços da cidade e entregue a Tovin. · 0/1"
+    },
+    {
+      "quest": "sq_tovin_2",
+      "labels": [
+        "Aceitar o testemunho de Tovin",
+        "Lacrar o depoimento de Yael"
+      ],
+      "reason": "Ouça o testemunho de Yael e leve-o a Tovin. · 0/1"
+    },
+    {
+      "quest": "sq_tovin_3",
+      "labels": [
+        "Riscar as linhas com Tovin",
+        "Protocolar a alteração sem identificar os doentes"
+      ],
+      "reason": "Reúna assinaturas de cinco moradores diferentes e volte a Tovin. · 0/5"
+    },
+    {
+      "quest": "sq_corvus_1",
+      "labels": [
+        "Deixar a vela deitada",
+        "Acender a quinta na janela"
+      ],
+      "reason": "Prepare cinco velas na oficina e volte ao templo. · 0/5"
+    },
+    {
+      "quest": "sq_corvus_3",
+      "labels": [
+        "Levar uma cópia da sua linha a Mara",
+        "Devolver o livro e exigir que ele leia a sua linha"
+      ],
+      "reason": "Investigue o fragmento da litania dentro do templo e procure Corvus. · 0/1"
+    },
+    {
+      "quest": "sq_mara_1",
+      "labels": [
+        "Dizer que as botas boas ficaram na fazenda",
+        "Dizer que confia no padre"
+      ],
+      "reason": "Entregue · formulário da primeira licença · 0/1"
+    },
+    {
+      "quest": "sq_mara_2",
+      "labels": [
+        "Contar que alguém escora o feijão do lote",
+        "Ajudar a arquivar as páginas"
+      ],
+      "reason": "Consiga · 3 × página rasgada do registro · 0/3"
+    },
+    {
+      "quest": "sq_nimble_1",
+      "labels": [
+        "Pedir para ver a tábua",
+        "Oferecer ajuda para serrar"
+      ],
+      "reason": "Leve dez madeiras do bosque da fazenda a Nimble. · 0/10"
+    },
+    {
+      "quest": "sq_nimble_2",
+      "labels": [
+        "Sugerir contar a Pip",
+        "Guardar o segredo da tábua"
+      ],
+      "reason": "Procure no bosque da fazenda a amostra de madeira regenerativa e leve-a a Nimble. · 0/1"
+    },
+    {
+      "quest": "sq_nimble_3",
+      "labels": [
+        "Plantar a lasca num vaso para Pip",
+        "Marcar até onde a raiz chegou"
+      ],
+      "reason": "Conclua uma mudança de construção na fazenda e volte a Nimble. · 0/1"
+    },
+    {
+      "quest": "sq_gurd_1",
+      "labels": [
+        "Pedir que ele ensine a diferença",
+        "Entregar e ir embora"
+      ],
+      "reason": "Consiga · 8 × Pedra · 0/8"
+    },
+    {
+      "quest": "sq_gurd_2",
+      "labels": [
+        "Guardar o treino em segredo",
+        "Sugerir que ele treine com Hund"
+      ],
+      "reason": "Investigue · o muro antigo · 0/1"
+    },
+    {
+      "quest": "sq_gurd_3",
+      "labels": [
+        "Apartar antes do soco",
+        "Deixar Gurd resolver"
+      ],
+      "reason": "Volte no fim da tarde, entre 18h e 23h."
+    },
+    {
+      "quest": "sq_yael_1",
+      "labels": [
+        "Perguntar pela outra metade",
+        "Não perguntar"
+      ],
+      "reason": "Volte depois da meia-noite, antes das 2h."
+    },
+    {
+      "quest": "sq_yael_2",
+      "labels": [
+        "Deixar a pedra com Yael",
+        "Perguntar de quem é a voz"
+      ],
+      "reason": "Vasculhe o bosque da fazenda em busca de três pistas sobre o comprador de pedra escura e leve-as a Yael. · 0/3"
+    },
+    {
+      "quest": "sq_pip_1",
+      "labels": [
+        "Ler a ficha antes de devolver",
+        "Devolver sem ler"
+      ],
+      "reason": "Busque a encomenda de sementes nos Serviços da cidade e entregue a Pip. · 0/1"
+    },
+    {
+      "quest": "sq_pip_2",
+      "labels": [
+        "Procurar a origem do som com ele",
+        "Dizer que deve ser o vento"
+      ],
+      "reason": "Volte no fim da tarde, entre 18h e 23h."
+    },
+    {
+      "quest": "sq_pip_3",
+      "labels": [
+        "Ficar ao lado de Pip quando ele for cobrar",
+        "Propor que os três conversem juntos",
+        "Pedir a Pip que espere Gruta contar"
+      ],
+      "reason": "Busque a carta trocada nos Serviços da cidade e devolva a Pip. · 0/1"
+    },
+    {
+      "quest": "sq_alaric_1",
+      "labels": [
+        "Ajudar a regularizar com Mara",
+        "Deixar como está"
+      ],
+      "reason": "Derrote · 6 × criaturas da estrada baixa · 0/6"
+    },
+    {
+      "quest": "sq_alaric_3",
+      "labels": [
+        "Dizer que sim",
+        "Dizer que depende de quem"
+      ],
+      "reason": "Derrote · guardião da segunda faixa · 0/1"
+    },
+    {
+      "quest": "sq_renko_1",
+      "labels": [
+        "Perguntar sobre o pote",
+        "Fingir que não viu"
+      ],
+      "reason": "Busque três pedidos atrasados em Serviços na cidade e entregue-os a Renko. · 0/3"
+    },
+    {
+      "quest": "sq_liora_1",
+      "labels": [
+        "Inventar um verso com ela",
+        "Sugerir que ela anote a melodia"
+      ],
+      "reason": "Volte no fim da tarde, entre 18h e 23h."
+    },
+    {
+      "quest": "sq_liora_2",
+      "labels": [
+        "Testemunhar a promessa das duas",
+        "Sugerir guardar uma cópia, por precaução"
+      ],
+      "reason": "Investigue · o jardim das estátuas à noite · 0/1"
+    },
+    {
+      "quest": "sq_liora_3",
+      "labels": [
+        "Levar o mapa a Savra agora",
+        "Dizer que a voz dela vale mesmo sem as canções sagradas"
+      ],
+      "reason": "Investigue · o eco do sonho na segunda faixa · 0/1"
+    },
+    {
+      "quest": "sq_orlan_1",
+      "labels": [
+        "Perguntar quem não comeu",
+        "Não perguntar"
+      ],
+      "reason": "Consiga · 5 × suprimentos do viajante · 0/5"
+    },
+    {
+      "quest": "sq_orlan_2",
+      "labels": [
+        "Pedir que ele fique até lembrar",
+        "Levar o homem a Savra"
+      ],
+      "reason": "Investigue · o hóspede sem sombra · 0/1"
+    },
+    {
+      "quest": "sq_orlan_3",
+      "labels": [
+        "Pedir que ele guarde até o professor voltar",
+        "Levar a folha a Thalindra"
+      ],
+      "reason": "Volte no fim da tarde, entre 18h e 23h."
+    },
+    {
+      "quest": "sq_savra_1",
+      "labels": [
+        "Perguntar sobre os horários",
+        "Só entregar as ervas"
+      ],
+      "reason": "Consiga · 6 × ervas da trilha · 0/6"
+    },
+    {
+      "quest": "sq_savra_2",
+      "labels": [
+        "Sugerir afastar as camas das paredes",
+        "Dizer que deve ser acaso"
+      ],
+      "reason": "Derrote · 5 × pragas noturnas · 0/5"
+    },
+    {
+      "quest": "sq_savra_3",
+      "labels": [
+        "Levar a cópia a Mara",
+        "Esperar mais provas"
+      ],
+      "reason": "Consiga · 3 × fungos subterrâneos · 0/3"
+    },
+    {
+      "quest": "sq_maelor_2",
+      "labels": [
+        "Pedir que ele mostre",
+        "Deixar que ele guarde"
+      ],
+      "reason": "Consiga · registro apagado · 0/1"
+    }
+  ]
+}

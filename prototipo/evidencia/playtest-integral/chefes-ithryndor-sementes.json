@@ -1,0 +1,2724 @@
+[
+  {
+    "semente": 1,
+    "escolha": "use",
+    "mensagem": "Ithryndor desperta para o confronto final.",
+    "nasceu": true,
+    "celulaAberta": false,
+    "peLivre": false,
+    "branchDone": false,
+    "teste": {
+      "celulasLivres": 1313,
+      "celulasComVisao": 0,
+      "distanciaMaisProximaPx": 41.60492278565124,
+      "pvAntes": 405,
+      "pvDepois": 405,
+      "usos": 0,
+      "x": 0.55,
+      "y": 0.57,
+      "visaoAoRecarregar": false
+    }
+  },
+  {
+    "semente": 2,
+    "escolha": "use",
+    "mensagem": "Ithryndor desperta para o confronto final.",
+    "nasceu": true,
+    "celulaAberta": true,
+    "peLivre": true,
+    "branchDone": false
+  },
+  {
+    "semente": 3,
+    "escolha": "use",
+    "mensagem": "Ithryndor desperta para o confronto final.",
+    "nasceu": true,
+    "celulaAberta": false,
+    "peLivre": false,
+    "branchDone": false
+  },
+  {
+    "semente": 4,
+    "escolha": "use",
+    "mensagem": "Ithryndor desperta para o confronto final.",
+    "nasceu": true,
+    "celulaAberta": true,
+    "peLivre": true,
+    "branchDone": false
+  },
+  {
+    "semente": 5,
+    "escolha": "use",
+    "mensagem": "Ithryndor desperta para o confronto final.",
+    "nasceu": true,
+    "celulaAberta": false,
+    "peLivre": false,
+    "branchDone": false
+  },
+  {
+    "semente": 6,
+    "escolha": "use",
+    "mensagem": "Ithryndor desperta para o confronto final.",
+    "nasceu": true,
+    "celulaAberta": true,
+    "peLivre": true,
+    "branchDone": false
+  },
+  {
+    "semente": 7,
+    "escolha": "use",
+    "mensagem": "Ithryndor desperta para o confronto final.",
+    "nasceu": true,
+    "celulaAberta": false,
+    "peLivre": false,
+    "branchDone": false
+  },
+  {
+    "semente": 8,
+    "escolha": "use",
+    "mensagem": "Ithryndor desperta para o confronto final.",
+    "nasceu": true,
+    "celulaAberta": false,
+    "peLivre": false,
+    "branchDone": false
+  },
+  {
+    "semente": 9,
+    "escolha": "use",
+    "mensagem": "Ithryndor desperta para o confronto final.",
+    "nasceu": true,
+    "celulaAberta": true,
+    "peLivre": true,
+    "branchDone": false
+  },
+  {
+    "semente": 10,
+    "escolha": "use",
+    "mensagem": "Ithryndor desperta para o confronto final.",
+    "nasceu": true,
+    "celulaAberta": false,
+    "peLivre": false,
+    "branchDone": false
+  },
+  {
+    "semente": 11,
+    "escolha": "use",
+    "mensagem": "Ithryndor desperta para o confronto final.",
+    "nasceu": true,
+    "celulaAberta": false,
+    "peLivre": false,
+    "branchDone": false
+  },
+  {
+    "semente": 12,
+    "escolha": "use",
+    "mensagem": "Ithryndor desperta para o confronto final.",
+    "nasceu": true,
+    "celulaAberta": false,
+    "peLivre": false,
+    "branchDone": false
+  },
+  {
+    "semente": 13,
+    "escolha": "use",
+    "mensagem": "Ithryndor desperta para o confronto final.",
+    "nasceu": true,
+    "celulaAberta": false,
+    "peLivre": false,
+    "branchDone": false
+  },
+  {
+    "semente": 14,
+    "escolha": "use",
+    "mensagem": "Ithryndor desperta para o confronto final.",
+    "nasceu": true,
+    "celulaAberta": true,
+    "peLivre": true,
+    "branchDone": false
+  },
+  {
+    "semente": 15,
+    "escolha": "use",
+    "mensagem": "Ithryndor desperta para o confronto final.",
+    "nasceu": true,
+    "celulaAberta": false,
+    "peLivre": false,
+    "branchDone": false
+  },
+  {
+    "semente": 16,
+    "escolha": "use",
+    "mensagem": "Ithryndor desperta para o confronto final.",
+    "nasceu": true,
+    "celulaAberta": false,
+    "peLivre": false,
+    "branchDone": false
+  },
+  {
+    "semente": 17,
+    "escolha": "use",
+    "mensagem": "Ithryndor desperta para o confronto final.",
+    "nasceu": true,
+    "celulaAberta": true,
+    "peLivre": true,
+    "branchDone": false
+  },
+  {
+    "semente": 18,
+    "escolha": "use",
+    "mensagem": "Ithryndor desperta para o confronto final.",
+    "nasceu": true,
+    "celulaAberta": true,
+    "peLivre": true,
+    "branchDone": false
+  },
+  {
+    "semente": 19,
+    "escolha": "use",
+    "mensagem": "Ithryndor desperta para o confronto final.",
+    "nasceu": true,
+    "celulaAberta": true,
+    "peLivre": true,
+    "branchDone": false
+  },
+  {
+    "semente": 20,
+    "escolha": "use",
+    "mensagem": "Ithryndor desperta para o confronto final.",
+    "nasceu": true,
+    "celulaAberta": true,
+    "peLivre": true,
+    "branchDone": false
+  },
+  {
+    "semente": 21,
+    "escolha": "use",
+    "mensagem": "Ithryndor desperta para o confronto final.",
+    "nasceu": true,
+    "celulaAberta": false,
+    "peLivre": false,
+    "branchDone": false
+  },
+  {
+    "semente": 22,
+    "escolha": "use",
+    "mensagem": "Ithryndor desperta para o confronto final.",
+    "nasceu": true,
+    "celulaAberta": false,
+    "peLivre": false,
+    "branchDone": false
+  },
+  {
+    "semente": 23,
+    "escolha": "use",
+    "mensagem": "Ithryndor desperta para o confronto final.",
+    "nasceu": true,
+    "celulaAberta": false,
+    "peLivre": false,
+    "branchDone": false
+  },
+  {
+    "semente": 24,
+    "escolha": "use",
+    "mensagem": "Ithryndor desperta para o confronto final.",
+    "nasceu": true,
+    "celulaAberta": false,
+    "peLivre": false,
+    "branchDone": false
+  },
+  {
+    "semente": 25,
+    "escolha": "use",
+    "mensagem": "Ithryndor desperta para o confronto final.",
+    "nasceu": true,
+    "celulaAberta": false,
+    "peLivre": false,
+    "branchDone": false
+  },
+  {
+    "semente": 26,
+    "escolha": "use",
+    "mensagem": "Ithryndor desperta para o confronto final.",
+    "nasceu": true,
+    "celulaAberta": false,
+    "peLivre": false,
+    "branchDone": false
+  },
+  {
+    "semente": 27,
+    "escolha": "use",
+    "mensagem": "Ithryndor desperta para o confronto final.",
+    "nasceu": true,
+    "celulaAberta": true,
+    "peLivre": true,
+    "branchDone": false
+  },
+  {
+    "semente": 28,
+    "escolha": "use",
+    "mensagem": "Ithryndor desperta para o confronto final.",
+    "nasceu": true,
+    "celulaAberta": false,
+    "peLivre": false,
+    "branchDone": false
+  },
+  {
+    "semente": 29,
+    "escolha": "use",
+    "mensagem": "Ithryndor desperta para o confronto final.",
+    "nasceu": true,
+    "celulaAberta": false,
+    "peLivre": false,
+    "branchDone": false
+  },
+  {
+    "semente": 30,
+    "escolha": "use",
+    "mensagem": "Ithryndor desperta para o confronto final.",
+    "nasceu": true,
+    "celulaAberta": false,
+    "peLivre": false,
+    "branchDone": false
+  },
+  {
+    "semente": 31,
+    "escolha": "use",
+    "mensagem": "Ithryndor desperta para o confronto final.",
+    "nasceu": true,
+    "celulaAberta": false,
+    "peLivre": false,
+    "branchDone": false
+  },
+  {
+    "semente": 32,
+    "escolha": "use",
+    "mensagem": "Ithryndor desperta para o confronto final.",
+    "nasceu": true,
+    "celulaAberta": false,
+    "peLivre": false,
+    "branchDone": false
+  },
+  {
+    "semente": 33,
+    "escolha": "use",
+    "mensagem": "Ithryndor desperta para o confronto final.",
+    "nasceu": true,
+    "celulaAberta": true,
+    "peLivre": false,
+    "branchDone": false
+  },
+  {
+    "semente": 34,
+    "escolha": "use",
+    "mensagem": "Ithryndor desperta para o confronto final.",
+    "nasceu": true,
+    "celulaAberta": true,
+    "peLivre": true,
+    "branchDone": false
+  },
+  {
+    "semente": 35,
+    "escolha": "use",
+    "mensagem": "Ithryndor desperta para o confronto final.",
+    "nasceu": true,
+    "celulaAberta": true,
+    "peLivre": true,
+    "branchDone": false
+  },
+  {
+    "semente": 36,
+    "escolha": "use",
+    "mensagem": "Ithryndor desperta para o confronto final.",
+    "nasceu": true,
+    "celulaAberta": false,
+    "peLivre": false,
+    "branchDone": false
+  },
+  {
+    "semente": 37,
+    "escolha": "use",
+    "mensagem": "Ithryndor desperta para o confronto final.",
+    "nasceu": true,
+    "celulaAberta": true,
+    "peLivre": true,
+    "branchDone": false
+  },
+  {
+    "semente": 38,
+    "escolha": "use",
+    "mensagem": "Ithryndor desperta para o confronto final.",
+    "nasceu": true,
+    "celulaAberta": true,
+    "peLivre": true,
+    "branchDone": false
+  },
+  {
+    "semente": 39,
+    "escolha": "use",
+    "mensagem": "Ithryndor desperta para o confronto final.",
+    "nasceu": true,
+    "celulaAberta": false,
+    "peLivre": false,
+    "branchDone": false
+  },
+  {
+    "semente": 40,
+    "escolha": "use",
+    "mensagem": "Ithryndor desperta para o confronto final.",
+    "nasceu": true,
+    "celulaAberta": false,
+    "peLivre": false,
+    "branchDone": false
+  },
+  {
+    "semente": 41,
+    "escolha": "use",
+    "mensagem": "Ithryndor desperta para o confronto final.",
+    "nasceu": true,
+    "celulaAberta": false,
+    "peLivre": false,
+    "branchDone": false
+  },
+  {
+    "semente": 42,
+    "escolha": "use",
+    "mensagem": "Ithryndor desperta para o confronto final.",
+    "nasceu": true,
+    "celulaAberta": true,
+    "peLivre": true,
+    "branchDone": false
+  },
+  {
+    "semente": 43,
+    "escolha": "use",
+    "mensagem": "Ithryndor desperta para o confronto final.",
+    "nasceu": true,
+    "celulaAberta": true,
+    "peLivre": true,
+    "branchDone": false
+  },
+  {
+    "semente": 44,
+    "escolha": "use",
+    "mensagem": "Ithryndor desperta para o confronto final.",
+    "nasceu": true,
+    "celulaAberta": false,
+    "peLivre": false,
+    "branchDone": false
+  },
+  {
+    "semente": 45,
+    "escolha": "use",
+    "mensagem": "Ithryndor desperta para o confronto final.",
+    "nasceu": true,
+    "celulaAberta": true,
+    "peLivre": true,
+    "branchDone": false
+  },
+  {
+    "semente": 46,
+    "escolha": "use",
+    "mensagem": "Ithryndor desperta para o confronto final.",
+    "nasceu": true,
+    "celulaAberta": false,
+    "peLivre": false,
+    "branchDone": false
+  },
+  {
+    "semente": 47,
+    "escolha": "use",
+    "mensagem": "Ithryndor desperta para o confronto final.",
+    "nasceu": true,
+    "celulaAberta": false,
+    "peLivre": false,
+    "branchDone": false
+  },
+  {
+    "semente": 48,
+    "escolha": "use",
+    "mensagem": "Ithryndor desperta para o confronto final.",
+    "nasceu": true,
+    "celulaAberta": false,
+    "peLivre": false,
+    "branchDone": false
+  },
+  {
+    "semente": 49,
+    "escolha": "use",
+    "mensagem": "Ithryndor desperta para o confronto final.",
+    "nasceu": true,
+    "celulaAberta": false,
+    "peLivre": false,
+    "branchDone": false
+  },
+  {
+    "semente": 50,
+    "escolha": "use",
+    "mensagem": "Ithryndor desperta para o confronto final.",
+    "nasceu": true,
+    "celulaAberta": false,
+    "peLivre": false,
+    "branchDone": false
+  },
+  {
+    "semente": 51,
+    "escolha": "use",
+    "mensagem": "Ithryndor desperta para o confronto final.",
+    "nasceu": true,
+    "celulaAberta": false,
+    "peLivre": false,
+    "branchDone": false
+  },
+  {
+    "semente": 52,
+    "escolha": "use",
+    "mensagem": "Ithryndor desperta para o confronto final.",
+    "nasceu": true,
+    "celulaAberta": false,
+    "peLivre": false,
+    "branchDone": false
+  },
+  {
+    "semente": 53,
+    "escolha": "use",
+    "mensagem": "Ithryndor desperta para o confronto final.",
+    "nasceu": true,
+    "celulaAberta": false,
+    "peLivre": false,
+    "branchDone": false
+  },
+  {
+    "semente": 54,
+    "escolha": "use",
+    "mensagem": "Ithryndor desperta para o confronto final.",
+    "nasceu": true,
+    "celulaAberta": true,
+    "peLivre": true,
+    "branchDone": false
+  },
+  {
+    "semente": 55,
+    "escolha": "use",
+    "mensagem": "Ithryndor desperta para o confronto final.",
+    "nasceu": true,
+    "celulaAberta": true,
+    "peLivre": false,
+    "branchDone": false
+  },
+  {
+    "semente": 56,
+    "escolha": "use",
+    "mensagem": "Ithryndor desperta para o confronto final.",
+    "nasceu": true,
+    "celulaAberta": true,
+    "peLivre": true,
+    "branchDone": false
+  },
+  {
+    "semente": 57,
+    "escolha": "use",
+    "mensagem": "Ithryndor desperta para o confronto final.",
+    "nasceu": true,
+    "celulaAberta": false,
+    "peLivre": false,
+    "branchDone": false
+  },
+  {
+    "semente": 58,
+    "escolha": "use",
+    "mensagem": "Ithryndor desperta para o confronto final.",
+    "nasceu": true,
+    "celulaAberta": true,
+    "peLivre": true,
+    "branchDone": false
+  },
+  {
+    "semente": 59,
+    "escolha": "use",
+    "mensagem": "Ithryndor desperta para o confronto final.",
+    "nasceu": true,
+    "celulaAberta": false,
+    "peLivre": false,
+    "branchDone": false
+  },
+  {
+    "semente": 60,
+    "escolha": "use",
+    "mensagem": "Ithryndor desperta para o confronto final.",
+    "nasceu": true,
+    "celulaAberta": true,
+    "peLivre": true,
+    "branchDone": false
+  },
+  {
+    "semente": 61,
+    "escolha": "use",
+    "mensagem": "Ithryndor desperta para o confronto final.",
+    "nasceu": true,
+    "celulaAberta": false,
+    "peLivre": false,
+    "branchDone": false
+  },
+  {
+    "semente": 62,
+    "escolha": "use",
+    "mensagem": "Ithryndor desperta para o confronto final.",
+    "nasceu": true,
+    "celulaAberta": false,
+    "peLivre": false,
+    "branchDone": false
+  },
+  {
+    "semente": 63,
+    "escolha": "use",
+    "mensagem": "Ithryndor desperta para o confronto final.",
+    "nasceu": true,
+    "celulaAberta": true,
+    "peLivre": true,
+    "branchDone": false
+  },
+  {
+    "semente": 64,
+    "escolha": "use",
+    "mensagem": "Ithryndor desperta para o confronto final.",
+    "nasceu": true,
+    "celulaAberta": false,
+    "peLivre": false,
+    "branchDone": false
+  },
+  {
+    "semente": 65,
+    "escolha": "use",
+    "mensagem": "Ithryndor desperta para o confronto final.",
+    "nasceu": true,
+    "celulaAberta": false,
+    "peLivre": false,
+    "branchDone": false
+  },
+  {
+    "semente": 66,
+    "escolha": "use",
+    "mensagem": "Ithryndor desperta para o confronto final.",
+    "nasceu": true,
+    "celulaAberta": true,
+    "peLivre": true,
+    "branchDone": false
+  },
+  {
+    "semente": 67,
+    "escolha": "use",
+    "mensagem": "Ithryndor desperta para o confronto final.",
+    "nasceu": true,
+    "celulaAberta": true,
+    "peLivre": true,
+    "branchDone": false
+  },
+  {
+    "semente": 68,
+    "escolha": "use",
+    "mensagem": "Ithryndor desperta para o confronto final.",
+    "nasceu": true,
+    "celulaAberta": true,
+    "peLivre": true,
+    "branchDone": false
+  },
+  {
+    "semente": 69,
+    "escolha": "use",
+    "mensagem": "Ithryndor desperta para o confronto final.",
+    "nasceu": true,
+    "celulaAberta": false,
+    "peLivre": false,
+    "branchDone": false
+  },
+  {
+    "semente": 70,
+    "escolha": "use",
+    "mensagem": "Ithryndor desperta para o confronto final.",
+    "nasceu": true,
+    "celulaAberta": false,
+    "peLivre": false,
+    "branchDone": false
+  },
+  {
+    "semente": 71,
+    "escolha": "use",
+    "mensagem": "Ithryndor desperta para o confronto final.",
+    "nasceu": true,
+    "celulaAberta": false,
+    "peLivre": false,
+    "branchDone": false
+  },
+  {
+    "semente": 72,
+    "escolha": "use",
+    "mensagem": "Ithryndor desperta para o confronto final.",
+    "nasceu": true,
+    "celulaAberta": false,
+    "peLivre": false,
+    "branchDone": false
+  },
+  {
+    "semente": 73,
+    "escolha": "use",
+    "mensagem": "Ithryndor desperta para o confronto final.",
+    "nasceu": true,
+    "celulaAberta": true,
+    "peLivre": true,
+    "branchDone": false
+  },
+  {
+    "semente": 74,
+    "escolha": "use",
+    "mensagem": "Ithryndor desperta para o confronto final.",
+    "nasceu": true,
+    "celulaAberta": false,
+    "peLivre": false,
+    "branchDone": false
+  },
+  {
+    "semente": 75,
+    "escolha": "use",
+    "mensagem": "Ithryndor desperta para o confronto final.",
+    "nasceu": true,
+    "celulaAberta": false,
+    "peLivre": false,
+    "branchDone": false
+  },
+  {
+    "semente": 76,
+    "escolha": "use",
+    "mensagem": "Ithryndor desperta para o confronto final.",
+    "nasceu": true,
+    "celulaAberta": false,
+    "peLivre": false,
+    "branchDone": false
+  },
+  {
+    "semente": 77,
+    "escolha": "use",
+    "mensagem": "Ithryndor desperta para o confronto final.",
+    "nasceu": true,
+    "celulaAberta": true,
+    "peLivre": true,
+    "branchDone": false
+  },
+  {
+    "semente": 78,
+    "escolha": "use",
+    "mensagem": "Ithryndor desperta para o confronto final.",
+    "nasceu": true,
+    "celulaAberta": true,
+    "peLivre": true,
+    "branchDone": false
+  },
+  {
+    "semente": 79,
+    "escolha": "use",
+    "mensagem": "Ithryndor desperta para o confronto final.",
+    "nasceu": true,
+    "celulaAberta": false,
+    "peLivre": false,
+    "branchDone": false
+  },
+  {
+    "semente": 80,
+    "escolha": "use",
+    "mensagem": "Ithryndor desperta para o confronto final.",
+    "nasceu": true,
+    "celulaAberta": true,
+    "peLivre": true,
+    "branchDone": false
+  },
+  {
+    "semente": 81,
+    "escolha": "use",
+    "mensagem": "Ithryndor desperta para o confronto final.",
+    "nasceu": true,
+    "celulaAberta": false,
+    "peLivre": false,
+    "branchDone": false
+  },
+  {
+    "semente": 82,
+    "escolha": "use",
+    "mensagem": "Ithryndor desperta para o confronto final.",
+    "nasceu": true,
+    "celulaAberta": true,
+    "peLivre": true,
+    "branchDone": false
+  },
+  {
+    "semente": 83,
+    "escolha": "use",
+    "mensagem": "Ithryndor desperta para o confronto final.",
+    "nasceu": true,
+    "celulaAberta": true,
+    "peLivre": true,
+    "branchDone": false
+  },
+  {
+    "semente": 84,
+    "escolha": "use",
+    "mensagem": "Ithryndor desperta para o confronto final.",
+    "nasceu": true,
+    "celulaAberta": false,
+    "peLivre": false,
+    "branchDone": false
+  },
+  {
+    "semente": 85,
+    "escolha": "use",
+    "mensagem": "Ithryndor desperta para o confronto final.",
+    "nasceu": true,
+    "celulaAberta": true,
+    "peLivre": true,
+    "branchDone": false
+  },
+  {
+    "semente": 86,
+    "escolha": "use",
+    "mensagem": "Ithryndor desperta para o confronto final.",
+    "nasceu": true,
+    "celulaAberta": false,
+    "peLivre": false,
+    "branchDone": false
+  },
+  {
+    "semente": 87,
+    "escolha": "use",
+    "mensagem": "Ithryndor desperta para o confronto final.",
+    "nasceu": true,
+    "celulaAberta": false,
+    "peLivre": false,
+    "branchDone": false
+  },
+  {
+    "semente": 88,
+    "escolha": "use",
+    "mensagem": "Ithryndor desperta para o confronto final.",
+    "nasceu": true,
+    "celulaAberta": false,
+    "peLivre": false,
+    "branchDone": false
+  },
+  {
+    "semente": 89,
+    "escolha": "use",
+    "mensagem": "Ithryndor desperta para o confronto final.",
+    "nasceu": true,
+    "celulaAberta": false,
+    "peLivre": false,
+    "branchDone": false
+  },
+  {
+    "semente": 90,
+    "escolha": "use",
+    "mensagem": "Ithryndor desperta para o confronto final.",
+    "nasceu": true,
+    "celulaAberta": false,
+    "peLivre": false,
+    "branchDone": false
+  },
+  {
+    "semente": 91,
+    "escolha": "use",
+    "mensagem": "Ithryndor desperta para o confronto final.",
+    "nasceu": true,
+    "celulaAberta": false,
+    "peLivre": false,
+    "branchDone": false
+  },
+  {
+    "semente": 92,
+    "escolha": "use",
+    "mensagem": "Ithryndor desperta para o confronto final.",
+    "nasceu": true,
+    "celulaAberta": false,
+    "peLivre": false,
+    "branchDone": false
+  },
+  {
+    "semente": 93,
+    "escolha": "use",
+    "mensagem": "Ithryndor desperta para o confronto final.",
+    "nasceu": true,
+    "celulaAberta": false,
+    "peLivre": false,
+    "branchDone": false
+  },
+  {
+    "semente": 94,
+    "escolha": "use",
+    "mensagem": "Ithryndor desperta para o confronto final.",
+    "nasceu": true,
+    "celulaAberta": true,
+    "peLivre": true,
+    "branchDone": false
+  },
+  {
+    "semente": 95,
+    "escolha": "use",
+    "mensagem": "Ithryndor desperta para o confronto final.",
+    "nasceu": true,
+    "celulaAberta": false,
+    "peLivre": false,
+    "branchDone": false
+  },
+  {
+    "semente": 96,
+    "escolha": "use",
+    "mensagem": "Ithryndor desperta para o confronto final.",
+    "nasceu": true,
+    "celulaAberta": false,
+    "peLivre": false,
+    "branchDone": false
+  },
+  {
+    "semente": 97,
+    "escolha": "use",
+    "mensagem": "Ithryndor desperta para o confronto final.",
+    "nasceu": true,
+    "celulaAberta": true,
+    "peLivre": true,
+    "branchDone": false
+  },
+  {
+    "semente": 98,
+    "escolha": "use",
+    "mensagem": "Ithryndor desperta para o confronto final.",
+    "nasceu": true,
+    "celulaAberta": true,
+    "peLivre": true,
+    "branchDone": false
+  },
+  {
+    "semente": 99,
+    "escolha": "use",
+    "mensagem": "Ithryndor desperta para o confronto final.",
+    "nasceu": true,
+    "celulaAberta": false,
+    "peLivre": false,
+    "branchDone": false
+  },
+  {
+    "semente": 100,
+    "escolha": "use",
+    "mensagem": "Ithryndor desperta para o confronto final.",
+    "nasceu": true,
+    "celulaAberta": true,
+    "peLivre": true,
+    "branchDone": false
+  },
+  {
+    "semente": 1,
+    "escolha": "seal",
+    "mensagem": "Duelo cerimonial de Ithryndor.",
+    "nasceu": true,
+    "celulaAberta": false,
+    "peLivre": false,
+    "branchDone": false,
+    "teste": {
+      "celulasLivres": 1313,
+      "celulasComVisao": 0,
+      "distanciaMaisProximaPx": 41.60492278565124,
+      "pvAntes": 32,
+      "pvDepois": 32,
+      "usos": 0,
+      "x": 0.55,
+      "y": 0.57,
+      "visaoAoRecarregar": false
+    }
+  },
+  {
+    "semente": 2,
+    "escolha": "seal",
+    "mensagem": "Duelo cerimonial de Ithryndor.",
+    "nasceu": true,
+    "celulaAberta": true,
+    "peLivre": true,
+    "branchDone": false
+  },
+  {
+    "semente": 3,
+    "escolha": "seal",
+    "mensagem": "Duelo cerimonial de Ithryndor.",
+    "nasceu": true,
+    "celulaAberta": false,
+    "peLivre": false,
+    "branchDone": false
+  },
+  {
+    "semente": 4,
+    "escolha": "seal",
+    "mensagem": "Duelo cerimonial de Ithryndor.",
+    "nasceu": true,
+    "celulaAberta": true,
+    "peLivre": true,
+    "branchDone": false
+  },
+  {
+    "semente": 5,
+    "escolha": "seal",
+    "mensagem": "Duelo cerimonial de Ithryndor.",
+    "nasceu": true,
+    "celulaAberta": false,
+    "peLivre": false,
+    "branchDone": false
+  },
+  {
+    "semente": 6,
+    "escolha": "seal",
+    "mensagem": "Duelo cerimonial de Ithryndor.",
+    "nasceu": true,
+    "celulaAberta": true,
+    "peLivre": true,
+    "branchDone": false
+  },
+  {
+    "semente": 7,
+    "escolha": "seal",
+    "mensagem": "Duelo cerimonial de Ithryndor.",
+    "nasceu": true,
+    "celulaAberta": false,
+    "peLivre": false,
+    "branchDone": false
+  },
+  {
+    "semente": 8,
+    "escolha": "seal",
+    "mensagem": "Duelo cerimonial de Ithryndor.",
+    "nasceu": true,
+    "celulaAberta": false,
+    "peLivre": false,
+    "branchDone": false
+  },
+  {
+    "semente": 9,
+    "escolha": "seal",
+    "mensagem": "Duelo cerimonial de Ithryndor.",
+    "nasceu": true,
+    "celulaAberta": true,
+    "peLivre": true,
+    "branchDone": false
+  },
+  {
+    "semente": 10,
+    "escolha": "seal",
+    "mensagem": "Duelo cerimonial de Ithryndor.",
+    "nasceu": true,
+    "celulaAberta": false,
+    "peLivre": false,
+    "branchDone": false
+  },
+  {
+    "semente": 11,
+    "escolha": "seal",
+    "mensagem": "Duelo cerimonial de Ithryndor.",
+    "nasceu": true,
+    "celulaAberta": false,
+    "peLivre": false,
+    "branchDone": false
+  },
+  {
+    "semente": 12,
+    "escolha": "seal",
+    "mensagem": "Duelo cerimonial de Ithryndor.",
+    "nasceu": true,
+    "celulaAberta": false,
+    "peLivre": false,
+    "branchDone": false
+  },
+  {
+    "semente": 13,
+    "escolha": "seal",
+    "mensagem": "Duelo cerimonial de Ithryndor.",
+    "nasceu": true,
+    "celulaAberta": false,
+    "peLivre": false,
+    "branchDone": false
+  },
+  {
+    "semente": 14,
+    "escolha": "seal",
+    "mensagem": "Duelo cerimonial de Ithryndor.",
+    "nasceu": true,
+    "celulaAberta": true,
+    "peLivre": true,
+    "branchDone": false
+  },
+  {
+    "semente": 15,
+    "escolha": "seal",
+    "mensagem": "Duelo cerimonial de Ithryndor.",
+    "nasceu": true,
+    "celulaAberta": false,
+    "peLivre": false,
+    "branchDone": false
+  },
+  {
+    "semente": 16,
+    "escolha": "seal",
+    "mensagem": "Duelo cerimonial de Ithryndor.",
+    "nasceu": true,
+    "celulaAberta": false,
+    "peLivre": false,
+    "branchDone": false
+  },
+  {
+    "semente": 17,
+    "escolha": "seal",
+    "mensagem": "Duelo cerimonial de Ithryndor.",
+    "nasceu": true,
+    "celulaAberta": true,
+    "peLivre": true,
+    "branchDone": false
+  },
+  {
+    "semente": 18,
+    "escolha": "seal",
+    "mensagem": "Duelo cerimonial de Ithryndor.",
+    "nasceu": true,
+    "celulaAberta": true,
+    "peLivre": true,
+    "branchDone": false
+  },
+  {
+    "semente": 19,
+    "escolha": "seal",
+    "mensagem": "Duelo cerimonial de Ithryndor.",
+    "nasceu": true,
+    "celulaAberta": true,
+    "peLivre": true,
+    "branchDone": false
+  },
+  {
+    "semente": 20,
+    "escolha": "seal",
+    "mensagem": "Duelo cerimonial de Ithryndor.",
+    "nasceu": true,
+    "celulaAberta": true,
+    "peLivre": true,
+    "branchDone": false
+  },
+  {
+    "semente": 21,
+    "escolha": "seal",
+    "mensagem": "Duelo cerimonial de Ithryndor.",
+    "nasceu": true,
+    "celulaAberta": false,
+    "peLivre": false,
+    "branchDone": false
+  },
+  {
+    "semente": 22,
+    "escolha": "seal",
+    "mensagem": "Duelo cerimonial de Ithryndor.",
+    "nasceu": true,
+    "celulaAberta": false,
+    "peLivre": false,
+    "branchDone": false
+  },
+  {
+    "semente": 23,
+    "escolha": "seal",
+    "mensagem": "Duelo cerimonial de Ithryndor.",
+    "nasceu": true,
+    "celulaAberta": false,
+    "peLivre": false,
+    "branchDone": false
+  },
+  {
+    "semente": 24,
+    "escolha": "seal",
+    "mensagem": "Duelo cerimonial de Ithryndor.",
+    "nasceu": true,
+    "celulaAberta": false,
+    "peLivre": false,
+    "branchDone": false
+  },
+  {
+    "semente": 25,
+    "escolha": "seal",
+    "mensagem": "Duelo cerimonial de Ithryndor.",
+    "nasceu": true,
+    "celulaAberta": false,
+    "peLivre": false,
+    "branchDone": false
+  },
+  {
+    "semente": 26,
+    "escolha": "seal",
+    "mensagem": "Duelo cerimonial de Ithryndor.",
+    "nasceu": true,
+    "celulaAberta": false,
+    "peLivre": false,
+    "branchDone": false
+  },
+  {
+    "semente": 27,
+    "escolha": "seal",
+    "mensagem": "Duelo cerimonial de Ithryndor.",
+    "nasceu": true,
+    "celulaAberta": true,
+    "peLivre": true,
+    "branchDone": false
+  },
+  {
+    "semente": 28,
+    "escolha": "seal",
+    "mensagem": "Duelo cerimonial de Ithryndor.",
+    "nasceu": true,
+    "celulaAberta": false,
+    "peLivre": false,
+    "branchDone": false
+  },
+  {
+    "semente": 29,
+    "escolha": "seal",
+    "mensagem": "Duelo cerimonial de Ithryndor.",
+    "nasceu": true,
+    "celulaAberta": false,
+    "peLivre": false,
+    "branchDone": false
+  },
+  {
+    "semente": 30,
+    "escolha": "seal",
+    "mensagem": "Duelo cerimonial de Ithryndor.",
+    "nasceu": true,
+    "celulaAberta": false,
+    "peLivre": false,
+    "branchDone": false
+  },
+  {
+    "semente": 31,
+    "escolha": "seal",
+    "mensagem": "Duelo cerimonial de Ithryndor.",
+    "nasceu": true,
+    "celulaAberta": false,
+    "peLivre": false,
+    "branchDone": false
+  },
+  {
+    "semente": 32,
+    "escolha": "seal",
+    "mensagem": "Duelo cerimonial de Ithryndor.",
+    "nasceu": true,
+    "celulaAberta": false,
+    "peLivre": false,
+    "branchDone": false
+  },
+  {
+    "semente": 33,
+    "escolha": "seal",
+    "mensagem": "Duelo cerimonial de Ithryndor.",
+    "nasceu": true,
+    "celulaAberta": true,
+    "peLivre": false,
+    "branchDone": false
+  },
+  {
+    "semente": 34,
+    "escolha": "seal",
+    "mensagem": "Duelo cerimonial de Ithryndor.",
+    "nasceu": true,
+    "celulaAberta": true,
+    "peLivre": true,
+    "branchDone": false
+  },
+  {
+    "semente": 35,
+    "escolha": "seal",
+    "mensagem": "Duelo cerimonial de Ithryndor.",
+    "nasceu": true,
+    "celulaAberta": true,
+    "peLivre": true,
+    "branchDone": false
+  },
+  {
+    "semente": 36,
+    "escolha": "seal",
+    "mensagem": "Duelo cerimonial de Ithryndor.",
+    "nasceu": true,
+    "celulaAberta": false,
+    "peLivre": false,
+    "branchDone": false
+  },
+  {
+    "semente": 37,
+    "escolha": "seal",
+    "mensagem": "Duelo cerimonial de Ithryndor.",
+    "nasceu": true,
+    "celulaAberta": true,
+    "peLivre": true,
+    "branchDone": false
+  },
+  {
+    "semente": 38,
+    "escolha": "seal",
+    "mensagem": "Duelo cerimonial de Ithryndor.",
+    "nasceu": true,
+    "celulaAberta": true,
+    "peLivre": true,
+    "branchDone": false
+  },
+  {
+    "semente": 39,
+    "escolha": "seal",
+    "mensagem": "Duelo cerimonial de Ithryndor.",
+    "nasceu": true,
+    "celulaAberta": false,
+    "peLivre": false,
+    "branchDone": false
+  },
+  {
+    "semente": 40,
+    "escolha": "seal",
+    "mensagem": "Duelo cerimonial de Ithryndor.",
+    "nasceu": true,
+    "celulaAberta": false,
+    "peLivre": false,
+    "branchDone": false
+  },
+  {
+    "semente": 41,
+    "escolha": "seal",
+    "mensagem": "Duelo cerimonial de Ithryndor.",
+    "nasceu": true,
+    "celulaAberta": false,
+    "peLivre": false,
+    "branchDone": false
+  },
+  {
+    "semente": 42,
+    "escolha": "seal",
+    "mensagem": "Duelo cerimonial de Ithryndor.",
+    "nasceu": true,
+    "celulaAberta": true,
+    "peLivre": true,
+    "branchDone": false
+  },
+  {
+    "semente": 43,
+    "escolha": "seal",
+    "mensagem": "Duelo cerimonial de Ithryndor.",
+    "nasceu": true,
+    "celulaAberta": true,
+    "peLivre": true,
+    "branchDone": false
+  },
+  {
+    "semente": 44,
+    "escolha": "seal",
+    "mensagem": "Duelo cerimonial de Ithryndor.",
+    "nasceu": true,
+    "celulaAberta": false,
+    "peLivre": false,
+    "branchDone": false
+  },
+  {
+    "semente": 45,
+    "escolha": "seal",
+    "mensagem": "Duelo cerimonial de Ithryndor.",
+    "nasceu": true,
+    "celulaAberta": true,
+    "peLivre": true,
+    "branchDone": false
+  },
+  {
+    "semente": 46,
+    "escolha": "seal",
+    "mensagem": "Duelo cerimonial de Ithryndor.",
+    "nasceu": true,
+    "celulaAberta": false,
+    "peLivre": false,
+    "branchDone": false
+  },
+  {
+    "semente": 47,
+    "escolha": "seal",
+    "mensagem": "Duelo cerimonial de Ithryndor.",
+    "nasceu": true,
+    "celulaAberta": false,
+    "peLivre": false,
+    "branchDone": false
+  },
+  {
+    "semente": 48,
+    "escolha": "seal",
+    "mensagem": "Duelo cerimonial de Ithryndor.",
+    "nasceu": true,
+    "celulaAberta": false,
+    "peLivre": false,
+    "branchDone": false
+  },
+  {
+    "semente": 49,
+    "escolha": "seal",
+    "mensagem": "Duelo cerimonial de Ithryndor.",
+    "nasceu": true,
+    "celulaAberta": false,
+    "peLivre": false,
+    "branchDone": false
+  },
+  {
+    "semente": 50,
+    "escolha": "seal",
+    "mensagem": "Duelo cerimonial de Ithryndor.",
+    "nasceu": true,
+    "celulaAberta": false,
+    "peLivre": false,
+    "branchDone": false
+  },
+  {
+    "semente": 51,
+    "escolha": "seal",
+    "mensagem": "Duelo cerimonial de Ithryndor.",
+    "nasceu": true,
+    "celulaAberta": false,
+    "peLivre": false,
+    "branchDone": false
+  },
+  {
+    "semente": 52,
+    "escolha": "seal",
+    "mensagem": "Duelo cerimonial de Ithryndor.",
+    "nasceu": true,
+    "celulaAberta": false,
+    "peLivre": false,
+    "branchDone": false
+  },
+  {
+    "semente": 53,
+    "escolha": "seal",
+    "mensagem": "Duelo cerimonial de Ithryndor.",
+    "nasceu": true,
+    "celulaAberta": false,
+    "peLivre": false,
+    "branchDone": false
+  },
+  {
+    "semente": 54,
+    "escolha": "seal",
+    "mensagem": "Duelo cerimonial de Ithryndor.",
+    "nasceu": true,
+    "celulaAberta": true,
+    "peLivre": true,
+    "branchDone": false
+  },
+  {
+    "semente": 55,
+    "escolha": "seal",
+    "mensagem": "Duelo cerimonial de Ithryndor.",
+    "nasceu": true,
+    "celulaAberta": true,
+    "peLivre": false,
+    "branchDone": false
+  },
+  {
+    "semente": 56,
+    "escolha": "seal",
+    "mensagem": "Duelo cerimonial de Ithryndor.",
+    "nasceu": true,
+    "celulaAberta": true,
+    "peLivre": true,
+    "branchDone": false
+  },
+  {
+    "semente": 57,
+    "escolha": "seal",
+    "mensagem": "Duelo cerimonial de Ithryndor.",
+    "nasceu": true,
+    "celulaAberta": false,
+    "peLivre": false,
+    "branchDone": false
+  },
+  {
+    "semente": 58,
+    "escolha": "seal",
+    "mensagem": "Duelo cerimonial de Ithryndor.",
+    "nasceu": true,
+    "celulaAberta": true,
+    "peLivre": true,
+    "branchDone": false
+  },
+  {
+    "semente": 59,
+    "escolha": "seal",
+    "mensagem": "Duelo cerimonial de Ithryndor.",
+    "nasceu": true,
+    "celulaAberta": false,
+    "peLivre": false,
+    "branchDone": false
+  },
+  {
+    "semente": 60,
+    "escolha": "seal",
+    "mensagem": "Duelo cerimonial de Ithryndor.",
+    "nasceu": true,
+    "celulaAberta": true,
+    "peLivre": true,
+    "branchDone": false
+  },
+  {
+    "semente": 61,
+    "escolha": "seal",
+    "mensagem": "Duelo cerimonial de Ithryndor.",
+    "nasceu": true,
+    "celulaAberta": false,
+    "peLivre": false,
+    "branchDone": false
+  },
+  {
+    "semente": 62,
+    "escolha": "seal",
+    "mensagem": "Duelo cerimonial de Ithryndor.",
+    "nasceu": true,
+    "celulaAberta": false,
+    "peLivre": false,
+    "branchDone": false
+  },
+  {
+    "semente": 63,
+    "escolha": "seal",
+    "mensagem": "Duelo cerimonial de Ithryndor.",
+    "nasceu": true,
+    "celulaAberta": true,
+    "peLivre": true,
+    "branchDone": false
+  },
+  {
+    "semente": 64,
+    "escolha": "seal",
+    "mensagem": "Duelo cerimonial de Ithryndor.",
+    "nasceu": true,
+    "celulaAberta": false,
+    "peLivre": false,
+    "branchDone": false
+  },
+  {
+    "semente": 65,
+    "escolha": "seal",
+    "mensagem": "Duelo cerimonial de Ithryndor.",
+    "nasceu": true,
+    "celulaAberta": false,
+    "peLivre": false,
+    "branchDone": false
+  },
+  {
+    "semente": 66,
+    "escolha": "seal",
+    "mensagem": "Duelo cerimonial de Ithryndor.",
+    "nasceu": true,
+    "celulaAberta": true,
+    "peLivre": true,
+    "branchDone": false
+  },
+  {
+    "semente": 67,
+    "escolha": "seal",
+    "mensagem": "Duelo cerimonial de Ithryndor.",
+    "nasceu": true,
+    "celulaAberta": true,
+    "peLivre": true,
+    "branchDone": false
+  },
+  {
+    "semente": 68,
+    "escolha": "seal",
+    "mensagem": "Duelo cerimonial de Ithryndor.",
+    "nasceu": true,
+    "celulaAberta": true,
+    "peLivre": true,
+    "branchDone": false
+  },
+  {
+    "semente": 69,
+    "escolha": "seal",
+    "mensagem": "Duelo cerimonial de Ithryndor.",
+    "nasceu": true,
+    "celulaAberta": false,
+    "peLivre": false,
+    "branchDone": false
+  },
+  {
+    "semente": 70,
+    "escolha": "seal",
+    "mensagem": "Duelo cerimonial de Ithryndor.",
+    "nasceu": true,
+    "celulaAberta": false,
+    "peLivre": false,
+    "branchDone": false
+  },
+  {
+    "semente": 71,
+    "escolha": "seal",
+    "mensagem": "Duelo cerimonial de Ithryndor.",
+    "nasceu": true,
+    "celulaAberta": false,
+    "peLivre": false,
+    "branchDone": false
+  },
+  {
+    "semente": 72,
+    "escolha": "seal",
+    "mensagem": "Duelo cerimonial de Ithryndor.",
+    "nasceu": true,
+    "celulaAberta": false,
+    "peLivre": false,
+    "branchDone": false
+  },
+  {
+    "semente": 73,
+    "escolha": "seal",
+    "mensagem": "Duelo cerimonial de Ithryndor.",
+    "nasceu": true,
+    "celulaAberta": true,
+    "peLivre": true,
+    "branchDone": false
+  },
+  {
+    "semente": 74,
+    "escolha": "seal",
+    "mensagem": "Duelo cerimonial de Ithryndor.",
+    "nasceu": true,
+    "celulaAberta": false,
+    "peLivre": false,
+    "branchDone": false
+  },
+  {
+    "semente": 75,
+    "escolha": "seal",
+    "mensagem": "Duelo cerimonial de Ithryndor.",
+    "nasceu": true,
+    "celulaAberta": false,
+    "peLivre": false,
+    "branchDone": false
+  },
+  {
+    "semente": 76,
+    "escolha": "seal",
+    "mensagem": "Duelo cerimonial de Ithryndor.",
+    "nasceu": true,
+    "celulaAberta": false,
+    "peLivre": false,
+    "branchDone": false
+  },
+  {
+    "semente": 77,
+    "escolha": "seal",
+    "mensagem": "Duelo cerimonial de Ithryndor.",
+    "nasceu": true,
+    "celulaAberta": true,
+    "peLivre": true,
+    "branchDone": false
+  },
+  {
+    "semente": 78,
+    "escolha": "seal",
+    "mensagem": "Duelo cerimonial de Ithryndor.",
+    "nasceu": true,
+    "celulaAberta": true,
+    "peLivre": true,
+    "branchDone": false
+  },
+  {
+    "semente": 79,
+    "escolha": "seal",
+    "mensagem": "Duelo cerimonial de Ithryndor.",
+    "nasceu": true,
+    "celulaAberta": false,
+    "peLivre": false,
+    "branchDone": false
+  },
+  {
+    "semente": 80,
+    "escolha": "seal",
+    "mensagem": "Duelo cerimonial de Ithryndor.",
+    "nasceu": true,
+    "celulaAberta": true,
+    "peLivre": true,
+    "branchDone": false
+  },
+  {
+    "semente": 81,
+    "escolha": "seal",
+    "mensagem": "Duelo cerimonial de Ithryndor.",
+    "nasceu": true,
+    "celulaAberta": false,
+    "peLivre": false,
+    "branchDone": false
+  },
+  {
+    "semente": 82,
+    "escolha": "seal",
+    "mensagem": "Duelo cerimonial de Ithryndor.",
+    "nasceu": true,
+    "celulaAberta": true,
+    "peLivre": true,
+    "branchDone": false
+  },
+  {
+    "semente": 83,
+    "escolha": "seal",
+    "mensagem": "Duelo cerimonial de Ithryndor.",
+    "nasceu": true,
+    "celulaAberta": true,
+    "peLivre": true,
+    "branchDone": false
+  },
+  {
+    "semente": 84,
+    "escolha": "seal",
+    "mensagem": "Duelo cerimonial de Ithryndor.",
+    "nasceu": true,
+    "celulaAberta": false,
+    "peLivre": false,
+    "branchDone": false
+  },
+  {
+    "semente": 85,
+    "escolha": "seal",
+    "mensagem": "Duelo cerimonial de Ithryndor.",
+    "nasceu": true,
+    "celulaAberta": true,
+    "peLivre": true,
+    "branchDone": false
+  },
+  {
+    "semente": 86,
+    "escolha": "seal",
+    "mensagem": "Duelo cerimonial de Ithryndor.",
+    "nasceu": true,
+    "celulaAberta": false,
+    "peLivre": false,
+    "branchDone": false
+  },
+  {
+    "semente": 87,
+    "escolha": "seal",
+    "mensagem": "Duelo cerimonial de Ithryndor.",
+    "nasceu": true,
+    "celulaAberta": false,
+    "peLivre": false,
+    "branchDone": false
+  },
+  {
+    "semente": 88,
+    "escolha": "seal",
+    "mensagem": "Duelo cerimonial de Ithryndor.",
+    "nasceu": true,
+    "celulaAberta": false,
+    "peLivre": false,
+    "branchDone": false
+  },
+  {
+    "semente": 89,
+    "escolha": "seal",
+    "mensagem": "Duelo cerimonial de Ithryndor.",
+    "nasceu": true,
+    "celulaAberta": false,
+    "peLivre": false,
+    "branchDone": false
+  },
+  {
+    "semente": 90,
+    "escolha": "seal",
+    "mensagem": "Duelo cerimonial de Ithryndor.",
+    "nasceu": true,
+    "celulaAberta": false,
+    "peLivre": false,
+    "branchDone": false
+  },
+  {
+    "semente": 91,
+    "escolha": "seal",
+    "mensagem": "Duelo cerimonial de Ithryndor.",
+    "nasceu": true,
+    "celulaAberta": false,
+    "peLivre": false,
+    "branchDone": false
+  },
+  {
+    "semente": 92,
+    "escolha": "seal",
+    "mensagem": "Duelo cerimonial de Ithryndor.",
+    "nasceu": true,
+    "celulaAberta": false,
+    "peLivre": false,
+    "branchDone": false
+  },
+  {
+    "semente": 93,
+    "escolha": "seal",
+    "mensagem": "Duelo cerimonial de Ithryndor.",
+    "nasceu": true,
+    "celulaAberta": false,
+    "peLivre": false,
+    "branchDone": false
+  },
+  {
+    "semente": 94,
+    "escolha": "seal",
+    "mensagem": "Duelo cerimonial de Ithryndor.",
+    "nasceu": true,
+    "celulaAberta": true,
+    "peLivre": true,
+    "branchDone": false
+  },
+  {
+    "semente": 95,
+    "escolha": "seal",
+    "mensagem": "Duelo cerimonial de Ithryndor.",
+    "nasceu": true,
+    "celulaAberta": false,
+    "peLivre": false,
+    "branchDone": false
+  },
+  {
+    "semente": 96,
+    "escolha": "seal",
+    "mensagem": "Duelo cerimonial de Ithryndor.",
+    "nasceu": true,
+    "celulaAberta": false,
+    "peLivre": false,
+    "branchDone": false
+  },
+  {
+    "semente": 97,
+    "escolha": "seal",
+    "mensagem": "Duelo cerimonial de Ithryndor.",
+    "nasceu": true,
+    "celulaAberta": true,
+    "peLivre": true,
+    "branchDone": false
+  },
+  {
+    "semente": 98,
+    "escolha": "seal",
+    "mensagem": "Duelo cerimonial de Ithryndor.",
+    "nasceu": true,
+    "celulaAberta": true,
+    "peLivre": true,
+    "branchDone": false
+  },
+  {
+    "semente": 99,
+    "escolha": "seal",
+    "mensagem": "Duelo cerimonial de Ithryndor.",
+    "nasceu": true,
+    "celulaAberta": false,
+    "peLivre": false,
+    "branchDone": false
+  },
+  {
+    "semente": 100,
+    "escolha": "seal",
+    "mensagem": "Duelo cerimonial de Ithryndor.",
+    "nasceu": true,
+    "celulaAberta": true,
+    "peLivre": true,
+    "branchDone": false
+  },
+  {
+    "semente": 1,
+    "escolha": "protect",
+    "mensagem": "Ithryndor aceitou a aliança.",
+    "nasceu": false,
+    "celulaAberta": null,
+    "peLivre": null,
+    "branchDone": true
+  },
+  {
+    "semente": 2,
+    "escolha": "protect",
+    "mensagem": "Ithryndor aceitou a aliança.",
+    "nasceu": false,
+    "celulaAberta": null,
+    "peLivre": null,
+    "branchDone": true
+  },
+  {
+    "semente": 3,
+    "escolha": "protect",
+    "mensagem": "Ithryndor aceitou a aliança.",
+    "nasceu": false,
+    "celulaAberta": null,
+    "peLivre": null,
+    "branchDone": true
+  },
+  {
+    "semente": 4,
+    "escolha": "protect",
+    "mensagem": "Ithryndor aceitou a aliança.",
+    "nasceu": false,
+    "celulaAberta": null,
+    "peLivre": null,
+    "branchDone": true
+  },
+  {
+    "semente": 5,
+    "escolha": "protect",
+    "mensagem": "Ithryndor aceitou a aliança.",
+    "nasceu": false,
+    "celulaAberta": null,
+    "peLivre": null,
+    "branchDone": true
+  },
+  {
+    "semente": 6,
+    "escolha": "protect",
+    "mensagem": "Ithryndor aceitou a aliança.",
+    "nasceu": false,
+    "celulaAberta": null,
+    "peLivre": null,
+    "branchDone": true
+  },
+  {
+    "semente": 7,
+    "escolha": "protect",
+    "mensagem": "Ithryndor aceitou a aliança.",
+    "nasceu": false,
+    "celulaAberta": null,
+    "peLivre": null,
+    "branchDone": true
+  },
+  {
+    "semente": 8,
+    "escolha": "protect",
+    "mensagem": "Ithryndor aceitou a aliança.",
+    "nasceu": false,
+    "celulaAberta": null,
+    "peLivre": null,
+    "branchDone": true
+  },
+  {
+    "semente": 9,
+    "escolha": "protect",
+    "mensagem": "Ithryndor aceitou a aliança.",
+    "nasceu": false,
+    "celulaAberta": null,
+    "peLivre": null,
+    "branchDone": true
+  },
+  {
+    "semente": 10,
+    "escolha": "protect",
+    "mensagem": "Ithryndor aceitou a aliança.",
+    "nasceu": false,
+    "celulaAberta": null,
+    "peLivre": null,
+    "branchDone": true
+  },
+  {
+    "semente": 11,
+    "escolha": "protect",
+    "mensagem": "Ithryndor aceitou a aliança.",
+    "nasceu": false,
+    "celulaAberta": null,
+    "peLivre": null,
+    "branchDone": true
+  },
+  {
+    "semente": 12,
+    "escolha": "protect",
+    "mensagem": "Ithryndor aceitou a aliança.",
+    "nasceu": false,
+    "celulaAberta": null,
+    "peLivre": null,
+    "branchDone": true
+  },
+  {
+    "semente": 13,
+    "escolha": "protect",
+    "mensagem": "Ithryndor aceitou a aliança.",
+    "nasceu": false,
+    "celulaAberta": null,
+    "peLivre": null,
+    "branchDone": true
+  },
+  {
+    "semente": 14,
+    "escolha": "protect",
+    "mensagem": "Ithryndor aceitou a aliança.",
+    "nasceu": false,
+    "celulaAberta": null,
+    "peLivre": null,
+    "branchDone": true
+  },
+  {
+    "semente": 15,
+    "escolha": "protect",
+    "mensagem": "Ithryndor aceitou a aliança.",
+    "nasceu": false,
+    "celulaAberta": null,
+    "peLivre": null,
+    "branchDone": true
+  },
+  {
+    "semente": 16,
+    "escolha": "protect",
+    "mensagem": "Ithryndor aceitou a aliança.",
+    "nasceu": false,
+    "celulaAberta": null,
+    "peLivre": null,
+    "branchDone": true
+  },
+  {
+    "semente": 17,
+    "escolha": "protect",
+    "mensagem": "Ithryndor aceitou a aliança.",
+    "nasceu": false,
+    "celulaAberta": null,
+    "peLivre": null,
+    "branchDone": true
+  },
+  {
+    "semente": 18,
+    "escolha": "protect",
+    "mensagem": "Ithryndor aceitou a aliança.",
+    "nasceu": false,
+    "celulaAberta": null,
+    "peLivre": null,
+    "branchDone": true
+  },
+  {
+    "semente": 19,
+    "escolha": "protect",
+    "mensagem": "Ithryndor aceitou a aliança.",
+    "nasceu": false,
+    "celulaAberta": null,
+    "peLivre": null,
+    "branchDone": true
+  },
+  {
+    "semente": 20,
+    "escolha": "protect",
+    "mensagem": "Ithryndor aceitou a aliança.",
+    "nasceu": false,
+    "celulaAberta": null,
+    "peLivre": null,
+    "branchDone": true
+  },
+  {
+    "semente": 21,
+    "escolha": "protect",
+    "mensagem": "Ithryndor aceitou a aliança.",
+    "nasceu": false,
+    "celulaAberta": null,
+    "peLivre": null,
+    "branchDone": true
+  },
+  {
+    "semente": 22,
+    "escolha": "protect",
+    "mensagem": "Ithryndor aceitou a aliança.",
+    "nasceu": false,
+    "celulaAberta": null,
+    "peLivre": null,
+    "branchDone": true
+  },
+  {
+    "semente": 23,
+    "escolha": "protect",
+    "mensagem": "Ithryndor aceitou a aliança.",
+    "nasceu": false,
+    "celulaAberta": null,
+    "peLivre": null,
+    "branchDone": true
+  },
+  {
+    "semente": 24,
+    "escolha": "protect",
+    "mensagem": "Ithryndor aceitou a aliança.",
+    "nasceu": false,
+    "celulaAberta": null,
+    "peLivre": null,
+    "branchDone": true
+  },
+  {
+    "semente": 25,
+    "escolha": "protect",
+    "mensagem": "Ithryndor aceitou a aliança.",
+    "nasceu": false,
+    "celulaAberta": null,
+    "peLivre": null,
+    "branchDone": true
+  },
+  {
+    "semente": 26,
+    "escolha": "protect",
+    "mensagem": "Ithryndor aceitou a aliança.",
+    "nasceu": false,
+    "celulaAberta": null,
+    "peLivre": null,
+    "branchDone": true
+  },
+  {
+    "semente": 27,
+    "escolha": "protect",
+    "mensagem": "Ithryndor aceitou a aliança.",
+    "nasceu": false,
+    "celulaAberta": null,
+    "peLivre": null,
+    "branchDone": true
+  },
+  {
+    "semente": 28,
+    "escolha": "protect",
+    "mensagem": "Ithryndor aceitou a aliança.",
+    "nasceu": false,
+    "celulaAberta": null,
+    "peLivre": null,
+    "branchDone": true
+  },
+  {
+    "semente": 29,
+    "escolha": "protect",
+    "mensagem": "Ithryndor aceitou a aliança.",
+    "nasceu": false,
+    "celulaAberta": null,
+    "peLivre": null,
+    "branchDone": true
+  },
+  {
+    "semente": 30,
+    "escolha": "protect",
+    "mensagem": "Ithryndor aceitou a aliança.",
+    "nasceu": false,
+    "celulaAberta": null,
+    "peLivre": null,
+    "branchDone": true
+  },
+  {
+    "semente": 31,
+    "escolha": "protect",
+    "mensagem": "Ithryndor aceitou a aliança.",
+    "nasceu": false,
+    "celulaAberta": null,
+    "peLivre": null,
+    "branchDone": true
+  },
+  {
+    "semente": 32,
+    "escolha": "protect",
+    "mensagem": "Ithryndor aceitou a aliança.",
+    "nasceu": false,
+    "celulaAberta": null,
+    "peLivre": null,
+    "branchDone": true
+  },
+  {
+    "semente": 33,
+    "escolha": "protect",
+    "mensagem": "Ithryndor aceitou a aliança.",
+    "nasceu": false,
+    "celulaAberta": null,
+    "peLivre": null,
+    "branchDone": true
+  },
+  {
+    "semente": 34,
+    "escolha": "protect",
+    "mensagem": "Ithryndor aceitou a aliança.",
+    "nasceu": false,
+    "celulaAberta": null,
+    "peLivre": null,
+    "branchDone": true
+  },
+  {
+    "semente": 35,
+    "escolha": "protect",
+    "mensagem": "Ithryndor aceitou a aliança.",
+    "nasceu": false,
+    "celulaAberta": null,
+    "peLivre": null,
+    "branchDone": true
+  },
+  {
+    "semente": 36,
+    "escolha": "protect",
+    "mensagem": "Ithryndor aceitou a aliança.",
+    "nasceu": false,
+    "celulaAberta": null,
+    "peLivre": null,
+    "branchDone": true
+  },
+  {
+    "semente": 37,
+    "escolha": "protect",
+    "mensagem": "Ithryndor aceitou a aliança.",
+    "nasceu": false,
+    "celulaAberta": null,
+    "peLivre": null,
+    "branchDone": true
+  },
+  {
+    "semente": 38,
+    "escolha": "protect",
+    "mensagem": "Ithryndor aceitou a aliança.",
+    "nasceu": false,
+    "celulaAberta": null,
+    "peLivre": null,
+    "branchDone": true
+  },
+  {
+    "semente": 39,
+    "escolha": "protect",
+    "mensagem": "Ithryndor aceitou a aliança.",
+    "nasceu": false,
+    "celulaAberta": null,
+    "peLivre": null,
+    "branchDone": true
+  },
+  {
+    "semente": 40,
+    "escolha": "protect",
+    "mensagem": "Ithryndor aceitou a aliança.",
+    "nasceu": false,
+    "celulaAberta": null,
+    "peLivre": null,
+    "branchDone": true
+  },
+  {
+    "semente": 41,
+    "escolha": "protect",
+    "mensagem": "Ithryndor aceitou a aliança.",
+    "nasceu": false,
+    "celulaAberta": null,
+    "peLivre": null,
+    "branchDone": true
+  },
+  {
+    "semente": 42,
+    "escolha": "protect",
+    "mensagem": "Ithryndor aceitou a aliança.",
+    "nasceu": false,
+    "celulaAberta": null,
+    "peLivre": null,
+    "branchDone": true
+  },
+  {
+    "semente": 43,
+    "escolha": "protect",
+    "mensagem": "Ithryndor aceitou a aliança.",
+    "nasceu": false,
+    "celulaAberta": null,
+    "peLivre": null,
+    "branchDone": true
+  },
+  {
+    "semente": 44,
+    "escolha": "protect",
+    "mensagem": "Ithryndor aceitou a aliança.",
+    "nasceu": false,
+    "celulaAberta": null,
+    "peLivre": null,
+    "branchDone": true
+  },
+  {
+    "semente": 45,
+    "escolha": "protect",
+    "mensagem": "Ithryndor aceitou a aliança.",
+    "nasceu": false,
+    "celulaAberta": null,
+    "peLivre": null,
+    "branchDone": true
+  },
+  {
+    "semente": 46,
+    "escolha": "protect",
+    "mensagem": "Ithryndor aceitou a aliança.",
+    "nasceu": false,
+    "celulaAberta": null,
+    "peLivre": null,
+    "branchDone": true
+  },
+  {
+    "semente": 47,
+    "escolha": "protect",
+    "mensagem": "Ithryndor aceitou a aliança.",
+    "nasceu": false,
+    "celulaAberta": null,
+    "peLivre": null,
+    "branchDone": true
+  },
+  {
+    "semente": 48,
+    "escolha": "protect",
+    "mensagem": "Ithryndor aceitou a aliança.",
+    "nasceu": false,
+    "celulaAberta": null,
+    "peLivre": null,
+    "branchDone": true
+  },
+  {
+    "semente": 49,
+    "escolha": "protect",
+    "mensagem": "Ithryndor aceitou a aliança.",
+    "nasceu": false,
+    "celulaAberta": null,
+    "peLivre": null,
+    "branchDone": true
+  },
+  {
+    "semente": 50,
+    "escolha": "protect",
+    "mensagem": "Ithryndor aceitou a aliança.",
+    "nasceu": false,
+    "celulaAberta": null,
+    "peLivre": null,
+    "branchDone": true
+  },
+  {
+    "semente": 51,
+    "escolha": "protect",
+    "mensagem": "Ithryndor aceitou a aliança.",
+    "nasceu": false,
+    "celulaAberta": null,
+    "peLivre": null,
+    "branchDone": true
+  },
+  {
+    "semente": 52,
+    "escolha": "protect",
+    "mensagem": "Ithryndor aceitou a aliança.",
+    "nasceu": false,
+    "celulaAberta": null,
+    "peLivre": null,
+    "branchDone": true
+  },
+  {
+    "semente": 53,
+    "escolha": "protect",
+    "mensagem": "Ithryndor aceitou a aliança.",
+    "nasceu": false,
+    "celulaAberta": null,
+    "peLivre": null,
+    "branchDone": true
+  },
+  {
+    "semente": 54,
+    "escolha": "protect",
+    "mensagem": "Ithryndor aceitou a aliança.",
+    "nasceu": false,
+    "celulaAberta": null,
+    "peLivre": null,
+    "branchDone": true
+  },
+  {
+    "semente": 55,
+    "escolha": "protect",
+    "mensagem": "Ithryndor aceitou a aliança.",
+    "nasceu": false,
+    "celulaAberta": null,
+    "peLivre": null,
+    "branchDone": true
+  },
+  {
+    "semente": 56,
+    "escolha": "protect",
+    "mensagem": "Ithryndor aceitou a aliança.",
+    "nasceu": false,
+    "celulaAberta": null,
+    "peLivre": null,
+    "branchDone": true
+  },
+  {
+    "semente": 57,
+    "escolha": "protect",
+    "mensagem": "Ithryndor aceitou a aliança.",
+    "nasceu": false,
+    "celulaAberta": null,
+    "peLivre": null,
+    "branchDone": true
+  },
+  {
+    "semente": 58,
+    "escolha": "protect",
+    "mensagem": "Ithryndor aceitou a aliança.",
+    "nasceu": false,
+    "celulaAberta": null,
+    "peLivre": null,
+    "branchDone": true
+  },
+  {
+    "semente": 59,
+    "escolha": "protect",
+    "mensagem": "Ithryndor aceitou a aliança.",
+    "nasceu": false,
+    "celulaAberta": null,
+    "peLivre": null,
+    "branchDone": true
+  },
+  {
+    "semente": 60,
+    "escolha": "protect",
+    "mensagem": "Ithryndor aceitou a aliança.",
+    "nasceu": false,
+    "celulaAberta": null,
+    "peLivre": null,
+    "branchDone": true
+  },
+  {
+    "semente": 61,
+    "escolha": "protect",
+    "mensagem": "Ithryndor aceitou a aliança.",
+    "nasceu": false,
+    "celulaAberta": null,
+    "peLivre": null,
+    "branchDone": true
+  },
+  {
+    "semente": 62,
+    "escolha": "protect",
+    "mensagem": "Ithryndor aceitou a aliança.",
+    "nasceu": false,
+    "celulaAberta": null,
+    "peLivre": null,
+    "branchDone": true
+  },
+  {
+    "semente": 63,
+    "escolha": "protect",
+    "mensagem": "Ithryndor aceitou a aliança.",
+    "nasceu": false,
+    "celulaAberta": null,
+    "peLivre": null,
+    "branchDone": true
+  },
+  {
+    "semente": 64,
+    "escolha": "protect",
+    "mensagem": "Ithryndor aceitou a aliança.",
+    "nasceu": false,
+    "celulaAberta": null,
+    "peLivre": null,
+    "branchDone": true
+  },
+  {
+    "semente": 65,
+    "escolha": "protect",
+    "mensagem": "Ithryndor aceitou a aliança.",
+    "nasceu": false,
+    "celulaAberta": null,
+    "peLivre": null,
+    "branchDone": true
+  },
+  {
+    "semente": 66,
+    "escolha": "protect",
+    "mensagem": "Ithryndor aceitou a aliança.",
+    "nasceu": false,
+    "celulaAberta": null,
+    "peLivre": null,
+    "branchDone": true
+  },
+  {
+    "semente": 67,
+    "escolha": "protect",
+    "mensagem": "Ithryndor aceitou a aliança.",
+    "nasceu": false,
+    "celulaAberta": null,
+    "peLivre": null,
+    "branchDone": true
+  },
+  {
+    "semente": 68,
+    "escolha": "protect",
+    "mensagem": "Ithryndor aceitou a aliança.",
+    "nasceu": false,
+    "celulaAberta": null,
+    "peLivre": null,
+    "branchDone": true
+  },
+  {
+    "semente": 69,
+    "escolha": "protect",
+    "mensagem": "Ithryndor aceitou a aliança.",
+    "nasceu": false,
+    "celulaAberta": null,
+    "peLivre": null,
+    "branchDone": true
+  },
+  {
+    "semente": 70,
+    "escolha": "protect",
+    "mensagem": "Ithryndor aceitou a aliança.",
+    "nasceu": false,
+    "celulaAberta": null,
+    "peLivre": null,
+    "branchDone": true
+  },
+  {
+    "semente": 71,
+    "escolha": "protect",
+    "mensagem": "Ithryndor aceitou a aliança.",
+    "nasceu": false,
+    "celulaAberta": null,
+    "peLivre": null,
+    "branchDone": true
+  },
+  {
+    "semente": 72,
+    "escolha": "protect",
+    "mensagem": "Ithryndor aceitou a aliança.",
+    "nasceu": false,
+    "celulaAberta": null,
+    "peLivre": null,
+    "branchDone": true
+  },
+  {
+    "semente": 73,
+    "escolha": "protect",
+    "mensagem": "Ithryndor aceitou a aliança.",
+    "nasceu": false,
+    "celulaAberta": null,
+    "peLivre": null,
+    "branchDone": true
+  },
+  {
+    "semente": 74,
+    "escolha": "protect",
+    "mensagem": "Ithryndor aceitou a aliança.",
+    "nasceu": false,
+    "celulaAberta": null,
+    "peLivre": null,
+    "branchDone": true
+  },
+  {
+    "semente": 75,
+    "escolha": "protect",
+    "mensagem": "Ithryndor aceitou a aliança.",
+    "nasceu": false,
+    "celulaAberta": null,
+    "peLivre": null,
+    "branchDone": true
+  },
+  {
+    "semente": 76,
+    "escolha": "protect",
+    "mensagem": "Ithryndor aceitou a aliança.",
+    "nasceu": false,
+    "celulaAberta": null,
+    "peLivre": null,
+    "branchDone": true
+  },
+  {
+    "semente": 77,
+    "escolha": "protect",
+    "mensagem": "Ithryndor aceitou a aliança.",
+    "nasceu": false,
+    "celulaAberta": null,
+    "peLivre": null,
+    "branchDone": true
+  },
+  {
+    "semente": 78,
+    "escolha": "protect",
+    "mensagem": "Ithryndor aceitou a aliança.",
+    "nasceu": false,
+    "celulaAberta": null,
+    "peLivre": null,
+    "branchDone": true
+  },
+  {
+    "semente": 79,
+    "escolha": "protect",
+    "mensagem": "Ithryndor aceitou a aliança.",
+    "nasceu": false,
+    "celulaAberta": null,
+    "peLivre": null,
+    "branchDone": true
+  },
+  {
+    "semente": 80,
+    "escolha": "protect",
+    "mensagem": "Ithryndor aceitou a aliança.",
+    "nasceu": false,
+    "celulaAberta": null,
+    "peLivre": null,
+    "branchDone": true
+  },
+  {
+    "semente": 81,
+    "escolha": "protect",
+    "mensagem": "Ithryndor aceitou a aliança.",
+    "nasceu": false,
+    "celulaAberta": null,
+    "peLivre": null,
+    "branchDone": true
+  },
+  {
+    "semente": 82,
+    "escolha": "protect",
+    "mensagem": "Ithryndor aceitou a aliança.",
+    "nasceu": false,
+    "celulaAberta": null,
+    "peLivre": null,
+    "branchDone": true
+  },
+  {
+    "semente": 83,
+    "escolha": "protect",
+    "mensagem": "Ithryndor aceitou a aliança.",
+    "nasceu": false,
+    "celulaAberta": null,
+    "peLivre": null,
+    "branchDone": true
+  },
+  {
+    "semente": 84,
+    "escolha": "protect",
+    "mensagem": "Ithryndor aceitou a aliança.",
+    "nasceu": false,
+    "celulaAberta": null,
+    "peLivre": null,
+    "branchDone": true
+  },
+  {
+    "semente": 85,
+    "escolha": "protect",
+    "mensagem": "Ithryndor aceitou a aliança.",
+    "nasceu": false,
+    "celulaAberta": null,
+    "peLivre": null,
+    "branchDone": true
+  },
+  {
+    "semente": 86,
+    "escolha": "protect",
+    "mensagem": "Ithryndor aceitou a aliança.",
+    "nasceu": false,
+    "celulaAberta": null,
+    "peLivre": null,
+    "branchDone": true
+  },
+  {
+    "semente": 87,
+    "escolha": "protect",
+    "mensagem": "Ithryndor aceitou a aliança.",
+    "nasceu": false,
+    "celulaAberta": null,
+    "peLivre": null,
+    "branchDone": true
+  },
+  {
+    "semente": 88,
+    "escolha": "protect",
+    "mensagem": "Ithryndor aceitou a aliança.",
+    "nasceu": false,
+    "celulaAberta": null,
+    "peLivre": null,
+    "branchDone": true
+  },
+  {
+    "semente": 89,
+    "escolha": "protect",
+    "mensagem": "Ithryndor aceitou a aliança.",
+    "nasceu": false,
+    "celulaAberta": null,
+    "peLivre": null,
+    "branchDone": true
+  },
+  {
+    "semente": 90,
+    "escolha": "protect",
+    "mensagem": "Ithryndor aceitou a aliança.",
+    "nasceu": false,
+    "celulaAberta": null,
+    "peLivre": null,
+    "branchDone": true
+  },
+  {
+    "semente": 91,
+    "escolha": "protect",
+    "mensagem": "Ithryndor aceitou a aliança.",
+    "nasceu": false,
+    "celulaAberta": null,
+    "peLivre": null,
+    "branchDone": true
+  },
+  {
+    "semente": 92,
+    "escolha": "protect",
+    "mensagem": "Ithryndor aceitou a aliança.",
+    "nasceu": false,
+    "celulaAberta": null,
+    "peLivre": null,
+    "branchDone": true
+  },
+  {
+    "semente": 93,
+    "escolha": "protect",
+    "mensagem": "Ithryndor aceitou a aliança.",
+    "nasceu": false,
+    "celulaAberta": null,
+    "peLivre": null,
+    "branchDone": true
+  },
+  {
+    "semente": 94,
+    "escolha": "protect",
+    "mensagem": "Ithryndor aceitou a aliança.",
+    "nasceu": false,
+    "celulaAberta": null,
+    "peLivre": null,
+    "branchDone": true
+  },
+  {
+    "semente": 95,
+    "escolha": "protect",
+    "mensagem": "Ithryndor aceitou a aliança.",
+    "nasceu": false,
+    "celulaAberta": null,
+    "peLivre": null,
+    "branchDone": true
+  },
+  {
+    "semente": 96,
+    "escolha": "protect",
+    "mensagem": "Ithryndor aceitou a aliança.",
+    "nasceu": false,
+    "celulaAberta": null,
+    "peLivre": null,
+    "branchDone": true
+  },
+  {
+    "semente": 97,
+    "escolha": "protect",
+    "mensagem": "Ithryndor aceitou a aliança.",
+    "nasceu": false,
+    "celulaAberta": null,
+    "peLivre": null,
+    "branchDone": true
+  },
+  {
+    "semente": 98,
+    "escolha": "protect",
+    "mensagem": "Ithryndor aceitou a aliança.",
+    "nasceu": false,
+    "celulaAberta": null,
+    "peLivre": null,
+    "branchDone": true
+  },
+  {
+    "semente": 99,
+    "escolha": "protect",
+    "mensagem": "Ithryndor aceitou a aliança.",
+    "nasceu": false,
+    "celulaAberta": null,
+    "peLivre": null,
+    "branchDone": true
+  },
+  {
+    "semente": 100,
+    "escolha": "protect",
+    "mensagem": "Ithryndor aceitou a aliança.",
+    "nasceu": false,
+    "celulaAberta": null,
+    "peLivre": null,
+    "branchDone": true
+  }
+]

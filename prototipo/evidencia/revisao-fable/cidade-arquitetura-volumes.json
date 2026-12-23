@@ -1,0 +1,21 @@
+{
+  "model": "claude-fable-5-2",
+  "usageModels": [
+    "claude-fable-5-2"
+  ],
+  "session": "dbd62989-1148-429d-ba3d-e27b27f579af",
+  "sources": [
+    {
+      "f": "prototipo/evidencia/ruas/arquitetura-comercio-casas.webp",
+      "sha256": "a3e920247938771544c2d0eb304e6a24f4f5e67eb1fe972d71c0d159d91748a5"
+    },
+    {
+      "f": "prototipo/evidencia/ruas/arquitetura-anexos.webp",
+      "sha256": "9819f3f286f5eeb971e422c9dc0f6132c74882b6b0dd4fcf8d975431091743d6"
+    },
+    {
+      "f": "prototipo/evidencia/ruas/arquitetura-rua.webp",
+      "sha256": "574c99f2cb8e5543c7ead25ae0557cc3dbefc74f97be7a30817ded545b195085"
+    }
+  ]
+}

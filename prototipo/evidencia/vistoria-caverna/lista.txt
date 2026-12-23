@@ -1,0 +1,4 @@
+file '101br-2.jpg'
+file 'depois/101br-2.jpg'
+file '26-2.jpg'
+file 'depois/26-2.jpg'

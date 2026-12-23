@@ -1,0 +1,1558 @@
+{
+  "strategy": {
+    "desiredStock": 8,
+    "initialStockInherited": true,
+    "potionHpFraction": 0.55,
+    "voluntaryPotionIntervalMs": 8500,
+    "recoveryEvacuation": "Após a primeira recarga, sair pela escada quando PV cai abaixo de 60% durante a espera. A partida da caverna encerra essa decisão.",
+    "lowStockEvacuation": "Com até duas poções e PV abaixo de 80%, procurar a saída. O uso de emergência com baixa reserva requer menos de 40% de vida."
+  },
+  "route": [
+    {
+      "activeMs": 111026,
+      "run": 160,
+      "floor": 96,
+      "hp": 85,
+      "potions": 20,
+      "result": "superfície",
+      "endMs": 113583,
+      "arrivalHP": 75,
+      "arrivalScene": "farm"
+    },
+    {
+      "activeMs": 155735,
+      "run": 160,
+      "floor": 96,
+      "hp": 69,
+      "potions": 19,
+      "result": "KO no caminho",
+      "endMs": 167775,
+      "arrivalHP": 0,
+      "arrivalScene": "cave"
+    },
+    {
+      "activeMs": 278969,
+      "run": 161,
+      "floor": 98,
+      "hp": 77,
+      "potions": 16,
+      "result": "superfície",
+      "endMs": 283705,
+      "arrivalHP": 43,
+      "arrivalScene": "farm"
+    },
+    {
+      "activeMs": 311990,
+      "run": 161,
+      "floor": 98,
+      "hp": 84,
+      "potions": 15,
+      "result": "superfície",
+      "endMs": 315484,
+      "arrivalHP": 31,
+      "arrivalScene": "farm"
+    },
+    {
+      "activeMs": 426134,
+      "run": 161,
+      "floor": 100,
+      "hp": 87,
+      "potions": 10,
+      "result": "superfície",
+      "endMs": 429597,
+      "arrivalHP": 84,
+      "arrivalScene": "farm"
+    },
+    {
+      "activeMs": 467392,
+      "run": 161,
+      "floor": 100,
+      "hp": 89,
+      "potions": 9,
+      "result": "superfície",
+      "endMs": 475253,
+      "arrivalHP": 75,
+      "arrivalScene": "farm"
+    },
+    {
+      "activeMs": 541236,
+      "run": 161,
+      "floor": 100,
+      "hp": 74,
+      "potions": 7,
+      "result": "KO no caminho",
+      "endMs": 544663,
+      "arrivalHP": 0,
+      "arrivalScene": "cave"
+    },
+    {
+      "activeMs": 567668,
+      "run": 162,
+      "floor": 95,
+      "hp": 88,
+      "potions": 7,
+      "result": "superfície",
+      "endMs": 581735,
+      "arrivalHP": 30,
+      "arrivalScene": "farm"
+    },
+    {
+      "activeMs": 614448,
+      "run": 162,
+      "floor": 95,
+      "hp": 74,
+      "potions": 7,
+      "result": "KO no caminho",
+      "endMs": 629979,
+      "arrivalHP": 0,
+      "arrivalScene": "cave"
+    },
+    {
+      "activeMs": 652219,
+      "run": 163,
+      "floor": 95,
+      "hp": 68,
+      "potions": 7,
+      "result": "KO no caminho",
+      "endMs": 656006,
+      "arrivalHP": 0,
+      "arrivalScene": "cave"
+    },
+    {
+      "activeMs": 761777,
+      "run": 164,
+      "floor": 97,
+      "hp": 89,
+      "potions": 5,
+      "result": "KO no caminho",
+      "endMs": 763654,
+      "arrivalHP": 0,
+      "arrivalScene": "cave"
+    },
+    {
+      "activeMs": 1045208,
+      "run": 165,
+      "floor": 97,
+      "hp": 88,
+      "potions": 4,
+      "result": "KO no caminho",
+      "endMs": 1051463,
+      "arrivalHP": 0,
+      "arrivalScene": "cave"
+    },
+    {
+      "activeMs": 1112648,
+      "run": 166,
+      "floor": 95,
+      "hp": 81,
+      "potions": 7,
+      "result": "KO no caminho",
+      "endMs": 1117682,
+      "arrivalHP": 0,
+      "arrivalScene": "cave"
+    },
+    {
+      "activeMs": 1144064,
+      "run": 167,
+      "floor": 95,
+      "hp": 76,
+      "potions": 7,
+      "result": "KO no caminho",
+      "endMs": 1147521,
+      "arrivalHP": 0,
+      "arrivalScene": "cave"
+    },
+    {
+      "activeMs": 1180701,
+      "run": 168,
+      "floor": 95,
+      "hp": 85,
+      "potions": 7,
+      "result": "KO no caminho",
+      "endMs": 1190418,
+      "arrivalHP": 0,
+      "arrivalScene": "cave"
+    },
+    {
+      "activeMs": 1232064,
+      "run": 169,
+      "floor": 95,
+      "hp": 87,
+      "potions": 7,
+      "result": "superfície",
+      "endMs": 1252193,
+      "arrivalHP": 28,
+      "arrivalScene": "farm"
+    },
+    {
+      "activeMs": 1297250,
+      "run": 169,
+      "floor": 95,
+      "hp": 81,
+      "potions": 7,
+      "result": "superfície",
+      "endMs": 1316690,
+      "arrivalHP": 86,
+      "arrivalScene": "farm"
+    },
+    {
+      "activeMs": 1355819,
+      "run": 169,
+      "floor": 95,
+      "hp": 89,
+      "potions": 6,
+      "result": "superfície",
+      "endMs": 1381126,
+      "arrivalHP": 101,
+      "arrivalScene": "farm"
+    },
+    {
+      "activeMs": 1416243,
+      "run": 169,
+      "floor": 95,
+      "hp": 83,
+      "potions": 7,
+      "result": "pausa antes da chegada",
+      "endMs": 1432175,
+      "arrivalHP": 101,
+      "arrivalScene": "cave"
+    },
+    {
+      "activeMs": 1544948,
+      "run": 169,
+      "floor": 96,
+      "hp": 81,
+      "potions": 7,
+      "result": "KO no caminho",
+      "endMs": 1564675,
+      "arrivalHP": 0,
+      "arrivalScene": "cave"
+    },
+    {
+      "activeMs": 1614434,
+      "run": 170,
+      "floor": 95,
+      "hp": 79,
+      "potions": 7,
+      "result": "superfície",
+      "endMs": 1650903,
+      "arrivalHP": 59,
+      "arrivalScene": "farm"
+    },
+    {
+      "activeMs": 1679011,
+      "run": 170,
+      "floor": 95,
+      "hp": 80,
+      "potions": 7,
+      "result": "superfície",
+      "endMs": 1681517,
+      "arrivalHP": 79,
+      "arrivalScene": "farm"
+    },
+    {
+      "activeMs": 1722314,
+      "run": 170,
+      "floor": 95,
+      "hp": 84,
+      "potions": 6,
+      "result": "KO no caminho",
+      "endMs": 1728701,
+      "arrivalHP": 0,
+      "arrivalScene": "cave"
+    },
+    {
+      "activeMs": 1760389,
+      "run": 171,
+      "floor": 95,
+      "hp": 81,
+      "potions": 7,
+      "result": "pausa antes da chegada",
+      "endMs": 1763891,
+      "arrivalHP": 66,
+      "arrivalScene": "cave"
+    },
+    {
+      "activeMs": 1765351,
+      "run": 171,
+      "floor": 95,
+      "hp": 89,
+      "potions": 5,
+      "result": "KO no caminho",
+      "endMs": 1770789,
+      "arrivalHP": 0,
+      "arrivalScene": "cave"
+    },
+    {
+      "activeMs": 1831278,
+      "run": 172,
+      "floor": 95,
+      "hp": 81,
+      "potions": 6,
+      "result": "KO no caminho",
+      "endMs": 1843254,
+      "arrivalHP": 0,
+      "arrivalScene": "cave"
+    },
+    {
+      "activeMs": 1869449,
+      "run": 173,
+      "floor": 95,
+      "hp": 75,
+      "potions": 7,
+      "result": "KO no caminho",
+      "endMs": 1882751,
+      "arrivalHP": 0,
+      "arrivalScene": "cave"
+    },
+    {
+      "activeMs": 1905297,
+      "run": 174,
+      "floor": 95,
+      "hp": 87,
+      "potions": 7,
+      "result": "KO no caminho",
+      "endMs": 1921086,
+      "arrivalHP": 0,
+      "arrivalScene": "cave"
+    },
+    {
+      "activeMs": 1959546,
+      "run": 175,
+      "floor": 95,
+      "hp": 87,
+      "potions": 7,
+      "result": "KO no caminho",
+      "endMs": 1970553,
+      "arrivalHP": 0,
+      "arrivalScene": "cave"
+    },
+    {
+      "activeMs": 1996948,
+      "run": 176,
+      "floor": 95,
+      "hp": 88,
+      "potions": 7,
+      "result": "KO no caminho",
+      "endMs": 2009866,
+      "arrivalHP": 0,
+      "arrivalScene": "cave"
+    },
+    {
+      "activeMs": 2048049,
+      "run": 177,
+      "floor": 95,
+      "hp": 79,
+      "potions": 7,
+      "result": "KO no caminho",
+      "endMs": 2050879,
+      "arrivalHP": 0,
+      "arrivalScene": "cave"
+    },
+    {
+      "activeMs": 2082658,
+      "run": 178,
+      "floor": 95,
+      "hp": 76,
+      "potions": 7,
+      "result": "superfície",
+      "endMs": 2101209,
+      "arrivalHP": 60,
+      "arrivalScene": "farm"
+    },
+    {
+      "activeMs": 2125112,
+      "run": 178,
+      "floor": 95,
+      "hp": 82,
+      "potions": 7,
+      "result": "superfície",
+      "endMs": 2128904,
+      "arrivalHP": 65,
+      "arrivalScene": "farm"
+    },
+    {
+      "activeMs": 2151753,
+      "run": 178,
+      "floor": 95,
+      "hp": 84,
+      "potions": 7,
+      "result": "superfície",
+      "endMs": 2159668,
+      "arrivalHP": 85,
+      "arrivalScene": "farm"
+    },
+    {
+      "activeMs": 2189384,
+      "run": 178,
+      "floor": 95,
+      "hp": 79,
+      "potions": 7,
+      "result": "superfície",
+      "endMs": 2203895,
+      "arrivalHP": 36,
+      "arrivalScene": "farm"
+    },
+    {
+      "activeMs": 2228111,
+      "run": 178,
+      "floor": 95,
+      "hp": 72,
+      "potions": 7,
+      "result": "KO no caminho",
+      "endMs": 2232490,
+      "arrivalHP": 0,
+      "arrivalScene": "cave"
+    },
+    {
+      "activeMs": 2266774,
+      "run": 179,
+      "floor": 95,
+      "hp": 72,
+      "potions": 7,
+      "result": "pausa antes da chegada",
+      "endMs": 2278242,
+      "arrivalHP": 61,
+      "arrivalScene": "cave"
+    },
+    {
+      "activeMs": 2279226,
+      "run": 179,
+      "floor": 95,
+      "hp": 84,
+      "potions": 4,
+      "result": "KO no caminho",
+      "endMs": 2293378,
+      "arrivalHP": 0,
+      "arrivalScene": "cave"
+    },
+    {
+      "activeMs": 2342351,
+      "run": 180,
+      "floor": 90,
+      "hp": 80,
+      "potions": 7,
+      "result": "KO no caminho",
+      "endMs": 2345180,
+      "arrivalHP": 0,
+      "arrivalScene": "cave"
+    },
+    {
+      "activeMs": 2373895,
+      "run": 181,
+      "floor": 90,
+      "hp": 66,
+      "potions": 7,
+      "result": "KO no caminho",
+      "endMs": 2378627,
+      "arrivalHP": 0,
+      "arrivalScene": "cave"
+    },
+    {
+      "activeMs": 2439136,
+      "run": 182,
+      "floor": 90,
+      "hp": 76,
+      "potions": 6,
+      "result": "superfície",
+      "endMs": 2456738,
+      "arrivalHP": 63,
+      "arrivalScene": "farm"
+    },
+    {
+      "activeMs": 2486684,
+      "run": 182,
+      "floor": 90,
+      "hp": 76,
+      "potions": 7,
+      "result": "superfície",
+      "endMs": 2494582,
+      "arrivalHP": 8,
+      "arrivalScene": "farm"
+    },
+    {
+      "activeMs": 2539838,
+      "run": 182,
+      "floor": 90,
+      "hp": 84,
+      "potions": 6,
+      "result": "superfície",
+      "endMs": 2550513,
+      "arrivalHP": 83,
+      "arrivalScene": "farm"
+    },
+    {
+      "activeMs": 2615191,
+      "run": 182,
+      "floor": 90,
+      "hp": 86,
+      "potions": 6,
+      "result": "superfície",
+      "endMs": 2618623,
+      "arrivalHP": 86,
+      "arrivalScene": "farm"
+    },
+    {
+      "activeMs": 2660562,
+      "run": 182,
+      "floor": 90,
+      "hp": 83,
+      "potions": 7,
+      "result": "superfície",
+      "endMs": 2679120,
+      "arrivalHP": 78,
+      "arrivalScene": "farm"
+    }
+  ],
+  "falls": [
+    {
+      "run": 159,
+      "floor": 95,
+      "activeMs": 27867,
+      "gameClock": 79286.3314000649,
+      "xpReceipt": 18991,
+      "lastObservedXpBeforeKO": 18991,
+      "xpAfter": 0,
+      "lastTwoSeconds": [
+        {
+          "secondsToKO": 1.493,
+          "creature": "enemy_undead_shambler",
+          "action": "action_undead_shambler_special",
+          "hp": 73,
+          "damage": 9,
+          "guarded": false
+        },
+        {
+          "secondsToKO": 1.043,
+          "creature": "enemy_veilkin_voidknight",
+          "action": "action_veilkin_voidknight_melee",
+          "hp": 58,
+          "damage": 15,
+          "guarded": false
+        },
+        {
+          "secondsToKO": 0.592,
+          "creature": "enemy_veilkin_voidknight",
+          "action": "voidGreatsword",
+          "hp": 17,
+          "damage": 41,
+          "guarded": false
+        },
+        {
+          "secondsToKO": 0.143,
+          "creature": "enemy_undead_shambler",
+          "action": "action_undead_shambler_special",
+          "hp": 8,
+          "damage": 9,
+          "guarded": false
+        },
+        {
+          "secondsToKO": 0,
+          "creature": "enemy_veilkin_voidknight",
+          "action": "voidGreatsword",
+          "hp": 0,
+          "damage": 8,
+          "guarded": false
+        }
+      ]
+    },
+    {
+      "run": 160,
+      "floor": 96,
+      "activeMs": 167775,
+      "gameClock": 79476.9539000648,
+      "xpReceipt": 7166,
+      "lastObservedXpBeforeKO": 7166,
+      "xpAfter": 0,
+      "lastTwoSeconds": [
+        {
+          "secondsToKO": 1.799,
+          "creature": "enemy_ninrorin_void_acolyte",
+          "action": "action_nyx_shade_elemental_special",
+          "hp": 4,
+          "damage": 1,
+          "guarded": false
+        },
+        {
+          "secondsToKO": 0.45,
+          "creature": "enemy_blackstone_wyvern",
+          "action": "action_cindershard_wyrm_melee",
+          "hp": 2,
+          "damage": 2,
+          "guarded": false
+        },
+        {
+          "secondsToKO": 0,
+          "creature": "enemy_blackstone_wyvern",
+          "action": "action_cindershard_wyrm_melee",
+          "hp": 0,
+          "damage": 2,
+          "guarded": false
+        }
+      ]
+    },
+    {
+      "run": 161,
+      "floor": 100,
+      "activeMs": 544663,
+      "gameClock": 79944.11450006529,
+      "xpReceipt": 20146,
+      "lastObservedXpBeforeKO": 20146,
+      "xpAfter": 0,
+      "lastTwoSeconds": [
+        {
+          "secondsToKO": 1.651,
+          "creature": "enemy_corrupted_lich_shard",
+          "action": "action_undead_lich_acolyte_melee",
+          "hp": 49,
+          "damage": 1,
+          "guarded": false
+        },
+        {
+          "secondsToKO": 1.048,
+          "creature": "enemy_corrupted_lich_shard",
+          "action": "action_undead_lich_acolyte_melee",
+          "hp": 48,
+          "damage": 1,
+          "guarded": false
+        },
+        {
+          "secondsToKO": 0.451,
+          "creature": "enemy_blackstone_wyvern",
+          "action": "wyvernBarbedSting",
+          "hp": 1,
+          "damage": 47,
+          "guarded": false
+        },
+        {
+          "secondsToKO": 0,
+          "creature": "enemy_ninrorin_void_knight",
+          "action": "voidGreatsword",
+          "hp": 0,
+          "damage": 1,
+          "guarded": false
+        }
+      ]
+    },
+    {
+      "run": 162,
+      "floor": 95,
+      "activeMs": 629979,
+      "gameClock": 80058.71740006516,
+      "xpReceipt": null,
+      "lastObservedXpBeforeKO": 0,
+      "xpAfter": 0,
+      "lastTwoSeconds": [
+        {
+          "secondsToKO": 0,
+          "creature": "enemy_veilkin_voidknight",
+          "action": "voidGreatsword",
+          "hp": 0,
+          "damage": 4,
+          "guarded": false
+        }
+      ]
+    },
+    {
+      "run": 163,
+      "floor": 95,
+      "activeMs": 656006,
+      "gameClock": 80089.30540006544,
+      "xpReceipt": null,
+      "lastObservedXpBeforeKO": 0,
+      "xpAfter": 0,
+      "lastTwoSeconds": [
+        {
+          "secondsToKO": 1.511,
+          "creature": "enemy_ninrorin_void_acolyte",
+          "action": "action_nyx_shade_elemental_melee",
+          "hp": 57,
+          "damage": 1,
+          "guarded": false
+        },
+        {
+          "secondsToKO": 1.061,
+          "creature": "enemy_veilkin_voidknight",
+          "action": "voidGreatsword",
+          "hp": 29,
+          "damage": 28,
+          "guarded": false
+        },
+        {
+          "secondsToKO": 0.607,
+          "creature": "enemy_veilkin_voidknight",
+          "action": "voidGreatsword",
+          "hp": 24,
+          "damage": 5,
+          "guarded": false
+        },
+        {
+          "secondsToKO": 0,
+          "creature": "enemy_veilkin_voidknight",
+          "action": "voidGreatsword",
+          "hp": 0,
+          "damage": 24,
+          "guarded": false
+        }
+      ]
+    },
+    {
+      "run": 164,
+      "floor": 97,
+      "activeMs": 763654,
+      "gameClock": 80214.52780006539,
+      "xpReceipt": 6540,
+      "lastObservedXpBeforeKO": 6540,
+      "xpAfter": 0,
+      "lastTwoSeconds": [
+        {
+          "secondsToKO": 1.949,
+          "creature": "enemy_veilkin_voidknight",
+          "action": "voidGreatsword",
+          "hp": 89,
+          "damage": 5,
+          "guarded": false
+        },
+        {
+          "secondsToKO": 1.35,
+          "creature": "enemy_draconic_ashspitter",
+          "action": "action_draconic_ashspitter_ember_cloud",
+          "hp": 65,
+          "damage": 24,
+          "guarded": false
+        },
+        {
+          "secondsToKO": 0.901,
+          "creature": "enemy_draconic_ashspitter",
+          "action": "action_draconic_ashspitter_ember_cloud",
+          "hp": 40,
+          "damage": 24,
+          "guarded": false
+        },
+        {
+          "secondsToKO": 0.451,
+          "creature": "enemy_draconic_ashspitter",
+          "action": "action_draconic_ashspitter_ember_cloud",
+          "hp": 16,
+          "damage": 24,
+          "guarded": false
+        },
+        {
+          "secondsToKO": 0,
+          "creature": "enemy_draconic_ashspitter",
+          "action": "action_draconic_ashspitter_ember_cloud",
+          "hp": 0,
+          "damage": 14,
+          "guarded": false
+        }
+      ]
+    },
+    {
+      "run": 165,
+      "floor": 97,
+      "activeMs": 1051463,
+      "gameClock": 80543.04110006505,
+      "xpReceipt": 12800,
+      "lastObservedXpBeforeKO": 12800,
+      "xpAfter": 0,
+      "lastTwoSeconds": [
+        {
+          "secondsToKO": 0.906,
+          "creature": "enemy_veilkin_voidknight",
+          "action": "action_veilkin_voidknight_melee",
+          "hp": 11,
+          "damage": 9,
+          "guarded": false
+        },
+        {
+          "secondsToKO": 0.458,
+          "creature": "enemy_veilkin_voidknight",
+          "action": "action_veilkin_voidknight_melee",
+          "hp": 2,
+          "damage": 9,
+          "guarded": false
+        },
+        {
+          "secondsToKO": 0,
+          "creature": "enemy_corrupted_draconic_spawn",
+          "action": "action_draconic_wyrmling_special",
+          "hp": 0,
+          "damage": 2,
+          "guarded": false
+        }
+      ]
+    },
+    {
+      "run": 166,
+      "floor": 95,
+      "activeMs": 1117682,
+      "gameClock": 80632.49080006548,
+      "xpReceipt": 1412,
+      "lastObservedXpBeforeKO": 1412,
+      "xpAfter": 0,
+      "lastTwoSeconds": [
+        {
+          "secondsToKO": 1.939,
+          "creature": "enemy_ninrorin_void_acolyte",
+          "action": "action_nyx_shade_elemental_special",
+          "hp": 1,
+          "damage": 7,
+          "guarded": false
+        },
+        {
+          "secondsToKO": 0,
+          "creature": "enemy_ninrorin_void_acolyte",
+          "action": "action_nyx_shade_elemental_melee",
+          "hp": 0,
+          "damage": 1,
+          "guarded": false
+        }
+      ]
+    },
+    {
+      "run": 167,
+      "floor": 95,
+      "activeMs": 1147521,
+      "gameClock": 80669.38550006528,
+      "xpReceipt": 1434,
+      "lastObservedXpBeforeKO": 1434,
+      "xpAfter": 0,
+      "lastTwoSeconds": [
+        {
+          "secondsToKO": 1.343,
+          "creature": "enemy_draconic_ashspitter",
+          "action": "action_sulfur_wyrmling_ranged",
+          "hp": 59,
+          "damage": 4,
+          "guarded": false
+        },
+        {
+          "secondsToKO": 1.042,
+          "creature": "enemy_veilkin_voidknight",
+          "action": "voidGreatsword",
+          "hp": 24,
+          "damage": 35,
+          "guarded": false
+        },
+        {
+          "secondsToKO": 0,
+          "creature": "enemy_draconic_ashspitter",
+          "action": "action_draconic_ashspitter_ember_cloud",
+          "hp": 0,
+          "damage": 24,
+          "guarded": false
+        }
+      ]
+    },
+    {
+      "run": 168,
+      "floor": 95,
+      "activeMs": 1190418,
+      "gameClock": 80724.60070006536,
+      "xpReceipt": 1906,
+      "lastObservedXpBeforeKO": 1906,
+      "xpAfter": 0,
+      "lastTwoSeconds": [
+        {
+          "secondsToKO": 1.8,
+          "creature": "enemy_veilkin_voidknight",
+          "action": "action_veilkin_voidknight_melee",
+          "hp": 13,
+          "damage": 9,
+          "guarded": false
+        },
+        {
+          "secondsToKO": 1.358,
+          "creature": "enemy_veilkin_voidknight",
+          "action": "action_veilkin_voidknight_melee",
+          "hp": 4,
+          "damage": 9,
+          "guarded": false
+        },
+        {
+          "secondsToKO": 0,
+          "creature": "enemy_veilkin_blademaster",
+          "action": "action_veilkin_blademaster_special",
+          "hp": 0,
+          "damage": 4,
+          "guarded": false
+        }
+      ]
+    },
+    {
+      "run": 169,
+      "floor": 96,
+      "activeMs": 1564675,
+      "gameClock": 81244.48590006675,
+      "xpReceipt": 2752,
+      "lastObservedXpBeforeKO": 2752,
+      "xpAfter": 0,
+      "lastTwoSeconds": [
+        {
+          "secondsToKO": 1.65,
+          "creature": "enemy_ninrorin_void_acolyte",
+          "action": "action_nyx_shade_elemental_special",
+          "hp": 7,
+          "damage": 1,
+          "guarded": false
+        },
+        {
+          "secondsToKO": 1.205,
+          "creature": "enemy_ninrorin_void_acolyte",
+          "action": "action_nyx_shade_elemental_melee",
+          "hp": 1,
+          "damage": 6,
+          "guarded": false
+        },
+        {
+          "secondsToKO": 0,
+          "creature": "enemy_ninrorin_void_acolyte",
+          "action": "action_nyx_shade_elemental_special",
+          "hp": 0,
+          "damage": 1,
+          "guarded": false
+        }
+      ]
+    },
+    {
+      "run": 170,
+      "floor": 95,
+      "activeMs": 1728701,
+      "gameClock": 81462.1286000674,
+      "xpReceipt": 1928,
+      "lastObservedXpBeforeKO": 1928,
+      "xpAfter": 0,
+      "lastTwoSeconds": [
+        {
+          "secondsToKO": 1.644,
+          "creature": "enemy_ninrorin_void_knight",
+          "action": "voidGreatsword",
+          "hp": 43,
+          "damage": 12,
+          "guarded": false
+        },
+        {
+          "secondsToKO": 1.039,
+          "creature": "enemy_veilkin_voidknight",
+          "action": "voidGreatsword",
+          "hp": 8,
+          "damage": 35,
+          "guarded": false
+        },
+        {
+          "secondsToKO": 0,
+          "creature": "enemy_veilkin_voidknight",
+          "action": "voidGreatsword",
+          "hp": 0,
+          "damage": 8,
+          "guarded": false
+        }
+      ]
+    },
+    {
+      "run": 171,
+      "floor": 95,
+      "activeMs": 1770789,
+      "gameClock": 81514.74120006773,
+      "xpReceipt": 694,
+      "lastObservedXpBeforeKO": 694,
+      "xpAfter": 0,
+      "lastTwoSeconds": [
+        {
+          "secondsToKO": 1.494,
+          "creature": "enemy_ninrorin_void_acolyte",
+          "action": "action_nyx_shade_elemental_melee",
+          "hp": 1,
+          "damage": 6,
+          "guarded": false
+        },
+        {
+          "secondsToKO": 0,
+          "creature": "enemy_reality_render",
+          "action": "action_reality_render_special",
+          "hp": 0,
+          "damage": 1,
+          "guarded": false
+        }
+      ]
+    },
+    {
+      "run": 172,
+      "floor": 95,
+      "activeMs": 1843254,
+      "gameClock": 81605.80130006775,
+      "xpReceipt": 1200,
+      "lastObservedXpBeforeKO": 1200,
+      "xpAfter": 0,
+      "lastTwoSeconds": [
+        {
+          "secondsToKO": 1.345,
+          "creature": "enemy_reality_render",
+          "action": "action_reality_render_special",
+          "hp": 3,
+          "damage": 3,
+          "guarded": false
+        },
+        {
+          "secondsToKO": 0,
+          "creature": "enemy_draconic_ashspitter",
+          "action": "action_draconic_ashspitter_ember_cloud",
+          "hp": 0,
+          "damage": 3,
+          "guarded": false
+        }
+      ]
+    },
+    {
+      "run": 173,
+      "floor": 95,
+      "activeMs": 1882751,
+      "gameClock": 81662.34850006762,
+      "xpReceipt": 1200,
+      "lastObservedXpBeforeKO": 1200,
+      "xpAfter": 0,
+      "lastTwoSeconds": [
+        {
+          "secondsToKO": 1.657,
+          "creature": "enemy_dread_choir",
+          "action": "action_dread_choir_melee",
+          "hp": 12,
+          "damage": 15,
+          "guarded": false
+        },
+        {
+          "secondsToKO": 0,
+          "creature": "enemy_dread_choir",
+          "action": "action_dread_choir_special",
+          "hp": 0,
+          "damage": 12,
+          "guarded": false
+        }
+      ]
+    },
+    {
+      "run": 174,
+      "floor": 95,
+      "activeMs": 1921086,
+      "gameClock": 81718.15890006736,
+      "xpReceipt": 600,
+      "lastObservedXpBeforeKO": 600,
+      "xpAfter": 0,
+      "lastTwoSeconds": [
+        {
+          "secondsToKO": 1.35,
+          "creature": "enemy_corrupted_lich_shard",
+          "action": "action_undead_lich_acolyte_melee",
+          "hp": 7,
+          "damage": 12,
+          "guarded": false
+        },
+        {
+          "secondsToKO": 0,
+          "creature": "enemy_veilkin_voidknight",
+          "action": "voidGreatsword",
+          "hp": 0,
+          "damage": 7,
+          "guarded": false
+        }
+      ]
+    },
+    {
+      "run": 175,
+      "floor": 95,
+      "activeMs": 1970553,
+      "gameClock": 81770.99230006772,
+      "xpReceipt": 2082,
+      "lastObservedXpBeforeKO": 2082,
+      "xpAfter": 0,
+      "lastTwoSeconds": [
+        {
+          "secondsToKO": 1.05,
+          "creature": "enemy_draconic_ashspitter",
+          "action": "action_sulfur_wyrmling_ranged",
+          "hp": 6,
+          "damage": 10,
+          "guarded": false
+        },
+        {
+          "secondsToKO": 0,
+          "creature": "enemy_corrupted_draconic_spawn",
+          "action": "action_draconic_wyrmling_melee",
+          "hp": 0,
+          "damage": 6,
+          "guarded": false
+        }
+      ]
+    },
+    {
+      "run": 176,
+      "floor": 95,
+      "activeMs": 2009866,
+      "gameClock": 81821.38510006788,
+      "xpReceipt": 994,
+      "lastObservedXpBeforeKO": 994,
+      "xpAfter": 0,
+      "lastTwoSeconds": [
+        {
+          "secondsToKO": 0,
+          "creature": "enemy_ninrorin_void_acolyte",
+          "action": "action_nyx_shade_elemental_melee",
+          "hp": 0,
+          "damage": 7,
+          "guarded": false
+        }
+      ]
+    },
+    {
+      "run": 177,
+      "floor": 95,
+      "activeMs": 2050879,
+      "gameClock": 81885.7257000681,
+      "xpReceipt": 1294,
+      "lastObservedXpBeforeKO": 1294,
+      "xpAfter": 0,
+      "lastTwoSeconds": [
+        {
+          "secondsToKO": 1.5,
+          "creature": "enemy_undead_shambler",
+          "action": "action_undead_shambler_special",
+          "hp": 5,
+          "damage": 9,
+          "guarded": false
+        },
+        {
+          "secondsToKO": 0,
+          "creature": "enemy_corrupted_lich_shard",
+          "action": "action_undead_lich_acolyte_melee",
+          "hp": 0,
+          "damage": 5,
+          "guarded": false
+        }
+      ]
+    },
+    {
+      "run": 178,
+      "floor": 95,
+      "activeMs": 2232490,
+      "gameClock": 82129.14970006797,
+      "xpReceipt": 1800,
+      "lastObservedXpBeforeKO": 1800,
+      "xpAfter": 0,
+      "lastTwoSeconds": [
+        {
+          "secondsToKO": 1.049,
+          "creature": "enemy_veilkin_voidknight",
+          "action": "voidGreatsword",
+          "hp": 14,
+          "damage": 41,
+          "guarded": false
+        },
+        {
+          "secondsToKO": 0,
+          "creature": "enemy_reality_render",
+          "action": "action_reality_render_melee",
+          "hp": 0,
+          "damage": 14,
+          "guarded": false
+        }
+      ]
+    },
+    {
+      "run": 179,
+      "floor": 95,
+      "activeMs": 2293378,
+      "gameClock": 82217.78090006788,
+      "xpReceipt": 800,
+      "lastObservedXpBeforeKO": 800,
+      "xpAfter": 0,
+      "lastTwoSeconds": [
+        {
+          "secondsToKO": 0,
+          "creature": "enemy_veilkin_blademaster",
+          "action": "action_veilkin_blademaster_special",
+          "hp": 0,
+          "damage": 13,
+          "guarded": false
+        }
+      ]
+    },
+    {
+      "run": 180,
+      "floor": 90,
+      "activeMs": 2345180,
+      "gameClock": 82263.53450006757,
+      "xpReceipt": 800,
+      "lastObservedXpBeforeKO": 800,
+      "xpAfter": 0,
+      "lastTwoSeconds": [
+        {
+          "secondsToKO": 1.808,
+          "creature": "enemy_ninrorin_void_sentinel",
+          "action": "action_sealed_observer_melee",
+          "hp": 26,
+          "damage": 14,
+          "guarded": false
+        },
+        {
+          "secondsToKO": 1.357,
+          "creature": "enemy_reality_render",
+          "action": "action_reality_render_special",
+          "hp": 12,
+          "damage": 14,
+          "guarded": false
+        },
+        {
+          "secondsToKO": 0,
+          "creature": "enemy_reality_render",
+          "action": "action_reality_render_melee",
+          "hp": 0,
+          "damage": 12,
+          "guarded": false
+        }
+      ]
+    },
+    {
+      "run": 181,
+      "floor": 90,
+      "activeMs": 2378627,
+      "gameClock": 82301.76850006789,
+      "xpReceipt": null,
+      "lastObservedXpBeforeKO": 0,
+      "xpAfter": 0,
+      "lastTwoSeconds": [
+        {
+          "secondsToKO": 0,
+          "creature": "enemy_draconic_ashspitter",
+          "action": "action_draconic_ashspitter_ember_cloud",
+          "hp": 0,
+          "damage": 43,
+          "guarded": false
+        }
+      ]
+    }
+  ],
+  "pauses": [
+    {
+      "action": "Início ou retomada",
+      "timestamp": "2026-12-08T06:14:02.858Z",
+      "activeMs": 0,
+      "run": 159,
+      "floor": 101,
+      "scene": "cave"
+    },
+    {
+      "action": "Pausa solicitada",
+      "timestamp": "2026-12-08T06:15:53.619Z",
+      "activeMs": 94575,
+      "run": 160,
+      "floor": 96,
+      "scene": "cave"
+    },
+    {
+      "action": "Início ou retomada",
+      "timestamp": "2026-12-08T06:16:08.045Z",
+      "activeMs": 94575,
+      "run": 160,
+      "floor": 96,
+      "scene": "cave"
+    },
+    {
+      "action": "Pausa solicitada",
+      "timestamp": "2026-12-08T06:18:46.820Z",
+      "activeMs": 209176,
+      "run": 161,
+      "floor": 96,
+      "scene": "cave"
+    },
+    {
+      "action": "Início ou retomada",
+      "timestamp": "2026-12-08T06:18:59.860Z",
+      "activeMs": 209176,
+      "run": 161,
+      "floor": 96,
+      "scene": "cave"
+    },
+    {
+      "action": "Pausa solicitada",
+      "timestamp": "2026-12-08T06:22:39.911Z",
+      "activeMs": 377253,
+      "run": 161,
+      "floor": 99,
+      "scene": "cave"
+    },
+    {
+      "action": "Início ou retomada",
+      "timestamp": "2026-12-08T06:22:53.531Z",
+      "activeMs": 377253,
+      "run": 161,
+      "floor": 99,
+      "scene": "cave"
+    },
+    {
+      "action": "Pausa solicitada",
+      "timestamp": "2026-12-08T06:36:48.933Z",
+      "activeMs": 1051792,
+      "run": 166,
+      "floor": 1,
+      "scene": "town"
+    },
+    {
+      "action": "Início ou retomada",
+      "timestamp": "2026-12-08T06:37:11.822Z",
+      "activeMs": 1051792,
+      "run": 166,
+      "floor": 1,
+      "scene": "town"
+    },
+    {
+      "action": "Pausa solicitada",
+      "timestamp": "2026-12-08T06:42:41.433Z",
+      "activeMs": 1278927,
+      "run": 169,
+      "floor": 95,
+      "scene": "cave"
+    },
+    {
+      "action": "Início ou retomada",
+      "timestamp": "2026-12-08T06:43:04.250Z",
+      "activeMs": 1278927,
+      "run": 169,
+      "floor": 95,
+      "scene": "cave"
+    },
+    {
+      "action": "Pausa solicitada",
+      "timestamp": "2026-12-08T06:47:08.360Z",
+      "activeMs": 1432175,
+      "run": 169,
+      "floor": 95,
+      "scene": "cave"
+    },
+    {
+      "action": "Início ou retomada",
+      "timestamp": "2026-12-08T06:47:23.621Z",
+      "activeMs": 1432175,
+      "run": 169,
+      "floor": 95,
+      "scene": "cave"
+    },
+    {
+      "action": "Pausa solicitada",
+      "timestamp": "2026-12-08T06:54:45.360Z",
+      "activeMs": 1763891,
+      "run": 171,
+      "floor": 95,
+      "scene": "cave"
+    },
+    {
+      "action": "Início ou retomada",
+      "timestamp": "2026-12-08T06:55:03.302Z",
+      "activeMs": 1763891,
+      "run": 171,
+      "floor": 95,
+      "scene": "cave"
+    },
+    {
+      "action": "Pausa solicitada",
+      "timestamp": "2026-12-08T07:00:49.448Z",
+      "activeMs": 2011528,
+      "run": 177,
+      "floor": 1,
+      "scene": "town"
+    },
+    {
+      "action": "Início ou retomada",
+      "timestamp": "2026-12-08T07:01:11.915Z",
+      "activeMs": 2011528,
+      "run": 177,
+      "floor": 1,
+      "scene": "town"
+    },
+    {
+      "action": "Pausa solicitada",
+      "timestamp": "2026-12-08T07:07:36.412Z",
+      "activeMs": 2278242,
+      "run": 179,
+      "floor": 95,
+      "scene": "cave"
+    },
+    {
+      "action": "Início ou retomada",
+      "timestamp": "2026-12-08T07:07:48.089Z",
+      "activeMs": 2278242,
+      "run": 179,
+      "floor": 95,
+      "scene": "cave"
+    }
+  ],
+  "minimumContinuousPotionMs": 8528,
+  "crossPause": [
+    {
+      "activeMs": 6775,
+      "wallMs": 22777
+    },
+    {
+      "activeMs": 13598,
+      "wallMs": 33680
+    },
+    {
+      "activeMs": 59506,
+      "wallMs": 108827
+    },
+    {
+      "activeMs": 3522,
+      "wallMs": 18878
+    },
+    {
+      "activeMs": 324,
+      "wallMs": 18312
+    },
+    {
+      "activeMs": 324,
+      "wallMs": 12045
+    }
+  ],
+  "farm": [
+    {
+      "timestamp": "2026-12-08T06:34:21.122Z",
+      "activeMs": 923869,
+      "action": "Início da pesca na campanha R28",
+      "day": 1490,
+      "fish": 0,
+      "meal": 0,
+      "station": 2,
+      "lure": null,
+      "jobs": [
+        "recipe_bread"
+      ],
+      "weather": "Sol"
+    },
+    {
+      "timestamp": "2026-12-08T06:34:39.108Z",
+      "activeMs": 939414,
+      "action": "Peixe recolhido no cais R28",
+      "before": {
+        "day": 1490,
+        "fish": 0,
+        "meal": 0,
+        "station": 2,
+        "lure": {
+          "bite": 1796711678806,
+          "end": 1796711682806,
+          "place": "farm",
+          "fish": "item_fish_common"
+        },
+        "jobs": [
+          "recipe_bread"
+        ],
+        "weather": "Sol"
+      },
+      "after": {
+        "day": 1490,
+        "fish": 1,
+        "meal": 0,
+        "station": 2,
+        "lure": null,
+        "jobs": [
+          "recipe_bread"
+        ],
+        "weather": "Sol"
+      }
+    },
+    {
+      "timestamp": "2026-12-08T06:34:44.781Z",
+      "activeMs": 943198,
+      "action": "Fim da visita ao cais R28",
+      "caught": true,
+      "before": {
+        "day": 1490,
+        "fish": 1,
+        "meal": 0,
+        "station": 3,
+        "lure": null,
+        "jobs": [
+          "recipe_bread"
+        ],
+        "weather": "Sol"
+      },
+      "panel": "workshop",
+      "reason": "Receita indisponível"
+    },
+    {
+      "timestamp": "2026-12-08T06:37:17.849Z",
+      "activeMs": 1057704,
+      "action": "Início da pesca na campanha R28",
+      "day": 1491,
+      "fish": 1,
+      "meal": 0,
+      "station": 3,
+      "lure": null,
+      "jobs": [
+        "recipe_bread"
+      ],
+      "weather": "Nublado"
+    },
+    {
+      "timestamp": "2026-12-08T06:37:24.197Z",
+      "activeMs": 1064013,
+      "action": "Peixe grelhado encomendado R28",
+      "before": {
+        "day": 1491,
+        "fish": 1,
+        "meal": 0,
+        "station": 3,
+        "lure": null,
+        "jobs": [],
+        "weather": "Nublado"
+      },
+      "after": {
+        "day": 1491,
+        "fish": 0,
+        "meal": 0,
+        "station": 3,
+        "lure": null,
+        "jobs": [
+          "recipe_grilled_fish"
+        ],
+        "weather": "Nublado"
+      }
+    },
+    {
+      "timestamp": "2026-12-08T06:37:24.516Z",
+      "activeMs": 1064337,
+      "action": "Refeição da pesca conferida",
+      "before": {
+        "day": 1491,
+        "fish": 0,
+        "meal": 0,
+        "station": 3,
+        "lure": null,
+        "jobs": [
+          "recipe_grilled_fish"
+        ],
+        "weather": "Nublado"
+      },
+      "after": {
+        "day": 1491,
+        "fish": 0,
+        "meal": 1,
+        "station": 3,
+        "lure": null,
+        "jobs": [],
+        "weather": "Nublado"
+      }
+    },
+    {
+      "timestamp": "2026-12-08T06:55:50.905Z",
+      "activeMs": 1801503,
+      "action": "Peixe grelhado do cais consumido",
+      "floor": 1,
+      "scene": "farm",
+      "day": 1503,
+      "before": 69.47999999997981,
+      "after": 100,
+      "energyBefore": 116,
+      "energyAfter": 116
+    }
+  ]
+}

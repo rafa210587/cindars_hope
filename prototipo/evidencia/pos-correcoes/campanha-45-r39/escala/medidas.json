@@ -1,0 +1,6604 @@
+[
+  {
+    "id": "player",
+    "before": {
+      "w": 20,
+      "h": 44,
+      "area": 607,
+      "foot": 0
+    },
+    "after": {
+      "w": 20,
+      "h": 44,
+      "area": 607,
+      "foot": 0
+    },
+    "source": "arte/personagem.png"
+  },
+  {
+    "id": "enemy_meteor_ooze_king",
+    "name": "Meteor Ooze King",
+    "size": "size_huge",
+    "boss": true,
+    "family": "soft",
+    "sheet": [
+      1280,
+      480
+    ],
+    "referenceHeight": 48,
+    "source": "arte-hd/arte/criaturas/enemy_meteor_ooze_king.webp",
+    "asset": "3479986a7c61ab75211ad305e4dc65e3bd8cc919b8d060ae9f63f3690ff6c867",
+    "shape": "94fc9fc7d730f74d0d419d2bf051d46af0bd94dc0005117e326df91f59b6e334",
+    "native": {
+      "x": 11,
+      "y": 19,
+      "w": 60,
+      "h": 48,
+      "n": 1807
+    },
+    "nominalBefore": 63,
+    "nominalAfter": 70,
+    "before": {
+      "w": 79,
+      "h": 63,
+      "area": 3118,
+      "foot": 0
+    },
+    "after": {
+      "w": 88,
+      "h": 70,
+      "area": 3860,
+      "foot": 0
+    },
+    "unity": null
+  },
+  {
+    "id": "enemy_abyssal_riftstalker",
+    "name": "Abyssal Riftstalker",
+    "size": "size_medium",
+    "boss": false,
+    "family": "biped",
+    "sheet": [
+      1280,
+      480
+    ],
+    "referenceHeight": 48,
+    "source": "arte-hd/arte/criaturas/enemy_abyssal_riftstalker.webp",
+    "asset": "ed6f082aa35a98b77add973ac6a181d945ea339ec902256ca1a9a8daceb8920c",
+    "shape": "6bf6fc9dbb8c074e88d3fee4d7857cb0fb841fc7158919e1c9b0a4094fd8172a",
+    "native": {
+      "x": 21,
+      "y": 19,
+      "w": 37,
+      "h": 48,
+      "n": 563
+    },
+    "nominalBefore": 39,
+    "nominalAfter": 39,
+    "before": {
+      "w": 27,
+      "h": 39,
+      "area": 373,
+      "foot": 0
+    },
+    "after": {
+      "w": 27,
+      "h": 39,
+      "area": 373,
+      "foot": 0
+    },
+    "unity": "7cd3ebb912a5dcbfb5d4f4068747cef4abbb95aa5234e2417cb823b2b1977ccf"
+  },
+  {
+    "id": "enemy_abyssal_void_reaver",
+    "name": "Abyssal Void Reaver",
+    "size": "size_medium",
+    "boss": false,
+    "family": "biped",
+    "sheet": [
+      1280,
+      480
+    ],
+    "referenceHeight": 48,
+    "source": "arte-hd/arte/criaturas/enemy_abyssal_void_reaver.webp",
+    "asset": "5bb1dfc9f2c06e227131b392bbb46a865f32144139c2e00ad047326fcf1968f0",
+    "shape": "3b2ecbadffe7c3347ef8111de4ac37b844f28a8d17fe924d5fa0cb3130b92cfa",
+    "native": {
+      "x": 21,
+      "y": 19,
+      "w": 37,
+      "h": 48,
+      "n": 1229
+    },
+    "nominalBefore": 39,
+    "nominalAfter": 39,
+    "before": {
+      "w": 30,
+      "h": 39,
+      "area": 805,
+      "foot": 0
+    },
+    "after": {
+      "w": 30,
+      "h": 39,
+      "area": 805,
+      "foot": 0
+    },
+    "unity": "ed12708d5d9024cebb3fb3ca48ceabc1072fb33da37e869e6fd3ac4985310064"
+  },
+  {
+    "id": "enemy_ash_crawler",
+    "name": "Ash Crawler",
+    "size": "size_medium",
+    "boss": false,
+    "family": "crawler",
+    "sheet": [
+      1280,
+      480
+    ],
+    "referenceHeight": 48,
+    "source": "arte-hd/arte/criaturas/enemy_ash_crawler.webp",
+    "asset": "c415ad39b35821a48207a3e6760cfbe76afa4d2d3e902345a3f83bf98f5e867e",
+    "shape": "91b2155e3ffd2b9e2600c1b4f3d02cc436ee156626f54d62cf6e0ca7b463fb7d",
+    "native": {
+      "x": 18,
+      "y": 19,
+      "w": 44,
+      "h": 48,
+      "n": 1162
+    },
+    "nominalBefore": 39,
+    "nominalAfter": 39,
+    "before": {
+      "w": 35,
+      "h": 39,
+      "area": 763,
+      "foot": 0
+    },
+    "after": {
+      "w": 35,
+      "h": 39,
+      "area": 763,
+      "foot": 0
+    },
+    "unity": "35d8cc33b5432c9c3a351b5f1f7ac4dd109fd5ca7512e2a01fff1bcb8896b37c"
+  },
+  {
+    "id": "enemy_blackroot_sprout",
+    "name": "Blackroot Sprout",
+    "size": "size_medium",
+    "boss": false,
+    "family": "biped",
+    "sheet": [
+      1280,
+      480
+    ],
+    "referenceHeight": 48,
+    "source": "arte-hd/arte/criaturas/enemy_blackroot_sprout.webp",
+    "asset": "a5dba08d00bcfdaa15ebc831f286a2030bf11f64b15e95c160d7510ea37b168e",
+    "shape": "28a76e2bac861247b684f080d42d2d3da149ac5c5d56767f605f756908c51e8c",
+    "native": {
+      "x": 22,
+      "y": 19,
+      "w": 36,
+      "h": 48,
+      "n": 901
+    },
+    "nominalBefore": 39,
+    "nominalAfter": 39,
+    "before": {
+      "w": 29,
+      "h": 39,
+      "area": 607,
+      "foot": 0
+    },
+    "after": {
+      "w": 29,
+      "h": 39,
+      "area": 607,
+      "foot": 0
+    },
+    "unity": "74b2decc5939310aa5b59c627894d19c56bf143c3ac75e2dfa69edc60693f1f5"
+  },
+  {
+    "id": "enemy_blackstone_wyvern",
+    "name": "Blackstone Wyvern",
+    "size": "size_huge",
+    "boss": false,
+    "family": "wing",
+    "sheet": [
+      1280,
+      480
+    ],
+    "referenceHeight": 48,
+    "source": "arte-hd/arte/criaturas/enemy_blackstone_wyvern.webp",
+    "asset": "22b4d97bdf56eaf84610d8990ef6b1f04f5ffa170df13366f03f24b47fdf56f5",
+    "shape": "4a2fcf64d2f8eab3985f7da250bd76f9abcdceff707f260316d0fd5c227d38a4",
+    "native": {
+      "x": 17,
+      "y": 19,
+      "w": 46,
+      "h": 48,
+      "n": 1093
+    },
+    "nominalBefore": 39,
+    "nominalAfter": 103,
+    "before": {
+      "w": 37,
+      "h": 39,
+      "area": 722,
+      "foot": 0
+    },
+    "after": {
+      "w": 98,
+      "h": 103,
+      "area": 5020,
+      "foot": 0
+    },
+    "unity": "47654281f4d6c6a4293ab1acbeb085688951f6358550c8d18c0db22a2d04630d"
+  },
+  {
+    "id": "enemy_cave_bat",
+    "name": "Cave Bat",
+    "size": "size_small",
+    "boss": false,
+    "family": "wing",
+    "sheet": [
+      1280,
+      480
+    ],
+    "referenceHeight": 48,
+    "source": "arte-hd/arte/criaturas/enemy_cave_bat.webp",
+    "asset": "23a7be0533f90f29f68c25fcf4c1021bff47953c4b1276642ac6097273e2b1fa",
+    "shape": "2c44ec8befa2bf5bd7b492c9c99a6b7cd366125b83a0287ad8674b6eb4b5041d",
+    "native": {
+      "x": 16,
+      "y": 19,
+      "w": 48,
+      "h": 48,
+      "n": 1150
+    },
+    "nominalBefore": 39,
+    "nominalAfter": 33,
+    "before": {
+      "w": 39,
+      "h": 39,
+      "area": 759,
+      "foot": 0
+    },
+    "after": {
+      "w": 33,
+      "h": 33,
+      "area": 539,
+      "foot": 0
+    },
+    "unity": "0b1560cc42bee74a69e52c71442d87f81cf42e00a075ef8577f1c2a9e44f4829"
+  },
+  {
+    "id": "enemy_cave_mite",
+    "name": "Cave Mite",
+    "size": "size_tiny",
+    "boss": false,
+    "family": "crawler",
+    "sheet": [
+      1280,
+      480
+    ],
+    "referenceHeight": 48,
+    "source": "arte-hd/arte/criaturas/enemy_cave_mite.webp",
+    "asset": "58fabfaf0672fed4540cdd42889d6cf10ebe3edc8503e6b5799143eb973e8b40",
+    "shape": "0d2ba735d08c3568f51550f41c8f9a9dadfc91047d449855d70da7d660955afd",
+    "native": {
+      "x": 18,
+      "y": 19,
+      "w": 44,
+      "h": 48,
+      "n": 1592
+    },
+    "nominalBefore": 39,
+    "nominalAfter": 25,
+    "before": {
+      "w": 35,
+      "h": 39,
+      "area": 1066,
+      "foot": 0
+    },
+    "after": {
+      "w": 24,
+      "h": 25,
+      "area": 433,
+      "foot": 0
+    },
+    "unity": "a272f6526cc31652a5b290a91c5361d852347e33f015dda7807c1da0d0ff1187"
+  },
+  {
+    "id": "enemy_cinder_spitter",
+    "name": "Cinder Spitter",
+    "size": "size_small",
+    "boss": false,
+    "family": "biped",
+    "sheet": [
+      1280,
+      480
+    ],
+    "referenceHeight": 48,
+    "source": "arte-hd/arte/criaturas/enemy_cinder_spitter.webp",
+    "asset": "c15d061a1aa56fd983292ad8b408c5c2efad2bd85ab443f4442ddd3a52a644c7",
+    "shape": "497b2d69bfe2fae70f88bdb5ab0b7c6fc5ca4918a84f99cda5f63579a8bab5c5",
+    "native": {
+      "x": 19,
+      "y": 19,
+      "w": 41,
+      "h": 48,
+      "n": 890
+    },
+    "nominalBefore": 39,
+    "nominalAfter": 33,
+    "before": {
+      "w": 34,
+      "h": 39,
+      "area": 593,
+      "foot": 0
+    },
+    "after": {
+      "w": 27,
+      "h": 32,
+      "area": 414,
+      "foot": 0
+    },
+    "unity": "d2e1cf90ccc523fe842563c572c26ef9ea458fe1eea34fc6f5be991b9f8fdab6"
+  },
+  {
+    "id": "enemy_clockwork_guard",
+    "name": "Clockwork Guard",
+    "size": "size_medium",
+    "boss": false,
+    "family": "biped",
+    "sheet": [
+      1280,
+      480
+    ],
+    "referenceHeight": 48,
+    "source": "arte-hd/arte/criaturas/enemy_clockwork_guard.webp",
+    "asset": "bcd962fa69577d1683a672963eaf2046d5459ff68a80c637a35ca8315152b968",
+    "shape": "a00b2a3228980ec0985f7505e7ed8e71cd3ab974afb95b83a8a6a8157540ff91",
+    "native": {
+      "x": 22,
+      "y": 19,
+      "w": 34,
+      "h": 48,
+      "n": 705
+    },
+    "nominalBefore": 39,
+    "nominalAfter": 39,
+    "before": {
+      "w": 28,
+      "h": 39,
+      "area": 464,
+      "foot": 0
+    },
+    "after": {
+      "w": 28,
+      "h": 39,
+      "area": 464,
+      "foot": 0
+    },
+    "unity": "655ee4b6fdac8fbd507b8b000e3aadae108bb35d1cc04c3ea395050bfe8741a1"
+  },
+  {
+    "id": "enemy_cold_cult_acolyte",
+    "name": "Cold Cult Acolyte",
+    "size": "size_medium",
+    "boss": false,
+    "family": "mantle",
+    "sheet": [
+      1280,
+      560
+    ],
+    "referenceHeight": 48,
+    "source": "arte-hd/arte/criaturas/enemy_cold_cult_acolyte.webp",
+    "asset": "83175299448e91ef7b9bff3dbcb95167348fbd3e6d79741bfce315a27bd15d60",
+    "shape": "b0b12ab0924fcb8bfd8eff9eecb6e3171938945cae3e1875a520323282d26cde",
+    "native": {
+      "x": 24,
+      "y": 19,
+      "w": 32,
+      "h": 48,
+      "n": 1008
+    },
+    "nominalBefore": 39,
+    "nominalAfter": 39,
+    "before": {
+      "w": 26,
+      "h": 39,
+      "area": 679,
+      "foot": 0
+    },
+    "after": {
+      "w": 26,
+      "h": 39,
+      "area": 679,
+      "foot": 0
+    },
+    "unity": "0e1365cd262409ca446613185113cebba147b82416252638391693141edf340f"
+  },
+  {
+    "id": "enemy_corrupted_bone_knight",
+    "name": "Corrupted Bone Knight",
+    "size": "size_large",
+    "boss": false,
+    "family": "biped",
+    "sheet": [
+      1280,
+      480
+    ],
+    "referenceHeight": 48,
+    "source": "arte-hd/arte/criaturas/enemy_corrupted_bone_knight.webp",
+    "asset": "886abfe8b8f02c8d37e4a1756665e04e2e2ac4683e06224116a5cfd130d89e11",
+    "shape": "704bc5a25ed0b704bfff63e0263f11ee270b69b9c61f04284e432ef52b848e27",
+    "native": {
+      "x": 20,
+      "y": 19,
+      "w": 40,
+      "h": 48,
+      "n": 979
+    },
+    "nominalBefore": 39,
+    "nominalAfter": 53,
+    "before": {
+      "w": 33,
+      "h": 39,
+      "area": 664,
+      "foot": 0
+    },
+    "after": {
+      "w": 44,
+      "h": 53,
+      "area": 1194,
+      "foot": 0
+    },
+    "unity": "7f54f6bda6b90cb7774223fc9b2b9aa648fded1953141f1a5c5d2f9931fac96b"
+  },
+  {
+    "id": "enemy_corrupted_draconic_spawn",
+    "name": "Corrupted Draconic Spawn",
+    "size": "size_large",
+    "boss": false,
+    "family": "wing",
+    "sheet": [
+      1280,
+      480
+    ],
+    "referenceHeight": 48,
+    "source": "arte-hd/arte/criaturas/enemy_corrupted_draconic_spawn.webp",
+    "asset": "ff6e8ad434aa63b2b83b67ba774510b8badbae14291bb9b117d3d0a1b506f8a3",
+    "shape": "6622f667291d5a0121f8d409ce653910210b703763cf6d63f5666d542d94136c",
+    "native": {
+      "x": 18,
+      "y": 19,
+      "w": 43,
+      "h": 48,
+      "n": 912
+    },
+    "nominalBefore": 39,
+    "nominalAfter": 62,
+    "before": {
+      "w": 34,
+      "h": 39,
+      "area": 591,
+      "foot": 0
+    },
+    "after": {
+      "w": 56,
+      "h": 62,
+      "area": 1503,
+      "foot": -1
+    },
+    "unity": "8e5712c0d2e25e99425af6df63f4e512077a2db08814bade946443b0ffba4e60"
+  },
+  {
+    "id": "enemy_corrupted_lich_shard",
+    "name": "Corrupted Lich Shard",
+    "size": "size_small",
+    "boss": false,
+    "family": "mantle",
+    "sheet": [
+      1280,
+      560
+    ],
+    "referenceHeight": 48,
+    "source": "arte-hd/arte/criaturas/enemy_corrupted_lich_shard.webp",
+    "asset": "878217fb80e4994d7464ac8c75fbf348323f8256a7ab2ee7fa99f56c62adb938",
+    "shape": "9d30e683fe2fd71db526f81012fe42b38624e835828b8bafc0d72ccef868c20f",
+    "native": {
+      "x": 24,
+      "y": 19,
+      "w": 32,
+      "h": 48,
+      "n": 975
+    },
+    "nominalBefore": 39,
+    "nominalAfter": 33,
+    "before": {
+      "w": 26,
+      "h": 39,
+      "area": 640,
+      "foot": 0
+    },
+    "after": {
+      "w": 22,
+      "h": 33,
+      "area": 452,
+      "foot": 0
+    },
+    "unity": "9d764c12e7608ed31e56dad21f1bb7da77572446e86a1bdfd84c2f0f95b3e775"
+  },
+  {
+    "id": "enemy_cracked_bone",
+    "name": "Cracked Bone",
+    "size": "size_small",
+    "boss": false,
+    "family": "biped",
+    "sheet": [
+      1280,
+      480
+    ],
+    "referenceHeight": 48,
+    "source": "arte-hd/arte/criaturas/enemy_cracked_bone.webp",
+    "asset": "d410cb0be007aeb7bf5ced7ed9e08c40cbf3cc179424acbb9846438cbe64343b",
+    "shape": "37ba3cc30a2cbd303cde32c1a0efef79be2db915df0051907b498b87d9086647",
+    "native": {
+      "x": 30,
+      "y": 19,
+      "w": 18,
+      "h": 48,
+      "n": 313
+    },
+    "nominalBefore": 39,
+    "nominalAfter": 33,
+    "before": {
+      "w": 15,
+      "h": 39,
+      "area": 205,
+      "foot": 0
+    },
+    "after": {
+      "w": 11,
+      "h": 33,
+      "area": 138,
+      "foot": 0
+    },
+    "unity": "b03919336a30a0935e7f056ccc2729cb40e54081b905a567189a5ddf2f214dbd"
+  },
+  {
+    "id": "enemy_crystal_leaper",
+    "name": "Crystal Leaper",
+    "size": "size_medium",
+    "boss": false,
+    "family": "hover",
+    "sheet": [
+      1280,
+      480
+    ],
+    "referenceHeight": 48,
+    "source": "arte-hd/arte/criaturas/enemy_crystal_leaper.webp",
+    "asset": "31f7bcc944f1c94b964a489e90fb911bfa34bcef12cb8f84bfbf426a73a1dbfc",
+    "shape": "f591acf75be5f78ecf2dfe78d6f0f6659849a70aeb1aed6ff646b9bd60ff9f50",
+    "native": {
+      "x": 26,
+      "y": 19,
+      "w": 29,
+      "h": 48,
+      "n": 704
+    },
+    "nominalBefore": 39,
+    "nominalAfter": 39,
+    "before": {
+      "w": 24,
+      "h": 39,
+      "area": 473,
+      "foot": 0
+    },
+    "after": {
+      "w": 24,
+      "h": 39,
+      "area": 473,
+      "foot": 0
+    },
+    "unity": "aa82f71354e8ebe3e62b5577bb27d4c67745510775cb698ab9850429a0161478"
+  },
+  {
+    "id": "enemy_draconic_ashspitter",
+    "name": "Draconic Ashspitter",
+    "size": "size_small",
+    "boss": false,
+    "family": "beast",
+    "sheet": [
+      1280,
+      560
+    ],
+    "referenceHeight": 48,
+    "source": "arte-hd/arte/criaturas/enemy_draconic_ashspitter.webp",
+    "asset": "21fc819d89ad6902582a603c0622dd1b799ed5f14568330505d71618957f10f5",
+    "shape": "c4f92891f1aaa9d59a7dca9ad53db198851051d16c7616f8fd574e1d2d834ebf",
+    "native": {
+      "x": 13,
+      "y": 19,
+      "w": 53,
+      "h": 48,
+      "n": 1478
+    },
+    "nominalBefore": 39,
+    "nominalAfter": 43,
+    "before": {
+      "w": 43,
+      "h": 39,
+      "area": 981,
+      "foot": 0
+    },
+    "after": {
+      "w": 47,
+      "h": 43,
+      "area": 1202,
+      "foot": 0
+    },
+    "unity": null
+  },
+  {
+    "id": "enemy_draconic_elder_kin",
+    "name": "Draconic Elder Kin",
+    "size": "size_huge",
+    "boss": false,
+    "family": "wing",
+    "sheet": [
+      1280,
+      480
+    ],
+    "referenceHeight": 48,
+    "source": "arte-hd/arte/criaturas/enemy_draconic_elder_kin.webp",
+    "asset": "79a49dde08880d440ac4231ba1ddd3362ab89e60b1f0f7371264aee3e7cf65d1",
+    "shape": "84897e03ccdd0c007ac06e61cc41aa3db7d9107ee834fcd347c16a24c71a176b",
+    "native": {
+      "x": 17,
+      "y": 19,
+      "w": 45,
+      "h": 48,
+      "n": 1120
+    },
+    "nominalBefore": 39,
+    "nominalAfter": 108,
+    "before": {
+      "w": 36,
+      "h": 39,
+      "area": 748,
+      "foot": 0
+    },
+    "after": {
+      "w": 102,
+      "h": 108,
+      "area": 5695,
+      "foot": 0
+    },
+    "unity": "e5f544ad5631dab54c86712bb03f3c7abc9aee9a163879d2dadd51797d93c08d"
+  },
+  {
+    "id": "enemy_draconic_void_wyrm",
+    "name": "Draconic Void Wyrm",
+    "size": "size_large",
+    "boss": false,
+    "family": "beast",
+    "sheet": [
+      1280,
+      560
+    ],
+    "referenceHeight": 48,
+    "source": "arte-hd/arte/criaturas/enemy_draconic_void_wyrm.webp",
+    "asset": "bea3856d57d0ed6a7f2970198b2afca2088f263a0e2e7fb324c83b9e18903e5e",
+    "shape": "dc2f190bfc791d8d3aee6b214d22c96fc1f5a20327cb62e12e420faa0ca41641",
+    "native": {
+      "x": 13,
+      "y": 19,
+      "w": 52,
+      "h": 48,
+      "n": 1495
+    },
+    "nominalBefore": 39,
+    "nominalAfter": 85,
+    "before": {
+      "w": 42,
+      "h": 39,
+      "area": 980,
+      "foot": 0
+    },
+    "after": {
+      "w": 92,
+      "h": 85,
+      "area": 4700,
+      "foot": 0
+    },
+    "unity": null
+  },
+  {
+    "id": "enemy_drow_arcane_adept",
+    "name": "Drow Arcane Adept",
+    "size": "size_small",
+    "boss": false,
+    "family": "mantle",
+    "sheet": [
+      1280,
+      560
+    ],
+    "referenceHeight": 48,
+    "source": "arte-hd/arte/criaturas/enemy_drow_arcane_adept.webp",
+    "asset": "069db42a47ad031d09369cd68406047cde03e1064bfc07f904b7789f9485aa51",
+    "shape": "2c8fad3c1cb2eb8b1a7312b3c9c9e1de7acde1c4f9b9c423942d2e7aad6c3cb3",
+    "native": {
+      "x": 22,
+      "y": 18,
+      "w": 35,
+      "h": 50,
+      "n": 1119
+    },
+    "nominalBefore": 39,
+    "nominalAfter": 33,
+    "before": {
+      "w": 28,
+      "h": 40,
+      "area": 727,
+      "foot": 1
+    },
+    "after": {
+      "w": 24,
+      "h": 35,
+      "area": 522,
+      "foot": 1
+    },
+    "unity": "0554a21523e988cbf205622d7b2ea222a973ac3d58bb770d622a3813ba9ed373"
+  },
+  {
+    "id": "enemy_drow_shadow_warden",
+    "name": "Drow Shadow Warden",
+    "size": "size_large",
+    "boss": false,
+    "family": "biped",
+    "sheet": [
+      1280,
+      480
+    ],
+    "referenceHeight": 48,
+    "source": "arte-hd/arte/criaturas/enemy_drow_shadow_warden.webp",
+    "asset": "1736b8661252cd45942968e0106f4a5e1a0c56df2a1410ae8027ae9a1b5058df",
+    "shape": "1f16666027ee7c9ff7eb34397d18c31529817920cb07dd6f34297fb6062ed508",
+    "native": {
+      "x": 26,
+      "y": 19,
+      "w": 28,
+      "h": 48,
+      "n": 591
+    },
+    "nominalBefore": 39,
+    "nominalAfter": 53,
+    "before": {
+      "w": 22,
+      "h": 39,
+      "area": 389,
+      "foot": 0
+    },
+    "after": {
+      "w": 30,
+      "h": 53,
+      "area": 712,
+      "foot": 0
+    },
+    "unity": "10125c472822f1cf5d7926fe07fe60b2c51b477d1a9bec505db345ed71181a74"
+  },
+  {
+    "id": "enemy_drow_shadowblade",
+    "name": "Drow Shadowblade",
+    "size": "size_medium",
+    "boss": false,
+    "family": "biped",
+    "sheet": [
+      1280,
+      480
+    ],
+    "referenceHeight": 48,
+    "source": "arte-hd/arte/criaturas/enemy_drow_shadowblade.webp",
+    "asset": "7001dad4e689baa3e9fd13a02c2d204bfc022d5120e7928f84ae8fc9aabf8918",
+    "shape": "0b18fe6aee9dc50e26f4da77bbdf4b888a2400de35aa5bcd03733226d700d728",
+    "native": {
+      "x": 21,
+      "y": 19,
+      "w": 37,
+      "h": 48,
+      "n": 871
+    },
+    "nominalBefore": 39,
+    "nominalAfter": 39,
+    "before": {
+      "w": 30,
+      "h": 39,
+      "area": 577,
+      "foot": 0
+    },
+    "after": {
+      "w": 30,
+      "h": 39,
+      "area": 577,
+      "foot": 0
+    },
+    "unity": "5342febc2426a085b6b8109343a6c791858bbbf9e20e3bfdb44f6414b5f12970"
+  },
+  {
+    "id": "enemy_duergar_frostdelver",
+    "name": "Duergar Frostdelver",
+    "size": "size_medium",
+    "boss": false,
+    "family": "biped",
+    "sheet": [
+      1280,
+      480
+    ],
+    "referenceHeight": 48,
+    "source": "arte-hd/arte/criaturas/enemy_duergar_frostdelver.webp",
+    "asset": "7e6a214f16802150f13cbe5a68a7983c8b1527aa98bd050610cd2db67e284447",
+    "shape": "1160b00082a5d531e20776a21c8fa194dac1ffc6592c8ca5b21c175ac20a886f",
+    "native": {
+      "x": 20,
+      "y": 19,
+      "w": 39,
+      "h": 48,
+      "n": 925
+    },
+    "nominalBefore": 39,
+    "nominalAfter": 39,
+    "before": {
+      "w": 32,
+      "h": 39,
+      "area": 609,
+      "foot": 0
+    },
+    "after": {
+      "w": 32,
+      "h": 39,
+      "area": 609,
+      "foot": 0
+    },
+    "unity": "0e2b3b36274dc1916700fee3df3797bb56ca51e4dcb1664eb9160aa9dba580a0"
+  },
+  {
+    "id": "enemy_duergar_shieldbreaker",
+    "name": "Duergar Shieldbreaker",
+    "size": "size_medium",
+    "boss": false,
+    "family": "biped",
+    "sheet": [
+      1280,
+      480
+    ],
+    "referenceHeight": 48,
+    "source": "arte-hd/arte/criaturas/enemy_duergar_shieldbreaker.webp",
+    "asset": "dca478b8becb6f2788bfa93f9817e2e004ad69e0f6777f976f2a60ce11041a6d",
+    "shape": "a5777ff078dc50b166acdf408e04ed607c529b6cb785d968ad58c5cbcb3935e9",
+    "native": {
+      "x": 22,
+      "y": 19,
+      "w": 36,
+      "h": 47,
+      "n": 974
+    },
+    "nominalBefore": 39,
+    "nominalAfter": 39,
+    "before": {
+      "w": 29,
+      "h": 39,
+      "area": 649,
+      "foot": 0
+    },
+    "after": {
+      "w": 29,
+      "h": 39,
+      "area": 649,
+      "foot": 0
+    },
+    "unity": "c3c1dddb2d5ccffd0bbe48ec606038448b1001be8242f8fee1a0aee8c48b56ba"
+  },
+  {
+    "id": "enemy_ember_tick",
+    "name": "Ember Tick",
+    "size": "size_tiny",
+    "boss": false,
+    "family": "crawler",
+    "sheet": [
+      1280,
+      480
+    ],
+    "referenceHeight": 48,
+    "source": "arte-hd/arte/criaturas/enemy_ember_tick.webp",
+    "asset": "2149e4f1244c7d7c8ae8d3046b8f9de4b9f736a6af3e735ea6e49eb03572d5e4",
+    "shape": "560a19327b26dc1531d2204ca063e4b62541f9d28bafa1c7f944574fddce826d",
+    "native": {
+      "x": 16,
+      "y": 19,
+      "w": 47,
+      "h": 48,
+      "n": 1572
+    },
+    "nominalBefore": 39,
+    "nominalAfter": 25,
+    "before": {
+      "w": 38,
+      "h": 39,
+      "area": 1043,
+      "foot": 0
+    },
+    "after": {
+      "w": 25,
+      "h": 25,
+      "area": 429,
+      "foot": 0
+    },
+    "unity": "14a95331f8d95ab76637e863b60f1a89ab74e18a7469a185ae6c127ee2da9e6f"
+  },
+  {
+    "id": "enemy_frost_gnawer",
+    "name": "Frost Gnawer",
+    "size": "size_small",
+    "boss": false,
+    "family": "biped",
+    "sheet": [
+      1280,
+      480
+    ],
+    "referenceHeight": 48,
+    "source": "arte-hd/arte/criaturas/enemy_frost_gnawer.webp",
+    "asset": "3d13c917bed3aa84566d01b577f6a9f19247daaf9ad2c1be758b80e870cfde1b",
+    "shape": "9a55d1d0b4519e8a7fb4bd982612ee518472b233306a6119ed676bd224186886",
+    "native": {
+      "x": 22,
+      "y": 19,
+      "w": 36,
+      "h": 48,
+      "n": 1270
+    },
+    "nominalBefore": 39,
+    "nominalAfter": 33,
+    "before": {
+      "w": 29,
+      "h": 39,
+      "area": 834,
+      "foot": 0
+    },
+    "after": {
+      "w": 25,
+      "h": 33,
+      "area": 601,
+      "foot": 0
+    },
+    "unity": "73ee6348502bcf7afaf0c4abc58a2368c88ccc4ab7f91c846c7add8dacfa8481"
+  },
+  {
+    "id": "enemy_frost_wailer",
+    "name": "Frost Wailer",
+    "size": "size_medium",
+    "boss": false,
+    "family": "mantle",
+    "sheet": [
+      1280,
+      560
+    ],
+    "referenceHeight": 48,
+    "source": "arte-hd/arte/criaturas/enemy_frost_wailer.webp",
+    "asset": "0ac0ee6fcc3bf8d982f08700d22d48c4aa2b582e098c66eda8d00dcb7f344d18",
+    "shape": "cc445547e5fb545eafdc9dfaecc6eafb1c2442b9210cfc9f93805c4688578306",
+    "native": {
+      "x": 25,
+      "y": 18,
+      "w": 32,
+      "h": 49,
+      "n": 860
+    },
+    "nominalBefore": 39,
+    "nominalAfter": 39,
+    "before": {
+      "w": 25,
+      "h": 39,
+      "area": 573,
+      "foot": 0
+    },
+    "after": {
+      "w": 25,
+      "h": 39,
+      "area": 573,
+      "foot": 0
+    },
+    "unity": "cdd64c2dc33be7b896cbd6e7ba75a6dd667965c7e036af41d762e0f25527788c"
+  },
+  {
+    "id": "enemy_furnace_warden",
+    "name": "Furnace Warden",
+    "size": "size_large",
+    "boss": false,
+    "family": "biped",
+    "sheet": [
+      1280,
+      480
+    ],
+    "referenceHeight": 48,
+    "source": "arte-hd/arte/criaturas/enemy_furnace_warden.webp",
+    "asset": "e38dc3fae21dd469aadecac274cb52c8176bca93d028164bd89fa1309fa498c0",
+    "shape": "7d61b5355d8d0cdefaa31e4cb8a9a0f85fe888a96da1382a7016e371b60e1422",
+    "native": {
+      "x": 21,
+      "y": 19,
+      "w": 37,
+      "h": 48,
+      "n": 1133
+    },
+    "nominalBefore": 39,
+    "nominalAfter": 53,
+    "before": {
+      "w": 30,
+      "h": 39,
+      "area": 734,
+      "foot": 0
+    },
+    "after": {
+      "w": 41,
+      "h": 53,
+      "area": 1393,
+      "foot": 0
+    },
+    "unity": "c67bbf0a76a12da2f4fe5db33308cfd01999e6f398359fd36d85ebc479250ec6"
+  },
+  {
+    "id": "enemy_glassbone",
+    "name": "Glassbone",
+    "size": "size_medium",
+    "boss": false,
+    "family": "biped",
+    "sheet": [
+      1280,
+      480
+    ],
+    "referenceHeight": 48,
+    "source": "arte-hd/arte/criaturas/enemy_glassbone.webp",
+    "asset": "02183fe23679cb4ff0d846f23152f3b21caf198187081bc6ae33fb65011cadb6",
+    "shape": "98a9c33e0b72b0387c9f08357e26fad93314d3098563d032100e6b7299654a19",
+    "native": {
+      "x": 27,
+      "y": 19,
+      "w": 26,
+      "h": 48,
+      "n": 555
+    },
+    "nominalBefore": 39,
+    "nominalAfter": 39,
+    "before": {
+      "w": 21,
+      "h": 39,
+      "area": 362,
+      "foot": 0
+    },
+    "after": {
+      "w": 21,
+      "h": 39,
+      "area": 362,
+      "foot": 0
+    },
+    "unity": "22ecbda2642183ae45a7b91af84824f22f12a45617eb680fa1d58e0577abc530"
+  },
+  {
+    "id": "enemy_gnome_gem_madcap",
+    "name": "Gnome Gem Madcap",
+    "size": "size_small",
+    "boss": false,
+    "family": "biped",
+    "sheet": [
+      1280,
+      560
+    ],
+    "referenceHeight": 48,
+    "source": "arte-hd/arte/criaturas/enemy_gnome_gem_madcap.webp",
+    "asset": "d6be040aaf767bd9ab4aa2a0978c2edcbad13f3207d27ee0a1e08ae31fd084f4",
+    "shape": "a2f19d5878587101281958d271473af36e846ab769c2bbe33972947e91d1b982",
+    "native": {
+      "x": 25,
+      "y": 19,
+      "w": 30,
+      "h": 48,
+      "n": 908
+    },
+    "nominalBefore": 39,
+    "nominalAfter": 33,
+    "before": {
+      "w": 25,
+      "h": 39,
+      "area": 596,
+      "foot": 0
+    },
+    "after": {
+      "w": 21,
+      "h": 33,
+      "area": 428,
+      "foot": 0
+    },
+    "unity": "c11b24ade8c98273248a1a7e47008b40ebaf83fe915d033f6d454512080f4003"
+  },
+  {
+    "id": "enemy_gnomorin_rune_tinker",
+    "name": "Gnomorin Rune Tinker",
+    "size": "size_small",
+    "boss": false,
+    "family": "biped",
+    "sheet": [
+      1280,
+      560
+    ],
+    "referenceHeight": 48,
+    "source": "arte-hd/arte/criaturas/enemy_gnomorin_rune_tinker.webp",
+    "asset": "9b128c7fc37bb6a9c1d211b0c280dd33ec25c57a09a41c6b77d299546c96b775",
+    "shape": "191e4b5cec922c958462ab7dc0045e05ffc580ade31ea4f723c64672f36ea372",
+    "native": {
+      "x": 24,
+      "y": 19,
+      "w": 32,
+      "h": 48,
+      "n": 974
+    },
+    "nominalBefore": 39,
+    "nominalAfter": 33,
+    "before": {
+      "w": 26,
+      "h": 39,
+      "area": 638,
+      "foot": 0
+    },
+    "after": {
+      "w": 22,
+      "h": 33,
+      "area": 457,
+      "foot": 0
+    },
+    "unity": "aa120b01a9e184e5fd158efb739b27429886c001d956f0d1d2a91ab85b485e54"
+  },
+  {
+    "id": "enemy_goblin_grashnaar_scavenger",
+    "name": "Goblin Grashnaar Scavenger",
+    "size": "size_small",
+    "boss": false,
+    "family": "biped",
+    "sheet": [
+      1280,
+      480
+    ],
+    "referenceHeight": 48,
+    "source": "arte-hd/arte/criaturas/enemy_goblin_grashnaar_scavenger.webp",
+    "asset": "ea5014012a0aee1b64e11a94c748e65f3c9cbc0c39ae1a13de9dc05e04e4a56d",
+    "shape": "b583488174b4a25343bad39ed5d1b344f7e2cd0fab8444716051c8ae16096154",
+    "native": {
+      "x": 22,
+      "y": 19,
+      "w": 35,
+      "h": 48,
+      "n": 936
+    },
+    "nominalBefore": 39,
+    "nominalAfter": 33,
+    "before": {
+      "w": 28,
+      "h": 39,
+      "area": 631,
+      "foot": 0
+    },
+    "after": {
+      "w": 24,
+      "h": 33,
+      "area": 446,
+      "foot": 0
+    },
+    "unity": "97720f62c87458777a2e95444b7c1aa1af8d1385803428a8b3d15a54e4994d0a"
+  },
+  {
+    "id": "enemy_goblin_urudakh_trapper",
+    "name": "Goblin Urudakh Trapper",
+    "size": "size_small",
+    "boss": false,
+    "family": "biped",
+    "sheet": [
+      1280,
+      480
+    ],
+    "referenceHeight": 48,
+    "source": "arte-hd/arte/criaturas/enemy_goblin_urudakh_trapper.webp",
+    "asset": "f4eee168b43047e87c7edc9dce38ee3fa93b7de4b80bdb3091a6fe5ce11041eb",
+    "shape": "beea69e2758b3a9ad86a204a15bda4c9ca5eafeefce3bbde153a6620d094587c",
+    "native": {
+      "x": 23,
+      "y": 19,
+      "w": 33,
+      "h": 48,
+      "n": 874
+    },
+    "nominalBefore": 39,
+    "nominalAfter": 33,
+    "before": {
+      "w": 26,
+      "h": 39,
+      "area": 580,
+      "foot": 0
+    },
+    "after": {
+      "w": 22,
+      "h": 33,
+      "area": 415,
+      "foot": 0
+    },
+    "unity": "ef096f0e21b237b3ed4305baa76ec33063040eac6e6bb226189d61a136ccf240"
+  },
+  {
+    "id": "enemy_hollow_stagling",
+    "name": "Hollow Stagling",
+    "size": "size_medium",
+    "boss": false,
+    "family": "biped",
+    "sheet": [
+      1280,
+      480
+    ],
+    "referenceHeight": 48,
+    "source": "arte-hd/arte/criaturas/enemy_hollow_stagling.webp",
+    "asset": "5b2c320f081960c52c767bbcf0edf0e45fde3727c2e2c853a83acf29132aae54",
+    "shape": "726ff373254ae13c59d95b54894e885a2ec8d716555bf9ca235ff3c16da6efec",
+    "native": {
+      "x": 26,
+      "y": 19,
+      "w": 28,
+      "h": 48,
+      "n": 648
+    },
+    "nominalBefore": 39,
+    "nominalAfter": 39,
+    "before": {
+      "w": 23,
+      "h": 37,
+      "area": 408,
+      "foot": 0
+    },
+    "after": {
+      "w": 23,
+      "h": 37,
+      "area": 408,
+      "foot": 0
+    },
+    "unity": "30e8b9407b56c4d78c7d8721cd2375f3a223bab4c727e559814e6b9198af955f"
+  },
+  {
+    "id": "enemy_icebound_sentinel",
+    "name": "Icebound Sentinel",
+    "size": "size_large",
+    "boss": false,
+    "family": "biped",
+    "sheet": [
+      1280,
+      480
+    ],
+    "referenceHeight": 48,
+    "source": "arte-hd/arte/criaturas/enemy_icebound_sentinel.webp",
+    "asset": "f923fc36a4f521c33d4cc920dbc7598c3ad8d6a95ce3eb3968fc7a0f762b1dd0",
+    "shape": "59d9b1c9498fa3e7740d1e067c762b6ee83da8204e4ef6451ba20a87c959d3a2",
+    "native": {
+      "x": 22,
+      "y": 19,
+      "w": 37,
+      "h": 48,
+      "n": 833
+    },
+    "nominalBefore": 39,
+    "nominalAfter": 53,
+    "before": {
+      "w": 30,
+      "h": 39,
+      "area": 540,
+      "foot": 0
+    },
+    "after": {
+      "w": 41,
+      "h": 53,
+      "area": 1004,
+      "foot": 0
+    },
+    "unity": "6729cd0c19d22cd12a5a272c9eeff5bc3b3e87159399cfe5d5bb7a3f907e45ad"
+  },
+  {
+    "id": "enemy_kobold_scout",
+    "name": "Kobold Scout",
+    "size": "size_small",
+    "boss": false,
+    "family": "biped",
+    "sheet": [
+      1280,
+      560
+    ],
+    "referenceHeight": 48,
+    "source": "arte-hd/arte/criaturas/enemy_kobold_scout.webp",
+    "asset": "616a8c26751ea1f42da3d7d7e7fa130f07b49553d2f447ba61f8aa46c9018dd4",
+    "shape": "629796422e376034f3fea0b04b6b6829bcaba444014ab270f98edbc2efc355e0",
+    "native": {
+      "x": 23,
+      "y": 19,
+      "w": 33,
+      "h": 48,
+      "n": 753
+    },
+    "nominalBefore": 39,
+    "nominalAfter": 33,
+    "before": {
+      "w": 27,
+      "h": 38,
+      "area": 505,
+      "foot": 0
+    },
+    "after": {
+      "w": 23,
+      "h": 32,
+      "area": 355,
+      "foot": 0
+    },
+    "unity": "f716671b0cfddbb4d8c9bfc1ae7ca4e787713d7e223d50d30f5087b2145af28c"
+  },
+  {
+    "id": "enemy_lava_bulwark",
+    "name": "Lava Bulwark",
+    "size": "size_huge",
+    "boss": false,
+    "family": "biped",
+    "sheet": [
+      1280,
+      480
+    ],
+    "referenceHeight": 48,
+    "source": "arte-hd/arte/criaturas/enemy_lava_bulwark.webp",
+    "asset": "e8f3ca6d7b203e2dc1311b5c61647479deae011128463a9c88c8bfd12130889a",
+    "shape": "aee09b65fb5a23112b90b1222d8163b32e79e701be4b55f84ece333183d4fdd0",
+    "native": {
+      "x": 22,
+      "y": 19,
+      "w": 34,
+      "h": 48,
+      "n": 858
+    },
+    "nominalBefore": 39,
+    "nominalAfter": 70,
+    "before": {
+      "w": 28,
+      "h": 39,
+      "area": 571,
+      "foot": 0
+    },
+    "after": {
+      "w": 50,
+      "h": 70,
+      "area": 1827,
+      "foot": 0
+    },
+    "unity": "72fb5a192ec01642a4326d562a5628af3973afb35c2f97f4fa3049c7ace17010"
+  },
+  {
+    "id": "enemy_mirror_adept",
+    "name": "Mirror Adept",
+    "size": "size_medium",
+    "boss": false,
+    "family": "mantle",
+    "sheet": [
+      1280,
+      480
+    ],
+    "referenceHeight": 48,
+    "source": "arte-hd/arte/criaturas/enemy_mirror_adept.webp",
+    "asset": "8f0d8ddb131d6079234954496c958d03300c408b266528a4fe6fd394425a7381",
+    "shape": "bb590d45e65cb4515fc4ff660087730736a40618fd3e9151f64a9b3d3011ef6e",
+    "native": {
+      "x": 24,
+      "y": 18,
+      "w": 32,
+      "h": 49,
+      "n": 906
+    },
+    "nominalBefore": 39,
+    "nominalAfter": 39,
+    "before": {
+      "w": 26,
+      "h": 38,
+      "area": 595,
+      "foot": 0
+    },
+    "after": {
+      "w": 26,
+      "h": 38,
+      "area": 595,
+      "foot": 0
+    },
+    "unity": "6567bcf7616f19fa8132602e7e59b2bb0b83e981b3be95ee1e1ebab11aa61622"
+  },
+  {
+    "id": "enemy_mossling",
+    "name": "Mossling",
+    "size": "size_small",
+    "boss": false,
+    "family": "biped",
+    "sheet": [
+      1280,
+      480
+    ],
+    "referenceHeight": 48,
+    "source": "arte-hd/arte/criaturas/enemy_mossling.webp",
+    "asset": "e246f208cae5450f4b197fdbe19216b18cb2893376520469a55ff1beed2f045f",
+    "shape": "754584ed485ba3f7161f5c9f6b8cde52412c82112eb880378f8a52b6b386c6a3",
+    "native": {
+      "x": 23,
+      "y": 19,
+      "w": 32,
+      "h": 48,
+      "n": 885
+    },
+    "nominalBefore": 39,
+    "nominalAfter": 33,
+    "before": {
+      "w": 26,
+      "h": 38,
+      "area": 584,
+      "foot": 0
+    },
+    "after": {
+      "w": 22,
+      "h": 32,
+      "area": 408,
+      "foot": 0
+    },
+    "unity": "dbee3eebc4ab210bfe845dd69d43d8b28d99642133bec56a008232bf374de7fb"
+  },
+  {
+    "id": "enemy_mycobulwark",
+    "name": "Mycobulwark",
+    "size": "size_large",
+    "boss": false,
+    "family": "biped",
+    "sheet": [
+      1280,
+      480
+    ],
+    "referenceHeight": 48,
+    "source": "arte-hd/arte/criaturas/enemy_mycobulwark.webp",
+    "asset": "ea0cb59d8f3784a8cb5b12fa40889d16252fe5b6e58d161699c323712f685515",
+    "shape": "a10243301d8da522541793d22351f2f7304d2619d057ae8fddd697c3f4a39183",
+    "native": {
+      "x": 23,
+      "y": 19,
+      "w": 34,
+      "h": 48,
+      "n": 812
+    },
+    "nominalBefore": 39,
+    "nominalAfter": 53,
+    "before": {
+      "w": 27,
+      "h": 39,
+      "area": 547,
+      "foot": 0
+    },
+    "after": {
+      "w": 38,
+      "h": 53,
+      "area": 975,
+      "foot": 0
+    },
+    "unity": "276337ca5e420cd14f54a2db065b5884a40a64d41b262ee32c31c019cc162ac2"
+  },
+  {
+    "id": "enemy_ninrorin_echo_shade",
+    "name": "Ninrorin Echo Shade",
+    "size": "size_small",
+    "boss": false,
+    "family": "mantle",
+    "sheet": [
+      1280,
+      480
+    ],
+    "referenceHeight": 48,
+    "source": "arte-hd/arte/criaturas/enemy_ninrorin_echo_shade.webp",
+    "asset": "84e42b12aeebf05ef9957d01e9be3b572ece6eec8a61b4a1c98dbae908220497",
+    "shape": "284fa41a7433844987db33170b83bb3dd5997259ff1fe58faa57fb4f190f7224",
+    "native": {
+      "x": 26,
+      "y": 19,
+      "w": 31,
+      "h": 48,
+      "n": 931
+    },
+    "nominalBefore": 39,
+    "nominalAfter": 33,
+    "before": {
+      "w": 25,
+      "h": 39,
+      "area": 618,
+      "foot": 0
+    },
+    "after": {
+      "w": 21,
+      "h": 33,
+      "area": 427,
+      "foot": 0
+    },
+    "unity": "107ef28736a9ec40a654163b0834bafe580b8ab2ca836f8020be1ff3a0316c81"
+  },
+  {
+    "id": "enemy_ninrorin_phasewalker",
+    "name": "Ninrorin Phasewalker",
+    "size": "size_medium",
+    "boss": false,
+    "family": "mantle",
+    "sheet": [
+      1280,
+      480
+    ],
+    "referenceHeight": 48,
+    "source": "arte-hd/arte/criaturas/enemy_ninrorin_phasewalker.webp",
+    "asset": "642af4430833efb25818ce01dfe3e998082c577a88f75981f26dc4d33cfd93be",
+    "shape": "0df382a170170c27e3e01dc24a64ec9a60712a17ed6202cef82574919fd81f5b",
+    "native": {
+      "x": 24,
+      "y": 18,
+      "w": 33,
+      "h": 49,
+      "n": 1016
+    },
+    "nominalBefore": 39,
+    "nominalAfter": 39,
+    "before": {
+      "w": 26,
+      "h": 39,
+      "area": 680,
+      "foot": 0
+    },
+    "after": {
+      "w": 26,
+      "h": 39,
+      "area": 680,
+      "foot": 0
+    },
+    "unity": "ab1a699af637d7a465e40c22973732379c2a76b3164151b5fc81d2bc0ddaa1d1"
+  },
+  {
+    "id": "enemy_ninrorin_void_acolyte",
+    "name": "Ninrorin Void Acolyte",
+    "size": "size_medium",
+    "boss": false,
+    "family": "mantle",
+    "sheet": [
+      1280,
+      480
+    ],
+    "referenceHeight": 48,
+    "source": "arte-hd/arte/criaturas/enemy_ninrorin_void_acolyte.webp",
+    "asset": "5b906ab2458b32c88863122cc592858a7d0fe150fae0a241a9c154df5df75a84",
+    "shape": "d020a02365e2385dfc1522a45c9b61bd6118293fb9a5c609a25ee84d01eddb59",
+    "native": {
+      "x": 14,
+      "y": 19,
+      "w": 53,
+      "h": 48,
+      "n": 1167
+    },
+    "nominalBefore": 39,
+    "nominalAfter": 39,
+    "before": {
+      "w": 43,
+      "h": 39,
+      "area": 768,
+      "foot": 0
+    },
+    "after": {
+      "w": 43,
+      "h": 39,
+      "area": 768,
+      "foot": 0
+    },
+    "unity": "f1f1d6ff884f81a23b5728aa2c33a413b08a11cbe480a8c2d590790c32cd67b5"
+  },
+  {
+    "id": "enemy_ninrorin_void_knight",
+    "name": "Ninrorin Void Knight",
+    "size": "size_large",
+    "boss": false,
+    "family": "biped",
+    "sheet": [
+      1280,
+      480
+    ],
+    "referenceHeight": 48,
+    "source": "arte-hd/arte/criaturas/enemy_ninrorin_void_knight.webp",
+    "asset": "3a2a266134e9592d6855aceeaab165f01bdf49d849f6ec091d5775024bf40dee",
+    "shape": "59be266933e714e68b3fda4a006c86d706a093973cb2ba9d36b65e664b916f0b",
+    "native": {
+      "x": 23,
+      "y": 19,
+      "w": 33,
+      "h": 48,
+      "n": 837
+    },
+    "nominalBefore": 39,
+    "nominalAfter": 53,
+    "before": {
+      "w": 27,
+      "h": 39,
+      "area": 556,
+      "foot": 0
+    },
+    "after": {
+      "w": 37,
+      "h": 53,
+      "area": 1005,
+      "foot": 0
+    },
+    "unity": "a59d9fd31162b970d1e184d748becc228ce02836149ccc40e12372201bb3c2fd"
+  },
+  {
+    "id": "enemy_ninrorin_void_sentinel",
+    "name": "Ninrorin Void Sentinel",
+    "size": "size_large",
+    "boss": false,
+    "family": "biped",
+    "sheet": [
+      1280,
+      480
+    ],
+    "referenceHeight": 48,
+    "source": "arte-hd/arte/criaturas/enemy_ninrorin_void_sentinel.webp",
+    "asset": "f2bd25b4403a004bfe94949d0f446c2265c838ae5c60cdecf4cb38309991b874",
+    "shape": "5a1c802b843db7251e692a174f72b8f869fdc95cb790a407be337141349c9d60",
+    "native": {
+      "x": 23,
+      "y": 20,
+      "w": 33,
+      "h": 47,
+      "n": 794
+    },
+    "nominalBefore": 39,
+    "nominalAfter": 53,
+    "before": {
+      "w": 27,
+      "h": 37,
+      "area": 529,
+      "foot": 0
+    },
+    "after": {
+      "w": 37,
+      "h": 52,
+      "area": 963,
+      "foot": 0
+    },
+    "unity": "369fdeecae4a6449c08b8d37952e303fded1f155c4d4059f47e6d61ec2611768"
+  },
+  {
+    "id": "enemy_nyx_moth",
+    "name": "Nyx Moth",
+    "size": "size_small",
+    "boss": false,
+    "family": "wing",
+    "sheet": [
+      1280,
+      480
+    ],
+    "referenceHeight": 41,
+    "source": "arte-hd/arte/criaturas/enemy_nyx_moth.webp",
+    "asset": "11a6f2f87b9cddc6a970cfc8bc127c45543678adb59e026303a03ff74c20e133",
+    "shape": "e365f8375e49d066d0006eb00b8d1106a40d3b2cd02f20891f71d0a64e88bf86",
+    "native": {
+      "x": 10,
+      "y": 26,
+      "w": 60,
+      "h": 41,
+      "n": 1415
+    },
+    "nominalBefore": 39,
+    "nominalAfter": 33,
+    "before": {
+      "w": 57,
+      "h": 39,
+      "area": 1280,
+      "foot": 0
+    },
+    "after": {
+      "w": 48,
+      "h": 33,
+      "area": 905,
+      "foot": 0
+    },
+    "unity": "65fdb5b53ea09b57e1e9657cf564a5d94c5657ca4cd69606f28755a3a0611495"
+  },
+  {
+    "id": "enemy_oathless_shade",
+    "name": "Oathless Shade",
+    "size": "size_medium",
+    "boss": false,
+    "family": "biped",
+    "sheet": [
+      1280,
+      480
+    ],
+    "referenceHeight": 48,
+    "source": "arte-hd/arte/criaturas/enemy_oathless_shade.webp",
+    "asset": "34a03ed4d653fedaf903e2380c330a0738163179bb06d58c8afc599d94399387",
+    "shape": "fd615de8c197ddaf9739f274c52e9e4558598fb4d80c7e42fddbba7fdd2eaf34",
+    "native": {
+      "x": 23,
+      "y": 19,
+      "w": 33,
+      "h": 48,
+      "n": 963
+    },
+    "nominalBefore": 39,
+    "nominalAfter": 39,
+    "before": {
+      "w": 27,
+      "h": 39,
+      "area": 629,
+      "foot": 0
+    },
+    "after": {
+      "w": 27,
+      "h": 39,
+      "area": 629,
+      "foot": 0
+    },
+    "unity": "bcee4b7b7055916ef7a88114f758d509110f673c050aa68fbac262ca84a6fd1f"
+  },
+  {
+    "id": "enemy_orc_kaand_ashcaller",
+    "name": "Orc Kaand Ashcaller",
+    "size": "size_medium",
+    "boss": false,
+    "family": "biped",
+    "sheet": [
+      1280,
+      480
+    ],
+    "referenceHeight": 48,
+    "source": "arte-hd/arte/criaturas/enemy_orc_kaand_ashcaller.webp",
+    "asset": "6dd0f905fe766c8cf4593e314d6d4c7d43e90246d37d9f882e9dfe82a25766aa",
+    "shape": "351670342814104ca60457b3e86146a841a49b60328c704ec17e19fd37f85d02",
+    "native": {
+      "x": 21,
+      "y": 19,
+      "w": 37,
+      "h": 48,
+      "n": 878
+    },
+    "nominalBefore": 39,
+    "nominalAfter": 39,
+    "before": {
+      "w": 30,
+      "h": 39,
+      "area": 569,
+      "foot": 0
+    },
+    "after": {
+      "w": 30,
+      "h": 39,
+      "area": 569,
+      "foot": 0
+    },
+    "unity": "93d303f7edd54526f381ba130f37d67c75bdb0241feff3f9aa8e5e20be982a76"
+  },
+  {
+    "id": "enemy_orc_kaand_berserker",
+    "name": "Orc Kaand Berserker",
+    "size": "size_medium",
+    "boss": false,
+    "family": "biped",
+    "sheet": [
+      1280,
+      480
+    ],
+    "referenceHeight": 48,
+    "source": "arte-hd/arte/criaturas/enemy_orc_kaand_berserker.webp",
+    "asset": "32524c4b877fe71bfd46f8de33fa2c99a3433df4877b1dfb252ff01eceaf2901",
+    "shape": "f467462f19ccc25bd48830002d110721db2888b5d444084bbb817d68f8504a8b",
+    "native": {
+      "x": 21,
+      "y": 19,
+      "w": 38,
+      "h": 48,
+      "n": 833
+    },
+    "nominalBefore": 39,
+    "nominalAfter": 39,
+    "before": {
+      "w": 31,
+      "h": 39,
+      "area": 551,
+      "foot": 0
+    },
+    "after": {
+      "w": 31,
+      "h": 39,
+      "area": 551,
+      "foot": 0
+    },
+    "unity": "6a40fb545081a0870def6197a317c5d81f182604fc3972f8ec1796000322ddb9"
+  },
+  {
+    "id": "enemy_orc_nyx_stalker",
+    "name": "Orc Nyx Stalker",
+    "size": "size_medium",
+    "boss": false,
+    "family": "biped",
+    "sheet": [
+      1280,
+      480
+    ],
+    "referenceHeight": 48,
+    "source": "arte-hd/arte/criaturas/enemy_orc_nyx_stalker.webp",
+    "asset": "5f0ff3d3fdfb2c49c13f94d78472c494b6d26608dc924d4a2264f254fe29c930",
+    "shape": "c5c66c57ce90c1e2ea40825b7fc35e1e4054ab85baceee960863ca36d9230fae",
+    "native": {
+      "x": 22,
+      "y": 19,
+      "w": 36,
+      "h": 48,
+      "n": 992
+    },
+    "nominalBefore": 39,
+    "nominalAfter": 39,
+    "before": {
+      "w": 29,
+      "h": 39,
+      "area": 648,
+      "foot": 0
+    },
+    "after": {
+      "w": 29,
+      "h": 39,
+      "area": 648,
+      "foot": 0
+    },
+    "unity": "bd738213b07c21e039e421e1a71a7f84426c70c46846f8e0eb6c7326b323655f"
+  },
+  {
+    "id": "enemy_puzzle_golem",
+    "name": "Puzzle Golem",
+    "size": "size_huge",
+    "boss": false,
+    "family": "biped",
+    "sheet": [
+      1280,
+      480
+    ],
+    "referenceHeight": 48,
+    "source": "arte-hd/arte/criaturas/enemy_puzzle_golem.webp",
+    "asset": "29591bf2a6bed81f4f41d9104da2b8acda2e729e43e33bb6a4a06731b49cdbac",
+    "shape": "a2d75321343bc5a475b25bfa9780e4c5c930dbb90eb26e1868a5325833f58377",
+    "native": {
+      "x": 22,
+      "y": 19,
+      "w": 36,
+      "h": 48,
+      "n": 1143
+    },
+    "nominalBefore": 39,
+    "nominalAfter": 70,
+    "before": {
+      "w": 29,
+      "h": 39,
+      "area": 761,
+      "foot": 0
+    },
+    "after": {
+      "w": 53,
+      "h": 70,
+      "area": 2470,
+      "foot": 0
+    },
+    "unity": "1f4ba96a661de31c16e00998f2603ba70c1828c11e09ee74101af6300147fd30"
+  },
+  {
+    "id": "enemy_rootsnare",
+    "name": "Rootsnare",
+    "size": "size_medium",
+    "boss": false,
+    "family": "tendril",
+    "sheet": [
+      1280,
+      480
+    ],
+    "referenceHeight": 48,
+    "source": "arte-hd/arte/criaturas/enemy_rootsnare.webp",
+    "asset": "ffb23e1362d3e430da7319b71a361de6ca0c33f38c383a47bf30e8ee874465c8",
+    "shape": "bbc2ae503a0ba3389c991acc60f4a2c4e8ecda6bc84b64737be8879ffbca91d2",
+    "native": {
+      "x": 21,
+      "y": 19,
+      "w": 39,
+      "h": 48,
+      "n": 1052
+    },
+    "nominalBefore": 39,
+    "nominalAfter": 39,
+    "before": {
+      "w": 31,
+      "h": 39,
+      "area": 701,
+      "foot": 0
+    },
+    "after": {
+      "w": 31,
+      "h": 39,
+      "area": 701,
+      "foot": 0
+    },
+    "unity": "0a1deeead367847ef86b95eec17e5893494351decbee4eb51e35d166874870f8"
+  },
+  {
+    "id": "enemy_rune_shard",
+    "name": "Rune Shard",
+    "size": "size_small",
+    "boss": false,
+    "family": "hover",
+    "sheet": [
+      1280,
+      480
+    ],
+    "referenceHeight": 48,
+    "source": "arte-hd/arte/criaturas/enemy_rune_shard.webp",
+    "asset": "222bcc31365c01fa061a9f01d330d4bbef63fd01e06251fbb4fcbfce2aede726",
+    "shape": "10ced6ba5794e17c3b7ece0ae21022e901596af55b832b1bd50753937a63b09d",
+    "native": {
+      "x": 23,
+      "y": 19,
+      "w": 34,
+      "h": 48,
+      "n": 1025
+    },
+    "nominalBefore": 39,
+    "nominalAfter": 33,
+    "before": {
+      "w": 27,
+      "h": 39,
+      "area": 691,
+      "foot": 0
+    },
+    "after": {
+      "w": 23,
+      "h": 33,
+      "area": 481,
+      "foot": 0
+    },
+    "unity": "98f9ca72464f7b90c7bf2a6fa8b32af7e1a87b6420c957ebffeacb3535741322"
+  },
+  {
+    "id": "enemy_scorched_cultist",
+    "name": "Scorched Cultist",
+    "size": "size_medium",
+    "boss": false,
+    "family": "biped",
+    "sheet": [
+      1280,
+      560
+    ],
+    "referenceHeight": 48,
+    "source": "arte-hd/arte/criaturas/enemy_scorched_cultist.webp",
+    "asset": "512c11c75d6fcffdc0b6d394ea75714f12b06d7a073ef4ba4ebe90c0fa0cdc6e",
+    "shape": "8b33221241caf2d1d4795ba8f73d82d3da33210594a30039574bcbe039e5284a",
+    "native": {
+      "x": 25,
+      "y": 19,
+      "w": 30,
+      "h": 48,
+      "n": 905
+    },
+    "nominalBefore": 39,
+    "nominalAfter": 39,
+    "before": {
+      "w": 25,
+      "h": 39,
+      "area": 608,
+      "foot": 0
+    },
+    "after": {
+      "w": 25,
+      "h": 39,
+      "area": 608,
+      "foot": 0
+    },
+    "unity": "173e303cc36e39c32dcd1092c4fa739ed7c0894962eeb853b6519f77d2c4dfa9"
+  },
+  {
+    "id": "enemy_sealed_knight",
+    "name": "Sealed Knight",
+    "size": "size_large",
+    "boss": false,
+    "family": "biped",
+    "sheet": [
+      1280,
+      480
+    ],
+    "referenceHeight": 48,
+    "source": "arte-hd/arte/criaturas/enemy_sealed_knight.webp",
+    "asset": "389b5f94eb382b4ecc3eb569c54ca5a658495469abfc192ec8080cae8a0fac73",
+    "shape": "5cb8236b48b2eb6d520e3d70646c4a73c26e26a1e7d2f50bbf95941da6cebda3",
+    "native": {
+      "x": 23,
+      "y": 19,
+      "w": 34,
+      "h": 48,
+      "n": 763
+    },
+    "nominalBefore": 39,
+    "nominalAfter": 53,
+    "before": {
+      "w": 27,
+      "h": 38,
+      "area": 520,
+      "foot": 0
+    },
+    "after": {
+      "w": 38,
+      "h": 53,
+      "area": 912,
+      "foot": 0
+    },
+    "unity": "804a751694f22b587190e3a8464dc3207fb7eb50353df6772f13ce2cc8ca3329"
+  },
+  {
+    "id": "enemy_shadow_sentinel",
+    "name": "Shadow Sentinel",
+    "size": "size_large",
+    "boss": false,
+    "family": "biped",
+    "sheet": [
+      1280,
+      480
+    ],
+    "referenceHeight": 48,
+    "source": "arte-hd/arte/criaturas/enemy_shadow_sentinel.webp",
+    "asset": "3c27126dfbde65e5d60c6a64add33fc6b00713ae11d391120ded70163c80258d",
+    "shape": "7beca3a538b63b495717c1d9a0eb50105db986015351676583db5196555cf745",
+    "native": {
+      "x": 27,
+      "y": 19,
+      "w": 24,
+      "h": 48,
+      "n": 528
+    },
+    "nominalBefore": 39,
+    "nominalAfter": 53,
+    "before": {
+      "w": 19,
+      "h": 39,
+      "area": 347,
+      "foot": 0
+    },
+    "after": {
+      "w": 26,
+      "h": 53,
+      "area": 646,
+      "foot": 0
+    },
+    "unity": "09084c0488ef2158a47e62c7d555bd86c863802aedf60a5295d81ce8f34a830c"
+  },
+  {
+    "id": "enemy_spore_imp",
+    "name": "Spore Imp",
+    "size": "size_small",
+    "boss": false,
+    "family": "biped",
+    "sheet": [
+      1280,
+      480
+    ],
+    "referenceHeight": 48,
+    "source": "arte-hd/arte/criaturas/enemy_spore_imp.webp",
+    "asset": "f374c8b2202f0ac10d9d2283cdb7ff6660139c6d3de44a0af2db018a78b1a9ed",
+    "shape": "e912048673505b8b8ba89e38309a27f42d8cbdb61197d25ceea7e475a2a44d2d",
+    "native": {
+      "x": 23,
+      "y": 19,
+      "w": 33,
+      "h": 48,
+      "n": 1003
+    },
+    "nominalBefore": 39,
+    "nominalAfter": 33,
+    "before": {
+      "w": 27,
+      "h": 39,
+      "area": 656,
+      "foot": 0
+    },
+    "after": {
+      "w": 23,
+      "h": 33,
+      "area": 472,
+      "foot": 0
+    },
+    "unity": "c650f099ffca621764c76bf36806808bcf084051c323b0bc56d316db8c2cd10b"
+  },
+  {
+    "id": "enemy_stone_rat",
+    "name": "Stone Rat",
+    "size": "size_small",
+    "boss": false,
+    "family": "biped",
+    "sheet": [
+      1280,
+      480
+    ],
+    "referenceHeight": 48,
+    "source": "arte-hd/arte/criaturas/enemy_stone_rat.webp",
+    "asset": "3641321e4358d5a3585cd1da75b3d7d352652e4b305d8797b3b7af977cf62d83",
+    "shape": "e38468f0172fef7d02503b39228563e64a9cecd1f5901517d0a468c8b4f5a1dd",
+    "native": {
+      "x": 20,
+      "y": 19,
+      "w": 39,
+      "h": 48,
+      "n": 1341
+    },
+    "nominalBefore": 39,
+    "nominalAfter": 33,
+    "before": {
+      "w": 32,
+      "h": 39,
+      "area": 897,
+      "foot": 0
+    },
+    "after": {
+      "w": 27,
+      "h": 33,
+      "area": 640,
+      "foot": 0
+    },
+    "unity": "613ff88d47497f836c01dde0f055e875225cbc4f19df3296f755a6c11f6861ce"
+  },
+  {
+    "id": "enemy_thorn_archer",
+    "name": "Thorn Archer",
+    "size": "size_small",
+    "boss": false,
+    "family": "biped",
+    "sheet": [
+      1280,
+      480
+    ],
+    "referenceHeight": 48,
+    "source": "arte-hd/arte/criaturas/enemy_thorn_archer.webp",
+    "asset": "152987d503ce17a75d411546ed54e8a66099de51e42283397ea9d5542be41088",
+    "shape": "1b1e77d6b2dec2d74cecb7d20564223186f145f4e6dbf78d9362b6b972c5b59d",
+    "native": {
+      "x": 21,
+      "y": 19,
+      "w": 38,
+      "h": 48,
+      "n": 840
+    },
+    "nominalBefore": 39,
+    "nominalAfter": 33,
+    "before": {
+      "w": 31,
+      "h": 39,
+      "area": 554,
+      "foot": 0
+    },
+    "after": {
+      "w": 27,
+      "h": 33,
+      "area": 394,
+      "foot": 0
+    },
+    "unity": "df3c55f85a44858cb9798d3653ee59ff1328b8b7dd1d9fbd5800ceb40cea4bb5"
+  },
+  {
+    "id": "enemy_void_spitter",
+    "name": "Void Spitter",
+    "size": "size_small",
+    "boss": false,
+    "family": "biped",
+    "sheet": [
+      1280,
+      480
+    ],
+    "referenceHeight": 48,
+    "source": "arte-hd/arte/criaturas/enemy_void_spitter.webp",
+    "asset": "c9ac22b79bef20ae4e39b8bd6dbb49f5928dbf270b7e95d5fc1910d2d2a077a5",
+    "shape": "df082e67df85d2ace259a7d2316d1966f6b47730b0f359cd3a6759363ae9feac",
+    "native": {
+      "x": 21,
+      "y": 19,
+      "w": 38,
+      "h": 48,
+      "n": 949
+    },
+    "nominalBefore": 39,
+    "nominalAfter": 33,
+    "before": {
+      "w": 31,
+      "h": 39,
+      "area": 624,
+      "foot": 0
+    },
+    "after": {
+      "w": 27,
+      "h": 33,
+      "area": 444,
+      "foot": 0
+    },
+    "unity": "e6f8cdccd10f863e18a68d4a21428663698d81405233e382ca603556773a5494"
+  },
+  {
+    "id": "enemy_void_tick",
+    "name": "Void Tick",
+    "size": "size_tiny",
+    "boss": false,
+    "family": "biped",
+    "sheet": [
+      1280,
+      480
+    ],
+    "referenceHeight": 48,
+    "source": "arte-hd/arte/criaturas/enemy_void_tick.webp",
+    "asset": "38dfd254a9ee0103accca36a4ee7fc33f0223f21ac95ba316f904d15b89d2c13",
+    "shape": "f5929d88709cd1612f6a2d8d4133653c3e3bf6642597f5a0d8dc01d1917e7435",
+    "native": {
+      "x": 20,
+      "y": 19,
+      "w": 39,
+      "h": 48,
+      "n": 925
+    },
+    "nominalBefore": 39,
+    "nominalAfter": 25,
+    "before": {
+      "w": 32,
+      "h": 39,
+      "area": 618,
+      "foot": 0
+    },
+    "after": {
+      "w": 20,
+      "h": 25,
+      "area": 248,
+      "foot": 0
+    },
+    "unity": "070a1572ddc2f41daa1fe30dbec2a6e8a33fe2e753c00d69127f21e38c4cb2c8"
+  },
+  {
+    "id": "boss_archivist_of_silence",
+    "name": "The Archivist of Silence",
+    "size": "size_huge",
+    "boss": true,
+    "family": "biped",
+    "sheet": [
+      1280,
+      400
+    ],
+    "referenceHeight": 48,
+    "source": "arte-hd/arte/criaturas/boss_archivist_of_silence.webp",
+    "asset": "c2bf9756da397c8dd911217e4d42b456f79007c688e158cfe543aae25754e0e8",
+    "shape": "a410c53aea033c37b1853df3c25355ef191d1720b6ba4eae1c98c6f636440502",
+    "native": {
+      "x": 16,
+      "y": 19,
+      "w": 48,
+      "h": 47,
+      "n": 1644
+    },
+    "nominalBefore": 63,
+    "nominalAfter": 70,
+    "before": {
+      "w": 63,
+      "h": 62,
+      "area": 2833,
+      "foot": -1
+    },
+    "after": {
+      "w": 71,
+      "h": 69,
+      "area": 3524,
+      "foot": -1
+    },
+    "unity": "4d253b60802738588ca82ef88c446cc7c4c3d55f99f8c395d5e7ea37798d3b91"
+  },
+  {
+    "id": "boss_cindrathel",
+    "name": "Cindrathel, the Broken Remembrance",
+    "size": "size_medium",
+    "boss": true,
+    "family": "mantle",
+    "sheet": [
+      1280,
+      400
+    ],
+    "referenceHeight": 48,
+    "source": "arte-hd/arte/criaturas/boss_cindrathel.webp",
+    "asset": "c062474f6591b9139d5e124080b65a73574ccba6371de82ab2d2d36e095cb7bf",
+    "shape": "2c2e422c10a40ab996a1613b28f5b7fc72bc87365710b2f8d3e80abc874c6a35",
+    "native": {
+      "x": 22,
+      "y": 19,
+      "w": 38,
+      "h": 48,
+      "n": 954
+    },
+    "nominalBefore": 63,
+    "nominalAfter": 39,
+    "before": {
+      "w": 50,
+      "h": 63,
+      "area": 1634,
+      "foot": 0
+    },
+    "after": {
+      "w": 31,
+      "h": 39,
+      "area": 620,
+      "foot": 0
+    },
+    "unity": "d45af6fa8f8fb8c20ba5455c6efb89023f83c83c2b85108ee5a38fa224cee671"
+  },
+  {
+    "id": "boss_ithryndor",
+    "name": "Ithryndor, the Buried Dawn",
+    "size": "size_boss",
+    "boss": true,
+    "family": "wing",
+    "sheet": [
+      1280,
+      400
+    ],
+    "referenceHeight": 48,
+    "source": "arte-hd/arte/criaturas/boss_ithryndor.webp",
+    "asset": "9842a2d8877938c41012e09898475387b1e19f7eaea66f2e18124705e284b32f",
+    "shape": "c14f749ab5838c4b5406b3f1142b6e5502e1f221085efc3fd1c746ba0b8fd626",
+    "native": {
+      "x": 11,
+      "y": 19,
+      "w": 58,
+      "h": 48,
+      "n": 1786
+    },
+    "nominalBefore": 63,
+    "nominalAfter": 138,
+    "before": {
+      "w": 77,
+      "h": 63,
+      "area": 3087,
+      "foot": 0
+    },
+    "after": {
+      "w": 166,
+      "h": 138,
+      "area": 14766,
+      "foot": 0
+    },
+    "unity": "4c9428a4ec57cc6a81161677f2dfd24bf05af006edc43de82c35f53fdf486878"
+  },
+  {
+    "id": "boss_vel_karaum",
+    "name": "Vel-Karaum, Warden of the Arch",
+    "size": "size_huge",
+    "boss": true,
+    "family": "biped",
+    "sheet": [
+      1280,
+      400
+    ],
+    "referenceHeight": 48,
+    "source": "arte-hd/arte/criaturas/boss_vel_karaum.webp",
+    "asset": "fa40ba5ea8cbac56f7b8e2b175d1f867dd6f31cbf7b4f06f3f53df8733cc2e94",
+    "shape": "16ae122996bcb7d989291485c428d9622fa4a36652321e64fb5b613dfc1d686d",
+    "native": {
+      "x": 19,
+      "y": 19,
+      "w": 41,
+      "h": 48,
+      "n": 1177
+    },
+    "nominalBefore": 63,
+    "nominalAfter": 70,
+    "before": {
+      "w": 54,
+      "h": 63,
+      "area": 2018,
+      "foot": 0
+    },
+    "after": {
+      "w": 60,
+      "h": 70,
+      "area": 2533,
+      "foot": 0
+    },
+    "unity": "e3c842728eb8232ffe40d03291706f10ed73006aba157cce542caf7c8052c21d"
+  },
+  {
+    "id": "enemy_abyssal_gatekeeper",
+    "name": "Abyssal Gatekeeper",
+    "size": "size_huge",
+    "boss": true,
+    "family": "tendril",
+    "sheet": [
+      1280,
+      480
+    ],
+    "referenceHeight": 48,
+    "source": "arte-hd/arte/criaturas/enemy_abyssal_gatekeeper.webp",
+    "asset": "81d9c558b5de1bccff6399e6f9cc5a801ea37504072e08a8ccabefd23c45978f",
+    "shape": "e0a12f4cf53b94a5d7077faf1b86c952157738dc6ed2c8c3808772dbe1c63bb8",
+    "native": {
+      "x": 16,
+      "y": 19,
+      "w": 47,
+      "h": 48,
+      "n": 1508
+    },
+    "nominalBefore": 63,
+    "nominalAfter": 70,
+    "before": {
+      "w": 62,
+      "h": 63,
+      "area": 2592,
+      "foot": 0
+    },
+    "after": {
+      "w": 69,
+      "h": 70,
+      "area": 3249,
+      "foot": 0
+    },
+    "unity": "54e609c8528c1b67743f11fc0170854ae209269fa42eaa5abecd2ca3056accf3"
+  },
+  {
+    "id": "enemy_abyssal_hound",
+    "name": "Abyssal Hound",
+    "size": "size_medium",
+    "boss": false,
+    "family": "beast",
+    "sheet": [
+      1280,
+      480
+    ],
+    "referenceHeight": 48,
+    "source": "arte-hd/arte/criaturas/enemy_abyssal_hound.webp",
+    "asset": "c576227721493aa8d0f99ecf17c762ce980e0ee0fef2e9de4dd34fec73709e1c",
+    "shape": "2028cef1c32b6bc03f3701e301d89d82d19dab817b31db716782229624088d30",
+    "native": {
+      "x": 17,
+      "y": 19,
+      "w": 45,
+      "h": 48,
+      "n": 1228
+    },
+    "nominalBefore": 39,
+    "nominalAfter": 39,
+    "before": {
+      "w": 36,
+      "h": 38,
+      "area": 813,
+      "foot": 0
+    },
+    "after": {
+      "w": 36,
+      "h": 38,
+      "area": 813,
+      "foot": 0
+    },
+    "unity": "1dcc0e9a29f12045ead3272d6a51ea3b7a9ea4f05ce9967c40e00abea9ca107d"
+  },
+  {
+    "id": "enemy_abyssal_lurker",
+    "name": "Abyssal Lurker",
+    "size": "size_large",
+    "boss": false,
+    "family": "biped",
+    "sheet": [
+      1280,
+      480
+    ],
+    "referenceHeight": 48,
+    "source": "arte-hd/arte/criaturas/enemy_abyssal_lurker.webp",
+    "asset": "55ca1175d12ad46ecfa55365d2dbdc40fc004f98501f26268de10fed604cfa64",
+    "shape": "de88194dc9542cb1b68f26c92a04f2534fafbc9077963763be7946749ec00e5c",
+    "native": {
+      "x": 17,
+      "y": 19,
+      "w": 45,
+      "h": 48,
+      "n": 1478
+    },
+    "nominalBefore": 39,
+    "nominalAfter": 53,
+    "before": {
+      "w": 36,
+      "h": 39,
+      "area": 977,
+      "foot": 0
+    },
+    "after": {
+      "w": 49,
+      "h": 53,
+      "area": 1807,
+      "foot": 0
+    },
+    "unity": "5be3d6658ec43457e20c2a4a7f83a01eab98ebd89998b72f2015da22713149cb"
+  },
+  {
+    "id": "enemy_ashwing_matriarch",
+    "name": "Ashwing Matriarch",
+    "size": "size_large",
+    "boss": false,
+    "family": "wing",
+    "sheet": [
+      1280,
+      480
+    ],
+    "referenceHeight": 48,
+    "source": "arte-hd/arte/criaturas/enemy_ashwing_matriarch.webp",
+    "asset": "f94ec098fd557dd86e0528cfd61a793c127a2214dacb98f071d68f7abc4365fa",
+    "shape": "e547ccc0e060aa074ed7f16c41bd2da0c399f0bb73992a2d5385076e8020797a",
+    "native": {
+      "x": 18,
+      "y": 19,
+      "w": 43,
+      "h": 47,
+      "n": 1428
+    },
+    "nominalBefore": 39,
+    "nominalAfter": 53,
+    "before": {
+      "w": 35,
+      "h": 39,
+      "area": 956,
+      "foot": 0
+    },
+    "after": {
+      "w": 47,
+      "h": 52,
+      "area": 1752,
+      "foot": -1
+    },
+    "unity": "1c43e43fa7f7cd24163a792878aca91c42cfba784466fb8ea0818cc23b0a27a7"
+  },
+  {
+    "id": "enemy_bandit_scavenger",
+    "name": "Bandit Scavenger",
+    "size": "size_medium",
+    "boss": false,
+    "family": "biped",
+    "sheet": [
+      1280,
+      480
+    ],
+    "referenceHeight": 48,
+    "source": "arte-hd/arte/criaturas/enemy_bandit_scavenger.webp",
+    "asset": "b8e04bdc6c94cdc28cb24a51e041988e04c512b18f17b59d4f4c8058402f24f2",
+    "shape": "309f9c5779e69cee86ae3723ae1abc8edea5cd2ec1cf0c6b0706f3f0ef3989c9",
+    "native": {
+      "x": 19,
+      "y": 19,
+      "w": 42,
+      "h": 48,
+      "n": 1184
+    },
+    "nominalBefore": 39,
+    "nominalAfter": 39,
+    "before": {
+      "w": 35,
+      "h": 39,
+      "area": 794,
+      "foot": 0
+    },
+    "after": {
+      "w": 35,
+      "h": 39,
+      "area": 794,
+      "foot": 0
+    },
+    "unity": "d59418c588906eb38e36c01fbc84c2a3ff582d0a3231137ca25c7b3f29531358"
+  },
+  {
+    "id": "enemy_blackstone_thrall",
+    "name": "Blackstone Thrall",
+    "size": "size_medium",
+    "boss": false,
+    "family": "biped",
+    "sheet": [
+      1280,
+      480
+    ],
+    "referenceHeight": 48,
+    "source": "arte-hd/arte/criaturas/enemy_blackstone_thrall.webp",
+    "asset": "d56ca2b54b8b702fc03f9f68b41845a83995b19c53dcd30407135637874c556a",
+    "shape": "080772674b7bb51e9d05345ca464d4ddbba48c8ce303720d1066c00218408ca3",
+    "native": {
+      "x": 25,
+      "y": 19,
+      "w": 30,
+      "h": 48,
+      "n": 908
+    },
+    "nominalBefore": 39,
+    "nominalAfter": 39,
+    "before": {
+      "w": 25,
+      "h": 39,
+      "area": 604,
+      "foot": 0
+    },
+    "after": {
+      "w": 25,
+      "h": 39,
+      "area": 604,
+      "foot": 0
+    },
+    "unity": "f8e51cf19a3d62a601e261f38cbc586a9e0cf1862b2d11de6b15710fe2e73e07"
+  },
+  {
+    "id": "enemy_burrow_matron",
+    "name": "Burrow Matron",
+    "size": "size_large",
+    "boss": false,
+    "family": "crawler",
+    "sheet": [
+      1280,
+      480
+    ],
+    "referenceHeight": 48,
+    "source": "arte-hd/arte/criaturas/enemy_burrow_matron.webp",
+    "asset": "157d407af3f21be9bed99042b80dcc4caaddc3f56f152f361b9d5942084e7a43",
+    "shape": "c4564f0ae499d51a5f66ce4c9d7ad3a797b2ae2420067d5d0bbd377ae5095d33",
+    "native": {
+      "x": 18,
+      "y": 19,
+      "w": 41,
+      "h": 47,
+      "n": 1400
+    },
+    "nominalBefore": 39,
+    "nominalAfter": 53,
+    "before": {
+      "w": 33,
+      "h": 39,
+      "area": 916,
+      "foot": 0
+    },
+    "after": {
+      "w": 45,
+      "h": 52,
+      "area": 1705,
+      "foot": -1
+    },
+    "unity": "7a9a9e8c5b82071b4abad6e2385f36ff2b1ffa889b879eb59b407d0c5bca35d5"
+  },
+  {
+    "id": "enemy_burrowing_maggot",
+    "name": "Burrowing Maggot",
+    "size": "size_medium",
+    "boss": false,
+    "family": "soft",
+    "sheet": [
+      1280,
+      480
+    ],
+    "referenceHeight": 47,
+    "source": "arte-hd/arte/criaturas/enemy_burrowing_maggot.webp",
+    "asset": "f9d2510593cfefacdfd9d82c13ea2915d57de57c6422e140e787c5a96017a8b9",
+    "shape": "688479c978fa292908e6a366527ad37ef296b1b21e399e84da4d0ce00fe78646",
+    "native": {
+      "x": 11,
+      "y": 20,
+      "w": 59,
+      "h": 47,
+      "n": 2100
+    },
+    "nominalBefore": 39,
+    "nominalAfter": 39,
+    "before": {
+      "w": 49,
+      "h": 38,
+      "area": 1439,
+      "foot": -1
+    },
+    "after": {
+      "w": 49,
+      "h": 38,
+      "area": 1439,
+      "foot": -1
+    },
+    "unity": "833e2890c91627182d66c0c339d26d83e0c461b6aba381b07c575920cb206c70"
+  },
+  {
+    "id": "enemy_cave_burrower_elite",
+    "name": "Cave Burrower Elite",
+    "size": "size_large",
+    "boss": false,
+    "family": "crawler",
+    "sheet": [
+      1280,
+      480
+    ],
+    "referenceHeight": 48,
+    "source": "arte-hd/arte/criaturas/enemy_cave_burrower_elite.webp",
+    "asset": "2872a1074195386a353a6b850684e735ba3d187c3a7bb3bb280258faff9499ad",
+    "shape": "1c76a9d452a9dba080b155a76db198fe1f8534563fb644f303b9e9ec9148843c",
+    "native": {
+      "x": 11,
+      "y": 19,
+      "w": 56,
+      "h": 48,
+      "n": 1686
+    },
+    "nominalBefore": 39,
+    "nominalAfter": 53,
+    "before": {
+      "w": 45,
+      "h": 38,
+      "area": 1112,
+      "foot": 0
+    },
+    "after": {
+      "w": 62,
+      "h": 53,
+      "area": 2041,
+      "foot": 0
+    },
+    "unity": "4ab1a035cf887c6334e42ae35f652c3b2cf73eca2c0dfed808ded3c6d6d9f375"
+  },
+  {
+    "id": "enemy_cave_leaper",
+    "name": "Cave Leaper",
+    "size": "size_medium",
+    "boss": false,
+    "family": "beast",
+    "sheet": [
+      1280,
+      480
+    ],
+    "referenceHeight": 48,
+    "source": "arte-hd/arte/criaturas/enemy_cave_leaper.webp",
+    "asset": "ad6353d47f4d68a08c045c2e0d2d58771ccff400936a6c5e0bf3898e0ebecf41",
+    "shape": "9ee5d6b915025d888884ad8544f54fc4792bef126b89ead9314be5a8e941c2b5",
+    "native": {
+      "x": 11,
+      "y": 19,
+      "w": 57,
+      "h": 48,
+      "n": 1654
+    },
+    "nominalBefore": 39,
+    "nominalAfter": 39,
+    "before": {
+      "w": 46,
+      "h": 39,
+      "area": 1086,
+      "foot": 0
+    },
+    "after": {
+      "w": 46,
+      "h": 39,
+      "area": 1086,
+      "foot": 0
+    },
+    "unity": "129d37346c4b8d3640e5bb55f66f97d98d022e12c14edba150f5fcc2439447d5"
+  },
+  {
+    "id": "enemy_cave_mite_queen",
+    "name": "Cave Mite Queen",
+    "size": "size_huge",
+    "boss": true,
+    "family": "crawler",
+    "sheet": [
+      1280,
+      480
+    ],
+    "referenceHeight": 48,
+    "source": "arte-hd/arte/criaturas/enemy_cave_mite_queen.webp",
+    "asset": "050e50dd95ea116ba8cec63c666cdb8fb49355c5f447892eb0a46ab75565caed",
+    "shape": "44e46917642dc2c54e9ba86821d0e60d8896bff9e281731bd0e4c7f19f7a98d3",
+    "native": {
+      "x": 17,
+      "y": 19,
+      "w": 45,
+      "h": 48,
+      "n": 1397
+    },
+    "nominalBefore": 63,
+    "nominalAfter": 70,
+    "before": {
+      "w": 59,
+      "h": 63,
+      "area": 2389,
+      "foot": 0
+    },
+    "after": {
+      "w": 66,
+      "h": 70,
+      "area": 2966,
+      "foot": 0
+    },
+    "unity": "01096c301cb29556ce08f2f44b50d16438117d3543eeef6b33c7258dcf98640c"
+  },
+  {
+    "id": "enemy_cave_stalker_cat",
+    "name": "Cave Stalker",
+    "size": "size_medium",
+    "boss": false,
+    "family": "beast",
+    "sheet": [
+      1280,
+      480
+    ],
+    "referenceHeight": 47,
+    "source": "arte-hd/arte/criaturas/enemy_cave_stalker_cat.webp",
+    "asset": "4f35cb000d8872455a18e5b174fccf22f83922762da4ececaaf64c79878bdb75",
+    "shape": "e59f3ff13dddcc434b2457b492c341e657e3d8448a316e3e4c2fefe91a73dda5",
+    "native": {
+      "x": 10,
+      "y": 20,
+      "w": 59,
+      "h": 47,
+      "n": 1670
+    },
+    "nominalBefore": 39,
+    "nominalAfter": 39,
+    "before": {
+      "w": 49,
+      "h": 38,
+      "area": 1139,
+      "foot": -1
+    },
+    "after": {
+      "w": 49,
+      "h": 38,
+      "area": 1139,
+      "foot": -1
+    },
+    "unity": "32b45551721bcf2af7ac80079d2d23c50bdcd4c8275b53b50ef05814bcb032e3"
+  },
+  {
+    "id": "enemy_chromatic_hoardling",
+    "name": "Chromatic Hoardling",
+    "size": "size_small",
+    "boss": false,
+    "family": "biped",
+    "sheet": [
+      1280,
+      480
+    ],
+    "referenceHeight": 48,
+    "source": "arte-hd/arte/criaturas/enemy_chromatic_hoardling.webp",
+    "asset": "7d8ca0244025b850a57b490ea412adc1838a48a7dc0c4bc480421136931c10d5",
+    "shape": "8d2091dd4b37d866a7525dee962e7d5eb2d0c0a14facc4da4a6d8856a97157a4",
+    "native": {
+      "x": 11,
+      "y": 19,
+      "w": 57,
+      "h": 48,
+      "n": 2082
+    },
+    "nominalBefore": 39,
+    "nominalAfter": 33,
+    "before": {
+      "w": 46,
+      "h": 39,
+      "area": 1370,
+      "foot": 0
+    },
+    "after": {
+      "w": 39,
+      "h": 33,
+      "area": 973,
+      "foot": 0
+    },
+    "unity": "98aa9b7b625a221a810154268420ab69ed861ba2c424d612fbc6870ab068e564"
+  },
+  {
+    "id": "enemy_cinder_shade",
+    "name": "Cinder Shade",
+    "size": "size_medium",
+    "boss": false,
+    "family": "mantle",
+    "sheet": [
+      1280,
+      480
+    ],
+    "referenceHeight": 48,
+    "source": "arte-hd/arte/criaturas/enemy_cinder_shade.webp",
+    "asset": "367140a3c17177892bb09ca45e7e41b4568bb0078c5d0a01fecc4402a850ff8d",
+    "shape": "feecc6fb25efdcb4cc55a3a5158c898ee13b20ecb01c3e5c6dd384e8d89cbcb3",
+    "native": {
+      "x": 23,
+      "y": 19,
+      "w": 34,
+      "h": 48,
+      "n": 742
+    },
+    "nominalBefore": 39,
+    "nominalAfter": 39,
+    "before": {
+      "w": 27,
+      "h": 39,
+      "area": 487,
+      "foot": 0
+    },
+    "after": {
+      "w": 27,
+      "h": 39,
+      "area": 487,
+      "foot": 0
+    },
+    "unity": "e176b62bcf2473b75d375944086086c1f7db3db9d9392d7eb5d7f521ce7bf2be"
+  },
+  {
+    "id": "enemy_cindershard_wyrm",
+    "name": "Cindershard Wyrm",
+    "size": "size_large",
+    "boss": true,
+    "family": "wing",
+    "sheet": [
+      1280,
+      480
+    ],
+    "referenceHeight": 47,
+    "source": "arte-hd/arte/criaturas/enemy_cindershard_wyrm.webp",
+    "asset": "d6266859292a53366bbb1153d936426c10ba9af1748ef8a90eb343196b950ff3",
+    "shape": "2aaeaf596ec98d5f3888a1f6e4cf32857cb1f8451d28a8ba2635693e9091efb6",
+    "native": {
+      "x": 10,
+      "y": 20,
+      "w": 60,
+      "h": 47,
+      "n": 1629
+    },
+    "nominalBefore": 63,
+    "nominalAfter": 97,
+    "before": {
+      "w": 81,
+      "h": 63,
+      "area": 2917,
+      "foot": 0
+    },
+    "after": {
+      "w": 123,
+      "h": 97,
+      "area": 6940,
+      "foot": 0
+    },
+    "unity": "4914d444f1b10d1e6d1fa36642438c6f5a2350935fe1f350eb05859d4963ac57"
+  },
+  {
+    "id": "enemy_coldcult_preacher",
+    "name": "Cold Cult Preacher",
+    "size": "size_medium",
+    "boss": false,
+    "family": "mantle",
+    "sheet": [
+      1280,
+      560
+    ],
+    "referenceHeight": 48,
+    "source": "arte-hd/arte/criaturas/enemy_coldcult_preacher.webp",
+    "asset": "d405249993ae3227aa022099b19f01076482e36125e20d3a5f3c7617964e7fab",
+    "shape": "cea7dc17f4092809c5654c93d1595fed1358ee2149f194a9ae2356943fab4ab4",
+    "native": {
+      "x": 21,
+      "y": 19,
+      "w": 38,
+      "h": 48,
+      "n": 1059
+    },
+    "nominalBefore": 39,
+    "nominalAfter": 39,
+    "before": {
+      "w": 31,
+      "h": 39,
+      "area": 697,
+      "foot": 0
+    },
+    "after": {
+      "w": 31,
+      "h": 39,
+      "area": 697,
+      "foot": 0
+    },
+    "unity": "c64e34ab27cd6bc1cb68f5d218368e069a2bd793ef0916b96e2946bc0a24acb8"
+  },
+  {
+    "id": "enemy_construct_sentry",
+    "name": "Construct Sentry",
+    "size": "size_medium",
+    "boss": false,
+    "family": "biped",
+    "sheet": [
+      1280,
+      480
+    ],
+    "referenceHeight": 48,
+    "source": "arte-hd/arte/criaturas/enemy_construct_sentry.webp",
+    "asset": "b87544ffb04912d72077938371eed0bff95763024471c95ec2ef5ad46eb50e82",
+    "shape": "3fc76823d553d02704c35e22cb573e7edf97fd79f5b403c0b0d2a4b4efcd0225",
+    "native": {
+      "x": 16,
+      "y": 19,
+      "w": 47,
+      "h": 48,
+      "n": 1399
+    },
+    "nominalBefore": 39,
+    "nominalAfter": 39,
+    "before": {
+      "w": 38,
+      "h": 39,
+      "area": 921,
+      "foot": 0
+    },
+    "after": {
+      "w": 38,
+      "h": 39,
+      "area": 921,
+      "foot": 0
+    },
+    "unity": "d9a4357f9db49be62c3c856f4d3e957e0bfbebf53753de92a1f76880d4e71025"
+  },
+  {
+    "id": "enemy_corrupt_pseudowyrm",
+    "name": "Corrupted Pseudo-Wyrm",
+    "size": "size_medium",
+    "boss": false,
+    "family": "mantle",
+    "sheet": [
+      1280,
+      560
+    ],
+    "referenceHeight": 48,
+    "source": "arte-hd/arte/criaturas/enemy_corrupt_pseudowyrm.webp",
+    "asset": "f8ae3137c1854ef63ae5bfc6a39a0fa91160ac401b239b12e8ce0759b50ef599",
+    "shape": "2c8f3652ad2d25188e71de36ce6780d2814930642248947611a2ab085d125769",
+    "native": {
+      "x": 17,
+      "y": 19,
+      "w": 47,
+      "h": 48,
+      "n": 1580
+    },
+    "nominalBefore": 39,
+    "nominalAfter": 69,
+    "before": {
+      "w": 38,
+      "h": 39,
+      "area": 1057,
+      "foot": 0
+    },
+    "after": {
+      "w": 68,
+      "h": 69,
+      "area": 3281,
+      "foot": 0
+    },
+    "unity": "5b911c0c95fdb58f68169da7c3d633de00a57a9f51c53ca0cae1168f2b0692ae"
+  },
+  {
+    "id": "enemy_corrupted_orc_champion",
+    "name": "Corrupted Orc Champion",
+    "size": "size_large",
+    "boss": false,
+    "family": "biped",
+    "sheet": [
+      1280,
+      480
+    ],
+    "referenceHeight": 48,
+    "source": "arte-hd/arte/criaturas/enemy_corrupted_orc_champion.webp",
+    "asset": "67886d554f2966a7f26b73588d46c81489d727f121b31888161fb5f03772d756",
+    "shape": "fc36509772e6f3a6cfa66e45413da2b15f5ed23353377bc60fd897d47ca47e0f",
+    "native": {
+      "x": 17,
+      "y": 19,
+      "w": 46,
+      "h": 48,
+      "n": 1295
+    },
+    "nominalBefore": 39,
+    "nominalAfter": 53,
+    "before": {
+      "w": 37,
+      "h": 39,
+      "area": 864,
+      "foot": 0
+    },
+    "after": {
+      "w": 50,
+      "h": 53,
+      "area": 1550,
+      "foot": 0
+    },
+    "unity": "656a887989c4659b4fe52bc795fa20f28a87070ce6a65e3f8bf58bc355563dc8"
+  },
+  {
+    "id": "enemy_corrupted_vine_horror",
+    "name": "Corrupted Vine Horror",
+    "size": "size_large",
+    "boss": false,
+    "family": "biped",
+    "sheet": [
+      1280,
+      480
+    ],
+    "referenceHeight": 48,
+    "source": "arte-hd/arte/criaturas/enemy_corrupted_vine_horror.webp",
+    "asset": "19e5720fbcbdf40f865ef9dde1c2b6e101b27e0705be08beb13ec2cd309c2cac",
+    "shape": "454e82ae1c57313404e6b72895af4d8ad13836af92b6c9637795efd83669b4f2",
+    "native": {
+      "x": 16,
+      "y": 19,
+      "w": 48,
+      "h": 48,
+      "n": 1535
+    },
+    "nominalBefore": 39,
+    "nominalAfter": 53,
+    "before": {
+      "w": 39,
+      "h": 39,
+      "area": 1003,
+      "foot": 0
+    },
+    "after": {
+      "w": 52,
+      "h": 53,
+      "area": 1866,
+      "foot": 0
+    },
+    "unity": "48e4cf62cb1f478231efa668947f7f7985c4061049c1766cefa0b99ea0ec9269"
+  },
+  {
+    "id": "enemy_cracked_golem_shard",
+    "name": "Cracked Golem Shard",
+    "size": "size_small",
+    "boss": false,
+    "family": "hover",
+    "sheet": [
+      1280,
+      480
+    ],
+    "referenceHeight": 48,
+    "source": "arte-hd/arte/criaturas/enemy_cracked_golem_shard.webp",
+    "asset": "c578c9d4c80f53993413c8b632b6590835c51d50ff7d2449ca0d9c3d44936bc6",
+    "shape": "21edebfb217f5c9c65ff5ba5111061ecf041f13d915d9e42b94012291b070270",
+    "native": {
+      "x": 23,
+      "y": 19,
+      "w": 34,
+      "h": 48,
+      "n": 857
+    },
+    "nominalBefore": 39,
+    "nominalAfter": 33,
+    "before": {
+      "w": 27,
+      "h": 39,
+      "area": 575,
+      "foot": 0
+    },
+    "after": {
+      "w": 23,
+      "h": 33,
+      "area": 404,
+      "foot": 0
+    },
+    "unity": "3683a003f3a9e114557b2c1d797c2c4c903c2194eb9f1a57299e465d102c7947"
+  },
+  {
+    "id": "enemy_crystal_hound",
+    "name": "Crystal Hound",
+    "size": "size_medium",
+    "boss": false,
+    "family": "beast",
+    "sheet": [
+      1280,
+      480
+    ],
+    "referenceHeight": 48,
+    "source": "arte-hd/arte/criaturas/enemy_crystal_hound.webp",
+    "asset": "470ea0df8e1e62db5678cc59e886dfb12d0fc17130af8e481fe054fc3ac38768",
+    "shape": "f3e1c5cd91afcb89b10fe4ffc541622bb4795746c9f40627f471e8b0be55763c",
+    "native": {
+      "x": 14,
+      "y": 19,
+      "w": 52,
+      "h": 48,
+      "n": 1346
+    },
+    "nominalBefore": 39,
+    "nominalAfter": 39,
+    "before": {
+      "w": 43,
+      "h": 39,
+      "area": 895,
+      "foot": 0
+    },
+    "after": {
+      "w": 43,
+      "h": 39,
+      "area": 895,
+      "foot": 0
+    },
+    "unity": "4d57bae835a014204daecf45bba6ff6a249834c7033f902c01698f3c9b78f38e"
+  },
+  {
+    "id": "enemy_cultist_zealot",
+    "name": "Cultist Zealot",
+    "size": "size_medium",
+    "boss": false,
+    "family": "biped",
+    "sheet": [
+      1280,
+      560
+    ],
+    "referenceHeight": 48,
+    "source": "arte-hd/arte/criaturas/enemy_cultist_zealot.webp",
+    "asset": "0e3cda41ffda125e58aaf3a6d7c499ccd223d5707e44c0ffd6131c4e7739da4b",
+    "shape": "35078d39eab8e59db3bd8e1c87a5bfa6c950e96a530673900c9e5583c2d2b90c",
+    "native": {
+      "x": 18,
+      "y": 19,
+      "w": 45,
+      "h": 48,
+      "n": 1183
+    },
+    "nominalBefore": 39,
+    "nominalAfter": 39,
+    "before": {
+      "w": 36,
+      "h": 39,
+      "area": 774,
+      "foot": 0
+    },
+    "after": {
+      "w": 36,
+      "h": 39,
+      "area": 774,
+      "foot": 0
+    },
+    "unity": "ab339e0ac223a64ad053c1be46938bd5b9867c39d16d861685716ae2e3dd2b23"
+  },
+  {
+    "id": "enemy_deep_angler",
+    "name": "Deep Angler",
+    "size": "size_large",
+    "boss": false,
+    "family": "biped",
+    "sheet": [
+      1280,
+      480
+    ],
+    "referenceHeight": 48,
+    "source": "arte-hd/arte/criaturas/enemy_deep_angler.webp",
+    "asset": "b434b0fd7273ab7001b848bcdb11cf00394cb6182d138e17905c5c3e98d65fe6",
+    "shape": "49b06bb96d4ff64a69f72f3b490ab4a438b0f0f255030540c84aaff9ce33c9c0",
+    "native": {
+      "x": 17,
+      "y": 19,
+      "w": 47,
+      "h": 48,
+      "n": 1370
+    },
+    "nominalBefore": 39,
+    "nominalAfter": 53,
+    "before": {
+      "w": 38,
+      "h": 39,
+      "area": 907,
+      "foot": 0
+    },
+    "after": {
+      "w": 51,
+      "h": 53,
+      "area": 1634,
+      "foot": 0
+    },
+    "unity": "bd7358fee85a14eb99e5990db47aa5c268b1a5236f8e7bc0ae4d8d8f9864c728"
+  },
+  {
+    "id": "enemy_draconic_elder",
+    "name": "Draconic Elder",
+    "size": "size_huge",
+    "boss": true,
+    "family": "wing",
+    "sheet": [
+      1280,
+      480
+    ],
+    "referenceHeight": 48,
+    "source": "arte-hd/arte/criaturas/enemy_draconic_elder.webp",
+    "asset": "bdc790a1324d11d16300fed4b830f0ddfad33b7978a42d754658f274912a3720",
+    "shape": "3826eab87c627089727a8349cea511894db0a86f810d55037a7f302cbfb3b132",
+    "native": {
+      "x": 15,
+      "y": 19,
+      "w": 49,
+      "h": 48,
+      "n": 1795
+    },
+    "nominalBefore": 63,
+    "nominalAfter": 123,
+    "before": {
+      "w": 64,
+      "h": 63,
+      "area": 3086,
+      "foot": 0
+    },
+    "after": {
+      "w": 126,
+      "h": 123,
+      "area": 11804,
+      "foot": 0
+    },
+    "unity": "d4466f35cd5f4598ec0c77f97311ca12255e1fd8dabf6952fdbee88f95da310d"
+  },
+  {
+    "id": "enemy_draconic_guardian",
+    "name": "Draconic Guardian",
+    "size": "size_large",
+    "boss": true,
+    "family": "biped",
+    "sheet": [
+      1280,
+      480
+    ],
+    "referenceHeight": 48,
+    "source": "arte-hd/arte/criaturas/enemy_draconic_guardian.webp",
+    "asset": "4a4f57f409a36df2e7635ebf458e663cd72cc4ae4ef9e9c61fc43882bb98e17c",
+    "shape": "1b604480e64c04c296e2355eca9fd8c6604c6ae2b6f553e18ab6eaeaf066b990",
+    "native": {
+      "x": 27,
+      "y": 19,
+      "w": 27,
+      "h": 47,
+      "n": 734
+    },
+    "nominalBefore": 63,
+    "nominalAfter": 78,
+    "before": {
+      "w": 36,
+      "h": 62,
+      "area": 1270,
+      "foot": -1
+    },
+    "after": {
+      "w": 44,
+      "h": 76,
+      "area": 1930,
+      "foot": -2
+    },
+    "unity": "529666913d0234202128cf91a4207c99335d2c9bbbaa9f2e7ad69f2b343f229e"
+  },
+  {
+    "id": "enemy_draconic_wyrmling",
+    "name": "Draconic Wyrmling",
+    "size": "size_medium",
+    "boss": false,
+    "family": "wing",
+    "sheet": [
+      1280,
+      480
+    ],
+    "referenceHeight": 48,
+    "source": "arte-hd/arte/criaturas/enemy_draconic_wyrmling.webp",
+    "asset": "561501a82f89d5f4181955ca9a4e0bf88cec37417ecee78aed6025f4dbf3c725",
+    "shape": "5d70765a4d6fe9a3211199dc09aed80b00ce793df51d89d6435e05562f5a6b40",
+    "native": {
+      "x": 13,
+      "y": 19,
+      "w": 53,
+      "h": 48,
+      "n": 1537
+    },
+    "nominalBefore": 39,
+    "nominalAfter": 55,
+    "before": {
+      "w": 43,
+      "h": 39,
+      "area": 1003,
+      "foot": 0
+    },
+    "after": {
+      "w": 61,
+      "h": 55,
+      "area": 2061,
+      "foot": 0
+    },
+    "unity": "9fc601bd1fa57a8956b35187971a91170422ebcfce90157b28cef23328293388"
+  },
+  {
+    "id": "enemy_dread_choir",
+    "name": "Dread Choir",
+    "size": "size_medium",
+    "boss": false,
+    "family": "mantle",
+    "sheet": [
+      1280,
+      560
+    ],
+    "referenceHeight": 48,
+    "source": "arte-hd/arte/criaturas/enemy_dread_choir.webp",
+    "asset": "0d05be9ec44d63617520235173d0d91621d0d4adce7fb3a39fb9dffe56413052",
+    "shape": "b7a2db65a95dadc2d4e3e9d5a184a288819fad1306e008b091755702d21dd56b",
+    "native": {
+      "x": 17,
+      "y": 19,
+      "w": 47,
+      "h": 48,
+      "n": 1581
+    },
+    "nominalBefore": 39,
+    "nominalAfter": 39,
+    "before": {
+      "w": 38,
+      "h": 39,
+      "area": 1058,
+      "foot": 0
+    },
+    "after": {
+      "w": 38,
+      "h": 39,
+      "area": 1058,
+      "foot": 0
+    },
+    "unity": "5b911c0c95fdb58f68169da7c3d633de00a57a9f51c53ca0cae1168f2b0692ae"
+  },
+  {
+    "id": "enemy_dread_chorister",
+    "name": "Dread Chorister",
+    "size": "size_medium",
+    "boss": false,
+    "family": "mantle",
+    "sheet": [
+      1280,
+      560
+    ],
+    "referenceHeight": 48,
+    "source": "arte-hd/arte/criaturas/enemy_dread_chorister.webp",
+    "asset": "53e8d8ece12c171d0a3c03349733866e729d5173d50be87553c2733226289881",
+    "shape": "9c66a936cab92138bf01a9219d27b20caa8f65eeb76b7b7bf38aa08beb0f1fd6",
+    "native": {
+      "x": 18,
+      "y": 19,
+      "w": 44,
+      "h": 48,
+      "n": 1233
+    },
+    "nominalBefore": 39,
+    "nominalAfter": 39,
+    "before": {
+      "w": 35,
+      "h": 39,
+      "area": 821,
+      "foot": 0
+    },
+    "after": {
+      "w": 35,
+      "h": 39,
+      "area": 821,
+      "foot": 0
+    },
+    "unity": "132befd58c627f267bac4fbef077827f797e18988cb776cad64893ad567d49cc"
+  },
+  {
+    "id": "enemy_earth_elemental_greater",
+    "name": "Greater Earth Elemental",
+    "size": "size_huge",
+    "boss": false,
+    "family": "biped",
+    "sheet": [
+      1280,
+      480
+    ],
+    "referenceHeight": 48,
+    "source": "arte-hd/arte/criaturas/enemy_earth_elemental_greater.webp",
+    "asset": "80cba0888afa27db74e77df5b3c851caaf6d3207f54ab301e157bcd38f5191b0",
+    "shape": "9406b5f29df4ed9dbcdf7a6b5e768c1f47f3840d20dd57863207a1afb9ff1ab3",
+    "native": {
+      "x": 17,
+      "y": 19,
+      "w": 45,
+      "h": 48,
+      "n": 1537
+    },
+    "nominalBefore": 39,
+    "nominalAfter": 70,
+    "before": {
+      "w": 36,
+      "h": 39,
+      "area": 1023,
+      "foot": 0
+    },
+    "after": {
+      "w": 66,
+      "h": 70,
+      "area": 3300,
+      "foot": 0
+    },
+    "unity": "1684b6950201e59f7cc0b78a3d2fc7861dfea25ef1d413e1c21cacc536318423"
+  },
+  {
+    "id": "enemy_earth_elemental_minor",
+    "name": "Minor Earth Elemental",
+    "size": "size_medium",
+    "boss": false,
+    "family": "biped",
+    "sheet": [
+      1280,
+      480
+    ],
+    "referenceHeight": 48,
+    "source": "arte-hd/arte/criaturas/enemy_earth_elemental_minor.webp",
+    "asset": "b093779c415fa9a07f92c7e0b27a44674901e0946da0d5a6ab38b95a2f5a442c",
+    "shape": "49071e6a2d852fe41932b83661fcb9ce8ba083dd6ee4df269e46f92a40f2aff1",
+    "native": {
+      "x": 15,
+      "y": 19,
+      "w": 50,
+      "h": 48,
+      "n": 1679
+    },
+    "nominalBefore": 39,
+    "nominalAfter": 39,
+    "before": {
+      "w": 41,
+      "h": 39,
+      "area": 1114,
+      "foot": 0
+    },
+    "after": {
+      "w": 41,
+      "h": 39,
+      "area": 1114,
+      "foot": 0
+    },
+    "unity": "d2b32ea14a21e3e0d210859814a45852d4765990a1b2afaa169a867761e88dc4"
+  },
+  {
+    "id": "enemy_ember_hound",
+    "name": "Ember Hound",
+    "size": "size_medium",
+    "boss": false,
+    "family": "beast",
+    "sheet": [
+      1280,
+      480
+    ],
+    "referenceHeight": 48,
+    "source": "arte-hd/arte/criaturas/enemy_ember_hound.webp",
+    "asset": "f7d69451ff951263d359c996b0f805d87bc95b5dfb8e32f45cbaf6fba7eb1ae6",
+    "shape": "05b0dd844eaf213e17b9a8b9b03b87ee5782d4eab129640d836a64e45dd3dbe6",
+    "native": {
+      "x": 15,
+      "y": 19,
+      "w": 49,
+      "h": 48,
+      "n": 1224
+    },
+    "nominalBefore": 39,
+    "nominalAfter": 39,
+    "before": {
+      "w": 40,
+      "h": 39,
+      "area": 803,
+      "foot": 0
+    },
+    "after": {
+      "w": 40,
+      "h": 39,
+      "area": 803,
+      "foot": 0
+    },
+    "unity": "a3edd6bbf08274c1359b1de0582433542693b80b96b94ea98b0e77c77c062572"
+  },
+  {
+    "id": "enemy_ember_scorpion",
+    "name": "Ember Scorpion",
+    "size": "size_medium",
+    "boss": false,
+    "family": "crawler",
+    "sheet": [
+      1280,
+      480
+    ],
+    "referenceHeight": 48,
+    "source": "arte-hd/arte/criaturas/enemy_ember_scorpion.webp",
+    "asset": "a7820a5bd3bddc2ca9e5898bf34f53d5e9cfc74c637896750d81cb7c4250cb63",
+    "shape": "89ea9e1587474b6d25b8f705ade798a358bde1b66e52c931ef9d3a48c00a6954",
+    "native": {
+      "x": 16,
+      "y": 19,
+      "w": 46,
+      "h": 47,
+      "n": 1106
+    },
+    "nominalBefore": 39,
+    "nominalAfter": 39,
+    "before": {
+      "w": 37,
+      "h": 39,
+      "area": 728,
+      "foot": 0
+    },
+    "after": {
+      "w": 37,
+      "h": 39,
+      "area": 728,
+      "foot": 0
+    },
+    "unity": "806cce0e8b8147e05d9c518bef5ae07e5a0c5b1f099a33ad0b99150a6095632b"
+  },
+  {
+    "id": "enemy_emberroot_horror",
+    "name": "Emberroot Horror",
+    "size": "size_large",
+    "boss": false,
+    "family": "tendril",
+    "sheet": [
+      1280,
+      480
+    ],
+    "referenceHeight": 48,
+    "source": "arte-hd/arte/criaturas/enemy_emberroot_horror.webp",
+    "asset": "f74279494efd7b8fe9f6f86e93d6d1d9462392c6ce5f7dc4fb014a0b47c2fbbf",
+    "shape": "7ad0b4f5334f6ef519f76506c87ce020e67bc86a6fc168626185987ada6da6a7",
+    "native": {
+      "x": 19,
+      "y": 19,
+      "w": 41,
+      "h": 48,
+      "n": 1310
+    },
+    "nominalBefore": 39,
+    "nominalAfter": 53,
+    "before": {
+      "w": 34,
+      "h": 39,
+      "area": 873,
+      "foot": 0
+    },
+    "after": {
+      "w": 45,
+      "h": 53,
+      "area": 1594,
+      "foot": 0
+    },
+    "unity": "688e0166b3ab785f24fa04c0fc6a1fa6c8767aa7a734a552b85211071531d8e5"
+  },
+  {
+    "id": "enemy_forge_tyrant_vask",
+    "name": "Forge-Tyrant Vask",
+    "size": "size_large",
+    "boss": false,
+    "family": "biped",
+    "sheet": [
+      1280,
+      480
+    ],
+    "referenceHeight": 48,
+    "source": "arte-hd/arte/criaturas/enemy_forge_tyrant_vask.webp",
+    "asset": "dbb62ed708f1387b7e0383c6fb07193ef56f7b6cd76c2fcf1634dcb69b694518",
+    "shape": "53cc6e25077c7d4dc9ffad3c93ac4d6376ff0f6c97fd4f6db3bbf09770acb14a",
+    "native": {
+      "x": 17,
+      "y": 19,
+      "w": 46,
+      "h": 48,
+      "n": 1351
+    },
+    "nominalBefore": 39,
+    "nominalAfter": 53,
+    "before": {
+      "w": 37,
+      "h": 37,
+      "area": 888,
+      "foot": 0
+    },
+    "after": {
+      "w": 50,
+      "h": 53,
+      "area": 1639,
+      "foot": 0
+    },
+    "unity": "4d779c62a84b871e3af4eab8f29cde27a62e8fe44428368cdf2aa65f0bd5bd41"
+  },
+  {
+    "id": "enemy_frost_wisp",
+    "name": "Frost Wisp",
+    "size": "size_small",
+    "boss": false,
+    "family": "hover",
+    "sheet": [
+      1280,
+      560
+    ],
+    "referenceHeight": 48,
+    "source": "arte-hd/arte/criaturas/enemy_frost_wisp.webp",
+    "asset": "d25a9b1f2fbc7e9fce878d767780fa1a9c917c1a34a2e4848d2b8a7dcb818277",
+    "shape": "6404179c4ef1fed3508d3ae3c7971b24edbbfcf012aec0cabb6b4bdd5427fb60",
+    "native": {
+      "x": 21,
+      "y": 19,
+      "w": 37,
+      "h": 48,
+      "n": 805
+    },
+    "nominalBefore": 39,
+    "nominalAfter": 33,
+    "before": {
+      "w": 30,
+      "h": 39,
+      "area": 529,
+      "foot": 0
+    },
+    "after": {
+      "w": 26,
+      "h": 33,
+      "area": 383,
+      "foot": 0
+    },
+    "unity": "0f9c0aaca42b87431dd63a07341485f1d8cad89e7615073239d998b624056ef5"
+  },
+  {
+    "id": "enemy_frostbound_revenant",
+    "name": "Frostbound Revenant",
+    "size": "size_large",
+    "boss": false,
+    "family": "biped",
+    "sheet": [
+      1280,
+      480
+    ],
+    "referenceHeight": 48,
+    "source": "arte-hd/arte/criaturas/enemy_frostbound_revenant.webp",
+    "asset": "8435023b004949ef991196dfb164620047f54b72af839c000cfa70efb8d22a67",
+    "shape": "29cd274e6ea663bfa5a1e341db9e7a4a48202cc53860a38f0564bcf1420f7dd4",
+    "native": {
+      "x": 13,
+      "y": 19,
+      "w": 53,
+      "h": 48,
+      "n": 1411
+    },
+    "nominalBefore": 39,
+    "nominalAfter": 53,
+    "before": {
+      "w": 43,
+      "h": 39,
+      "area": 923,
+      "foot": 0
+    },
+    "after": {
+      "w": 59,
+      "h": 53,
+      "area": 1722,
+      "foot": 0
+    },
+    "unity": "de1569ca9b8aa5cd81db9dd7c1b1ba5bb4ed26805531ac2943f64c0b8665ee14"
+  },
+  {
+    "id": "enemy_frostshard_wisp",
+    "name": "Frostshard Wisp",
+    "size": "size_tiny",
+    "boss": false,
+    "family": "hover",
+    "sheet": [
+      1280,
+      560
+    ],
+    "referenceHeight": 48,
+    "source": "arte-hd/arte/criaturas/enemy_frostshard_wisp.webp",
+    "asset": "0135cf9ce3519666ab5ed4668427a831ef6901a997ffa7f3e49d47a34e0a1305",
+    "shape": "29cc07502cc207fd3eac548a33c4e2d8f0133bcf4618eb6a4afd85bffdebd8be",
+    "native": {
+      "x": 28,
+      "y": 19,
+      "w": 23,
+      "h": 48,
+      "n": 619
+    },
+    "nominalBefore": 39,
+    "nominalAfter": 25,
+    "before": {
+      "w": 18,
+      "h": 39,
+      "area": 411,
+      "foot": 0
+    },
+    "after": {
+      "w": 12,
+      "h": 25,
+      "area": 171,
+      "foot": 0
+    },
+    "unity": "44e49793a072b6ff0c1dfc784d044a2e2aa065d00cc33332d95cfc3d574893bf"
+  },
+  {
+    "id": "enemy_fungal_patriarch",
+    "name": "Fungal Patriarch",
+    "size": "size_huge",
+    "boss": true,
+    "family": "biped",
+    "sheet": [
+      1280,
+      480
+    ],
+    "referenceHeight": 48,
+    "source": "arte-hd/arte/criaturas/enemy_fungal_patriarch.webp",
+    "asset": "ff0e69d4a9629167d811cdffbf2dda0f07e42d34a01470bf6475f17e7160fe8e",
+    "shape": "dd42ff63767af3881526782a75b6bfa46fc709e11c09374d2a3e3f1fafcbd18a",
+    "native": {
+      "x": 20,
+      "y": 19,
+      "w": 39,
+      "h": 48,
+      "n": 1371
+    },
+    "nominalBefore": 63,
+    "nominalAfter": 70,
+    "before": {
+      "w": 51,
+      "h": 63,
+      "area": 2380,
+      "foot": 0
+    },
+    "after": {
+      "w": 57,
+      "h": 70,
+      "area": 2938,
+      "foot": 0
+    },
+    "unity": "f59bcaaf266ef813e9a5be9fda9c61229940fdeb332cb37cb6b4c517b88fa19c"
+  },
+  {
+    "id": "enemy_fungal_spreader",
+    "name": "Fungal Spreader",
+    "size": "size_medium",
+    "boss": false,
+    "family": "tendril",
+    "sheet": [
+      1280,
+      560
+    ],
+    "referenceHeight": 48,
+    "source": "arte-hd/arte/criaturas/enemy_fungal_spreader.webp",
+    "asset": "a0541fd2acde3ebcb030200837e9134e1f288e85b420b914a63767bfd0112322",
+    "shape": "bf1e06a4fed961826be59c7c2a2ea86438cbba7fb7e3708b62e4af2da688cf9c",
+    "native": {
+      "x": 21,
+      "y": 19,
+      "w": 37,
+      "h": 48,
+      "n": 981
+    },
+    "nominalBefore": 39,
+    "nominalAfter": 39,
+    "before": {
+      "w": 30,
+      "h": 39,
+      "area": 647,
+      "foot": 0
+    },
+    "after": {
+      "w": 30,
+      "h": 39,
+      "area": 647,
+      "foot": 0
+    },
+    "unity": "9bdcb8ef3f4ef05f40bb89282c45118eb4349e175427b5b2eb6d4b4e094c6e8b"
+  },
+  {
+    "id": "enemy_fungal_tyrant_sprout",
+    "name": "Fungal Tyrant Sprout",
+    "size": "size_large",
+    "boss": false,
+    "family": "biped",
+    "sheet": [
+      1280,
+      480
+    ],
+    "referenceHeight": 48,
+    "source": "arte-hd/arte/criaturas/enemy_fungal_tyrant_sprout.webp",
+    "asset": "b93809fc66ad032721c4349d338bcc78fd82ae00c25eb7028981fc6fb99a8051",
+    "shape": "846500495fdd4c1c76ea97768db68e0e43c55782982760c437aebf084d6d8bf0",
+    "native": {
+      "x": 21,
+      "y": 19,
+      "w": 35,
+      "h": 47,
+      "n": 1169
+    },
+    "nominalBefore": 39,
+    "nominalAfter": 53,
+    "before": {
+      "w": 29,
+      "h": 39,
+      "area": 774,
+      "foot": 0
+    },
+    "after": {
+      "w": 39,
+      "h": 52,
+      "area": 1442,
+      "foot": -1
+    },
+    "unity": "514d112436d9ee7042942828c1964d9d5a2af87330d1108771a9155244287d12"
+  },
+  {
+    "id": "enemy_glacier_maw",
+    "name": "Glacier Maw",
+    "size": "size_large",
+    "boss": false,
+    "family": "biped",
+    "sheet": [
+      1280,
+      480
+    ],
+    "referenceHeight": 48,
+    "source": "arte-hd/arte/criaturas/enemy_glacier_maw.webp",
+    "asset": "235076a549dd5a05e7f808f17eb112d8dc62235d5503c5fa98c3f47bc599f6b1",
+    "shape": "3eb7cf75bafe2e53322bc4a982a658482191638e57d2a801ffae1b164786b178",
+    "native": {
+      "x": 14,
+      "y": 19,
+      "w": 52,
+      "h": 48,
+      "n": 1703
+    },
+    "nominalBefore": 39,
+    "nominalAfter": 53,
+    "before": {
+      "w": 43,
+      "h": 39,
+      "area": 1138,
+      "foot": 0
+    },
+    "after": {
+      "w": 58,
+      "h": 53,
+      "area": 2077,
+      "foot": 0
+    },
+    "unity": "95007c4917803b2c4e8e56fe3d13db57e7fb41555265f29977d1c4806321121f"
+  },
+  {
+    "id": "enemy_glacier_tick",
+    "name": "Glacier Tick",
+    "size": "size_small",
+    "boss": false,
+    "family": "crawler",
+    "sheet": [
+      1280,
+      480
+    ],
+    "referenceHeight": 48,
+    "source": "arte-hd/arte/criaturas/enemy_glacier_tick.webp",
+    "asset": "8f3753fed96352a2b548361ec5243c897e052d7a20b230d8e41a4bcc882139b4",
+    "shape": "11105b3afd93e7a011317bee5c0fffc120578d9aea58085034cf9559853779ed",
+    "native": {
+      "x": 14,
+      "y": 19,
+      "w": 51,
+      "h": 48,
+      "n": 1476
+    },
+    "nominalBefore": 39,
+    "nominalAfter": 33,
+    "before": {
+      "w": 42,
+      "h": 39,
+      "area": 983,
+      "foot": 0
+    },
+    "after": {
+      "w": 35,
+      "h": 33,
+      "area": 703,
+      "foot": 0
+    },
+    "unity": "ccbafdda35696736702049eb60bd3f688edaf8814ead465bf066552d5eeb498b"
+  },
+  {
+    "id": "enemy_glimmer_centipede",
+    "name": "Glimmering Centipede",
+    "size": "size_tiny",
+    "boss": false,
+    "family": "crawler",
+    "sheet": [
+      1280,
+      480
+    ],
+    "referenceHeight": 32,
+    "source": "arte-hd/arte/criaturas/enemy_glimmer_centipede.webp",
+    "asset": "b3cb93754961f17f140d77f48cd244e89118adfb2d7d73b4e615e228d29cee22",
+    "shape": "42901a031d81fe96cfea713297b1f4eaceb8836cfde3e10877049a13cbd4f373",
+    "native": {
+      "x": 10,
+      "y": 35,
+      "w": 60,
+      "h": 32,
+      "n": 942
+    },
+    "nominalBefore": 39,
+    "nominalAfter": 25,
+    "before": {
+      "w": 74,
+      "h": 39,
+      "area": 1426,
+      "foot": 0
+    },
+    "after": {
+      "w": 47,
+      "h": 25,
+      "area": 585,
+      "foot": 1
+    },
+    "unity": "61a36b4f671d8d12be1631b638251119a7e0d2d27564b58c68205305120b374a"
+  },
+  {
+    "id": "enemy_gloom_moth",
+    "name": "Gloom Moth",
+    "size": "size_small",
+    "boss": false,
+    "family": "wing",
+    "sheet": [
+      1280,
+      480
+    ],
+    "referenceHeight": 47,
+    "source": "arte-hd/arte/criaturas/enemy_gloom_moth.webp",
+    "asset": "c185dfd3c566e9712606d4f5d92758742c1cf885a4917a8125a45b16ad64d02d",
+    "shape": "da06569d9b53b9a8a1fa65cd98531e748a6812f341b2d38d8b199651d91cf371",
+    "native": {
+      "x": 20,
+      "y": 19,
+      "w": 40,
+      "h": 48,
+      "n": 1143
+    },
+    "nominalBefore": 39,
+    "nominalAfter": 33,
+    "before": {
+      "w": 33,
+      "h": 39,
+      "area": 779,
+      "foot": -1
+    },
+    "after": {
+      "w": 28,
+      "h": 34,
+      "area": 563,
+      "foot": 0
+    },
+    "unity": "cf7dcfb879a429561ee1c29a4f36288170cb200c1382f5a905fb06124831a118"
+  },
+  {
+    "id": "enemy_gloomspine_lurker",
+    "name": "Gloomspine Lurker",
+    "size": "size_large",
+    "boss": false,
+    "family": "tendril",
+    "sheet": [
+      1280,
+      480
+    ],
+    "referenceHeight": 48,
+    "source": "arte-hd/arte/criaturas/enemy_gloomspine_lurker.webp",
+    "asset": "f8b9d9673738c62df06e14f2808f2c77b5245fdff9ef6fd1ba3a55c6adf9d8e6",
+    "shape": "3e540c6d4afbe655ccfe1b3ae67cff52361c55a3bbf83adbaaed02c8535f6542",
+    "native": {
+      "x": 19,
+      "y": 19,
+      "w": 41,
+      "h": 48,
+      "n": 1121
+    },
+    "nominalBefore": 39,
+    "nominalAfter": 53,
+    "before": {
+      "w": 34,
+      "h": 39,
+      "area": 735,
+      "foot": 0
+    },
+    "after": {
+      "w": 45,
+      "h": 53,
+      "area": 1369,
+      "foot": 0
+    },
+    "unity": "0c3d34b71ea8a801139289c651cdf01c140826cc109315d7b4f79286c18ee869"
+  },
+  {
+    "id": "enemy_gnome_tinkerer",
+    "name": "Gnome Tinkerer",
+    "size": "size_small",
+    "boss": false,
+    "family": "biped",
+    "sheet": [
+      1280,
+      560
+    ],
+    "referenceHeight": 48,
+    "source": "arte-hd/arte/criaturas/enemy_gnome_tinkerer.webp",
+    "asset": "fafb3a9a59a5564e31badacbd6703d0e012dca5a067716c19d91560fab877aac",
+    "shape": "fdf4cc05c82f5cf3b970c055ee39d22e0c156fa420fe27c60a6e92f9e7bbf304",
+    "native": {
+      "x": 19,
+      "y": 19,
+      "w": 41,
+      "h": 48,
+      "n": 1253
+    },
+    "nominalBefore": 39,
+    "nominalAfter": 33,
+    "before": {
+      "w": 34,
+      "h": 39,
+      "area": 830,
+      "foot": 0
+    },
+    "after": {
+      "w": 28,
+      "h": 33,
+      "area": 594,
+      "foot": 0
+    },
+    "unity": "a92d602ffc445f70c1fd36d1f8abe0fc61b13d3d15224af7595bf3ac861fc82c"
+  },
+  {
+    "id": "enemy_gnome_wargolem",
+    "name": "Gnome Wargolem",
+    "size": "size_huge",
+    "boss": false,
+    "family": "biped",
+    "sheet": [
+      1280,
+      480
+    ],
+    "referenceHeight": 48,
+    "source": "arte-hd/arte/criaturas/enemy_gnome_wargolem.webp",
+    "asset": "8a233f55fee16fd78f4e9bdf0f4045993d7907cf1812d75ce57186a0970e5768",
+    "shape": "51bcd999ecfc42656a9bdccde3ae79e6065291f1cb769ee2a054c89272fabc5c",
+    "native": {
+      "x": 16,
+      "y": 19,
+      "w": 47,
+      "h": 48,
+      "n": 1338
+    },
+    "nominalBefore": 39,
+    "nominalAfter": 70,
+    "before": {
+      "w": 38,
+      "h": 39,
+      "area": 884,
+      "foot": 0
+    },
+    "after": {
+      "w": 69,
+      "h": 70,
+      "area": 2864,
+      "foot": 0
+    },
+    "unity": "06a7c7f070d0759667ed0ba468abaee9ee648db89e29408446f38a266af95e71"
+  },
+  {
+    "id": "enemy_goblin_scrounger",
+    "name": "Goblin Scrounger",
+    "size": "size_small",
+    "boss": false,
+    "family": "biped",
+    "sheet": [
+      1280,
+      480
+    ],
+    "referenceHeight": 48,
+    "source": "arte-hd/arte/criaturas/enemy_goblin_scrounger.webp",
+    "asset": "9d1d1b4006be3fddd4fcdbd6ef48c07c0ce8925d7f0a741f240855f42bd6f883",
+    "shape": "cf2115cc56766bbd4d43b4ec099ea2a253020c6d1c7245d0447885b92f7ea71f",
+    "native": {
+      "x": 16,
+      "y": 19,
+      "w": 47,
+      "h": 48,
+      "n": 1545
+    },
+    "nominalBefore": 39,
+    "nominalAfter": 33,
+    "before": {
+      "w": 38,
+      "h": 39,
+      "area": 1016,
+      "foot": 0
+    },
+    "after": {
+      "w": 32,
+      "h": 33,
+      "area": 735,
+      "foot": 0
+    },
+    "unity": "30f18b10db34d4c9f2015e3dab1f898508a7af96a765d60d070adca93984124c"
+  },
+  {
+    "id": "enemy_goblin_shaman",
+    "name": "Goblin Shaman",
+    "size": "size_small",
+    "boss": false,
+    "family": "biped",
+    "sheet": [
+      1280,
+      560
+    ],
+    "referenceHeight": 48,
+    "source": "arte-hd/arte/criaturas/enemy_goblin_shaman.webp",
+    "asset": "6286dd1e9f44ba2d5f0bcfe170661066f1415dcee2295f59d37a901dadc18d05",
+    "shape": "39213d710a3b1b87fe0cc260f8ca54fb867d9aa8c948c845f6ef8d4f3d3cee73",
+    "native": {
+      "x": 20,
+      "y": 19,
+      "w": 39,
+      "h": 48,
+      "n": 1284
+    },
+    "nominalBefore": 39,
+    "nominalAfter": 33,
+    "before": {
+      "w": 32,
+      "h": 39,
+      "area": 846,
+      "foot": 0
+    },
+    "after": {
+      "w": 27,
+      "h": 33,
+      "area": 607,
+      "foot": 0
+    },
+    "unity": "21c206bebf2a7c769fef97d53a7f60509e9f0f64e7b187c61c4e2eade610d6ae"
+  },
+  {
+    "id": "enemy_goblin_shredder",
+    "name": "Goblin Shredder",
+    "size": "size_small",
+    "boss": false,
+    "family": "biped",
+    "sheet": [
+      1280,
+      480
+    ],
+    "referenceHeight": 48,
+    "source": "arte-hd/arte/criaturas/enemy_goblin_shredder.webp",
+    "asset": "ec141e018b14ea16dd96d7a1310c248eea72dd08fdfee4244712be5b2b877f62",
+    "shape": "0418aba79abb198e2687d48ea5315304c0e73ff8ba498c44cdc952a55c436a4c",
+    "native": {
+      "x": 17,
+      "y": 19,
+      "w": 47,
+      "h": 48,
+      "n": 1235
+    },
+    "nominalBefore": 39,
+    "nominalAfter": 33,
+    "before": {
+      "w": 38,
+      "h": 39,
+      "area": 832,
+      "foot": 0
+    },
+    "after": {
+      "w": 31,
+      "h": 33,
+      "area": 586,
+      "foot": 0
+    },
+    "unity": "0c46a1813b86261c3c201db664886c7e80ed646ae0a3d6ba279de770baee7c8f"
+  },
+  {
+    "id": "enemy_goblin_warchief",
+    "name": "Goblin Warchief",
+    "size": "size_medium",
+    "boss": false,
+    "family": "biped",
+    "sheet": [
+      1280,
+      480
+    ],
+    "referenceHeight": 48,
+    "source": "arte-hd/arte/criaturas/enemy_goblin_warchief.webp",
+    "asset": "678095834466076b3bf7a0f176ca9eb9d48cdffe979ffc8a97acc6e234343dd6",
+    "shape": "448dba45573fe1f58c808a350b331eac8a1e5fc16feb873232b45509842b7b45",
+    "native": {
+      "x": 20,
+      "y": 20,
+      "w": 40,
+      "h": 46,
+      "n": 985
+    },
+    "nominalBefore": 39,
+    "nominalAfter": 39,
+    "before": {
+      "w": 33,
+      "h": 38,
+      "area": 664,
+      "foot": 0
+    },
+    "after": {
+      "w": 33,
+      "h": 38,
+      "area": 664,
+      "foot": 0
+    },
+    "unity": "bc35099b984994c764cc91a8fd4eb108986fc437bb60b019e6a692c83d3fa686"
+  },
+  {
+    "id": "enemy_gravedelver_artificer_lord",
+    "name": "Gravedelver Artificer Lord",
+    "size": "size_large",
+    "boss": true,
+    "family": "biped",
+    "sheet": [
+      1280,
+      480
+    ],
+    "referenceHeight": 48,
+    "source": "arte-hd/arte/criaturas/enemy_gravedelver_artificer_lord.webp",
+    "asset": "55052fb8715330badc2842335b93c977aa876d6844ac6061b996914be8f01207",
+    "shape": "65eb30ece3b92f1570b1a6b4bb14b6641ee5b9809d49c051780e432180395c1c",
+    "native": {
+      "x": 21,
+      "y": 19,
+      "w": 37,
+      "h": 48,
+      "n": 1168
+    },
+    "nominalBefore": 63,
+    "nominalAfter": 53,
+    "before": {
+      "w": 48,
+      "h": 63,
+      "area": 2021,
+      "foot": 0
+    },
+    "after": {
+      "w": 41,
+      "h": 53,
+      "area": 1430,
+      "foot": 0
+    },
+    "unity": "7ee25c2b51bd315fe9af41bb3bb02f34547c78d7f9ebebb76b1290423bf11f7b"
+  },
+  {
+    "id": "enemy_gravedelver_crossbowman",
+    "name": "Gravedelver Crossbowman",
+    "size": "size_medium",
+    "boss": false,
+    "family": "biped",
+    "sheet": [
+      1280,
+      560
+    ],
+    "referenceHeight": 48,
+    "source": "arte-hd/arte/criaturas/enemy_gravedelver_crossbowman.webp",
+    "asset": "7d76e4374f707d1fe271b75f955dc4ddfe7f886d640e48e79a32120c4ca52348",
+    "shape": "2a18a8ca10a76a4475e0a2f0f7352f301e69aa00b84d6debcfb11c42b1d834bc",
+    "native": {
+      "x": 17,
+      "y": 19,
+      "w": 45,
+      "h": 48,
+      "n": 1431
+    },
+    "nominalBefore": 39,
+    "nominalAfter": 39,
+    "before": {
+      "w": 36,
+      "h": 39,
+      "area": 942,
+      "foot": 0
+    },
+    "after": {
+      "w": 36,
+      "h": 39,
+      "area": 942,
+      "foot": 0
+    },
+    "unity": "af1ff151b234d3fe836e4b7eb06509f1ca4fb87a06bb168c23ffab86eeb9d1ed"
+  },
+  {
+    "id": "enemy_gravedelver_runepriest",
+    "name": "Gravedelver Runepriest",
+    "size": "size_medium",
+    "boss": false,
+    "family": "mantle",
+    "sheet": [
+      1280,
+      560
+    ],
+    "referenceHeight": 32,
+    "source": "arte-hd/arte/criaturas/enemy_gravedelver_runepriest.webp",
+    "asset": "f235037eed7728193965d38274dab46087ec27a21888e4a767d41ed9d33f7900",
+    "shape": "90b002b421795772c9cb9851bec6d52332257ad2e0731dffbd28e669d8fc7276",
+    "native": {
+      "x": 10,
+      "y": 35,
+      "w": 60,
+      "h": 32,
+      "n": 925
+    },
+    "nominalBefore": 39,
+    "nominalAfter": 39,
+    "before": {
+      "w": 74,
+      "h": 39,
+      "area": 1391,
+      "foot": 0
+    },
+    "after": {
+      "w": 74,
+      "h": 39,
+      "area": 1391,
+      "foot": 0
+    },
+    "unity": "7c4e194163ceac5412e3c160cef6df92bf0fe07be3b0722cde9ec8f894bf22e6"
+  },
+  {
+    "id": "enemy_gravedelver_warder",
+    "name": "Gravedelver Warder",
+    "size": "size_medium",
+    "boss": false,
+    "family": "hover",
+    "sheet": [
+      1280,
+      480
+    ],
+    "referenceHeight": 48,
+    "source": "arte-hd/arte/criaturas/enemy_gravedelver_warder.webp",
+    "asset": "4a6cca94e32782a9d314a08d45b7a976a884e226ef24c7ea33eba84c82357c42",
+    "shape": "1092c410c8853acd4405b8062779de95624b1ff709dd8c2e64cfa45451749303",
+    "native": {
+      "x": 28,
+      "y": 19,
+      "w": 23,
+      "h": 48,
+      "n": 621
+    },
+    "nominalBefore": 39,
+    "nominalAfter": 39,
+    "before": {
+      "w": 18,
+      "h": 39,
+      "area": 413,
+      "foot": 0
+    },
+    "after": {
+      "w": 18,
+      "h": 39,
+      "area": 413,
+      "foot": 0
+    },
+    "unity": "44e49793a072b6ff0c1dfc784d044a2e2aa065d00cc33332d95cfc3d574893bf"
+  },
+  {
+    "id": "enemy_gravelborn_twins",
+    "name": "Gravelborn Twins",
+    "size": "size_large",
+    "boss": false,
+    "family": "biped",
+    "sheet": [
+      1280,
+      560
+    ],
+    "referenceHeight": 48,
+    "source": "arte-hd/arte/criaturas/enemy_gravelborn_twins.webp",
+    "asset": "48d6ad829f4e80075faf91ce93a39ba81c70bb1783d02ab87b4c7966969e8fb8",
+    "shape": "4ed5a891d855031dfd928b75ad25bb3c32f8e8be9453fb2c6be97f0a1fa2eea2",
+    "native": {
+      "x": 20,
+      "y": 19,
+      "w": 40,
+      "h": 48,
+      "n": 1259
+    },
+    "nominalBefore": 39,
+    "nominalAfter": 53,
+    "before": {
+      "w": 33,
+      "h": 39,
+      "area": 828,
+      "foot": 0
+    },
+    "after": {
+      "w": 44,
+      "h": 53,
+      "area": 1533,
+      "foot": 0
+    },
+    "unity": "ebe02cdd6222746eae70f5a24645576085b7e2dab3f64b9fe635b7f690c6bd75"
+  },
+  {
+    "id": "enemy_grimfang_packleader",
+    "name": "Grimfang Packleader",
+    "size": "size_medium",
+    "boss": false,
+    "family": "beast",
+    "sheet": [
+      1280,
+      480
+    ],
+    "referenceHeight": 48,
+    "source": "arte-hd/arte/criaturas/enemy_grimfang_packleader.webp",
+    "asset": "d159f0c7b9a4b631a775f5bfb03f0877c3d49f3a482e2cb647ce0a7c0e2c0c05",
+    "shape": "efd8fa9d2d0216a86c7c7623a1ad4bc24ee26011a5fb3d7fce9a5a8f24117875",
+    "native": {
+      "x": 23,
+      "y": 19,
+      "w": 33,
+      "h": 48,
+      "n": 891
+    },
+    "nominalBefore": 39,
+    "nominalAfter": 39,
+    "before": {
+      "w": 27,
+      "h": 39,
+      "area": 585,
+      "foot": 0
+    },
+    "after": {
+      "w": 27,
+      "h": 39,
+      "area": 585,
+      "foot": 0
+    },
+    "unity": "f21833db586f9c4c8217f21bab83f16c077c7937b51081ea8c64b9837c5c70b7"
+  },
+  {
+    "id": "enemy_heralds_hand",
+    "name": "Herald's Hand",
+    "size": "size_huge",
+    "boss": false,
+    "family": "biped",
+    "sheet": [
+      1280,
+      480
+    ],
+    "referenceHeight": 40,
+    "source": "arte-hd/arte/criaturas/enemy_heralds_hand.webp",
+    "asset": "70816f39a3981914a046efbb497910f6fbc21413a5c7804b41a228657c4ce06f",
+    "shape": "fb69bdacf12fdceaec554dd1a1917891a340940d9e6f9a0b4a7ca8420e82fe88",
+    "native": {
+      "x": 10,
+      "y": 27,
+      "w": 60,
+      "h": 40,
+      "n": 1247
+    },
+    "nominalBefore": 39,
+    "nominalAfter": 70,
+    "before": {
+      "w": 58,
+      "h": 39,
+      "area": 1149,
+      "foot": 0
+    },
+    "after": {
+      "w": 105,
+      "h": 70,
+      "area": 3825,
+      "foot": 0
+    },
+    "unity": "d78865c152f32d5812d2d29a54287006f43606ad68cfa2d4a515187a7bb57a2e"
+  },
+  {
+    "id": "enemy_hoardmaw",
+    "name": "Hoardmaw",
+    "size": "size_medium",
+    "boss": false,
+    "family": "biped",
+    "sheet": [
+      1280,
+      480
+    ],
+    "referenceHeight": 46,
+    "source": "arte-hd/arte/criaturas/enemy_hoardmaw.webp",
+    "asset": "8a134f84b147593a544bf7ff9ad39b2a4fa7648df556f645bf843ce7cf641d74",
+    "shape": "d2480959cbf093a08d73df6a969b6cd25f805f9ce0918e91fdbdc488c8eb6096",
+    "native": {
+      "x": 9,
+      "y": 21,
+      "w": 62,
+      "h": 46,
+      "n": 1943
+    },
+    "nominalBefore": 39,
+    "nominalAfter": 39,
+    "before": {
+      "w": 52,
+      "h": 39,
+      "area": 1395,
+      "foot": 0
+    },
+    "after": {
+      "w": 52,
+      "h": 39,
+      "area": 1395,
+      "foot": 0
+    },
+    "unity": "94e0dc6cb2d4a83acbadd2e0e48d566162ea15af79cf62905b3ff83d0e31b9bc"
+  },
+  {
+    "id": "enemy_kobold_sentry",
+    "name": "Kobold Sentry",
+    "size": "size_small",
+    "boss": false,
+    "family": "biped",
+    "sheet": [
+      1280,
+      560
+    ],
+    "referenceHeight": 48,
+    "source": "arte-hd/arte/criaturas/enemy_kobold_sentry.webp",
+    "asset": "e1e6b8c1c56a207748676a36e678f05287359666dbcb100dc25cb4c0ca38121d",
+    "shape": "6bbb8673555323cbc5a2e01d3c13c3a42862983d89bd6c00f06ccdff073b4e91",
+    "native": {
+      "x": 16,
+      "y": 19,
+      "w": 48,
+      "h": 48,
+      "n": 1218
+    },
+    "nominalBefore": 39,
+    "nominalAfter": 33,
+    "before": {
+      "w": 39,
+      "h": 39,
+      "area": 800,
+      "foot": 0
+    },
+    "after": {
+      "w": 32,
+      "h": 33,
+      "area": 571,
+      "foot": 0
+    },
+    "unity": "fc1d21602707db38372aa868a47103c81f56a12941b5e68cae8bbe361473b400"
+  },
+  {
+    "id": "enemy_kobold_trapmaster",
+    "name": "Kobold Trapmaster",
+    "size": "size_small",
+    "boss": false,
+    "family": "biped",
+    "sheet": [
+      1280,
+      560
+    ],
+    "referenceHeight": 48,
+    "source": "arte-hd/arte/criaturas/enemy_kobold_trapmaster.webp",
+    "asset": "937b9967e6a29800986419174a71560544c2f74644b253d6679fed4b518c4d26",
+    "shape": "016f5ce8e8ffab1670391f321d7c3e916f5826cf31b8b2a950832b7399c224fe",
+    "native": {
+      "x": 15,
+      "y": 19,
+      "w": 50,
+      "h": 48,
+      "n": 1259
+    },
+    "nominalBefore": 39,
+    "nominalAfter": 33,
+    "before": {
+      "w": 41,
+      "h": 39,
+      "area": 840,
+      "foot": 0
+    },
+    "after": {
+      "w": 35,
+      "h": 33,
+      "area": 598,
+      "foot": 0
+    },
+    "unity": "1d965fc92ad9eb12c74f022b0a346955db43a41c875718a755f7ef90e7369783"
+  },
+  {
+    "id": "enemy_lake_lurker",
+    "name": "Lake Lurker",
+    "size": "size_medium",
+    "boss": false,
+    "family": "biped",
+    "sheet": [
+      1280,
+      480
+    ],
+    "referenceHeight": 48,
+    "source": "arte-hd/arte/criaturas/enemy_lake_lurker.webp",
+    "asset": "9290d6b76957e299175e3e2341239ae179373ecf1d2f7d6d52737f6f023cf394",
+    "shape": "03baa387ec09227eae66f2e57e6b4d93a3d08458eb0a03bcb06dac173f6f367b",
+    "native": {
+      "x": 20,
+      "y": 19,
+      "w": 40,
+      "h": 48,
+      "n": 1318
+    },
+    "nominalBefore": 39,
+    "nominalAfter": 39,
+    "before": {
+      "w": 33,
+      "h": 39,
+      "area": 868,
+      "foot": 0
+    },
+    "after": {
+      "w": 33,
+      "h": 39,
+      "area": 868,
+      "foot": 0
+    },
+    "unity": "b21828e83208772878e5ffb393ba307770c19f64effeb53688a15f1d5e135ac1"
+  },
+  {
+    "id": "enemy_magma_slug",
+    "name": "Magma Slug",
+    "size": "size_large",
+    "boss": false,
+    "family": "soft",
+    "sheet": [
+      1280,
+      480
+    ],
+    "referenceHeight": 48,
+    "source": "arte-hd/arte/criaturas/enemy_magma_slug.webp",
+    "asset": "f816ac63e2fe58e71fde113aa6bac6a0ac9ec6ff4af54cf92e9d4695c4b28e6a",
+    "shape": "c309bc0b8d0c1702934884f7ea6143231557008d9893c11aed8c70ea55864f4b",
+    "native": {
+      "x": 12,
+      "y": 19,
+      "w": 57,
+      "h": 48,
+      "n": 1786
+    },
+    "nominalBefore": 39,
+    "nominalAfter": 53,
+    "before": {
+      "w": 45,
+      "h": 39,
+      "area": 1177,
+      "foot": 0
+    },
+    "after": {
+      "w": 63,
+      "h": 53,
+      "area": 2173,
+      "foot": 0
+    },
+    "unity": "cad2dc8caef0c11030a0f5a8e789f3cb049e91b267dc92173a4184895b1b8720"
+  },
+  {
+    "id": "enemy_mindbound_thrall",
+    "name": "Mindbound Thrall",
+    "size": "size_medium",
+    "boss": false,
+    "family": "biped",
+    "sheet": [
+      1280,
+      480
+    ],
+    "referenceHeight": 48,
+    "source": "arte-hd/arte/criaturas/enemy_mindbound_thrall.webp",
+    "asset": "f7d4d86a4c97f55a4e8bb7110f028b7e079ad00aba31939561a0b8d7167b405b",
+    "shape": "7965f3d411eb0f64c5b1d6e1d2cb2812d9db60bc400665c6899713fc1e23f144",
+    "native": {
+      "x": 26,
+      "y": 19,
+      "w": 29,
+      "h": 48,
+      "n": 882
+    },
+    "nominalBefore": 39,
+    "nominalAfter": 39,
+    "before": {
+      "w": 24,
+      "h": 39,
+      "area": 584,
+      "foot": 0
+    },
+    "after": {
+      "w": 24,
+      "h": 39,
+      "area": 584,
+      "foot": 0
+    },
+    "unity": "e24ffd6e451e8de6bef761fe892b3ffc65463e122cbf4420fa17b668efc2dd10"
+  },
+  {
+    "id": "enemy_mirror_golem",
+    "name": "Mirror Golem",
+    "size": "size_large",
+    "boss": false,
+    "family": "biped",
+    "sheet": [
+      1280,
+      480
+    ],
+    "referenceHeight": 48,
+    "source": "arte-hd/arte/criaturas/enemy_mirror_golem.webp",
+    "asset": "234c10dba8c1993ce8b0a0cd868a2cf75657216dbb22d847600ba78862379b9e",
+    "shape": "384c99782610fb00b944c77aa154e37a8bbcf9f0eb41684cd16b41c138ea7e53",
+    "native": {
+      "x": 19,
+      "y": 19,
+      "w": 42,
+      "h": 48,
+      "n": 1342
+    },
+    "nominalBefore": 39,
+    "nominalAfter": 53,
+    "before": {
+      "w": 35,
+      "h": 39,
+      "area": 896,
+      "foot": 0
+    },
+    "after": {
+      "w": 46,
+      "h": 53,
+      "area": 1641,
+      "foot": 0
+    },
+    "unity": "6af12260062932231e1994d378129fd6377f087a59429004c8ada3c85677d005"
+  },
+  {
+    "id": "enemy_mirrorfin_shoal",
+    "name": "Mirrorfin Shoal",
+    "size": "size_tiny",
+    "boss": false,
+    "family": "hover",
+    "sheet": [
+      1280,
+      480
+    ],
+    "referenceHeight": 45,
+    "source": "arte-hd/arte/criaturas/enemy_mirrorfin_shoal.webp",
+    "asset": "7c916b518e8a6ac0915a0273264db5bc14638411f650fca93207729006ffface",
+    "shape": "e65e8e4f52f5cb666cecf83ae1f96dc20d3a9c71337eca31e4aadc189d71e216",
+    "native": {
+      "x": 11,
+      "y": 22,
+      "w": 58,
+      "h": 45,
+      "n": 356
+    },
+    "nominalBefore": 39,
+    "nominalAfter": 25,
+    "before": {
+      "w": 51,
+      "h": 39,
+      "area": 261,
+      "foot": 0
+    },
+    "after": {
+      "w": 31,
+      "h": 25,
+      "area": 100,
+      "foot": 0
+    },
+    "unity": "60c7c20979701ceada95ff21cb85702b18bdf76be03d9973ecefb51c0d3fc604"
+  },
+  {
+    "id": "enemy_mushroom_puffball",
+    "name": "Mushroom Puffball",
+    "size": "size_small",
+    "boss": false,
+    "family": "crawler",
+    "sheet": [
+      1280,
+      480
+    ],
+    "referenceHeight": 48,
+    "source": "arte-hd/arte/criaturas/enemy_mushroom_puffball.webp",
+    "asset": "f59badd2ee6c52a71c7d88ed742ecc7992cffbb43e9b921e6b3e9a8806381507",
+    "shape": "35c43d5ef672648597d355ced9dbbd645711821b0d43762f5d956f9615a160f9",
+    "native": {
+      "x": 18,
+      "y": 19,
+      "w": 43,
+      "h": 48,
+      "n": 1563
+    },
+    "nominalBefore": 39,
+    "nominalAfter": 33,
+    "before": {
+      "w": 35,
+      "h": 39,
+      "area": 1041,
+      "foot": 0
+    },
+    "after": {
+      "w": 30,
+      "h": 33,
+      "area": 746,
+      "foot": 0
+    },
+    "unity": "09456871650802d93a9a48c697bc3e7ba0d001a63bd4adbcdacfe1abbd13a6d8"
+  },
+  {
+    "id": "enemy_mycelial_warden",
+    "name": "Mycelial Warden",
+    "size": "size_large",
+    "boss": false,
+    "family": "biped",
+    "sheet": [
+      1280,
+      480
+    ],
+    "referenceHeight": 48,
+    "source": "arte-hd/arte/criaturas/enemy_mycelial_warden.webp",
+    "asset": "273a7a0b3c6aca7d9a68c2faaab96c448e433d7194f81475eff166b548163ea2",
+    "shape": "a83ae27c11ce51b8cfa524870e3a323a10beff14cf478c2008a48982d984c43e",
+    "native": {
+      "x": 20,
+      "y": 19,
+      "w": 39,
+      "h": 48,
+      "n": 1252
+    },
+    "nominalBefore": 39,
+    "nominalAfter": 53,
+    "before": {
+      "w": 32,
+      "h": 39,
+      "area": 819,
+      "foot": 0
+    },
+    "after": {
+      "w": 43,
+      "h": 53,
+      "area": 1537,
+      "foot": 0
+    },
+    "unity": "1b99e069a5de964ded8c99d94f49ce1e16b166a8fbf5415c53d8080732a65333"
+  },
+  {
+    "id": "enemy_night_haunt",
+    "name": "Night Haunt",
+    "size": "size_medium",
+    "boss": false,
+    "family": "mantle",
+    "sheet": [
+      1280,
+      480
+    ],
+    "referenceHeight": 48,
+    "source": "arte-hd/arte/criaturas/enemy_night_haunt.webp",
+    "asset": "ccdfd7d0196dd69289e07b68cc9df262962959ec0dd2838c6ad4cf6977ae7c3d",
+    "shape": "fda3e8ea98bbb581247b0d87aa877308f70e6b0ef581bc524e177add0f99e006",
+    "native": {
+      "x": 25,
+      "y": 19,
+      "w": 31,
+      "h": 48,
+      "n": 721
+    },
+    "nominalBefore": 39,
+    "nominalAfter": 39,
+    "before": {
+      "w": 26,
+      "h": 39,
+      "area": 486,
+      "foot": 0
+    },
+    "after": {
+      "w": 26,
+      "h": 39,
+      "area": 486,
+      "foot": 0
+    },
+    "unity": "5da9deed8297fb33e36104c92f98e4271438d227dd2c46e13a9b8a2180963b54"
+  },
+  {
+    "id": "enemy_ninrorin_echo_warrior",
+    "name": "Ninrorin Echo Warrior",
+    "size": "size_medium",
+    "boss": false,
+    "family": "biped",
+    "sheet": [
+      1280,
+      480
+    ],
+    "referenceHeight": 48,
+    "source": "arte-hd/arte/criaturas/enemy_ninrorin_echo_warrior.webp",
+    "asset": "b938060b5115787d6c8f7e24876d9f4af640ca7c2e50081aaf39a1888710bd88",
+    "shape": "b7e71251ebe081ca06fa15b9f4ba516256753e97ba72db8beaeec840dec3e248",
+    "native": {
+      "x": 16,
+      "y": 19,
+      "w": 47,
+      "h": 48,
+      "n": 986
+    },
+    "nominalBefore": 39,
+    "nominalAfter": 39,
+    "before": {
+      "w": 38,
+      "h": 39,
+      "area": 655,
+      "foot": 0
+    },
+    "after": {
+      "w": 38,
+      "h": 39,
+      "area": 655,
+      "foot": 0
+    },
+    "unity": "93c34634c7a8ae2bcb72bc4c22c58fa321ea74f80f8e62635e51cbd9d22cb622"
+  },
+  {
+    "id": "enemy_ninrorin_phantom",
+    "name": "Ninrorin Phantom",
+    "size": "size_medium",
+    "boss": false,
+    "family": "mantle",
+    "sheet": [
+      1280,
+      480
+    ],
+    "referenceHeight": 48,
+    "source": "arte-hd/arte/criaturas/enemy_ninrorin_phantom.webp",
+    "asset": "13068d20db38cc8a2062314ee6a55e3817b5d0b51e542411d305b0c9df0413b0",
+    "shape": "7a6e6e3d9453a5d36643c31d53ed0b493befc3f37bf9d9c06168853dc2571227",
+    "native": {
+      "x": 20,
+      "y": 19,
+      "w": 39,
+      "h": 48,
+      "n": 980
+    },
+    "nominalBefore": 39,
+    "nominalAfter": 39,
+    "before": {
+      "w": 32,
+      "h": 39,
+      "area": 643,
+      "foot": 0
+    },
+    "after": {
+      "w": 32,
+      "h": 39,
+      "area": 643,
+      "foot": 0
+    },
+    "unity": "ae9b16d3c0f46fb7689a1f20b783ecafaeb50a553226fe84a075ea4dfff8fda6"
+  },
+  {
+    "id": "enemy_nyx_shade_elemental",
+    "name": "Nyx Shade",
+    "size": "size_medium",
+    "boss": false,
+    "family": "biped",
+    "sheet": [
+      1280,
+      480
+    ],
+    "referenceHeight": 37,
+    "source": "arte-hd/arte/criaturas/enemy_nyx_shade_elemental.webp",
+    "asset": "461648df06085ed9ea97410a06a7e19630ee5ac8a95f34e7c866f6489f81c737",
+    "shape": "0da40aec20493d6716d405836b11a382ff55946a96f6986d19f5b70aa2298b63",
+    "native": {
+      "x": 9,
+      "y": 30,
+      "w": 61,
+      "h": 37,
+      "n": 951
+    },
+    "nominalBefore": 39,
+    "nominalAfter": 39,
+    "before": {
+      "w": 65,
+      "h": 38,
+      "area": 1038,
+      "foot": -1
+    },
+    "after": {
+      "w": 65,
+      "h": 38,
+      "area": 1038,
+      "foot": -1
+    },
+    "unity": "14e97153b2b619bd4759fc73153c3a492dbf54eb0c05fcb0b91be808f9a5fa49"
+  },
+  {
+    "id": "enemy_orc_berserker",
+    "name": "Orc Berserker",
+    "size": "size_medium",
+    "boss": false,
+    "family": "biped",
+    "sheet": [
+      1280,
+      480
+    ],
+    "referenceHeight": 31,
+    "source": "arte-hd/arte/criaturas/enemy_orc_berserker.webp",
+    "asset": "bd709db4860f4619bf280fef8e723b7b312ef0cf26ca89ffe7a7833137baee35",
+    "shape": "2ffa10d44fecc83fe068367202263a1bce14496f00f9d2847c685ffa570ef164",
+    "native": {
+      "x": 10,
+      "y": 36,
+      "w": 60,
+      "h": 31,
+      "n": 1089
+    },
+    "nominalBefore": 39,
+    "nominalAfter": 39,
+    "before": {
+      "w": 75,
+      "h": 40,
+      "area": 1733,
+      "foot": 1
+    },
+    "after": {
+      "w": 75,
+      "h": 40,
+      "area": 1733,
+      "foot": 1
+    },
+    "unity": "d79ab83fc5d90f9339dca9b686c1ddfa9a9162306132ae3ab4669a85983eb498"
+  },
+  {
+    "id": "enemy_orc_drummer",
+    "name": "Orc War-Drummer",
+    "size": "size_medium",
+    "boss": false,
+    "family": "biped",
+    "sheet": [
+      1280,
+      480
+    ],
+    "referenceHeight": 48,
+    "source": "arte-hd/arte/criaturas/enemy_orc_drummer.webp",
+    "asset": "45bce90ac743d051bd7f3935d8a83cf2f25d7e45a306d8a0f3246869daaec13c",
+    "shape": "cd91639f8aa57878df458238eba0e68b20466943460d7e360d77344a31774408",
+    "native": {
+      "x": 20,
+      "y": 19,
+      "w": 40,
+      "h": 48,
+      "n": 1366
+    },
+    "nominalBefore": 39,
+    "nominalAfter": 39,
+    "before": {
+      "w": 32,
+      "h": 39,
+      "area": 899,
+      "foot": 0
+    },
+    "after": {
+      "w": 32,
+      "h": 39,
+      "area": 899,
+      "foot": 0
+    },
+    "unity": "4451f1c9342e536116254ed043b20f4ea262e74869b8d0ad7d4d46bb996cad33"
+  },
+  {
+    "id": "enemy_orc_grunt",
+    "name": "Orc Grunt",
+    "size": "size_medium",
+    "boss": false,
+    "family": "biped",
+    "sheet": [
+      1280,
+      480
+    ],
+    "referenceHeight": 48,
+    "source": "arte-hd/arte/criaturas/enemy_orc_grunt.webp",
+    "asset": "d85691f0e92bccf8d898099c68763c21967e811ffb73d6cc74dc0e1bf42d3758",
+    "shape": "d58cec7c398000471ddc5a0490f7f5d8ed816309e663e3e7c1e0d9d5ff6a6098",
+    "native": {
+      "x": 20,
+      "y": 19,
+      "w": 38,
+      "h": 48,
+      "n": 1109
+    },
+    "nominalBefore": 39,
+    "nominalAfter": 39,
+    "before": {
+      "w": 31,
+      "h": 39,
+      "area": 738,
+      "foot": 0
+    },
+    "after": {
+      "w": 31,
+      "h": 39,
+      "area": 738,
+      "foot": 0
+    },
+    "unity": "b71a98c301466429dc0f35a07b2625b3e24cd2a9359c916bc45cb56e92baf91f"
+  },
+  {
+    "id": "enemy_orc_warlord",
+    "name": "Orc Warlord",
+    "size": "size_large",
+    "boss": false,
+    "family": "biped",
+    "sheet": [
+      1280,
+      480
+    ],
+    "referenceHeight": 48,
+    "source": "arte-hd/arte/criaturas/enemy_orc_warlord.webp",
+    "asset": "31f4d823d5b55abbb5a535ef7d54405be82243c8c7812e257ccebebc51572b03",
+    "shape": "07dd3b857be29207f18c16d4c5029639549937a30d55d00e237d83521de74e52",
+    "native": {
+      "x": 18,
+      "y": 19,
+      "w": 44,
+      "h": 48,
+      "n": 1205
+    },
+    "nominalBefore": 39,
+    "nominalAfter": 53,
+    "before": {
+      "w": 35,
+      "h": 38,
+      "area": 789,
+      "foot": 0
+    },
+    "after": {
+      "w": 48,
+      "h": 53,
+      "area": 1451,
+      "foot": 0
+    },
+    "unity": "6c546fff7bae9cbe5c248ab517292e194078a9be32d642e1b44181a24837376c"
+  },
+  {
+    "id": "enemy_packlord_ruvash",
+    "name": "Packlord Ruvash",
+    "size": "size_medium",
+    "boss": false,
+    "family": "biped",
+    "sheet": [
+      1280,
+      480
+    ],
+    "referenceHeight": 48,
+    "source": "arte-hd/arte/criaturas/enemy_packlord_ruvash.webp",
+    "asset": "ca3ef057c569b3a551b88577f68d152da20af87f9a81350e090527ddb97eea60",
+    "shape": "05a0e686ad81fa4a4a442b2eaebf9f909a7cf830cb009943b2a7528b58173595",
+    "native": {
+      "x": 18,
+      "y": 19,
+      "w": 43,
+      "h": 48,
+      "n": 1552
+    },
+    "nominalBefore": 39,
+    "nominalAfter": 39,
+    "before": {
+      "w": 35,
+      "h": 39,
+      "area": 1028,
+      "foot": 0
+    },
+    "after": {
+      "w": 35,
+      "h": 39,
+      "area": 1028,
+      "foot": 0
+    },
+    "unity": "dd1811f6c0a15c687059fdc4c3859286906b81cf77863abb49b9fb468a201507"
+  },
+  {
+    "id": "enemy_pale_grub",
+    "name": "Pale Grub",
+    "size": "size_small",
+    "boss": false,
+    "family": "soft",
+    "sheet": [
+      1280,
+      480
+    ],
+    "referenceHeight": 45,
+    "source": "arte-hd/arte/criaturas/enemy_pale_grub.webp",
+    "asset": "32ca051857c0c9c8f21a3adbbe79cc727d51ea9804408edf8f2e124e70c08eae",
+    "shape": "6f8f8d85d4356d317633dcc704837fe1a0efdbf1954e83129183f5ef0e582bde",
+    "native": {
+      "x": 10,
+      "y": 22,
+      "w": 61,
+      "h": 45,
+      "n": 1922
+    },
+    "nominalBefore": 39,
+    "nominalAfter": 33,
+    "before": {
+      "w": 51,
+      "h": 39,
+      "area": 1423,
+      "foot": 0
+    },
+    "after": {
+      "w": 45,
+      "h": 33,
+      "area": 1047,
+      "foot": 0
+    },
+    "unity": "999ee0341abb4c75ee39d6a70538f2687badf5dabdb03d608d31febbbf0f65b1"
+  },
+  {
+    "id": "enemy_reality_render",
+    "name": "Reality Render",
+    "size": "size_large",
+    "boss": false,
+    "family": "tendril",
+    "sheet": [
+      1280,
+      480
+    ],
+    "referenceHeight": 48,
+    "source": "arte-hd/arte/criaturas/enemy_reality_render.webp",
+    "asset": "1d666b2f52f375882cf7d9e097071365765e837757d4a30fb93c82cfc9684f8e",
+    "shape": "526b5a95bd657c1b33501273c84689851c9a66f14710aad7fa14feb7c5249eac",
+    "native": {
+      "x": 20,
+      "y": 20,
+      "w": 39,
+      "h": 47,
+      "n": 1112
+    },
+    "nominalBefore": 39,
+    "nominalAfter": 53,
+    "before": {
+      "w": 30,
+      "h": 38,
+      "area": 724,
+      "foot": 0
+    },
+    "after": {
+      "w": 43,
+      "h": 52,
+      "area": 1355,
+      "foot": 0
+    },
+    "unity": "d0a1cee50e5888130cae7b413db36004246989d47afdd2aa00de2885856de944"
+  },
+  {
+    "id": "enemy_rime_stalker",
+    "name": "Rime Stalker",
+    "size": "size_medium",
+    "boss": false,
+    "family": "beast",
+    "sheet": [
+      1280,
+      480
+    ],
+    "referenceHeight": 48,
+    "source": "arte-hd/arte/criaturas/enemy_rime_stalker.webp",
+    "asset": "11fe26ff0a12079b9f3079f282eac9a9a6042e54e4e31755a2a41fc3855a4bbd",
+    "shape": "87aed644582eb59ca408c19bd1b39b8c1e6de21439b3263faa83218c2e745de5",
+    "native": {
+      "x": 11,
+      "y": 19,
+      "w": 56,
+      "h": 48,
+      "n": 1482
+    },
+    "nominalBefore": 39,
+    "nominalAfter": 39,
+    "before": {
+      "w": 44,
+      "h": 39,
+      "area": 977,
+      "foot": 0
+    },
+    "after": {
+      "w": 44,
+      "h": 39,
+      "area": 977,
+      "foot": 0
+    },
+    "unity": "89e692b056087673522880da9b903983b198832f62c9b487d611ed12eb03bbab"
+  },
+  {
+    "id": "enemy_rimelock_colossus",
+    "name": "Rimelock Colossus",
+    "size": "size_huge",
+    "boss": true,
+    "family": "biped",
+    "sheet": [
+      1280,
+      480
+    ],
+    "referenceHeight": 48,
+    "source": "arte-hd/arte/criaturas/enemy_rimelock_colossus.webp",
+    "asset": "9250ca6fa4f6b0ff73975732a1efa34267ded994db02fbff7b9a8e33db0a3720",
+    "shape": "5086fca1469b2972453af592d0c57c8afd6c631c3c5971fd7cc8ae490c59fae0",
+    "native": {
+      "x": 17,
+      "y": 19,
+      "w": 46,
+      "h": 48,
+      "n": 1535
+    },
+    "nominalBefore": 63,
+    "nominalAfter": 70,
+    "before": {
+      "w": 61,
+      "h": 63,
+      "area": 2632,
+      "foot": 0
+    },
+    "after": {
+      "w": 67,
+      "h": 70,
+      "area": 3284,
+      "foot": 0
+    },
+    "unity": "ac86b411ff9d9dac4a9d1ea53b3aa783d2cd49e1f4a0e79f87c56156cb482791"
+  },
+  {
+    "id": "enemy_roost_cave_bat",
+    "name": "Roost Cave Bat",
+    "size": "size_tiny",
+    "boss": false,
+    "family": "wing",
+    "sheet": [
+      1280,
+      480
+    ],
+    "referenceHeight": 30,
+    "source": "arte-hd/arte/criaturas/enemy_roost_cave_bat.webp",
+    "asset": "3dc892c891b34c9eb4292f48b24f68bbc06d7b30fdd481d6989d696b708a344c",
+    "shape": "6571926a365a996b6f868e070655aac67b3febb6d59b759bba48da5d949e661e",
+    "native": {
+      "x": 10,
+      "y": 37,
+      "w": 60,
+      "h": 30,
+      "n": 825
+    },
+    "nominalBefore": 39,
+    "nominalAfter": 25,
+    "before": {
+      "w": 78,
+      "h": 39,
+      "area": 1417,
+      "foot": 0
+    },
+    "after": {
+      "w": 51,
+      "h": 25,
+      "area": 579,
+      "foot": 0
+    },
+    "unity": "4da1e03ca46566464a28e65570ee7517d942c09f9d377d9fc32e09de67995f8f"
+  },
+  {
+    "id": "enemy_rot_beetle",
+    "name": "Rot Beetle",
+    "size": "size_small",
+    "boss": false,
+    "family": "crawler",
+    "sheet": [
+      1280,
+      480
+    ],
+    "referenceHeight": 47,
+    "source": "arte-hd/arte/criaturas/enemy_rot_beetle.webp",
+    "asset": "ed0a7ff8f60b29a649fd2536378cba656d4b473fe1cb9f833e8ae7ab4fabef93",
+    "shape": "0538f0d1db4b1f96d7a1e938886d02bdeb5f10d01b23c8647805d7990eb835fe",
+    "native": {
+      "x": 10,
+      "y": 20,
+      "w": 60,
+      "h": 47,
+      "n": 1732
+    },
+    "nominalBefore": 39,
+    "nominalAfter": 33,
+    "before": {
+      "w": 50,
+      "h": 38,
+      "area": 1182,
+      "foot": -1
+    },
+    "after": {
+      "w": 42,
+      "h": 33,
+      "area": 862,
+      "foot": 0
+    },
+    "unity": "c88365c3e523c6b94e54fff11fe9c59dcbb300a20f277c209ea637aa3964a755"
+  },
+  {
+    "id": "enemy_rotcap_cluster",
+    "name": "Rotcap Cluster",
+    "size": "size_small",
+    "boss": false,
+    "family": "tendril",
+    "sheet": [
+      1280,
+      480
+    ],
+    "referenceHeight": 48,
+    "source": "arte-hd/arte/criaturas/enemy_rotcap_cluster.webp",
+    "asset": "843573ce619fc1467192418f787332428a968a9d7ebe818c18617a263d6d4a0c",
+    "shape": "67631f65427db53bb7bb61b3517f14ad71cd1756dc578adf4aba2c6f4fded2a0",
+    "native": {
+      "x": 17,
+      "y": 19,
+      "w": 45,
+      "h": 48,
+      "n": 1467
+    },
+    "nominalBefore": 39,
+    "nominalAfter": 33,
+    "before": {
+      "w": 36,
+      "h": 39,
+      "area": 983,
+      "foot": 0
+    },
+    "after": {
+      "w": 31,
+      "h": 33,
+      "area": 696,
+      "foot": 0
+    },
+    "unity": "8831b45e14a2bf9836efeff42851f1c9b583d5f239cdbc9be52412dffd8826e8"
+  },
+  {
+    "id": "enemy_ruin_warden",
+    "name": "Ruin Warden",
+    "size": "size_large",
+    "boss": false,
+    "family": "biped",
+    "sheet": [
+      1280,
+      480
+    ],
+    "referenceHeight": 48,
+    "source": "arte-hd/arte/criaturas/enemy_ruin_warden.webp",
+    "asset": "0cab7ca3040f672bd52174d0a945da7e8fd2f8ef4e711f0967eb0a49124d714a",
+    "shape": "3235cf2765fe40f12d9f40a16c1a798d95e90ae13a215783e977217b040cbf38",
+    "native": {
+      "x": 18,
+      "y": 19,
+      "w": 43,
+      "h": 48,
+      "n": 1450
+    },
+    "nominalBefore": 39,
+    "nominalAfter": 53,
+    "before": {
+      "w": 35,
+      "h": 39,
+      "area": 958,
+      "foot": 0
+    },
+    "after": {
+      "w": 47,
+      "h": 53,
+      "area": 1780,
+      "foot": 0
+    },
+    "unity": "8fcef0da2a79b5fc73752696cdedb30c2d92756596f29272ee604710a73e4156"
+  },
+  {
+    "id": "enemy_rune_sentry_mk2",
+    "name": "Rune Sentry Mk.II",
+    "size": "size_medium",
+    "boss": false,
+    "family": "biped",
+    "sheet": [
+      1280,
+      480
+    ],
+    "referenceHeight": 48,
+    "source": "arte-hd/arte/criaturas/enemy_rune_sentry_mk2.webp",
+    "asset": "58a57d910d9983260d34688d0bfe59cfd3e1e71b5d561a9b3205fd4019cccfc8",
+    "shape": "76d8dde759b1cf2b72c8090fdab9ff733788e3daf1907510feb9bbed329db6d4",
+    "native": {
+      "x": 21,
+      "y": 19,
+      "w": 38,
+      "h": 48,
+      "n": 1010
+    },
+    "nominalBefore": 39,
+    "nominalAfter": 39,
+    "before": {
+      "w": 31,
+      "h": 39,
+      "area": 661,
+      "foot": 0
+    },
+    "after": {
+      "w": 31,
+      "h": 39,
+      "area": 661,
+      "foot": 0
+    },
+    "unity": "f284d662fb8d8573874e3d9c6b53f9a7e562e2c2656cd873cc8a3f0dff4d2606"
+  },
+  {
+    "id": "enemy_runic_warbeast",
+    "name": "Runic Warbeast",
+    "size": "size_large",
+    "boss": false,
+    "family": "beast",
+    "sheet": [
+      1280,
+      480
+    ],
+    "referenceHeight": 48,
+    "source": "arte-hd/arte/criaturas/enemy_runic_warbeast.webp",
+    "asset": "7d52545849e2924a25b645a0f6651bcd3e125c4a3939e27a4daa2a779d33e5b0",
+    "shape": "2a4e0decb2d8a3b1a55ac6c6129b46511a067d555932170f2d6aa3a386f882a8",
+    "native": {
+      "x": 13,
+      "y": 19,
+      "w": 54,
+      "h": 48,
+      "n": 1484
+    },
+    "nominalBefore": 39,
+    "nominalAfter": 53,
+    "before": {
+      "w": 43,
+      "h": 39,
+      "area": 978,
+      "foot": 0
+    },
+    "after": {
+      "w": 60,
+      "h": 53,
+      "area": 1790,
+      "foot": 0
+    },
+    "unity": "3540b911fbbc2d59e32e691f887c90eb9339a1eaded2a08ae35649331dd48402"
+  },
+  {
+    "id": "enemy_scrounger_king",
+    "name": "Old Scrounger King",
+    "size": "size_small",
+    "boss": false,
+    "family": "biped",
+    "sheet": [
+      1280,
+      480
+    ],
+    "referenceHeight": 48,
+    "source": "arte-hd/arte/criaturas/enemy_scrounger_king.webp",
+    "asset": "3a5c511e7492fe97f75e78a7a129104c3d88c81190044e47a15de3800c3ff89a",
+    "shape": "0653323fc9077f699c504bd133d7845e7b4cbb64c076de20a88ad2ccc3f97d92",
+    "native": {
+      "x": 18,
+      "y": 19,
+      "w": 44,
+      "h": 48,
+      "n": 1356
+    },
+    "nominalBefore": 39,
+    "nominalAfter": 33,
+    "before": {
+      "w": 35,
+      "h": 39,
+      "area": 900,
+      "foot": 0
+    },
+    "after": {
+      "w": 31,
+      "h": 33,
+      "area": 640,
+      "foot": 0
+    },
+    "unity": "8e973874c9cf4a680a369e85376274e8e2ec6871ccb8caa4efb80a36f27dbbcc"
+  },
+  {
+    "id": "enemy_sealed_observer",
+    "name": "Sealed Observer",
+    "size": "size_large",
+    "boss": false,
+    "family": "hover",
+    "sheet": [
+      1280,
+      480
+    ],
+    "referenceHeight": 48,
+    "source": "arte-hd/arte/criaturas/enemy_sealed_observer.webp",
+    "asset": "cd6da5348d381639dd84f610b12fb2c17c1b03faf8b2ffe250565f08d773920a",
+    "shape": "1f0d3e7834c3f306a3a13901736a7c7cac19a2f0285d874d03bfcdaa85f2dfb4",
+    "native": {
+      "x": 29,
+      "y": 19,
+      "w": 21,
+      "h": 48,
+      "n": 391
+    },
+    "nominalBefore": 39,
+    "nominalAfter": 53,
+    "before": {
+      "w": 14,
+      "h": 39,
+      "area": 258,
+      "foot": 0
+    },
+    "after": {
+      "w": 23,
+      "h": 53,
+      "area": 476,
+      "foot": 0
+    },
+    "unity": "8496f698188b73abd5ca3731abc69271c240bb603fc3fcb5c1c417a974f0731a"
+  },
+  {
+    "id": "enemy_silence_warden",
+    "name": "Silence Warden",
+    "size": "size_large",
+    "boss": false,
+    "family": "biped",
+    "sheet": [
+      1280,
+      480
+    ],
+    "referenceHeight": 48,
+    "source": "arte-hd/arte/criaturas/enemy_silence_warden.webp",
+    "asset": "eeefb1e57e75d7419796bae7793e42f5900b6bd4074dd81164f6bd21d392539c",
+    "shape": "051a09a684df3c9e4fb3f8b95feec4876475ad3d2ecb59088720967d967f65d4",
+    "native": {
+      "x": 22,
+      "y": 19,
+      "w": 36,
+      "h": 48,
+      "n": 1035
+    },
+    "nominalBefore": 39,
+    "nominalAfter": 53,
+    "before": {
+      "w": 29,
+      "h": 39,
+      "area": 681,
+      "foot": 0
+    },
+    "after": {
+      "w": 40,
+      "h": 53,
+      "area": 1273,
+      "foot": 0
+    },
+    "unity": "b739d788c313370d17e4e54500bf6c5c440df2ef8a0f5051508b9258d510c920"
+  },
+  {
+    "id": "enemy_spore_amalgam",
+    "name": "Spore Amalgam",
+    "size": "size_medium",
+    "boss": false,
+    "family": "tendril",
+    "sheet": [
+      1280,
+      480
+    ],
+    "referenceHeight": 48,
+    "source": "arte-hd/arte/criaturas/enemy_spore_amalgam.webp",
+    "asset": "cfc15225c465590070bc862129d956c6e33cf974eecb76e74272c7f4bfe89594",
+    "shape": "0b97b5f3c0bf3a1179b3846687e94c2b1577a6b837f7ca33d3ba4f886f730e42",
+    "native": {
+      "x": 17,
+      "y": 19,
+      "w": 44,
+      "h": 48,
+      "n": 1466
+    },
+    "nominalBefore": 39,
+    "nominalAfter": 39,
+    "before": {
+      "w": 36,
+      "h": 39,
+      "area": 973,
+      "foot": 0
+    },
+    "after": {
+      "w": 36,
+      "h": 39,
+      "area": 973,
+      "foot": 0
+    },
+    "unity": "72de9335538b6c9bb017e80680f3e03ca808ee695aef8a43cc009903ccdf07f6"
+  },
+  {
+    "id": "enemy_spore_crawler",
+    "name": "Spore Crawler",
+    "size": "size_small",
+    "boss": false,
+    "family": "crawler",
+    "sheet": [
+      1280,
+      480
+    ],
+    "referenceHeight": 48,
+    "source": "arte-hd/arte/criaturas/enemy_spore_crawler.webp",
+    "asset": "1d3b3d9c45849196f1b0c812f8408221064e88f543ffcda6a2ddc822b9f39832",
+    "shape": "f966bd4bb3cd3cb4b6f4dd312477a77b96f1bf656c6312a4cff6f7648b660976",
+    "native": {
+      "x": 18,
+      "y": 19,
+      "w": 43,
+      "h": 47,
+      "n": 1300
+    },
+    "nominalBefore": 39,
+    "nominalAfter": 33,
+    "before": {
+      "w": 35,
+      "h": 39,
+      "area": 865,
+      "foot": 0
+    },
+    "after": {
+      "w": 30,
+      "h": 32,
+      "area": 615,
+      "foot": -1
+    },
+    "unity": "32c8f47892b01eb087f9292f1e6edd2ec0d3deb427a6471e672eb3dfdf59ea80"
+  },
+  {
+    "id": "enemy_starfall_remnant",
+    "name": "Starfall Remnant",
+    "size": "size_large",
+    "boss": false,
+    "family": "hover",
+    "sheet": [
+      1280,
+      560
+    ],
+    "referenceHeight": 48,
+    "source": "arte-hd/arte/criaturas/enemy_starfall_remnant.webp",
+    "asset": "2ccff229648abff9f8f830d9a1891aec4afcc6419ba63c6fc45e49eca179295f",
+    "shape": "b3161bcc8cd218144ff35bd6eedf109ff5614de097d074a0ed8371a8f9a3bd0e",
+    "native": {
+      "x": 17,
+      "y": 19,
+      "w": 47,
+      "h": 48,
+      "n": 1215
+    },
+    "nominalBefore": 39,
+    "nominalAfter": 53,
+    "before": {
+      "w": 38,
+      "h": 39,
+      "area": 797,
+      "foot": 0
+    },
+    "after": {
+      "w": 51,
+      "h": 53,
+      "area": 1479,
+      "foot": 0
+    },
+    "unity": "99683ea37e015c5ed8bbcbfeb95170e6e6b0404f1694988bd0ef274af2146690"
+  },
+  {
+    "id": "enemy_steam_golem_proto",
+    "name": "Steam Golem Prototype",
+    "size": "size_large",
+    "boss": false,
+    "family": "biped",
+    "sheet": [
+      1280,
+      480
+    ],
+    "referenceHeight": 48,
+    "source": "arte-hd/arte/criaturas/enemy_steam_golem_proto.webp",
+    "asset": "3358437ed674d621fe1af8475e56e6c8ba814b877e2d68af7d147f8227d436be",
+    "shape": "29b306b48b377907f64c1703c96ba02768f73345bd90acdcb0c2a2698f7ca7b5",
+    "native": {
+      "x": 17,
+      "y": 19,
+      "w": 46,
+      "h": 48,
+      "n": 1228
+    },
+    "nominalBefore": 39,
+    "nominalAfter": 53,
+    "before": {
+      "w": 37,
+      "h": 39,
+      "area": 803,
+      "foot": 0
+    },
+    "after": {
+      "w": 50,
+      "h": 53,
+      "area": 1502,
+      "foot": 0
+    },
+    "unity": "7135e5457c27fbb28afac729b80009e794a5930abfc317feae122de706dae2cf"
+  },
+  {
+    "id": "enemy_stone_burrower",
+    "name": "Stone Burrower",
+    "size": "size_small",
+    "boss": false,
+    "family": "beast",
+    "sheet": [
+      1280,
+      480
+    ],
+    "referenceHeight": 43,
+    "source": "arte-hd/arte/criaturas/enemy_stone_burrower.webp",
+    "asset": "0b31054c7d11b66abb8dfbca1fcd6bb89bc8c96888c8bc4ddf29656b0473fb93",
+    "shape": "29a63f76ac5754800996a51b11cf4713f662b01f209b7e97d6c2a3f45e326e37",
+    "native": {
+      "x": 10,
+      "y": 24,
+      "w": 59,
+      "h": 43,
+      "n": 1522
+    },
+    "nominalBefore": 39,
+    "nominalAfter": 33,
+    "before": {
+      "w": 54,
+      "h": 39,
+      "area": 1269,
+      "foot": 0
+    },
+    "after": {
+      "w": 45,
+      "h": 33,
+      "area": 894,
+      "foot": 0
+    },
+    "unity": "0d4509f4043960281dff94f8b3d17a695a53b1b1f1587c4dc7373a1c9ffb99e0"
+  },
+  {
+    "id": "enemy_sulfur_wyrmling",
+    "name": "Sulfur Wyrmling",
+    "size": "size_medium",
+    "boss": false,
+    "family": "beast",
+    "sheet": [
+      1280,
+      560
+    ],
+    "referenceHeight": 48,
+    "source": "arte-hd/arte/criaturas/enemy_sulfur_wyrmling.webp",
+    "asset": "b0baee034f0cfcabdd7eca86b0961bc6340a6d944a2a49810fd0cd83b4066ef1",
+    "shape": "12077c58e30589c777f55e31c5bfbd0db75c890254f897c93f5eb5259e8860f5",
+    "native": {
+      "x": 13,
+      "y": 19,
+      "w": 53,
+      "h": 48,
+      "n": 1467
+    },
+    "nominalBefore": 39,
+    "nominalAfter": 53,
+    "before": {
+      "w": 43,
+      "h": 39,
+      "area": 974,
+      "foot": 0
+    },
+    "after": {
+      "w": 59,
+      "h": 53,
+      "area": 1780,
+      "foot": 0
+    },
+    "unity": "d963a9467daf8c3946c637e54a465d2d1292458fb6f5c67a617b0b8ae4f656f8"
+  },
+  {
+    "id": "enemy_undead_lich_acolyte",
+    "name": "Lich Acolyte",
+    "size": "size_medium",
+    "boss": false,
+    "family": "mantle",
+    "sheet": [
+      1280,
+      560
+    ],
+    "referenceHeight": 48,
+    "source": "arte-hd/arte/criaturas/enemy_undead_lich_acolyte.webp",
+    "asset": "bd977caf9a7c1dae2fd8e9ecd2f9acf0763b6ab01513b643df36e12a2adc22cf",
+    "shape": "40823961e37b47fe5cddfd5d53e29c29eac02acb04914137ae69a3589835b10e",
+    "native": {
+      "x": 25,
+      "y": 19,
+      "w": 30,
+      "h": 48,
+      "n": 875
+    },
+    "nominalBefore": 39,
+    "nominalAfter": 39,
+    "before": {
+      "w": 25,
+      "h": 39,
+      "area": 579,
+      "foot": 0
+    },
+    "after": {
+      "w": 25,
+      "h": 39,
+      "area": 579,
+      "foot": 0
+    },
+    "unity": "32d23073b041ea83d28701f9098a87e3ff23890d53b311e4bb5b1a1497c03fba"
+  },
+  {
+    "id": "enemy_undead_shambler",
+    "name": "Undead Shambler",
+    "size": "size_medium",
+    "boss": false,
+    "family": "biped",
+    "sheet": [
+      1280,
+      480
+    ],
+    "referenceHeight": 48,
+    "source": "arte-hd/arte/criaturas/enemy_undead_shambler.webp",
+    "asset": "a6e096e03e0a4941782dd1a2ebc244153e241894c88d41f3aef916d634917208",
+    "shape": "004c9c2a156ab858a3c2e6648134eeb77fb12e83f4aa4522dbd26e591314b402",
+    "native": {
+      "x": 22,
+      "y": 19,
+      "w": 36,
+      "h": 48,
+      "n": 925
+    },
+    "nominalBefore": 39,
+    "nominalAfter": 39,
+    "before": {
+      "w": 29,
+      "h": 39,
+      "area": 619,
+      "foot": 0
+    },
+    "after": {
+      "w": 29,
+      "h": 39,
+      "area": 619,
+      "foot": 0
+    },
+    "unity": "bb158fae3d651ded4459a55df666627ae2360b322693e9d812bbfa8037c40ddb"
+  },
+  {
+    "id": "enemy_veilkin_blademaster",
+    "name": "Veilkin Blademaster",
+    "size": "size_medium",
+    "boss": false,
+    "family": "biped",
+    "sheet": [
+      1280,
+      480
+    ],
+    "referenceHeight": 48,
+    "source": "arte-hd/arte/criaturas/enemy_veilkin_blademaster.webp",
+    "asset": "cb36fdcf2a38735752b64204e9dfb25d4a412b4e39fa6af3c55b7703b36cb315",
+    "shape": "7487714263aef17b41ac97bfcc3e114e34b74afa3bb76f227e5076d2b60b4bc7",
+    "native": {
+      "x": 19,
+      "y": 19,
+      "w": 42,
+      "h": 48,
+      "n": 888
+    },
+    "nominalBefore": 39,
+    "nominalAfter": 39,
+    "before": {
+      "w": 35,
+      "h": 39,
+      "area": 585,
+      "foot": 0
+    },
+    "after": {
+      "w": 35,
+      "h": 39,
+      "area": 585,
+      "foot": 0
+    },
+    "unity": "f43fb1ee2168ac582e3ee76af2ff2488ea51fb209bc087634304761ff4e5dbe0"
+  },
+  {
+    "id": "enemy_veilkin_iceblade",
+    "name": "Veilkin Iceblade",
+    "size": "size_medium",
+    "boss": false,
+    "family": "biped",
+    "sheet": [
+      1280,
+      480
+    ],
+    "referenceHeight": 48,
+    "source": "arte-hd/arte/criaturas/enemy_veilkin_iceblade.webp",
+    "asset": "9f699717682efc456b18ee62b5ec2d418c5a4fdec2b939e73894724711a5d014",
+    "shape": "e9dee10210b9bb5fc999f2d32c736c866e2948c8ff3d04f93c69ca05d0fb8cc0",
+    "native": {
+      "x": 24,
+      "y": 19,
+      "w": 30,
+      "h": 48,
+      "n": 761
+    },
+    "nominalBefore": 39,
+    "nominalAfter": 39,
+    "before": {
+      "w": 24,
+      "h": 39,
+      "area": 502,
+      "foot": 0
+    },
+    "after": {
+      "w": 24,
+      "h": 39,
+      "area": 502,
+      "foot": 0
+    },
+    "unity": "2a4ce64d415ecafce83b32c75cc0df55fc4a7d01201f4cf681dca79a30617450"
+  },
+  {
+    "id": "enemy_veilkin_pyrecaller",
+    "name": "Veilkin Pyrecaller",
+    "size": "size_medium",
+    "boss": false,
+    "family": "biped",
+    "sheet": [
+      1280,
+      560
+    ],
+    "referenceHeight": 48,
+    "source": "arte-hd/arte/criaturas/enemy_veilkin_pyrecaller.webp",
+    "asset": "2c19b738df455252a953270eb33ddd81dfc3eb57468c65751e79eba63c3b7496",
+    "shape": "f39996316cbee222b1d07367d0842689317658cc6e134b576623c8850fd8b5d0",
+    "native": {
+      "x": 22,
+      "y": 19,
+      "w": 36,
+      "h": 48,
+      "n": 926
+    },
+    "nominalBefore": 39,
+    "nominalAfter": 39,
+    "before": {
+      "w": 29,
+      "h": 39,
+      "area": 618,
+      "foot": 0
+    },
+    "after": {
+      "w": 29,
+      "h": 39,
+      "area": 618,
+      "foot": 0
+    },
+    "unity": "d6417fe3bf7b608664dd7dff67057a06a5ac57892597816713cb63c67b022513"
+  },
+  {
+    "id": "enemy_veilkin_pyromancer",
+    "name": "Veilkin Pyromancer",
+    "size": "size_medium",
+    "boss": false,
+    "family": "mantle",
+    "sheet": [
+      1280,
+      560
+    ],
+    "referenceHeight": 48,
+    "source": "arte-hd/arte/criaturas/enemy_veilkin_pyromancer.webp",
+    "asset": "e49b2a7da829497c5d3d608219c6c2f0d1c1bedc8bdb50a73d569040484d140c",
+    "shape": "c2f5ad89f3c57beead35d9a99648cb6e0506d85e464e0cfbbf859556f3a404f6",
+    "native": {
+      "x": 22,
+      "y": 18,
+      "w": 37,
+      "h": 49,
+      "n": 1035
+    },
+    "nominalBefore": 39,
+    "nominalAfter": 39,
+    "before": {
+      "w": 30,
+      "h": 39,
+      "area": 683,
+      "foot": 0
+    },
+    "after": {
+      "w": 30,
+      "h": 39,
+      "area": 683,
+      "foot": 0
+    },
+    "unity": "c82fecf492444f4d52f75ef3d7e301be247243e9722a6f7ec2f903889b97b7fe"
+  },
+  {
+    "id": "enemy_veilkin_skirmisher",
+    "name": "Veilkin Skirmisher",
+    "size": "size_medium",
+    "boss": false,
+    "family": "biped",
+    "sheet": [
+      1280,
+      480
+    ],
+    "referenceHeight": 48,
+    "source": "arte-hd/arte/criaturas/enemy_veilkin_skirmisher.webp",
+    "asset": "167cec5183ad6ec2c8b6032fee5cff9738a683f1680436a5b7765da85c254669",
+    "shape": "772d281367557bbf2f1e0fd72c15036da6c156c689fd7967af4971e90002298b",
+    "native": {
+      "x": 22,
+      "y": 19,
+      "w": 35,
+      "h": 48,
+      "n": 770
+    },
+    "nominalBefore": 39,
+    "nominalAfter": 39,
+    "before": {
+      "w": 26,
+      "h": 39,
+      "area": 502,
+      "foot": 0
+    },
+    "after": {
+      "w": 26,
+      "h": 39,
+      "area": 502,
+      "foot": 0
+    },
+    "unity": "352b558d32f126a94753d12e77432636e1cfc0e574af0376c70830922f40fd76"
+  },
+  {
+    "id": "enemy_veilkin_voidassassin",
+    "name": "Veilkin Void-Assassin",
+    "size": "size_medium",
+    "boss": false,
+    "family": "biped",
+    "sheet": [
+      1280,
+      480
+    ],
+    "referenceHeight": 48,
+    "source": "arte-hd/arte/criaturas/enemy_veilkin_voidassassin.webp",
+    "asset": "e1f4a8049e65c8801379495cc69533391b2d6eef5097faa61664e85ba9c039a1",
+    "shape": "32c38cda11fa60e2c21059daf9567e68962731931b71fa950794faa696a813a8",
+    "native": {
+      "x": 17,
+      "y": 19,
+      "w": 45,
+      "h": 48,
+      "n": 1071
+    },
+    "nominalBefore": 39,
+    "nominalAfter": 39,
+    "before": {
+      "w": 35,
+      "h": 39,
+      "area": 712,
+      "foot": 0
+    },
+    "after": {
+      "w": 35,
+      "h": 39,
+      "area": 712,
+      "foot": 0
+    },
+    "unity": "233574eab7a792213c146fca363d23c783d00f4e96e479d07190c1eb900f67f1"
+  },
+  {
+    "id": "enemy_veilkin_voidknight",
+    "name": "Veilkin Void-Knight",
+    "size": "size_large",
+    "boss": false,
+    "family": "biped",
+    "sheet": [
+      1280,
+      480
+    ],
+    "referenceHeight": 48,
+    "source": "arte-hd/arte/criaturas/enemy_veilkin_voidknight.webp",
+    "asset": "2ca304ae70718539d59162bd2e6e0f8b9e9622a3d5ce6a90a68d79665e85e420",
+    "shape": "2542f7d12b50a569872a33ebc27dab341654590197baeb6a9aa1d9113f241cf5",
+    "native": {
+      "x": 14,
+      "y": 19,
+      "w": 52,
+      "h": 48,
+      "n": 1161
+    },
+    "nominalBefore": 39,
+    "nominalAfter": 53,
+    "before": {
+      "w": 43,
+      "h": 38,
+      "area": 783,
+      "foot": 0
+    },
+    "after": {
+      "w": 58,
+      "h": 53,
+      "area": 1405,
+      "foot": 0
+    },
+    "unity": "885f913dcbbcaa7798ececcd8e643c88fb2b8084f4e7e6b43242846f22856374"
+  },
+  {
+    "id": "enemy_veilkin_witch",
+    "name": "Veilkin Witch",
+    "size": "size_medium",
+    "boss": false,
+    "family": "mantle",
+    "sheet": [
+      1280,
+      560
+    ],
+    "referenceHeight": 48,
+    "source": "arte-hd/arte/criaturas/enemy_veilkin_witch.webp",
+    "asset": "012175eab4846fd1d8e70d9add9271b1d60d511f5e34b4a15ae9b52411c8206c",
+    "shape": "16925ee3c5540a441ceef0424d97d24fa333f1d82893f7919a5f66362c5aedb8",
+    "native": {
+      "x": 26,
+      "y": 18,
+      "w": 28,
+      "h": 49,
+      "n": 543
+    },
+    "nominalBefore": 39,
+    "nominalAfter": 39,
+    "before": {
+      "w": 22,
+      "h": 37,
+      "area": 360,
+      "foot": 0
+    },
+    "after": {
+      "w": 22,
+      "h": 37,
+      "area": 360,
+      "foot": 0
+    },
+    "unity": "d6905f78e554e7eb3b65079fe5a26cd73b95a47292f95136a2791b76910fa92f"
+  },
+  {
+    "id": "enemy_verdant_mite",
+    "name": "Verdant Mite",
+    "size": "size_tiny",
+    "boss": false,
+    "family": "crawler",
+    "sheet": [
+      1280,
+      480
+    ],
+    "referenceHeight": 47,
+    "source": "arte-hd/arte/criaturas/enemy_verdant_mite.webp",
+    "asset": "d27cea3f28796bdcf27720efde566523f9725110f9d74d9b77297d55b391bfa1",
+    "shape": "0ffcbde27760822b2546cbe7b259bb3c1f4767e9605480c315f3201236bbdf2a",
+    "native": {
+      "x": 10,
+      "y": 20,
+      "w": 59,
+      "h": 46,
+      "n": 1837
+    },
+    "nominalBefore": 39,
+    "nominalAfter": 25,
+    "before": {
+      "w": 48,
+      "h": 37,
+      "area": 1249,
+      "foot": -2
+    },
+    "after": {
+      "w": 32,
+      "h": 24,
+      "area": 532,
+      "foot": -1
+    },
+    "unity": "6c28c5df75a92d56865758191cb7dedd0b5de63280b47d819c5b0ee47bc8a66d"
+  },
+  {
+    "id": "enemy_void_brood_larva",
+    "name": "Void Brood Larva",
+    "size": "size_tiny",
+    "boss": false,
+    "family": "soft",
+    "sheet": [
+      1280,
+      480
+    ],
+    "referenceHeight": 48,
+    "source": "arte-hd/arte/criaturas/enemy_void_brood_larva.webp",
+    "asset": "57185ae268c52d692dcd3583a87c3ee84e8d1f8282f05d60dca671bb65240a9c",
+    "shape": "34bcfe8bc0ca39dfbe6893fb4bc29b9d411e99443e7433904b8de7ae0e5ad2c7",
+    "native": {
+      "x": 12,
+      "y": 19,
+      "w": 58,
+      "h": 48,
+      "n": 1761
+    },
+    "nominalBefore": 39,
+    "nominalAfter": 25,
+    "before": {
+      "w": 47,
+      "h": 39,
+      "area": 1170,
+      "foot": 0
+    },
+    "after": {
+      "w": 31,
+      "h": 25,
+      "area": 492,
+      "foot": 0
+    },
+    "unity": "f16a22970af9626fb0150e1745b76c5c35d13603db93ed261c4cbcaf77b43fa7"
+  },
+  {
+    "id": "enemy_void_herald",
+    "name": "Void Herald",
+    "size": "size_huge",
+    "boss": true,
+    "family": "biped",
+    "sheet": [
+      1280,
+      480
+    ],
+    "referenceHeight": 48,
+    "source": "arte-hd/arte/criaturas/enemy_void_herald.webp",
+    "asset": "ee70322f1f9cdca91e5b3c4260e95b28154cd37559508bfae1b4799e9dde8e89",
+    "shape": "3d74ac8b8c236e0e90f7a67f407ed3198787e1cc0aa3897aceb132403d0bffd8",
+    "native": {
+      "x": 27,
+      "y": 19,
+      "w": 26,
+      "h": 48,
+      "n": 673
+    },
+    "nominalBefore": 63,
+    "nominalAfter": 70,
+    "before": {
+      "w": 35,
+      "h": 63,
+      "area": 1168,
+      "foot": 0
+    },
+    "after": {
+      "w": 39,
+      "h": 70,
+      "area": 1460,
+      "foot": 0
+    },
+    "unity": "665572decdbc7bf97de5fdbe37e321f67064c20b811f52ea0d99e686213b26c6"
+  },
+  {
+    "id": "enemy_void_husk",
+    "name": "Void Husk",
+    "size": "size_medium",
+    "boss": false,
+    "family": "biped",
+    "sheet": [
+      1280,
+      480
+    ],
+    "referenceHeight": 48,
+    "source": "arte-hd/arte/criaturas/enemy_void_husk.webp",
+    "asset": "2acee090b5fdc3ead4da2f55b4532edfb9e7dd3b991962b7295a7c7e322348a2",
+    "shape": "8404a2253ff1807909ee6d193a64de7665c8f1cd86a471b552bd1afb50ab2c07",
+    "native": {
+      "x": 23,
+      "y": 19,
+      "w": 33,
+      "h": 48,
+      "n": 810
+    },
+    "nominalBefore": 39,
+    "nominalAfter": 39,
+    "before": {
+      "w": 27,
+      "h": 39,
+      "area": 540,
+      "foot": 0
+    },
+    "after": {
+      "w": 27,
+      "h": 39,
+      "area": 540,
+      "foot": 0
+    },
+    "unity": "00cce65320cc4ea5abccd809266c5b6aa3578aab7f3b939dd66d0a4f4553ef2b"
+  },
+  {
+    "id": "enemy_void_tendril_watcher",
+    "name": "Void Tendril Watcher",
+    "size": "size_huge",
+    "boss": false,
+    "family": "tendril",
+    "sheet": [
+      1280,
+      480
+    ],
+    "referenceHeight": 48,
+    "source": "arte-hd/arte/criaturas/enemy_void_tendril_watcher.webp",
+    "asset": "e33767848713e9a8e4617da367b60f9d711f5377e02f9d9f39ac57fd5458177a",
+    "shape": "3edad1e5af9803ea00424ae6bfeaf2e13c7e17cf807abb370b0da0b6ddba2563",
+    "native": {
+      "x": 15,
+      "y": 19,
+      "w": 50,
+      "h": 48,
+      "n": 1311
+    },
+    "nominalBefore": 39,
+    "nominalAfter": 70,
+    "before": {
+      "w": 41,
+      "h": 39,
+      "area": 872,
+      "foot": 0
+    },
+    "after": {
+      "w": 73,
+      "h": 70,
+      "area": 2804,
+      "foot": 0
+    },
+    "unity": "9569f02ac3321e52644bc5e077e5f11a826668efe9f8ad534822ad7d6e91ec2f"
+  },
+  {
+    "id": "enemy_whisper_of_veyraath",
+    "name": "Whisper of Veyraath",
+    "size": "size_medium",
+    "boss": false,
+    "family": "mantle",
+    "sheet": [
+      1280,
+      560
+    ],
+    "referenceHeight": 48,
+    "source": "arte-hd/arte/criaturas/enemy_whisper_of_veyraath.webp",
+    "asset": "5ede3449c801406dfdc82c661daafe6e4858521b9d4619943fb7308385315fc7",
+    "shape": "c1e065ad80b84cd02c47cdd0a31bd1da08dd9bdd93e06abbf1cc38cd84cf26fd",
+    "native": {
+      "x": 24,
+      "y": 19,
+      "w": 33,
+      "h": 48,
+      "n": 826
+    },
+    "nominalBefore": 39,
+    "nominalAfter": 39,
+    "before": {
+      "w": 26,
+      "h": 39,
+      "area": 544,
+      "foot": 0
+    },
+    "after": {
+      "w": 26,
+      "h": 39,
+      "area": 544,
+      "foot": 0
+    },
+    "unity": "acf1eec7f980f01f187b6b8727b7295db0d646e7fd207e6a522fa517ee83ed04"
+  }
+]

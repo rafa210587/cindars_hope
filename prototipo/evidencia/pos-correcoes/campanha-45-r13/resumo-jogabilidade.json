@@ -1,0 +1,370 @@
+{
+  "start": {
+    "world": 1492271417,
+    "run": 18,
+    "floor": 101,
+    "scene": "town",
+    "day": 585,
+    "level": 60,
+    "xp": 497,
+    "points": 2,
+    "kills": 4760,
+    "gold": 425,
+    "mana": 150,
+    "hp": 100,
+    "energy": 100,
+    "checkpoints": [
+      1,
+      5,
+      10,
+      15,
+      20,
+      25,
+      30,
+      35,
+      40,
+      45,
+      50,
+      55,
+      60,
+      65,
+      70,
+      75,
+      80,
+      85,
+      90,
+      95,
+      100,
+      101
+    ],
+    "ranks": {
+      "melee_iron_grip": 2,
+      "melee_dual_wield_flow": 2,
+      "melee_guarded_stance": 1,
+      "melee.avanco_aco": 3,
+      "ranged_steady_hand": 1,
+      "magic_mana_well": 5,
+      "ranged_quick_nock": 1,
+      "magic_arcane_edge": 5,
+      "magic_fire_spark": 5,
+      "magic_quick_channel": 3,
+      "magic_ice_bind": 3,
+      "magic_lightning_chain": 1
+    },
+    "equipment": {
+      "right": "weapon_axe_blackstone",
+      "left": null,
+      "worn": {
+        "armor": "item_armor_medium_bromecian",
+        "ring": "item_acc_ring_alihana"
+      },
+      "durability": {
+        "weapon_sword_steel": 100,
+        "weapon_sword_iron": 100,
+        "weapon_dagger_copper": 100,
+        "weapon_sword_mithril": 100,
+        "weapon_bow_basic": 80,
+        "weapon_axe_blackstone": 70
+      }
+    },
+    "bag": {
+      "item_material_leather": 424,
+      "item_blackstone_corrupted_shard": 154,
+      "item_material_fiber": 321,
+      "item_material_sinew": 76,
+      "item_material_frost_core": 127,
+      "item_material_void_ichor": 514,
+      "item_material_rot_gland": 286,
+      "item_material_shade_ash": 101,
+      "item_material_night_essence": 313,
+      "item_material_iron_ore": 152,
+      "item_material_abyssal_fang": 95,
+      "item_material_copper_ore": 94,
+      "item_material_chitin": 129,
+      "item_crop_wheat": 42,
+      "item_material_stone": 142,
+      "item_material_ember_fang": 195,
+      "item_essence_fire": 69,
+      "item_material_gears": 239,
+      "item_material_spark_dust": 162,
+      "item_material_magma_chitin": 61,
+      "item_material_wyrmling_scale": 519,
+      "item_material_bromecian_alloy": 78,
+      "item_ammo_arrow_wood": 50,
+      "item_material_lurker_eye": 183,
+      "item_shop_armor_leather": 1,
+      "item_armor_medium_bromecian": 1,
+      "item_essence_void": 51,
+      "item_material_stabilized_blackstone": 30,
+      "item_relic_kanthor": 1,
+      "item_fruto_mana": 1,
+      "item_consumable_potion_hp_small": 5,
+      "item_acc_amulet_kanthor": 1
+    },
+    "egg": false,
+    "eggDay": null,
+    "hatched": true
+  },
+  "end": {
+    "world": 1492271417,
+    "run": 18,
+    "floor": 89,
+    "scene": "farm",
+    "day": 624,
+    "level": 63,
+    "xp": 2636,
+    "points": 1,
+    "kills": 5101,
+    "gold": 5433,
+    "mana": 17.70246719990548,
+    "hp": 25,
+    "energy": 30.006480000090598,
+    "checkpoints": [
+      1,
+      5,
+      10,
+      15,
+      20,
+      25,
+      30,
+      35,
+      40,
+      45,
+      50,
+      55,
+      60,
+      65,
+      70,
+      75,
+      80,
+      85,
+      90,
+      95,
+      100,
+      101
+    ],
+    "ranks": {
+      "melee_iron_grip": 2,
+      "melee_dual_wield_flow": 2,
+      "melee_guarded_stance": 1,
+      "melee.avanco_aco": 3,
+      "ranged_steady_hand": 1,
+      "magic_mana_well": 5,
+      "ranged_quick_nock": 1,
+      "magic_arcane_edge": 5,
+      "magic_fire_spark": 5,
+      "magic_quick_channel": 3,
+      "magic_ice_bind": 3,
+      "magic_lightning_chain": 4
+    },
+    "equipment": {
+      "right": "weapon_axe_blackstone",
+      "left": null,
+      "worn": {
+        "armor": "item_armor_medium_bromecian",
+        "ring": "item_acc_ring_alihana"
+      },
+      "durability": {
+        "weapon_sword_steel": 100,
+        "weapon_sword_iron": 100,
+        "weapon_dagger_copper": 100,
+        "weapon_sword_mithril": 2,
+        "weapon_bow_basic": 3,
+        "weapon_axe_blackstone": 0
+      }
+    },
+    "bag": {
+      "item_material_leather": 497,
+      "item_blackstone_corrupted_shard": 155,
+      "item_material_fiber": 370,
+      "item_material_sinew": 87,
+      "item_material_frost_core": 127,
+      "item_material_void_ichor": 668,
+      "item_material_rot_gland": 294,
+      "item_material_shade_ash": 102,
+      "item_material_night_essence": 375,
+      "item_material_iron_ore": 170,
+      "item_material_abyssal_fang": 106,
+      "item_material_copper_ore": 99,
+      "item_material_chitin": 147,
+      "item_crop_wheat": 44,
+      "item_material_stone": 127,
+      "item_material_ember_fang": 209,
+      "item_essence_fire": 72,
+      "item_material_gears": 239,
+      "item_material_spark_dust": 162,
+      "item_material_magma_chitin": 62,
+      "item_material_wyrmling_scale": 569,
+      "item_material_bromecian_alloy": 80,
+      "item_ammo_arrow_wood": 23,
+      "item_material_lurker_eye": 173,
+      "item_shop_armor_leather": 1,
+      "item_armor_medium_bromecian": 1,
+      "item_material_stabilized_blackstone": 31,
+      "item_relic_kanthor": 1,
+      "item_fruto_mana": 1,
+      "item_seed_wheat": 1,
+      "item_animal_feed": 1,
+      "item_animal_egg": 1,
+      "item_material_spores": 43,
+      "item_material_mycel_heart": 2,
+      "item_fish_pale": 1,
+      "item_fish_cave_eel": 1,
+      "item_material_wood": 38
+    },
+    "egg": false,
+    "eggDay": null,
+    "hatched": true
+  },
+  "activeMs": 2700154.329799998,
+  "wallMinutes": 84.04823333333333,
+  "floors": {
+    "5": {
+      "activeMs": 1579586,
+      "level": 60,
+      "run": 18
+    },
+    "15": {
+      "activeMs": 664261,
+      "level": 60,
+      "run": 18
+    },
+    "30": {
+      "activeMs": 1826731,
+      "level": 61,
+      "run": 18
+    },
+    "60": {
+      "activeMs": 1004044,
+      "level": 60,
+      "run": 18
+    },
+    "74": {
+      "activeMs": 937893,
+      "level": 60,
+      "run": 18
+    },
+    "75": {
+      "activeMs": 924892,
+      "level": 60,
+      "run": 18
+    },
+    "80": {
+      "activeMs": 1065401,
+      "level": 60,
+      "run": 18
+    },
+    "81": {
+      "activeMs": 1952356,
+      "level": 61,
+      "run": 18
+    },
+    "82": {
+      "activeMs": 2133222,
+      "level": 61,
+      "run": 18
+    },
+    "83": {
+      "activeMs": 2177624,
+      "level": 61,
+      "run": 18
+    },
+    "84": {
+      "activeMs": 2326204,
+      "level": 61,
+      "run": 18
+    },
+    "85": {
+      "activeMs": 1084958,
+      "level": 60,
+      "run": 18
+    },
+    "86": {
+      "activeMs": 2449567,
+      "level": 62,
+      "run": 18
+    },
+    "87": {
+      "activeMs": 2490322,
+      "level": 62,
+      "run": 18
+    },
+    "88": {
+      "activeMs": 2610748,
+      "level": 62,
+      "run": 18
+    },
+    "89": {
+      "activeMs": 2678619,
+      "level": 63,
+      "run": 18
+    },
+    "90": {
+      "activeMs": 273690,
+      "level": 60,
+      "run": 18
+    },
+    "95": {
+      "activeMs": 43841,
+      "level": 60,
+      "run": 18
+    },
+    "100": {
+      "activeMs": 107888,
+      "level": 60,
+      "run": 18
+    },
+    "101": {
+      "activeMs": 2789,
+      "level": 60,
+      "run": 18
+    }
+  },
+  "spells": {
+    "spell_ice_nova": {
+      "attempts": 7,
+      "spentManaObserved": 6
+    },
+    "spell_fireball": {
+      "attempts": 10,
+      "spentManaObserved": 9
+    },
+    "spell_ice_spike": {
+      "attempts": 11,
+      "spentManaObserved": 11
+    }
+  },
+  "training": [
+    "magic_lightning_chain",
+    "magic_lightning_chain",
+    "magic_lightning_chain"
+  ],
+  "nests": [],
+  "defeatsCount": 0,
+  "defeatsByRun": [],
+  "potions": {
+    "attempts": 18,
+    "correctCountAndHp": 18,
+    "hpRestored": 508
+  },
+  "timeCorrections": [
+    {
+      "action": "O roteiro refez a viagem ao diretório depois de caminhar até a porta; excluído desde a aceitação do Livro-Razão. O checkpoint original foi preservado.",
+      "ms": 116746.70720000193
+    },
+    {
+      "action": "A mochila cheia fez a transação da primeira página reverter; tentativas sem progresso foram excluídas.",
+      "ms": 36157.94870000005
+    },
+    {
+      "action": "O roteiro alternou espada de aço e machado sem objetivo após a segunda pesca; tempo desse intervalo removido.",
+      "ms": 39540.84550000029
+    },
+    {
+      "action": "Repetições do mesmo trajeto entre cama e andar 81, sem novo abate ou avanço; o primeiro recuo permanece documentado.",
+      "ms": 123310.75800000154
+    }
+  ],
+  "restored": true,
+  "sha256": "672fd9c57d866c689ac6a76ea917efc61f9fd17a94477b67178a36bba23d1260"
+}

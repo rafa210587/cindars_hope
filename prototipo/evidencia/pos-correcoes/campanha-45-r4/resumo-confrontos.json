@@ -1,0 +1,238 @@
+{
+  "method": "Primeira redução observada de PV até morte. Relógio interno desconta pausas e menus. Amostra da distribuição requer monitor desde PV máximo, final registrado e nenhuma mudança de cena ou piso. Uma morte por ID run/andar/instância. Um golpe tem duração zero após o primeiro impacto e é mostrado também separadamente. Uma redução por amostra de tick; golpes simultâneos podem se agrupar.",
+  "captured": 399,
+  "duplicates": 0,
+  "missingGameClock": 33,
+  "retreated": 79,
+  "alreadyDamaged": 6,
+  "eligible": {
+    "samples": 287,
+    "oneHit": 0,
+    "medianGameMs": 1200,
+    "p90GameMs": 4653,
+    "medianWallMs": 1200
+  },
+  "multipleHits": {
+    "samples": 287,
+    "oneHit": 0,
+    "medianGameMs": 1200,
+    "p90GameMs": 4653,
+    "medianWallMs": 1200
+  },
+  "perSpecies": {
+    "enemy_ash_crawler": {
+      "samples": 26,
+      "oneHit": 0,
+      "medianGameMs": 1499,
+      "p90GameMs": 3001,
+      "medianWallMs": 1499
+    },
+    "enemy_cave_burrower_elite": {
+      "samples": 13,
+      "oneHit": 0,
+      "medianGameMs": 2100,
+      "p90GameMs": 5545,
+      "medianWallMs": 2100
+    },
+    "enemy_cinder_shade": {
+      "samples": 8,
+      "oneHit": 0,
+      "medianGameMs": 600,
+      "p90GameMs": 1499,
+      "medianWallMs": 601
+    },
+    "enemy_cinder_spitter": {
+      "samples": 24,
+      "oneHit": 0,
+      "medianGameMs": 1049,
+      "p90GameMs": 4049,
+      "medianWallMs": 1048
+    },
+    "enemy_cold_cult_acolyte": {
+      "samples": 1,
+      "oneHit": 0,
+      "medianGameMs": 3450,
+      "p90GameMs": 3450,
+      "medianWallMs": 3450
+    },
+    "enemy_corrupted_vine_horror": {
+      "samples": 1,
+      "oneHit": 0,
+      "medianGameMs": 1652,
+      "p90GameMs": 1652,
+      "medianWallMs": 1652
+    },
+    "enemy_crystal_leaper": {
+      "samples": 5,
+      "oneHit": 0,
+      "medianGameMs": 2102,
+      "p90GameMs": 10796,
+      "medianWallMs": 2103
+    },
+    "enemy_duergar_frostdelver": {
+      "samples": 3,
+      "oneHit": 0,
+      "medianGameMs": 450,
+      "p90GameMs": 899,
+      "medianWallMs": 451
+    },
+    "enemy_earth_elemental_minor": {
+      "samples": 23,
+      "oneHit": 0,
+      "medianGameMs": 1791,
+      "p90GameMs": 4495,
+      "medianWallMs": 1792
+    },
+    "enemy_ember_hound": {
+      "samples": 26,
+      "oneHit": 0,
+      "medianGameMs": 1056,
+      "p90GameMs": 5228,
+      "medianWallMs": 1056
+    },
+    "enemy_ember_scorpion": {
+      "samples": 13,
+      "oneHit": 0,
+      "medianGameMs": 742,
+      "p90GameMs": 3585,
+      "medianWallMs": 742
+    },
+    "enemy_ember_tick": {
+      "samples": 28,
+      "oneHit": 0,
+      "medianGameMs": 756,
+      "p90GameMs": 4650,
+      "medianWallMs": 757
+    },
+    "enemy_emberroot_horror": {
+      "samples": 2,
+      "oneHit": 0,
+      "medianGameMs": 1510,
+      "p90GameMs": 4797,
+      "medianWallMs": 1510
+    },
+    "enemy_frostbound_revenant": {
+      "samples": 4,
+      "oneHit": 0,
+      "medianGameMs": 3153,
+      "p90GameMs": 22043,
+      "medianWallMs": 3153
+    },
+    "enemy_furnace_warden": {
+      "samples": 10,
+      "oneHit": 0,
+      "medianGameMs": 2249,
+      "p90GameMs": 5250,
+      "medianWallMs": 2249
+    },
+    "enemy_glacier_maw": {
+      "samples": 1,
+      "oneHit": 0,
+      "medianGameMs": 1216,
+      "p90GameMs": 1216,
+      "medianWallMs": 1216
+    },
+    "enemy_lava_bulwark": {
+      "samples": 9,
+      "oneHit": 0,
+      "medianGameMs": 750,
+      "p90GameMs": 7948,
+      "medianWallMs": 750
+    },
+    "enemy_magma_slug": {
+      "samples": 18,
+      "oneHit": 0,
+      "medianGameMs": 2089,
+      "p90GameMs": 3899,
+      "medianWallMs": 2090
+    },
+    "enemy_orc_kaand_ashcaller": {
+      "samples": 22,
+      "oneHit": 0,
+      "medianGameMs": 751,
+      "p90GameMs": 4201,
+      "medianWallMs": 751
+    },
+    "enemy_orc_kaand_berserker": {
+      "samples": 23,
+      "oneHit": 0,
+      "medianGameMs": 904,
+      "p90GameMs": 4951,
+      "medianWallMs": 1050
+    },
+    "enemy_scorched_cultist": {
+      "samples": 7,
+      "oneHit": 0,
+      "medianGameMs": 745,
+      "p90GameMs": 5401,
+      "medianWallMs": 745
+    },
+    "enemy_sulfur_wyrmling": {
+      "samples": 9,
+      "oneHit": 0,
+      "medianGameMs": 600,
+      "p90GameMs": 2551,
+      "medianWallMs": 600
+    },
+    "enemy_veilkin_pyrecaller": {
+      "samples": 7,
+      "oneHit": 0,
+      "medianGameMs": 609,
+      "p90GameMs": 4798,
+      "medianWallMs": 609
+    },
+    "enemy_veilkin_pyromancer": {
+      "samples": 3,
+      "oneHit": 0,
+      "medianGameMs": 1651,
+      "p90GameMs": 2550,
+      "medianWallMs": 1651
+    },
+    "enemy_veilkin_witch": {
+      "samples": 1,
+      "oneHit": 0,
+      "medianGameMs": 2251,
+      "p90GameMs": 2251,
+      "medianWallMs": 2251
+    }
+  },
+  "bosses": [
+    {
+      "id": "12-40/12-40-boss",
+      "species": "enemy_glacier_maw",
+      "boss": true,
+      "run": 12,
+      "floor": 40,
+      "maxHp": 70,
+      "startHp": 70,
+      "first": 126961.89999985695,
+      "interrupted": false,
+      "hits": 2,
+      "wallMs": 614,
+      "weapon": "weapon_sword_iron",
+      "spell": "spell_ice_nova",
+      "time": "2026-12-07T03:39:20.301Z",
+      "activeMs": 198289
+    },
+    {
+      "id": "13-40/13-40-boss",
+      "species": "enemy_glacier_maw",
+      "boss": true,
+      "run": 13,
+      "floor": 40,
+      "maxHp": 70,
+      "startHp": 70,
+      "first": 140164.5,
+      "firstClock": 11970.093499991975,
+      "interrupted": false,
+      "hits": 3,
+      "wallMs": 1216,
+      "gameMs": 1216,
+      "weapon": "weapon_sword_steel",
+      "spell": "spell_fireball",
+      "feedback": "Glacier Maw derrotado · +160 XP",
+      "time": "2026-12-07T03:58:19.440Z",
+      "activeMs": 1136581
+    }
+  ]
+}

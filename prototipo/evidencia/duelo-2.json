@@ -1,0 +1,66 @@
+[
+  {
+    "id": "spear_steel",
+    "mode": "Leve",
+    "dist": 69.4,
+    "damage": 18,
+    "start": 4,
+    "delay": 168,
+    "gap": 0,
+    "nearest": 160,
+    "contact": 200
+  },
+  {
+    "id": "spear_steel",
+    "mode": "Pesado",
+    "dist": 69.4,
+    "damage": 35,
+    "start": 22,
+    "delay": 549,
+    "gap": 0,
+    "nearest": 520,
+    "contact": 560
+  },
+  {
+    "id": "flail_steel",
+    "mode": "Leve",
+    "dist": 51.8,
+    "damage": 22,
+    "start": 4,
+    "delay": 214,
+    "gap": 0,
+    "nearest": 200,
+    "contact": 240
+  },
+  {
+    "id": "flail_steel",
+    "mode": "Pesado",
+    "dist": 51.8,
+    "damage": 56,
+    "start": 22,
+    "delay": 663,
+    "gap": 0,
+    "nearest": 640,
+    "contact": 680
+  },
+  {
+    "id": "staff_meteoric",
+    "mode": "Leve",
+    "dist": 79,
+    "damage": 15,
+    "start": 4,
+    "delay": 214,
+    "gap": null,
+    "contact": 440
+  },
+  {
+    "id": "staff_meteoric",
+    "mode": "Pesado",
+    "dist": 79,
+    "damage": 29,
+    "start": 22,
+    "delay": 654,
+    "gap": null,
+    "contact": 880
+  }
+]

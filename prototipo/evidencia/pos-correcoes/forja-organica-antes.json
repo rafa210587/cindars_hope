@@ -1,0 +1,165 @@
+[
+  {
+    "action": "Campanha nova",
+    "elapsedSeconds": 0,
+    "day": 1,
+    "hour": 8,
+    "gold": 100,
+    "ore": 0,
+    "swords": 0,
+    "station": 1,
+    "jobs": [],
+    "right": "weapon_sword_iron",
+    "stats": {
+      "lightDamage": 22,
+      "heavyDamage": 39,
+      "attackEnergy": 8,
+      "attackCooldown": 0.32,
+      "reach": 134.4
+    }
+  },
+  {
+    "action": "Cajado inicial na mão principal",
+    "elapsedSeconds": 0,
+    "day": 1,
+    "hour": 8,
+    "gold": 100,
+    "ore": 0,
+    "swords": 0,
+    "station": 1,
+    "jobs": [],
+    "right": "weapon_staff_apprentice",
+    "stats": {
+      "lightDamage": 16,
+      "heavyDamage": 28,
+      "attackEnergy": 6,
+      "attackCooldown": 0.43,
+      "reach": 118.27
+    }
+  },
+  {
+    "action": "Balcão de Dagna Rocha-Morna",
+    "elapsedSeconds": 17,
+    "day": 1,
+    "hour": 10.666666666666664,
+    "gold": 100,
+    "ore": 0,
+    "swords": 0,
+    "station": 1,
+    "jobs": [],
+    "right": "weapon_staff_apprentice",
+    "stats": {
+      "lightDamage": 16,
+      "heavyDamage": 28,
+      "attackEnergy": 6,
+      "attackCooldown": 0.43,
+      "reach": 118.27
+    }
+  },
+  {
+    "action": "Dois minérios comprados",
+    "elapsedSeconds": 17,
+    "day": 1,
+    "hour": 10.666666666666664,
+    "gold": 98,
+    "ore": 2,
+    "swords": 0,
+    "station": 1,
+    "jobs": [],
+    "right": "weapon_staff_apprentice",
+    "stats": {
+      "lightDamage": 16,
+      "heavyDamage": 28,
+      "attackEnergy": 6,
+      "attackCooldown": 0.43,
+      "reach": 118.27
+    }
+  },
+  {
+    "action": "Forja em andamento",
+    "elapsedSeconds": 23,
+    "day": 1,
+    "hour": 10.83333333333333,
+    "gold": 98,
+    "ore": 0,
+    "swords": 0,
+    "station": 2,
+    "jobs": [
+      {
+        "id": "recipe_forge_iron_sword",
+        "station": 2,
+        "key": 1,
+        "qty": 1,
+        "output": "item_shop_weapon_sword_iron",
+        "ready": 1796621849865
+      }
+    ],
+    "right": "weapon_staff_apprentice",
+    "stats": {
+      "lightDamage": 16,
+      "heavyDamage": 28,
+      "attackEnergy": 6,
+      "attackCooldown": 0.43,
+      "reach": 118.27
+    }
+  },
+  {
+    "action": "Espada recolhida após reabrir o jogo",
+    "elapsedSeconds": 27,
+    "day": 1,
+    "hour": 10.83333333333333,
+    "gold": 98,
+    "ore": 0,
+    "swords": 1,
+    "station": 2,
+    "jobs": [],
+    "right": "weapon_staff_apprentice",
+    "stats": {
+      "lightDamage": 16,
+      "heavyDamage": 28,
+      "attackEnergy": 6,
+      "attackCooldown": 0.43,
+      "reach": 118.27
+    }
+  },
+  {
+    "action": "Espada forjada equipada",
+    "elapsedSeconds": 27,
+    "day": 1,
+    "hour": 10.83333333333333,
+    "gold": 98,
+    "ore": 0,
+    "swords": 0,
+    "station": 2,
+    "jobs": [],
+    "right": "weapon_sword_iron",
+    "source": "item_shop_weapon_sword_iron",
+    "stats": {
+      "lightDamage": 22,
+      "heavyDamage": 39,
+      "attackEnergy": 8,
+      "attackCooldown": 0.32,
+      "reach": 134.4
+    }
+  },
+  {
+    "action": "Equipamento e atributos após nova recarga",
+    "elapsedSeconds": 27,
+    "day": 1,
+    "hour": 10.83333333333333,
+    "gold": 98,
+    "ore": 0,
+    "swords": 0,
+    "station": 2,
+    "jobs": [],
+    "right": "weapon_sword_iron",
+    "source": "item_shop_weapon_sword_iron",
+    "stats": {
+      "lightDamage": 22,
+      "heavyDamage": 39,
+      "attackEnergy": 8,
+      "attackCooldown": 0.32,
+      "reach": 134.4
+    }
+  }
+]

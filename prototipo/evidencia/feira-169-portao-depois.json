@@ -1,0 +1,19 @@
+{
+  "day": 169,
+  "frames": 140,
+  "longest": 1,
+  "stationary": 0,
+  "blocked": {
+    "npc_alaric": 3
+  },
+  "opened": true,
+  "started": true,
+  "x": 458,
+  "y": 512,
+  "stop": [
+    772,
+    856
+  ],
+  "steps": 139,
+  "title": "Mercado"
+}

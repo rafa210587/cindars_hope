@@ -1,0 +1,387 @@
+{
+  "originalHash": "ecf9221aec34ff3301594ffde2f76497b297beab4c1eee0da76ad2f82cf8fd2c",
+  "purchases": [
+    {
+      "tree": "magic",
+      "node": "magic_mana_well",
+      "rank": 1,
+      "remaining": 36
+    },
+    {
+      "tree": "magic",
+      "node": "magic_arcane_edge",
+      "rank": 1,
+      "remaining": 35
+    },
+    {
+      "tree": "magic",
+      "node": "magic_fire_spark",
+      "rank": 1,
+      "remaining": 34
+    },
+    {
+      "tree": "magic",
+      "node": "magic_quick_channel",
+      "rank": 1,
+      "remaining": 33
+    },
+    {
+      "tree": "magic",
+      "node": "magic_mana_well",
+      "rank": 2,
+      "remaining": 32
+    },
+    {
+      "tree": "magic",
+      "node": "magic_arcane_edge",
+      "rank": 2,
+      "remaining": 31
+    },
+    {
+      "tree": "magic",
+      "node": "magic_fire_spark",
+      "rank": 2,
+      "remaining": 30
+    },
+    {
+      "tree": "magic",
+      "node": "magic_quick_channel",
+      "rank": 2,
+      "remaining": 29
+    },
+    {
+      "tree": "magic",
+      "node": "magic_ice_bind",
+      "rank": 1,
+      "remaining": 28
+    },
+    {
+      "tree": "magic",
+      "node": "magic_mana_well",
+      "rank": 3,
+      "remaining": 27
+    },
+    {
+      "tree": "magic",
+      "node": "magic_arcane_edge",
+      "rank": 3,
+      "remaining": 26
+    },
+    {
+      "tree": "magic",
+      "node": "magic_fire_spark",
+      "rank": 3,
+      "remaining": 25
+    },
+    {
+      "tree": "magic",
+      "node": "magic_lightning_chain",
+      "rank": 1,
+      "remaining": 24
+    },
+    {
+      "tree": "magic",
+      "node": "magic_toxic_cloud",
+      "rank": 1,
+      "remaining": 23
+    },
+    {
+      "tree": "magic",
+      "node": "magic_elemental_ward",
+      "rank": 1,
+      "remaining": 22
+    },
+    {
+      "tree": "magic",
+      "node": "magic_mana_well",
+      "rank": 4,
+      "remaining": 21
+    },
+    {
+      "tree": "magic",
+      "node": "magic_lightning_chain",
+      "rank": 2,
+      "remaining": 20
+    },
+    {
+      "tree": "magic",
+      "node": "magic_toxic_cloud",
+      "rank": 2,
+      "remaining": 19
+    },
+    {
+      "tree": "magic",
+      "node": "magic_toxic_cloud",
+      "rank": 3,
+      "remaining": 18
+    },
+    {
+      "tree": "ranged",
+      "node": "ranged_steady_hand",
+      "rank": 1,
+      "remaining": 17
+    },
+    {
+      "tree": "ranged",
+      "node": "ranged_marked_prey",
+      "rank": 1,
+      "remaining": 16
+    },
+    {
+      "tree": "ranged",
+      "node": "ranged_long_sight",
+      "rank": 1,
+      "remaining": 15
+    },
+    {
+      "tree": "ranged",
+      "node": "ranged_charged_shot",
+      "rank": 1,
+      "remaining": 14
+    },
+    {
+      "tree": "ranged",
+      "node": "ranged_quick_nock",
+      "rank": 1,
+      "remaining": 13
+    },
+    {
+      "tree": "ranged",
+      "node": "ranged_steady_hand",
+      "rank": 2,
+      "remaining": 12
+    },
+    {
+      "tree": "ranged",
+      "node": "ranged_marked_prey",
+      "rank": 2,
+      "remaining": 11
+    },
+    {
+      "tree": "ranged",
+      "node": "ranged_charged_shot",
+      "rank": 2,
+      "remaining": 10
+    },
+    {
+      "tree": "ranged",
+      "node": "ranged_quick_nock",
+      "rank": 2,
+      "remaining": 9
+    },
+    {
+      "tree": "ranged",
+      "node": "ranged_steady_hand",
+      "rank": 3,
+      "remaining": 8
+    },
+    {
+      "tree": "ranged",
+      "node": "ranged_marked_prey",
+      "rank": 3,
+      "remaining": 7
+    },
+    {
+      "tree": "ranged",
+      "node": "ranged_charged_shot",
+      "rank": 3,
+      "remaining": 6
+    },
+    {
+      "tree": "ranged",
+      "node": "ranged_line_piercer",
+      "rank": 1,
+      "remaining": 5
+    },
+    {
+      "tree": "ranged",
+      "node": "ranged_steady_hand",
+      "rank": 4,
+      "remaining": 4
+    },
+    {
+      "tree": "melee",
+      "node": "melee_iron_grip",
+      "rank": 1,
+      "remaining": 3
+    },
+    {
+      "tree": "melee",
+      "node": "melee_guarded_stance",
+      "rank": 1,
+      "remaining": 2
+    },
+    {
+      "tree": "melee",
+      "node": "melee_iron_grip",
+      "rank": 2,
+      "remaining": 1
+    },
+    {
+      "tree": "melee",
+      "node": "melee_guarded_stance",
+      "rank": 2,
+      "remaining": 0
+    }
+  ],
+  "before": {
+    "scene": "town",
+    "gold": 23129,
+    "points": 0,
+    "respecs": 4,
+    "ranks": {
+      "ranged_steady_hand": 5,
+      "ranged_marked_prey": 3,
+      "ranged_long_sight": 1,
+      "ranged_charged_shot": 3,
+      "ranged_quick_nock": 3,
+      "ranged_line_piercer": 1,
+      "ranged_bleeding_arrow": 3,
+      "melee_iron_grip": 2,
+      "magic_mana_well": 4,
+      "magic_arcane_edge": 4,
+      "magic_fire_spark": 4,
+      "magic_quick_channel": 2,
+      "melee_guarded_stance": 2
+    },
+    "slots": [
+      "skill_ranged_marked_prey",
+      "skill_ranged_charged_shot",
+      "skill_ranged_bleeding_arrow",
+      "skill_magic_fire_spark"
+    ],
+    "spell": "spell_ice_spike",
+    "grimoire": [
+      "arcane_projectile",
+      "spell_minor_heal",
+      "anya_echo",
+      "senya_rupture",
+      "spell_arcane_barrier",
+      "spell_fireball",
+      "spell_ice_spike",
+      "spell_ice_nova",
+      "spell_flame_cone",
+      "spell_heal"
+    ],
+    "level": 64,
+    "run": 128
+  },
+  "refund": {
+    "scene": "town",
+    "gold": 22879,
+    "points": 37,
+    "respecs": 5,
+    "ranks": {},
+    "slots": [
+      null,
+      null,
+      null,
+      null
+    ],
+    "spell": "spell_ice_spike",
+    "grimoire": [
+      "arcane_projectile",
+      "spell_minor_heal",
+      "anya_echo",
+      "senya_rupture",
+      "spell_arcane_barrier",
+      "spell_fireball",
+      "spell_ice_spike",
+      "spell_ice_nova",
+      "spell_flame_cone",
+      "spell_heal"
+    ],
+    "level": 64,
+    "run": 128
+  },
+  "barreira": {
+    "scene": "town",
+    "gold": 22879,
+    "points": 0,
+    "respecs": 5,
+    "ranks": {
+      "magic_mana_well": 4,
+      "magic_arcane_edge": 3,
+      "magic_fire_spark": 3,
+      "magic_quick_channel": 2,
+      "magic_ice_bind": 1,
+      "magic_lightning_chain": 2,
+      "magic_toxic_cloud": 3,
+      "magic_elemental_ward": 1,
+      "ranged_steady_hand": 4,
+      "ranged_marked_prey": 3,
+      "ranged_long_sight": 1,
+      "ranged_charged_shot": 3,
+      "ranged_quick_nock": 2,
+      "ranged_line_piercer": 1,
+      "melee_iron_grip": 2,
+      "melee_guarded_stance": 2
+    },
+    "slots": [
+      "skill_magic_fire_spark",
+      "skill_magic_toxic_cloud",
+      "skill_magic_lightning_chain",
+      "skill_magic_elemental_ward"
+    ],
+    "spell": "spell_arcane_barrier",
+    "grimoire": [
+      "arcane_projectile",
+      "spell_minor_heal",
+      "anya_echo",
+      "senya_rupture",
+      "spell_arcane_barrier",
+      "spell_fireball",
+      "spell_ice_spike",
+      "spell_ice_nova",
+      "spell_flame_cone",
+      "spell_heal"
+    ],
+    "level": 64,
+    "run": 128
+  },
+  "ruptura": {
+    "scene": "town",
+    "gold": 22879,
+    "points": 0,
+    "respecs": 5,
+    "ranks": {
+      "magic_mana_well": 4,
+      "magic_arcane_edge": 3,
+      "magic_fire_spark": 3,
+      "magic_quick_channel": 2,
+      "magic_ice_bind": 1,
+      "magic_lightning_chain": 2,
+      "magic_toxic_cloud": 3,
+      "magic_elemental_ward": 1,
+      "ranged_steady_hand": 4,
+      "ranged_marked_prey": 3,
+      "ranged_long_sight": 1,
+      "ranged_charged_shot": 3,
+      "ranged_quick_nock": 2,
+      "ranged_line_piercer": 1,
+      "melee_iron_grip": 2,
+      "melee_guarded_stance": 2
+    },
+    "slots": [
+      "skill_magic_fire_spark",
+      "skill_magic_toxic_cloud",
+      "skill_magic_lightning_chain",
+      "skill_magic_elemental_ward"
+    ],
+    "spell": "senya_rupture",
+    "grimoire": [
+      "arcane_projectile",
+      "spell_minor_heal",
+      "anya_echo",
+      "senya_rupture",
+      "spell_arcane_barrier",
+      "spell_fireball",
+      "spell_ice_spike",
+      "spell_ice_nova",
+      "spell_flame_cone",
+      "spell_heal"
+    ],
+    "level": 64,
+    "run": 128
+  }
+}

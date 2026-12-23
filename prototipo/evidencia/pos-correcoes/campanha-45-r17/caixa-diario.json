@@ -1,0 +1,1026 @@
+{
+  "firstDay": 771,
+  "lastDay": 840,
+  "daysObserved": 70,
+  "daysWithActivity": 38,
+  "opening": 39474,
+  "closing": 57072,
+  "income": 749936,
+  "outgo": 732338,
+  "net": 17598,
+  "perObservedDay": {
+    "income": 10713.371428571429,
+    "outgo": 10461.971428571429,
+    "net": 251.4
+  },
+  "days": [
+    {
+      "day": 771,
+      "income": 0,
+      "outgo": 0,
+      "transactions": 0,
+      "groups": {},
+      "opening": 39474,
+      "closing": 39474
+    },
+    {
+      "day": 772,
+      "income": 0,
+      "outgo": 0,
+      "transactions": 0,
+      "groups": {},
+      "opening": 39474,
+      "closing": 39474
+    },
+    {
+      "day": 773,
+      "income": 0,
+      "outgo": 0,
+      "transactions": 0,
+      "groups": {},
+      "opening": 39474,
+      "closing": 39474
+    },
+    {
+      "day": 774,
+      "income": 0,
+      "outgo": 0,
+      "transactions": 0,
+      "groups": {},
+      "opening": 39474,
+      "closing": 39474
+    },
+    {
+      "day": 775,
+      "income": 0,
+      "outgo": 0,
+      "transactions": 0,
+      "groups": {},
+      "opening": 39474,
+      "closing": 39474
+    },
+    {
+      "day": 776,
+      "income": 0,
+      "outgo": 0,
+      "transactions": 0,
+      "groups": {},
+      "opening": 39474,
+      "closing": 39474
+    },
+    {
+      "day": 777,
+      "income": 0,
+      "outgo": 200,
+      "transactions": 5,
+      "groups": {
+        "Comprar · Poção de vida": {
+          "income": 0,
+          "outgo": 200,
+          "transactions": 5
+        }
+      },
+      "opening": 39474,
+      "closing": 39274
+    },
+    {
+      "day": 778,
+      "income": 7359,
+      "outgo": 200,
+      "transactions": 6,
+      "groups": {
+        "Aguardar 1 hora": {
+          "income": 7359,
+          "outgo": 0,
+          "transactions": 1
+        },
+        "Comprar · Poção de vida": {
+          "income": 0,
+          "outgo": 200,
+          "transactions": 5
+        }
+      },
+      "opening": 39274,
+      "closing": 46433
+    },
+    {
+      "day": 779,
+      "income": 0,
+      "outgo": 200,
+      "transactions": 5,
+      "groups": {
+        "Comprar · Poção de vida": {
+          "income": 0,
+          "outgo": 200,
+          "transactions": 5
+        }
+      },
+      "opening": 46433,
+      "closing": 46233
+    },
+    {
+      "day": 780,
+      "income": 272100,
+      "outgo": 273108,
+      "transactions": 28,
+      "groups": {
+        "Comprar · Poção de vida": {
+          "income": 0,
+          "outgo": 200,
+          "transactions": 5
+        },
+        "Comprar · Flecha de madeira ×10": {
+          "income": 0,
+          "outgo": 200,
+          "transactions": 10
+        },
+        "Reparar Arco de ferro meteórico": {
+          "income": 0,
+          "outgo": 308,
+          "transactions": 1
+        },
+        "Derrota · ouro nos pertences": {
+          "income": 0,
+          "outgo": 272400,
+          "transactions": 6
+        },
+        "Pedir recuperação a Anya": {
+          "income": 272100,
+          "outgo": 0,
+          "transactions": 6
+        }
+      },
+      "opening": 46233,
+      "closing": 45225
+    },
+    {
+      "day": 781,
+      "income": 0,
+      "outgo": 0,
+      "transactions": 0,
+      "groups": {},
+      "opening": 45225,
+      "closing": 45225
+    },
+    {
+      "day": 782,
+      "income": 0,
+      "outgo": 0,
+      "transactions": 0,
+      "groups": {},
+      "opening": 45225,
+      "closing": 45225
+    },
+    {
+      "day": 783,
+      "income": 0,
+      "outgo": 0,
+      "transactions": 0,
+      "groups": {},
+      "opening": 45225,
+      "closing": 45225
+    },
+    {
+      "day": 784,
+      "income": 0,
+      "outgo": 0,
+      "transactions": 0,
+      "groups": {},
+      "opening": 45225,
+      "closing": 45225
+    },
+    {
+      "day": 785,
+      "income": 270,
+      "outgo": 0,
+      "transactions": 1,
+      "groups": {
+        "Concluir pedido 2/3": {
+          "income": 270,
+          "outgo": 0,
+          "transactions": 1
+        }
+      },
+      "opening": 45225,
+      "closing": 45495
+    },
+    {
+      "day": 786,
+      "income": 644,
+      "outgo": 70,
+      "transactions": 2,
+      "groups": {
+        "Concluir pedido 3/3": {
+          "income": 644,
+          "outgo": 0,
+          "transactions": 1
+        },
+        "Construir · Celeiro": {
+          "income": 0,
+          "outgo": 70,
+          "transactions": 1
+        }
+      },
+      "opening": 45495,
+      "closing": 46069
+    },
+    {
+      "day": 787,
+      "income": 5976,
+      "outgo": 185,
+      "transactions": 3,
+      "groups": {
+        "Remessa liquidada ao amanhecer": {
+          "income": 5976,
+          "outgo": 0,
+          "transactions": 1
+        },
+        "Adotar · Ovelha": {
+          "income": 0,
+          "outgo": 180,
+          "transactions": 1
+        },
+        "Comprar ração": {
+          "income": 0,
+          "outgo": 5,
+          "transactions": 1
+        }
+      },
+      "opening": 46069,
+      "closing": 51860
+    },
+    {
+      "day": 788,
+      "income": 4,
+      "outgo": 0,
+      "transactions": 1,
+      "groups": {
+        "Remessa liquidada ao amanhecer": {
+          "income": 4,
+          "outgo": 0,
+          "transactions": 1
+        }
+      },
+      "opening": 51860,
+      "closing": 51864
+    },
+    {
+      "day": 789,
+      "income": 4,
+      "outgo": 0,
+      "transactions": 1,
+      "groups": {
+        "Remessa liquidada ao amanhecer": {
+          "income": 4,
+          "outgo": 0,
+          "transactions": 1
+        }
+      },
+      "opening": 51864,
+      "closing": 51868
+    },
+    {
+      "day": 790,
+      "income": 4,
+      "outgo": 0,
+      "transactions": 1,
+      "groups": {
+        "Remessa liquidada ao amanhecer": {
+          "income": 4,
+          "outgo": 0,
+          "transactions": 1
+        }
+      },
+      "opening": 51868,
+      "closing": 51872
+    },
+    {
+      "day": 791,
+      "income": 7026,
+      "outgo": 200,
+      "transactions": 6,
+      "groups": {
+        "Remessa liquidada ao amanhecer": {
+          "income": 7026,
+          "outgo": 0,
+          "transactions": 1
+        },
+        "Comprar · Poção de vida": {
+          "income": 0,
+          "outgo": 200,
+          "transactions": 5
+        }
+      },
+      "opening": 51872,
+      "closing": 58698
+    },
+    {
+      "day": 792,
+      "income": 0,
+      "outgo": 200,
+      "transactions": 5,
+      "groups": {
+        "Comprar · Poção de vida": {
+          "income": 0,
+          "outgo": 200,
+          "transactions": 5
+        }
+      },
+      "opening": 58698,
+      "closing": 58498
+    },
+    {
+      "day": 793,
+      "income": 0,
+      "outgo": 200,
+      "transactions": 5,
+      "groups": {
+        "Comprar · Poção de vida": {
+          "income": 0,
+          "outgo": 200,
+          "transactions": 5
+        }
+      },
+      "opening": 58498,
+      "closing": 58298
+    },
+    {
+      "day": 794,
+      "income": 57588,
+      "outgo": 58298,
+      "transactions": 16,
+      "groups": {
+        "Comprar · Poção de vida": {
+          "income": 0,
+          "outgo": 200,
+          "transactions": 5
+        },
+        "Comprar · Flecha de madeira ×10": {
+          "income": 0,
+          "outgo": 160,
+          "transactions": 8
+        },
+        "Reparar Arco de ferro meteórico": {
+          "income": 0,
+          "outgo": 320,
+          "transactions": 1
+        },
+        "Derrota · ouro nos pertences": {
+          "income": 0,
+          "outgo": 57618,
+          "transactions": 1
+        },
+        "Pedir recuperação a Anya": {
+          "income": 57588,
+          "outgo": 0,
+          "transactions": 1
+        }
+      },
+      "opening": 58298,
+      "closing": 57588
+    },
+    {
+      "day": 795,
+      "income": 320,
+      "outgo": 200,
+      "transactions": 6,
+      "groups": {
+        "Aguardar 1 hora": {
+          "income": 320,
+          "outgo": 0,
+          "transactions": 1
+        },
+        "Comprar · Poção de vida": {
+          "income": 0,
+          "outgo": 200,
+          "transactions": 5
+        }
+      },
+      "opening": 57588,
+      "closing": 57708
+    },
+    {
+      "day": 796,
+      "income": 0,
+      "outgo": 200,
+      "transactions": 5,
+      "groups": {
+        "Comprar · Poção de vida": {
+          "income": 0,
+          "outgo": 200,
+          "transactions": 5
+        }
+      },
+      "opening": 57708,
+      "closing": 57508
+    },
+    {
+      "day": 797,
+      "income": 0,
+      "outgo": 200,
+      "transactions": 5,
+      "groups": {
+        "Comprar · Poção de vida": {
+          "income": 0,
+          "outgo": 200,
+          "transactions": 5
+        }
+      },
+      "opening": 57508,
+      "closing": 57308
+    },
+    {
+      "day": 798,
+      "income": 0,
+      "outgo": 333,
+      "transactions": 9,
+      "groups": {
+        "Comprar · Poção de vida": {
+          "income": 0,
+          "outgo": 200,
+          "transactions": 5
+        },
+        "Comprar · Flecha de madeira ×10": {
+          "income": 0,
+          "outgo": 40,
+          "transactions": 2
+        },
+        "Reparar Arco de ferro meteórico": {
+          "income": 0,
+          "outgo": 88,
+          "transactions": 1
+        },
+        "Comprar ração": {
+          "income": 0,
+          "outgo": 5,
+          "transactions": 1
+        }
+      },
+      "opening": 57308,
+      "closing": 56975
+    },
+    {
+      "day": 799,
+      "income": 0,
+      "outgo": 0,
+      "transactions": 0,
+      "groups": {},
+      "opening": 56975,
+      "closing": 56975
+    },
+    {
+      "day": 800,
+      "income": 0,
+      "outgo": 0,
+      "transactions": 0,
+      "groups": {},
+      "opening": 56975,
+      "closing": 56975
+    },
+    {
+      "day": 801,
+      "income": 0,
+      "outgo": 0,
+      "transactions": 0,
+      "groups": {},
+      "opening": 56975,
+      "closing": 56975
+    },
+    {
+      "day": 802,
+      "income": 0,
+      "outgo": 0,
+      "transactions": 0,
+      "groups": {},
+      "opening": 56975,
+      "closing": 56975
+    },
+    {
+      "day": 803,
+      "income": 0,
+      "outgo": 0,
+      "transactions": 0,
+      "groups": {},
+      "opening": 56975,
+      "closing": 56975
+    },
+    {
+      "day": 804,
+      "income": 0,
+      "outgo": 0,
+      "transactions": 0,
+      "groups": {},
+      "opening": 56975,
+      "closing": 56975
+    },
+    {
+      "day": 805,
+      "income": 57065,
+      "outgo": 57235,
+      "transactions": 8,
+      "groups": {
+        "Entregar · Festival da Caravana": {
+          "income": 60,
+          "outgo": 0,
+          "transactions": 1
+        },
+        "Derrota · ouro nos pertences": {
+          "income": 0,
+          "outgo": 57035,
+          "transactions": 1
+        },
+        "Pedir recuperação a Anya": {
+          "income": 57005,
+          "outgo": 0,
+          "transactions": 1
+        },
+        "Comprar · Poção de vida": {
+          "income": 0,
+          "outgo": 200,
+          "transactions": 5
+        }
+      },
+      "opening": 56975,
+      "closing": 56805
+    },
+    {
+      "day": 806,
+      "income": 160,
+      "outgo": 200,
+      "transactions": 6,
+      "groups": {
+        "Aguardar 1 hora": {
+          "income": 160,
+          "outgo": 0,
+          "transactions": 1
+        },
+        "Comprar · Poção de vida": {
+          "income": 0,
+          "outgo": 200,
+          "transactions": 5
+        }
+      },
+      "opening": 56805,
+      "closing": 56765
+    },
+    {
+      "day": 807,
+      "income": 0,
+      "outgo": 200,
+      "transactions": 5,
+      "groups": {
+        "Comprar · Poção de vida": {
+          "income": 0,
+          "outgo": 200,
+          "transactions": 5
+        }
+      },
+      "opening": 56765,
+      "closing": 56565
+    },
+    {
+      "day": 808,
+      "income": 0,
+      "outgo": 524,
+      "transactions": 10,
+      "groups": {
+        "Comprar · Poção de vida": {
+          "income": 0,
+          "outgo": 200,
+          "transactions": 5
+        },
+        "Comprar · Flecha de madeira ×10": {
+          "income": 0,
+          "outgo": 60,
+          "transactions": 3
+        },
+        "Reparar Arco de ferro meteórico": {
+          "income": 0,
+          "outgo": 84,
+          "transactions": 1
+        },
+        "Adotar · Ovelha": {
+          "income": 0,
+          "outgo": 180,
+          "transactions": 1
+        }
+      },
+      "opening": 56565,
+      "closing": 56041
+    },
+    {
+      "day": 809,
+      "income": 44,
+      "outgo": 0,
+      "transactions": 1,
+      "groups": {
+        "Concluir pedido 1/3": {
+          "income": 44,
+          "outgo": 0,
+          "transactions": 1
+        }
+      },
+      "opening": 56041,
+      "closing": 56085
+    },
+    {
+      "day": 810,
+      "income": 0,
+      "outgo": 0,
+      "transactions": 0,
+      "groups": {},
+      "opening": 56085,
+      "closing": 56085
+    },
+    {
+      "day": 811,
+      "income": 0,
+      "outgo": 0,
+      "transactions": 0,
+      "groups": {},
+      "opening": 56085,
+      "closing": 56085
+    },
+    {
+      "day": 812,
+      "income": 0,
+      "outgo": 0,
+      "transactions": 0,
+      "groups": {},
+      "opening": 56085,
+      "closing": 56085
+    },
+    {
+      "day": 813,
+      "income": 0,
+      "outgo": 0,
+      "transactions": 0,
+      "groups": {},
+      "opening": 56085,
+      "closing": 56085
+    },
+    {
+      "day": 814,
+      "income": 0,
+      "outgo": 0,
+      "transactions": 0,
+      "groups": {},
+      "opening": 56085,
+      "closing": 56085
+    },
+    {
+      "day": 815,
+      "income": 0,
+      "outgo": 0,
+      "transactions": 0,
+      "groups": {},
+      "opening": 56085,
+      "closing": 56085
+    },
+    {
+      "day": 816,
+      "income": 0,
+      "outgo": 0,
+      "transactions": 0,
+      "groups": {},
+      "opening": 56085,
+      "closing": 56085
+    },
+    {
+      "day": 817,
+      "income": 182,
+      "outgo": 0,
+      "transactions": 1,
+      "groups": {
+        "Concluir pedido 2/3": {
+          "income": 182,
+          "outgo": 0,
+          "transactions": 1
+        }
+      },
+      "opening": 56085,
+      "closing": 56267
+    },
+    {
+      "day": 818,
+      "income": 0,
+      "outgo": 20,
+      "transactions": 4,
+      "groups": {
+        "Comprar ração": {
+          "income": 0,
+          "outgo": 20,
+          "transactions": 4
+        }
+      },
+      "opening": 56267,
+      "closing": 56247
+    },
+    {
+      "day": 819,
+      "income": 0,
+      "outgo": 0,
+      "transactions": 0,
+      "groups": {},
+      "opening": 56247,
+      "closing": 56247
+    },
+    {
+      "day": 820,
+      "income": 0,
+      "outgo": 0,
+      "transactions": 0,
+      "groups": {},
+      "opening": 56247,
+      "closing": 56247
+    },
+    {
+      "day": 821,
+      "income": 170233,
+      "outgo": 169905,
+      "transactions": 7,
+      "groups": {
+        "Concluir pedido 3/3": {
+          "income": 418,
+          "outgo": 0,
+          "transactions": 1
+        },
+        "Derrota · ouro nos pertences": {
+          "income": 0,
+          "outgo": 169905,
+          "transactions": 3
+        },
+        "Pedir recuperação a Anya": {
+          "income": 169815,
+          "outgo": 0,
+          "transactions": 3
+        }
+      },
+      "opening": 56247,
+      "closing": 56575
+    },
+    {
+      "day": 822,
+      "income": 169395,
+      "outgo": 169560,
+      "transactions": 7,
+      "groups": {
+        "Derrota · ouro nos pertences": {
+          "income": 0,
+          "outgo": 169485,
+          "transactions": 3
+        },
+        "Pedir recuperação a Anya": {
+          "income": 169395,
+          "outgo": 0,
+          "transactions": 3
+        },
+        "Reparar Espada de aço": {
+          "income": 0,
+          "outgo": 75,
+          "transactions": 1
+        }
+      },
+      "opening": 56575,
+      "closing": 56410
+    },
+    {
+      "day": 823,
+      "income": 0,
+      "outgo": 0,
+      "transactions": 0,
+      "groups": {},
+      "opening": 56410,
+      "closing": 56410
+    },
+    {
+      "day": 824,
+      "income": 0,
+      "outgo": 75,
+      "transactions": 1,
+      "groups": {
+        "Reparar Espada de aço": {
+          "income": 0,
+          "outgo": 75,
+          "transactions": 1
+        }
+      },
+      "opening": 56410,
+      "closing": 56335
+    },
+    {
+      "day": 825,
+      "income": 0,
+      "outgo": 200,
+      "transactions": 5,
+      "groups": {
+        "Comprar · Poção de vida": {
+          "income": 0,
+          "outgo": 200,
+          "transactions": 5
+        }
+      },
+      "opening": 56335,
+      "closing": 56135
+    },
+    {
+      "day": 826,
+      "income": 600,
+      "outgo": 200,
+      "transactions": 6,
+      "groups": {
+        "Aguardar 1 hora": {
+          "income": 600,
+          "outgo": 0,
+          "transactions": 1
+        },
+        "Comprar · Poção de vida": {
+          "income": 0,
+          "outgo": 200,
+          "transactions": 5
+        }
+      },
+      "opening": 56135,
+      "closing": 56535
+    },
+    {
+      "day": 827,
+      "income": 0,
+      "outgo": 200,
+      "transactions": 5,
+      "groups": {
+        "Comprar · Poção de vida": {
+          "income": 0,
+          "outgo": 200,
+          "transactions": 5
+        }
+      },
+      "opening": 56535,
+      "closing": 56335
+    },
+    {
+      "day": 828,
+      "income": 0,
+      "outgo": 210,
+      "transactions": 7,
+      "groups": {
+        "Comprar · Poção de vida": {
+          "income": 0,
+          "outgo": 200,
+          "transactions": 5
+        },
+        "Comprar ração": {
+          "income": 0,
+          "outgo": 10,
+          "transactions": 2
+        }
+      },
+      "opening": 56335,
+      "closing": 56125
+    },
+    {
+      "day": 829,
+      "income": 424,
+      "outgo": 0,
+      "transactions": 1,
+      "groups": {
+        "Remessa liquidada ao amanhecer": {
+          "income": 424,
+          "outgo": 0,
+          "transactions": 1
+        }
+      },
+      "opening": 56125,
+      "closing": 56549
+    },
+    {
+      "day": 830,
+      "income": 0,
+      "outgo": 5,
+      "transactions": 1,
+      "groups": {
+        "Comprar ração": {
+          "income": 0,
+          "outgo": 5,
+          "transactions": 1
+        }
+      },
+      "opening": 56549,
+      "closing": 56544
+    },
+    {
+      "day": 831,
+      "income": 468,
+      "outgo": 0,
+      "transactions": 1,
+      "groups": {
+        "Remessa liquidada ao amanhecer": {
+          "income": 468,
+          "outgo": 0,
+          "transactions": 1
+        }
+      },
+      "opening": 56544,
+      "closing": 57012
+    },
+    {
+      "day": 832,
+      "income": 0,
+      "outgo": 0,
+      "transactions": 0,
+      "groups": {},
+      "opening": 57012,
+      "closing": 57012
+    },
+    {
+      "day": 833,
+      "income": 0,
+      "outgo": 0,
+      "transactions": 0,
+      "groups": {},
+      "opening": 57012,
+      "closing": 57012
+    },
+    {
+      "day": 834,
+      "income": 0,
+      "outgo": 0,
+      "transactions": 0,
+      "groups": {},
+      "opening": 57012,
+      "closing": 57012
+    },
+    {
+      "day": 835,
+      "income": 0,
+      "outgo": 0,
+      "transactions": 0,
+      "groups": {},
+      "opening": 57012,
+      "closing": 57012
+    },
+    {
+      "day": 836,
+      "income": 0,
+      "outgo": 5,
+      "transactions": 1,
+      "groups": {
+        "Comprar ração": {
+          "income": 0,
+          "outgo": 5,
+          "transactions": 1
+        }
+      },
+      "opening": 57012,
+      "closing": 57007
+    },
+    {
+      "day": 837,
+      "income": 0,
+      "outgo": 0,
+      "transactions": 0,
+      "groups": {},
+      "opening": 57007,
+      "closing": 57007
+    },
+    {
+      "day": 838,
+      "income": 0,
+      "outgo": 0,
+      "transactions": 0,
+      "groups": {},
+      "opening": 57007,
+      "closing": 57007
+    },
+    {
+      "day": 839,
+      "income": 0,
+      "outgo": 5,
+      "transactions": 1,
+      "groups": {
+        "Comprar ração": {
+          "income": 0,
+          "outgo": 5,
+          "transactions": 1
+        }
+      },
+      "opening": 57007,
+      "closing": 57002
+    },
+    {
+      "day": 840,
+      "income": 70,
+      "outgo": 0,
+      "transactions": 1,
+      "groups": {
+        "Entregar · Festival do Torneio": {
+          "income": 70,
+          "outgo": 0,
+          "transactions": 1
+        }
+      },
+      "opening": 57002,
+      "closing": 57072
+    }
+  ]
+}

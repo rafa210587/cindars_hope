@@ -1,0 +1,689 @@
+{
+  "start": {
+    "world": 1492271417,
+    "run": 24,
+    "floor": 95,
+    "scene": "farm",
+    "day": 706,
+    "level": 63,
+    "xp": 2406,
+    "points": 7,
+    "kills": 5601,
+    "gold": 4420,
+    "mana": 13.104460800094643,
+    "hp": 24,
+    "energy": 26.48556000018113,
+    "checkpoints": [
+      1,
+      5,
+      10,
+      15,
+      20,
+      25,
+      30,
+      35,
+      40,
+      45,
+      50,
+      55,
+      60,
+      65,
+      70,
+      75,
+      80,
+      85,
+      90,
+      95,
+      100,
+      101
+    ],
+    "ranks": {
+      "magic_mana_well": 1,
+      "magic_quick_channel": 3,
+      "magic_arcane_edge": 1,
+      "magic_fire_spark": 3,
+      "magic_ice_bind": 3,
+      "magic_lightning_chain": 5,
+      "magic_toxic_cloud": 2,
+      "magic_elemental_ward": 3,
+      "magic_slowing_sigils": 5,
+      "magic_capstone_elemental_confluence": 3
+    },
+    "equipment": {
+      "right": "weapon_sword_steel",
+      "left": null,
+      "worn": {
+        "armor": "item_armor_medium_bromecian",
+        "ring": "item_acc_ring_alihana"
+      },
+      "durability": {
+        "weapon_sword_steel": 80,
+        "weapon_sword_iron": 0,
+        "weapon_dagger_copper": 100,
+        "weapon_sword_mithril": 0,
+        "weapon_bow_basic": 11,
+        "weapon_axe_blackstone": 4,
+        "weapon_bow_meteoric": 9
+      }
+    },
+    "bag": {
+      "item_material_leather": 639,
+      "item_blackstone_corrupted_shard": 170,
+      "item_material_fiber": 373,
+      "item_material_sinew": 148,
+      "item_material_frost_core": 161,
+      "item_material_void_ichor": 720,
+      "item_material_rot_gland": 377,
+      "item_material_shade_ash": 110,
+      "item_material_night_essence": 387,
+      "item_material_iron_ore": 148,
+      "item_material_abyssal_fang": 121,
+      "item_material_copper_ore": 99,
+      "item_material_chitin": 161,
+      "item_crop_wheat": 45,
+      "item_material_stone": 159,
+      "item_material_ember_fang": 228,
+      "item_essence_fire": 83,
+      "item_material_gears": 275,
+      "item_material_spark_dust": 175,
+      "item_material_magma_chitin": 70,
+      "item_material_wyrmling_scale": 646,
+      "item_material_bromecian_alloy": 98,
+      "item_material_lurker_eye": 215,
+      "item_shop_armor_leather": 1,
+      "item_armor_medium_bromecian": 1,
+      "item_essence_void": 63,
+      "item_material_stabilized_blackstone": 32,
+      "item_relic_kanthor": 1,
+      "item_fruto_mana": 1,
+      "item_acc_amulet_kanthor": 1,
+      "item_acc_amulet_senya": 1,
+      "item_seed_wheat": 1,
+      "item_material_wood": 198,
+      "item_veil_that_does_not_exist": 1,
+      "item_material_warden_core": 1,
+      "item_ammo_arrow_wood": 3
+    },
+    "egg": false,
+    "eggDay": null,
+    "hatched": true
+  },
+  "end": {
+    "world": 1492271417,
+    "run": 59,
+    "floor": 1,
+    "scene": "farm",
+    "day": 771,
+    "level": 63,
+    "xp": 70,
+    "points": 28,
+    "kills": 5900,
+    "gold": 39474,
+    "mana": 100,
+    "hp": 100,
+    "energy": 100,
+    "checkpoints": [
+      1,
+      5,
+      10,
+      15,
+      20,
+      25,
+      30,
+      35,
+      40,
+      45,
+      50,
+      55,
+      60,
+      65,
+      70,
+      75,
+      80,
+      85,
+      90,
+      95,
+      100,
+      101
+    ],
+    "ranks": {
+      "ranged_steady_hand": 1,
+      "ranged_marked_prey": 3,
+      "ranged_long_sight": 1,
+      "ranged_charged_shot": 3
+    },
+    "equipment": {
+      "right": "weapon_bow_meteoric",
+      "left": null,
+      "worn": {
+        "armor": "item_armor_robe_meteoric",
+        "ring": "item_acc_ring_alihana",
+        "amulet": "item_acc_amulet_senya"
+      },
+      "durability": {
+        "weapon_sword_steel": 63,
+        "weapon_sword_iron": 0,
+        "weapon_dagger_copper": 100,
+        "weapon_sword_mithril": 0,
+        "weapon_bow_basic": 11,
+        "weapon_axe_blackstone": 4,
+        "weapon_bow_meteoric": 3,
+        "weapon_staff_meteoric": 30
+      }
+    },
+    "bag": {
+      "item_material_leather": 695,
+      "item_blackstone_corrupted_shard": 171,
+      "item_material_fiber": 391,
+      "item_material_sinew": 165,
+      "item_material_frost_core": 163,
+      "item_material_rot_gland": 400,
+      "item_material_night_essence": 448,
+      "item_material_iron_ore": 169,
+      "item_crop_wheat": 45,
+      "item_material_ember_fang": 242,
+      "item_essence_fire": 88,
+      "item_material_gears": 278,
+      "item_material_spark_dust": 175,
+      "item_material_wyrmling_scale": 728,
+      "item_material_bromecian_alloy": 98,
+      "item_shop_armor_leather": 1,
+      "item_armor_medium_bromecian": 2,
+      "item_essence_void": 66,
+      "item_material_stabilized_blackstone": 45,
+      "item_relic_kanthor": 2,
+      "item_fruto_mana": 1,
+      "item_acc_amulet_kanthor": 2,
+      "item_seed_wheat": 1,
+      "item_material_wood": 310,
+      "item_veil_that_does_not_exist": 1,
+      "item_material_spores": 39,
+      "item_material_mycel_thread": 1,
+      "item_ammo_arrow_wood": 13,
+      "item_crop_brigandini_grape": 2,
+      "item_dish_vigil_soup": 1,
+      "item_gift_candle": 1
+    },
+    "egg": false,
+    "eggDay": null,
+    "hatched": true
+  },
+  "activeMs": 2700181.482300009,
+  "wallMinutes": 64.65658333333333,
+  "floors": {
+    "15": {
+      "activeMs": 810320,
+      "level": 63,
+      "run": 37
+    },
+    "20": {
+      "activeMs": 876639,
+      "level": 63,
+      "run": 37
+    },
+    "65": {
+      "activeMs": 2038007,
+      "level": 63,
+      "run": 46
+    },
+    "95": {
+      "activeMs": 5819,
+      "level": 63,
+      "run": 24
+    },
+    "96": {
+      "activeMs": 264334,
+      "level": 63,
+      "run": 25
+    },
+    "99": {
+      "activeMs": 1378966,
+      "level": 63,
+      "run": 39
+    },
+    "100": {
+      "activeMs": 559195,
+      "level": 63,
+      "run": 34
+    },
+    "101": {
+      "activeMs": 1072357,
+      "level": 63,
+      "run": 38
+    }
+  },
+  "spells": {},
+  "training": [],
+  "nests": [],
+  "defeatsCount": 35,
+  "defeatsByRun": [
+    {
+      "run": 24,
+      "floor": 95,
+      "activeMs": 79353,
+      "kills": 5618,
+      "goldOnBody": 4420,
+      "history": [
+        "Guarda Elemental equipada no encaixe 4.",
+        "Guarda Elemental · Buff temporário de resistência elemental.",
+        "Corrente Relâmpago equipada no encaixe 3."
+      ]
+    },
+    {
+      "run": 25,
+      "floor": 96,
+      "activeMs": 282836,
+      "kills": 5645,
+      "goldOnBody": 4295,
+      "history": [
+        "Esquiva.",
+        "Esquiva.",
+        "Chama Breve · Draconic Ashspitter · −10 PV"
+      ]
+    },
+    {
+      "run": 26,
+      "floor": 95,
+      "activeMs": 310602,
+      "kills": 5649,
+      "goldOnBody": 4245,
+      "history": [
+        "Dread Choir · −76 PV",
+        "Cura preparada.",
+        "Recarga · 0.0 s"
+      ]
+    },
+    {
+      "run": 27,
+      "floor": 95,
+      "activeMs": 330203,
+      "kills": 5650,
+      "goldOnBody": 4195,
+      "history": [
+        "Recarga · 0.6 s",
+        "Cura · efeito aplicado",
+        "Esquiva."
+      ]
+    },
+    {
+      "run": 28,
+      "floor": 95,
+      "activeMs": 364427,
+      "kills": 5658,
+      "goldOnBody": 4145,
+      "history": [
+        "Draconic Wyrmling derrotado · +160 XP",
+        "Draconic Elder Kin · −64 PV",
+        "Draconic Wyrmling · −63 PV"
+      ]
+    },
+    {
+      "run": 29,
+      "floor": 95,
+      "activeMs": 385564,
+      "kills": 5661,
+      "goldOnBody": 4095,
+      "history": [
+        "Esquiva.",
+        "Recarga · 0.0 s",
+        "Veilkin Void-Knight derrotado · +160 XP"
+      ]
+    },
+    {
+      "run": 30,
+      "floor": 95,
+      "activeMs": 434073,
+      "kills": 5667,
+      "goldOnBody": 3845,
+      "history": [
+        "Vigor insuficiente",
+        "Alvo · Reality Render",
+        "Veilkin Void-Knight · −75 PV"
+      ]
+    },
+    {
+      "run": 31,
+      "floor": 95,
+      "activeMs": 455194,
+      "kills": 5670,
+      "goldOnBody": 3795,
+      "history": [
+        "Esquiva.",
+        "Corrupted Draconic Spawn derrotado · +347 XP",
+        "Recarga · 0.0 s"
+      ]
+    },
+    {
+      "run": 32,
+      "floor": 95,
+      "activeMs": 486415,
+      "kills": 5675,
+      "goldOnBody": 3745,
+      "history": [
+        "Esquiva.",
+        "Esquiva.",
+        "Undead Shambler derrotado · +30 XP"
+      ]
+    },
+    {
+      "run": 33,
+      "floor": 95,
+      "activeMs": 511168,
+      "kills": 5676,
+      "goldOnBody": 3695,
+      "history": [
+        "Esquiva.",
+        "Esquiva.",
+        "Recarga · 0.1 s"
+      ]
+    },
+    {
+      "run": 34,
+      "floor": 100,
+      "activeMs": 598276,
+      "kills": 5684,
+      "goldOnBody": 3445,
+      "history": [
+        "Esquiva.",
+        "Esquiva.",
+        "Esquiva."
+      ]
+    },
+    {
+      "run": 35,
+      "floor": 100,
+      "activeMs": 679642,
+      "kills": 5693,
+      "goldOnBody": 8620,
+      "history": [
+        "Esquiva.",
+        "Guarda Elemental · efeito aplicado",
+        "Draconic Ashspitter · −64 PV"
+      ]
+    },
+    {
+      "run": 36,
+      "floor": 100,
+      "activeMs": 742660,
+      "kills": 5700,
+      "goldOnBody": 8370,
+      "history": [
+        "Corrupted Draconic Spawn · −51 PV",
+        "Vigor insuficiente",
+        "Consumido · Poção de vida"
+      ]
+    },
+    {
+      "run": 37,
+      "floor": 20,
+      "activeMs": 913417,
+      "kills": 5756,
+      "goldOnBody": 7680,
+      "history": [
+        "Vigor insuficiente",
+        "Alvo · Fungal Spreader",
+        "Fungal Spreader derrotado · +24 XP · Saque aguardando retirada no inventário."
+      ]
+    },
+    {
+      "run": 38,
+      "floor": 100,
+      "activeMs": 1305783,
+      "kills": 5822,
+      "goldOnBody": 36234,
+      "history": [
+        "Esquiva.",
+        "Esquiva.",
+        "Cura · efeito aplicado"
+      ]
+    },
+    {
+      "run": 39,
+      "floor": 99,
+      "activeMs": 1413516,
+      "kills": 5829,
+      "goldOnBody": 35544,
+      "history": [
+        "Esquiva.",
+        "Esquiva.",
+        "Consumido · Poção de vida"
+      ]
+    },
+    {
+      "run": 40,
+      "floor": 99,
+      "activeMs": 1514149,
+      "kills": 5829,
+      "goldOnBody": 34854,
+      "history": [
+        "Esquiva.",
+        "Esquiva.",
+        "Consumido · Poção de vida"
+      ]
+    },
+    {
+      "run": 41,
+      "floor": 99,
+      "activeMs": 1623733,
+      "kills": 5835,
+      "goldOnBody": 34164,
+      "history": [
+        "Esquiva.",
+        "Dread Choir · −56 PV",
+        "Ninrorin Void Acolyte · −57 PV"
+      ]
+    },
+    {
+      "run": 42,
+      "floor": 99,
+      "activeMs": 1713185,
+      "kills": 5844,
+      "goldOnBody": 33474,
+      "history": [
+        "Esquiva.",
+        "Corrupted Draconic Spawn · −45 PV",
+        "Recarga · 0.0 s"
+      ]
+    },
+    {
+      "run": 43,
+      "floor": 100,
+      "activeMs": 1840832,
+      "kills": 5846,
+      "goldOnBody": 32446,
+      "history": [
+        "Mana ou vigor insuficiente",
+        "Consumido · Poção de vida",
+        "Poção de vida × 1"
+      ]
+    },
+    {
+      "run": 44,
+      "floor": 100,
+      "activeMs": 1922916,
+      "kills": 5848,
+      "goldOnBody": 31756,
+      "history": [
+        "Guarda erguida.",
+        "Vigor insuficiente",
+        "Guarda erguida."
+      ]
+    },
+    {
+      "run": 45,
+      "floor": 100,
+      "activeMs": 2009374,
+      "kills": 5856,
+      "goldOnBody": 31066,
+      "history": [
+        "Dread Choir · −56 PV",
+        "Corrupted Draconic Spawn · −46 PV",
+        "Consumido · Poção de vida"
+      ]
+    },
+    {
+      "run": 46,
+      "floor": 65,
+      "activeMs": 2053381,
+      "kills": 5862,
+      "goldOnBody": 30382,
+      "history": [
+        "Vigor insuficiente",
+        "Recarga · 0.0 s",
+        "Alvo · Gnomorin Rune Tinker"
+      ]
+    },
+    {
+      "run": 47,
+      "floor": 65,
+      "activeMs": 2067359,
+      "kills": 5866,
+      "goldOnBody": 30332,
+      "history": [
+        "Runic Warbeast derrotado · +95 XP",
+        "Recarga · 0.0 s",
+        "Runic Warbeast · −65 PV"
+      ]
+    },
+    {
+      "run": 48,
+      "floor": 65,
+      "activeMs": 2089608,
+      "kills": 5873,
+      "goldOnBody": 30282,
+      "history": [
+        "Construct Sentry · −64 PV",
+        "Vigor insuficiente",
+        "Alvo · Construct Sentry"
+      ]
+    },
+    {
+      "run": 49,
+      "floor": 65,
+      "activeMs": 2116839,
+      "kills": 5880,
+      "goldOnBody": 30232,
+      "history": [
+        "Espinho de Gelo · Night Haunt · −20 PV",
+        "Recarga · 0.3 s",
+        "Espinho de Gelo · Night Haunt · −20 PV"
+      ]
+    },
+    {
+      "run": 50,
+      "floor": 65,
+      "activeMs": 2133896,
+      "kills": 5880,
+      "goldOnBody": 30182,
+      "history": [
+        "Espinho de Gelo · Night Haunt · −19 PV",
+        "Recarga · 0.2 s",
+        "Aljava vazia · equipe ou compre flechas"
+      ]
+    },
+    {
+      "run": 51,
+      "floor": 65,
+      "activeMs": 2153937,
+      "kills": 5880,
+      "goldOnBody": 30132,
+      "history": [
+        "Mana ou vigor insuficiente",
+        "Mana ou vigor insuficiente",
+        "Mana ou vigor insuficiente"
+      ]
+    },
+    {
+      "run": 52,
+      "floor": 95,
+      "activeMs": 2179410,
+      "kills": 5882,
+      "goldOnBody": 29714,
+      "history": [
+        "Reality Render · −65 PV",
+        "Recarga · 0.0 s",
+        "Reality Render · −65 PV"
+      ]
+    },
+    {
+      "run": 53,
+      "floor": 95,
+      "activeMs": 2192315,
+      "kills": 5883,
+      "goldOnBody": 29664,
+      "history": [
+        "Veilkin Blademaster · −65 PV",
+        "Recarga · 0.0 s",
+        "Veilkin Blademaster · −65 PV"
+      ]
+    },
+    {
+      "run": 54,
+      "floor": 95,
+      "activeMs": 2210505,
+      "kills": 5887,
+      "goldOnBody": 29614,
+      "history": [
+        "Corrupted Bone Knight · −66 PV",
+        "Recarga · 0.2 s",
+        "Ninrorin Void Acolyte · −66 PV"
+      ]
+    },
+    {
+      "run": 55,
+      "floor": 95,
+      "activeMs": 2223064,
+      "kills": 5889,
+      "goldOnBody": 29564,
+      "history": [
+        "Recarga · 0.2 s",
+        "Corrupted Lich Shard · −66 PV",
+        "Recarga · 0.0 s"
+      ]
+    },
+    {
+      "run": 56,
+      "floor": 95,
+      "activeMs": 2238282,
+      "kills": 5892,
+      "goldOnBody": 29514,
+      "history": [
+        "Veilkin Blademaster · −65 PV",
+        "Recarga · 0.0 s",
+        "Veilkin Blademaster · −65 PV"
+      ]
+    },
+    {
+      "run": 57,
+      "floor": 96,
+      "activeMs": 2264154,
+      "kills": 5898,
+      "goldOnBody": 29464,
+      "history": [
+        "Guarda erguida.",
+        "Corrupted Draconic Spawn · −66 PV",
+        "Andar 96 · Núcleo Corrompido"
+      ]
+    },
+    {
+      "run": 58,
+      "floor": 95,
+      "activeMs": 2280704,
+      "kills": 5900,
+      "goldOnBody": 29414,
+      "history": [
+        "Veilkin Blademaster · −65 PV",
+        "Recarga · 0.2 s",
+        "Corrupted Lich Shard · −66 PV"
+      ]
+    }
+  ],
+  "potions": {
+    "attempts": 161,
+    "correctCountAndHp": 161,
+    "hpRestored": 5635
+  },
+  "timeCorrections": [],
+  "restored": true,
+  "sha256": "cc412be77bdbf9a141c96ba7c1853e433ac9bb0fee943819c28b242287397d5d"
+}

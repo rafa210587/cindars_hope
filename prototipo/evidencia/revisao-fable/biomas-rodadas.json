@@ -1,0 +1,74 @@
+{
+  "rounds": [
+    {
+      "models": [
+        "claude-fable-5-2"
+      ],
+      "session": "b6344f79-9078-4614-abe6-c79635590749"
+    },
+    {
+      "models": [
+        "claude-fable-5-2"
+      ],
+      "session": "088295ec-f865-45bf-bdce-b45718b0118f"
+    }
+  ],
+  "sources": [
+    {
+      "file": "..\\Vaalara\\Vaalara - Voltando ao Começo-20260110T040833Z-1-001\\Vaalara - Voltando ao Começo\\Reinos\\DORNECIA_Guia_Completo.md",
+      "excerptSha256": "28d23ec2e8efea75e62a48c730cb83c4a2662f5ce2cf6799d4c33da0c1f20183"
+    },
+    {
+      "file": "..\\Vaalara\\Vaalara - Voltando ao Começo-20260110T040833Z-1-001\\Vaalara - Voltando ao Começo\\Cronologia_de_Vaalara_curada.md",
+      "excerptSha256": "1bff8b64a4ba11a99578c7c57a50c9b1990562a22dcba13187e0a4fadfdb4486"
+    },
+    {
+      "file": "..\\Vaalara\\Vaalara - Voltando ao Começo-20260110T040833Z-1-001\\Vaalara - Voltando ao Começo\\Deuses\\Deuses_de_Vaalara.md",
+      "excerptSha256": "1b7909e96fba889ebfa4854fb8c26e462c17f6513c04ef33070c152897e99a93"
+    },
+    {
+      "file": "docs/design/lore/VAALARA_GAME_CANON_DIRECTION_v1.0.md",
+      "excerptSha256": "c85232213063a49b03b689452ebe58b745bc2ec423a504ba9dcc646b048c9656"
+    },
+    {
+      "file": "docs/design/gameplay/cave/CAVE_BIOME_VISUAL_REFERENCE.md",
+      "excerptSha256": "450df8cea7a19010ec636612d9cb81ed350c773135880698d36ea3ea6bc8e34f"
+    },
+    {
+      "file": "docs/design/gameplay/cave/CAVE_LEVEL_GENERATION_LAYOUT_BIOME_DIRECTION.md",
+      "excerptSha256": "241dd90052071b1a3861f7aad95dce62c9195eb168825de1848d302d91518823"
+    },
+    {
+      "file": "LORE_CONSOLIDADO_CINDARS_HOPE.md",
+      "excerptSha256": "0c5e5d4c3ff84ce30e8c800ebbd535064c5c52d950457b1114ce1b9dfd2d3ab0"
+    },
+    {
+      "file": "prototipo/biomas-caverna.js",
+      "excerptSha256": "883654ed9e0cf0a20d9a1b0bc786b9ad007acc405336f7eb1a285ff42120d49b"
+    },
+    {
+      "file": "prototipo/piso-caverna.js",
+      "excerptSha256": "1559a168082b957a80a179bfb500a2a4031317906cf3b8e5384879675a579952"
+    },
+    {
+      "file": "prototipo/evidencia/biomas/comparar-sementes.webp",
+      "sha256": "d851baf8de7ce0db76eb8293b71a3065057916e78086864bd7fb1067d0f0d24b"
+    },
+    {
+      "file": "prototipo/evidencia/biomas/andar-11.webp",
+      "sha256": "ef5e129d9b548f6744995e2fd37ae2bd73f9235f56850a8eed0fe75c20dd5fe6"
+    },
+    {
+      "file": "prototipo/evidencia/biomas/andar-71.webp",
+      "sha256": "07df8634ce3622a8dd04716bf3cc07d0a2aaa4714e3473ea816d4be79181bce3"
+    },
+    {
+      "file": "prototipo/evidencia/biomas/andar-100.webp",
+      "sha256": "eb7c164e92016475bf5746c2356e393267c10064e85c76235c90dae3911a2de5"
+    },
+    {
+      "file": "prototipo/evidencia/biomas/andar-101.webp",
+      "sha256": "82e15491f5ff7ebd1199c948dadc9083913ef2abb5f1cf52ab7ae6342a646919"
+    }
+  ]
+}

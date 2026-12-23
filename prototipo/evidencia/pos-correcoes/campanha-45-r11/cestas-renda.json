@@ -1,0 +1,146 @@
+{
+  "method": "Bancada de três dias do jogo por perfil, mesma primavera e semente 713. Compra e cultivo de três sementes de trigo em três canteiros, extração de um veio de cobre, um Verdant Mite derrotado, venda na Mella e compra de um pão. Ouro inicial 100, reputação e relações padronizadas, nível e patentes dos checkpoints. Sem viagem, risco de KO ou custo de tempo real. Sem teto é contrafactual pela cotação pública por unidade; com teto é ouro efetivamente recebido na venda. Resultado por dia vale apenas para este percurso executado.",
+  "profiles": [
+    {
+      "level": 20,
+      "source": "R3, primeiro evento N20 com patentes",
+      "days": 3,
+      "seedCost": 15,
+      "breadCost": 20,
+      "lines": [
+        {
+          "id": "item_crop_wheat",
+          "n": 9,
+          "origin": "earned",
+          "marketUnit": 7,
+          "withoutCap": 63,
+          "withCapPaid": 63
+        },
+        {
+          "id": "item_material_copper_ore",
+          "n": 1,
+          "origin": "earned",
+          "marketUnit": 1,
+          "withoutCap": 1,
+          "withCapPaid": 1
+        },
+        {
+          "id": "item_material_stone",
+          "n": 1,
+          "origin": "earned",
+          "marketUnit": 1,
+          "withoutCap": 1,
+          "withCapPaid": 1
+        },
+        {
+          "id": "item_material_chitin",
+          "n": 1,
+          "origin": "earned",
+          "marketUnit": 6,
+          "withoutCap": 6,
+          "withCapPaid": 6
+        }
+      ],
+      "grossPaid": 71,
+      "uncappedCounterfactual": 71,
+      "cashAfterSeed": 56,
+      "cashAfterSeedAndBread": 36,
+      "grossPerGameDay": 23.666666666666668,
+      "netPerGameDay": 12
+    },
+    {
+      "level": 50,
+      "source": "Save final R9",
+      "days": 3,
+      "seedCost": 15,
+      "breadCost": 20,
+      "lines": [
+        {
+          "id": "item_crop_wheat",
+          "n": 9,
+          "origin": "earned",
+          "marketUnit": 7,
+          "withoutCap": 63,
+          "withCapPaid": 63
+        },
+        {
+          "id": "item_material_copper_ore",
+          "n": 1,
+          "origin": "earned",
+          "marketUnit": 1,
+          "withoutCap": 1,
+          "withCapPaid": 1
+        },
+        {
+          "id": "item_material_stone",
+          "n": 1,
+          "origin": "earned",
+          "marketUnit": 1,
+          "withoutCap": 1,
+          "withCapPaid": 1
+        },
+        {
+          "id": "item_material_chitin",
+          "n": 1,
+          "origin": "earned",
+          "marketUnit": 6,
+          "withoutCap": 6,
+          "withCapPaid": 6
+        }
+      ],
+      "grossPaid": 71,
+      "uncappedCounterfactual": 71,
+      "cashAfterSeed": 56,
+      "cashAfterSeedAndBread": 36,
+      "grossPerGameDay": 23.666666666666668,
+      "netPerGameDay": 12
+    },
+    {
+      "level": 54,
+      "source": "Save final R10",
+      "days": 3,
+      "seedCost": 15,
+      "breadCost": 20,
+      "lines": [
+        {
+          "id": "item_crop_wheat",
+          "n": 9,
+          "origin": "earned",
+          "marketUnit": 7,
+          "withoutCap": 63,
+          "withCapPaid": 63
+        },
+        {
+          "id": "item_material_copper_ore",
+          "n": 1,
+          "origin": "earned",
+          "marketUnit": 1,
+          "withoutCap": 1,
+          "withCapPaid": 1
+        },
+        {
+          "id": "item_material_stone",
+          "n": 1,
+          "origin": "earned",
+          "marketUnit": 1,
+          "withoutCap": 1,
+          "withCapPaid": 1
+        },
+        {
+          "id": "item_material_chitin",
+          "n": 1,
+          "origin": "earned",
+          "marketUnit": 6,
+          "withoutCap": 6,
+          "withCapPaid": 6
+        }
+      ],
+      "grossPaid": 71,
+      "uncappedCounterfactual": 71,
+      "cashAfterSeed": 56,
+      "cashAfterSeedAndBread": 36,
+      "grossPerGameDay": 23.666666666666668,
+      "netPerGameDay": 12
+    }
+  ]
+}

@@ -1,0 +1,3898 @@
+[
+  {
+    "boss": "enemy_draconic_elder",
+    "family": "sword",
+    "seed": 1492271417,
+    "defend": false,
+    "guards": 0,
+    "level": 63,
+    "initialLevel": 63,
+    "maxHp": 830,
+    "limits": {
+      "hp": 100,
+      "energy": 100,
+      "mana": 100
+    },
+    "firstDamage": 0.05,
+    "elapsed": 6.05,
+    "ttk": 6,
+    "remainingHp": 0,
+    "dead": false,
+    "damageTaken": 66,
+    "casts": 0,
+    "blows": 13,
+    "charged": 0,
+    "breaths": 0,
+    "phases": [
+      1,
+      2,
+      3
+    ],
+    "actions": [
+      {
+        "release": "action_draconic_elder_melee",
+        "phase": 1,
+        "t": 0.55
+      },
+      {
+        "release": "pounce",
+        "phase": 2,
+        "t": 3.85
+      },
+      {
+        "release": "action_draconic_elder_special",
+        "phase": 3,
+        "t": 5.8
+      }
+    ],
+    "interrupted": 0,
+    "initialIntegrity": 100,
+    "finalIntegrity": 87
+  },
+  {
+    "boss": "enemy_draconic_elder",
+    "family": "sword",
+    "seed": 1492271417,
+    "defend": true,
+    "guards": 2,
+    "level": 63,
+    "initialLevel": 63,
+    "maxHp": 830,
+    "limits": {
+      "hp": 100,
+      "energy": 100,
+      "mana": 100
+    },
+    "firstDamage": 0.05,
+    "elapsed": 6.05,
+    "ttk": 6,
+    "remainingHp": 0,
+    "dead": false,
+    "damageTaken": 0,
+    "casts": 0,
+    "blows": 13,
+    "charged": 0,
+    "breaths": 0,
+    "phases": [
+      1,
+      2,
+      3
+    ],
+    "actions": [
+      {
+        "release": "action_draconic_elder_melee",
+        "phase": 1,
+        "t": 0.55
+      },
+      {
+        "release": "pounce",
+        "phase": 2,
+        "t": 3.85
+      }
+    ],
+    "interrupted": 1,
+    "initialIntegrity": 100,
+    "finalIntegrity": 87
+  },
+  {
+    "boss": "enemy_draconic_elder",
+    "family": "bow",
+    "seed": 1492271417,
+    "defend": false,
+    "guards": 0,
+    "level": 63,
+    "initialLevel": 63,
+    "maxHp": 830,
+    "limits": {
+      "hp": 100,
+      "energy": 100,
+      "mana": 100
+    },
+    "firstDamage": 0.05,
+    "elapsed": 6.05,
+    "ttk": 6,
+    "remainingHp": 0,
+    "dead": false,
+    "damageTaken": 66,
+    "casts": 0,
+    "blows": 13,
+    "charged": 0,
+    "breaths": 0,
+    "phases": [
+      1,
+      2,
+      3
+    ],
+    "actions": [
+      {
+        "release": "action_draconic_elder_melee",
+        "phase": 1,
+        "t": 0.55
+      },
+      {
+        "release": "pounce",
+        "phase": 2,
+        "t": 3.85
+      },
+      {
+        "release": "action_draconic_elder_special",
+        "phase": 3,
+        "t": 5.8
+      }
+    ],
+    "interrupted": 0,
+    "initialIntegrity": 80,
+    "finalIntegrity": 67
+  },
+  {
+    "boss": "enemy_draconic_elder",
+    "family": "bow",
+    "seed": 1492271417,
+    "defend": true,
+    "guards": 3,
+    "level": 63,
+    "initialLevel": 63,
+    "maxHp": 830,
+    "limits": {
+      "hp": 100,
+      "energy": 100,
+      "mana": 100
+    },
+    "firstDamage": 0.05,
+    "elapsed": 6.05,
+    "ttk": 6,
+    "remainingHp": 0,
+    "dead": false,
+    "damageTaken": 0,
+    "casts": 0,
+    "blows": 13,
+    "charged": 0,
+    "breaths": 0,
+    "phases": [
+      1,
+      2,
+      3
+    ],
+    "actions": [
+      {
+        "release": "action_draconic_elder_melee",
+        "phase": 1,
+        "t": 0.55
+      },
+      {
+        "release": "pounce",
+        "phase": 2,
+        "t": 3.85
+      },
+      {
+        "release": "action_draconic_elder_special",
+        "phase": 3,
+        "t": 5.8
+      }
+    ],
+    "interrupted": 0,
+    "initialIntegrity": 80,
+    "finalIntegrity": 67
+  },
+  {
+    "boss": "enemy_draconic_elder",
+    "family": "staff",
+    "seed": 1492271417,
+    "defend": false,
+    "guards": 0,
+    "level": 63,
+    "initialLevel": 63,
+    "maxHp": 830,
+    "limits": {
+      "hp": 100,
+      "energy": 100,
+      "mana": 100
+    },
+    "firstDamage": 0.05,
+    "elapsed": 6.55,
+    "ttk": 6.5,
+    "remainingHp": 0,
+    "dead": false,
+    "damageTaken": 84,
+    "casts": 4,
+    "blows": 14,
+    "charged": 0,
+    "breaths": 0,
+    "phases": [
+      1,
+      2,
+      3
+    ],
+    "actions": [
+      {
+        "release": "action_draconic_elder_melee",
+        "phase": 1,
+        "t": 0.55
+      },
+      {
+        "release": "pounce",
+        "phase": 2,
+        "t": 3.85
+      },
+      {
+        "release": "action_draconic_elder_special",
+        "phase": 3,
+        "t": 5.8
+      }
+    ],
+    "interrupted": 0,
+    "initialIntegrity": 100,
+    "finalIntegrity": 86
+  },
+  {
+    "boss": "enemy_draconic_elder",
+    "family": "staff",
+    "seed": 1492271417,
+    "defend": true,
+    "guards": 3,
+    "level": 63,
+    "initialLevel": 63,
+    "maxHp": 830,
+    "limits": {
+      "hp": 100,
+      "energy": 100,
+      "mana": 100
+    },
+    "firstDamage": 0.05,
+    "elapsed": 6.55,
+    "ttk": 6.5,
+    "remainingHp": 0,
+    "dead": false,
+    "damageTaken": 10,
+    "casts": 4,
+    "blows": 14,
+    "charged": 0,
+    "breaths": 0,
+    "phases": [
+      1,
+      2,
+      3
+    ],
+    "actions": [
+      {
+        "release": "action_draconic_elder_melee",
+        "phase": 1,
+        "t": 0.55
+      },
+      {
+        "release": "pounce",
+        "phase": 2,
+        "t": 3.85
+      },
+      {
+        "release": "action_draconic_elder_special",
+        "phase": 3,
+        "t": 5.8
+      }
+    ],
+    "interrupted": 0,
+    "initialIntegrity": 100,
+    "finalIntegrity": 86
+  },
+  {
+    "boss": "boss_vel_karaum",
+    "family": "sword",
+    "seed": 1492271417,
+    "defend": false,
+    "guards": 0,
+    "level": 63,
+    "initialLevel": 63,
+    "maxHp": 1100,
+    "limits": {
+      "hp": 100,
+      "energy": 100,
+      "mana": 100
+    },
+    "firstDamage": 0.05,
+    "elapsed": 8.4,
+    "ttk": null,
+    "remainingHp": 192,
+    "dead": true,
+    "damageTaken": 100,
+    "casts": 0,
+    "blows": 14,
+    "charged": 0,
+    "breaths": 0,
+    "phases": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "actions": [
+      {
+        "release": "beam",
+        "phase": 1,
+        "t": 1.15
+      },
+      {
+        "release": "beam",
+        "phase": 3,
+        "t": 4.75
+      },
+      {
+        "release": "beam",
+        "phase": 4,
+        "t": 8.35
+      }
+    ],
+    "interrupted": 0,
+    "initialIntegrity": 100
+  },
+  {
+    "boss": "boss_vel_karaum",
+    "family": "sword",
+    "seed": 1492271417,
+    "defend": true,
+    "guards": 3,
+    "level": 63,
+    "initialLevel": 63,
+    "maxHp": 1100,
+    "limits": {
+      "hp": 100,
+      "energy": 100,
+      "mana": 100
+    },
+    "firstDamage": 0.05,
+    "elapsed": 12,
+    "ttk": null,
+    "remainingHp": 192,
+    "dead": true,
+    "damageTaken": 100,
+    "casts": 0,
+    "blows": 14,
+    "charged": 0,
+    "breaths": 0,
+    "phases": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "actions": [
+      {
+        "release": "beam",
+        "phase": 1,
+        "t": 1.15
+      },
+      {
+        "release": "beam",
+        "phase": 3,
+        "t": 4.75
+      },
+      {
+        "release": "beam",
+        "phase": 4,
+        "t": 8.35
+      },
+      {
+        "release": "beam",
+        "phase": 4,
+        "t": 11.95
+      }
+    ],
+    "interrupted": 0,
+    "initialIntegrity": 100
+  },
+  {
+    "boss": "boss_vel_karaum",
+    "family": "bow",
+    "seed": 1492271417,
+    "defend": false,
+    "guards": 0,
+    "level": 63,
+    "initialLevel": 63,
+    "maxHp": 1100,
+    "limits": {
+      "hp": 100,
+      "energy": 100,
+      "mana": 100
+    },
+    "firstDamage": 0.05,
+    "elapsed": 8.4,
+    "ttk": null,
+    "remainingHp": 44,
+    "dead": true,
+    "damageTaken": 100,
+    "casts": 0,
+    "blows": 16,
+    "charged": 0,
+    "breaths": 0,
+    "phases": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "actions": [
+      {
+        "release": "beam",
+        "phase": 1,
+        "t": 1.15
+      },
+      {
+        "release": "beam",
+        "phase": 3,
+        "t": 4.75
+      },
+      {
+        "release": "beam",
+        "phase": 4,
+        "t": 8.35
+      }
+    ],
+    "interrupted": 0,
+    "initialIntegrity": 80
+  },
+  {
+    "boss": "boss_vel_karaum",
+    "family": "bow",
+    "seed": 1492271417,
+    "defend": true,
+    "guards": 3,
+    "level": 63,
+    "initialLevel": 63,
+    "maxHp": 1100,
+    "limits": {
+      "hp": 100,
+      "energy": 100,
+      "mana": 100
+    },
+    "firstDamage": 0.05,
+    "elapsed": 12,
+    "ttk": null,
+    "remainingHp": 44,
+    "dead": true,
+    "damageTaken": 100,
+    "casts": 0,
+    "blows": 16,
+    "charged": 0,
+    "breaths": 0,
+    "phases": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "actions": [
+      {
+        "release": "beam",
+        "phase": 1,
+        "t": 1.15
+      },
+      {
+        "release": "beam",
+        "phase": 3,
+        "t": 4.75
+      },
+      {
+        "release": "beam",
+        "phase": 4,
+        "t": 8.35
+      },
+      {
+        "release": "beam",
+        "phase": 4,
+        "t": 11.95
+      }
+    ],
+    "interrupted": 0,
+    "initialIntegrity": 80
+  },
+  {
+    "boss": "boss_vel_karaum",
+    "family": "staff",
+    "seed": 1492271417,
+    "defend": false,
+    "guards": 0,
+    "level": 63,
+    "initialLevel": 63,
+    "maxHp": 1100,
+    "limits": {
+      "hp": 100,
+      "energy": 100,
+      "mana": 100
+    },
+    "firstDamage": 0.05,
+    "elapsed": 8.4,
+    "ttk": null,
+    "remainingHp": 92,
+    "dead": true,
+    "damageTaken": 100,
+    "casts": 4,
+    "blows": 17,
+    "charged": 0,
+    "breaths": 0,
+    "phases": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "actions": [
+      {
+        "release": "beam",
+        "phase": 1,
+        "t": 1.15
+      },
+      {
+        "release": "beam",
+        "phase": 3,
+        "t": 4.75
+      },
+      {
+        "release": "beam",
+        "phase": 4,
+        "t": 8.35
+      }
+    ],
+    "interrupted": 0,
+    "initialIntegrity": 100
+  },
+  {
+    "boss": "boss_vel_karaum",
+    "family": "staff",
+    "seed": 1492271417,
+    "defend": true,
+    "guards": 3,
+    "level": 63,
+    "initialLevel": 63,
+    "maxHp": 1100,
+    "limits": {
+      "hp": 100,
+      "energy": 100,
+      "mana": 100
+    },
+    "firstDamage": 0.05,
+    "elapsed": 9.05,
+    "ttk": 9,
+    "remainingHp": 0,
+    "dead": false,
+    "damageTaken": 58,
+    "casts": 4,
+    "blows": 19,
+    "charged": 0,
+    "breaths": 0,
+    "phases": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "actions": [
+      {
+        "release": "beam",
+        "phase": 1,
+        "t": 1.15
+      },
+      {
+        "release": "beam",
+        "phase": 3,
+        "t": 4.75
+      },
+      {
+        "release": "beam",
+        "phase": 4,
+        "t": 8.35
+      }
+    ],
+    "interrupted": 0,
+    "initialIntegrity": 100,
+    "finalIntegrity": 81
+  },
+  {
+    "boss": "boss_cindrathel",
+    "family": "sword",
+    "seed": 1492271417,
+    "defend": false,
+    "guards": 0,
+    "level": 63,
+    "initialLevel": 63,
+    "maxHp": 1150,
+    "limits": {
+      "hp": 100,
+      "energy": 100,
+      "mana": 100
+    },
+    "firstDamage": 0.05,
+    "elapsed": 8.8,
+    "ttk": null,
+    "remainingHp": 215,
+    "dead": true,
+    "damageTaken": 100,
+    "casts": 0,
+    "blows": 14,
+    "charged": 0,
+    "breaths": 0,
+    "phases": [
+      1,
+      2
+    ],
+    "actions": [
+      {
+        "release": "echoBlade",
+        "phase": 1,
+        "t": 2.7
+      },
+      {
+        "release": "echoBlade",
+        "phase": 2,
+        "t": 5.75
+      },
+      {
+        "release": "echoBlade",
+        "phase": 2,
+        "t": 8.8
+      }
+    ],
+    "interrupted": 2,
+    "initialIntegrity": 100
+  },
+  {
+    "boss": "boss_cindrathel",
+    "family": "sword",
+    "seed": 1492271417,
+    "defend": true,
+    "guards": 4,
+    "level": 63,
+    "initialLevel": 63,
+    "maxHp": 1150,
+    "limits": {
+      "hp": 100,
+      "energy": 100,
+      "mana": 100
+    },
+    "firstDamage": 0.05,
+    "elapsed": 17.6,
+    "ttk": null,
+    "remainingHp": 157,
+    "dead": true,
+    "damageTaken": 100,
+    "casts": 0,
+    "blows": 15,
+    "charged": 0,
+    "breaths": 0,
+    "phases": [
+      1,
+      2
+    ],
+    "actions": [
+      {
+        "release": "echoBlade",
+        "phase": 1,
+        "t": 2.7
+      },
+      {
+        "release": "echoBlade",
+        "phase": 2,
+        "t": 5.75
+      },
+      {
+        "release": "echoBlade",
+        "phase": 2,
+        "t": 8.45
+      },
+      {
+        "release": "echoBlade",
+        "phase": 2,
+        "t": 11.5
+      },
+      {
+        "release": "echoBlade",
+        "phase": 2,
+        "t": 14.55
+      },
+      {
+        "release": "echoBlade",
+        "phase": 2,
+        "t": 17.6
+      }
+    ],
+    "interrupted": 4,
+    "initialIntegrity": 100
+  },
+  {
+    "boss": "boss_cindrathel",
+    "family": "bow",
+    "seed": 1492271417,
+    "defend": false,
+    "guards": 0,
+    "level": 63,
+    "initialLevel": 63,
+    "maxHp": 1150,
+    "limits": {
+      "hp": 100,
+      "energy": 100,
+      "mana": 100
+    },
+    "firstDamage": 0.05,
+    "elapsed": 8.85,
+    "ttk": null,
+    "remainingHp": 71,
+    "dead": true,
+    "damageTaken": 100,
+    "casts": 0,
+    "blows": 16,
+    "charged": 0,
+    "breaths": 0,
+    "phases": [
+      1,
+      2
+    ],
+    "actions": [
+      {
+        "release": "echoShot",
+        "phase": 1,
+        "t": 2.7
+      },
+      {
+        "release": "echoShot",
+        "phase": 2,
+        "t": 5.75
+      },
+      {
+        "release": "echoShot",
+        "phase": 2,
+        "t": 8.8
+      }
+    ],
+    "interrupted": 2,
+    "initialIntegrity": 80
+  },
+  {
+    "boss": "boss_cindrathel",
+    "family": "bow",
+    "seed": 1492271417,
+    "defend": true,
+    "guards": 3,
+    "level": 63,
+    "initialLevel": 63,
+    "maxHp": 1150,
+    "limits": {
+      "hp": 100,
+      "energy": 100,
+      "mana": 100
+    },
+    "firstDamage": 0.05,
+    "elapsed": 11.9,
+    "ttk": null,
+    "remainingHp": 71,
+    "dead": true,
+    "damageTaken": 100,
+    "casts": 0,
+    "blows": 16,
+    "charged": 0,
+    "breaths": 0,
+    "phases": [
+      1,
+      2
+    ],
+    "actions": [
+      {
+        "release": "echoShot",
+        "phase": 1,
+        "t": 2.7
+      },
+      {
+        "release": "echoShot",
+        "phase": 2,
+        "t": 5.75
+      },
+      {
+        "release": "echoShot",
+        "phase": 2,
+        "t": 8.8
+      },
+      {
+        "release": "echoShot",
+        "phase": 2,
+        "t": 11.85
+      }
+    ],
+    "interrupted": 3,
+    "initialIntegrity": 80
+  },
+  {
+    "boss": "boss_cindrathel",
+    "family": "staff",
+    "seed": 1492271417,
+    "defend": false,
+    "guards": 0,
+    "level": 63,
+    "initialLevel": 63,
+    "maxHp": 1150,
+    "limits": {
+      "hp": 100,
+      "energy": 100,
+      "mana": 100
+    },
+    "firstDamage": 0.05,
+    "elapsed": 8.7,
+    "ttk": null,
+    "remainingHp": 62,
+    "dead": true,
+    "damageTaken": 100,
+    "casts": 4,
+    "blows": 18,
+    "charged": 0,
+    "breaths": 0,
+    "phases": [
+      1,
+      2
+    ],
+    "actions": [
+      {
+        "release": "echoSpell",
+        "phase": 1,
+        "t": 2.9
+      },
+      {
+        "release": "echoSpell",
+        "phase": 2,
+        "t": 5.8
+      },
+      {
+        "release": "echoSpell",
+        "phase": 2,
+        "t": 8.7
+      }
+    ],
+    "interrupted": 0,
+    "initialIntegrity": 100
+  },
+  {
+    "boss": "boss_cindrathel",
+    "family": "staff",
+    "seed": 1492271417,
+    "defend": true,
+    "guards": 3,
+    "level": 63,
+    "initialLevel": 63,
+    "maxHp": 1150,
+    "limits": {
+      "hp": 100,
+      "energy": 100,
+      "mana": 100
+    },
+    "firstDamage": 0.05,
+    "elapsed": 9.05,
+    "ttk": 9,
+    "remainingHp": 0,
+    "dead": false,
+    "damageTaken": 0,
+    "casts": 4,
+    "blows": 19,
+    "charged": 0,
+    "breaths": 0,
+    "phases": [
+      1,
+      2
+    ],
+    "actions": [
+      {
+        "release": "echoSpell",
+        "phase": 1,
+        "t": 2.9
+      },
+      {
+        "release": "echoSpell",
+        "phase": 2,
+        "t": 5.8
+      },
+      {
+        "release": "echoSpell",
+        "phase": 2,
+        "t": 8.7
+      }
+    ],
+    "interrupted": 0,
+    "initialIntegrity": 100,
+    "finalIntegrity": 81
+  },
+  {
+    "boss": "boss_archivist_of_silence",
+    "family": "sword",
+    "seed": 1492271417,
+    "defend": false,
+    "guards": 0,
+    "level": 63,
+    "initialLevel": 63,
+    "maxHp": 1040,
+    "limits": {
+      "hp": 100,
+      "energy": 100,
+      "mana": 100
+    },
+    "firstDamage": 0.05,
+    "elapsed": 13.95,
+    "ttk": null,
+    "remainingHp": 264,
+    "dead": true,
+    "damageTaken": 100,
+    "casts": 0,
+    "blows": 15,
+    "charged": 0,
+    "breaths": 0,
+    "phases": [
+      1,
+      2,
+      3
+    ],
+    "actions": [
+      {
+        "release": "litany",
+        "phase": 2,
+        "t": 3.45
+      },
+      {
+        "release": "litany",
+        "phase": 3,
+        "t": 8.7
+      },
+      {
+        "release": "litany",
+        "phase": 3,
+        "t": 13.95
+      }
+    ],
+    "interrupted": 0,
+    "initialIntegrity": 100
+  },
+  {
+    "boss": "boss_archivist_of_silence",
+    "family": "sword",
+    "seed": 1492271417,
+    "defend": true,
+    "guards": 7,
+    "level": 63,
+    "initialLevel": 63,
+    "maxHp": 1040,
+    "limits": {
+      "hp": 100,
+      "energy": 100,
+      "mana": 100
+    },
+    "firstDamage": 0.05,
+    "elapsed": 52.65,
+    "ttk": null,
+    "remainingHp": 180,
+    "dead": true,
+    "damageTaken": 100,
+    "casts": 0,
+    "blows": 22,
+    "charged": 0,
+    "breaths": 0,
+    "phases": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "actions": [
+      {
+        "release": "litany",
+        "phase": 2,
+        "t": 3.45
+      },
+      {
+        "release": "litany",
+        "phase": 3,
+        "t": 10.65
+      },
+      {
+        "release": "litany",
+        "phase": 3,
+        "t": 15.9
+      },
+      {
+        "release": "litany",
+        "phase": 3,
+        "t": 21.15
+      },
+      {
+        "release": "litany",
+        "phase": 3,
+        "t": 26.4
+      },
+      {
+        "release": "litany",
+        "phase": 4,
+        "t": 31.65
+      },
+      {
+        "release": "litany",
+        "phase": 4,
+        "t": 36.9
+      },
+      {
+        "release": "litany",
+        "phase": 4,
+        "t": 42.15
+      },
+      {
+        "release": "litany",
+        "phase": 4,
+        "t": 47.4
+      },
+      {
+        "release": "litany",
+        "phase": 4,
+        "t": 52.65
+      }
+    ],
+    "interrupted": 1,
+    "initialIntegrity": 100
+  },
+  {
+    "boss": "boss_archivist_of_silence",
+    "family": "bow",
+    "seed": 1492271417,
+    "defend": false,
+    "guards": 0,
+    "level": 63,
+    "initialLevel": 63,
+    "maxHp": 1040,
+    "limits": {
+      "hp": 100,
+      "energy": 100,
+      "mana": 100
+    },
+    "firstDamage": 0.05,
+    "elapsed": 13.95,
+    "ttk": null,
+    "remainingHp": 179,
+    "dead": true,
+    "damageTaken": 100,
+    "casts": 0,
+    "blows": 18,
+    "charged": 0,
+    "breaths": 0,
+    "phases": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "actions": [
+      {
+        "release": "litany",
+        "phase": 2,
+        "t": 3.45
+      },
+      {
+        "release": "litany",
+        "phase": 3,
+        "t": 8.7
+      },
+      {
+        "release": "litany",
+        "phase": 4,
+        "t": 13.95
+      }
+    ],
+    "interrupted": 0,
+    "initialIntegrity": 80
+  },
+  {
+    "boss": "boss_archivist_of_silence",
+    "family": "bow",
+    "seed": 1492271417,
+    "defend": true,
+    "guards": 14,
+    "level": 63,
+    "initialLevel": 63,
+    "maxHp": 1040,
+    "limits": {
+      "hp": 100,
+      "energy": 100,
+      "mana": 100
+    },
+    "firstDamage": 0.05,
+    "elapsed": 80.3,
+    "ttk": 80.25,
+    "remainingHp": 0,
+    "dead": false,
+    "damageTaken": 43,
+    "casts": 0,
+    "blows": 30,
+    "charged": 0,
+    "breaths": 0,
+    "phases": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "actions": [
+      {
+        "release": "litany",
+        "phase": 2,
+        "t": 3.45
+      },
+      {
+        "release": "litany",
+        "phase": 3,
+        "t": 8.7
+      },
+      {
+        "release": "litany",
+        "phase": 4,
+        "t": 13.95
+      },
+      {
+        "release": "litany",
+        "phase": 4,
+        "t": 19.2
+      },
+      {
+        "release": "litany",
+        "phase": 4,
+        "t": 24.45
+      },
+      {
+        "release": "litany",
+        "phase": 4,
+        "t": 29.7
+      },
+      {
+        "release": "litany",
+        "phase": 4,
+        "t": 34.95
+      },
+      {
+        "release": "litany",
+        "phase": 4,
+        "t": 40.2
+      },
+      {
+        "release": "litany",
+        "phase": 4,
+        "t": 45.45
+      },
+      {
+        "release": "litany",
+        "phase": 4,
+        "t": 50.7
+      },
+      {
+        "release": "litany",
+        "phase": 4,
+        "t": 55.95
+      },
+      {
+        "release": "litany",
+        "phase": 4,
+        "t": 61.2
+      },
+      {
+        "release": "litany",
+        "phase": 4,
+        "t": 66.45
+      },
+      {
+        "release": "litany",
+        "phase": 4,
+        "t": 71.7
+      },
+      {
+        "release": "litany",
+        "phase": 4,
+        "t": 76.95
+      }
+    ],
+    "interrupted": 0,
+    "initialIntegrity": 80,
+    "finalIntegrity": 50
+  },
+  {
+    "boss": "boss_archivist_of_silence",
+    "family": "staff",
+    "seed": 1492271417,
+    "defend": false,
+    "guards": 0,
+    "level": 63,
+    "initialLevel": 63,
+    "maxHp": 1040,
+    "limits": {
+      "hp": 100,
+      "energy": 100,
+      "mana": 100
+    },
+    "firstDamage": 0.05,
+    "elapsed": 11.05,
+    "ttk": 11,
+    "remainingHp": 0,
+    "dead": false,
+    "damageTaken": 81,
+    "casts": 4,
+    "blows": 23,
+    "charged": 0,
+    "breaths": 0,
+    "phases": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "actions": [
+      {
+        "release": "litany",
+        "phase": 2,
+        "t": 3.45
+      },
+      {
+        "release": "litany",
+        "phase": 3,
+        "t": 8.7
+      }
+    ],
+    "interrupted": 0,
+    "initialIntegrity": 100,
+    "finalIntegrity": 77
+  },
+  {
+    "boss": "boss_archivist_of_silence",
+    "family": "staff",
+    "seed": 1492271417,
+    "defend": true,
+    "guards": 2,
+    "level": 63,
+    "initialLevel": 63,
+    "maxHp": 1040,
+    "limits": {
+      "hp": 100,
+      "energy": 100,
+      "mana": 100
+    },
+    "firstDamage": 0.05,
+    "elapsed": 11.3,
+    "ttk": 11.25,
+    "remainingHp": 0,
+    "dead": false,
+    "damageTaken": 0,
+    "casts": 4,
+    "blows": 23,
+    "charged": 0,
+    "breaths": 0,
+    "phases": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "actions": [
+      {
+        "release": "litany",
+        "phase": 2,
+        "t": 3.45
+      },
+      {
+        "release": "litany",
+        "phase": 3,
+        "t": 8.7
+      }
+    ],
+    "interrupted": 0,
+    "initialIntegrity": 100,
+    "finalIntegrity": 77
+  },
+  {
+    "boss": "enemy_draconic_elder",
+    "family": "sword",
+    "seed": 1377371928,
+    "defend": false,
+    "guards": 0,
+    "level": 63,
+    "initialLevel": 63,
+    "maxHp": 830,
+    "limits": {
+      "hp": 100,
+      "energy": 100,
+      "mana": 100
+    },
+    "firstDamage": 0.05,
+    "elapsed": 6.05,
+    "ttk": 6,
+    "remainingHp": 0,
+    "dead": false,
+    "damageTaken": 66,
+    "casts": 0,
+    "blows": 13,
+    "charged": 0,
+    "breaths": 0,
+    "phases": [
+      1,
+      2,
+      3
+    ],
+    "actions": [
+      {
+        "release": "action_draconic_elder_melee",
+        "phase": 1,
+        "t": 0.55
+      },
+      {
+        "release": "pounce",
+        "phase": 2,
+        "t": 3.85
+      },
+      {
+        "release": "action_draconic_elder_special",
+        "phase": 3,
+        "t": 5.8
+      }
+    ],
+    "interrupted": 0,
+    "initialIntegrity": 100,
+    "finalIntegrity": 87
+  },
+  {
+    "boss": "enemy_draconic_elder",
+    "family": "sword",
+    "seed": 1377371928,
+    "defend": true,
+    "guards": 2,
+    "level": 63,
+    "initialLevel": 63,
+    "maxHp": 830,
+    "limits": {
+      "hp": 100,
+      "energy": 100,
+      "mana": 100
+    },
+    "firstDamage": 0.05,
+    "elapsed": 6.05,
+    "ttk": 6,
+    "remainingHp": 0,
+    "dead": false,
+    "damageTaken": 0,
+    "casts": 0,
+    "blows": 13,
+    "charged": 0,
+    "breaths": 0,
+    "phases": [
+      1,
+      2,
+      3
+    ],
+    "actions": [
+      {
+        "release": "action_draconic_elder_melee",
+        "phase": 1,
+        "t": 0.55
+      },
+      {
+        "release": "pounce",
+        "phase": 2,
+        "t": 3.85
+      }
+    ],
+    "interrupted": 1,
+    "initialIntegrity": 100,
+    "finalIntegrity": 87
+  },
+  {
+    "boss": "enemy_draconic_elder",
+    "family": "bow",
+    "seed": 1377371928,
+    "defend": false,
+    "guards": 0,
+    "level": 63,
+    "initialLevel": 63,
+    "maxHp": 830,
+    "limits": {
+      "hp": 100,
+      "energy": 100,
+      "mana": 100
+    },
+    "firstDamage": 0.05,
+    "elapsed": 6.05,
+    "ttk": 6,
+    "remainingHp": 0,
+    "dead": false,
+    "damageTaken": 66,
+    "casts": 0,
+    "blows": 13,
+    "charged": 0,
+    "breaths": 0,
+    "phases": [
+      1,
+      2,
+      3
+    ],
+    "actions": [
+      {
+        "release": "action_draconic_elder_melee",
+        "phase": 1,
+        "t": 0.55
+      },
+      {
+        "release": "pounce",
+        "phase": 2,
+        "t": 3.85
+      },
+      {
+        "release": "action_draconic_elder_special",
+        "phase": 3,
+        "t": 5.8
+      }
+    ],
+    "interrupted": 0,
+    "initialIntegrity": 80,
+    "finalIntegrity": 67
+  },
+  {
+    "boss": "enemy_draconic_elder",
+    "family": "bow",
+    "seed": 1377371928,
+    "defend": true,
+    "guards": 3,
+    "level": 63,
+    "initialLevel": 63,
+    "maxHp": 830,
+    "limits": {
+      "hp": 100,
+      "energy": 100,
+      "mana": 100
+    },
+    "firstDamage": 0.05,
+    "elapsed": 6.05,
+    "ttk": 6,
+    "remainingHp": 0,
+    "dead": false,
+    "damageTaken": 0,
+    "casts": 0,
+    "blows": 13,
+    "charged": 0,
+    "breaths": 0,
+    "phases": [
+      1,
+      2,
+      3
+    ],
+    "actions": [
+      {
+        "release": "action_draconic_elder_melee",
+        "phase": 1,
+        "t": 0.55
+      },
+      {
+        "release": "pounce",
+        "phase": 2,
+        "t": 3.85
+      },
+      {
+        "release": "action_draconic_elder_special",
+        "phase": 3,
+        "t": 5.8
+      }
+    ],
+    "interrupted": 0,
+    "initialIntegrity": 80,
+    "finalIntegrity": 67
+  },
+  {
+    "boss": "enemy_draconic_elder",
+    "family": "staff",
+    "seed": 1377371928,
+    "defend": false,
+    "guards": 0,
+    "level": 63,
+    "initialLevel": 63,
+    "maxHp": 830,
+    "limits": {
+      "hp": 100,
+      "energy": 100,
+      "mana": 100
+    },
+    "firstDamage": 0.05,
+    "elapsed": 6.55,
+    "ttk": 6.5,
+    "remainingHp": 0,
+    "dead": false,
+    "damageTaken": 84,
+    "casts": 4,
+    "blows": 14,
+    "charged": 0,
+    "breaths": 0,
+    "phases": [
+      1,
+      2,
+      3
+    ],
+    "actions": [
+      {
+        "release": "action_draconic_elder_melee",
+        "phase": 1,
+        "t": 0.55
+      },
+      {
+        "release": "pounce",
+        "phase": 2,
+        "t": 3.85
+      },
+      {
+        "release": "action_draconic_elder_special",
+        "phase": 3,
+        "t": 5.8
+      }
+    ],
+    "interrupted": 0,
+    "initialIntegrity": 100,
+    "finalIntegrity": 86
+  },
+  {
+    "boss": "enemy_draconic_elder",
+    "family": "staff",
+    "seed": 1377371928,
+    "defend": true,
+    "guards": 3,
+    "level": 63,
+    "initialLevel": 63,
+    "maxHp": 830,
+    "limits": {
+      "hp": 100,
+      "energy": 100,
+      "mana": 100
+    },
+    "firstDamage": 0.05,
+    "elapsed": 6.55,
+    "ttk": 6.5,
+    "remainingHp": 0,
+    "dead": false,
+    "damageTaken": 10,
+    "casts": 4,
+    "blows": 14,
+    "charged": 0,
+    "breaths": 0,
+    "phases": [
+      1,
+      2,
+      3
+    ],
+    "actions": [
+      {
+        "release": "action_draconic_elder_melee",
+        "phase": 1,
+        "t": 0.55
+      },
+      {
+        "release": "pounce",
+        "phase": 2,
+        "t": 3.85
+      },
+      {
+        "release": "action_draconic_elder_special",
+        "phase": 3,
+        "t": 5.8
+      }
+    ],
+    "interrupted": 0,
+    "initialIntegrity": 100,
+    "finalIntegrity": 86
+  },
+  {
+    "boss": "boss_vel_karaum",
+    "family": "sword",
+    "seed": 1377371928,
+    "defend": false,
+    "guards": 0,
+    "level": 63,
+    "initialLevel": 63,
+    "maxHp": 1100,
+    "limits": {
+      "hp": 100,
+      "energy": 100,
+      "mana": 100
+    },
+    "firstDamage": 0.05,
+    "elapsed": 8.4,
+    "ttk": null,
+    "remainingHp": 192,
+    "dead": true,
+    "damageTaken": 100,
+    "casts": 0,
+    "blows": 14,
+    "charged": 0,
+    "breaths": 0,
+    "phases": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "actions": [
+      {
+        "release": "beam",
+        "phase": 1,
+        "t": 1.15
+      },
+      {
+        "release": "beam",
+        "phase": 3,
+        "t": 4.75
+      },
+      {
+        "release": "beam",
+        "phase": 4,
+        "t": 8.35
+      }
+    ],
+    "interrupted": 0,
+    "initialIntegrity": 100
+  },
+  {
+    "boss": "boss_vel_karaum",
+    "family": "sword",
+    "seed": 1377371928,
+    "defend": true,
+    "guards": 3,
+    "level": 63,
+    "initialLevel": 63,
+    "maxHp": 1100,
+    "limits": {
+      "hp": 100,
+      "energy": 100,
+      "mana": 100
+    },
+    "firstDamage": 0.05,
+    "elapsed": 12,
+    "ttk": null,
+    "remainingHp": 192,
+    "dead": true,
+    "damageTaken": 100,
+    "casts": 0,
+    "blows": 14,
+    "charged": 0,
+    "breaths": 0,
+    "phases": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "actions": [
+      {
+        "release": "beam",
+        "phase": 1,
+        "t": 1.15
+      },
+      {
+        "release": "beam",
+        "phase": 3,
+        "t": 4.75
+      },
+      {
+        "release": "beam",
+        "phase": 4,
+        "t": 8.35
+      },
+      {
+        "release": "beam",
+        "phase": 4,
+        "t": 11.95
+      }
+    ],
+    "interrupted": 0,
+    "initialIntegrity": 100
+  },
+  {
+    "boss": "boss_vel_karaum",
+    "family": "bow",
+    "seed": 1377371928,
+    "defend": false,
+    "guards": 0,
+    "level": 63,
+    "initialLevel": 63,
+    "maxHp": 1100,
+    "limits": {
+      "hp": 100,
+      "energy": 100,
+      "mana": 100
+    },
+    "firstDamage": 0.05,
+    "elapsed": 8.4,
+    "ttk": null,
+    "remainingHp": 51,
+    "dead": true,
+    "damageTaken": 100,
+    "casts": 0,
+    "blows": 16,
+    "charged": 0,
+    "breaths": 0,
+    "phases": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "actions": [
+      {
+        "release": "beam",
+        "phase": 1,
+        "t": 1.15
+      },
+      {
+        "release": "beam",
+        "phase": 3,
+        "t": 4.75
+      },
+      {
+        "release": "beam",
+        "phase": 4,
+        "t": 8.35
+      }
+    ],
+    "interrupted": 0,
+    "initialIntegrity": 80
+  },
+  {
+    "boss": "boss_vel_karaum",
+    "family": "bow",
+    "seed": 1377371928,
+    "defend": true,
+    "guards": 3,
+    "level": 63,
+    "initialLevel": 63,
+    "maxHp": 1100,
+    "limits": {
+      "hp": 100,
+      "energy": 100,
+      "mana": 100
+    },
+    "firstDamage": 0.05,
+    "elapsed": 12,
+    "ttk": null,
+    "remainingHp": 51,
+    "dead": true,
+    "damageTaken": 100,
+    "casts": 0,
+    "blows": 16,
+    "charged": 0,
+    "breaths": 0,
+    "phases": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "actions": [
+      {
+        "release": "beam",
+        "phase": 1,
+        "t": 1.15
+      },
+      {
+        "release": "beam",
+        "phase": 3,
+        "t": 4.75
+      },
+      {
+        "release": "beam",
+        "phase": 4,
+        "t": 8.35
+      },
+      {
+        "release": "beam",
+        "phase": 4,
+        "t": 11.95
+      }
+    ],
+    "interrupted": 0,
+    "initialIntegrity": 80
+  },
+  {
+    "boss": "boss_vel_karaum",
+    "family": "staff",
+    "seed": 1377371928,
+    "defend": false,
+    "guards": 0,
+    "level": 63,
+    "initialLevel": 63,
+    "maxHp": 1100,
+    "limits": {
+      "hp": 100,
+      "energy": 100,
+      "mana": 100
+    },
+    "firstDamage": 0.05,
+    "elapsed": 8.4,
+    "ttk": null,
+    "remainingHp": 92,
+    "dead": true,
+    "damageTaken": 100,
+    "casts": 4,
+    "blows": 17,
+    "charged": 0,
+    "breaths": 0,
+    "phases": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "actions": [
+      {
+        "release": "beam",
+        "phase": 1,
+        "t": 1.15
+      },
+      {
+        "release": "beam",
+        "phase": 3,
+        "t": 4.75
+      },
+      {
+        "release": "beam",
+        "phase": 4,
+        "t": 8.35
+      }
+    ],
+    "interrupted": 0,
+    "initialIntegrity": 100
+  },
+  {
+    "boss": "boss_vel_karaum",
+    "family": "staff",
+    "seed": 1377371928,
+    "defend": true,
+    "guards": 3,
+    "level": 63,
+    "initialLevel": 63,
+    "maxHp": 1100,
+    "limits": {
+      "hp": 100,
+      "energy": 100,
+      "mana": 100
+    },
+    "firstDamage": 0.05,
+    "elapsed": 9.05,
+    "ttk": 9,
+    "remainingHp": 0,
+    "dead": false,
+    "damageTaken": 58,
+    "casts": 4,
+    "blows": 19,
+    "charged": 0,
+    "breaths": 0,
+    "phases": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "actions": [
+      {
+        "release": "beam",
+        "phase": 1,
+        "t": 1.15
+      },
+      {
+        "release": "beam",
+        "phase": 3,
+        "t": 4.75
+      },
+      {
+        "release": "beam",
+        "phase": 4,
+        "t": 8.35
+      }
+    ],
+    "interrupted": 0,
+    "initialIntegrity": 100,
+    "finalIntegrity": 81
+  },
+  {
+    "boss": "boss_cindrathel",
+    "family": "sword",
+    "seed": 1377371928,
+    "defend": false,
+    "guards": 0,
+    "level": 63,
+    "initialLevel": 63,
+    "maxHp": 1150,
+    "limits": {
+      "hp": 100,
+      "energy": 100,
+      "mana": 100
+    },
+    "firstDamage": 0.05,
+    "elapsed": 8.8,
+    "ttk": null,
+    "remainingHp": 215,
+    "dead": true,
+    "damageTaken": 100,
+    "casts": 0,
+    "blows": 14,
+    "charged": 0,
+    "breaths": 0,
+    "phases": [
+      1,
+      2
+    ],
+    "actions": [
+      {
+        "release": "echoBlade",
+        "phase": 1,
+        "t": 2.7
+      },
+      {
+        "release": "echoBlade",
+        "phase": 2,
+        "t": 5.75
+      },
+      {
+        "release": "echoBlade",
+        "phase": 2,
+        "t": 8.8
+      }
+    ],
+    "interrupted": 2,
+    "initialIntegrity": 100
+  },
+  {
+    "boss": "boss_cindrathel",
+    "family": "sword",
+    "seed": 1377371928,
+    "defend": true,
+    "guards": 4,
+    "level": 63,
+    "initialLevel": 63,
+    "maxHp": 1150,
+    "limits": {
+      "hp": 100,
+      "energy": 100,
+      "mana": 100
+    },
+    "firstDamage": 0.05,
+    "elapsed": 17.6,
+    "ttk": null,
+    "remainingHp": 157,
+    "dead": true,
+    "damageTaken": 100,
+    "casts": 0,
+    "blows": 15,
+    "charged": 0,
+    "breaths": 0,
+    "phases": [
+      1,
+      2
+    ],
+    "actions": [
+      {
+        "release": "echoBlade",
+        "phase": 1,
+        "t": 2.7
+      },
+      {
+        "release": "echoBlade",
+        "phase": 2,
+        "t": 5.75
+      },
+      {
+        "release": "echoBlade",
+        "phase": 2,
+        "t": 8.45
+      },
+      {
+        "release": "echoBlade",
+        "phase": 2,
+        "t": 11.5
+      },
+      {
+        "release": "echoBlade",
+        "phase": 2,
+        "t": 14.55
+      },
+      {
+        "release": "echoBlade",
+        "phase": 2,
+        "t": 17.6
+      }
+    ],
+    "interrupted": 4,
+    "initialIntegrity": 100
+  },
+  {
+    "boss": "boss_cindrathel",
+    "family": "bow",
+    "seed": 1377371928,
+    "defend": false,
+    "guards": 0,
+    "level": 63,
+    "initialLevel": 63,
+    "maxHp": 1150,
+    "limits": {
+      "hp": 100,
+      "energy": 100,
+      "mana": 100
+    },
+    "firstDamage": 0.05,
+    "elapsed": 8.85,
+    "ttk": null,
+    "remainingHp": 71,
+    "dead": true,
+    "damageTaken": 100,
+    "casts": 0,
+    "blows": 16,
+    "charged": 0,
+    "breaths": 0,
+    "phases": [
+      1,
+      2
+    ],
+    "actions": [
+      {
+        "release": "echoShot",
+        "phase": 1,
+        "t": 2.7
+      },
+      {
+        "release": "echoShot",
+        "phase": 2,
+        "t": 5.75
+      },
+      {
+        "release": "echoShot",
+        "phase": 2,
+        "t": 8.8
+      }
+    ],
+    "interrupted": 2,
+    "initialIntegrity": 80
+  },
+  {
+    "boss": "boss_cindrathel",
+    "family": "bow",
+    "seed": 1377371928,
+    "defend": true,
+    "guards": 3,
+    "level": 63,
+    "initialLevel": 63,
+    "maxHp": 1150,
+    "limits": {
+      "hp": 100,
+      "energy": 100,
+      "mana": 100
+    },
+    "firstDamage": 0.05,
+    "elapsed": 11.9,
+    "ttk": null,
+    "remainingHp": 71,
+    "dead": true,
+    "damageTaken": 100,
+    "casts": 0,
+    "blows": 16,
+    "charged": 0,
+    "breaths": 0,
+    "phases": [
+      1,
+      2
+    ],
+    "actions": [
+      {
+        "release": "echoShot",
+        "phase": 1,
+        "t": 2.7
+      },
+      {
+        "release": "echoShot",
+        "phase": 2,
+        "t": 5.75
+      },
+      {
+        "release": "echoShot",
+        "phase": 2,
+        "t": 8.8
+      },
+      {
+        "release": "echoShot",
+        "phase": 2,
+        "t": 11.85
+      }
+    ],
+    "interrupted": 3,
+    "initialIntegrity": 80
+  },
+  {
+    "boss": "boss_cindrathel",
+    "family": "staff",
+    "seed": 1377371928,
+    "defend": false,
+    "guards": 0,
+    "level": 63,
+    "initialLevel": 63,
+    "maxHp": 1150,
+    "limits": {
+      "hp": 100,
+      "energy": 100,
+      "mana": 100
+    },
+    "firstDamage": 0.05,
+    "elapsed": 8.7,
+    "ttk": null,
+    "remainingHp": 62,
+    "dead": true,
+    "damageTaken": 100,
+    "casts": 4,
+    "blows": 18,
+    "charged": 0,
+    "breaths": 0,
+    "phases": [
+      1,
+      2
+    ],
+    "actions": [
+      {
+        "release": "echoSpell",
+        "phase": 1,
+        "t": 2.9
+      },
+      {
+        "release": "echoSpell",
+        "phase": 2,
+        "t": 5.8
+      },
+      {
+        "release": "echoSpell",
+        "phase": 2,
+        "t": 8.7
+      }
+    ],
+    "interrupted": 0,
+    "initialIntegrity": 100
+  },
+  {
+    "boss": "boss_cindrathel",
+    "family": "staff",
+    "seed": 1377371928,
+    "defend": true,
+    "guards": 3,
+    "level": 63,
+    "initialLevel": 63,
+    "maxHp": 1150,
+    "limits": {
+      "hp": 100,
+      "energy": 100,
+      "mana": 100
+    },
+    "firstDamage": 0.05,
+    "elapsed": 9.05,
+    "ttk": 9,
+    "remainingHp": 0,
+    "dead": false,
+    "damageTaken": 0,
+    "casts": 4,
+    "blows": 19,
+    "charged": 0,
+    "breaths": 0,
+    "phases": [
+      1,
+      2
+    ],
+    "actions": [
+      {
+        "release": "echoSpell",
+        "phase": 1,
+        "t": 2.9
+      },
+      {
+        "release": "echoSpell",
+        "phase": 2,
+        "t": 5.8
+      },
+      {
+        "release": "echoSpell",
+        "phase": 2,
+        "t": 8.7
+      }
+    ],
+    "interrupted": 0,
+    "initialIntegrity": 100,
+    "finalIntegrity": 81
+  },
+  {
+    "boss": "boss_archivist_of_silence",
+    "family": "sword",
+    "seed": 1377371928,
+    "defend": false,
+    "guards": 0,
+    "level": 63,
+    "initialLevel": 63,
+    "maxHp": 1040,
+    "limits": {
+      "hp": 100,
+      "energy": 100,
+      "mana": 100
+    },
+    "firstDamage": 0.05,
+    "elapsed": 13.95,
+    "ttk": null,
+    "remainingHp": 264,
+    "dead": true,
+    "damageTaken": 100,
+    "casts": 0,
+    "blows": 15,
+    "charged": 0,
+    "breaths": 0,
+    "phases": [
+      1,
+      2,
+      3
+    ],
+    "actions": [
+      {
+        "release": "litany",
+        "phase": 2,
+        "t": 3.45
+      },
+      {
+        "release": "litany",
+        "phase": 3,
+        "t": 8.7
+      },
+      {
+        "release": "litany",
+        "phase": 3,
+        "t": 13.95
+      }
+    ],
+    "interrupted": 0,
+    "initialIntegrity": 100
+  },
+  {
+    "boss": "boss_archivist_of_silence",
+    "family": "sword",
+    "seed": 1377371928,
+    "defend": true,
+    "guards": 7,
+    "level": 63,
+    "initialLevel": 63,
+    "maxHp": 1040,
+    "limits": {
+      "hp": 100,
+      "energy": 100,
+      "mana": 100
+    },
+    "firstDamage": 0.05,
+    "elapsed": 52.65,
+    "ttk": null,
+    "remainingHp": 180,
+    "dead": true,
+    "damageTaken": 100,
+    "casts": 0,
+    "blows": 22,
+    "charged": 0,
+    "breaths": 0,
+    "phases": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "actions": [
+      {
+        "release": "litany",
+        "phase": 2,
+        "t": 3.45
+      },
+      {
+        "release": "litany",
+        "phase": 3,
+        "t": 10.65
+      },
+      {
+        "release": "litany",
+        "phase": 3,
+        "t": 15.9
+      },
+      {
+        "release": "litany",
+        "phase": 3,
+        "t": 21.15
+      },
+      {
+        "release": "litany",
+        "phase": 3,
+        "t": 26.4
+      },
+      {
+        "release": "litany",
+        "phase": 4,
+        "t": 31.65
+      },
+      {
+        "release": "litany",
+        "phase": 4,
+        "t": 36.9
+      },
+      {
+        "release": "litany",
+        "phase": 4,
+        "t": 42.15
+      },
+      {
+        "release": "litany",
+        "phase": 4,
+        "t": 47.4
+      },
+      {
+        "release": "litany",
+        "phase": 4,
+        "t": 52.65
+      }
+    ],
+    "interrupted": 1,
+    "initialIntegrity": 100
+  },
+  {
+    "boss": "boss_archivist_of_silence",
+    "family": "bow",
+    "seed": 1377371928,
+    "defend": false,
+    "guards": 0,
+    "level": 63,
+    "initialLevel": 63,
+    "maxHp": 1040,
+    "limits": {
+      "hp": 100,
+      "energy": 100,
+      "mana": 100
+    },
+    "firstDamage": 0.05,
+    "elapsed": 13.95,
+    "ttk": null,
+    "remainingHp": 179,
+    "dead": true,
+    "damageTaken": 100,
+    "casts": 0,
+    "blows": 18,
+    "charged": 0,
+    "breaths": 0,
+    "phases": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "actions": [
+      {
+        "release": "litany",
+        "phase": 2,
+        "t": 3.45
+      },
+      {
+        "release": "litany",
+        "phase": 3,
+        "t": 8.7
+      },
+      {
+        "release": "litany",
+        "phase": 4,
+        "t": 13.95
+      }
+    ],
+    "interrupted": 0,
+    "initialIntegrity": 80
+  },
+  {
+    "boss": "boss_archivist_of_silence",
+    "family": "bow",
+    "seed": 1377371928,
+    "defend": true,
+    "guards": 14,
+    "level": 63,
+    "initialLevel": 63,
+    "maxHp": 1040,
+    "limits": {
+      "hp": 100,
+      "energy": 100,
+      "mana": 100
+    },
+    "firstDamage": 0.05,
+    "elapsed": 80.3,
+    "ttk": 80.25,
+    "remainingHp": 0,
+    "dead": false,
+    "damageTaken": 43,
+    "casts": 0,
+    "blows": 30,
+    "charged": 0,
+    "breaths": 0,
+    "phases": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "actions": [
+      {
+        "release": "litany",
+        "phase": 2,
+        "t": 3.45
+      },
+      {
+        "release": "litany",
+        "phase": 3,
+        "t": 8.7
+      },
+      {
+        "release": "litany",
+        "phase": 4,
+        "t": 13.95
+      },
+      {
+        "release": "litany",
+        "phase": 4,
+        "t": 19.2
+      },
+      {
+        "release": "litany",
+        "phase": 4,
+        "t": 24.45
+      },
+      {
+        "release": "litany",
+        "phase": 4,
+        "t": 29.7
+      },
+      {
+        "release": "litany",
+        "phase": 4,
+        "t": 34.95
+      },
+      {
+        "release": "litany",
+        "phase": 4,
+        "t": 40.2
+      },
+      {
+        "release": "litany",
+        "phase": 4,
+        "t": 45.45
+      },
+      {
+        "release": "litany",
+        "phase": 4,
+        "t": 50.7
+      },
+      {
+        "release": "litany",
+        "phase": 4,
+        "t": 55.95
+      },
+      {
+        "release": "litany",
+        "phase": 4,
+        "t": 61.2
+      },
+      {
+        "release": "litany",
+        "phase": 4,
+        "t": 66.45
+      },
+      {
+        "release": "litany",
+        "phase": 4,
+        "t": 71.7
+      },
+      {
+        "release": "litany",
+        "phase": 4,
+        "t": 76.95
+      }
+    ],
+    "interrupted": 0,
+    "initialIntegrity": 80,
+    "finalIntegrity": 50
+  },
+  {
+    "boss": "boss_archivist_of_silence",
+    "family": "staff",
+    "seed": 1377371928,
+    "defend": false,
+    "guards": 0,
+    "level": 63,
+    "initialLevel": 63,
+    "maxHp": 1040,
+    "limits": {
+      "hp": 100,
+      "energy": 100,
+      "mana": 100
+    },
+    "firstDamage": 0.05,
+    "elapsed": 11.05,
+    "ttk": 11,
+    "remainingHp": 0,
+    "dead": false,
+    "damageTaken": 81,
+    "casts": 4,
+    "blows": 23,
+    "charged": 0,
+    "breaths": 0,
+    "phases": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "actions": [
+      {
+        "release": "litany",
+        "phase": 2,
+        "t": 3.45
+      },
+      {
+        "release": "litany",
+        "phase": 3,
+        "t": 8.7
+      }
+    ],
+    "interrupted": 0,
+    "initialIntegrity": 100,
+    "finalIntegrity": 77
+  },
+  {
+    "boss": "boss_archivist_of_silence",
+    "family": "staff",
+    "seed": 1377371928,
+    "defend": true,
+    "guards": 2,
+    "level": 63,
+    "initialLevel": 63,
+    "maxHp": 1040,
+    "limits": {
+      "hp": 100,
+      "energy": 100,
+      "mana": 100
+    },
+    "firstDamage": 0.05,
+    "elapsed": 11.3,
+    "ttk": 11.25,
+    "remainingHp": 0,
+    "dead": false,
+    "damageTaken": 0,
+    "casts": 4,
+    "blows": 23,
+    "charged": 0,
+    "breaths": 0,
+    "phases": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "actions": [
+      {
+        "release": "litany",
+        "phase": 2,
+        "t": 3.45
+      },
+      {
+        "release": "litany",
+        "phase": 3,
+        "t": 8.7
+      }
+    ],
+    "interrupted": 0,
+    "initialIntegrity": 100,
+    "finalIntegrity": 77
+  },
+  {
+    "boss": "enemy_draconic_elder",
+    "family": "sword",
+    "seed": 1933287346,
+    "defend": false,
+    "guards": 0,
+    "level": 63,
+    "initialLevel": 63,
+    "maxHp": 830,
+    "limits": {
+      "hp": 100,
+      "energy": 100,
+      "mana": 100
+    },
+    "firstDamage": 0.05,
+    "elapsed": 6.05,
+    "ttk": 6,
+    "remainingHp": 0,
+    "dead": false,
+    "damageTaken": 66,
+    "casts": 0,
+    "blows": 13,
+    "charged": 0,
+    "breaths": 0,
+    "phases": [
+      1,
+      2,
+      3
+    ],
+    "actions": [
+      {
+        "release": "action_draconic_elder_melee",
+        "phase": 1,
+        "t": 0.55
+      },
+      {
+        "release": "pounce",
+        "phase": 2,
+        "t": 3.85
+      },
+      {
+        "release": "action_draconic_elder_special",
+        "phase": 3,
+        "t": 5.8
+      }
+    ],
+    "interrupted": 0,
+    "initialIntegrity": 100,
+    "finalIntegrity": 87
+  },
+  {
+    "boss": "enemy_draconic_elder",
+    "family": "sword",
+    "seed": 1933287346,
+    "defend": true,
+    "guards": 2,
+    "level": 63,
+    "initialLevel": 63,
+    "maxHp": 830,
+    "limits": {
+      "hp": 100,
+      "energy": 100,
+      "mana": 100
+    },
+    "firstDamage": 0.05,
+    "elapsed": 6.05,
+    "ttk": 6,
+    "remainingHp": 0,
+    "dead": false,
+    "damageTaken": 0,
+    "casts": 0,
+    "blows": 13,
+    "charged": 0,
+    "breaths": 0,
+    "phases": [
+      1,
+      2,
+      3
+    ],
+    "actions": [
+      {
+        "release": "action_draconic_elder_melee",
+        "phase": 1,
+        "t": 0.55
+      },
+      {
+        "release": "pounce",
+        "phase": 2,
+        "t": 3.85
+      }
+    ],
+    "interrupted": 1,
+    "initialIntegrity": 100,
+    "finalIntegrity": 87
+  },
+  {
+    "boss": "enemy_draconic_elder",
+    "family": "bow",
+    "seed": 1933287346,
+    "defend": false,
+    "guards": 0,
+    "level": 63,
+    "initialLevel": 63,
+    "maxHp": 830,
+    "limits": {
+      "hp": 100,
+      "energy": 100,
+      "mana": 100
+    },
+    "firstDamage": 0.05,
+    "elapsed": 6.05,
+    "ttk": 6,
+    "remainingHp": 0,
+    "dead": false,
+    "damageTaken": 66,
+    "casts": 0,
+    "blows": 13,
+    "charged": 0,
+    "breaths": 0,
+    "phases": [
+      1,
+      2,
+      3
+    ],
+    "actions": [
+      {
+        "release": "action_draconic_elder_melee",
+        "phase": 1,
+        "t": 0.55
+      },
+      {
+        "release": "pounce",
+        "phase": 2,
+        "t": 3.85
+      },
+      {
+        "release": "action_draconic_elder_special",
+        "phase": 3,
+        "t": 5.8
+      }
+    ],
+    "interrupted": 0,
+    "initialIntegrity": 80,
+    "finalIntegrity": 67
+  },
+  {
+    "boss": "enemy_draconic_elder",
+    "family": "bow",
+    "seed": 1933287346,
+    "defend": true,
+    "guards": 3,
+    "level": 63,
+    "initialLevel": 63,
+    "maxHp": 830,
+    "limits": {
+      "hp": 100,
+      "energy": 100,
+      "mana": 100
+    },
+    "firstDamage": 0.05,
+    "elapsed": 6.05,
+    "ttk": 6,
+    "remainingHp": 0,
+    "dead": false,
+    "damageTaken": 0,
+    "casts": 0,
+    "blows": 13,
+    "charged": 0,
+    "breaths": 0,
+    "phases": [
+      1,
+      2,
+      3
+    ],
+    "actions": [
+      {
+        "release": "action_draconic_elder_melee",
+        "phase": 1,
+        "t": 0.55
+      },
+      {
+        "release": "pounce",
+        "phase": 2,
+        "t": 3.85
+      },
+      {
+        "release": "action_draconic_elder_special",
+        "phase": 3,
+        "t": 5.8
+      }
+    ],
+    "interrupted": 0,
+    "initialIntegrity": 80,
+    "finalIntegrity": 67
+  },
+  {
+    "boss": "enemy_draconic_elder",
+    "family": "staff",
+    "seed": 1933287346,
+    "defend": false,
+    "guards": 0,
+    "level": 63,
+    "initialLevel": 63,
+    "maxHp": 830,
+    "limits": {
+      "hp": 100,
+      "energy": 100,
+      "mana": 100
+    },
+    "firstDamage": 0.05,
+    "elapsed": 6.55,
+    "ttk": 6.5,
+    "remainingHp": 0,
+    "dead": false,
+    "damageTaken": 84,
+    "casts": 4,
+    "blows": 14,
+    "charged": 0,
+    "breaths": 0,
+    "phases": [
+      1,
+      2,
+      3
+    ],
+    "actions": [
+      {
+        "release": "action_draconic_elder_melee",
+        "phase": 1,
+        "t": 0.55
+      },
+      {
+        "release": "pounce",
+        "phase": 2,
+        "t": 3.85
+      },
+      {
+        "release": "action_draconic_elder_special",
+        "phase": 3,
+        "t": 5.8
+      }
+    ],
+    "interrupted": 0,
+    "initialIntegrity": 100,
+    "finalIntegrity": 86
+  },
+  {
+    "boss": "enemy_draconic_elder",
+    "family": "staff",
+    "seed": 1933287346,
+    "defend": true,
+    "guards": 3,
+    "level": 63,
+    "initialLevel": 63,
+    "maxHp": 830,
+    "limits": {
+      "hp": 100,
+      "energy": 100,
+      "mana": 100
+    },
+    "firstDamage": 0.05,
+    "elapsed": 6.55,
+    "ttk": 6.5,
+    "remainingHp": 0,
+    "dead": false,
+    "damageTaken": 10,
+    "casts": 4,
+    "blows": 14,
+    "charged": 0,
+    "breaths": 0,
+    "phases": [
+      1,
+      2,
+      3
+    ],
+    "actions": [
+      {
+        "release": "action_draconic_elder_melee",
+        "phase": 1,
+        "t": 0.55
+      },
+      {
+        "release": "pounce",
+        "phase": 2,
+        "t": 3.85
+      },
+      {
+        "release": "action_draconic_elder_special",
+        "phase": 3,
+        "t": 5.8
+      }
+    ],
+    "interrupted": 0,
+    "initialIntegrity": 100,
+    "finalIntegrity": 86
+  },
+  {
+    "boss": "boss_vel_karaum",
+    "family": "sword",
+    "seed": 1933287346,
+    "defend": false,
+    "guards": 0,
+    "level": 63,
+    "initialLevel": 63,
+    "maxHp": 1100,
+    "limits": {
+      "hp": 100,
+      "energy": 100,
+      "mana": 100
+    },
+    "firstDamage": 0.05,
+    "elapsed": 8.4,
+    "ttk": null,
+    "remainingHp": 192,
+    "dead": true,
+    "damageTaken": 100,
+    "casts": 0,
+    "blows": 14,
+    "charged": 0,
+    "breaths": 0,
+    "phases": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "actions": [
+      {
+        "release": "beam",
+        "phase": 1,
+        "t": 1.15
+      },
+      {
+        "release": "beam",
+        "phase": 3,
+        "t": 4.75
+      },
+      {
+        "release": "beam",
+        "phase": 4,
+        "t": 8.35
+      }
+    ],
+    "interrupted": 0,
+    "initialIntegrity": 100
+  },
+  {
+    "boss": "boss_vel_karaum",
+    "family": "sword",
+    "seed": 1933287346,
+    "defend": true,
+    "guards": 3,
+    "level": 63,
+    "initialLevel": 63,
+    "maxHp": 1100,
+    "limits": {
+      "hp": 100,
+      "energy": 100,
+      "mana": 100
+    },
+    "firstDamage": 0.05,
+    "elapsed": 12,
+    "ttk": null,
+    "remainingHp": 192,
+    "dead": true,
+    "damageTaken": 100,
+    "casts": 0,
+    "blows": 14,
+    "charged": 0,
+    "breaths": 0,
+    "phases": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "actions": [
+      {
+        "release": "beam",
+        "phase": 1,
+        "t": 1.15
+      },
+      {
+        "release": "beam",
+        "phase": 3,
+        "t": 4.75
+      },
+      {
+        "release": "beam",
+        "phase": 4,
+        "t": 8.35
+      },
+      {
+        "release": "beam",
+        "phase": 4,
+        "t": 11.95
+      }
+    ],
+    "interrupted": 0,
+    "initialIntegrity": 100
+  },
+  {
+    "boss": "boss_vel_karaum",
+    "family": "bow",
+    "seed": 1933287346,
+    "defend": false,
+    "guards": 0,
+    "level": 63,
+    "initialLevel": 63,
+    "maxHp": 1100,
+    "limits": {
+      "hp": 100,
+      "energy": 100,
+      "mana": 100
+    },
+    "firstDamage": 0.05,
+    "elapsed": 8.4,
+    "ttk": null,
+    "remainingHp": 13,
+    "dead": true,
+    "damageTaken": 100,
+    "casts": 0,
+    "blows": 16,
+    "charged": 0,
+    "breaths": 0,
+    "phases": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "actions": [
+      {
+        "release": "beam",
+        "phase": 1,
+        "t": 1.15
+      },
+      {
+        "release": "beam",
+        "phase": 3,
+        "t": 4.75
+      },
+      {
+        "release": "beam",
+        "phase": 4,
+        "t": 8.35
+      }
+    ],
+    "interrupted": 0,
+    "initialIntegrity": 80
+  },
+  {
+    "boss": "boss_vel_karaum",
+    "family": "bow",
+    "seed": 1933287346,
+    "defend": true,
+    "guards": 3,
+    "level": 63,
+    "initialLevel": 63,
+    "maxHp": 1100,
+    "limits": {
+      "hp": 100,
+      "energy": 100,
+      "mana": 100
+    },
+    "firstDamage": 0.05,
+    "elapsed": 12,
+    "ttk": null,
+    "remainingHp": 13,
+    "dead": true,
+    "damageTaken": 100,
+    "casts": 0,
+    "blows": 16,
+    "charged": 0,
+    "breaths": 0,
+    "phases": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "actions": [
+      {
+        "release": "beam",
+        "phase": 1,
+        "t": 1.15
+      },
+      {
+        "release": "beam",
+        "phase": 3,
+        "t": 4.75
+      },
+      {
+        "release": "beam",
+        "phase": 4,
+        "t": 8.35
+      },
+      {
+        "release": "beam",
+        "phase": 4,
+        "t": 11.95
+      }
+    ],
+    "interrupted": 0,
+    "initialIntegrity": 80
+  },
+  {
+    "boss": "boss_vel_karaum",
+    "family": "staff",
+    "seed": 1933287346,
+    "defend": false,
+    "guards": 0,
+    "level": 63,
+    "initialLevel": 63,
+    "maxHp": 1100,
+    "limits": {
+      "hp": 100,
+      "energy": 100,
+      "mana": 100
+    },
+    "firstDamage": 0.05,
+    "elapsed": 8.4,
+    "ttk": null,
+    "remainingHp": 92,
+    "dead": true,
+    "damageTaken": 100,
+    "casts": 4,
+    "blows": 17,
+    "charged": 0,
+    "breaths": 0,
+    "phases": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "actions": [
+      {
+        "release": "beam",
+        "phase": 1,
+        "t": 1.15
+      },
+      {
+        "release": "beam",
+        "phase": 3,
+        "t": 4.75
+      },
+      {
+        "release": "beam",
+        "phase": 4,
+        "t": 8.35
+      }
+    ],
+    "interrupted": 0,
+    "initialIntegrity": 100
+  },
+  {
+    "boss": "boss_vel_karaum",
+    "family": "staff",
+    "seed": 1933287346,
+    "defend": true,
+    "guards": 3,
+    "level": 63,
+    "initialLevel": 63,
+    "maxHp": 1100,
+    "limits": {
+      "hp": 100,
+      "energy": 100,
+      "mana": 100
+    },
+    "firstDamage": 0.05,
+    "elapsed": 9.05,
+    "ttk": 9,
+    "remainingHp": 0,
+    "dead": false,
+    "damageTaken": 58,
+    "casts": 4,
+    "blows": 19,
+    "charged": 0,
+    "breaths": 0,
+    "phases": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "actions": [
+      {
+        "release": "beam",
+        "phase": 1,
+        "t": 1.15
+      },
+      {
+        "release": "beam",
+        "phase": 3,
+        "t": 4.75
+      },
+      {
+        "release": "beam",
+        "phase": 4,
+        "t": 8.35
+      }
+    ],
+    "interrupted": 0,
+    "initialIntegrity": 100,
+    "finalIntegrity": 81
+  },
+  {
+    "boss": "boss_cindrathel",
+    "family": "sword",
+    "seed": 1933287346,
+    "defend": false,
+    "guards": 0,
+    "level": 63,
+    "initialLevel": 63,
+    "maxHp": 1150,
+    "limits": {
+      "hp": 100,
+      "energy": 100,
+      "mana": 100
+    },
+    "firstDamage": 0.05,
+    "elapsed": 8.8,
+    "ttk": null,
+    "remainingHp": 215,
+    "dead": true,
+    "damageTaken": 100,
+    "casts": 0,
+    "blows": 14,
+    "charged": 0,
+    "breaths": 0,
+    "phases": [
+      1,
+      2
+    ],
+    "actions": [
+      {
+        "release": "echoBlade",
+        "phase": 1,
+        "t": 2.7
+      },
+      {
+        "release": "echoBlade",
+        "phase": 2,
+        "t": 5.75
+      },
+      {
+        "release": "echoBlade",
+        "phase": 2,
+        "t": 8.8
+      }
+    ],
+    "interrupted": 2,
+    "initialIntegrity": 100
+  },
+  {
+    "boss": "boss_cindrathel",
+    "family": "sword",
+    "seed": 1933287346,
+    "defend": true,
+    "guards": 4,
+    "level": 63,
+    "initialLevel": 63,
+    "maxHp": 1150,
+    "limits": {
+      "hp": 100,
+      "energy": 100,
+      "mana": 100
+    },
+    "firstDamage": 0.05,
+    "elapsed": 17.6,
+    "ttk": null,
+    "remainingHp": 157,
+    "dead": true,
+    "damageTaken": 100,
+    "casts": 0,
+    "blows": 15,
+    "charged": 0,
+    "breaths": 0,
+    "phases": [
+      1,
+      2
+    ],
+    "actions": [
+      {
+        "release": "echoBlade",
+        "phase": 1,
+        "t": 2.7
+      },
+      {
+        "release": "echoBlade",
+        "phase": 2,
+        "t": 5.75
+      },
+      {
+        "release": "echoBlade",
+        "phase": 2,
+        "t": 8.45
+      },
+      {
+        "release": "echoBlade",
+        "phase": 2,
+        "t": 11.5
+      },
+      {
+        "release": "echoBlade",
+        "phase": 2,
+        "t": 14.55
+      },
+      {
+        "release": "echoBlade",
+        "phase": 2,
+        "t": 17.6
+      }
+    ],
+    "interrupted": 4,
+    "initialIntegrity": 100
+  },
+  {
+    "boss": "boss_cindrathel",
+    "family": "bow",
+    "seed": 1933287346,
+    "defend": false,
+    "guards": 0,
+    "level": 63,
+    "initialLevel": 63,
+    "maxHp": 1150,
+    "limits": {
+      "hp": 100,
+      "energy": 100,
+      "mana": 100
+    },
+    "firstDamage": 0.05,
+    "elapsed": 8.85,
+    "ttk": null,
+    "remainingHp": 39,
+    "dead": true,
+    "damageTaken": 100,
+    "casts": 0,
+    "blows": 16,
+    "charged": 0,
+    "breaths": 0,
+    "phases": [
+      1,
+      2
+    ],
+    "actions": [
+      {
+        "release": "echoShot",
+        "phase": 1,
+        "t": 2.7
+      },
+      {
+        "release": "echoShot",
+        "phase": 2,
+        "t": 5.75
+      },
+      {
+        "release": "echoShot",
+        "phase": 2,
+        "t": 8.8
+      }
+    ],
+    "interrupted": 2,
+    "initialIntegrity": 80
+  },
+  {
+    "boss": "boss_cindrathel",
+    "family": "bow",
+    "seed": 1933287346,
+    "defend": true,
+    "guards": 3,
+    "level": 63,
+    "initialLevel": 63,
+    "maxHp": 1150,
+    "limits": {
+      "hp": 100,
+      "energy": 100,
+      "mana": 100
+    },
+    "firstDamage": 0.05,
+    "elapsed": 11.9,
+    "ttk": null,
+    "remainingHp": 39,
+    "dead": true,
+    "damageTaken": 100,
+    "casts": 0,
+    "blows": 16,
+    "charged": 0,
+    "breaths": 0,
+    "phases": [
+      1,
+      2
+    ],
+    "actions": [
+      {
+        "release": "echoShot",
+        "phase": 1,
+        "t": 2.7
+      },
+      {
+        "release": "echoShot",
+        "phase": 2,
+        "t": 5.75
+      },
+      {
+        "release": "echoShot",
+        "phase": 2,
+        "t": 8.8
+      },
+      {
+        "release": "echoShot",
+        "phase": 2,
+        "t": 11.85
+      }
+    ],
+    "interrupted": 3,
+    "initialIntegrity": 80
+  },
+  {
+    "boss": "boss_cindrathel",
+    "family": "staff",
+    "seed": 1933287346,
+    "defend": false,
+    "guards": 0,
+    "level": 63,
+    "initialLevel": 63,
+    "maxHp": 1150,
+    "limits": {
+      "hp": 100,
+      "energy": 100,
+      "mana": 100
+    },
+    "firstDamage": 0.05,
+    "elapsed": 8.7,
+    "ttk": null,
+    "remainingHp": 62,
+    "dead": true,
+    "damageTaken": 100,
+    "casts": 4,
+    "blows": 18,
+    "charged": 0,
+    "breaths": 0,
+    "phases": [
+      1,
+      2
+    ],
+    "actions": [
+      {
+        "release": "echoSpell",
+        "phase": 1,
+        "t": 2.9
+      },
+      {
+        "release": "echoSpell",
+        "phase": 2,
+        "t": 5.8
+      },
+      {
+        "release": "echoSpell",
+        "phase": 2,
+        "t": 8.7
+      }
+    ],
+    "interrupted": 0,
+    "initialIntegrity": 100
+  },
+  {
+    "boss": "boss_cindrathel",
+    "family": "staff",
+    "seed": 1933287346,
+    "defend": true,
+    "guards": 3,
+    "level": 63,
+    "initialLevel": 63,
+    "maxHp": 1150,
+    "limits": {
+      "hp": 100,
+      "energy": 100,
+      "mana": 100
+    },
+    "firstDamage": 0.05,
+    "elapsed": 9.05,
+    "ttk": 9,
+    "remainingHp": 0,
+    "dead": false,
+    "damageTaken": 0,
+    "casts": 4,
+    "blows": 19,
+    "charged": 0,
+    "breaths": 0,
+    "phases": [
+      1,
+      2
+    ],
+    "actions": [
+      {
+        "release": "echoSpell",
+        "phase": 1,
+        "t": 2.9
+      },
+      {
+        "release": "echoSpell",
+        "phase": 2,
+        "t": 5.8
+      },
+      {
+        "release": "echoSpell",
+        "phase": 2,
+        "t": 8.7
+      }
+    ],
+    "interrupted": 0,
+    "initialIntegrity": 100,
+    "finalIntegrity": 81
+  },
+  {
+    "boss": "boss_archivist_of_silence",
+    "family": "sword",
+    "seed": 1933287346,
+    "defend": false,
+    "guards": 0,
+    "level": 63,
+    "initialLevel": 63,
+    "maxHp": 1040,
+    "limits": {
+      "hp": 100,
+      "energy": 100,
+      "mana": 100
+    },
+    "firstDamage": 0.05,
+    "elapsed": 13.95,
+    "ttk": null,
+    "remainingHp": 264,
+    "dead": true,
+    "damageTaken": 100,
+    "casts": 0,
+    "blows": 15,
+    "charged": 0,
+    "breaths": 0,
+    "phases": [
+      1,
+      2,
+      3
+    ],
+    "actions": [
+      {
+        "release": "litany",
+        "phase": 2,
+        "t": 3.45
+      },
+      {
+        "release": "litany",
+        "phase": 3,
+        "t": 8.7
+      },
+      {
+        "release": "litany",
+        "phase": 3,
+        "t": 13.95
+      }
+    ],
+    "interrupted": 0,
+    "initialIntegrity": 100
+  },
+  {
+    "boss": "boss_archivist_of_silence",
+    "family": "sword",
+    "seed": 1933287346,
+    "defend": true,
+    "guards": 7,
+    "level": 63,
+    "initialLevel": 63,
+    "maxHp": 1040,
+    "limits": {
+      "hp": 100,
+      "energy": 100,
+      "mana": 100
+    },
+    "firstDamage": 0.05,
+    "elapsed": 52.65,
+    "ttk": null,
+    "remainingHp": 180,
+    "dead": true,
+    "damageTaken": 100,
+    "casts": 0,
+    "blows": 22,
+    "charged": 0,
+    "breaths": 0,
+    "phases": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "actions": [
+      {
+        "release": "litany",
+        "phase": 2,
+        "t": 3.45
+      },
+      {
+        "release": "litany",
+        "phase": 3,
+        "t": 10.65
+      },
+      {
+        "release": "litany",
+        "phase": 3,
+        "t": 15.9
+      },
+      {
+        "release": "litany",
+        "phase": 3,
+        "t": 21.15
+      },
+      {
+        "release": "litany",
+        "phase": 3,
+        "t": 26.4
+      },
+      {
+        "release": "litany",
+        "phase": 4,
+        "t": 31.65
+      },
+      {
+        "release": "litany",
+        "phase": 4,
+        "t": 36.9
+      },
+      {
+        "release": "litany",
+        "phase": 4,
+        "t": 42.15
+      },
+      {
+        "release": "litany",
+        "phase": 4,
+        "t": 47.4
+      },
+      {
+        "release": "litany",
+        "phase": 4,
+        "t": 52.65
+      }
+    ],
+    "interrupted": 1,
+    "initialIntegrity": 100
+  },
+  {
+    "boss": "boss_archivist_of_silence",
+    "family": "bow",
+    "seed": 1933287346,
+    "defend": false,
+    "guards": 0,
+    "level": 63,
+    "initialLevel": 63,
+    "maxHp": 1040,
+    "limits": {
+      "hp": 100,
+      "energy": 100,
+      "mana": 100
+    },
+    "firstDamage": 0.05,
+    "elapsed": 13.95,
+    "ttk": null,
+    "remainingHp": 141,
+    "dead": true,
+    "damageTaken": 100,
+    "casts": 0,
+    "blows": 18,
+    "charged": 0,
+    "breaths": 0,
+    "phases": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "actions": [
+      {
+        "release": "litany",
+        "phase": 2,
+        "t": 3.45
+      },
+      {
+        "release": "litany",
+        "phase": 4,
+        "t": 8.7
+      },
+      {
+        "release": "litany",
+        "phase": 4,
+        "t": 13.95
+      }
+    ],
+    "interrupted": 0,
+    "initialIntegrity": 80
+  },
+  {
+    "boss": "boss_archivist_of_silence",
+    "family": "bow",
+    "seed": 1933287346,
+    "defend": true,
+    "guards": 12,
+    "level": 63,
+    "initialLevel": 63,
+    "maxHp": 1040,
+    "limits": {
+      "hp": 100,
+      "energy": 100,
+      "mana": 100
+    },
+    "firstDamage": 0.05,
+    "elapsed": 69.55,
+    "ttk": 69.5,
+    "remainingHp": 0,
+    "dead": false,
+    "damageTaken": 47,
+    "casts": 0,
+    "blows": 28,
+    "charged": 0,
+    "breaths": 0,
+    "phases": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "actions": [
+      {
+        "release": "litany",
+        "phase": 2,
+        "t": 3.45
+      },
+      {
+        "release": "litany",
+        "phase": 4,
+        "t": 8.7
+      },
+      {
+        "release": "litany",
+        "phase": 4,
+        "t": 13.95
+      },
+      {
+        "release": "litany",
+        "phase": 4,
+        "t": 19.2
+      },
+      {
+        "release": "litany",
+        "phase": 4,
+        "t": 24.45
+      },
+      {
+        "release": "litany",
+        "phase": 4,
+        "t": 29.7
+      },
+      {
+        "release": "litany",
+        "phase": 4,
+        "t": 34.95
+      },
+      {
+        "release": "litany",
+        "phase": 4,
+        "t": 40.2
+      },
+      {
+        "release": "litany",
+        "phase": 4,
+        "t": 45.45
+      },
+      {
+        "release": "litany",
+        "phase": 4,
+        "t": 50.7
+      },
+      {
+        "release": "litany",
+        "phase": 4,
+        "t": 55.95
+      },
+      {
+        "release": "litany",
+        "phase": 4,
+        "t": 61.2
+      },
+      {
+        "release": "litany",
+        "phase": 4,
+        "t": 66.45
+      }
+    ],
+    "interrupted": 0,
+    "initialIntegrity": 80,
+    "finalIntegrity": 52
+  },
+  {
+    "boss": "boss_archivist_of_silence",
+    "family": "staff",
+    "seed": 1933287346,
+    "defend": false,
+    "guards": 0,
+    "level": 63,
+    "initialLevel": 63,
+    "maxHp": 1040,
+    "limits": {
+      "hp": 100,
+      "energy": 100,
+      "mana": 100
+    },
+    "firstDamage": 0.05,
+    "elapsed": 11.05,
+    "ttk": 11,
+    "remainingHp": 0,
+    "dead": false,
+    "damageTaken": 81,
+    "casts": 4,
+    "blows": 23,
+    "charged": 0,
+    "breaths": 0,
+    "phases": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "actions": [
+      {
+        "release": "litany",
+        "phase": 2,
+        "t": 3.45
+      },
+      {
+        "release": "litany",
+        "phase": 3,
+        "t": 8.7
+      }
+    ],
+    "interrupted": 0,
+    "initialIntegrity": 100,
+    "finalIntegrity": 77
+  },
+  {
+    "boss": "boss_archivist_of_silence",
+    "family": "staff",
+    "seed": 1933287346,
+    "defend": true,
+    "guards": 2,
+    "level": 63,
+    "initialLevel": 63,
+    "maxHp": 1040,
+    "limits": {
+      "hp": 100,
+      "energy": 100,
+      "mana": 100
+    },
+    "firstDamage": 0.05,
+    "elapsed": 11.3,
+    "ttk": 11.25,
+    "remainingHp": 0,
+    "dead": false,
+    "damageTaken": 0,
+    "casts": 4,
+    "blows": 23,
+    "charged": 0,
+    "breaths": 0,
+    "phases": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "actions": [
+      {
+        "release": "litany",
+        "phase": 2,
+        "t": 3.45
+      },
+      {
+        "release": "litany",
+        "phase": 3,
+        "t": 8.7
+      }
+    ],
+    "interrupted": 0,
+    "initialIntegrity": 100,
+    "finalIntegrity": 77
+  }
+]

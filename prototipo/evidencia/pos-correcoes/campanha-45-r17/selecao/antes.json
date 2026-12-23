@@ -1,0 +1,27 @@
+{
+  "id": "18-100-e66",
+  "type": "enemy_ninrorin_void_knight",
+  "nearest": "18-100-e8",
+  "distance": 260.75231038900415,
+  "nearestDistance": 9.160551074521106,
+  "range": 645.12,
+  "hpBefore": 123,
+  "hpAfter": 123,
+  "energyBefore": 14.952670000815386,
+  "energyAfter": 14.952670000815386,
+  "arrowsBefore": 92,
+  "arrowsAfter": 92,
+  "priorTarget": null,
+  "target": null,
+  "actions": [],
+  "health": 67,
+  "afterKeyboard": [
+    {
+      "id": "av:light",
+      "out": "Draconic Void Wyrm · −61 PV",
+      "target": null
+    }
+  ],
+  "pageErrors": [],
+  "sourceSHA256": "da1e4cc8ae94236d419412c4d167802bbb60ecce134cf96452d80dee678be925"
+}

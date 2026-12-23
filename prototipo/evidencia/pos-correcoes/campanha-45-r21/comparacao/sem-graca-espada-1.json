@@ -1,0 +1,300 @@
+{
+  "sha": "cf54f87b16c0569b8756507d91f079d72e565dca8cac59b063846d479c6bed59",
+  "kind": "espada",
+  "repeat": 1,
+  "initial": {
+    "clock": 58662.263000032675,
+    "level": 64,
+    "world": 1492271417,
+    "run": 115,
+    "floor": 46,
+    "scene": "cave",
+    "day": 1094,
+    "gold": 37148,
+    "xp": 2495,
+    "hp": 100,
+    "energy": 100,
+    "mana": 140,
+    "x": 0.22764813026610972,
+    "y": 0.7574289524118679,
+    "weapon": "weapon_sword_steel",
+    "armor": {
+      "armor": "item_armor_medium_bromecian",
+      "ring": "item_acc_ring_alihana",
+      "amulet": "item_acc_amulet_senya"
+    },
+    "integrity": 76,
+    "arrows": 25,
+    "potions": 12,
+    "spell": "spell_ice_nova",
+    "skills": [
+      "skill_ranged_marked_prey",
+      "skill_ranged_charged_shot",
+      "skill_ranged_bleeding_arrow",
+      "skill_magic_fire_spark"
+    ],
+    "selected": null,
+    "dead": false,
+    "target": "115-46-e46",
+    "foe": "enemy_furnace_warden",
+    "foeHP": 114,
+    "max": 114,
+    "foeX": 0.265625,
+    "foeY": 0.6796875,
+    "distance": 197.382786454594,
+    "sight": true,
+    "grace": 2,
+    "ready": true,
+    "spark": true,
+    "nova": true,
+    "spellReady": true
+  },
+  "firstCommand": {
+    "clock": 58664.359800032624,
+    "level": 64,
+    "world": 1492271417,
+    "run": 115,
+    "floor": 46,
+    "scene": "cave",
+    "day": 1094,
+    "gold": 37148,
+    "xp": 2495,
+    "hp": 100,
+    "energy": 100,
+    "mana": 140,
+    "x": 0.22764813026610972,
+    "y": 0.7574289524118679,
+    "weapon": "weapon_sword_steel",
+    "armor": {
+      "armor": "item_armor_medium_bromecian",
+      "ring": "item_acc_ring_alihana",
+      "amulet": "item_acc_amulet_senya"
+    },
+    "integrity": 76,
+    "arrows": 25,
+    "potions": 12,
+    "spell": "spell_ice_nova",
+    "skills": [
+      "skill_ranged_marked_prey",
+      "skill_ranged_charged_shot",
+      "skill_ranged_bleeding_arrow",
+      "skill_magic_fire_spark"
+    ],
+    "selected": null,
+    "dead": false,
+    "target": "115-46-e46",
+    "foe": "enemy_furnace_warden",
+    "foeHP": 114,
+    "max": 114,
+    "foeX": 0.265625,
+    "foeY": 0.6796875,
+    "distance": 197.382786454594,
+    "sight": true,
+    "grace": 0,
+    "ready": true,
+    "spark": true,
+    "nova": true,
+    "spellReady": true
+  },
+  "end": {
+    "clock": 58665.86450003266,
+    "level": 64,
+    "world": 1492271417,
+    "run": 115,
+    "floor": 46,
+    "scene": "cave",
+    "day": 1094,
+    "gold": 37148,
+    "xp": 2537,
+    "hp": 97,
+    "energy": 84.83980000000001,
+    "mana": 140,
+    "x": 0.25,
+    "y": 0.7083333333333334,
+    "weapon": "weapon_sword_steel",
+    "armor": {
+      "armor": "item_armor_medium_bromecian",
+      "ring": "item_acc_ring_alihana",
+      "amulet": "item_acc_amulet_senya"
+    },
+    "integrity": 74,
+    "arrows": 25,
+    "potions": 12,
+    "spell": "spell_ice_nova",
+    "skills": [
+      "skill_ranged_marked_prey",
+      "skill_ranged_charged_shot",
+      "skill_ranged_bleeding_arrow",
+      "skill_magic_fire_spark"
+    ],
+    "selected": null,
+    "dead": false,
+    "target": "115-46-e46",
+    "foe": "enemy_furnace_warden",
+    "foeHP": 0,
+    "max": 114,
+    "foeX": 0.2575257062198981,
+    "foeY": 0.6936504359775653,
+    "distance": 37.93054387727421,
+    "sight": true,
+    "grace": 0,
+    "ready": false,
+    "spark": true,
+    "nova": true,
+    "spellReady": true
+  },
+  "actions": [
+    {
+      "id": "av:target:115-46-e46",
+      "t": 2.0967999999484164,
+      "result": "Alvo · Furnace Warden",
+      "mana": 0,
+      "vigor": 0,
+      "arrows": 0,
+      "integrity": 0,
+      "target": "115-46-e46"
+    },
+    {
+      "id": "av:light",
+      "t": 3.1594999999870197,
+      "result": "Furnace Warden · −67 PV",
+      "mana": 0,
+      "vigor": 8,
+      "arrows": 0,
+      "integrity": 1,
+      "target": "115-46-e46"
+    },
+    {
+      "id": "av:light",
+      "t": 3.6014999999824795,
+      "result": "Furnace Warden derrotado · +42 XP",
+      "mana": 0,
+      "vigor": 8,
+      "arrows": 0,
+      "integrity": 1,
+      "target": null
+    }
+  ],
+  "events": [
+    {
+      "t": 0.45770000004267786,
+      "kind": "windup",
+      "art": "action_veilkin_pyrecaller_special",
+      "actor": "115-46-e6",
+      "target": "player"
+    },
+    {
+      "t": 0.9089000000894885,
+      "kind": "windup",
+      "art": "action_veilkin_pyrecaller_special",
+      "actor": "115-46-e4",
+      "target": "player"
+    },
+    {
+      "t": 1.3582999999489402,
+      "kind": "deflect",
+      "art": "action_veilkin_pyrecaller_special",
+      "actor": "115-46-e6",
+      "target": "player",
+      "amount": 0
+    },
+    {
+      "t": 1.6497999999483,
+      "kind": "windup",
+      "art": "action_orc_berserker_special",
+      "actor": "115-46-e15",
+      "target": "player"
+    },
+    {
+      "t": 1.9582000000445987,
+      "kind": "deflect",
+      "art": "action_veilkin_pyrecaller_special",
+      "actor": "115-46-e4",
+      "target": "player",
+      "amount": 0
+    },
+    {
+      "t": 2.0967999999484164,
+      "kind": "windup",
+      "art": "action_orc_berserker_special",
+      "actor": "115-46-e16",
+      "target": "player"
+    },
+    {
+      "t": 2.252099999903294,
+      "kind": "impact",
+      "art": "action_orc_berserker_special",
+      "actor": "115-46-e15",
+      "target": "player",
+      "amount": 1
+    },
+    {
+      "t": 2.252099999903294,
+      "kind": "hit",
+      "art": "action_orc_berserker_special",
+      "actor": "115-46-e15",
+      "target": "player"
+    },
+    {
+      "t": 2.6945999998933985,
+      "kind": "impact",
+      "art": "action_orc_berserker_special",
+      "actor": "115-46-e15",
+      "target": "player",
+      "amount": 1
+    },
+    {
+      "t": 2.6945999998933985,
+      "kind": "hit",
+      "art": "action_orc_berserker_special",
+      "actor": "115-46-e15",
+      "target": "player"
+    },
+    {
+      "t": 3.1594999999870197,
+      "kind": "windup",
+      "art": "action_forge_tyrant_vask_melee",
+      "actor": "115-46-e46",
+      "target": "player"
+    },
+    {
+      "t": 3.1594999999870197,
+      "kind": "windup",
+      "art": "action_orc_berserker_special",
+      "actor": "115-46-e14",
+      "target": "player"
+    },
+    {
+      "t": 3.1594999999870197,
+      "kind": "light",
+      "art": "weapon_sword_steel",
+      "actor": "player",
+      "target": "115-46-e46"
+    },
+    {
+      "t": 3.1594999999870197,
+      "kind": "impact",
+      "art": "weapon_sword_steel",
+      "actor": "player",
+      "target": "115-46-e46",
+      "amount": 67,
+      "critical": false
+    },
+    {
+      "t": 3.6014999999824795,
+      "kind": "light",
+      "art": "weapon_sword_steel",
+      "actor": "player",
+      "target": "115-46-e46"
+    },
+    {
+      "t": 3.6014999999824795,
+      "kind": "impact",
+      "art": "weapon_sword_steel",
+      "actor": "player",
+      "target": "115-46-e46",
+      "amount": 47,
+      "critical": false
+    }
+  ]
+}

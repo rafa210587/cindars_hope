@@ -1,0 +1,310 @@
+{
+  "choiceOptions": [],
+  "trace": [
+    {
+      "kind": "state",
+      "clock": 34189.87720000469,
+      "hp": 815,
+      "phase": 1,
+      "hidden": [
+        "minimap"
+      ],
+      "playerHP": 98
+    },
+    {
+      "kind": "magic",
+      "clock": 34190.33210000478,
+      "art": "spell_ice_nova",
+      "from": "player",
+      "to": "18-101-guardian1"
+    },
+    {
+      "kind": "state",
+      "clock": 34190.49550000487,
+      "hp": 753,
+      "phase": 1,
+      "hidden": [
+        "minimap"
+      ],
+      "playerHP": 90
+    },
+    {
+      "kind": "light",
+      "clock": 34190.49550000487,
+      "art": "weapon_sword_mithril",
+      "from": "player",
+      "to": "18-101-guardian1"
+    },
+    {
+      "kind": "impact",
+      "clock": 34190.49550000487,
+      "art": "weapon_sword_mithril",
+      "from": "player",
+      "to": "18-101-guardian1",
+      "amount": 62,
+      "down": false
+    },
+    {
+      "kind": "state",
+      "clock": 34190.63380000483,
+      "hp": 737,
+      "phase": 1,
+      "hidden": [
+        "minimap"
+      ],
+      "playerHP": 90
+    },
+    {
+      "kind": "impact",
+      "clock": 34190.63380000483,
+      "art": "spell_ice_nova",
+      "from": "player",
+      "to": "18-101-guardian1",
+      "amount": 16,
+      "down": false
+    },
+    {
+      "kind": "state",
+      "clock": 34190.927600004776,
+      "hp": 675,
+      "phase": 1,
+      "hidden": [
+        "minimap"
+      ],
+      "playerHP": 90
+    },
+    {
+      "kind": "light",
+      "clock": 34190.927600004776,
+      "art": "weapon_sword_mithril",
+      "from": "player",
+      "to": "18-101-guardian1"
+    },
+    {
+      "kind": "impact",
+      "clock": 34190.927600004776,
+      "art": "weapon_sword_mithril",
+      "from": "player",
+      "to": "18-101-guardian1",
+      "amount": 62,
+      "down": false
+    },
+    {
+      "kind": "state",
+      "clock": 34191.38060000478,
+      "hp": 675,
+      "phase": 1,
+      "hidden": [
+        "minimap"
+      ],
+      "windup": "litany",
+      "release": 34192.830600004774,
+      "pose": 1.45,
+      "playerHP": 90
+    },
+    {
+      "kind": "windup",
+      "clock": 34191.38060000478,
+      "art": "litany",
+      "from": "18-101-guardian1",
+      "to": "player"
+    },
+    {
+      "kind": "state",
+      "clock": 34192.877200004674,
+      "hp": 675,
+      "phase": 1,
+      "hidden": [
+        "minimap"
+      ],
+      "recovery": 34195.377200004674,
+      "playerHP": 56
+    },
+    {
+      "kind": "release",
+      "clock": 34192.877200004674,
+      "art": "litany",
+      "from": "18-101-guardian1",
+      "to": "litany"
+    },
+    {
+      "kind": "impact",
+      "clock": 34192.877200004674,
+      "art": "litany",
+      "from": "18-101-guardian1",
+      "to": "player",
+      "amount": 34,
+      "down": false
+    },
+    {
+      "kind": "hit",
+      "clock": 34192.877200004674,
+      "art": "litany",
+      "from": "18-101-guardian1",
+      "to": "player"
+    },
+    {
+      "kind": "state",
+      "clock": 34196.75070000467,
+      "hp": 675,
+      "phase": 1,
+      "hidden": [
+        "minimap"
+      ],
+      "windup": "litany",
+      "release": 34198.200700004665,
+      "pose": 1.45,
+      "recovery": 34195.377200004674,
+      "playerHP": 91
+    },
+    {
+      "kind": "windup",
+      "clock": 34196.75070000467,
+      "art": "litany",
+      "from": "18-101-guardian1",
+      "to": "player"
+    },
+    {
+      "kind": "state",
+      "clock": 34198.250700004675,
+      "hp": 675,
+      "phase": 1,
+      "hidden": [
+        "minimap"
+      ],
+      "recovery": 34200.750700004675,
+      "playerHP": 57
+    },
+    {
+      "kind": "release",
+      "clock": 34198.250700004675,
+      "art": "litany",
+      "from": "18-101-guardian1",
+      "to": "litany"
+    },
+    {
+      "kind": "impact",
+      "clock": 34198.250700004675,
+      "art": "litany",
+      "from": "18-101-guardian1",
+      "to": "player",
+      "amount": 34,
+      "down": false
+    },
+    {
+      "kind": "hit",
+      "clock": 34198.250700004675,
+      "art": "litany",
+      "from": "18-101-guardian1",
+      "to": "player"
+    },
+    {
+      "kind": "state",
+      "clock": 34202.16710000454,
+      "hp": 675,
+      "phase": 1,
+      "hidden": [
+        "minimap"
+      ],
+      "windup": "litany",
+      "release": 34203.617100004536,
+      "pose": 1.45,
+      "recovery": 34200.750700004675,
+      "playerHP": 57
+    },
+    {
+      "kind": "windup",
+      "clock": 34202.16710000454,
+      "art": "litany",
+      "from": "18-101-guardian1",
+      "to": "player"
+    },
+    {
+      "kind": "state",
+      "clock": 34203.662900004725,
+      "hp": 675,
+      "phase": 1,
+      "hidden": [
+        "minimap"
+      ],
+      "recovery": 34206.162900004725,
+      "playerHP": 23
+    },
+    {
+      "kind": "release",
+      "clock": 34203.662900004725,
+      "art": "litany",
+      "from": "18-101-guardian1",
+      "to": "litany"
+    },
+    {
+      "kind": "impact",
+      "clock": 34203.662900004725,
+      "art": "litany",
+      "from": "18-101-guardian1",
+      "to": "player",
+      "amount": 34,
+      "down": false
+    },
+    {
+      "kind": "hit",
+      "clock": 34203.662900004725,
+      "art": "litany",
+      "from": "18-101-guardian1",
+      "to": "player"
+    },
+    {
+      "kind": "state",
+      "clock": 34207.53280000482,
+      "hp": 675,
+      "phase": 1,
+      "hidden": [
+        "minimap"
+      ],
+      "windup": "litany",
+      "release": 34208.982800004815,
+      "pose": 1.45,
+      "recovery": 34206.162900004725,
+      "playerHP": 23
+    },
+    {
+      "kind": "windup",
+      "clock": 34207.53280000482,
+      "art": "litany",
+      "from": "18-101-guardian1",
+      "to": "player"
+    },
+    {
+      "kind": "state",
+      "clock": 34209.04800000486,
+      "hp": 675,
+      "phase": 1,
+      "hidden": [],
+      "recovery": 34211.54800000486,
+      "playerHP": 0
+    },
+    {
+      "kind": "release",
+      "clock": 34209.04800000486,
+      "art": "litany",
+      "from": "18-101-guardian1",
+      "to": "litany"
+    },
+    {
+      "kind": "impact",
+      "clock": 34209.04800000486,
+      "art": "litany",
+      "from": "18-101-guardian1",
+      "to": "player",
+      "amount": 23,
+      "down": true
+    },
+    {
+      "kind": "hit",
+      "clock": 34209.04800000486,
+      "art": "litany",
+      "from": "18-101-guardian1",
+      "to": "player"
+    }
+  ]
+}

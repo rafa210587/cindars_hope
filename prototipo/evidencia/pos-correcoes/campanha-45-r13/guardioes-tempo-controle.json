@@ -1,0 +1,499 @@
+{
+  "method": "Simulação local em passos de 50 ms. Cópias independentes do mesmo save N56, chefe à vida cheia, mesmos equipamento, recursos e comandos. Posição inicial com visão; aproximação a 110 px/s até 30 px, magia e ataque leve quando disponíveis. Sem pausar, guardar, esquivar ou usar itens; demais criaturas iniciais isoladas, armadilha desabilitada, invocações permitidas. Tempos em segundos simulados.",
+  "trials": [
+    {
+      "id": "enemy_draconic_elder",
+      "startPixels": 36,
+      "inputSeconds": 0.05,
+      "recoverySeconds": 0,
+      "maxHp": 291,
+      "levelAtStart": 56,
+      "build": [
+        "weapon_axe_blackstone",
+        "spell_ice_nova"
+      ],
+      "startDurability": 74,
+      "elapsed": 1.85,
+      "firstDamageToDeath": 1.8,
+      "damageObservations": 6,
+      "phases": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "telegraphs": [
+        "action_draconic_elder_melee"
+      ],
+      "damageTaken": 41,
+      "remainingBossHp": 0,
+      "playerDefeated": false
+    },
+    {
+      "id": "boss_vel_karaum",
+      "startPixels": 36,
+      "inputSeconds": 0.05,
+      "recoverySeconds": 0,
+      "maxHp": 301,
+      "levelAtStart": 56,
+      "build": [
+        "weapon_axe_blackstone",
+        "spell_ice_nova"
+      ],
+      "startDurability": 74,
+      "elapsed": 1.85,
+      "firstDamageToDeath": 1.8,
+      "damageObservations": 6,
+      "phases": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "telegraphs": [
+        "beam"
+      ],
+      "damageTaken": 39,
+      "remainingBossHp": 0,
+      "playerDefeated": false
+    },
+    {
+      "id": "boss_cindrathel",
+      "startPixels": 36,
+      "inputSeconds": 0.05,
+      "recoverySeconds": 0,
+      "maxHp": 272,
+      "levelAtStart": 56,
+      "build": [
+        "weapon_axe_blackstone",
+        "spell_ice_nova"
+      ],
+      "startDurability": 74,
+      "elapsed": 1.4,
+      "firstDamageToDeath": 1.35,
+      "damageObservations": 5,
+      "phases": [
+        1,
+        2
+      ],
+      "telegraphs": [
+        "echoSpell"
+      ],
+      "damageTaken": 36,
+      "remainingBossHp": 0,
+      "playerDefeated": false
+    },
+    {
+      "id": "boss_archivist_of_silence",
+      "startPixels": 36,
+      "inputSeconds": 0.05,
+      "recoverySeconds": 0,
+      "maxHp": 335,
+      "levelAtStart": 56,
+      "build": [
+        "weapon_axe_blackstone",
+        "spell_ice_nova"
+      ],
+      "startDurability": 74,
+      "elapsed": 2.3,
+      "firstDamageToDeath": 2.25,
+      "damageObservations": 7,
+      "phases": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "telegraphs": [
+        "litany"
+      ],
+      "damageTaken": 43,
+      "remainingBossHp": 0,
+      "playerDefeated": false
+    },
+    {
+      "id": "enemy_draconic_elder",
+      "startPixels": 96,
+      "inputSeconds": 0.05,
+      "recoverySeconds": 0,
+      "maxHp": 291,
+      "levelAtStart": 56,
+      "build": [
+        "weapon_axe_blackstone",
+        "spell_ice_nova"
+      ],
+      "startDurability": 74,
+      "elapsed": 1.4,
+      "firstDamageToDeath": 1.35,
+      "damageObservations": 5,
+      "phases": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "telegraphs": [
+        "action_draconic_elder_special"
+      ],
+      "damageTaken": 18,
+      "remainingBossHp": 0,
+      "playerDefeated": false
+    },
+    {
+      "id": "boss_vel_karaum",
+      "startPixels": 96,
+      "inputSeconds": 0.05,
+      "recoverySeconds": 0,
+      "maxHp": 301,
+      "levelAtStart": 56,
+      "build": [
+        "weapon_axe_blackstone",
+        "spell_ice_nova"
+      ],
+      "startDurability": 74,
+      "elapsed": 1.85,
+      "firstDamageToDeath": 1.8,
+      "damageObservations": 6,
+      "phases": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "telegraphs": [
+        "beam"
+      ],
+      "damageTaken": 39,
+      "remainingBossHp": 0,
+      "playerDefeated": false
+    },
+    {
+      "id": "boss_cindrathel",
+      "startPixels": 96,
+      "inputSeconds": 0.05,
+      "recoverySeconds": 0,
+      "maxHp": 272,
+      "levelAtStart": 56,
+      "build": [
+        "weapon_axe_blackstone",
+        "spell_ice_nova"
+      ],
+      "startDurability": 74,
+      "elapsed": 1.4,
+      "firstDamageToDeath": 1.35,
+      "damageObservations": 5,
+      "phases": [
+        1,
+        2
+      ],
+      "telegraphs": [
+        "echoSpell"
+      ],
+      "damageTaken": 36,
+      "remainingBossHp": 0,
+      "playerDefeated": false
+    },
+    {
+      "id": "boss_archivist_of_silence",
+      "startPixels": 96,
+      "inputSeconds": 0.05,
+      "recoverySeconds": 0,
+      "maxHp": 335,
+      "levelAtStart": 56,
+      "build": [
+        "weapon_axe_blackstone",
+        "spell_ice_nova"
+      ],
+      "startDurability": 74,
+      "elapsed": 2.3,
+      "firstDamageToDeath": 2.25,
+      "damageObservations": 7,
+      "phases": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "telegraphs": [
+        "litany"
+      ],
+      "damageTaken": 43,
+      "remainingBossHp": 0,
+      "playerDefeated": false
+    },
+    {
+      "id": "enemy_draconic_elder",
+      "startPixels": 36,
+      "inputSeconds": 0.5,
+      "recoverySeconds": 0,
+      "maxHp": 291,
+      "levelAtStart": 56,
+      "build": [
+        "weapon_axe_blackstone",
+        "spell_ice_nova"
+      ],
+      "startDurability": 74,
+      "elapsed": 2.05,
+      "firstDamageToDeath": 2,
+      "damageObservations": 6,
+      "phases": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "telegraphs": [
+        "action_draconic_elder_melee"
+      ],
+      "damageTaken": 41,
+      "remainingBossHp": 0,
+      "playerDefeated": false
+    },
+    {
+      "id": "boss_vel_karaum",
+      "startPixels": 36,
+      "inputSeconds": 0.5,
+      "recoverySeconds": 0,
+      "maxHp": 301,
+      "levelAtStart": 56,
+      "build": [
+        "weapon_axe_blackstone",
+        "spell_ice_nova"
+      ],
+      "startDurability": 74,
+      "elapsed": 2.05,
+      "firstDamageToDeath": 2,
+      "damageObservations": 6,
+      "phases": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "telegraphs": [
+        "beam"
+      ],
+      "damageTaken": 39,
+      "remainingBossHp": 0,
+      "playerDefeated": false
+    },
+    {
+      "id": "boss_cindrathel",
+      "startPixels": 36,
+      "inputSeconds": 0.5,
+      "recoverySeconds": 0,
+      "maxHp": 272,
+      "levelAtStart": 56,
+      "build": [
+        "weapon_axe_blackstone",
+        "spell_ice_nova"
+      ],
+      "startDurability": 74,
+      "elapsed": 1.55,
+      "firstDamageToDeath": 1.5,
+      "damageObservations": 5,
+      "phases": [
+        1,
+        2
+      ],
+      "telegraphs": [
+        "echoSpell"
+      ],
+      "damageTaken": 36,
+      "remainingBossHp": 0,
+      "playerDefeated": false
+    },
+    {
+      "id": "boss_archivist_of_silence",
+      "startPixels": 36,
+      "inputSeconds": 0.5,
+      "recoverySeconds": 0,
+      "maxHp": 335,
+      "levelAtStart": 56,
+      "build": [
+        "weapon_axe_blackstone",
+        "spell_ice_nova"
+      ],
+      "startDurability": 74,
+      "elapsed": 2.55,
+      "firstDamageToDeath": 2.5,
+      "damageObservations": 6,
+      "phases": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "telegraphs": [
+        "litany"
+      ],
+      "damageTaken": 43,
+      "remainingBossHp": 0,
+      "playerDefeated": false
+    },
+    {
+      "id": "enemy_draconic_elder",
+      "startPixels": 96,
+      "inputSeconds": 0.5,
+      "recoverySeconds": 0,
+      "maxHp": 291,
+      "levelAtStart": 56,
+      "build": [
+        "weapon_axe_blackstone",
+        "spell_ice_nova"
+      ],
+      "startDurability": 74,
+      "elapsed": 1.55,
+      "firstDamageToDeath": 1.5,
+      "damageObservations": 5,
+      "phases": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "telegraphs": [
+        "action_draconic_elder_special"
+      ],
+      "damageTaken": 18,
+      "remainingBossHp": 0,
+      "playerDefeated": false
+    },
+    {
+      "id": "boss_vel_karaum",
+      "startPixels": 96,
+      "inputSeconds": 0.5,
+      "recoverySeconds": 0,
+      "maxHp": 301,
+      "levelAtStart": 56,
+      "build": [
+        "weapon_axe_blackstone",
+        "spell_ice_nova"
+      ],
+      "startDurability": 74,
+      "elapsed": 2.05,
+      "firstDamageToDeath": 2,
+      "damageObservations": 6,
+      "phases": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "telegraphs": [
+        "beam"
+      ],
+      "damageTaken": 39,
+      "remainingBossHp": 0,
+      "playerDefeated": false
+    },
+    {
+      "id": "boss_cindrathel",
+      "startPixels": 96,
+      "inputSeconds": 0.5,
+      "recoverySeconds": 0,
+      "maxHp": 272,
+      "levelAtStart": 56,
+      "build": [
+        "weapon_axe_blackstone",
+        "spell_ice_nova"
+      ],
+      "startDurability": 74,
+      "elapsed": 1.55,
+      "firstDamageToDeath": 1.5,
+      "damageObservations": 5,
+      "phases": [
+        1,
+        2
+      ],
+      "telegraphs": [
+        "echoSpell"
+      ],
+      "damageTaken": 36,
+      "remainingBossHp": 0,
+      "playerDefeated": false
+    },
+    {
+      "id": "boss_archivist_of_silence",
+      "startPixels": 96,
+      "inputSeconds": 0.5,
+      "recoverySeconds": 0,
+      "maxHp": 335,
+      "levelAtStart": 56,
+      "build": [
+        "weapon_axe_blackstone",
+        "spell_ice_nova"
+      ],
+      "startDurability": 74,
+      "elapsed": 2.55,
+      "firstDamageToDeath": 2.5,
+      "damageObservations": 6,
+      "phases": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "telegraphs": [
+        "litany"
+      ],
+      "damageTaken": 43,
+      "remainingBossHp": 0,
+      "playerDefeated": false
+    }
+  ],
+  "chainedOpening": [
+    {
+      "id": "boss_cindrathel",
+      "startPixels": 36,
+      "inputSeconds": 0.5,
+      "recoverySeconds": 2,
+      "maxHp": 272,
+      "levelAtStart": 56,
+      "build": [
+        "weapon_axe_blackstone",
+        "spell_ice_nova"
+      ],
+      "startDurability": 74,
+      "elapsed": 1.55,
+      "firstDamageToDeath": 1.5,
+      "damageObservations": 5,
+      "phases": [
+        1,
+        2
+      ],
+      "telegraphs": [],
+      "damageTaken": 0,
+      "remainingBossHp": 0,
+      "playerDefeated": false
+    },
+    {
+      "id": "boss_archivist_of_silence",
+      "startPixels": 36,
+      "inputSeconds": 0.5,
+      "recoverySeconds": 2,
+      "maxHp": 335,
+      "levelAtStart": 56,
+      "build": [
+        "weapon_axe_blackstone",
+        "spell_ice_nova"
+      ],
+      "startDurability": 74,
+      "elapsed": 3.4,
+      "firstDamageToDeath": 3.35,
+      "damageObservations": 9,
+      "phases": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "telegraphs": [
+        "litany"
+      ],
+      "damageTaken": 0,
+      "remainingBossHp": 0,
+      "playerDefeated": false
+    }
+  ]
+}

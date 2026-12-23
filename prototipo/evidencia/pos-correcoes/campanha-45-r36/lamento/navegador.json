@@ -1,0 +1,161 @@
+[
+  {
+    "response": "parado",
+    "config": {
+      "id": "188-80-e7",
+      "key": "w",
+      "weaponReady": 103044.48080007936,
+      "enemyHP": 102,
+      "floor": 80,
+      "run": 188,
+      "hp": 115,
+      "corruption": 1954
+    },
+    "events": [
+      {
+        "kind": "windup",
+        "art": "echoWail",
+        "time": 103045.47430007934,
+        "displacement": 0,
+        "stagger": 0,
+        "rootTime": 0,
+        "fear": 0,
+        "confusion": 0,
+        "dot": "status_bleed",
+        "vigorChange": 0.2991188999945109,
+        "wearChange": 0
+      },
+      {
+        "kind": "release",
+        "art": "echoWail",
+        "radius": 80,
+        "time": 103046.52370007934,
+        "displacement": 0,
+        "stagger": 0,
+        "rootTime": 0,
+        "fear": 2,
+        "confusion": 0,
+        "dot": "status_bleed",
+        "vigorChange": 0.299856100005492,
+        "wearChange": 0
+      },
+      {
+        "kind": "impact",
+        "art": "echoWail",
+        "amount": 1,
+        "radius": 80,
+        "time": 103046.52370007934,
+        "displacement": 0,
+        "stagger": 0,
+        "rootTime": 0,
+        "fear": 2,
+        "confusion": 0,
+        "dot": "status_bleed",
+        "vigorChange": 0.299856100005492,
+        "wearChange": 0
+      },
+      {
+        "kind": "hit",
+        "art": "echoWail",
+        "radius": 80,
+        "time": 103046.52370007934,
+        "displacement": 0,
+        "stagger": 0,
+        "rootTime": 0,
+        "fear": 2,
+        "confusion": 0,
+        "dot": "status_bleed",
+        "vigorChange": 0.299856100005492,
+        "wearChange": 0
+      }
+    ],
+    "last": {
+      "enemyHP": 102,
+      "hp": 114,
+      "x": 0.6951915227391597,
+      "y": 0.28882734318571346,
+      "clock": 103047.11490007935,
+      "pending": null,
+      "dot": "status_bleed",
+      "corruption": 1954,
+      "shadowBlind": 0,
+      "weakness": 0,
+      "silenced": false
+    },
+    "target": {
+      "id": "echoWail",
+      "form": 3,
+      "element": "arcane",
+      "at": 103046.47430007934,
+      "duration": 1,
+      "x": 0.6766688150727393,
+      "y": 0.28882734318571346,
+      "radiusPx": 80
+    }
+  },
+  {
+    "response": "lateral",
+    "config": {
+      "id": "188-80-e7",
+      "key": "w",
+      "weaponReady": 103044.48080007936,
+      "enemyHP": 102,
+      "floor": 80,
+      "run": 188,
+      "hp": 115,
+      "corruption": 1954
+    },
+    "events": [
+      {
+        "kind": "windup",
+        "art": "echoWail",
+        "time": 103045.35370007936,
+        "displacement": 0,
+        "stagger": 0,
+        "rootTime": 0,
+        "fear": 0,
+        "confusion": 0,
+        "dot": "status_bleed",
+        "vigorChange": 0.279951700010983,
+        "wearChange": 0
+      },
+      {
+        "kind": "release",
+        "art": "echoWail",
+        "radius": 80,
+        "time": 103046.40410007937,
+        "displacement": 0,
+        "stagger": 0,
+        "rootTime": 0,
+        "fear": 0,
+        "confusion": 0,
+        "dot": "status_bleed",
+        "vigorChange": 0.2777400999780326,
+        "wearChange": 0
+      }
+    ],
+    "last": {
+      "enemyHP": 102,
+      "hp": 115,
+      "x": 0.6951915227391597,
+      "y": 0.25123409896696386,
+      "clock": 103047.15400007939,
+      "pending": null,
+      "dot": "status_bleed",
+      "corruption": 1954,
+      "shadowBlind": 0,
+      "weakness": 0,
+      "silenced": false
+    },
+    "target": {
+      "id": "echoWail",
+      "form": 3,
+      "element": "arcane",
+      "at": 103046.35370007936,
+      "duration": 1,
+      "x": 0.674752031072493,
+      "y": 0.28882734318571346,
+      "radiusPx": 80
+    }
+  }
+]

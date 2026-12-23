@@ -1,0 +1,54 @@
+✖ Rasgo de Fase fixa a trajetória e o impacto bloqueia as ações equipadas por dois segundos (4.1261ms)
+✖ deslocamento lateral durante o aviso evita dano e silêncio (0.5339ms)
+ℹ tests 2
+ℹ suites 0
+ℹ pass 0
+ℹ fail 2
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 106.3685
+
+✖ failing tests:
+
+test at prototipo\testes\rasgo-r30.test.cjs:12:1
+✖ Rasgo de Fase fixa a trajetória e o impacto bloqueia as ações equipadas por dois segundos (4.1261ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  undefined !== 16
+  
+      at TestContext.<anonymous> (C:\projetos\codex-6-projetos-leve-20261019\restaurados\Cindars-Hope\prototipo\testes\rasgo-r30.test.cjs:14:10)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.start (node:internal/test_runner/test:1262:17)
+      at startSubtestAfterBootstrap (node:internal/test_runner/harness:387:17) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: 16,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at prototipo\testes\rasgo-r30.test.cjs:21:1
+✖ deslocamento lateral durante o aviso evita dano e silêncio (0.5339ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + undefined
+  - 'action_reality_render_special'
+  
+      at TestContext.<anonymous> (C:\projetos\codex-6-projetos-leve-20261019\restaurados\Cindars-Hope\prototipo\testes\rasgo-r30.test.cjs:22:38)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: 'action_reality_render_special',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

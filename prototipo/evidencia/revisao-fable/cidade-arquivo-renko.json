@@ -1,0 +1,17 @@
+{
+  "model": "claude-fable-5-2",
+  "usageModels": [
+    "claude-fable-5-2"
+  ],
+  "session": "d8196a05-803b-4f9e-b959-65db13590253",
+  "sources": [
+    {
+      "f": "prototipo/evidencia/ruas/anexos-revisao-fable.png",
+      "sha256": "ca2963cba0be82564fc35ccd3083ca8733938a9528befc18a1828cabd3d76a17"
+    },
+    {
+      "f": "prototipo/evidencia/ruas/renko-silhueta-antes-depois.png",
+      "sha256": "5d4f3e07e04ad8e4267f92e0b5752c8cdee76dc4f0ec241d4fb4dba56e3f5e7b"
+    }
+  ]
+}

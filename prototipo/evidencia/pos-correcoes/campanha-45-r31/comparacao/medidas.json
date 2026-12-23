@@ -1,0 +1,774 @@
+[
+  {
+    "version": "anterior",
+    "kit": "espada",
+    "policy": "basico",
+    "seconds": 12.1,
+    "hp": 65,
+    "hpLost": 72,
+    "damage": 349,
+    "enemiesHit": 5,
+    "basicRangePx": 40,
+    "basicCooldown": 0.32,
+    "basicAttacks": 9,
+    "basicHits": 9,
+    "timeInBasicRange": 10.1,
+    "dodge": 3,
+    "guard": 8,
+    "arrows": 0,
+    "mana": 0,
+    "vigor": 98,
+    "powers": {
+      "weapon_sword_steel": {
+        "impacts": 9,
+        "damage": 349
+      }
+    },
+    "casts": []
+  },
+  {
+    "version": "anterior",
+    "kit": "arco",
+    "policy": "basico",
+    "seconds": 12.1,
+    "hp": 81,
+    "hpLost": 56,
+    "damage": 258,
+    "enemiesHit": 4,
+    "basicRangePx": 208,
+    "basicCooldown": 0.67,
+    "basicAttacks": 6,
+    "basicHits": 6,
+    "timeInBasicRange": 12.1,
+    "dodge": 3,
+    "guard": 9,
+    "arrows": 6,
+    "mana": 0,
+    "vigor": 69,
+    "powers": {
+      "weapon_bow_meteoric": {
+        "impacts": 6,
+        "damage": 258
+      }
+    },
+    "casts": []
+  },
+  {
+    "version": "anterior",
+    "kit": "magia",
+    "policy": "basico",
+    "seconds": 12,
+    "hp": 101,
+    "hpLost": 36,
+    "damage": 950,
+    "enemiesHit": 13,
+    "basicRangePx": 35.2,
+    "basicCooldown": 0.43,
+    "basicAttacks": 9,
+    "basicHits": 9,
+    "timeInBasicRange": 8.4,
+    "dodge": 4,
+    "guard": 6,
+    "arrows": 0,
+    "mana": 75,
+    "vigor": 75,
+    "powers": {
+      "weapon_staff_meteoric": {
+        "impacts": 9,
+        "damage": 340
+      },
+      "spell_ice_nova": {
+        "impacts": 17,
+        "damage": 610
+      }
+    },
+    "casts": [
+      {
+        "cmd": "av:magic",
+        "result": "Nova de Gelo · conjurando",
+        "mana": 25,
+        "vigor": 0
+      },
+      {
+        "cmd": "av:magic",
+        "result": "Conjuração em andamento",
+        "mana": 0,
+        "vigor": 0
+      },
+      {
+        "cmd": "av:magic",
+        "result": "Nova de Gelo · conjurando",
+        "mana": 25,
+        "vigor": 0
+      },
+      {
+        "cmd": "av:magic",
+        "result": "Conjuração em andamento",
+        "mana": 0,
+        "vigor": 0
+      },
+      {
+        "cmd": "av:magic",
+        "result": "Nova de Gelo · conjurando",
+        "mana": 25,
+        "vigor": 0
+      },
+      {
+        "cmd": "av:magic",
+        "result": "Conjuração em andamento",
+        "mana": 0,
+        "vigor": 0
+      }
+    ]
+  },
+  {
+    "version": "anterior",
+    "kit": "espada",
+    "policy": "habilidades",
+    "seconds": 12.2,
+    "hp": 77,
+    "hpLost": 60,
+    "damage": 334,
+    "enemiesHit": 5,
+    "basicRangePx": 40,
+    "basicCooldown": 0.32,
+    "basicAttacks": 8,
+    "basicHits": 8,
+    "timeInBasicRange": 9.9,
+    "dodge": 3,
+    "guard": 9,
+    "arrows": 0,
+    "mana": 0,
+    "vigor": 91,
+    "powers": {
+      "weapon_sword_steel": {
+        "impacts": 8,
+        "damage": 334
+      }
+    },
+    "casts": []
+  },
+  {
+    "version": "anterior",
+    "kit": "arco",
+    "policy": "habilidades",
+    "seconds": 12.1,
+    "hp": 53,
+    "hpLost": 84,
+    "damage": 206,
+    "enemiesHit": 4,
+    "basicRangePx": 208,
+    "basicCooldown": 0.67,
+    "basicAttacks": 5,
+    "basicHits": 5,
+    "timeInBasicRange": 12.1,
+    "dodge": 2,
+    "guard": 9,
+    "arrows": 7,
+    "mana": 0,
+    "vigor": 90,
+    "powers": {
+      "skill_ranged_bleeding_arrow": {
+        "impacts": 1,
+        "damage": 19
+      },
+      "weapon_bow_meteoric": {
+        "impacts": 5,
+        "damage": 185
+      },
+      "periodic": {
+        "impacts": 1,
+        "damage": 2
+      }
+    },
+    "casts": [
+      {
+        "cmd": "av:slot:0",
+        "result": "Flecha Sangrante · Draconic Elder Kin · −19 PV",
+        "mana": 0,
+        "vigor": 16
+      },
+      {
+        "cmd": "av:slot:1",
+        "result": "Linha Perfurante · sem contato",
+        "mana": 0,
+        "vigor": 18
+      },
+      {
+        "cmd": "av:slot:1",
+        "result": "Recarga · 7.0 s",
+        "mana": 0,
+        "vigor": 0
+      }
+    ]
+  },
+  {
+    "version": "anterior",
+    "kit": "magia",
+    "policy": "habilidades",
+    "seconds": 12,
+    "hp": 77,
+    "hpLost": 60,
+    "damage": 912,
+    "enemiesHit": 10,
+    "basicRangePx": 35.2,
+    "basicCooldown": 0.43,
+    "basicAttacks": 10,
+    "basicHits": 10,
+    "timeInBasicRange": 5.4,
+    "dodge": 3,
+    "guard": 4,
+    "arrows": 0,
+    "mana": 92,
+    "vigor": 72,
+    "powers": {
+      "skill_magic_lightning_chain": {
+        "impacts": 4,
+        "damage": 133
+      },
+      "skill_magic_toxic_cloud": {
+        "impacts": 18,
+        "damage": 270
+      },
+      "periodic": {
+        "impacts": 13,
+        "damage": 20
+      },
+      "weapon_staff_meteoric": {
+        "impacts": 10,
+        "damage": 323
+      },
+      "spell_ice_nova": {
+        "impacts": 5,
+        "damage": 166
+      }
+    },
+    "casts": [
+      {
+        "cmd": "av:slot:0",
+        "result": "Corrente Relâmpago · Draconic Elder Kin · −43 PV",
+        "mana": 22,
+        "vigor": 0
+      },
+      {
+        "cmd": "av:slot:1",
+        "result": "Nuvem Tóxica · campo criado",
+        "mana": 20,
+        "vigor": 0
+      },
+      {
+        "cmd": "av:slot:1",
+        "result": "Recarga · 8.0 s",
+        "mana": 0,
+        "vigor": 0
+      },
+      {
+        "cmd": "av:magic",
+        "result": "Nova de Gelo · conjurando",
+        "mana": 25,
+        "vigor": 0
+      },
+      {
+        "cmd": "av:magic",
+        "result": "Conjuração em andamento",
+        "mana": 0,
+        "vigor": 0
+      },
+      {
+        "cmd": "av:magic",
+        "result": "Mana ou vigor insuficiente",
+        "mana": 0,
+        "vigor": 0
+      },
+      {
+        "cmd": "av:magic",
+        "result": "Mana ou vigor insuficiente",
+        "mana": 0,
+        "vigor": 0
+      },
+      {
+        "cmd": "av:magic",
+        "result": "Mana ou vigor insuficiente",
+        "mana": 0,
+        "vigor": 0
+      },
+      {
+        "cmd": "av:magic",
+        "result": "Mana ou vigor insuficiente",
+        "mana": 0,
+        "vigor": 0
+      },
+      {
+        "cmd": "av:magic",
+        "result": "Mana ou vigor insuficiente",
+        "mana": 0,
+        "vigor": 0
+      },
+      {
+        "cmd": "av:magic",
+        "result": "Mana ou vigor insuficiente",
+        "mana": 0,
+        "vigor": 0
+      },
+      {
+        "cmd": "av:magic",
+        "result": "Mana ou vigor insuficiente",
+        "mana": 0,
+        "vigor": 0
+      },
+      {
+        "cmd": "av:magic",
+        "result": "Mana ou vigor insuficiente",
+        "mana": 0,
+        "vigor": 0
+      },
+      {
+        "cmd": "av:magic",
+        "result": "Mana ou vigor insuficiente",
+        "mana": 0,
+        "vigor": 0
+      },
+      {
+        "cmd": "av:magic",
+        "result": "Nova de Gelo · conjurando",
+        "mana": 25,
+        "vigor": 0
+      },
+      {
+        "cmd": "av:magic",
+        "result": "Conjuração em andamento",
+        "mana": 0,
+        "vigor": 0
+      },
+      {
+        "cmd": "av:magic",
+        "result": "Mana ou vigor insuficiente",
+        "mana": 0,
+        "vigor": 0
+      },
+      {
+        "cmd": "av:magic",
+        "result": "Mana ou vigor insuficiente",
+        "mana": 0,
+        "vigor": 0
+      },
+      {
+        "cmd": "av:magic",
+        "result": "Mana ou vigor insuficiente",
+        "mana": 0,
+        "vigor": 0
+      },
+      {
+        "cmd": "av:magic",
+        "result": "Mana ou vigor insuficiente",
+        "mana": 0,
+        "vigor": 0
+      },
+      {
+        "cmd": "av:magic",
+        "result": "Mana ou vigor insuficiente",
+        "mana": 0,
+        "vigor": 0
+      },
+      {
+        "cmd": "av:magic",
+        "result": "Mana ou vigor insuficiente",
+        "mana": 0,
+        "vigor": 0
+      },
+      {
+        "cmd": "av:magic",
+        "result": "Mana ou vigor insuficiente",
+        "mana": 0,
+        "vigor": 0
+      }
+    ]
+  },
+  {
+    "version": "atual",
+    "kit": "espada",
+    "policy": "basico",
+    "seconds": 12.2,
+    "hp": 69,
+    "hpLost": 60,
+    "damage": 320,
+    "enemiesHit": 5,
+    "basicRangePx": 40,
+    "basicCooldown": 0.32,
+    "basicAttacks": 8,
+    "basicHits": 8,
+    "timeInBasicRange": 10.8,
+    "dodge": 2,
+    "guard": 9,
+    "arrows": 0,
+    "mana": 0,
+    "vigor": 85,
+    "powers": {
+      "weapon_sword_steel": {
+        "impacts": 8,
+        "damage": 320
+      }
+    },
+    "casts": []
+  },
+  {
+    "version": "atual",
+    "kit": "arco",
+    "policy": "basico",
+    "seconds": 12.1,
+    "hp": 73,
+    "hpLost": 64,
+    "damage": 295,
+    "enemiesHit": 6,
+    "basicRangePx": 208,
+    "basicCooldown": 0.67,
+    "basicAttacks": 7,
+    "basicHits": 7,
+    "timeInBasicRange": 12.1,
+    "dodge": 3,
+    "guard": 11,
+    "arrows": 7,
+    "mana": 0,
+    "vigor": 78,
+    "powers": {
+      "weapon_bow_meteoric": {
+        "impacts": 7,
+        "damage": 295
+      }
+    },
+    "casts": []
+  },
+  {
+    "version": "atual",
+    "kit": "magia",
+    "policy": "basico",
+    "seconds": 12.1,
+    "hp": 98,
+    "hpLost": 39,
+    "damage": 988,
+    "enemiesHit": 13,
+    "basicRangePx": 35.2,
+    "basicCooldown": 0.43,
+    "basicAttacks": 10,
+    "basicHits": 10,
+    "timeInBasicRange": 5.8,
+    "dodge": 4,
+    "guard": 6,
+    "arrows": 0,
+    "mana": 100,
+    "vigor": 80,
+    "powers": {
+      "weapon_staff_meteoric": {
+        "impacts": 10,
+        "damage": 309
+      },
+      "spell_ice_nova": {
+        "impacts": 17,
+        "damage": 679
+      }
+    },
+    "casts": [
+      {
+        "cmd": "av:magic",
+        "result": "Nova de Gelo · conjurando",
+        "mana": 25,
+        "vigor": 0
+      },
+      {
+        "cmd": "av:magic",
+        "result": "Conjuração em andamento",
+        "mana": 0,
+        "vigor": 0
+      },
+      {
+        "cmd": "av:magic",
+        "result": "Nova de Gelo · conjurando",
+        "mana": 25,
+        "vigor": 0
+      },
+      {
+        "cmd": "av:magic",
+        "result": "Conjuração em andamento",
+        "mana": 0,
+        "vigor": 0
+      },
+      {
+        "cmd": "av:magic",
+        "result": "Nova de Gelo · conjurando",
+        "mana": 25,
+        "vigor": 0
+      },
+      {
+        "cmd": "av:magic",
+        "result": "Conjuração em andamento",
+        "mana": 0,
+        "vigor": 0
+      },
+      {
+        "cmd": "av:magic",
+        "result": "Nova de Gelo · conjurando",
+        "mana": 25,
+        "vigor": 0
+      },
+      {
+        "cmd": "av:magic",
+        "result": "Conjuração em andamento",
+        "mana": 0,
+        "vigor": 0
+      }
+    ]
+  },
+  {
+    "version": "atual",
+    "kit": "espada",
+    "policy": "habilidades",
+    "seconds": 12.2,
+    "hp": 49,
+    "hpLost": 88,
+    "damage": 321,
+    "enemiesHit": 5,
+    "basicRangePx": 40,
+    "basicCooldown": 0.32,
+    "basicAttacks": 8,
+    "basicHits": 8,
+    "timeInBasicRange": 10.2,
+    "dodge": 2,
+    "guard": 8,
+    "arrows": 0,
+    "mana": 0,
+    "vigor": 84,
+    "powers": {
+      "weapon_sword_steel": {
+        "impacts": 8,
+        "damage": 321
+      }
+    },
+    "casts": []
+  },
+  {
+    "version": "atual",
+    "kit": "arco",
+    "policy": "habilidades",
+    "seconds": 12.1,
+    "hp": 69,
+    "hpLost": 68,
+    "damage": 161,
+    "enemiesHit": 3,
+    "basicRangePx": 208,
+    "basicCooldown": 0.67,
+    "basicAttacks": 4,
+    "basicHits": 4,
+    "timeInBasicRange": 12.1,
+    "dodge": 2,
+    "guard": 10,
+    "arrows": 6,
+    "mana": 0,
+    "vigor": 84,
+    "powers": {
+      "weapon_bow_meteoric": {
+        "impacts": 4,
+        "damage": 161
+      }
+    },
+    "casts": [
+      {
+        "cmd": "av:slot:0",
+        "result": "Flecha Sangrante · sem contato",
+        "mana": 0,
+        "vigor": 16
+      },
+      {
+        "cmd": "av:slot:1",
+        "result": "Linha Perfurante · sem contato",
+        "mana": 0,
+        "vigor": 18
+      },
+      {
+        "cmd": "av:slot:1",
+        "result": "Recarga · 7.0 s",
+        "mana": 0,
+        "vigor": 0
+      }
+    ]
+  },
+  {
+    "version": "atual",
+    "kit": "magia",
+    "policy": "habilidades",
+    "seconds": 12.1,
+    "hp": 58,
+    "hpLost": 79,
+    "damage": 1013,
+    "enemiesHit": 13,
+    "basicRangePx": 35.2,
+    "basicCooldown": 0.43,
+    "basicAttacks": 11,
+    "basicHits": 11,
+    "timeInBasicRange": 4.7,
+    "dodge": 3,
+    "guard": 5,
+    "arrows": 0,
+    "mana": 92,
+    "vigor": 78,
+    "powers": {
+      "skill_magic_lightning_chain": {
+        "impacts": 4,
+        "damage": 133
+      },
+      "skill_magic_toxic_cloud": {
+        "impacts": 17,
+        "damage": 249
+      },
+      "weapon_staff_meteoric": {
+        "impacts": 11,
+        "damage": 331
+      },
+      "periodic": {
+        "impacts": 13,
+        "damage": 19
+      },
+      "spell_ice_nova": {
+        "impacts": 7,
+        "damage": 281
+      }
+    },
+    "casts": [
+      {
+        "cmd": "av:slot:0",
+        "result": "Corrente Relâmpago · Draconic Elder Kin · −43 PV",
+        "mana": 22,
+        "vigor": 0
+      },
+      {
+        "cmd": "av:slot:0",
+        "result": "Recarga · 7.9 s",
+        "mana": 0,
+        "vigor": 0
+      },
+      {
+        "cmd": "av:slot:1",
+        "result": "Nuvem Tóxica · campo criado",
+        "mana": 20,
+        "vigor": 0
+      },
+      {
+        "cmd": "av:magic",
+        "result": "Nova de Gelo · conjurando",
+        "mana": 25,
+        "vigor": 0
+      },
+      {
+        "cmd": "av:magic",
+        "result": "Mana ou vigor insuficiente",
+        "mana": 0,
+        "vigor": 0
+      },
+      {
+        "cmd": "av:magic",
+        "result": "Mana ou vigor insuficiente",
+        "mana": 0,
+        "vigor": 0
+      },
+      {
+        "cmd": "av:magic",
+        "result": "Mana ou vigor insuficiente",
+        "mana": 0,
+        "vigor": 0
+      },
+      {
+        "cmd": "av:magic",
+        "result": "Mana ou vigor insuficiente",
+        "mana": 0,
+        "vigor": 0
+      },
+      {
+        "cmd": "av:magic",
+        "result": "Mana ou vigor insuficiente",
+        "mana": 0,
+        "vigor": 0
+      },
+      {
+        "cmd": "av:magic",
+        "result": "Mana ou vigor insuficiente",
+        "mana": 0,
+        "vigor": 0
+      },
+      {
+        "cmd": "av:magic",
+        "result": "Mana ou vigor insuficiente",
+        "mana": 0,
+        "vigor": 0
+      },
+      {
+        "cmd": "av:magic",
+        "result": "Nova de Gelo · conjurando",
+        "mana": 25,
+        "vigor": 0
+      },
+      {
+        "cmd": "av:magic",
+        "result": "Conjuração em andamento",
+        "mana": 0,
+        "vigor": 0
+      }
+    ]
+  },
+  {
+    "version": "atual",
+    "kit": "arco",
+    "policy": "alinhar-e-recuar",
+    "seconds": 12.1,
+    "hp": 121,
+    "hpLost": 16,
+    "damage": 290,
+    "enemiesHit": 6,
+    "basicRangePx": 208,
+    "basicCooldown": 0.67,
+    "basicAttacks": 4,
+    "basicHits": 4,
+    "timeInBasicRange": 12.1,
+    "dodge": 3,
+    "guard": 4,
+    "arrows": 7,
+    "mana": 0,
+    "vigor": 100,
+    "powers": {
+      "skill_ranged_bleeding_arrow": {
+        "impacts": 2,
+        "damage": 38
+      },
+      "skill_ranged_line_piercer": {
+        "impacts": 4,
+        "damage": 41
+      },
+      "weapon_bow_meteoric": {
+        "impacts": 4,
+        "damage": 203
+      },
+      "periodic": {
+        "impacts": 4,
+        "damage": 8
+      }
+    },
+    "casts": [
+      {
+        "cmd": "av:slot:0",
+        "result": "Flecha Sangrante · Draconic Elder Kin · −19 PV",
+        "mana": 0,
+        "vigor": 16
+      },
+      {
+        "cmd": "av:slot:1",
+        "result": "Linha Perfurante · Draconic Elder Kin · −14 PV",
+        "mana": 0,
+        "vigor": 18
+      },
+      {
+        "cmd": "av:slot:0",
+        "result": "Flecha Sangrante · Draconic Elder Kin · −19 PV",
+        "mana": 0,
+        "vigor": 16
+      }
+    ]
+  }
+]

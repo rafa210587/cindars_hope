@@ -1,0 +1,251 @@
+{
+  "source": "campanha-45-r13/antes-da-escolha.json",
+  "rows": [
+    {
+      "action": "Antes da escolha, com liga da campanha",
+      "day": 585,
+      "hour": 10.166666666666663,
+      "scene": "town",
+      "gold": 425,
+      "xp": 497,
+      "ending": null,
+      "corruption": 307,
+      "alloy": 78,
+      "chest": 0,
+      "shipment": 0,
+      "receipt": 0,
+      "alloyOrigin": [
+        {
+          "kind": "legacy",
+          "n": 77,
+          "basis": 0,
+          "cap": 0
+        },
+        {
+          "kind": "earned",
+          "n": 1,
+          "basis": 0,
+          "cap": 0
+        }
+      ],
+      "veil": 0,
+      "veilOrigin": [],
+      "done": false
+    },
+    {
+      "action": "Ligas antigas isoladas no baú",
+      "day": 585,
+      "hour": 10.499999999999995,
+      "scene": "farm",
+      "gold": 425,
+      "xp": 497,
+      "ending": null,
+      "corruption": 307,
+      "alloy": 0,
+      "chest": 78,
+      "shipment": 0,
+      "receipt": 0,
+      "alloyOrigin": [],
+      "veil": 0,
+      "veilOrigin": [],
+      "done": false
+    },
+    {
+      "action": "Primeira extração após recarga",
+      "day": 585,
+      "hour": 10.66666666666666,
+      "scene": "town",
+      "gold": 425,
+      "xp": 497,
+      "ending": "use",
+      "epilogueDay": 585,
+      "corruption": 308,
+      "alloy": 1,
+      "chest": 78,
+      "shipment": 0,
+      "receipt": 0,
+      "alloyOrigin": [
+        {
+          "kind": "earned",
+          "n": 1,
+          "basis": 0,
+          "cap": 0
+        }
+      ],
+      "veil": 0,
+      "veilOrigin": [],
+      "done": false
+    },
+    {
+      "action": "Remessa da liga diária",
+      "day": 586,
+      "hour": 8,
+      "scene": "farm",
+      "gold": 515,
+      "xp": 497,
+      "ending": "use",
+      "epilogueDay": 585,
+      "corruption": 308,
+      "alloy": 0,
+      "chest": 78,
+      "shipment": 0,
+      "receipt": 90,
+      "alloyOrigin": [],
+      "veil": 0,
+      "veilOrigin": [],
+      "done": false
+    },
+    {
+      "action": "Extração do dia seguinte",
+      "day": 586,
+      "hour": 8.166666666666666,
+      "scene": "town",
+      "gold": 515,
+      "xp": 497,
+      "ending": "use",
+      "epilogueDay": 586,
+      "corruption": 309,
+      "alloy": 1,
+      "chest": 78,
+      "shipment": 0,
+      "receipt": 90,
+      "alloyOrigin": [
+        {
+          "kind": "earned",
+          "n": 1,
+          "basis": 0,
+          "cap": 0
+        }
+      ],
+      "veil": 0,
+      "veilOrigin": [],
+      "done": false
+    },
+    {
+      "action": "Yael chegou à feira",
+      "day": 637,
+      "hour": 20.333333333333332,
+      "scene": "town",
+      "gold": 515,
+      "xp": 497,
+      "ending": "use",
+      "epilogueDay": 586,
+      "corruption": 309,
+      "alloy": 1,
+      "chest": 78,
+      "shipment": 0,
+      "receipt": 0,
+      "alloyOrigin": [
+        {
+          "kind": "earned",
+          "n": 1,
+          "basis": 0,
+          "cap": 0
+        }
+      ],
+      "veil": 0,
+      "veilOrigin": [],
+      "done": false
+    },
+    {
+      "action": "Véu comprado após recarga",
+      "day": 637,
+      "hour": 20.333333333333332,
+      "scene": "town",
+      "gold": 500,
+      "xp": 497,
+      "ending": "use",
+      "epilogueDay": 586,
+      "corruption": 309,
+      "alloy": 1,
+      "chest": 78,
+      "shipment": 0,
+      "receipt": 0,
+      "alloyOrigin": [
+        {
+          "kind": "earned",
+          "n": 1,
+          "basis": 0,
+          "cap": 0
+        }
+      ],
+      "veil": 1,
+      "veilOrigin": [
+        {
+          "kind": "purchased",
+          "n": 1,
+          "basis": 15,
+          "cap": 14
+        }
+      ],
+      "done": false
+    },
+    {
+      "action": "Recompensa da feira após recarga",
+      "day": 637,
+      "hour": 20.333333333333332,
+      "scene": "town",
+      "gold": 560,
+      "xp": 577,
+      "ending": "use",
+      "epilogueDay": 586,
+      "corruption": 309,
+      "alloy": 1,
+      "chest": 78,
+      "shipment": 0,
+      "receipt": 0,
+      "alloyOrigin": [
+        {
+          "kind": "earned",
+          "n": 1,
+          "basis": 0,
+          "cap": 0
+        }
+      ],
+      "veil": 1,
+      "veilOrigin": [
+        {
+          "kind": "purchased",
+          "n": 1,
+          "basis": 15,
+          "cap": 14
+        }
+      ],
+      "done": true
+    },
+    {
+      "action": "Nome do véu na mochila do baú",
+      "day": 637,
+      "hour": 20.666666666666668,
+      "scene": "farm",
+      "gold": 560,
+      "xp": 577,
+      "ending": "use",
+      "epilogueDay": 586,
+      "corruption": 309,
+      "alloy": 1,
+      "chest": 78,
+      "shipment": 0,
+      "receipt": 0,
+      "alloyOrigin": [
+        {
+          "kind": "earned",
+          "n": 1,
+          "basis": 0,
+          "cap": 0
+        }
+      ],
+      "veil": 1,
+      "veilOrigin": [
+        {
+          "kind": "purchased",
+          "n": 1,
+          "basis": 15,
+          "cap": 14
+        }
+      ],
+      "done": true,
+      "display": "Guardar · item_veil_that_does_not_exist"
+    }
+  ]
+}

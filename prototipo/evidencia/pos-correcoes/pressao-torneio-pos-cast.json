@@ -1,0 +1,217 @@
+[
+  {
+    "stage": 1,
+    "type": "enemy_kobold_sentry",
+    "mode": "parado",
+    "initialRange": 21.5,
+    "elapsed": 20,
+    "hp": 86,
+    "enemyHp": 19,
+    "won": false,
+    "hits": [
+      {
+        "elapsed": 3.375,
+        "range": 76.6,
+        "damage": 3
+      },
+      {
+        "elapsed": 6.125,
+        "range": 32.5,
+        "damage": 3
+      },
+      {
+        "elapsed": 11.625,
+        "range": 32.5,
+        "damage": 2
+      },
+      {
+        "elapsed": 14.375,
+        "range": 76.6,
+        "damage": 3
+      },
+      {
+        "elapsed": 17.125,
+        "range": 32.5,
+        "damage": 3
+      }
+    ],
+    "releases": [
+      {
+        "elapsed": 0.625,
+        "range": 21.5
+      },
+      {
+        "elapsed": 3.125,
+        "range": 98.6
+      },
+      {
+        "elapsed": 6.125,
+        "range": 32.5
+      },
+      {
+        "elapsed": 11.625,
+        "range": 32.5
+      },
+      {
+        "elapsed": 14.125,
+        "range": 98.6
+      },
+      {
+        "elapsed": 17.125,
+        "range": 32.5
+      }
+    ]
+  },
+  {
+    "stage": 1,
+    "type": "enemy_kobold_sentry",
+    "mode": "espada+magia",
+    "initialRange": 21.5,
+    "elapsed": 0.125,
+    "hp": 100,
+    "enemyHp": 0,
+    "won": true,
+    "hits": [],
+    "releases": []
+  },
+  {
+    "stage": 2,
+    "type": "enemy_rot_beetle",
+    "mode": "parado",
+    "initialRange": 21.5,
+    "elapsed": 20,
+    "hp": 86,
+    "enemyHp": 23,
+    "won": false,
+    "hits": [
+      {
+        "elapsed": 2.875,
+        "range": 21.5,
+        "damage": 2
+      },
+      {
+        "elapsed": 5.875,
+        "range": 21.5,
+        "damage": 2
+      },
+      {
+        "elapsed": 8.125,
+        "range": 21.5,
+        "damage": 2
+      },
+      {
+        "elapsed": 11.125,
+        "range": 21.5,
+        "damage": 2
+      },
+      {
+        "elapsed": 13.375,
+        "range": 21.5,
+        "damage": 2
+      },
+      {
+        "elapsed": 16.375,
+        "range": 21.5,
+        "damage": 2
+      },
+      {
+        "elapsed": 18.625,
+        "range": 21.5,
+        "damage": 2
+      }
+    ],
+    "releases": [
+      {
+        "elapsed": 0.625,
+        "range": 21.5
+      },
+      {
+        "elapsed": 2.875,
+        "range": 21.5
+      },
+      {
+        "elapsed": 5.875,
+        "range": 21.5
+      },
+      {
+        "elapsed": 8.125,
+        "range": 21.5
+      },
+      {
+        "elapsed": 11.125,
+        "range": 21.5
+      },
+      {
+        "elapsed": 13.375,
+        "range": 21.5
+      },
+      {
+        "elapsed": 16.375,
+        "range": 21.5
+      },
+      {
+        "elapsed": 18.625,
+        "range": 21.5
+      }
+    ]
+  },
+  {
+    "stage": 2,
+    "type": "enemy_rot_beetle",
+    "mode": "espada+magia",
+    "initialRange": 21.5,
+    "elapsed": 0.375,
+    "hp": 100,
+    "enemyHp": 0,
+    "won": true,
+    "hits": [],
+    "releases": []
+  },
+  {
+    "stage": 3,
+    "type": "enemy_grimfang_packleader",
+    "mode": "parado",
+    "initialRange": 21.5,
+    "elapsed": 20,
+    "hp": 96,
+    "enemyHp": 25,
+    "won": false,
+    "hits": [
+      {
+        "elapsed": 11.375,
+        "range": 21.5,
+        "damage": 4
+      }
+    ],
+    "releases": [
+      {
+        "elapsed": 0.625,
+        "range": 21.5
+      },
+      {
+        "elapsed": 2.875,
+        "range": 21.5
+      },
+      {
+        "elapsed": 11.375,
+        "range": 21.5
+      },
+      {
+        "elapsed": 13.625,
+        "range": 21.5
+      }
+    ]
+  },
+  {
+    "stage": 3,
+    "type": "enemy_grimfang_packleader",
+    "mode": "espada+magia",
+    "initialRange": 21.5,
+    "elapsed": 0.375,
+    "hp": 100,
+    "enemyHp": 0,
+    "won": true,
+    "hits": [],
+    "releases": []
+  }
+]

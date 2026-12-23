@@ -1,0 +1,107 @@
+{
+  "final": {
+    "file": "partida-final.json",
+    "sha256": "acb1cef359ee4261d1526b727e18c384a95b0736dc99528431c12257e3eac984",
+    "restored": true,
+    "scene": "farm",
+    "run": 189,
+    "floor": 91,
+    "level": 79,
+    "xp": 5250,
+    "hp": 146,
+    "gold": 212756,
+    "limits": {
+      "hp": 150,
+      "energy": 116,
+      "mana": 180
+    },
+    "attributes": {
+      "strength": 12,
+      "constitution": 10,
+      "dexterity": 10,
+      "breath": 8,
+      "intelligence": 28,
+      "willpower": 10
+    },
+    "unspentAttributePoints": 0,
+    "skillPoints": 0,
+    "purchasedRanks": 44,
+    "slots": [
+      "skill_magic_lightning_chain",
+      "skill_magic_toxic_cloud",
+      "skill_magic_elemental_ward",
+      "skill_magic_fire_spark"
+    ],
+    "weapon": "weapon_staff_meteoric"
+  },
+  "checkpoint-nivel-78.json": {
+    "file": "checkpoint-nivel-78.json",
+    "sha256": "e3db06814f6ea6d8026fbb2928383be1b08845b62f2cb4b202597f4eff7b015f",
+    "restored": true,
+    "scene": "cave",
+    "run": 189,
+    "floor": 89,
+    "level": 78,
+    "xp": 96,
+    "hp": 147,
+    "gold": 219755,
+    "limits": {
+      "hp": 150,
+      "energy": 116,
+      "mana": 180
+    },
+    "attributes": {
+      "strength": 12,
+      "constitution": 10,
+      "dexterity": 10,
+      "breath": 8,
+      "intelligence": 27,
+      "willpower": 10
+    },
+    "unspentAttributePoints": 0,
+    "skillPoints": 1,
+    "purchasedRanks": 43,
+    "slots": [
+      "skill_magic_lightning_chain",
+      "skill_magic_toxic_cloud",
+      "skill_magic_elemental_ward",
+      "skill_magic_fire_spark"
+    ],
+    "weapon": "weapon_sword_steel"
+  },
+  "checkpoint-nivel-79.json": {
+    "file": "checkpoint-nivel-79.json",
+    "sha256": "e43f854c8af50643b056bd446b72d872415002d637ca6cdf3786cc8e453f08d3",
+    "restored": true,
+    "scene": "cave",
+    "run": 189,
+    "floor": 91,
+    "level": 79,
+    "xp": 285,
+    "hp": 134,
+    "gold": 214608,
+    "limits": {
+      "hp": 150,
+      "energy": 116,
+      "mana": 180
+    },
+    "attributes": {
+      "strength": 12,
+      "constitution": 10,
+      "dexterity": 10,
+      "breath": 8,
+      "intelligence": 28,
+      "willpower": 10
+    },
+    "unspentAttributePoints": 0,
+    "skillPoints": 0,
+    "purchasedRanks": 44,
+    "slots": [
+      "skill_magic_lightning_chain",
+      "skill_magic_toxic_cloud",
+      "skill_magic_elemental_ward",
+      "skill_magic_fire_spark"
+    ],
+    "weapon": "weapon_staff_meteoric"
+  }
+}

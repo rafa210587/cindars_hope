@@ -1,0 +1,185 @@
+[
+  {
+    "action": "Campanha vazia com chamado de Corvus",
+    "seconds": 0,
+    "gold": 100,
+    "day": 1,
+    "hour": 8,
+    "xp": 0,
+    "scene": "farm",
+    "letter": false,
+    "quests": {
+      "mq_act1_00": {
+        "done": false,
+        "spoken": false,
+        "kills": 0
+      }
+    }
+  },
+  {
+    "action": "Carta lida dentro da casa",
+    "seconds": 8,
+    "gold": 100,
+    "day": 1,
+    "hour": 8.166666666666666,
+    "xp": 0,
+    "scene": "farm",
+    "letter": true,
+    "quests": {
+      "mq_act1_00": {
+        "done": false,
+        "spoken": false,
+        "kills": 0
+      }
+    },
+    "history": "Carta da fazenda lida."
+  },
+  {
+    "action": "Pip não satisfaz o chamado",
+    "seconds": 24,
+    "gold": 100,
+    "day": 1,
+    "hour": 10.83333333333333,
+    "xp": 0,
+    "scene": "town",
+    "house": null,
+    "letter": true,
+    "quests": {
+      "mq_act1_00": {
+        "done": false,
+        "spoken": false,
+        "kills": 0
+      }
+    },
+    "history": "OI! Você é o da fazenda, né? NÉ?!"
+  },
+  {
+    "action": "Conversa com Corvus no templo",
+    "seconds": 39,
+    "gold": 100,
+    "day": 1,
+    "hour": 11.499999999999995,
+    "xp": 0,
+    "scene": "interior",
+    "house": "House_Temple",
+    "letter": true,
+    "quests": {
+      "mq_act1_00": {
+        "done": false,
+        "spoken": true,
+        "kills": 0
+      }
+    },
+    "history": "Que a balança de Kanthor pese leve sobre você. Aqui, até o silêncio  tem peso."
+  },
+  {
+    "action": "Objetivo preservado após reabrir",
+    "seconds": 39,
+    "gold": 100,
+    "day": 1,
+    "hour": 11.499999999999995,
+    "xp": 0,
+    "scene": "interior",
+    "house": "House_Temple",
+    "letter": true,
+    "quests": {
+      "mq_act1_00": {
+        "done": false,
+        "spoken": true,
+        "kills": 0
+      }
+    },
+    "history": "Que a balança de Kanthor pese leve sobre você. Aqui, até o silêncio  tem peso."
+  },
+  {
+    "action": "Primeiro capítulo concluído",
+    "seconds": 39,
+    "gold": 100,
+    "day": 1,
+    "hour": 11.499999999999995,
+    "xp": 0,
+    "scene": "interior",
+    "house": "House_Temple",
+    "letter": true,
+    "quests": {
+      "mq_act1_00": {
+        "done": true,
+        "spoken": true,
+        "kills": 0
+      }
+    },
+    "history": "Cartas de Cindar’s Hope concluída · 0 ouro."
+  },
+  {
+    "action": "Conversa com Thalindra no arquivo",
+    "seconds": 50,
+    "gold": 100,
+    "day": 1,
+    "hour": 11.833333333333327,
+    "xp": 0,
+    "scene": "interior",
+    "house": "House_Archive",
+    "letter": true,
+    "quests": {
+      "mq_act1_00": {
+        "done": true,
+        "spoken": true,
+        "kills": 0
+      },
+      "mq_act1_01_fonte_adormecida": {
+        "done": false,
+        "spoken": true,
+        "kills": 0
+      }
+    },
+    "history": "Cuidado com a pilha da esquerda — ela morde. Brincadeira. Ela só  desaba sobre quem tem pressa."
+  },
+  {
+    "action": "Segundo capítulo concluído",
+    "seconds": 50,
+    "gold": 100,
+    "day": 1,
+    "hour": 11.833333333333327,
+    "xp": 0,
+    "scene": "interior",
+    "house": "House_Archive",
+    "letter": true,
+    "quests": {
+      "mq_act1_00": {
+        "done": true,
+        "spoken": true,
+        "kills": 0
+      },
+      "mq_act1_01_fonte_adormecida": {
+        "done": true,
+        "spoken": true,
+        "kills": 0
+      }
+    },
+    "history": "A Fonte Adormecida concluída · 0 ouro."
+  },
+  {
+    "action": "Diário após reabrir",
+    "seconds": 50,
+    "gold": 100,
+    "day": 1,
+    "hour": 11.833333333333327,
+    "xp": 0,
+    "scene": "interior",
+    "house": "House_Archive",
+    "letter": true,
+    "quests": {
+      "mq_act1_00": {
+        "done": true,
+        "spoken": true,
+        "kills": 0
+      },
+      "mq_act1_01_fonte_adormecida": {
+        "done": true,
+        "spoken": true,
+        "kills": 0
+      }
+    },
+    "history": "A Fonte Adormecida concluída · 0 ouro."
+  }
+]

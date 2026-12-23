@@ -1,0 +1,20 @@
+{
+  "before": {
+    "scene": "town",
+    "clock": 3.0523999998569487,
+    "mana": 7,
+    "hud": 7
+  },
+  "paused": {
+    "scene": "town",
+    "clock": 3.0523999998569487,
+    "mana": 7,
+    "hud": 7
+  },
+  "after": {
+    "scene": "town",
+    "clock": 4.093299999952316,
+    "mana": 9,
+    "hud": 9
+  }
+}

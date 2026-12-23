@@ -1,0 +1,148 @@
+{
+  "method": "Controle em Chromium com equipamento da campanha R8. Acesso ao 101 e posição inicial preparados. Ataques pelos controles, sem desviar, bloquear ou curar.",
+  "opening": {
+    "clock": 25169.37130000158,
+    "player": 100,
+    "boss": 1150,
+    "max": 1150,
+    "phase": 1,
+    "pending": "echoSpell",
+    "defeated": false
+  },
+  "end": {
+    "clock": 25176.33200000163,
+    "player": 0,
+    "boss": 243,
+    "max": 1150,
+    "phase": 2,
+    "defeated": true
+  },
+  "sample": [
+    {
+      "clock": 25169.37130000158,
+      "player": 100,
+      "boss": 1150,
+      "max": 1150,
+      "phase": 1,
+      "pending": "echoSpell",
+      "defeated": false
+    },
+    {
+      "clock": 25169.877200001676,
+      "player": 100,
+      "boss": 1073,
+      "max": 1150,
+      "phase": 1,
+      "pending": "echoSpell",
+      "defeated": false
+    },
+    {
+      "clock": 25170.326400001486,
+      "player": 66,
+      "boss": 1018,
+      "max": 1150,
+      "phase": 1,
+      "defeated": false
+    },
+    {
+      "clock": 25170.78430000158,
+      "player": 66,
+      "boss": 952,
+      "max": 1150,
+      "phase": 1,
+      "defeated": false
+    },
+    {
+      "clock": 25171.232500001624,
+      "player": 66,
+      "boss": 875,
+      "max": 1150,
+      "phase": 1,
+      "defeated": false
+    },
+    {
+      "clock": 25171.68270000167,
+      "player": 66,
+      "boss": 820,
+      "max": 1150,
+      "phase": 1,
+      "defeated": false
+    },
+    {
+      "clock": 25172.582500001623,
+      "player": 66,
+      "boss": 743,
+      "max": 1150,
+      "phase": 1,
+      "pending": "echoSpell",
+      "defeated": false
+    },
+    {
+      "clock": 25173.03320000167,
+      "player": 66,
+      "boss": 688,
+      "max": 1150,
+      "phase": 1,
+      "pending": "echoSpell",
+      "defeated": false
+    },
+    {
+      "clock": 25173.47740000148,
+      "player": 32,
+      "boss": 633,
+      "max": 1150,
+      "phase": 1,
+      "defeated": false
+    },
+    {
+      "clock": 25173.932200001673,
+      "player": 32,
+      "boss": 540,
+      "max": 1150,
+      "phase": 2,
+      "defeated": false
+    },
+    {
+      "clock": 25174.384500001626,
+      "player": 32,
+      "boss": 485,
+      "max": 1150,
+      "phase": 2,
+      "defeated": false
+    },
+    {
+      "clock": 25174.985200001676,
+      "player": 32,
+      "boss": 430,
+      "max": 1150,
+      "phase": 2,
+      "defeated": false
+    },
+    {
+      "clock": 25175.427500001628,
+      "player": 32,
+      "boss": 353,
+      "max": 1150,
+      "phase": 2,
+      "pending": "echoSpell",
+      "defeated": false
+    },
+    {
+      "clock": 25175.882600001532,
+      "player": 32,
+      "boss": 298,
+      "max": 1150,
+      "phase": 2,
+      "pending": "echoSpell",
+      "defeated": false
+    },
+    {
+      "clock": 25176.33200000163,
+      "player": 0,
+      "boss": 243,
+      "max": 1150,
+      "phase": 2,
+      "defeated": true
+    }
+  ]
+}

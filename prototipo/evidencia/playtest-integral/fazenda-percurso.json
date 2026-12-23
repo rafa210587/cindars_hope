@@ -1,0 +1,754 @@
+[
+  {
+    "dia": 1,
+    "hora": 8,
+    "cmd": "quests:accept:quest_first_supplies_for_cindar",
+    "feedback": "Missão aceita · Suprimentos para Cindar",
+    "ouro": 100,
+    "vigor": 100
+  },
+  {
+    "dia": 1,
+    "hora": 8,
+    "cmd": "forest:tree",
+    "feedback": "Árvore derrubada. Ficou um toco.",
+    "ouro": 100,
+    "vigor": 94
+  },
+  {
+    "dia": 1,
+    "hora": 8,
+    "cmd": "forest:stone",
+    "feedback": "Coletou 2 × Pedra.",
+    "ouro": 100,
+    "vigor": 90
+  },
+  {
+    "dia": 1,
+    "hora": 8,
+    "cmd": "quests:deliver:quest_first_supplies_for_cindar",
+    "feedback": "Suprimentos para Cindar concluída · +50 ouro.",
+    "ouro": 150,
+    "vigor": 90
+  },
+  {
+    "dia": 1,
+    "hora": 8,
+    "cmd": "forest:tree",
+    "feedback": "Árvore derrubada. Ficou um toco.",
+    "ouro": 150,
+    "vigor": 84
+  },
+  {
+    "dia": 1,
+    "hora": 8,
+    "cmd": "buildings:coop",
+    "feedback": "Obra iniciada.",
+    "ouro": 115,
+    "vigor": 84
+  },
+  {
+    "dia": 1,
+    "hora": 8,
+    "cmd": "plots:till",
+    "feedback": "Terra preparada.",
+    "ouro": 115,
+    "vigor": 81
+  },
+  {
+    "dia": 1,
+    "hora": 8,
+    "cmd": "plots:seed:item_seed_wheat",
+    "feedback": "Semente plantada.",
+    "ouro": 115,
+    "vigor": 79
+  },
+  {
+    "dia": 1,
+    "hora": 8,
+    "cmd": "plots:fert",
+    "feedback": "Adubo incorporado ao solo.",
+    "ouro": 115,
+    "vigor": 79
+  },
+  {
+    "dia": 1,
+    "hora": 8,
+    "cmd": "plots:water",
+    "feedback": "A terra absorveu a água.",
+    "ouro": 115,
+    "vigor": 77
+  },
+  {
+    "dia": 1,
+    "hora": 8,
+    "cmd": "plots:next",
+    "feedback": "Canteiro 2",
+    "ouro": 115,
+    "vigor": 77
+  },
+  {
+    "dia": 1,
+    "hora": 8,
+    "cmd": "plots:till",
+    "feedback": "Terra preparada.",
+    "ouro": 115,
+    "vigor": 74
+  },
+  {
+    "dia": 1,
+    "hora": 8,
+    "cmd": "plots:seed:item_seed_wheat",
+    "feedback": "Semente plantada.",
+    "ouro": 115,
+    "vigor": 72
+  },
+  {
+    "dia": 1,
+    "hora": 8,
+    "cmd": "plots:water",
+    "feedback": "A terra absorveu a água.",
+    "ouro": 115,
+    "vigor": 70
+  },
+  {
+    "dia": 1,
+    "hora": 8,
+    "cmd": "plots:next",
+    "feedback": "Canteiro 3",
+    "ouro": 115,
+    "vigor": 70
+  },
+  {
+    "dia": 1,
+    "hora": 8,
+    "cmd": "plots:till",
+    "feedback": "Terra preparada.",
+    "ouro": 115,
+    "vigor": 67
+  },
+  {
+    "dia": 1,
+    "hora": 8,
+    "cmd": "plots:seed:item_seed_wheat",
+    "feedback": "Semente plantada.",
+    "ouro": 115,
+    "vigor": 65
+  },
+  {
+    "dia": 1,
+    "hora": 8,
+    "cmd": "plots:water",
+    "feedback": "A terra absorveu a água.",
+    "ouro": 115,
+    "vigor": 63
+  },
+  {
+    "dia": 1,
+    "hora": 8,
+    "cmd": "plots:next",
+    "feedback": "Canteiro 4",
+    "ouro": 115,
+    "vigor": 63
+  },
+  {
+    "dia": 1,
+    "hora": 8,
+    "cmd": "plots:till",
+    "feedback": "Terra preparada.",
+    "ouro": 115,
+    "vigor": 60
+  },
+  {
+    "dia": 1,
+    "hora": 8,
+    "cmd": "plots:seed:item_seed_wheat",
+    "feedback": "Semente plantada.",
+    "ouro": 115,
+    "vigor": 58
+  },
+  {
+    "dia": 1,
+    "hora": 8,
+    "cmd": "plots:water",
+    "feedback": "A terra absorveu a água.",
+    "ouro": 115,
+    "vigor": 56
+  },
+  {
+    "dia": 1,
+    "hora": 8,
+    "cmd": "plots:next",
+    "feedback": "Canteiro 5",
+    "ouro": 115,
+    "vigor": 56
+  },
+  {
+    "dia": 2,
+    "hora": 8,
+    "cmd": "bed:sleep",
+    "feedback": "Dia 2 · Você descansou.",
+    "ouro": 115,
+    "vigor": 100
+  },
+  {
+    "dia": 2,
+    "hora": 8,
+    "cmd": "animals:buy:animal_chicken",
+    "feedback": "Galinha chegou à fazenda.",
+    "ouro": 35,
+    "vigor": 100
+  },
+  {
+    "dia": 2,
+    "hora": 8,
+    "cmd": "animals:feed:animal_chicken",
+    "feedback": "Galinha recebeu ração.",
+    "ouro": 35,
+    "vigor": 100
+  },
+  {
+    "dia": 2,
+    "hora": 8,
+    "cmd": "animals:collect:animal_chicken",
+    "feedback": "Aguarde o ciclo de produção.",
+    "ouro": 35,
+    "vigor": 100
+  },
+  {
+    "dia": 2,
+    "hora": 8,
+    "cmd": "water:fill",
+    "feedback": "Regador cheio.",
+    "ouro": 35,
+    "vigor": 100
+  },
+  {
+    "dia": 2,
+    "hora": 8,
+    "cmd": "plots:next",
+    "feedback": "Canteiro 6",
+    "ouro": 35,
+    "vigor": 100
+  },
+  {
+    "dia": 2,
+    "hora": 8,
+    "cmd": "plots:next",
+    "feedback": "Canteiro 7",
+    "ouro": 35,
+    "vigor": 100
+  },
+  {
+    "dia": 2,
+    "hora": 8,
+    "cmd": "plots:next",
+    "feedback": "Canteiro 8",
+    "ouro": 35,
+    "vigor": 100
+  },
+  {
+    "dia": 2,
+    "hora": 8,
+    "cmd": "plots:next",
+    "feedback": "Canteiro 9",
+    "ouro": 35,
+    "vigor": 100
+  },
+  {
+    "dia": 2,
+    "hora": 8,
+    "cmd": "plots:next",
+    "feedback": "Canteiro 10",
+    "ouro": 35,
+    "vigor": 100
+  },
+  {
+    "dia": 2,
+    "hora": 8,
+    "cmd": "plots:next",
+    "feedback": "Canteiro 1",
+    "ouro": 35,
+    "vigor": 100
+  },
+  {
+    "dia": 2,
+    "hora": 8,
+    "cmd": "plots:water",
+    "feedback": "A terra absorveu a água.",
+    "ouro": 35,
+    "vigor": 98
+  },
+  {
+    "dia": 2,
+    "hora": 8,
+    "cmd": "plots:next",
+    "feedback": "Canteiro 2",
+    "ouro": 35,
+    "vigor": 98
+  },
+  {
+    "dia": 2,
+    "hora": 8,
+    "cmd": "plots:water",
+    "feedback": "A terra absorveu a água.",
+    "ouro": 35,
+    "vigor": 96
+  },
+  {
+    "dia": 2,
+    "hora": 8,
+    "cmd": "plots:next",
+    "feedback": "Canteiro 3",
+    "ouro": 35,
+    "vigor": 96
+  },
+  {
+    "dia": 2,
+    "hora": 8,
+    "cmd": "plots:water",
+    "feedback": "A terra absorveu a água.",
+    "ouro": 35,
+    "vigor": 94
+  },
+  {
+    "dia": 2,
+    "hora": 8,
+    "cmd": "plots:next",
+    "feedback": "Canteiro 4",
+    "ouro": 35,
+    "vigor": 94
+  },
+  {
+    "dia": 2,
+    "hora": 8,
+    "cmd": "plots:water",
+    "feedback": "A terra absorveu a água.",
+    "ouro": 35,
+    "vigor": 92
+  },
+  {
+    "dia": 2,
+    "hora": 8,
+    "cmd": "plots:next",
+    "feedback": "Canteiro 5",
+    "ouro": 35,
+    "vigor": 92
+  },
+  {
+    "dia": 3,
+    "hora": 8,
+    "cmd": "bed:sleep",
+    "feedback": "Dia 3 · Você descansou.",
+    "ouro": 35,
+    "vigor": 100
+  },
+  {
+    "dia": 3,
+    "hora": 8,
+    "cmd": "animals:feed:animal_chicken",
+    "feedback": "Galinha recebeu ração.",
+    "ouro": 35,
+    "vigor": 100
+  },
+  {
+    "dia": 3,
+    "hora": 8,
+    "cmd": "animals:collect:animal_chicken",
+    "feedback": "Produção recolhida.",
+    "ouro": 35,
+    "vigor": 100
+  },
+  {
+    "dia": 3,
+    "hora": 8,
+    "cmd": "water:fill",
+    "feedback": "Regador cheio.",
+    "ouro": 35,
+    "vigor": 100
+  },
+  {
+    "dia": 3,
+    "hora": 8,
+    "cmd": "plots:next",
+    "feedback": "Canteiro 6",
+    "ouro": 35,
+    "vigor": 100
+  },
+  {
+    "dia": 3,
+    "hora": 8,
+    "cmd": "plots:next",
+    "feedback": "Canteiro 7",
+    "ouro": 35,
+    "vigor": 100
+  },
+  {
+    "dia": 3,
+    "hora": 8,
+    "cmd": "plots:next",
+    "feedback": "Canteiro 8",
+    "ouro": 35,
+    "vigor": 100
+  },
+  {
+    "dia": 3,
+    "hora": 8,
+    "cmd": "plots:next",
+    "feedback": "Canteiro 9",
+    "ouro": 35,
+    "vigor": 100
+  },
+  {
+    "dia": 3,
+    "hora": 8,
+    "cmd": "plots:next",
+    "feedback": "Canteiro 10",
+    "ouro": 35,
+    "vigor": 100
+  },
+  {
+    "dia": 3,
+    "hora": 8,
+    "cmd": "plots:next",
+    "feedback": "Canteiro 1",
+    "ouro": 35,
+    "vigor": 100
+  },
+  {
+    "dia": 3,
+    "hora": 8,
+    "cmd": "plots:water",
+    "feedback": "A terra absorveu a água.",
+    "ouro": 35,
+    "vigor": 98
+  },
+  {
+    "dia": 3,
+    "hora": 8,
+    "cmd": "plots:next",
+    "feedback": "Canteiro 2",
+    "ouro": 35,
+    "vigor": 98
+  },
+  {
+    "dia": 3,
+    "hora": 8,
+    "cmd": "plots:water",
+    "feedback": "A terra absorveu a água.",
+    "ouro": 35,
+    "vigor": 96
+  },
+  {
+    "dia": 3,
+    "hora": 8,
+    "cmd": "plots:next",
+    "feedback": "Canteiro 3",
+    "ouro": 35,
+    "vigor": 96
+  },
+  {
+    "dia": 3,
+    "hora": 8,
+    "cmd": "plots:water",
+    "feedback": "A terra absorveu a água.",
+    "ouro": 35,
+    "vigor": 94
+  },
+  {
+    "dia": 3,
+    "hora": 8,
+    "cmd": "plots:next",
+    "feedback": "Canteiro 4",
+    "ouro": 35,
+    "vigor": 94
+  },
+  {
+    "dia": 3,
+    "hora": 8,
+    "cmd": "plots:water",
+    "feedback": "A terra absorveu a água.",
+    "ouro": 35,
+    "vigor": 92
+  },
+  {
+    "dia": 3,
+    "hora": 8,
+    "cmd": "plots:next",
+    "feedback": "Canteiro 5",
+    "ouro": 35,
+    "vigor": 92
+  },
+  {
+    "dia": 4,
+    "hora": 8,
+    "cmd": "bed:sleep",
+    "feedback": "Dia 4 · Você descansou.",
+    "ouro": 35,
+    "vigor": 100
+  },
+  {
+    "dia": 4,
+    "hora": 8,
+    "cmd": "animals:feed:animal_chicken",
+    "feedback": "Galinha recebeu ração.",
+    "ouro": 35,
+    "vigor": 100
+  },
+  {
+    "dia": 4,
+    "hora": 8,
+    "cmd": "animals:collect:animal_chicken",
+    "feedback": "Produção recolhida.",
+    "ouro": 35,
+    "vigor": 100
+  },
+  {
+    "dia": 4,
+    "hora": 8,
+    "cmd": "water:fill",
+    "feedback": "Regador cheio.",
+    "ouro": 35,
+    "vigor": 100
+  },
+  {
+    "dia": 4,
+    "hora": 8,
+    "cmd": "plots:next",
+    "feedback": "Canteiro 6",
+    "ouro": 35,
+    "vigor": 100
+  },
+  {
+    "dia": 4,
+    "hora": 8,
+    "cmd": "plots:next",
+    "feedback": "Canteiro 7",
+    "ouro": 35,
+    "vigor": 100
+  },
+  {
+    "dia": 4,
+    "hora": 8,
+    "cmd": "plots:next",
+    "feedback": "Canteiro 8",
+    "ouro": 35,
+    "vigor": 100
+  },
+  {
+    "dia": 4,
+    "hora": 8,
+    "cmd": "plots:next",
+    "feedback": "Canteiro 9",
+    "ouro": 35,
+    "vigor": 100
+  },
+  {
+    "dia": 4,
+    "hora": 8,
+    "cmd": "plots:next",
+    "feedback": "Canteiro 10",
+    "ouro": 35,
+    "vigor": 100
+  },
+  {
+    "dia": 4,
+    "hora": 8,
+    "cmd": "plots:next",
+    "feedback": "Canteiro 1",
+    "ouro": 35,
+    "vigor": 100
+  },
+  {
+    "dia": 4,
+    "hora": 8,
+    "cmd": "plots:harvest",
+    "feedback": "Colheita guardada na mochila.",
+    "ouro": 35,
+    "vigor": 98
+  },
+  {
+    "dia": 4,
+    "hora": 8,
+    "cmd": "plots:next",
+    "feedback": "Canteiro 2",
+    "ouro": 35,
+    "vigor": 98
+  },
+  {
+    "dia": 4,
+    "hora": 8,
+    "cmd": "plots:harvest",
+    "feedback": "Colheita guardada na mochila.",
+    "ouro": 35,
+    "vigor": 96
+  },
+  {
+    "dia": 4,
+    "hora": 8,
+    "cmd": "plots:next",
+    "feedback": "Canteiro 3",
+    "ouro": 35,
+    "vigor": 96
+  },
+  {
+    "dia": 4,
+    "hora": 8,
+    "cmd": "plots:harvest",
+    "feedback": "Colheita guardada na mochila.",
+    "ouro": 35,
+    "vigor": 94
+  },
+  {
+    "dia": 4,
+    "hora": 8,
+    "cmd": "plots:next",
+    "feedback": "Canteiro 4",
+    "ouro": 35,
+    "vigor": 94
+  },
+  {
+    "dia": 4,
+    "hora": 8,
+    "cmd": "plots:harvest",
+    "feedback": "Colheita guardada na mochila.",
+    "ouro": 35,
+    "vigor": 92
+  },
+  {
+    "dia": 4,
+    "hora": 8,
+    "cmd": "plots:next",
+    "feedback": "Canteiro 5",
+    "ouro": 35,
+    "vigor": 92
+  },
+  {
+    "dia": 4,
+    "hora": 8,
+    "cmd": "shipping:put:item_animal_egg",
+    "feedback": "Item na remessa.",
+    "ouro": 35,
+    "vigor": 92
+  },
+  {
+    "dia": 4,
+    "hora": 8,
+    "cmd": "shipping:put:item_animal_egg",
+    "feedback": "Item na remessa.",
+    "ouro": 35,
+    "vigor": 92
+  },
+  {
+    "dia": 4,
+    "hora": 8,
+    "cmd": "shipping:put:item_crop_wheat_gold",
+    "feedback": "Item na remessa.",
+    "ouro": 35,
+    "vigor": 92
+  },
+  {
+    "dia": 4,
+    "hora": 8,
+    "cmd": "shipping:put:item_crop_wheat_gold",
+    "feedback": "Item na remessa.",
+    "ouro": 35,
+    "vigor": 92
+  },
+  {
+    "dia": 4,
+    "hora": 8,
+    "cmd": "shipping:put:item_crop_wheat_gold",
+    "feedback": "Item na remessa.",
+    "ouro": 35,
+    "vigor": 92
+  },
+  {
+    "dia": 4,
+    "hora": 8,
+    "cmd": "shipping:put:item_crop_wheat_gold",
+    "feedback": "Item na remessa.",
+    "ouro": 35,
+    "vigor": 92
+  },
+  {
+    "dia": 4,
+    "hora": 8,
+    "cmd": "shipping:put:item_crop_wheat",
+    "feedback": "Item na remessa.",
+    "ouro": 35,
+    "vigor": 92
+  },
+  {
+    "dia": 4,
+    "hora": 8,
+    "cmd": "shipping:put:item_crop_wheat",
+    "feedback": "Item na remessa.",
+    "ouro": 35,
+    "vigor": 92
+  },
+  {
+    "dia": 4,
+    "hora": 8,
+    "cmd": "shipping:put:item_crop_wheat",
+    "feedback": "Item na remessa.",
+    "ouro": 35,
+    "vigor": 92
+  },
+  {
+    "dia": 4,
+    "hora": 8,
+    "cmd": "shipping:put:item_crop_wheat",
+    "feedback": "Item na remessa.",
+    "ouro": 35,
+    "vigor": 92
+  },
+  {
+    "dia": 4,
+    "hora": 8,
+    "cmd": "shipping:put:item_crop_wheat",
+    "feedback": "Item na remessa.",
+    "ouro": 35,
+    "vigor": 92
+  },
+  {
+    "dia": 4,
+    "hora": 8,
+    "cmd": "shipping:put:item_crop_wheat",
+    "feedback": "Item na remessa.",
+    "ouro": 35,
+    "vigor": 92
+  },
+  {
+    "dia": 4,
+    "hora": 8,
+    "cmd": "shipping:put:item_crop_wheat",
+    "feedback": "Item na remessa.",
+    "ouro": 35,
+    "vigor": 92
+  },
+  {
+    "dia": 4,
+    "hora": 8,
+    "cmd": "shipping:put:item_crop_wheat",
+    "feedback": "Item na remessa.",
+    "ouro": 35,
+    "vigor": 92
+  },
+  {
+    "dia": 4,
+    "hora": 8,
+    "cmd": "shipping:put:item_crop_wheat",
+    "feedback": "Item na remessa.",
+    "ouro": 35,
+    "vigor": 92
+  },
+  {
+    "dia": 5,
+    "hora": 8,
+    "cmd": "bed:sleep",
+    "feedback": "Dia 5 · Você descansou. A remessa rendeu 228 ouro.",
+    "ouro": 263,
+    "vigor": 100
+  }
+]

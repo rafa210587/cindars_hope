@@ -1,0 +1,2426 @@
+[
+  {
+    "round": 3,
+    "run": 10,
+    "level": 23,
+    "weapon": "weapon_sword_steel",
+    "spell": "spell_ice_spike",
+    "range": 36,
+    "mode": "atacar",
+    "foeHp": 70,
+    "firstDamage": 0,
+    "death": 0.375,
+    "hpLost": 0,
+    "events": [
+      {
+        "t": 0.031,
+        "kind": "windup",
+        "art": "action_glacier_maw_melee",
+        "damage": 0
+      }
+    ]
+  },
+  {
+    "round": 3,
+    "run": 10,
+    "level": 23,
+    "weapon": "weapon_sword_steel",
+    "spell": "spell_ice_spike",
+    "range": 36,
+    "mode": "parado",
+    "foeHp": 70,
+    "firstDamage": null,
+    "death": null,
+    "hpLost": 72,
+    "events": [
+      {
+        "t": 0.031,
+        "kind": "windup",
+        "art": "action_glacier_maw_melee",
+        "damage": 0
+      },
+      {
+        "t": 0.531,
+        "kind": "release",
+        "art": "action_glacier_maw_melee",
+        "damage": 0
+      },
+      {
+        "t": 0.531,
+        "kind": "impact",
+        "art": "action_glacier_maw_melee",
+        "damage": 12
+      },
+      {
+        "t": 2.156,
+        "kind": "windup",
+        "art": "action_glacier_maw_special",
+        "damage": 0
+      },
+      {
+        "t": 3.063,
+        "kind": "release",
+        "art": "action_glacier_maw_special",
+        "damage": 0
+      },
+      {
+        "t": 3.063,
+        "kind": "impact",
+        "art": "action_glacier_maw_special",
+        "damage": 14
+      },
+      {
+        "t": 3.406,
+        "kind": "release",
+        "art": "action_glacier_maw_special",
+        "damage": 0
+      },
+      {
+        "t": 3.406,
+        "kind": "impact",
+        "art": "action_glacier_maw_special",
+        "damage": 5
+      },
+      {
+        "t": 3.75,
+        "kind": "release",
+        "art": "action_glacier_maw_special",
+        "damage": 0
+      },
+      {
+        "t": 3.75,
+        "kind": "impact",
+        "art": "action_glacier_maw_special",
+        "damage": 5
+      },
+      {
+        "t": 8.25,
+        "kind": "windup",
+        "art": "action_glacier_maw_melee",
+        "damage": 0
+      },
+      {
+        "t": 8.75,
+        "kind": "release",
+        "art": "action_glacier_maw_melee",
+        "damage": 0
+      },
+      {
+        "t": 8.75,
+        "kind": "impact",
+        "art": "action_glacier_maw_melee",
+        "damage": 12
+      },
+      {
+        "t": 10.375,
+        "kind": "windup",
+        "art": "action_glacier_maw_special",
+        "damage": 0
+      },
+      {
+        "t": 11.281,
+        "kind": "release",
+        "art": "action_glacier_maw_special",
+        "damage": 0
+      },
+      {
+        "t": 11.281,
+        "kind": "impact",
+        "art": "action_glacier_maw_special",
+        "damage": 14
+      },
+      {
+        "t": 11.625,
+        "kind": "release",
+        "art": "action_glacier_maw_special",
+        "damage": 0
+      },
+      {
+        "t": 11.625,
+        "kind": "impact",
+        "art": "action_glacier_maw_special",
+        "damage": 5
+      },
+      {
+        "t": 11.969,
+        "kind": "release",
+        "art": "action_glacier_maw_special",
+        "damage": 0
+      },
+      {
+        "t": 11.969,
+        "kind": "impact",
+        "art": "action_glacier_maw_special",
+        "damage": 5
+      }
+    ]
+  },
+  {
+    "round": 3,
+    "run": 10,
+    "level": 23,
+    "weapon": "weapon_sword_steel",
+    "spell": "spell_ice_spike",
+    "range": 36,
+    "mode": "guardar",
+    "foeHp": 70,
+    "firstDamage": null,
+    "death": null,
+    "hpLost": 38,
+    "events": [
+      {
+        "t": 0.031,
+        "kind": "windup",
+        "art": "action_glacier_maw_melee",
+        "damage": 0
+      },
+      {
+        "t": 0.531,
+        "kind": "release",
+        "art": "action_glacier_maw_melee",
+        "damage": 0
+      },
+      {
+        "t": 0.531,
+        "kind": "impact",
+        "art": "action_glacier_maw_melee",
+        "damage": 6
+      },
+      {
+        "t": 2.156,
+        "kind": "windup",
+        "art": "action_glacier_maw_special",
+        "damage": 0
+      },
+      {
+        "t": 3.063,
+        "kind": "release",
+        "art": "action_glacier_maw_special",
+        "damage": 0
+      },
+      {
+        "t": 3.063,
+        "kind": "impact",
+        "art": "action_glacier_maw_special",
+        "damage": 7
+      },
+      {
+        "t": 3.406,
+        "kind": "release",
+        "art": "action_glacier_maw_special",
+        "damage": 0
+      },
+      {
+        "t": 3.406,
+        "kind": "impact",
+        "art": "action_glacier_maw_special",
+        "damage": 3
+      },
+      {
+        "t": 3.75,
+        "kind": "release",
+        "art": "action_glacier_maw_special",
+        "damage": 0
+      },
+      {
+        "t": 3.75,
+        "kind": "impact",
+        "art": "action_glacier_maw_special",
+        "damage": 3
+      },
+      {
+        "t": 8.25,
+        "kind": "windup",
+        "art": "action_glacier_maw_melee",
+        "damage": 0
+      },
+      {
+        "t": 8.75,
+        "kind": "release",
+        "art": "action_glacier_maw_melee",
+        "damage": 0
+      },
+      {
+        "t": 8.75,
+        "kind": "impact",
+        "art": "action_glacier_maw_melee",
+        "damage": 6
+      },
+      {
+        "t": 10.375,
+        "kind": "windup",
+        "art": "action_glacier_maw_special",
+        "damage": 0
+      },
+      {
+        "t": 11.281,
+        "kind": "release",
+        "art": "action_glacier_maw_special",
+        "damage": 0
+      },
+      {
+        "t": 11.281,
+        "kind": "impact",
+        "art": "action_glacier_maw_special",
+        "damage": 7
+      },
+      {
+        "t": 11.625,
+        "kind": "release",
+        "art": "action_glacier_maw_special",
+        "damage": 0
+      },
+      {
+        "t": 11.625,
+        "kind": "impact",
+        "art": "action_glacier_maw_special",
+        "damage": 3
+      },
+      {
+        "t": 11.969,
+        "kind": "release",
+        "art": "action_glacier_maw_special",
+        "damage": 0
+      },
+      {
+        "t": 11.969,
+        "kind": "impact",
+        "art": "action_glacier_maw_special",
+        "damage": 3
+      }
+    ]
+  },
+  {
+    "round": 3,
+    "run": 10,
+    "level": 23,
+    "weapon": "weapon_sword_steel",
+    "spell": "spell_ice_spike",
+    "range": 36,
+    "mode": "esquivar",
+    "foeHp": 70,
+    "firstDamage": null,
+    "death": null,
+    "hpLost": 0,
+    "events": [
+      {
+        "t": 0.031,
+        "kind": "windup",
+        "art": "action_glacier_maw_melee",
+        "damage": 0
+      },
+      {
+        "t": 0.531,
+        "kind": "release",
+        "art": "action_glacier_maw_melee",
+        "damage": 0
+      },
+      {
+        "t": 0.531,
+        "kind": "deflect",
+        "art": "action_glacier_maw_melee",
+        "damage": 0
+      },
+      {
+        "t": 2.156,
+        "kind": "windup",
+        "art": "action_glacier_maw_special",
+        "damage": 0
+      },
+      {
+        "t": 3.063,
+        "kind": "release",
+        "art": "action_glacier_maw_special",
+        "damage": 0
+      },
+      {
+        "t": 3.063,
+        "kind": "deflect",
+        "art": "action_glacier_maw_special",
+        "damage": 0
+      },
+      {
+        "t": 3.406,
+        "kind": "release",
+        "art": "action_glacier_maw_special",
+        "damage": 0
+      },
+      {
+        "t": 3.406,
+        "kind": "deflect",
+        "art": "action_glacier_maw_special",
+        "damage": 0
+      },
+      {
+        "t": 3.75,
+        "kind": "release",
+        "art": "action_glacier_maw_special",
+        "damage": 0
+      },
+      {
+        "t": 3.75,
+        "kind": "deflect",
+        "art": "action_glacier_maw_special",
+        "damage": 0
+      },
+      {
+        "t": 8.25,
+        "kind": "windup",
+        "art": "action_glacier_maw_melee",
+        "damage": 0
+      },
+      {
+        "t": 8.75,
+        "kind": "release",
+        "art": "action_glacier_maw_melee",
+        "damage": 0
+      },
+      {
+        "t": 8.75,
+        "kind": "deflect",
+        "art": "action_glacier_maw_melee",
+        "damage": 0
+      },
+      {
+        "t": 10.375,
+        "kind": "windup",
+        "art": "action_glacier_maw_special",
+        "damage": 0
+      },
+      {
+        "t": 11.281,
+        "kind": "release",
+        "art": "action_glacier_maw_special",
+        "damage": 0
+      },
+      {
+        "t": 11.281,
+        "kind": "deflect",
+        "art": "action_glacier_maw_special",
+        "damage": 0
+      },
+      {
+        "t": 11.625,
+        "kind": "release",
+        "art": "action_glacier_maw_special",
+        "damage": 0
+      },
+      {
+        "t": 11.625,
+        "kind": "deflect",
+        "art": "action_glacier_maw_special",
+        "damage": 0
+      },
+      {
+        "t": 11.969,
+        "kind": "release",
+        "art": "action_glacier_maw_special",
+        "damage": 0
+      },
+      {
+        "t": 11.969,
+        "kind": "deflect",
+        "art": "action_glacier_maw_special",
+        "damage": 0
+      }
+    ]
+  },
+  {
+    "round": 3,
+    "run": 10,
+    "level": 23,
+    "weapon": "weapon_sword_steel",
+    "spell": "spell_ice_spike",
+    "range": 144,
+    "mode": "atacar",
+    "foeHp": 70,
+    "firstDamage": 0,
+    "death": 1.125,
+    "hpLost": 16,
+    "events": [
+      {
+        "t": 0.031,
+        "kind": "windup",
+        "art": "action_glacier_maw_special",
+        "damage": 0
+      },
+      {
+        "t": 0.938,
+        "kind": "release",
+        "art": "action_glacier_maw_special",
+        "damage": 0
+      },
+      {
+        "t": 0.938,
+        "kind": "impact",
+        "art": "action_glacier_maw_special",
+        "damage": 16
+      }
+    ]
+  },
+  {
+    "round": 3,
+    "run": 10,
+    "level": 23,
+    "weapon": "weapon_sword_steel",
+    "spell": "spell_ice_spike",
+    "range": 144,
+    "mode": "parado",
+    "foeHp": 70,
+    "firstDamage": null,
+    "death": null,
+    "hpLost": 60,
+    "events": [
+      {
+        "t": 0.031,
+        "kind": "windup",
+        "art": "action_glacier_maw_special",
+        "damage": 0
+      },
+      {
+        "t": 0.938,
+        "kind": "release",
+        "art": "action_glacier_maw_special",
+        "damage": 0
+      },
+      {
+        "t": 0.938,
+        "kind": "impact",
+        "art": "action_glacier_maw_special",
+        "damage": 14
+      },
+      {
+        "t": 1.281,
+        "kind": "release",
+        "art": "action_glacier_maw_special",
+        "damage": 0
+      },
+      {
+        "t": 1.281,
+        "kind": "impact",
+        "art": "action_glacier_maw_special",
+        "damage": 5
+      },
+      {
+        "t": 1.625,
+        "kind": "release",
+        "art": "action_glacier_maw_special",
+        "damage": 0
+      },
+      {
+        "t": 1.625,
+        "kind": "impact",
+        "art": "action_glacier_maw_special",
+        "damage": 5
+      },
+      {
+        "t": 6.125,
+        "kind": "windup",
+        "art": "action_glacier_maw_special",
+        "damage": 0
+      },
+      {
+        "t": 7.031,
+        "kind": "release",
+        "art": "action_glacier_maw_special",
+        "damage": 0
+      },
+      {
+        "t": 7.031,
+        "kind": "impact",
+        "art": "action_glacier_maw_special",
+        "damage": 14
+      },
+      {
+        "t": 7.375,
+        "kind": "release",
+        "art": "action_glacier_maw_special",
+        "damage": 0
+      },
+      {
+        "t": 7.375,
+        "kind": "impact",
+        "art": "action_glacier_maw_special",
+        "damage": 5
+      },
+      {
+        "t": 7.719,
+        "kind": "release",
+        "art": "action_glacier_maw_special",
+        "damage": 0
+      },
+      {
+        "t": 7.719,
+        "kind": "impact",
+        "art": "action_glacier_maw_special",
+        "damage": 5
+      },
+      {
+        "t": 12.219,
+        "kind": "windup",
+        "art": "action_glacier_maw_melee",
+        "damage": 0
+      },
+      {
+        "t": 12.719,
+        "kind": "release",
+        "art": "action_glacier_maw_melee",
+        "damage": 0
+      },
+      {
+        "t": 12.719,
+        "kind": "impact",
+        "art": "action_glacier_maw_melee",
+        "damage": 12
+      },
+      {
+        "t": 14.344,
+        "kind": "windup",
+        "art": "action_glacier_maw_special",
+        "damage": 0
+      }
+    ]
+  },
+  {
+    "round": 3,
+    "run": 10,
+    "level": 23,
+    "weapon": "weapon_sword_steel",
+    "spell": "spell_ice_spike",
+    "range": 144,
+    "mode": "guardar",
+    "foeHp": 70,
+    "firstDamage": null,
+    "death": null,
+    "hpLost": 32,
+    "events": [
+      {
+        "t": 0.031,
+        "kind": "windup",
+        "art": "action_glacier_maw_special",
+        "damage": 0
+      },
+      {
+        "t": 0.938,
+        "kind": "release",
+        "art": "action_glacier_maw_special",
+        "damage": 0
+      },
+      {
+        "t": 0.938,
+        "kind": "impact",
+        "art": "action_glacier_maw_special",
+        "damage": 7
+      },
+      {
+        "t": 1.281,
+        "kind": "release",
+        "art": "action_glacier_maw_special",
+        "damage": 0
+      },
+      {
+        "t": 1.281,
+        "kind": "impact",
+        "art": "action_glacier_maw_special",
+        "damage": 3
+      },
+      {
+        "t": 1.625,
+        "kind": "release",
+        "art": "action_glacier_maw_special",
+        "damage": 0
+      },
+      {
+        "t": 1.625,
+        "kind": "impact",
+        "art": "action_glacier_maw_special",
+        "damage": 3
+      },
+      {
+        "t": 6.125,
+        "kind": "windup",
+        "art": "action_glacier_maw_special",
+        "damage": 0
+      },
+      {
+        "t": 7.031,
+        "kind": "release",
+        "art": "action_glacier_maw_special",
+        "damage": 0
+      },
+      {
+        "t": 7.031,
+        "kind": "impact",
+        "art": "action_glacier_maw_special",
+        "damage": 7
+      },
+      {
+        "t": 7.375,
+        "kind": "release",
+        "art": "action_glacier_maw_special",
+        "damage": 0
+      },
+      {
+        "t": 7.375,
+        "kind": "impact",
+        "art": "action_glacier_maw_special",
+        "damage": 3
+      },
+      {
+        "t": 7.719,
+        "kind": "release",
+        "art": "action_glacier_maw_special",
+        "damage": 0
+      },
+      {
+        "t": 7.719,
+        "kind": "impact",
+        "art": "action_glacier_maw_special",
+        "damage": 3
+      },
+      {
+        "t": 12.219,
+        "kind": "windup",
+        "art": "action_glacier_maw_melee",
+        "damage": 0
+      },
+      {
+        "t": 12.719,
+        "kind": "release",
+        "art": "action_glacier_maw_melee",
+        "damage": 0
+      },
+      {
+        "t": 12.719,
+        "kind": "impact",
+        "art": "action_glacier_maw_melee",
+        "damage": 6
+      },
+      {
+        "t": 14.344,
+        "kind": "windup",
+        "art": "action_glacier_maw_special",
+        "damage": 0
+      }
+    ]
+  },
+  {
+    "round": 3,
+    "run": 10,
+    "level": 23,
+    "weapon": "weapon_sword_steel",
+    "spell": "spell_ice_spike",
+    "range": 144,
+    "mode": "esquivar",
+    "foeHp": 70,
+    "firstDamage": null,
+    "death": null,
+    "hpLost": 0,
+    "events": [
+      {
+        "t": 0.031,
+        "kind": "windup",
+        "art": "action_glacier_maw_special",
+        "damage": 0
+      },
+      {
+        "t": 0.938,
+        "kind": "release",
+        "art": "action_glacier_maw_special",
+        "damage": 0
+      },
+      {
+        "t": 0.938,
+        "kind": "deflect",
+        "art": "action_glacier_maw_special",
+        "damage": 0
+      },
+      {
+        "t": 1.281,
+        "kind": "release",
+        "art": "action_glacier_maw_special",
+        "damage": 0
+      },
+      {
+        "t": 1.281,
+        "kind": "deflect",
+        "art": "action_glacier_maw_special",
+        "damage": 0
+      },
+      {
+        "t": 1.625,
+        "kind": "release",
+        "art": "action_glacier_maw_special",
+        "damage": 0
+      },
+      {
+        "t": 1.625,
+        "kind": "deflect",
+        "art": "action_glacier_maw_special",
+        "damage": 0
+      },
+      {
+        "t": 6.125,
+        "kind": "windup",
+        "art": "action_glacier_maw_special",
+        "damage": 0
+      },
+      {
+        "t": 7.031,
+        "kind": "release",
+        "art": "action_glacier_maw_special",
+        "damage": 0
+      },
+      {
+        "t": 7.031,
+        "kind": "deflect",
+        "art": "action_glacier_maw_special",
+        "damage": 0
+      },
+      {
+        "t": 7.375,
+        "kind": "release",
+        "art": "action_glacier_maw_special",
+        "damage": 0
+      },
+      {
+        "t": 7.375,
+        "kind": "deflect",
+        "art": "action_glacier_maw_special",
+        "damage": 0
+      },
+      {
+        "t": 7.719,
+        "kind": "release",
+        "art": "action_glacier_maw_special",
+        "damage": 0
+      },
+      {
+        "t": 7.719,
+        "kind": "deflect",
+        "art": "action_glacier_maw_special",
+        "damage": 0
+      },
+      {
+        "t": 12.219,
+        "kind": "windup",
+        "art": "action_glacier_maw_melee",
+        "damage": 0
+      },
+      {
+        "t": 12.719,
+        "kind": "release",
+        "art": "action_glacier_maw_melee",
+        "damage": 0
+      },
+      {
+        "t": 12.719,
+        "kind": "deflect",
+        "art": "action_glacier_maw_melee",
+        "damage": 0
+      },
+      {
+        "t": 14.344,
+        "kind": "windup",
+        "art": "action_glacier_maw_special",
+        "damage": 0
+      }
+    ]
+  },
+  {
+    "round": 3,
+    "run": 10,
+    "level": 23,
+    "weapon": "weapon_sword_steel",
+    "spell": "spell_ice_spike",
+    "range": 280,
+    "mode": "atacar",
+    "foeHp": 70,
+    "firstDamage": 0,
+    "death": 1.875,
+    "hpLost": 18,
+    "events": [
+      {
+        "t": 0.75,
+        "kind": "windup",
+        "art": "action_glacier_maw_special",
+        "damage": 0
+      },
+      {
+        "t": 1.656,
+        "kind": "release",
+        "art": "action_glacier_maw_special",
+        "damage": 0
+      },
+      {
+        "t": 1.656,
+        "kind": "impact",
+        "art": "action_glacier_maw_special",
+        "damage": 18
+      }
+    ]
+  },
+  {
+    "round": 3,
+    "run": 10,
+    "level": 23,
+    "weapon": "weapon_sword_steel",
+    "spell": "spell_ice_spike",
+    "range": 280,
+    "mode": "parado",
+    "foeHp": 70,
+    "firstDamage": null,
+    "death": null,
+    "hpLost": 60,
+    "events": [
+      {
+        "t": 0.75,
+        "kind": "windup",
+        "art": "action_glacier_maw_special",
+        "damage": 0
+      },
+      {
+        "t": 1.656,
+        "kind": "release",
+        "art": "action_glacier_maw_special",
+        "damage": 0
+      },
+      {
+        "t": 1.656,
+        "kind": "impact",
+        "art": "action_glacier_maw_special",
+        "damage": 14
+      },
+      {
+        "t": 2,
+        "kind": "release",
+        "art": "action_glacier_maw_special",
+        "damage": 0
+      },
+      {
+        "t": 2,
+        "kind": "impact",
+        "art": "action_glacier_maw_special",
+        "damage": 5
+      },
+      {
+        "t": 2.344,
+        "kind": "release",
+        "art": "action_glacier_maw_special",
+        "damage": 0
+      },
+      {
+        "t": 2.344,
+        "kind": "impact",
+        "art": "action_glacier_maw_special",
+        "damage": 5
+      },
+      {
+        "t": 6.844,
+        "kind": "windup",
+        "art": "action_glacier_maw_special",
+        "damage": 0
+      },
+      {
+        "t": 7.75,
+        "kind": "release",
+        "art": "action_glacier_maw_special",
+        "damage": 0
+      },
+      {
+        "t": 7.75,
+        "kind": "impact",
+        "art": "action_glacier_maw_special",
+        "damage": 14
+      },
+      {
+        "t": 8.094,
+        "kind": "release",
+        "art": "action_glacier_maw_special",
+        "damage": 0
+      },
+      {
+        "t": 8.094,
+        "kind": "impact",
+        "art": "action_glacier_maw_special",
+        "damage": 5
+      },
+      {
+        "t": 8.438,
+        "kind": "release",
+        "art": "action_glacier_maw_special",
+        "damage": 0
+      },
+      {
+        "t": 8.438,
+        "kind": "impact",
+        "art": "action_glacier_maw_special",
+        "damage": 5
+      },
+      {
+        "t": 12.938,
+        "kind": "windup",
+        "art": "action_glacier_maw_melee",
+        "damage": 0
+      },
+      {
+        "t": 13.438,
+        "kind": "release",
+        "art": "action_glacier_maw_melee",
+        "damage": 0
+      },
+      {
+        "t": 13.438,
+        "kind": "impact",
+        "art": "action_glacier_maw_melee",
+        "damage": 12
+      }
+    ]
+  },
+  {
+    "round": 3,
+    "run": 10,
+    "level": 23,
+    "weapon": "weapon_sword_steel",
+    "spell": "spell_ice_spike",
+    "range": 280,
+    "mode": "guardar",
+    "foeHp": 70,
+    "firstDamage": null,
+    "death": null,
+    "hpLost": 32,
+    "events": [
+      {
+        "t": 0.75,
+        "kind": "windup",
+        "art": "action_glacier_maw_special",
+        "damage": 0
+      },
+      {
+        "t": 1.656,
+        "kind": "release",
+        "art": "action_glacier_maw_special",
+        "damage": 0
+      },
+      {
+        "t": 1.656,
+        "kind": "impact",
+        "art": "action_glacier_maw_special",
+        "damage": 7
+      },
+      {
+        "t": 2,
+        "kind": "release",
+        "art": "action_glacier_maw_special",
+        "damage": 0
+      },
+      {
+        "t": 2,
+        "kind": "impact",
+        "art": "action_glacier_maw_special",
+        "damage": 3
+      },
+      {
+        "t": 2.344,
+        "kind": "release",
+        "art": "action_glacier_maw_special",
+        "damage": 0
+      },
+      {
+        "t": 2.344,
+        "kind": "impact",
+        "art": "action_glacier_maw_special",
+        "damage": 3
+      },
+      {
+        "t": 6.844,
+        "kind": "windup",
+        "art": "action_glacier_maw_special",
+        "damage": 0
+      },
+      {
+        "t": 7.75,
+        "kind": "release",
+        "art": "action_glacier_maw_special",
+        "damage": 0
+      },
+      {
+        "t": 7.75,
+        "kind": "impact",
+        "art": "action_glacier_maw_special",
+        "damage": 7
+      },
+      {
+        "t": 8.094,
+        "kind": "release",
+        "art": "action_glacier_maw_special",
+        "damage": 0
+      },
+      {
+        "t": 8.094,
+        "kind": "impact",
+        "art": "action_glacier_maw_special",
+        "damage": 3
+      },
+      {
+        "t": 8.438,
+        "kind": "release",
+        "art": "action_glacier_maw_special",
+        "damage": 0
+      },
+      {
+        "t": 8.438,
+        "kind": "impact",
+        "art": "action_glacier_maw_special",
+        "damage": 3
+      },
+      {
+        "t": 12.938,
+        "kind": "windup",
+        "art": "action_glacier_maw_melee",
+        "damage": 0
+      },
+      {
+        "t": 13.438,
+        "kind": "release",
+        "art": "action_glacier_maw_melee",
+        "damage": 0
+      },
+      {
+        "t": 13.438,
+        "kind": "impact",
+        "art": "action_glacier_maw_melee",
+        "damage": 6
+      }
+    ]
+  },
+  {
+    "round": 3,
+    "run": 10,
+    "level": 23,
+    "weapon": "weapon_sword_steel",
+    "spell": "spell_ice_spike",
+    "range": 280,
+    "mode": "esquivar",
+    "foeHp": 70,
+    "firstDamage": null,
+    "death": null,
+    "hpLost": 0,
+    "events": [
+      {
+        "t": 0.75,
+        "kind": "windup",
+        "art": "action_glacier_maw_special",
+        "damage": 0
+      },
+      {
+        "t": 1.656,
+        "kind": "release",
+        "art": "action_glacier_maw_special",
+        "damage": 0
+      },
+      {
+        "t": 1.656,
+        "kind": "deflect",
+        "art": "action_glacier_maw_special",
+        "damage": 0
+      },
+      {
+        "t": 2,
+        "kind": "release",
+        "art": "action_glacier_maw_special",
+        "damage": 0
+      },
+      {
+        "t": 2,
+        "kind": "deflect",
+        "art": "action_glacier_maw_special",
+        "damage": 0
+      },
+      {
+        "t": 2.344,
+        "kind": "release",
+        "art": "action_glacier_maw_special",
+        "damage": 0
+      },
+      {
+        "t": 2.344,
+        "kind": "deflect",
+        "art": "action_glacier_maw_special",
+        "damage": 0
+      },
+      {
+        "t": 6.844,
+        "kind": "windup",
+        "art": "action_glacier_maw_special",
+        "damage": 0
+      },
+      {
+        "t": 7.75,
+        "kind": "release",
+        "art": "action_glacier_maw_special",
+        "damage": 0
+      },
+      {
+        "t": 7.75,
+        "kind": "deflect",
+        "art": "action_glacier_maw_special",
+        "damage": 0
+      },
+      {
+        "t": 8.094,
+        "kind": "release",
+        "art": "action_glacier_maw_special",
+        "damage": 0
+      },
+      {
+        "t": 8.094,
+        "kind": "deflect",
+        "art": "action_glacier_maw_special",
+        "damage": 0
+      },
+      {
+        "t": 8.438,
+        "kind": "release",
+        "art": "action_glacier_maw_special",
+        "damage": 0
+      },
+      {
+        "t": 8.438,
+        "kind": "deflect",
+        "art": "action_glacier_maw_special",
+        "damage": 0
+      },
+      {
+        "t": 12.938,
+        "kind": "windup",
+        "art": "action_glacier_maw_melee",
+        "damage": 0
+      },
+      {
+        "t": 13.438,
+        "kind": "release",
+        "art": "action_glacier_maw_melee",
+        "damage": 0
+      },
+      {
+        "t": 13.438,
+        "kind": "deflect",
+        "art": "action_glacier_maw_melee",
+        "damage": 0
+      }
+    ]
+  },
+  {
+    "round": 4,
+    "run": 14,
+    "level": 27,
+    "weapon": "weapon_sword_iron",
+    "spell": "spell_fireball",
+    "range": 36,
+    "mode": "atacar",
+    "foeHp": 70,
+    "firstDamage": 0,
+    "death": 0.375,
+    "hpLost": 0,
+    "events": [
+      {
+        "t": 0.031,
+        "kind": "windup",
+        "art": "action_glacier_maw_melee",
+        "damage": 0
+      }
+    ]
+  },
+  {
+    "round": 4,
+    "run": 14,
+    "level": 27,
+    "weapon": "weapon_sword_iron",
+    "spell": "spell_fireball",
+    "range": 36,
+    "mode": "parado",
+    "foeHp": 70,
+    "firstDamage": null,
+    "death": null,
+    "hpLost": 72,
+    "events": [
+      {
+        "t": 0.031,
+        "kind": "windup",
+        "art": "action_glacier_maw_melee",
+        "damage": 0
+      },
+      {
+        "t": 0.531,
+        "kind": "release",
+        "art": "action_glacier_maw_melee",
+        "damage": 0
+      },
+      {
+        "t": 0.531,
+        "kind": "impact",
+        "art": "action_glacier_maw_melee",
+        "damage": 12
+      },
+      {
+        "t": 2.156,
+        "kind": "windup",
+        "art": "action_glacier_maw_special",
+        "damage": 0
+      },
+      {
+        "t": 3.063,
+        "kind": "release",
+        "art": "action_glacier_maw_special",
+        "damage": 0
+      },
+      {
+        "t": 3.063,
+        "kind": "impact",
+        "art": "action_glacier_maw_special",
+        "damage": 14
+      },
+      {
+        "t": 3.406,
+        "kind": "release",
+        "art": "action_glacier_maw_special",
+        "damage": 0
+      },
+      {
+        "t": 3.406,
+        "kind": "impact",
+        "art": "action_glacier_maw_special",
+        "damage": 5
+      },
+      {
+        "t": 3.75,
+        "kind": "release",
+        "art": "action_glacier_maw_special",
+        "damage": 0
+      },
+      {
+        "t": 3.75,
+        "kind": "impact",
+        "art": "action_glacier_maw_special",
+        "damage": 5
+      },
+      {
+        "t": 8.25,
+        "kind": "windup",
+        "art": "action_glacier_maw_melee",
+        "damage": 0
+      },
+      {
+        "t": 8.75,
+        "kind": "release",
+        "art": "action_glacier_maw_melee",
+        "damage": 0
+      },
+      {
+        "t": 8.75,
+        "kind": "impact",
+        "art": "action_glacier_maw_melee",
+        "damage": 12
+      },
+      {
+        "t": 10.375,
+        "kind": "windup",
+        "art": "action_glacier_maw_special",
+        "damage": 0
+      },
+      {
+        "t": 11.281,
+        "kind": "release",
+        "art": "action_glacier_maw_special",
+        "damage": 0
+      },
+      {
+        "t": 11.281,
+        "kind": "impact",
+        "art": "action_glacier_maw_special",
+        "damage": 14
+      },
+      {
+        "t": 11.625,
+        "kind": "release",
+        "art": "action_glacier_maw_special",
+        "damage": 0
+      },
+      {
+        "t": 11.625,
+        "kind": "impact",
+        "art": "action_glacier_maw_special",
+        "damage": 5
+      },
+      {
+        "t": 11.969,
+        "kind": "release",
+        "art": "action_glacier_maw_special",
+        "damage": 0
+      },
+      {
+        "t": 11.969,
+        "kind": "impact",
+        "art": "action_glacier_maw_special",
+        "damage": 5
+      }
+    ]
+  },
+  {
+    "round": 4,
+    "run": 14,
+    "level": 27,
+    "weapon": "weapon_sword_iron",
+    "spell": "spell_fireball",
+    "range": 36,
+    "mode": "guardar",
+    "foeHp": 70,
+    "firstDamage": null,
+    "death": null,
+    "hpLost": 38,
+    "events": [
+      {
+        "t": 0.031,
+        "kind": "windup",
+        "art": "action_glacier_maw_melee",
+        "damage": 0
+      },
+      {
+        "t": 0.531,
+        "kind": "release",
+        "art": "action_glacier_maw_melee",
+        "damage": 0
+      },
+      {
+        "t": 0.531,
+        "kind": "impact",
+        "art": "action_glacier_maw_melee",
+        "damage": 6
+      },
+      {
+        "t": 2.156,
+        "kind": "windup",
+        "art": "action_glacier_maw_special",
+        "damage": 0
+      },
+      {
+        "t": 3.063,
+        "kind": "release",
+        "art": "action_glacier_maw_special",
+        "damage": 0
+      },
+      {
+        "t": 3.063,
+        "kind": "impact",
+        "art": "action_glacier_maw_special",
+        "damage": 7
+      },
+      {
+        "t": 3.406,
+        "kind": "release",
+        "art": "action_glacier_maw_special",
+        "damage": 0
+      },
+      {
+        "t": 3.406,
+        "kind": "impact",
+        "art": "action_glacier_maw_special",
+        "damage": 3
+      },
+      {
+        "t": 3.75,
+        "kind": "release",
+        "art": "action_glacier_maw_special",
+        "damage": 0
+      },
+      {
+        "t": 3.75,
+        "kind": "impact",
+        "art": "action_glacier_maw_special",
+        "damage": 3
+      },
+      {
+        "t": 8.25,
+        "kind": "windup",
+        "art": "action_glacier_maw_melee",
+        "damage": 0
+      },
+      {
+        "t": 8.75,
+        "kind": "release",
+        "art": "action_glacier_maw_melee",
+        "damage": 0
+      },
+      {
+        "t": 8.75,
+        "kind": "impact",
+        "art": "action_glacier_maw_melee",
+        "damage": 6
+      },
+      {
+        "t": 10.375,
+        "kind": "windup",
+        "art": "action_glacier_maw_special",
+        "damage": 0
+      },
+      {
+        "t": 11.281,
+        "kind": "release",
+        "art": "action_glacier_maw_special",
+        "damage": 0
+      },
+      {
+        "t": 11.281,
+        "kind": "impact",
+        "art": "action_glacier_maw_special",
+        "damage": 7
+      },
+      {
+        "t": 11.625,
+        "kind": "release",
+        "art": "action_glacier_maw_special",
+        "damage": 0
+      },
+      {
+        "t": 11.625,
+        "kind": "impact",
+        "art": "action_glacier_maw_special",
+        "damage": 3
+      },
+      {
+        "t": 11.969,
+        "kind": "release",
+        "art": "action_glacier_maw_special",
+        "damage": 0
+      },
+      {
+        "t": 11.969,
+        "kind": "impact",
+        "art": "action_glacier_maw_special",
+        "damage": 3
+      }
+    ]
+  },
+  {
+    "round": 4,
+    "run": 14,
+    "level": 27,
+    "weapon": "weapon_sword_iron",
+    "spell": "spell_fireball",
+    "range": 36,
+    "mode": "esquivar",
+    "foeHp": 70,
+    "firstDamage": null,
+    "death": null,
+    "hpLost": 0,
+    "events": [
+      {
+        "t": 0.031,
+        "kind": "windup",
+        "art": "action_glacier_maw_melee",
+        "damage": 0
+      },
+      {
+        "t": 0.531,
+        "kind": "release",
+        "art": "action_glacier_maw_melee",
+        "damage": 0
+      },
+      {
+        "t": 0.531,
+        "kind": "deflect",
+        "art": "action_glacier_maw_melee",
+        "damage": 0
+      },
+      {
+        "t": 2.156,
+        "kind": "windup",
+        "art": "action_glacier_maw_special",
+        "damage": 0
+      },
+      {
+        "t": 3.063,
+        "kind": "release",
+        "art": "action_glacier_maw_special",
+        "damage": 0
+      },
+      {
+        "t": 3.063,
+        "kind": "deflect",
+        "art": "action_glacier_maw_special",
+        "damage": 0
+      },
+      {
+        "t": 3.406,
+        "kind": "release",
+        "art": "action_glacier_maw_special",
+        "damage": 0
+      },
+      {
+        "t": 3.406,
+        "kind": "deflect",
+        "art": "action_glacier_maw_special",
+        "damage": 0
+      },
+      {
+        "t": 3.75,
+        "kind": "release",
+        "art": "action_glacier_maw_special",
+        "damage": 0
+      },
+      {
+        "t": 3.75,
+        "kind": "deflect",
+        "art": "action_glacier_maw_special",
+        "damage": 0
+      },
+      {
+        "t": 8.25,
+        "kind": "windup",
+        "art": "action_glacier_maw_melee",
+        "damage": 0
+      },
+      {
+        "t": 8.75,
+        "kind": "release",
+        "art": "action_glacier_maw_melee",
+        "damage": 0
+      },
+      {
+        "t": 8.75,
+        "kind": "deflect",
+        "art": "action_glacier_maw_melee",
+        "damage": 0
+      },
+      {
+        "t": 10.375,
+        "kind": "windup",
+        "art": "action_glacier_maw_special",
+        "damage": 0
+      },
+      {
+        "t": 11.281,
+        "kind": "release",
+        "art": "action_glacier_maw_special",
+        "damage": 0
+      },
+      {
+        "t": 11.281,
+        "kind": "deflect",
+        "art": "action_glacier_maw_special",
+        "damage": 0
+      },
+      {
+        "t": 11.625,
+        "kind": "release",
+        "art": "action_glacier_maw_special",
+        "damage": 0
+      },
+      {
+        "t": 11.625,
+        "kind": "deflect",
+        "art": "action_glacier_maw_special",
+        "damage": 0
+      },
+      {
+        "t": 11.969,
+        "kind": "release",
+        "art": "action_glacier_maw_special",
+        "damage": 0
+      },
+      {
+        "t": 11.969,
+        "kind": "deflect",
+        "art": "action_glacier_maw_special",
+        "damage": 0
+      }
+    ]
+  },
+  {
+    "round": 4,
+    "run": 14,
+    "level": 27,
+    "weapon": "weapon_sword_iron",
+    "spell": "spell_fireball",
+    "range": 144,
+    "mode": "atacar",
+    "foeHp": 70,
+    "firstDamage": 0,
+    "death": 1.125,
+    "hpLost": 16,
+    "events": [
+      {
+        "t": 0.031,
+        "kind": "windup",
+        "art": "action_glacier_maw_special",
+        "damage": 0
+      },
+      {
+        "t": 0.938,
+        "kind": "release",
+        "art": "action_glacier_maw_special",
+        "damage": 0
+      },
+      {
+        "t": 0.938,
+        "kind": "impact",
+        "art": "action_glacier_maw_special",
+        "damage": 16
+      }
+    ]
+  },
+  {
+    "round": 4,
+    "run": 14,
+    "level": 27,
+    "weapon": "weapon_sword_iron",
+    "spell": "spell_fireball",
+    "range": 144,
+    "mode": "parado",
+    "foeHp": 70,
+    "firstDamage": null,
+    "death": null,
+    "hpLost": 60,
+    "events": [
+      {
+        "t": 0.031,
+        "kind": "windup",
+        "art": "action_glacier_maw_special",
+        "damage": 0
+      },
+      {
+        "t": 0.938,
+        "kind": "release",
+        "art": "action_glacier_maw_special",
+        "damage": 0
+      },
+      {
+        "t": 0.938,
+        "kind": "impact",
+        "art": "action_glacier_maw_special",
+        "damage": 14
+      },
+      {
+        "t": 1.281,
+        "kind": "release",
+        "art": "action_glacier_maw_special",
+        "damage": 0
+      },
+      {
+        "t": 1.281,
+        "kind": "impact",
+        "art": "action_glacier_maw_special",
+        "damage": 5
+      },
+      {
+        "t": 1.625,
+        "kind": "release",
+        "art": "action_glacier_maw_special",
+        "damage": 0
+      },
+      {
+        "t": 1.625,
+        "kind": "impact",
+        "art": "action_glacier_maw_special",
+        "damage": 5
+      },
+      {
+        "t": 6.125,
+        "kind": "windup",
+        "art": "action_glacier_maw_special",
+        "damage": 0
+      },
+      {
+        "t": 7.031,
+        "kind": "release",
+        "art": "action_glacier_maw_special",
+        "damage": 0
+      },
+      {
+        "t": 7.031,
+        "kind": "impact",
+        "art": "action_glacier_maw_special",
+        "damage": 14
+      },
+      {
+        "t": 7.375,
+        "kind": "release",
+        "art": "action_glacier_maw_special",
+        "damage": 0
+      },
+      {
+        "t": 7.375,
+        "kind": "impact",
+        "art": "action_glacier_maw_special",
+        "damage": 5
+      },
+      {
+        "t": 7.719,
+        "kind": "release",
+        "art": "action_glacier_maw_special",
+        "damage": 0
+      },
+      {
+        "t": 7.719,
+        "kind": "impact",
+        "art": "action_glacier_maw_special",
+        "damage": 5
+      },
+      {
+        "t": 12.219,
+        "kind": "windup",
+        "art": "action_glacier_maw_melee",
+        "damage": 0
+      },
+      {
+        "t": 12.719,
+        "kind": "release",
+        "art": "action_glacier_maw_melee",
+        "damage": 0
+      },
+      {
+        "t": 12.719,
+        "kind": "impact",
+        "art": "action_glacier_maw_melee",
+        "damage": 12
+      },
+      {
+        "t": 14.344,
+        "kind": "windup",
+        "art": "action_glacier_maw_special",
+        "damage": 0
+      }
+    ]
+  },
+  {
+    "round": 4,
+    "run": 14,
+    "level": 27,
+    "weapon": "weapon_sword_iron",
+    "spell": "spell_fireball",
+    "range": 144,
+    "mode": "guardar",
+    "foeHp": 70,
+    "firstDamage": null,
+    "death": null,
+    "hpLost": 32,
+    "events": [
+      {
+        "t": 0.031,
+        "kind": "windup",
+        "art": "action_glacier_maw_special",
+        "damage": 0
+      },
+      {
+        "t": 0.938,
+        "kind": "release",
+        "art": "action_glacier_maw_special",
+        "damage": 0
+      },
+      {
+        "t": 0.938,
+        "kind": "impact",
+        "art": "action_glacier_maw_special",
+        "damage": 7
+      },
+      {
+        "t": 1.281,
+        "kind": "release",
+        "art": "action_glacier_maw_special",
+        "damage": 0
+      },
+      {
+        "t": 1.281,
+        "kind": "impact",
+        "art": "action_glacier_maw_special",
+        "damage": 3
+      },
+      {
+        "t": 1.625,
+        "kind": "release",
+        "art": "action_glacier_maw_special",
+        "damage": 0
+      },
+      {
+        "t": 1.625,
+        "kind": "impact",
+        "art": "action_glacier_maw_special",
+        "damage": 3
+      },
+      {
+        "t": 6.125,
+        "kind": "windup",
+        "art": "action_glacier_maw_special",
+        "damage": 0
+      },
+      {
+        "t": 7.031,
+        "kind": "release",
+        "art": "action_glacier_maw_special",
+        "damage": 0
+      },
+      {
+        "t": 7.031,
+        "kind": "impact",
+        "art": "action_glacier_maw_special",
+        "damage": 7
+      },
+      {
+        "t": 7.375,
+        "kind": "release",
+        "art": "action_glacier_maw_special",
+        "damage": 0
+      },
+      {
+        "t": 7.375,
+        "kind": "impact",
+        "art": "action_glacier_maw_special",
+        "damage": 3
+      },
+      {
+        "t": 7.719,
+        "kind": "release",
+        "art": "action_glacier_maw_special",
+        "damage": 0
+      },
+      {
+        "t": 7.719,
+        "kind": "impact",
+        "art": "action_glacier_maw_special",
+        "damage": 3
+      },
+      {
+        "t": 12.219,
+        "kind": "windup",
+        "art": "action_glacier_maw_melee",
+        "damage": 0
+      },
+      {
+        "t": 12.719,
+        "kind": "release",
+        "art": "action_glacier_maw_melee",
+        "damage": 0
+      },
+      {
+        "t": 12.719,
+        "kind": "impact",
+        "art": "action_glacier_maw_melee",
+        "damage": 6
+      },
+      {
+        "t": 14.344,
+        "kind": "windup",
+        "art": "action_glacier_maw_special",
+        "damage": 0
+      }
+    ]
+  },
+  {
+    "round": 4,
+    "run": 14,
+    "level": 27,
+    "weapon": "weapon_sword_iron",
+    "spell": "spell_fireball",
+    "range": 144,
+    "mode": "esquivar",
+    "foeHp": 70,
+    "firstDamage": null,
+    "death": null,
+    "hpLost": 0,
+    "events": [
+      {
+        "t": 0.031,
+        "kind": "windup",
+        "art": "action_glacier_maw_special",
+        "damage": 0
+      },
+      {
+        "t": 0.938,
+        "kind": "release",
+        "art": "action_glacier_maw_special",
+        "damage": 0
+      },
+      {
+        "t": 0.938,
+        "kind": "deflect",
+        "art": "action_glacier_maw_special",
+        "damage": 0
+      },
+      {
+        "t": 1.281,
+        "kind": "release",
+        "art": "action_glacier_maw_special",
+        "damage": 0
+      },
+      {
+        "t": 1.281,
+        "kind": "deflect",
+        "art": "action_glacier_maw_special",
+        "damage": 0
+      },
+      {
+        "t": 1.625,
+        "kind": "release",
+        "art": "action_glacier_maw_special",
+        "damage": 0
+      },
+      {
+        "t": 1.625,
+        "kind": "deflect",
+        "art": "action_glacier_maw_special",
+        "damage": 0
+      },
+      {
+        "t": 6.125,
+        "kind": "windup",
+        "art": "action_glacier_maw_special",
+        "damage": 0
+      },
+      {
+        "t": 7.031,
+        "kind": "release",
+        "art": "action_glacier_maw_special",
+        "damage": 0
+      },
+      {
+        "t": 7.031,
+        "kind": "deflect",
+        "art": "action_glacier_maw_special",
+        "damage": 0
+      },
+      {
+        "t": 7.375,
+        "kind": "release",
+        "art": "action_glacier_maw_special",
+        "damage": 0
+      },
+      {
+        "t": 7.375,
+        "kind": "deflect",
+        "art": "action_glacier_maw_special",
+        "damage": 0
+      },
+      {
+        "t": 7.719,
+        "kind": "release",
+        "art": "action_glacier_maw_special",
+        "damage": 0
+      },
+      {
+        "t": 7.719,
+        "kind": "deflect",
+        "art": "action_glacier_maw_special",
+        "damage": 0
+      },
+      {
+        "t": 12.219,
+        "kind": "windup",
+        "art": "action_glacier_maw_melee",
+        "damage": 0
+      },
+      {
+        "t": 12.719,
+        "kind": "release",
+        "art": "action_glacier_maw_melee",
+        "damage": 0
+      },
+      {
+        "t": 12.719,
+        "kind": "deflect",
+        "art": "action_glacier_maw_melee",
+        "damage": 0
+      },
+      {
+        "t": 14.344,
+        "kind": "windup",
+        "art": "action_glacier_maw_special",
+        "damage": 0
+      }
+    ]
+  },
+  {
+    "round": 4,
+    "run": 14,
+    "level": 27,
+    "weapon": "weapon_sword_iron",
+    "spell": "spell_fireball",
+    "range": 280,
+    "mode": "atacar",
+    "foeHp": 70,
+    "firstDamage": 0,
+    "death": 1.875,
+    "hpLost": 18,
+    "events": [
+      {
+        "t": 0.75,
+        "kind": "windup",
+        "art": "action_glacier_maw_special",
+        "damage": 0
+      },
+      {
+        "t": 1.656,
+        "kind": "release",
+        "art": "action_glacier_maw_special",
+        "damage": 0
+      },
+      {
+        "t": 1.656,
+        "kind": "impact",
+        "art": "action_glacier_maw_special",
+        "damage": 18
+      }
+    ]
+  },
+  {
+    "round": 4,
+    "run": 14,
+    "level": 27,
+    "weapon": "weapon_sword_iron",
+    "spell": "spell_fireball",
+    "range": 280,
+    "mode": "parado",
+    "foeHp": 70,
+    "firstDamage": null,
+    "death": null,
+    "hpLost": 60,
+    "events": [
+      {
+        "t": 0.75,
+        "kind": "windup",
+        "art": "action_glacier_maw_special",
+        "damage": 0
+      },
+      {
+        "t": 1.656,
+        "kind": "release",
+        "art": "action_glacier_maw_special",
+        "damage": 0
+      },
+      {
+        "t": 1.656,
+        "kind": "impact",
+        "art": "action_glacier_maw_special",
+        "damage": 14
+      },
+      {
+        "t": 2,
+        "kind": "release",
+        "art": "action_glacier_maw_special",
+        "damage": 0
+      },
+      {
+        "t": 2,
+        "kind": "impact",
+        "art": "action_glacier_maw_special",
+        "damage": 5
+      },
+      {
+        "t": 2.344,
+        "kind": "release",
+        "art": "action_glacier_maw_special",
+        "damage": 0
+      },
+      {
+        "t": 2.344,
+        "kind": "impact",
+        "art": "action_glacier_maw_special",
+        "damage": 5
+      },
+      {
+        "t": 6.844,
+        "kind": "windup",
+        "art": "action_glacier_maw_special",
+        "damage": 0
+      },
+      {
+        "t": 7.75,
+        "kind": "release",
+        "art": "action_glacier_maw_special",
+        "damage": 0
+      },
+      {
+        "t": 7.75,
+        "kind": "impact",
+        "art": "action_glacier_maw_special",
+        "damage": 14
+      },
+      {
+        "t": 8.094,
+        "kind": "release",
+        "art": "action_glacier_maw_special",
+        "damage": 0
+      },
+      {
+        "t": 8.094,
+        "kind": "impact",
+        "art": "action_glacier_maw_special",
+        "damage": 5
+      },
+      {
+        "t": 8.438,
+        "kind": "release",
+        "art": "action_glacier_maw_special",
+        "damage": 0
+      },
+      {
+        "t": 8.438,
+        "kind": "impact",
+        "art": "action_glacier_maw_special",
+        "damage": 5
+      },
+      {
+        "t": 12.938,
+        "kind": "windup",
+        "art": "action_glacier_maw_melee",
+        "damage": 0
+      },
+      {
+        "t": 13.438,
+        "kind": "release",
+        "art": "action_glacier_maw_melee",
+        "damage": 0
+      },
+      {
+        "t": 13.438,
+        "kind": "impact",
+        "art": "action_glacier_maw_melee",
+        "damage": 12
+      }
+    ]
+  },
+  {
+    "round": 4,
+    "run": 14,
+    "level": 27,
+    "weapon": "weapon_sword_iron",
+    "spell": "spell_fireball",
+    "range": 280,
+    "mode": "guardar",
+    "foeHp": 70,
+    "firstDamage": null,
+    "death": null,
+    "hpLost": 32,
+    "events": [
+      {
+        "t": 0.75,
+        "kind": "windup",
+        "art": "action_glacier_maw_special",
+        "damage": 0
+      },
+      {
+        "t": 1.656,
+        "kind": "release",
+        "art": "action_glacier_maw_special",
+        "damage": 0
+      },
+      {
+        "t": 1.656,
+        "kind": "impact",
+        "art": "action_glacier_maw_special",
+        "damage": 7
+      },
+      {
+        "t": 2,
+        "kind": "release",
+        "art": "action_glacier_maw_special",
+        "damage": 0
+      },
+      {
+        "t": 2,
+        "kind": "impact",
+        "art": "action_glacier_maw_special",
+        "damage": 3
+      },
+      {
+        "t": 2.344,
+        "kind": "release",
+        "art": "action_glacier_maw_special",
+        "damage": 0
+      },
+      {
+        "t": 2.344,
+        "kind": "impact",
+        "art": "action_glacier_maw_special",
+        "damage": 3
+      },
+      {
+        "t": 6.844,
+        "kind": "windup",
+        "art": "action_glacier_maw_special",
+        "damage": 0
+      },
+      {
+        "t": 7.75,
+        "kind": "release",
+        "art": "action_glacier_maw_special",
+        "damage": 0
+      },
+      {
+        "t": 7.75,
+        "kind": "impact",
+        "art": "action_glacier_maw_special",
+        "damage": 7
+      },
+      {
+        "t": 8.094,
+        "kind": "release",
+        "art": "action_glacier_maw_special",
+        "damage": 0
+      },
+      {
+        "t": 8.094,
+        "kind": "impact",
+        "art": "action_glacier_maw_special",
+        "damage": 3
+      },
+      {
+        "t": 8.438,
+        "kind": "release",
+        "art": "action_glacier_maw_special",
+        "damage": 0
+      },
+      {
+        "t": 8.438,
+        "kind": "impact",
+        "art": "action_glacier_maw_special",
+        "damage": 3
+      },
+      {
+        "t": 12.938,
+        "kind": "windup",
+        "art": "action_glacier_maw_melee",
+        "damage": 0
+      },
+      {
+        "t": 13.438,
+        "kind": "release",
+        "art": "action_glacier_maw_melee",
+        "damage": 0
+      },
+      {
+        "t": 13.438,
+        "kind": "impact",
+        "art": "action_glacier_maw_melee",
+        "damage": 6
+      }
+    ]
+  },
+  {
+    "round": 4,
+    "run": 14,
+    "level": 27,
+    "weapon": "weapon_sword_iron",
+    "spell": "spell_fireball",
+    "range": 280,
+    "mode": "esquivar",
+    "foeHp": 70,
+    "firstDamage": null,
+    "death": null,
+    "hpLost": 0,
+    "events": [
+      {
+        "t": 0.75,
+        "kind": "windup",
+        "art": "action_glacier_maw_special",
+        "damage": 0
+      },
+      {
+        "t": 1.656,
+        "kind": "release",
+        "art": "action_glacier_maw_special",
+        "damage": 0
+      },
+      {
+        "t": 1.656,
+        "kind": "deflect",
+        "art": "action_glacier_maw_special",
+        "damage": 0
+      },
+      {
+        "t": 2,
+        "kind": "release",
+        "art": "action_glacier_maw_special",
+        "damage": 0
+      },
+      {
+        "t": 2,
+        "kind": "deflect",
+        "art": "action_glacier_maw_special",
+        "damage": 0
+      },
+      {
+        "t": 2.344,
+        "kind": "release",
+        "art": "action_glacier_maw_special",
+        "damage": 0
+      },
+      {
+        "t": 2.344,
+        "kind": "deflect",
+        "art": "action_glacier_maw_special",
+        "damage": 0
+      },
+      {
+        "t": 6.844,
+        "kind": "windup",
+        "art": "action_glacier_maw_special",
+        "damage": 0
+      },
+      {
+        "t": 7.75,
+        "kind": "release",
+        "art": "action_glacier_maw_special",
+        "damage": 0
+      },
+      {
+        "t": 7.75,
+        "kind": "deflect",
+        "art": "action_glacier_maw_special",
+        "damage": 0
+      },
+      {
+        "t": 8.094,
+        "kind": "release",
+        "art": "action_glacier_maw_special",
+        "damage": 0
+      },
+      {
+        "t": 8.094,
+        "kind": "deflect",
+        "art": "action_glacier_maw_special",
+        "damage": 0
+      },
+      {
+        "t": 8.438,
+        "kind": "release",
+        "art": "action_glacier_maw_special",
+        "damage": 0
+      },
+      {
+        "t": 8.438,
+        "kind": "deflect",
+        "art": "action_glacier_maw_special",
+        "damage": 0
+      },
+      {
+        "t": 12.938,
+        "kind": "windup",
+        "art": "action_glacier_maw_melee",
+        "damage": 0
+      },
+      {
+        "t": 13.438,
+        "kind": "release",
+        "art": "action_glacier_maw_melee",
+        "damage": 0
+      },
+      {
+        "t": 13.438,
+        "kind": "deflect",
+        "art": "action_glacier_maw_melee",
+        "damage": 0
+      }
+    ]
+  }
+]

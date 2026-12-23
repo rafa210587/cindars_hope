@@ -1,0 +1,32 @@
+{
+  "sha256": "ad4765ee0df0f7847e278392f6064691557d3301b37e8d1c6298c1f975db3b80",
+  "level": 66,
+  "xp": 9622,
+  "scene": "farm",
+  "floor": 86,
+  "hp": 82,
+  "limits": {
+    "hp": 150,
+    "energy": 116,
+    "mana": 180
+  },
+  "attributes": {
+    "strength": 12,
+    "constitution": 10,
+    "dexterity": 10,
+    "breath": 8,
+    "intelligence": 15,
+    "willpower": 10
+  },
+  "unspentAttributePoints": 0,
+  "skillPoints": 0,
+  "purchasedRanks": 38,
+  "slots": [
+    "skill_magic_lightning_chain",
+    "skill_magic_toxic_cloud",
+    "skill_magic_elemental_ward",
+    "skill_magic_fire_spark"
+  ],
+  "weapon": "weapon_staff_meteoric",
+  "restored": true
+}

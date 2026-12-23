@@ -1,0 +1,425 @@
+[
+  {
+    "action": "Nova campanha pelo teclado",
+    "seconds": 0.1,
+    "scene": "farm",
+    "day": 1,
+    "hour": 8,
+    "gold": 100,
+    "mana": 100,
+    "energy": 100,
+    "xp": 0,
+    "level": 1,
+    "hp": 100,
+    "kills": {},
+    "world": 900624490,
+    "floor": 1,
+    "spell": "arcane_projectile",
+    "cost": {
+      "mana": 8,
+      "cooldown": 0.8
+    },
+    "clock": 0,
+    "bag": {
+      "item_seed_wheat": 4,
+      "item_seed_carrot": 2,
+      "fertilizer_simple": 1,
+      "item_animal_feed": 5
+    },
+    "dead": false
+  },
+  {
+    "action": "Comprar preparo de emergência pela banca",
+    "seconds": 6.1,
+    "scene": "town",
+    "day": 1,
+    "hour": 10.166666666666666,
+    "gold": 60,
+    "mana": 100,
+    "energy": 100,
+    "xp": 0,
+    "level": 1,
+    "hp": 100,
+    "kills": {},
+    "world": 900624490,
+    "floor": 1,
+    "spell": "arcane_projectile",
+    "cost": {
+      "mana": 8,
+      "cooldown": 0.8
+    },
+    "clock": 4.9409000000953665,
+    "bag": {
+      "item_seed_wheat": 4,
+      "item_seed_carrot": 2,
+      "fertilizer_simple": 1,
+      "item_animal_feed": 5,
+      "item_consumable_potion_hp_small": 1
+    },
+    "history": "Compra concluída · Poção de vida.",
+    "dead": false
+  },
+  {
+    "action": "Caverna e grimório inicial",
+    "seconds": 6.4,
+    "scene": "cave",
+    "day": 1,
+    "hour": 10.166666666666666,
+    "gold": 60,
+    "mana": 100,
+    "energy": 100,
+    "xp": 0,
+    "level": 1,
+    "hp": 100,
+    "kills": {},
+    "world": 900624490,
+    "floor": 1,
+    "spell": "arcane_projectile",
+    "cost": {
+      "mana": 8,
+      "cooldown": 0.8
+    },
+    "clock": 4.9409000000953665,
+    "bag": {
+      "item_seed_wheat": 4,
+      "item_seed_carrot": 2,
+      "fertilizer_simple": 1,
+      "item_animal_feed": 5,
+      "item_consumable_potion_hp_small": 1
+    },
+    "history": "Chegada · Caverna",
+    "dead": false
+  },
+  {
+    "action": "F · conjurar",
+    "seconds": 6.7,
+    "scene": "cave",
+    "day": 1,
+    "hour": 10.166666666666666,
+    "gold": 60,
+    "mana": 92,
+    "energy": 100,
+    "xp": 0,
+    "level": 1,
+    "hp": 100,
+    "kills": {},
+    "world": 900624490,
+    "floor": 1,
+    "spell": "arcane_projectile",
+    "cost": {
+      "mana": 8,
+      "cooldown": 0.8
+    },
+    "cooldown": 6.271100000143051,
+    "clock": 5.471100000143051,
+    "bag": {
+      "item_seed_wheat": 4,
+      "item_seed_carrot": 2,
+      "fertilizer_simple": 1,
+      "item_animal_feed": 5,
+      "item_consumable_potion_hp_small": 1
+    },
+    "history": "Projetil Arcano · Stone Rat · −12 PV",
+    "dead": false
+  },
+  {
+    "action": "F novamente durante recarga",
+    "seconds": 6.7,
+    "scene": "cave",
+    "day": 1,
+    "hour": 10.166666666666666,
+    "gold": 60,
+    "mana": 92,
+    "energy": 100,
+    "xp": 0,
+    "level": 1,
+    "hp": 100,
+    "kills": {},
+    "world": 900624490,
+    "floor": 1,
+    "spell": "arcane_projectile",
+    "cost": {
+      "mana": 8,
+      "cooldown": 0.8
+    },
+    "cooldown": 6.271100000143051,
+    "clock": 5.471100000143051,
+    "bag": {
+      "item_seed_wheat": 4,
+      "item_seed_carrot": 2,
+      "fertilizer_simple": 1,
+      "item_animal_feed": 5,
+      "item_consumable_potion_hp_small": 1
+    },
+    "history": "Recarga · 0.8 s",
+    "dead": false
+  },
+  {
+    "action": "F · conjurar",
+    "seconds": 7.9,
+    "scene": "cave",
+    "day": 1,
+    "hour": 10.166666666666666,
+    "gold": 60,
+    "mana": 84.84511999988557,
+    "energy": 100,
+    "xp": 0,
+    "level": 1,
+    "hp": 100,
+    "kills": {},
+    "world": 900624490,
+    "floor": 1,
+    "spell": "arcane_projectile",
+    "cost": {
+      "mana": 8,
+      "cooldown": 0.8
+    },
+    "cooldown": 7.327499999999999,
+    "clock": 6.527499999999999,
+    "bag": {
+      "item_seed_wheat": 4,
+      "item_seed_carrot": 2,
+      "fertilizer_simple": 1,
+      "item_animal_feed": 5,
+      "item_consumable_potion_hp_small": 1
+    },
+    "history": "Projetil Arcano · Stone Rat · −12 PV",
+    "dead": false
+  },
+  {
+    "action": "F · conjurar",
+    "seconds": 9,
+    "scene": "cave",
+    "day": 1,
+    "hour": 10.166666666666666,
+    "gold": 60,
+    "mana": 77.68503999996186,
+    "energy": 100,
+    "xp": 0,
+    "level": 1,
+    "hp": 73,
+    "kills": {},
+    "world": 900624490,
+    "floor": 1,
+    "spell": "arcane_projectile",
+    "cost": {
+      "mana": 8,
+      "cooldown": 0.8
+    },
+    "cooldown": 8.377400000095367,
+    "clock": 7.577400000095366,
+    "bag": {
+      "item_seed_wheat": 4,
+      "item_seed_carrot": 2,
+      "fertilizer_simple": 1,
+      "item_animal_feed": 5,
+      "item_consumable_potion_hp_small": 1
+    },
+    "history": "Projetil Arcano · Stone Rat · −12 PV",
+    "dead": false
+  },
+  {
+    "action": "F · conjurar",
+    "seconds": 10.1,
+    "scene": "cave",
+    "day": 1,
+    "hour": 10.333333333333332,
+    "gold": 60,
+    "mana": 70.6453599998474,
+    "energy": 100,
+    "xp": 0,
+    "level": 1,
+    "hp": 73,
+    "kills": {},
+    "world": 900624490,
+    "floor": 1,
+    "spell": "arcane_projectile",
+    "cost": {
+      "mana": 8,
+      "cooldown": 0.8
+    },
+    "cooldown": 9.577799999952315,
+    "clock": 8.777799999952315,
+    "bag": {
+      "item_seed_wheat": 4,
+      "item_seed_carrot": 2,
+      "fertilizer_simple": 1,
+      "item_animal_feed": 5,
+      "item_consumable_potion_hp_small": 1
+    },
+    "history": "Projetil Arcano · Stone Rat · −12 PV",
+    "dead": false
+  },
+  {
+    "action": "F · conjurar",
+    "seconds": 11.1,
+    "scene": "cave",
+    "day": 1,
+    "hour": 10.333333333333332,
+    "gold": 60,
+    "mana": 63.48551999988554,
+    "energy": 100,
+    "xp": 0,
+    "level": 1,
+    "hp": 73,
+    "kills": {},
+    "world": 900624490,
+    "floor": 1,
+    "spell": "arcane_projectile",
+    "cost": {
+      "mana": 8,
+      "cooldown": 0.8
+    },
+    "cooldown": 10.628,
+    "clock": 9.828,
+    "bag": {
+      "item_seed_wheat": 4,
+      "item_seed_carrot": 2,
+      "fertilizer_simple": 1,
+      "item_animal_feed": 5,
+      "item_consumable_potion_hp_small": 1
+    },
+    "history": "Projetil Arcano · Stone Rat · −12 PV",
+    "dead": false
+  },
+  {
+    "action": "F · conjurar",
+    "seconds": 12.2,
+    "scene": "cave",
+    "day": 1,
+    "hour": 10.333333333333332,
+    "gold": 60,
+    "mana": 56.32599999999998,
+    "energy": 100,
+    "xp": 0,
+    "level": 1,
+    "hp": 64,
+    "kills": {},
+    "world": 900624490,
+    "floor": 1,
+    "spell": "arcane_projectile",
+    "cost": {
+      "mana": 8,
+      "cooldown": 0.8
+    },
+    "cooldown": 11.678600000143051,
+    "clock": 10.87860000014305,
+    "bag": {
+      "item_seed_wheat": 4,
+      "item_seed_carrot": 2,
+      "fertilizer_simple": 1,
+      "item_animal_feed": 5,
+      "item_consumable_potion_hp_small": 1
+    },
+    "history": "Projetil Arcano · Stone Rat · −12 PV",
+    "dead": false
+  },
+  {
+    "action": "F · conjurar",
+    "seconds": 13.3,
+    "scene": "cave",
+    "day": 1,
+    "hour": 10.499999999999998,
+    "gold": 60,
+    "mana": 49.284799999999976,
+    "energy": 100,
+    "xp": 13,
+    "level": 1,
+    "hp": 64,
+    "kills": {
+      "enemy_stone_rat": 1
+    },
+    "world": 900624490,
+    "floor": 1,
+    "spell": "arcane_projectile",
+    "cost": {
+      "mana": 8,
+      "cooldown": 0.8
+    },
+    "cooldown": 12.877100000143049,
+    "clock": 12.077100000143048,
+    "bag": {
+      "item_seed_wheat": 4,
+      "item_seed_carrot": 2,
+      "fertilizer_simple": 1,
+      "item_animal_feed": 5,
+      "item_consumable_potion_hp_small": 1,
+      "item_material_leather": 1,
+      "item_material_sinew": 2
+    },
+    "history": "Projetil Arcano · Stone Rat derrotado · +13 XP",
+    "dead": false
+  },
+  {
+    "action": "Continuar campanha pelo título",
+    "seconds": 13.9,
+    "scene": "cave",
+    "day": 1,
+    "hour": 10.499999999999998,
+    "gold": 60,
+    "mana": 49.52575999984739,
+    "energy": 100,
+    "xp": 13,
+    "level": 1,
+    "hp": 64,
+    "kills": {
+      "enemy_stone_rat": 1
+    },
+    "world": 900624490,
+    "floor": 1,
+    "spell": "arcane_projectile",
+    "cost": {
+      "mana": 8,
+      "cooldown": 0.8
+    },
+    "cooldown": 12.877100000143049,
+    "clock": 12.378299999952311,
+    "bag": {
+      "item_seed_wheat": 4,
+      "item_seed_carrot": 2,
+      "fertilizer_simple": 1,
+      "item_animal_feed": 5,
+      "item_consumable_potion_hp_small": 1,
+      "item_material_leather": 1,
+      "item_material_sinew": 2
+    },
+    "history": "Projetil Arcano · Stone Rat derrotado · +13 XP",
+    "dead": false
+  },
+  {
+    "action": "Dormir na fazenda e recuperar mana",
+    "seconds": 23,
+    "scene": "farm",
+    "day": 2,
+    "hour": 8,
+    "gold": 60,
+    "mana": 100,
+    "energy": 100,
+    "xp": 13,
+    "level": 1,
+    "hp": 100,
+    "kills": {
+      "enemy_stone_rat": 1
+    },
+    "world": 900624490,
+    "floor": 1,
+    "spell": "arcane_projectile",
+    "cost": {
+      "mana": 8,
+      "cooldown": 0.8
+    },
+    "cooldown": 12.877100000143049,
+    "clock": 21.14309999990462,
+    "bag": {
+      "item_seed_wheat": 4,
+      "item_seed_carrot": 2,
+      "fertilizer_simple": 1,
+      "item_animal_feed": 5,
+      "item_consumable_potion_hp_small": 1,
+      "item_material_leather": 1,
+      "item_material_sinew": 2
+    },
+    "history": "Dia 2 · Você descansou.",
+    "dead": false
+  }
+]

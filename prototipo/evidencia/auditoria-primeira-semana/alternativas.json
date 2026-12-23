@@ -1,0 +1,44 @@
+[
+  {
+    "choice": "ler",
+    "blocked": [
+      "Busque a encomenda de sementes nos Serviços da cidade e entregue a Pip. · 0/1",
+      "Busque a encomenda de sementes nos Serviços da cidade e entregue a Pip. · 0/1"
+    ],
+    "first": "No verso, alguém escreveu à mão: “sementes pintadas, para a casa do portão sul”. Pip pega a ficha de volta devagar. Pedido entregue · +33 ouro e +8 amizade.",
+    "friend": 9,
+    "trust": 0,
+    "respect": 8,
+    "resentment": 20,
+    "last": "choice",
+    "d_trust": -13,
+    "d_respect": 0,
+    "d_resentment": 20,
+    "conversations": 1,
+    "result": "Você é o da fazenda, né?! Eu sou o guia. A primeira entrega é na Sylveth. A mochila tá meio rasgada, mas o endereço tá dentro.",
+    "gold": 33,
+    "repeated": 0,
+    "attempt": "Ação indisponível neste estado."
+  },
+  {
+    "choice": "devolver",
+    "blocked": [
+      "Busque a encomenda de sementes nos Serviços da cidade e entregue a Pip. · 0/1",
+      "Busque a encomenda de sementes nos Serviços da cidade e entregue a Pip. · 0/1"
+    ],
+    "first": "Pip guarda a ficha no bolso da frente, onde não rasga. “Obrigado. É de uma entrega que eu ainda não sei fazer.” Pedido entregue · +33 ouro e +8 amizade.",
+    "friend": 13,
+    "trust": 17,
+    "respect": 8,
+    "resentment": 0,
+    "last": "choice",
+    "d_trust": 4,
+    "d_respect": 0,
+    "d_resentment": 0,
+    "conversations": 1,
+    "result": "Você é o da fazenda, né?! Eu sou o guia. A primeira entrega é na Sylveth. A mochila tá meio rasgada, mas o endereço tá dentro.",
+    "gold": 33,
+    "repeated": 0,
+    "attempt": "Ação indisponível neste estado."
+  }
+]

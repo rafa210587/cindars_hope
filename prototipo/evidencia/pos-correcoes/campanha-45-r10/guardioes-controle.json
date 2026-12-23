@@ -1,0 +1,71 @@
+{
+  "floor85": {
+    "guardians": 0,
+    "checkpoint": true,
+    "descended": true
+  },
+  "floor90": {
+    "id": "enemy_void_herald",
+    "hp": 252,
+    "windup": 0.8,
+    "adds": [
+      "enemy_void_husk",
+      "enemy_void_husk"
+    ],
+    "nearPixels": 90,
+    "farPixels": 155,
+    "outsideAction": null,
+    "nominalXp": 3000,
+    "stabilizedBlackstone": 1,
+    "forgeUnlocked": true,
+    "checkpointUnlocked": true,
+    "descendedAndRestored": true
+  },
+  "saturated": {
+    "withDead": 2,
+    "withLiving": 0,
+    "totalRecords": 68
+  },
+  "otherKits": [
+    {
+      "floor": 20,
+      "action": "action_fungal_patriarch_special",
+      "adds": [
+        "enemy_spore_crawler",
+        "enemy_spore_crawler"
+      ]
+    },
+    {
+      "floor": 30,
+      "action": "action_rimelock_colossus_special",
+      "adds": [
+        "enemy_frost_wisp",
+        "enemy_frost_wisp"
+      ]
+    },
+    {
+      "floor": 60,
+      "action": "action_gravedelver_artificer_lord_special",
+      "adds": [
+        "enemy_construct_sentry",
+        "enemy_construct_sentry"
+      ]
+    },
+    {
+      "floor": 80,
+      "action": "action_abyssal_gatekeeper_special",
+      "adds": [
+        "enemy_abyssal_lurker",
+        "enemy_abyssal_lurker"
+      ]
+    },
+    {
+      "floor": 100,
+      "action": "action_draconic_elder_special",
+      "adds": [
+        "enemy_draconic_wyrmling",
+        "enemy_draconic_wyrmling"
+      ]
+    }
+  ]
+}

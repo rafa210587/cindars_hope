@@ -1,0 +1,40 @@
+{
+  "held": {
+    "held": true,
+    "energy": 100,
+    "arrows": 15,
+    "heading": "right",
+    "selected": "costas",
+    "foes": [
+      {
+        "id": "frente",
+        "hp": 1000
+      },
+      {
+        "id": "costas",
+        "hp": 1000
+      }
+    ],
+    "cooldown": 0,
+    "clock": 0.30290000009536744
+  },
+  "released": {
+    "held": false,
+    "energy": 74,
+    "arrows": 14,
+    "heading": "right",
+    "selected": "costas",
+    "foes": [
+      {
+        "id": "frente",
+        "hp": 978
+      },
+      {
+        "id": "costas",
+        "hp": 1000
+      }
+    ],
+    "cooldown": 7.7952999999523165,
+    "clock": 1.7952999999523163
+  }
+}

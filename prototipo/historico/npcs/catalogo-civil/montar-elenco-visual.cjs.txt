@@ -1,0 +1,21 @@
+'use strict';
+const fs=require('node:fs'),assert=require('node:assert/strict'),{execFileSync}=require('node:child_process');
+require('../../evidencia/elenco-rig/elenco.js');
+const out='prototipo/evidencia/elenco-visual/',bin='Library/revisao-codecs/imageio_ffmpeg/binaries/';
+const ff=bin+fs.readdirSync(bin).find(f=>f.endsWith('.exe'));
+fs.mkdirSync(out,{recursive:true});
+const jobs={guard:'Guarda',craft:'Fabricação',listen:'Atendimento',examine:'Inspeção',tend:'Cuidados',cook:'Cozinha',play:'Música',read:'Leitura',trade:'Comércio',deliver:'Entrega',fish:'Pesca'};
+const index={};
+for(const {key} of elencoEquipado){
+ const round={npc_hess:'prisma/',npc_mella:'flexao/',npc_orlan:'acabamento/'}[key]||'';
+ const folder='Library/Cortes29/'+round+'depois/'+key+'/';
+ const {work,frames}=JSON.parse(fs.readFileSync(folder+'dados.json'));
+ assert.equal(frames.length,384);
+ assert(jobs[work]&&frames.every(({bounds:[l,t,r,b]})=>l>36&&r<163&&t>36&&b<163),key);
+ index[key]=jobs[work];
+ for(const action of ['andar','oficio']){
+   execFileSync(ff,['-v','error','-y','-i',folder+action+'%d.png','-filter_threads','1','-vf','untile=8x3,crop=128:128:36:36,tile=12x16','-frames:v','1',out+key+'-'+action+'.png']);
+ }
+}
+fs.writeFileSync(out+'oficios.js','globalThis.oficios='+JSON.stringify(index,null,1)+';\n');
+console.log(Object.keys(index).length,'personagens');

@@ -1,0 +1,2702 @@
+[
+  {
+    "floor": 68,
+    "rotation": "fogo",
+    "cfg": {
+      "id": "128-68-enemy_undead_lich_acolyte0",
+      "gear": "weapon_staff_meteoric",
+      "worn": {
+        "armor": "item_armor_robe_meteoric",
+        "ring": "item_acc_ring_alihana",
+        "amulet": "item_acc_amulet_senya"
+      },
+      "points": 0,
+      "spell": "spell_fireball",
+      "slots": [
+        "skill_magic_fire_spark",
+        "skill_magic_toxic_cloud",
+        "skill_magic_lightning_chain",
+        "skill_magic_elemental_ward"
+      ],
+      "place": [
+        0.5416666666666667,
+        0.2421875
+      ],
+      "population": 56
+    },
+    "inputs": [
+      {
+        "t": 64616.851200041565,
+        "k": "f"
+      },
+      {
+        "t": 64616.95360004166,
+        "k": "a"
+      },
+      {
+        "t": 64616.95360004166,
+        "k": "2"
+      },
+      {
+        "t": 64617.25300004152,
+        "k": "a"
+      },
+      {
+        "t": 64617.25300004152,
+        "k": "Space"
+      },
+      {
+        "t": 64617.25300004152,
+        "k": "3"
+      },
+      {
+        "t": 64617.40750004152,
+        "k": "s"
+      },
+      {
+        "t": 64617.40750004152,
+        "k": "1"
+      },
+      {
+        "t": 64617.71050004152,
+        "k": "s"
+      },
+      {
+        "t": 64618.007100041665,
+        "k": "w"
+      },
+      {
+        "t": 64618.007100041665,
+        "k": "f"
+      },
+      {
+        "t": 64618.15400004152,
+        "k": "w"
+      },
+      {
+        "t": 64618.453800041476,
+        "k": "w"
+      },
+      {
+        "t": 64618.60810004167,
+        "k": "s"
+      },
+      {
+        "t": 64618.903900041616,
+        "k": "s"
+      },
+      {
+        "t": 64618.903900041616,
+        "k": "Space"
+      },
+      {
+        "t": 64619.204100041665,
+        "k": "w"
+      },
+      {
+        "t": 64619.204100041665,
+        "k": "f"
+      },
+      {
+        "t": 64619.35540004162,
+        "k": "w"
+      },
+      {
+        "t": 64619.65480004148,
+        "k": "s"
+      },
+      {
+        "t": 64619.824500041526,
+        "k": "w"
+      },
+      {
+        "t": 64620.10500004153,
+        "k": "s"
+      },
+      {
+        "t": 64620.40260004167,
+        "k": "w"
+      },
+      {
+        "t": 64620.40260004167,
+        "k": "Space"
+      },
+      {
+        "t": 64620.55420004157,
+        "k": "w"
+      },
+      {
+        "t": 64620.55420004157,
+        "k": "1"
+      },
+      {
+        "t": 64620.851300041475,
+        "k": "s"
+      },
+      {
+        "t": 64621.01920004157,
+        "k": "w"
+      },
+      {
+        "t": 64621.30330004147,
+        "k": "w"
+      },
+      {
+        "t": 64621.603300041475,
+        "k": "w"
+      },
+      {
+        "t": 64621.75330004148,
+        "k": "w"
+      },
+      {
+        "t": 64622.051400041615,
+        "k": "w"
+      },
+      {
+        "t": 64622.051400041615,
+        "k": "Space"
+      },
+      {
+        "t": 64622.19640004161,
+        "k": "w"
+      },
+      {
+        "t": 64622.50170004156,
+        "k": "w"
+      },
+      {
+        "t": 64622.80220004156,
+        "k": "w"
+      },
+      {
+        "t": 64622.95490004161,
+        "k": "w"
+      },
+      {
+        "t": 64623.253900041615,
+        "k": "w"
+      }
+    ],
+    "hash": "e2cf6dd6cdd803c6de91a9a881a39ce4729ff8f4acc11f1dd21fd16c89fa2790",
+    "first": {
+      "clock": 64616.851200041565,
+      "hp": 100,
+      "vigor": 100,
+      "mana": 140,
+      "x": 0.5416666666666667,
+      "y": 0.2421875,
+      "foe": 480,
+      "action": "lichRaiseBones",
+      "dead": false,
+      "distance": 79.99999999999989,
+      "dx": 79.99999999999989,
+      "dy": 0,
+      "ammo": 61,
+      "target": "128-68-enemy_undead_lich_acolyte0",
+      "adds": 0,
+      "nearby": 7,
+      "ward": false,
+      "exposed": 0,
+      "floor": 68,
+      "run": 128,
+      "escape": "a",
+      "soon": 0.6999999999970896,
+      "iceReady": true,
+      "fireReady": true,
+      "spellReady": true,
+      "slotReady": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "barrier": 0,
+      "wardHits": 1
+    },
+    "last": {
+      "clock": 64623.40240004162,
+      "hp": 0,
+      "vigor": 88.2988000001907,
+      "mana": 8,
+      "x": 0.521585564778645,
+      "y": 0.24083650146484376,
+      "foe": 261,
+      "action": "",
+      "dead": true,
+      "distance": 141.71615730778822,
+      "dx": 141.68914500000255,
+      "dy": 2.7668449999999893,
+      "ammo": 0,
+      "target": "128-68-enemy_undead_lich_acolyte0",
+      "adds": 3,
+      "nearby": 9,
+      "ward": false,
+      "exposed": 0,
+      "floor": 68,
+      "run": 128,
+      "escape": "w",
+      "soon": 0.44929999994201353,
+      "iceReady": true,
+      "fireReady": true,
+      "spellReady": true,
+      "slotReady": [
+        false,
+        false,
+        false,
+        true
+      ],
+      "barrier": 0,
+      "wardHits": 1
+    },
+    "events": [
+      {
+        "t": 0,
+        "actor": "128-68-enemy_undead_lich_acolyte0",
+        "target": "player",
+        "kind": "windup",
+        "art": "lichRaiseBones"
+      },
+      {
+        "t": 0.10240000009798678,
+        "actor": "player",
+        "target": "128-68-enemy_undead_lich_acolyte0",
+        "kind": "magic",
+        "art": "spell_fireball"
+      },
+      {
+        "t": 0.10240000009798678,
+        "actor": "player",
+        "target": "128-68-enemy_undead_lich_acolyte0",
+        "kind": "impact",
+        "art": "spell_fireball",
+        "amount": 33
+      },
+      {
+        "t": 0.40179999995598337,
+        "target": "128-68-enemy_undead_lich_acolyte0",
+        "kind": "impact",
+        "art": "skill_magic_toxic_cloud",
+        "amount": 9
+      },
+      {
+        "t": 0.5562999999528984,
+        "actor": "player",
+        "target": "128-68-enemy_undead_lich_acolyte0",
+        "kind": "magic",
+        "art": "skill_magic_lightning_chain"
+      },
+      {
+        "t": 0.5562999999528984,
+        "actor": "player",
+        "target": "128-68-enemy_undead_lich_acolyte0",
+        "kind": "impact",
+        "art": "skill_magic_lightning_chain",
+        "amount": 18
+      },
+      {
+        "t": 0.5562999999528984,
+        "actor": "128-68-enemy_undead_lich_acolyte0",
+        "target": "128-68-e29",
+        "kind": "impact",
+        "art": "skill_magic_lightning_chain",
+        "amount": 12
+      },
+      {
+        "t": 0.859299999952782,
+        "actor": "player",
+        "target": "128-68-enemy_undead_lich_acolyte0",
+        "kind": "magic",
+        "art": "skill_magic_fire_spark"
+      },
+      {
+        "t": 0.859299999952782,
+        "actor": "player",
+        "target": "128-68-enemy_undead_lich_acolyte0",
+        "kind": "impact",
+        "art": "skill_magic_fire_spark",
+        "amount": 27
+      },
+      {
+        "t": 0.859299999952782,
+        "actor": "128-68-enemy_undead_lich_acolyte0",
+        "target": "lichRaiseBones",
+        "kind": "release",
+        "art": "lichRaiseBones"
+      },
+      {
+        "t": 1.3027999999540043,
+        "actor": "player",
+        "target": "128-68-enemy_undead_lich_acolyte0",
+        "kind": "magic",
+        "art": "spell_fireball"
+      },
+      {
+        "t": 1.3027999999540043,
+        "actor": "player",
+        "target": "128-68-enemy_undead_lich_acolyte0",
+        "kind": "impact",
+        "art": "spell_fireball",
+        "amount": 40
+      },
+      {
+        "t": 1.3027999999540043,
+        "target": "128-68-enemy_undead_lich_acolyte0",
+        "kind": "impact",
+        "art": "skill_magic_toxic_cloud",
+        "amount": 11
+      },
+      {
+        "t": 1.6025999999110354,
+        "actor": "128-68-enemy_undead_lich_acolyte0",
+        "target": "player",
+        "kind": "windup",
+        "art": "action_undead_lich_acolyte_ranged"
+      },
+      {
+        "t": 2.202700000052573,
+        "actor": "128-68-e48",
+        "target": "player",
+        "kind": "impact",
+        "art": "action_runic_warbeast_special",
+        "amount": 39
+      },
+      {
+        "t": 2.3529000000999076,
+        "target": "128-68-enemy_undead_lich_acolyte0",
+        "kind": "impact",
+        "art": "skill_magic_toxic_cloud",
+        "amount": 9
+      },
+      {
+        "t": 2.50420000005397,
+        "actor": "player",
+        "target": "128-68-enemy_undead_lich_acolyte0",
+        "kind": "magic",
+        "art": "spell_fireball"
+      },
+      {
+        "t": 2.50420000005397,
+        "actor": "player",
+        "target": "128-68-enemy_undead_lich_acolyte0",
+        "kind": "impact",
+        "art": "spell_fireball",
+        "amount": 33
+      },
+      {
+        "t": 2.50420000005397,
+        "actor": "128-68-enemy_undead_lich_acolyte0",
+        "target": "action_undead_lich_acolyte_ranged",
+        "kind": "release",
+        "art": "action_undead_lich_acolyte_ranged"
+      },
+      {
+        "t": 3.2537999999622116,
+        "target": "128-68-enemy_undead_lich_acolyte0",
+        "kind": "impact",
+        "art": "skill_magic_toxic_cloud",
+        "amount": 12
+      },
+      {
+        "t": 3.2537999999622116,
+        "actor": "128-68-e31",
+        "target": "player",
+        "kind": "impact",
+        "art": "action_corrupted_orc_champion_melee",
+        "amount": 11
+      },
+      {
+        "t": 4.000099999910162,
+        "actor": "player",
+        "target": "128-68-enemy_undead_lich_acolyte0",
+        "kind": "magic",
+        "art": "skill_magic_fire_spark"
+      },
+      {
+        "t": 4.000099999910162,
+        "actor": "player",
+        "target": "128-68-enemy_undead_lich_acolyte0",
+        "kind": "impact",
+        "art": "skill_magic_fire_spark",
+        "amount": 27
+      },
+      {
+        "t": 5.345200000047043,
+        "actor": "128-68-e46",
+        "target": "player",
+        "kind": "impact",
+        "art": "action_runic_warbeast_melee",
+        "amount": 10
+      },
+      {
+        "t": 5.345200000047043,
+        "actor": "128-68-enemy_undead_lich_acolyte0",
+        "target": "player",
+        "kind": "windup",
+        "art": "action_undead_lich_acolyte_ranged"
+      },
+      {
+        "t": 6.252099999903294,
+        "actor": "128-68-enemy_undead_lich_acolyte0",
+        "target": "action_undead_lich_acolyte_ranged",
+        "kind": "release",
+        "art": "action_undead_lich_acolyte_ranged"
+      },
+      {
+        "t": 6.551200000052631,
+        "actor": "128-68-e31",
+        "target": "player",
+        "kind": "impact",
+        "art": "action_corrupted_orc_champion_special",
+        "amount": 40
+      }
+    ],
+    "rows": [
+      {
+        "clock": 64616.851200041565,
+        "hp": 100,
+        "vigor": 100,
+        "mana": 140,
+        "x": 0.5416666666666667,
+        "y": 0.2421875,
+        "foe": 480,
+        "action": "lichRaiseBones",
+        "dead": false,
+        "distance": 79.99999999999989,
+        "dx": 79.99999999999989,
+        "dy": 0,
+        "ammo": 61,
+        "target": "128-68-enemy_undead_lich_acolyte0",
+        "adds": 0,
+        "nearby": 7,
+        "ward": false,
+        "exposed": 0,
+        "floor": 68,
+        "run": 128,
+        "escape": "a",
+        "soon": 0.6999999999970896,
+        "iceReady": true,
+        "fireReady": true,
+        "spellReady": true,
+        "slotReady": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "barrier": 0,
+        "wardHits": 1
+      },
+      {
+        "clock": 64616.95360004166,
+        "hp": 100,
+        "vigor": 100,
+        "mana": 112,
+        "x": 0.5416666666666667,
+        "y": 0.2421875,
+        "foe": 447,
+        "action": "lichRaiseBones",
+        "dead": false,
+        "distance": 79.99999999999989,
+        "dx": 79.99999999999989,
+        "dy": 0,
+        "ammo": 61,
+        "target": "128-68-enemy_undead_lich_acolyte0",
+        "adds": 0,
+        "nearby": 7,
+        "ward": false,
+        "exposed": 0,
+        "floor": 68,
+        "run": 128,
+        "escape": "a",
+        "soon": 0.5975999998991028,
+        "iceReady": false,
+        "fireReady": true,
+        "spellReady": false,
+        "slotReady": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "barrier": 0,
+        "wardHits": 1
+      },
+      {
+        "clock": 64617.25300004152,
+        "hp": 100,
+        "vigor": 100,
+        "mana": 94,
+        "x": 0.5395024918619793,
+        "y": 0.2421875,
+        "foe": 438,
+        "action": "lichRaiseBones",
+        "dead": false,
+        "distance": 86.64834499999972,
+        "dx": 86.64834499999972,
+        "dy": 0,
+        "ammo": 61,
+        "target": "128-68-enemy_undead_lich_acolyte0",
+        "adds": 0,
+        "nearby": 7,
+        "ward": false,
+        "exposed": 0,
+        "floor": 68,
+        "run": 128,
+        "escape": "a",
+        "soon": 0.29820000004110625,
+        "iceReady": false,
+        "fireReady": true,
+        "spellReady": false,
+        "slotReady": [
+          true,
+          false,
+          true,
+          true
+        ],
+        "barrier": 0,
+        "wardHits": 1
+      },
+      {
+        "clock": 64617.40750004152,
+        "hp": 100,
+        "vigor": 94.309,
+        "mana": 72,
+        "x": 0.5179855647786451,
+        "y": 0.2421875,
+        "foe": 420,
+        "action": "lichRaiseBones",
+        "dead": false,
+        "distance": 152.74834500000236,
+        "dx": 152.74834500000236,
+        "dy": 0,
+        "ammo": 61,
+        "target": "128-68-enemy_undead_lich_acolyte0",
+        "adds": 0,
+        "nearby": 8,
+        "ward": false,
+        "exposed": 0,
+        "floor": 68,
+        "run": 128,
+        "escape": "s",
+        "soon": 0.14370000004419126,
+        "iceReady": false,
+        "fireReady": true,
+        "spellReady": false,
+        "slotReady": [
+          true,
+          false,
+          false,
+          true
+        ],
+        "barrier": 0,
+        "wardHits": 1
+      },
+      {
+        "clock": 64617.71050004152,
+        "hp": 100,
+        "vigor": 94.91499999999999,
+        "mana": 61,
+        "x": 0.5179855647786451,
+        "y": 0.24810161132812503,
+        "foe": 393,
+        "action": "",
+        "dead": false,
+        "distance": 153.22780383027666,
+        "dx": 152.74834500000236,
+        "dy": -12.112100000000055,
+        "ammo": 61,
+        "target": "128-68-enemy_undead_lich_acolyte0",
+        "adds": 3,
+        "nearby": 12,
+        "ward": false,
+        "exposed": 0,
+        "floor": 68,
+        "run": 128,
+        "escape": "s",
+        "soon": 0.2917999999554013,
+        "iceReady": false,
+        "fireReady": true,
+        "spellReady": false,
+        "slotReady": [
+          false,
+          false,
+          false,
+          true
+        ],
+        "barrier": 0,
+        "wardHits": 1
+      },
+      {
+        "clock": 64618.15400004152,
+        "hp": 100,
+        "vigor": 95.80199999999999,
+        "mana": 35,
+        "x": 0.5179855647786451,
+        "y": 0.24811342773437503,
+        "foe": 342,
+        "action": "",
+        "dead": false,
+        "distance": 153.22971865121252,
+        "dx": 152.74834500000236,
+        "dy": -12.136300000000062,
+        "ammo": 61,
+        "target": "128-68-enemy_undead_lich_acolyte0",
+        "adds": 3,
+        "nearby": 12,
+        "ward": false,
+        "exposed": 0,
+        "floor": 68,
+        "run": 128,
+        "escape": "w",
+        "soon": 0.2917999999554013,
+        "iceReady": false,
+        "fireReady": true,
+        "spellReady": false,
+        "slotReady": [
+          false,
+          false,
+          false,
+          true
+        ],
+        "barrier": 0,
+        "wardHits": 1
+      },
+      {
+        "clock": 64618.453800041476,
+        "hp": 100,
+        "vigor": 96.40159999990463,
+        "mana": 35,
+        "x": 0.5179855647786451,
+        "y": 0.24432449707031254,
+        "foe": 342,
+        "action": "action_undead_lich_acolyte_ranged",
+        "dead": false,
+        "distance": 152.8110312287848,
+        "dx": 152.74834500000236,
+        "dy": -4.376570000000072,
+        "ammo": 61,
+        "target": "128-68-enemy_undead_lich_acolyte0",
+        "adds": 3,
+        "nearby": 12,
+        "ward": false,
+        "exposed": 0,
+        "floor": 68,
+        "run": 128,
+        "escape": "w",
+        "soon": 0.453300000190211,
+        "iceReady": false,
+        "fireReady": true,
+        "spellReady": false,
+        "slotReady": [
+          false,
+          false,
+          false,
+          true
+        ],
+        "barrier": 0,
+        "wardHits": 1
+      },
+      {
+        "clock": 64619.05390004162,
+        "hp": 61,
+        "vigor": 97.60180000019074,
+        "mana": 38,
+        "x": 0.521585564778645,
+        "y": 0.24684603027343752,
+        "foe": 342,
+        "action": "action_undead_lich_acolyte_ranged",
+        "dead": false,
+        "distance": 142.0099932923055,
+        "dx": 141.68914500000255,
+        "dy": -9.540670000000034,
+        "ammo": 61,
+        "target": "128-68-enemy_undead_lich_acolyte0",
+        "adds": 3,
+        "nearby": 13,
+        "ward": false,
+        "exposed": 0,
+        "floor": 68,
+        "run": 128,
+        "escape": "s",
+        "soon": 0.19989999986137263,
+        "iceReady": true,
+        "fireReady": true,
+        "spellReady": true,
+        "slotReady": [
+          false,
+          false,
+          false,
+          true
+        ],
+        "barrier": 0,
+        "wardHits": 1
+      },
+      {
+        "clock": 64619.204100041665,
+        "hp": 61,
+        "vigor": 91.9022000002861,
+        "mana": 38,
+        "x": 0.521585564778645,
+        "y": 0.2525861111886161,
+        "foe": 333,
+        "action": "action_undead_lich_acolyte_ranged",
+        "dead": false,
+        "distance": 143.2806636554324,
+        "dx": 141.68914500000255,
+        "dy": -21.296355714285824,
+        "ammo": 61,
+        "target": "128-68-enemy_undead_lich_acolyte0",
+        "adds": 3,
+        "nearby": 13,
+        "ward": false,
+        "exposed": 0,
+        "floor": 68,
+        "run": 128,
+        "escape": "w",
+        "soon": 0.049699999814038165,
+        "iceReady": true,
+        "fireReady": true,
+        "spellReady": true,
+        "slotReady": [
+          false,
+          false,
+          false,
+          true
+        ],
+        "barrier": 0,
+        "wardHits": 1
+      },
+      {
+        "clock": 64619.35540004162,
+        "hp": 61,
+        "vigor": 92.20480000019073,
+        "mana": 10,
+        "x": 0.521585564778645,
+        "y": 0.2476645779854911,
+        "foe": 300,
+        "action": "",
+        "dead": false,
+        "distance": 142.13245987363035,
+        "dx": 141.68914500000255,
+        "dy": -11.217055714285777,
+        "ammo": 61,
+        "target": "128-68-enemy_undead_lich_acolyte0",
+        "adds": 3,
+        "nearby": 12,
+        "ward": false,
+        "exposed": 0,
+        "floor": 68,
+        "run": 128,
+        "escape": "w",
+        "soon": 0.6487000000488479,
+        "iceReady": false,
+        "fireReady": true,
+        "spellReady": false,
+        "slotReady": [
+          false,
+          false,
+          false,
+          true
+        ],
+        "barrier": 0,
+        "wardHits": 1
+      },
+      {
+        "clock": 64620.10500004153,
+        "hp": 50,
+        "vigor": 93.704,
+        "mana": 12,
+        "x": 0.521585564778645,
+        "y": 0.24657658238002242,
+        "foe": 288,
+        "action": "",
+        "dead": false,
+        "distance": 141.97398729421724,
+        "dx": 141.68914500000255,
+        "dy": -8.988840714285914,
+        "ammo": 61,
+        "target": "128-68-enemy_undead_lich_acolyte0",
+        "adds": 3,
+        "nearby": 12,
+        "ward": false,
+        "exposed": 0,
+        "floor": 68,
+        "run": 128,
+        "escape": "s",
+        "soon": 0.34979999995266553,
+        "iceReady": false,
+        "fireReady": true,
+        "spellReady": false,
+        "slotReady": [
+          false,
+          false,
+          false,
+          true
+        ],
+        "barrier": 0,
+        "wardHits": 1
+      },
+      {
+        "clock": 64620.851300041475,
+        "hp": 50,
+        "vigor": 89.19659999990462,
+        "mana": 1,
+        "x": 0.521585564778645,
+        "y": 0.24084240966796877,
+        "foe": 261,
+        "action": "",
+        "dead": false,
+        "distance": 141.71592158556768,
+        "dx": 141.68914500000255,
+        "dy": 2.754744999999957,
+        "ammo": 61,
+        "target": "128-68-enemy_undead_lich_acolyte0",
+        "adds": 3,
+        "nearby": 12,
+        "ward": false,
+        "exposed": 0,
+        "floor": 68,
+        "run": 128,
+        "escape": "s",
+        "soon": 0.05370000005495967,
+        "iceReady": true,
+        "fireReady": true,
+        "spellReady": true,
+        "slotReady": [
+          false,
+          false,
+          false,
+          true
+        ],
+        "barrier": 0,
+        "wardHits": 1
+      },
+      {
+        "clock": 64622.19640004161,
+        "hp": 40,
+        "vigor": 91.88680000019072,
+        "mana": 6,
+        "x": 0.521585564778645,
+        "y": 0.24083650146484376,
+        "foe": 261,
+        "action": "action_undead_lich_acolyte_ranged",
+        "dead": false,
+        "distance": 141.71615730778822,
+        "dx": 141.68914500000255,
+        "dy": 2.7668449999999893,
+        "ammo": 61,
+        "target": "128-68-enemy_undead_lich_acolyte0",
+        "adds": 3,
+        "nearby": 10,
+        "ward": false,
+        "exposed": 0,
+        "floor": 68,
+        "run": 128,
+        "escape": "w",
+        "soon": 0.5568999998649815,
+        "iceReady": true,
+        "fireReady": true,
+        "spellReady": true,
+        "slotReady": [
+          false,
+          false,
+          false,
+          true
+        ],
+        "barrier": 0,
+        "wardHits": 1
+      },
+      {
+        "clock": 64623.10330004147,
+        "hp": 40,
+        "vigor": 87.7005999999046,
+        "mana": 8,
+        "x": 0.521585564778645,
+        "y": 0.24083650146484376,
+        "foe": 261,
+        "action": "",
+        "dead": false,
+        "distance": 141.71615730778822,
+        "dx": 141.68914500000255,
+        "dy": 2.7668449999999893,
+        "ammo": 61,
+        "target": "128-68-enemy_undead_lich_acolyte0",
+        "adds": 3,
+        "nearby": 9,
+        "ward": false,
+        "exposed": 0,
+        "floor": 68,
+        "run": 128,
+        "escape": "w",
+        "soon": 0.1510000000052969,
+        "iceReady": true,
+        "fireReady": true,
+        "spellReady": true,
+        "slotReady": [
+          false,
+          false,
+          false,
+          true
+        ],
+        "barrier": 0,
+        "wardHits": 1
+      },
+      {
+        "clock": 64623.40240004162,
+        "hp": 0,
+        "vigor": 88.2988000001907,
+        "mana": 8,
+        "x": 0.521585564778645,
+        "y": 0.24083650146484376,
+        "foe": 261,
+        "action": "",
+        "dead": true,
+        "distance": 141.71615730778822,
+        "dx": 141.68914500000255,
+        "dy": 2.7668449999999893,
+        "ammo": 0,
+        "target": "128-68-enemy_undead_lich_acolyte0",
+        "adds": 3,
+        "nearby": 9,
+        "ward": false,
+        "exposed": 0,
+        "floor": 68,
+        "run": 128,
+        "escape": "w",
+        "soon": 0.44929999994201353,
+        "iceReady": true,
+        "fireReady": true,
+        "spellReady": true,
+        "slotReady": [
+          false,
+          false,
+          false,
+          true
+        ],
+        "barrier": 0,
+        "wardHits": 1
+      }
+    ]
+  },
+  {
+    "floor": 70,
+    "rotation": "fogo",
+    "cfg": {
+      "id": "128-70-enemy_gnome_wargolem0",
+      "gear": "weapon_staff_meteoric",
+      "worn": {
+        "armor": "item_armor_robe_meteoric",
+        "ring": "item_acc_ring_alihana",
+        "amulet": "item_acc_amulet_senya"
+      },
+      "points": 0,
+      "spell": "spell_fireball",
+      "slots": [
+        "skill_magic_fire_spark",
+        "skill_magic_toxic_cloud",
+        "skill_magic_lightning_chain",
+        "skill_magic_elemental_ward"
+      ],
+      "place": [
+        0.7395833333333334,
+        0.7421875
+      ],
+      "population": 57
+    },
+    "inputs": [
+      {
+        "t": 64616.842900041614,
+        "k": "f"
+      },
+      {
+        "t": 64616.946900041614,
+        "k": "a"
+      },
+      {
+        "t": 64616.946900041614,
+        "k": "2"
+      },
+      {
+        "t": 64617.24910004166,
+        "k": "a"
+      },
+      {
+        "t": 64617.24910004166,
+        "k": "Space"
+      },
+      {
+        "t": 64617.24910004166,
+        "k": "3"
+      },
+      {
+        "t": 64617.434300041714,
+        "k": "w"
+      },
+      {
+        "t": 64617.434300041714,
+        "k": "1"
+      },
+      {
+        "t": 64617.69840004162,
+        "k": "w"
+      },
+      {
+        "t": 64617.998800041714,
+        "k": "a"
+      },
+      {
+        "t": 64617.998800041714,
+        "k": "f"
+      },
+      {
+        "t": 64618.293500041764,
+        "k": "w"
+      },
+      {
+        "t": 64618.44180004171,
+        "k": "w"
+      },
+      {
+        "t": 64618.74150004176,
+        "k": "w"
+      },
+      {
+        "t": 64618.74150004176,
+        "k": "Space"
+      },
+      {
+        "t": 64618.895900041614,
+        "k": "a"
+      },
+      {
+        "t": 64619.19210004166,
+        "k": "a"
+      },
+      {
+        "t": 64619.19210004166,
+        "k": "f"
+      },
+      {
+        "t": 64619.492900041616,
+        "k": "w"
+      },
+      {
+        "t": 64619.64150004176,
+        "k": "d"
+      },
+      {
+        "t": 64619.94250004176,
+        "k": "d"
+      },
+      {
+        "t": 64620.09360004167,
+        "k": "d"
+      },
+      {
+        "t": 64620.392500041766,
+        "k": "d"
+      },
+      {
+        "t": 64620.392500041766,
+        "k": "Space"
+      },
+      {
+        "t": 64620.55970004181,
+        "k": "d"
+      },
+      {
+        "t": 64620.55970004181,
+        "k": "1"
+      },
+      {
+        "t": 64620.84350004177,
+        "k": "d"
+      },
+      {
+        "t": 64620.99200004177,
+        "k": "d"
+      },
+      {
+        "t": 64621.29220004182,
+        "k": "d"
+      },
+      {
+        "t": 64621.59140004162,
+        "k": "d"
+      },
+      {
+        "t": 64621.74170004181,
+        "k": "d"
+      },
+      {
+        "t": 64622.042000041765,
+        "k": "d"
+      },
+      {
+        "t": 64622.19330004172,
+        "k": "d"
+      },
+      {
+        "t": 64622.49400004176,
+        "k": "d"
+      },
+      {
+        "t": 64622.64310004167,
+        "k": "s"
+      },
+      {
+        "t": 64622.64310004167,
+        "k": "Space"
+      },
+      {
+        "t": 64622.94210004167,
+        "k": "s"
+      },
+      {
+        "t": 64623.24260004167,
+        "k": "s"
+      },
+      {
+        "t": 64623.39180004172,
+        "k": "s"
+      },
+      {
+        "t": 64623.69270004181,
+        "k": "w"
+      },
+      {
+        "t": 64623.842900041614,
+        "k": "s"
+      },
+      {
+        "t": 64624.142700041804,
+        "k": "w"
+      },
+      {
+        "t": 64624.142700041804,
+        "k": "Space"
+      },
+      {
+        "t": 64624.142700041804,
+        "k": "1"
+      },
+      {
+        "t": 64624.447400041616,
+        "k": "a"
+      },
+      {
+        "t": 64624.447400041616,
+        "k": "1"
+      },
+      {
+        "t": 64624.59560004166,
+        "k": "a"
+      },
+      {
+        "t": 64624.59560004166,
+        "k": "1"
+      },
+      {
+        "t": 64624.89310004166,
+        "k": "a"
+      },
+      {
+        "t": 64624.89310004166,
+        "k": "1"
+      },
+      {
+        "t": 64625.04380004171,
+        "k": "a"
+      },
+      {
+        "t": 64625.04380004171,
+        "k": "1"
+      },
+      {
+        "t": 64625.34340004162,
+        "k": "d"
+      },
+      {
+        "t": 64625.64650004176,
+        "k": "d"
+      },
+      {
+        "t": 64625.79350004176,
+        "k": "d"
+      },
+      {
+        "t": 64625.79350004176,
+        "k": "Space"
+      },
+      {
+        "t": 64626.09340004162,
+        "k": "s"
+      },
+      {
+        "t": 64626.244900041616,
+        "k": "s"
+      },
+      {
+        "t": 64626.54340004161,
+        "k": "s"
+      },
+      {
+        "t": 64626.842600041666,
+        "k": "s"
+      },
+      {
+        "t": 64626.992900041616,
+        "k": "s"
+      },
+      {
+        "t": 64627.292700041806,
+        "k": "s"
+      },
+      {
+        "t": 64627.292700041806,
+        "k": "Space"
+      },
+      {
+        "t": 64627.44600004176,
+        "k": "s"
+      },
+      {
+        "t": 64627.742500041764,
+        "k": "s"
+      },
+      {
+        "t": 64627.89230004172,
+        "k": "s"
+      },
+      {
+        "t": 64628.19190004163,
+        "k": "d"
+      },
+      {
+        "t": 64628.342400041634,
+        "k": "d"
+      },
+      {
+        "t": 64628.64280004173,
+        "k": "s"
+      },
+      {
+        "t": 64628.942500041776,
+        "k": "d"
+      },
+      {
+        "t": 64629.092400041634,
+        "k": "d"
+      },
+      {
+        "t": 64629.092400041634,
+        "k": "Space"
+      },
+      {
+        "t": 64629.092400041634,
+        "k": "1"
+      },
+      {
+        "t": 64629.39220004183,
+        "k": "s"
+      },
+      {
+        "t": 64629.54160004169,
+        "k": "s"
+      },
+      {
+        "t": 64629.84310004169,
+        "k": "s"
+      },
+      {
+        "t": 64629.99100004179,
+        "k": "s"
+      },
+      {
+        "t": 64630.29260004169,
+        "k": "s"
+      },
+      {
+        "t": 64630.59270004184,
+        "k": "s"
+      },
+      {
+        "t": 64630.59270004184,
+        "k": "Space"
+      },
+      {
+        "t": 64630.74450004179,
+        "k": "s"
+      },
+      {
+        "t": 64631.0421000417,
+        "k": "s"
+      },
+      {
+        "t": 64631.19240004165,
+        "k": "w"
+      }
+    ],
+    "hash": "e2cf6dd6cdd803c6de91a9a881a39ce4729ff8f4acc11f1dd21fd16c89fa2790",
+    "first": {
+      "clock": 64616.842900041614,
+      "hp": 100,
+      "vigor": 100,
+      "mana": 140,
+      "x": 0.7395833333333334,
+      "y": 0.7421875,
+      "foe": 483,
+      "action": "wargolemSteam",
+      "dead": false,
+      "distance": 79.99999999999989,
+      "dx": 79.99999999999989,
+      "dy": 0,
+      "ammo": 61,
+      "target": "128-70-enemy_gnome_wargolem0",
+      "adds": 0,
+      "nearby": 3,
+      "ward": false,
+      "exposed": 0,
+      "floor": 70,
+      "run": 128,
+      "escape": "a",
+      "soon": 1.0999999999985448,
+      "iceReady": true,
+      "fireReady": true,
+      "spellReady": true,
+      "slotReady": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "barrier": 0,
+      "wardHits": 1
+    },
+    "last": {
+      "clock": 64631.49370004184,
+      "hp": 0,
+      "vigor": 74.48920000028616,
+      "mana": 4,
+      "x": 0.8201517433965793,
+      "y": 0.7717983677455358,
+      "foe": 299,
+      "action": "",
+      "dead": true,
+      "distance": 45.637312945778675,
+      "dx": -40.9751296871018,
+      "dy": -20.094852077985706,
+      "ammo": 0,
+      "target": "128-70-enemy_gnome_wargolem0",
+      "adds": 0,
+      "nearby": 10,
+      "ward": false,
+      "exposed": 0,
+      "floor": 70,
+      "run": 128,
+      "escape": "w",
+      "soon": null,
+      "iceReady": true,
+      "fireReady": true,
+      "spellReady": true,
+      "slotReady": [
+        false,
+        true,
+        true,
+        true
+      ],
+      "barrier": 0,
+      "wardHits": 1
+    },
+    "events": [
+      {
+        "t": 0,
+        "actor": "128-70-enemy_gnome_wargolem0",
+        "target": "player",
+        "kind": "windup",
+        "art": "wargolemSteam"
+      },
+      {
+        "t": 0.10399999999935972,
+        "actor": "player",
+        "target": "128-70-enemy_gnome_wargolem0",
+        "kind": "magic",
+        "art": "spell_fireball"
+      },
+      {
+        "t": 0.10399999999935972,
+        "actor": "player",
+        "target": "128-70-enemy_gnome_wargolem0",
+        "kind": "impact",
+        "art": "spell_fireball",
+        "amount": 23
+      },
+      {
+        "t": 0.40620000004855683,
+        "target": "128-70-enemy_gnome_wargolem0",
+        "kind": "impact",
+        "art": "skill_magic_toxic_cloud",
+        "amount": 8
+      },
+      {
+        "t": 0.5914000000993838,
+        "actor": "player",
+        "target": "128-70-enemy_gnome_wargolem0",
+        "kind": "magic",
+        "art": "skill_magic_lightning_chain"
+      },
+      {
+        "t": 0.5914000000993838,
+        "actor": "player",
+        "target": "128-70-enemy_gnome_wargolem0",
+        "kind": "impact",
+        "art": "skill_magic_lightning_chain",
+        "amount": 16
+      },
+      {
+        "t": 0.5914000000993838,
+        "actor": "128-70-enemy_gnome_wargolem0",
+        "target": "128-70-e35",
+        "kind": "impact",
+        "art": "skill_magic_lightning_chain",
+        "amount": 13
+      },
+      {
+        "t": 0.8555000000051223,
+        "actor": "player",
+        "target": "128-70-enemy_gnome_wargolem0",
+        "kind": "magic",
+        "art": "skill_magic_fire_spark"
+      },
+      {
+        "t": 0.8555000000051223,
+        "actor": "player",
+        "target": "128-70-enemy_gnome_wargolem0",
+        "kind": "impact",
+        "art": "skill_magic_fire_spark",
+        "amount": 19
+      },
+      {
+        "t": 1.1559000000997912,
+        "actor": "128-70-enemy_gnome_wargolem0",
+        "target": "wargolemSteam",
+        "kind": "release",
+        "art": "wargolemSteam"
+      },
+      {
+        "t": 1.301100000149745,
+        "actor": "128-70-enemy_gnome_wargolem0",
+        "target": "128-70-enemy_gnome_wargolem0",
+        "kind": "impact",
+        "art": "periodic",
+        "amount": 1
+      },
+      {
+        "t": 1.4506000001492794,
+        "actor": "player",
+        "target": "128-70-enemy_gnome_wargolem0",
+        "kind": "magic",
+        "art": "spell_fireball"
+      },
+      {
+        "t": 1.4506000001492794,
+        "actor": "player",
+        "target": "128-70-enemy_gnome_wargolem0",
+        "kind": "impact",
+        "art": "spell_fireball",
+        "amount": 28
+      },
+      {
+        "t": 1.5989000000990927,
+        "actor": "128-70-e36",
+        "target": "player",
+        "kind": "impact",
+        "art": "action_gnome_tinkerer_melee",
+        "amount": 5
+      },
+      {
+        "t": 2.3492000000478583,
+        "actor": "128-70-enemy_gnome_wargolem0",
+        "target": "128-70-enemy_gnome_wargolem0",
+        "kind": "impact",
+        "art": "periodic",
+        "amount": 1
+      },
+      {
+        "t": 2.650000000001455,
+        "actor": "player",
+        "target": "128-70-enemy_gnome_wargolem0",
+        "kind": "magic",
+        "art": "spell_fireball"
+      },
+      {
+        "t": 2.650000000001455,
+        "actor": "player",
+        "target": "128-70-enemy_gnome_wargolem0",
+        "kind": "impact",
+        "art": "spell_fireball",
+        "amount": 23
+      },
+      {
+        "t": 3.250700000055076,
+        "actor": "128-70-e38",
+        "target": "player",
+        "kind": "impact",
+        "art": "action_gnome_tinkerer_ranged",
+        "amount": 10
+      },
+      {
+        "t": 3.400500000010652,
+        "actor": "128-70-e29",
+        "target": "player",
+        "kind": "impact",
+        "art": "action_night_haunt_melee",
+        "amount": 12
+      },
+      {
+        "t": 3.400500000010652,
+        "actor": "128-70-enemy_gnome_wargolem0",
+        "target": "128-70-enemy_gnome_wargolem0",
+        "kind": "impact",
+        "art": "periodic",
+        "amount": 1
+      },
+      {
+        "t": 4.00060000015219,
+        "actor": "player",
+        "target": "128-70-enemy_gnome_wargolem0",
+        "kind": "magic",
+        "art": "skill_magic_fire_spark"
+      },
+      {
+        "t": 4.00060000015219,
+        "actor": "player",
+        "target": "128-70-enemy_gnome_wargolem0",
+        "kind": "impact",
+        "art": "skill_magic_fire_spark",
+        "amount": 19
+      },
+      {
+        "t": 4.449300000203948,
+        "actor": "128-70-enemy_gnome_wargolem0",
+        "target": "128-70-enemy_gnome_wargolem0",
+        "kind": "impact",
+        "art": "periodic",
+        "amount": 1
+      },
+      {
+        "t": 5.500100000150269,
+        "actor": "128-70-enemy_gnome_wargolem0",
+        "target": "128-70-enemy_gnome_wargolem0",
+        "kind": "impact",
+        "art": "periodic",
+        "amount": 1
+      },
+      {
+        "t": 6.251400000102876,
+        "actor": "128-70-enemy_gnome_wargolem0",
+        "target": "player",
+        "kind": "windup",
+        "art": "action_gnome_wargolem_special"
+      },
+      {
+        "t": 6.548900000103458,
+        "actor": "128-70-enemy_gnome_wargolem0",
+        "target": "128-70-enemy_gnome_wargolem0",
+        "kind": "impact",
+        "art": "periodic",
+        "amount": 1
+      },
+      {
+        "t": 7,
+        "actor": "128-70-enemy_gnome_wargolem0",
+        "target": "action_gnome_wargolem_special",
+        "kind": "release",
+        "art": "action_gnome_wargolem_special"
+      },
+      {
+        "t": 7.450300000193238,
+        "actor": "128-70-enemy_gnome_wargolem0",
+        "target": "player",
+        "kind": "impact",
+        "art": "action_gnome_wargolem_special",
+        "amount": 12
+      },
+      {
+        "t": 7.450300000193238,
+        "actor": "128-70-enemy_gnome_wargolem0",
+        "target": "action_gnome_wargolem_special",
+        "kind": "release",
+        "art": "action_gnome_wargolem_special"
+      },
+      {
+        "t": 7.901100000141014,
+        "actor": "128-70-enemy_gnome_wargolem0",
+        "target": "action_gnome_wargolem_special",
+        "kind": "release",
+        "art": "action_gnome_wargolem_special"
+      },
+      {
+        "t": 8.350500000000466,
+        "actor": "player",
+        "target": "128-70-enemy_gnome_wargolem0",
+        "kind": "magic",
+        "art": "skill_magic_fire_spark"
+      },
+      {
+        "t": 8.350500000000466,
+        "actor": "player",
+        "target": "128-70-enemy_gnome_wargolem0",
+        "kind": "impact",
+        "art": "skill_magic_fire_spark",
+        "amount": 23
+      },
+      {
+        "t": 8.50050000000192,
+        "actor": "128-70-e37",
+        "target": "player",
+        "kind": "impact",
+        "art": "action_gnome_tinkerer_ranged",
+        "amount": 10
+      },
+      {
+        "t": 8.803600000144797,
+        "actor": "128-70-e27",
+        "target": "player",
+        "kind": "impact",
+        "art": "action_night_haunt_special",
+        "amount": 12
+      },
+      {
+        "t": 11.949200000068231,
+        "actor": "128-70-e36",
+        "target": "player",
+        "kind": "impact",
+        "art": "action_gnome_tinkerer_melee",
+        "amount": 5
+      },
+      {
+        "t": 12.549300000217045,
+        "actor": "player",
+        "target": "128-70-enemy_gnome_wargolem0",
+        "kind": "magic",
+        "art": "skill_magic_fire_spark"
+      },
+      {
+        "t": 12.549300000217045,
+        "actor": "player",
+        "target": "128-70-enemy_gnome_wargolem0",
+        "kind": "impact",
+        "art": "skill_magic_fire_spark",
+        "amount": 19
+      },
+      {
+        "t": 13.449700000077428,
+        "actor": "128-70-e35",
+        "target": "player",
+        "kind": "impact",
+        "art": "action_gnome_tinkerer_ranged",
+        "amount": 10
+      },
+      {
+        "t": 13.749800000223331,
+        "actor": "128-70-e26",
+        "target": "player",
+        "kind": "impact",
+        "art": "action_night_haunt_melee",
+        "amount": 12
+      },
+      {
+        "t": 14.650800000228628,
+        "actor": "128-70-e27",
+        "target": "player",
+        "kind": "impact",
+        "art": "action_night_haunt_melee",
+        "amount": 12
+      }
+    ],
+    "rows": [
+      {
+        "clock": 64616.842900041614,
+        "hp": 100,
+        "vigor": 100,
+        "mana": 140,
+        "x": 0.7395833333333334,
+        "y": 0.7421875,
+        "foe": 483,
+        "action": "wargolemSteam",
+        "dead": false,
+        "distance": 79.99999999999989,
+        "dx": 79.99999999999989,
+        "dy": 0,
+        "ammo": 61,
+        "target": "128-70-enemy_gnome_wargolem0",
+        "adds": 0,
+        "nearby": 3,
+        "ward": false,
+        "exposed": 0,
+        "floor": 70,
+        "run": 128,
+        "escape": "a",
+        "soon": 1.0999999999985448,
+        "iceReady": true,
+        "fireReady": true,
+        "spellReady": true,
+        "slotReady": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "barrier": 0,
+        "wardHits": 1
+      },
+      {
+        "clock": 64616.946900041614,
+        "hp": 100,
+        "vigor": 100,
+        "mana": 112,
+        "x": 0.7395833333333334,
+        "y": 0.7421875,
+        "foe": 460,
+        "action": "wargolemSteam",
+        "dead": false,
+        "distance": 79.99999999999989,
+        "dx": 79.99999999999989,
+        "dy": 0,
+        "ammo": 61,
+        "target": "128-70-enemy_gnome_wargolem0",
+        "adds": 0,
+        "nearby": 3,
+        "ward": false,
+        "exposed": 0,
+        "floor": 70,
+        "run": 128,
+        "escape": "a",
+        "soon": 0.9959999999991851,
+        "iceReady": false,
+        "fireReady": true,
+        "spellReady": false,
+        "slotReady": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "barrier": 0,
+        "wardHits": 1
+      },
+      {
+        "clock": 64617.24910004166,
+        "hp": 100,
+        "vigor": 100,
+        "mana": 94,
+        "x": 0.7370573795572918,
+        "y": 0.7421875,
+        "foe": 452,
+        "action": "wargolemSteam",
+        "dead": false,
+        "distance": 87.75972999999965,
+        "dx": 87.75972999999965,
+        "dy": 0,
+        "ammo": 61,
+        "target": "128-70-enemy_gnome_wargolem0",
+        "adds": 0,
+        "nearby": 4,
+        "ward": false,
+        "exposed": 0,
+        "floor": 70,
+        "run": 128,
+        "escape": "a",
+        "soon": 0.24310000014520483,
+        "iceReady": false,
+        "fireReady": true,
+        "spellReady": false,
+        "slotReady": [
+          true,
+          false,
+          true,
+          true
+        ],
+        "barrier": 0,
+        "wardHits": 1
+      },
+      {
+        "clock": 64617.434300041714,
+        "hp": 100,
+        "vigor": 94.37040000009537,
+        "mana": 72,
+        "x": 0.7148826725260409,
+        "y": 0.7421875,
+        "foe": 436,
+        "action": "wargolemSteam",
+        "dead": false,
+        "distance": 155.88043000000243,
+        "dx": 155.88043000000243,
+        "dy": 0,
+        "ammo": 61,
+        "target": "128-70-enemy_gnome_wargolem0",
+        "adds": 0,
+        "nearby": 6,
+        "ward": false,
+        "exposed": 0,
+        "floor": 70,
+        "run": 128,
+        "escape": "w",
+        "soon": 0.0579000000943779,
+        "iceReady": false,
+        "fireReady": true,
+        "spellReady": false,
+        "slotReady": [
+          true,
+          false,
+          false,
+          true
+        ],
+        "barrier": 0,
+        "wardHits": 1
+      },
+      {
+        "clock": 64617.69840004162,
+        "hp": 100,
+        "vigor": 94.89859999990465,
+        "mana": 61,
+        "x": 0.7148826725260409,
+        "y": 0.7362733886718749,
+        "foe": 417,
+        "action": "wargolemSteam",
+        "dead": false,
+        "distance": 156.35028437260888,
+        "dx": 155.88043000000243,
+        "dy": 12.112100000000282,
+        "ammo": 61,
+        "target": "128-70-enemy_gnome_wargolem0",
+        "adds": 0,
+        "nearby": 6,
+        "ward": false,
+        "exposed": 0,
+        "floor": 70,
+        "run": 128,
+        "escape": "w",
+        "soon": 0.24449999999342253,
+        "iceReady": false,
+        "fireReady": true,
+        "spellReady": false,
+        "slotReady": [
+          false,
+          false,
+          false,
+          true
+        ],
+        "barrier": 0,
+        "wardHits": 1
+      },
+      {
+        "clock": 64617.998800041714,
+        "hp": 100,
+        "vigor": 95.49940000009539,
+        "mana": 61,
+        "x": 0.7148826725260409,
+        "y": 0.7293785156249999,
+        "foe": 417,
+        "action": "",
+        "dead": false,
+        "distance": 80.28698183905618,
+        "dx": 75.88043000000016,
+        "dy": 26.232800000000225,
+        "ammo": 61,
+        "target": "128-70-enemy_gnome_wargolem0",
+        "adds": 0,
+        "nearby": 6,
+        "ward": false,
+        "exposed": 0,
+        "floor": 70,
+        "run": 128,
+        "escape": "a",
+        "soon": 0.4000000000014552,
+        "iceReady": true,
+        "fireReady": true,
+        "spellReady": true,
+        "slotReady": [
+          false,
+          false,
+          false,
+          true
+        ],
+        "barrier": 0,
+        "wardHits": 1
+      },
+      {
+        "clock": 64618.144000041764,
+        "hp": 100,
+        "vigor": 95.78980000019077,
+        "mana": 63,
+        "x": 0.7109438704427075,
+        "y": 0.7293785156249999,
+        "foe": 416,
+        "action": "",
+        "dead": false,
+        "distance": 91.80803809484757,
+        "dx": 87.98043000000041,
+        "dy": 26.232800000000225,
+        "ammo": 61,
+        "target": "128-70-enemy_gnome_wargolem0",
+        "adds": 0,
+        "nearby": 7,
+        "ward": false,
+        "exposed": 0,
+        "floor": 70,
+        "run": 128,
+        "escape": "w",
+        "soon": 0.2547999999515014,
+        "iceReady": true,
+        "fireReady": true,
+        "spellReady": true,
+        "slotReady": [
+          false,
+          false,
+          false,
+          true
+        ],
+        "barrier": 0,
+        "wardHits": 1
+      },
+      {
+        "clock": 64618.293500041764,
+        "hp": 100,
+        "vigor": 96.08880000019077,
+        "mana": 35,
+        "x": 0.7109438704427075,
+        "y": 0.7293785156249999,
+        "foe": 388,
+        "action": "",
+        "dead": false,
+        "distance": 91.80803809484757,
+        "dx": 87.98043000000041,
+        "dy": 26.232800000000225,
+        "ammo": 61,
+        "target": "128-70-enemy_gnome_wargolem0",
+        "adds": 0,
+        "nearby": 7,
+        "ward": false,
+        "exposed": 0,
+        "floor": 70,
+        "run": 128,
+        "escape": "w",
+        "soon": 0.10529999995196704,
+        "iceReady": false,
+        "fireReady": true,
+        "spellReady": false,
+        "slotReady": [
+          false,
+          false,
+          false,
+          true
+        ],
+        "barrier": 0,
+        "wardHits": 1
+      },
+      {
+        "clock": 64618.44180004171,
+        "hp": 95,
+        "vigor": 96.3854000000954,
+        "mana": 35,
+        "x": 0.7109438704427075,
+        "y": 0.72612900390625,
+        "foe": 388,
+        "action": "",
+        "dead": false,
+        "distance": 93.92637250434497,
+        "dx": 87.98043000000041,
+        "dy": 32.88779999999997,
+        "ammo": 61,
+        "target": "128-70-enemy_gnome_wargolem0",
+        "adds": 0,
+        "nearby": 9,
+        "ward": false,
+        "exposed": 0,
+        "floor": 70,
+        "run": 128,
+        "escape": "w",
+        "soon": null,
+        "iceReady": false,
+        "fireReady": true,
+        "spellReady": false,
+        "slotReady": [
+          false,
+          false,
+          false,
+          true
+        ],
+        "barrier": 0,
+        "wardHits": 1
+      },
+      {
+        "clock": 64619.19210004166,
+        "hp": 95,
+        "vigor": 91.88600000000005,
+        "mana": 38,
+        "x": 0.7070090071614573,
+        "y": 0.6911581263950891,
+        "foe": 387,
+        "action": "",
+        "dead": false,
+        "distance": 144.6914841253115,
+        "dx": 100.06833000000086,
+        "dy": 104.5081571428575,
+        "ammo": 61,
+        "target": "128-70-enemy_gnome_wargolem0",
+        "adds": 0,
+        "nearby": 9,
+        "ward": false,
+        "exposed": 0,
+        "floor": 70,
+        "run": 128,
+        "escape": "a",
+        "soon": 0.3389999999999418,
+        "iceReady": true,
+        "fireReady": true,
+        "spellReady": true,
+        "slotReady": [
+          false,
+          false,
+          false,
+          true
+        ],
+        "barrier": 0,
+        "wardHits": 1
+      },
+      {
+        "clock": 64619.492900041616,
+        "hp": 95,
+        "vigor": 92.48759999990469,
+        "mana": 10,
+        "x": 0.7024124251302071,
+        "y": 0.6911581263950891,
+        "foe": 364,
+        "action": "",
+        "dead": false,
+        "distance": 154.79369974820509,
+        "dx": 114.1890300000016,
+        "dy": 104.5081571428575,
+        "ammo": 61,
+        "target": "128-70-enemy_gnome_wargolem0",
+        "adds": 0,
+        "nearby": 10,
+        "ward": false,
+        "exposed": 0,
+        "floor": 70,
+        "run": 128,
+        "escape": "w",
+        "soon": 0.03820000004634494,
+        "iceReady": false,
+        "fireReady": true,
+        "spellReady": false,
+        "slotReady": [
+          false,
+          false,
+          false,
+          true
+        ],
+        "barrier": 0,
+        "wardHits": 1
+      },
+      {
+        "clock": 64620.09360004167,
+        "hp": 85,
+        "vigor": 93.68900000000005,
+        "mana": 12,
+        "x": 0.7116016503906241,
+        "y": 0.6895333705357142,
+        "foe": 364,
+        "action": "",
+        "dead": false,
+        "distance": 137.90432963872053,
+        "dx": 85.9597300000006,
+        "dy": 107.83565714285737,
+        "ammo": 61,
+        "target": "128-70-enemy_gnome_wargolem0",
+        "adds": 0,
+        "nearby": 10,
+        "ward": false,
+        "exposed": 0,
+        "floor": 70,
+        "run": 128,
+        "escape": "d",
+        "soon": 0.07799999999406282,
+        "iceReady": false,
+        "fireReady": true,
+        "spellReady": false,
+        "slotReady": [
+          false,
+          false,
+          false,
+          true
+        ],
+        "barrier": 0,
+        "wardHits": 1
+      },
+      {
+        "clock": 64620.243400041625,
+        "hp": 73,
+        "vigor": 93.98859999990468,
+        "mana": 12,
+        "x": 0.7135710514322908,
+        "y": 0.6895333705357142,
+        "foe": 363,
+        "action": "",
+        "dead": false,
+        "distance": 134.21659323684545,
+        "dx": 79.90973000000031,
+        "dy": 107.83565714285737,
+        "ammo": 61,
+        "target": "128-70-enemy_gnome_wargolem0",
+        "adds": 0,
+        "nearby": 10,
+        "ward": false,
+        "exposed": 0,
+        "floor": 70,
+        "run": 128,
+        "escape": "d",
+        "soon": 0.18910000013420358,
+        "iceReady": false,
+        "fireReady": true,
+        "spellReady": false,
+        "slotReady": [
+          false,
+          false,
+          false,
+          true
+        ],
+        "barrier": 0,
+        "wardHits": 1
+      },
+      {
+        "clock": 64620.84350004177,
+        "hp": 73,
+        "vigor": 89.18880000019078,
+        "mana": 1,
+        "x": 0.7423117415364585,
+        "y": 0.6895333705357142,
+        "foe": 344,
+        "action": "",
+        "dead": false,
+        "distance": 108.1609048751943,
+        "dx": -8.381670000002828,
+        "dy": 107.83565714285737,
+        "ammo": 61,
+        "target": "128-70-enemy_gnome_wargolem0",
+        "adds": 0,
+        "nearby": 10,
+        "ward": false,
+        "exposed": 0,
+        "floor": 70,
+        "run": 128,
+        "escape": "d",
+        "soon": null,
+        "iceReady": true,
+        "fireReady": true,
+        "spellReady": true,
+        "slotReady": [
+          false,
+          false,
+          false,
+          true
+        ],
+        "barrier": 0,
+        "wardHits": 1
+      },
+      {
+        "clock": 64621.29220004182,
+        "hp": 73,
+        "vigor": 90.08620000028615,
+        "mana": 3,
+        "x": 0.7515009667968755,
+        "y": 0.6895333705357142,
+        "foe": 343,
+        "action": "",
+        "dead": false,
+        "distance": 113.88104353127902,
+        "dx": -36.61097000000382,
+        "dy": 107.83565714285737,
+        "ammo": 61,
+        "target": "128-70-enemy_gnome_wargolem0",
+        "adds": 0,
+        "nearby": 10,
+        "ward": false,
+        "exposed": 0,
+        "floor": 70,
+        "run": 128,
+        "escape": "d",
+        "soon": 0.25509999990754295,
+        "iceReady": true,
+        "fireReady": true,
+        "spellReady": true,
+        "slotReady": [
+          false,
+          false,
+          false,
+          true
+        ],
+        "barrier": 0,
+        "wardHits": 1
+      },
+      {
+        "clock": 64622.343000041765,
+        "hp": 73,
+        "vigor": 92.18780000019078,
+        "mana": 6,
+        "x": 0.7718488183593762,
+        "y": 0.6895333705357142,
+        "foe": 342,
+        "action": "",
+        "dead": false,
+        "distance": 146.46917118772126,
+        "dx": -99.11957000000609,
+        "dy": 107.83565714285737,
+        "ammo": 61,
+        "target": "128-70-enemy_gnome_wargolem0",
+        "adds": 0,
+        "nearby": 11,
+        "ward": false,
+        "exposed": 0,
+        "floor": 70,
+        "run": 128,
+        "escape": "d",
+        "soon": 0.550299999951676,
+        "iceReady": true,
+        "fireReady": true,
+        "spellReady": true,
+        "slotReady": [
+          false,
+          false,
+          false,
+          true
+        ],
+        "barrier": 0,
+        "wardHits": 1
+      },
+      {
+        "clock": 64623.09430004172,
+        "hp": 73,
+        "vigor": 87.69040000009542,
+        "mana": 8,
+        "x": 0.7790686425781266,
+        "y": 0.7058391880580359,
+        "foe": 342,
+        "action": "action_gnome_wargolem_special",
+        "dead": false,
+        "distance": 142.31981376341545,
+        "dx": -121.29887000000713,
+        "dy": 74.44134285714244,
+        "ammo": 61,
+        "target": "128-70-enemy_gnome_wargolem0",
+        "adds": 0,
+        "nearby": 12,
+        "ward": false,
+        "exposed": 0,
+        "floor": 70,
+        "run": 128,
+        "escape": "s",
+        "soon": 0.2989999999990687,
+        "iceReady": true,
+        "fireReady": true,
+        "spellReady": true,
+        "slotReady": [
+          false,
+          false,
+          false,
+          true
+        ],
+        "barrier": 0,
+        "wardHits": 1
+      },
+      {
+        "clock": 64623.39180004172,
+        "hp": 73,
+        "vigor": 88.28540000009542,
+        "mana": 8,
+        "x": 0.7790686425781266,
+        "y": 0.7058391880580359,
+        "foe": 341,
+        "action": "action_gnome_wargolem_special",
+        "dead": false,
+        "distance": 142.31981376341545,
+        "dx": -121.29887000000713,
+        "dy": 74.44134285714244,
+        "ammo": 61,
+        "target": "128-70-enemy_gnome_wargolem0",
+        "adds": 0,
+        "nearby": 12,
+        "ward": false,
+        "exposed": 0,
+        "floor": 70,
+        "run": 128,
+        "escape": "s",
+        "soon": 0.0014999999984866008,
+        "iceReady": true,
+        "fireReady": true,
+        "spellReady": true,
+        "slotReady": [
+          false,
+          false,
+          false,
+          true
+        ],
+        "barrier": 0,
+        "wardHits": 1
+      },
+      {
+        "clock": 64624.29320004181,
+        "hp": 61,
+        "vigor": 90.08820000028616,
+        "mana": 10,
+        "x": 0.7790686425781266,
+        "y": 0.7009235630580362,
+        "foe": 341,
+        "action": "action_gnome_wargolem_special",
+        "dead": false,
+        "distance": 147.83473772803208,
+        "dx": -121.29887000000713,
+        "dy": 84.50854285714195,
+        "ammo": 61,
+        "target": "128-70-enemy_gnome_wargolem0",
+        "adds": 0,
+        "nearby": 12,
+        "ward": false,
+        "exposed": 0,
+        "floor": 70,
+        "run": 128,
+        "escape": "s",
+        "soon": 0.1493999998565414,
+        "iceReady": true,
+        "fireReady": true,
+        "spellReady": true,
+        "slotReady": [
+          true,
+          false,
+          false,
+          true
+        ],
+        "barrier": 0,
+        "wardHits": 1
+      },
+      {
+        "clock": 64624.744000041755,
+        "hp": 61,
+        "vigor": 84.98980000019078,
+        "mana": 10,
+        "x": 0.773156500651043,
+        "y": 0.673563797433036,
+        "foe": 341,
+        "action": "",
+        "dead": false,
+        "distance": 174.3245891379729,
+        "dx": -103.13677000000644,
+        "dy": 140.54134285714235,
+        "ammo": 61,
+        "target": "128-70-enemy_gnome_wargolem0",
+        "adds": 0,
+        "nearby": 12,
+        "ward": false,
+        "exposed": 0,
+        "floor": 70,
+        "run": 128,
+        "escape": "a",
+        "soon": 0.19339999985822942,
+        "iceReady": true,
+        "fireReady": true,
+        "spellReady": true,
+        "slotReady": [
+          true,
+          false,
+          false,
+          true
+        ],
+        "barrier": 0,
+        "wardHits": 1
+      },
+      {
+        "clock": 64625.193400041615,
+        "hp": 61,
+        "vigor": 85.88859999990468,
+        "mana": 1,
+        "x": 0.7705293196614597,
+        "y": 0.673563797433036,
+        "foe": 318,
+        "action": "",
+        "dead": false,
+        "distance": 151.6333565356131,
+        "dx": -84.95790232629054,
+        "dy": 125.59788870268812,
+        "ammo": 61,
+        "target": "128-70-enemy_gnome_wargolem0",
+        "adds": 0,
+        "nearby": 12,
+        "ward": false,
+        "exposed": 0,
+        "floor": 70,
+        "run": 128,
+        "escape": "a",
+        "soon": 0.45040000009612413,
+        "iceReady": true,
+        "fireReady": true,
+        "spellReady": true,
+        "slotReady": [
+          false,
+          true,
+          false,
+          true
+        ],
+        "barrier": 0,
+        "wardHits": 1
+      },
+      {
+        "clock": 64625.34340004162,
+        "hp": 51,
+        "vigor": 86.18859999990468,
+        "mana": 1,
+        "x": 0.7705293196614597,
+        "y": 0.673563797433036,
+        "foe": 318,
+        "action": "",
+        "dead": false,
+        "distance": 145.61162213561323,
+        "dx": -81.58401458365609,
+        "dy": 120.61008691389952,
+        "ammo": 61,
+        "target": "128-70-enemy_gnome_wargolem0",
+        "adds": 0,
+        "nearby": 12,
+        "ward": false,
+        "exposed": 0,
+        "floor": 70,
+        "run": 128,
+        "escape": "d",
+        "soon": 0.30040000009466894,
+        "iceReady": true,
+        "fireReady": true,
+        "spellReady": true,
+        "slotReady": [
+          false,
+          true,
+          true,
+          true
+        ],
+        "barrier": 0,
+        "wardHits": 1
+      },
+      {
+        "clock": 64625.64650004176,
+        "hp": 39,
+        "vigor": 86.79480000019078,
+        "mana": 1,
+        "x": 0.7751259016927097,
+        "y": 0.673563797433036,
+        "foe": 318,
+        "action": "",
+        "dead": false,
+        "distance": 141.80333887303948,
+        "dx": -88.28612694010985,
+        "dy": 110.96732269211907,
+        "ammo": 61,
+        "target": "128-70-enemy_gnome_wargolem0",
+        "adds": 0,
+        "nearby": 12,
+        "ward": false,
+        "exposed": 0,
+        "floor": 70,
+        "run": 128,
+        "escape": "d",
+        "soon": 0.44729999994888203,
+        "iceReady": true,
+        "fireReady": true,
+        "spellReady": true,
+        "slotReady": [
+          false,
+          true,
+          true,
+          true
+        ],
+        "barrier": 0,
+        "wardHits": 1
+      },
+      {
+        "clock": 64628.79210004168,
+        "hp": 34,
+        "vigor": 81.08600000000004,
+        "mana": 8,
+        "x": 0.8097708561197935,
+        "y": 0.7649094029017859,
+        "foe": 318,
+        "action": "",
+        "dead": false,
+        "distance": 111.03000131324642,
+        "dx": -87.2746703024244,
+        "dy": -68.6352177473243,
+        "ammo": 61,
+        "target": "128-70-enemy_gnome_wargolem0",
+        "adds": 0,
+        "nearby": 11,
+        "ward": false,
+        "exposed": 0,
+        "floor": 70,
+        "run": 128,
+        "escape": "d",
+        "soon": 0.5999999999985448,
+        "iceReady": true,
+        "fireReady": true,
+        "spellReady": true,
+        "slotReady": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "barrier": 0,
+        "wardHits": 1
+      },
+      {
+        "clock": 64629.39220004183,
+        "hp": 34,
+        "vigor": 76.28620000028614,
+        "mana": 0,
+        "x": 0.8201517433965793,
+        "y": 0.7668768345424108,
+        "foe": 299,
+        "action": "",
+        "dead": false,
+        "distance": 117.84238126779876,
+        "dx": -102.11297152391387,
+        "dy": -58.81979147720267,
+        "ammo": 61,
+        "target": "128-70-enemy_gnome_wargolem0",
+        "adds": 0,
+        "nearby": 10,
+        "ward": false,
+        "exposed": 0,
+        "floor": 70,
+        "run": 128,
+        "escape": "s",
+        "soon": 0.48999999999796273,
+        "iceReady": true,
+        "fireReady": true,
+        "spellReady": true,
+        "slotReady": [
+          false,
+          true,
+          true,
+          true
+        ],
+        "barrier": 0,
+        "wardHits": 1
+      },
+      {
+        "clock": 64630.29260004169,
+        "hp": 24,
+        "vigor": 78.08700000000005,
+        "mana": 2,
+        "x": 0.8201517433965793,
+        "y": 0.7786932407924108,
+        "foe": 299,
+        "action": "",
+        "dead": false,
+        "distance": 95.48830633881629,
+        "dx": -73.66900200405348,
+        "dy": -60.75273484529225,
+        "ammo": 61,
+        "target": "128-70-enemy_gnome_wargolem0",
+        "adds": 0,
+        "nearby": 9,
+        "ward": false,
+        "exposed": 0,
+        "floor": 70,
+        "run": 128,
+        "escape": "s",
+        "soon": 0.23060000014083926,
+        "iceReady": true,
+        "fireReady": true,
+        "spellReady": true,
+        "slotReady": [
+          false,
+          true,
+          true,
+          true
+        ],
+        "barrier": 0,
+        "wardHits": 1
+      },
+      {
+        "clock": 64630.59270004184,
+        "hp": 12,
+        "vigor": 78.68720000028615,
+        "mana": 2,
+        "x": 0.8201517433965793,
+        "y": 0.7786932407924108,
+        "foe": 299,
+        "action": "",
+        "dead": false,
+        "distance": 83.4408230434731,
+        "dx": -64.3743971978979,
+        "dy": -53.08773809063132,
+        "ammo": 61,
+        "target": "128-70-enemy_gnome_wargolem0",
+        "adds": 0,
+        "nearby": 9,
+        "ward": false,
+        "exposed": 0,
+        "floor": 70,
+        "run": 128,
+        "escape": "s",
+        "soon": 0.37999999999738066,
+        "iceReady": true,
+        "fireReady": true,
+        "spellReady": true,
+        "slotReady": [
+          false,
+          true,
+          true,
+          true
+        ],
+        "barrier": 0,
+        "wardHits": 1
+      },
+      {
+        "clock": 64631.49370004184,
+        "hp": 0,
+        "vigor": 74.48920000028616,
+        "mana": 4,
+        "x": 0.8201517433965793,
+        "y": 0.7717983677455358,
+        "foe": 299,
+        "action": "",
+        "dead": true,
+        "distance": 45.637312945778675,
+        "dx": -40.9751296871018,
+        "dy": -20.094852077985706,
+        "ammo": 0,
+        "target": "128-70-enemy_gnome_wargolem0",
+        "adds": 0,
+        "nearby": 10,
+        "ward": false,
+        "exposed": 0,
+        "floor": 70,
+        "run": 128,
+        "escape": "w",
+        "soon": null,
+        "iceReady": true,
+        "fireReady": true,
+        "spellReady": true,
+        "slotReady": [
+          false,
+          true,
+          true,
+          true
+        ],
+        "barrier": 0,
+        "wardHits": 1
+      }
+    ]
+  }
+]

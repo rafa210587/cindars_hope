@@ -1,0 +1,8 @@
+{
+  "status": "indisponivel",
+  "attempts": 1,
+  "model": "claude-fable-5-2",
+  "exit_code": 1,
+  "review_received": false,
+  "diagnostic": "Limite de uso ou de frequência informado pela CLI"
+}

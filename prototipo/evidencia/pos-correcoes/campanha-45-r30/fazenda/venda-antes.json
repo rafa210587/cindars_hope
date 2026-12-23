@@ -1,0 +1,82 @@
+[
+  {
+    "action": "Cópia R29 retomada",
+    "scene": "farm",
+    "day": 1588,
+    "weather": "Nublado",
+    "hour": 8.666666666666664,
+    "gold": 245828,
+    "energy": 114,
+    "free": 1,
+    "plot": {
+      "tilled": true,
+      "seed": null,
+      "age": 0,
+      "watered": false,
+      "fert": false
+    },
+    "index": 0,
+    "can": 2,
+    "seed": 0,
+    "crop": 0,
+    "water": 0,
+    "meal": 1,
+    "receipt": 0,
+    "station": 3,
+    "msg": "Trabalho recolhido."
+  },
+  {
+    "action": "Ensopado enviado",
+    "scene": "farm",
+    "day": 1588,
+    "weather": "Nublado",
+    "hour": 8.666666666666664,
+    "gold": 245828,
+    "energy": 114,
+    "free": 2,
+    "plot": {
+      "tilled": true,
+      "seed": null,
+      "age": 0,
+      "watered": false,
+      "fert": false
+    },
+    "index": 0,
+    "can": 2,
+    "seed": 0,
+    "crop": 0,
+    "water": 0,
+    "meal": 0,
+    "receipt": 0,
+    "station": 3,
+    "msg": "1 × Carrot Stew na remessa.",
+    "quote": 1
+  },
+  {
+    "action": "Venda confirmada após recarga",
+    "scene": "farm",
+    "day": 1589,
+    "weather": "Nublado",
+    "hour": 8,
+    "gold": 245829,
+    "energy": 116,
+    "free": 2,
+    "plot": {
+      "tilled": true,
+      "seed": null,
+      "age": 0,
+      "watered": false,
+      "fert": false
+    },
+    "index": 0,
+    "can": 2,
+    "seed": 0,
+    "crop": 0,
+    "water": 0,
+    "meal": 0,
+    "receipt": 1,
+    "station": 3,
+    "msg": "Dia 1589 · Você descansou. A remessa rendeu 1 ouro.",
+    "revenue": 1
+  }
+]

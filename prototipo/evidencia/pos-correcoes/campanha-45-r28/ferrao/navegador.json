@@ -1,0 +1,97 @@
+[
+  {
+    "response": "parado",
+    "config": {
+      "id": "159-98-e15",
+      "key": "s",
+      "floor": 98,
+      "run": 159,
+      "hp": 119
+    },
+    "events": [
+      {
+        "kind": "windup",
+        "art": "wyvernBarbedSting",
+        "time": 77319.54240006387
+      },
+      {
+        "kind": "release",
+        "art": "wyvernBarbedSting",
+        "radius": 24,
+        "time": 77320.44300006404
+      },
+      {
+        "kind": "impact",
+        "art": "wyvernBarbedSting",
+        "amount": 33,
+        "radius": 24,
+        "time": 77320.44300006404
+      },
+      {
+        "kind": "hit",
+        "art": "wyvernBarbedSting",
+        "radius": 24,
+        "time": 77320.44300006404
+      }
+    ],
+    "last": {
+      "hp": 83,
+      "x": 0.34243264560641024,
+      "y": 0.5983517245499379,
+      "clock": 77321.1937000641,
+      "pending": null,
+      "dot": "status_poison"
+    },
+    "target": {
+      "id": "wyvernBarbedSting",
+      "form": 6,
+      "element": "physical",
+      "at": 77320.44240006387,
+      "duration": 0.9,
+      "x": 0.34243264560641024,
+      "y": 0.5983517245499379,
+      "radiusPx": 24
+    }
+  },
+  {
+    "response": "lateral",
+    "config": {
+      "id": "159-98-e15",
+      "key": "s",
+      "floor": 98,
+      "run": 159,
+      "hp": 119
+    },
+    "events": [
+      {
+        "kind": "windup",
+        "art": "wyvernBarbedSting",
+        "time": 77319.45310006366
+      },
+      {
+        "kind": "release",
+        "art": "wyvernBarbedSting",
+        "radius": 24,
+        "time": 77320.36570006382
+      }
+    ],
+    "last": {
+      "hp": 116,
+      "x": 0.34243264560641024,
+      "y": 0.618521025487438,
+      "clock": 77321.11560006368,
+      "pending": null,
+      "dot": "status_burn_minor"
+    },
+    "target": {
+      "id": "wyvernBarbedSting",
+      "form": 6,
+      "element": "physical",
+      "at": 77320.35310006366,
+      "duration": 0.9,
+      "x": 0.34243264560641024,
+      "y": 0.5983517245499379,
+      "radiusPx": 24
+    }
+  }
+]

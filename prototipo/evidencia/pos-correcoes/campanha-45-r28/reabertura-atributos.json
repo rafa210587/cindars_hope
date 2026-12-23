@@ -1,0 +1,72 @@
+{
+  "final": {
+    "file": "partida-final.json",
+    "sha256": "73f3015cd697021c913c0276925dbad50f0c19ffba2148bab0a0c219e5f58a8c",
+    "restored": true,
+    "scene": "cave",
+    "run": 182,
+    "floor": 90,
+    "level": 70,
+    "xp": 18542,
+    "hp": 150,
+    "gold": 252789,
+    "limits": {
+      "hp": 150,
+      "energy": 116,
+      "mana": 180
+    },
+    "attributes": {
+      "strength": 12,
+      "constitution": 10,
+      "dexterity": 10,
+      "breath": 8,
+      "intelligence": 19,
+      "willpower": 10
+    },
+    "unspentAttributePoints": 0,
+    "skillPoints": 0,
+    "purchasedRanks": 40,
+    "slots": [
+      "skill_magic_lightning_chain",
+      "skill_magic_toxic_cloud",
+      "skill_magic_elemental_ward",
+      "skill_magic_fire_spark"
+    ],
+    "weapon": "weapon_staff_meteoric"
+  },
+  "checkpoint-andar-100.json": {
+    "file": "checkpoint-andar-100.json",
+    "sha256": "86940e2702b89eec56461c01d3d7274dbcb014f99c9e260c2c15a4342bd71dd5",
+    "restored": true,
+    "scene": "cave",
+    "run": 161,
+    "floor": 100,
+    "level": 70,
+    "xp": 15874,
+    "hp": 133,
+    "gold": 255658,
+    "limits": {
+      "hp": 150,
+      "energy": 116,
+      "mana": 180
+    },
+    "attributes": {
+      "strength": 12,
+      "constitution": 10,
+      "dexterity": 10,
+      "breath": 8,
+      "intelligence": 19,
+      "willpower": 10
+    },
+    "unspentAttributePoints": 0,
+    "skillPoints": 0,
+    "purchasedRanks": 40,
+    "slots": [
+      "skill_magic_lightning_chain",
+      "skill_magic_toxic_cloud",
+      "skill_magic_elemental_ward",
+      "skill_magic_fire_spark"
+    ],
+    "weapon": "weapon_sword_steel"
+  }
+}

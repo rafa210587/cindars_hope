@@ -1,0 +1,23 @@
+{
+  "mode": "Cópias isoladas do checkpoint antes da escolha; duelo com comandos de combate. Percursos por entrada do mapa, marco visitado e marco preparado inédito.",
+  "ending": "use",
+  "branchDone": true,
+  "maxBossHP": 405,
+  "phases": [
+    1,
+    2,
+    3,
+    4
+  ],
+  "alloyPerDay": 1,
+  "sameDaySecondGrant": 0,
+  "fullBagKeptDayAndCorruption": true,
+  "corruptionAfterSecondDay": 2,
+  "mapArrivalDamage": 2,
+  "visitedCheckpointDamage": 2,
+  "newCheckpointDamage": 2,
+  "capAt20Stacks": 12,
+  "protectedEndingDamage": 0,
+  "loadDidNotRearm": true,
+  "retainedPoison": true
+}

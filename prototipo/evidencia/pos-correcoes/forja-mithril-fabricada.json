@@ -1,0 +1,80 @@
+{
+  "source": "prototipo/evidencia/pos-correcoes/campanha-45-r6/retomada-mochila/eventos.jsonl",
+  "setup": "Sequência orgânica na campanha principal, da mineração até empunhar a espada.",
+  "events": [
+    {
+      "timestamp": "2026-12-07T06:03:10.451Z",
+      "action": "Minério de mithril extraído",
+      "run": 16,
+      "floor": 60,
+      "before": 0,
+      "after": 1
+    },
+    {
+      "timestamp": "2026-12-07T06:08:32.591Z",
+      "action": "Minério de mithril extraído",
+      "run": 16,
+      "floor": 61,
+      "before": 1,
+      "after": 2
+    },
+    {
+      "timestamp": "2026-12-07T06:14:36.297Z",
+      "action": "Minério de mithril extraído",
+      "run": 16,
+      "floor": 62,
+      "before": 2,
+      "after": 3
+    },
+    {
+      "timestamp": "2026-12-07T06:17:36.620Z",
+      "action": "Minério de mithril extraído",
+      "run": 16,
+      "floor": 63,
+      "before": 3,
+      "after": 4
+    },
+    {
+      "timestamp": "2026-12-07T06:23:45.336Z",
+      "action": "Minério de mithril extraído",
+      "run": 16,
+      "floor": 64,
+      "before": 4,
+      "after": 5
+    },
+    {
+      "timestamp": "2026-12-07T06:23:51.355Z",
+      "action": "Fabricação de espada de mithril",
+      "run": 16,
+      "floor": 64,
+      "oreBefore": 5,
+      "oreAfter": 0,
+      "queued": true
+    },
+    {
+      "timestamp": "2026-12-07T06:23:57.619Z",
+      "action": "Espada de mithril recolhida",
+      "run": 16,
+      "floor": 64,
+      "before": 0,
+      "after": 1
+    },
+    {
+      "timestamp": "2026-12-07T06:24:05.803Z",
+      "action": "Preparar a espada forjada",
+      "run": 16,
+      "floor": 64,
+      "weapon": "weapon_sword_iron"
+    },
+    {
+      "timestamp": "2026-12-07T06:24:06.500Z",
+      "action": "Empunhar a espada forjada",
+      "run": 16,
+      "floor": 64,
+      "weapon": "weapon_sword_mithril"
+    }
+  ],
+  "currentSavedWeapon": "weapon_sword_mithril",
+  "forgedWeaponSource": "item_weapon_sword_mithril",
+  "oreAfter": 0
+}

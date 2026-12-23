@@ -1,0 +1,22 @@
+{
+  "scenario": "Bancada isolada, escolha Proteger confirmada na Fonte",
+  "branchDone": true,
+  "waterFirstReward": 1,
+  "manaBefore": 5,
+  "manaAfter": 100,
+  "origin": "earned",
+  "sameDayAfterReload": 0,
+  "consumedWater": 1,
+  "hungerRestored": 20,
+  "hpBefore": 11,
+  "hpAfter": 100,
+  "fatigueBefore": 63,
+  "fatigueAfter": 23,
+  "nextDayReward": 1,
+  "fullBag": {
+    "message": "Mochila cheia. Guarde um item no baú para liberar espaço.",
+    "waterDelivered": 0,
+    "benefitSpent": false,
+    "manaChanged": false
+  }
+}

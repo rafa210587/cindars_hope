@@ -1,0 +1,184 @@
+{
+  "scope": "Campanha sequencial, comandos públicos e encontros da incursão em curso.",
+  "policy": {
+    "targetPotions": 16,
+    "healingBelowFraction": 0.76,
+    "fleeLowStock": {
+      "stockAtMost": 3,
+      "hpBelow": 0.88
+    },
+    "fleePressure": {
+      "visibleWithinPixels": 160,
+      "hostilesAtLeast": 2,
+      "hpBelow": 0.73,
+      "orStaminaBelow": 32
+    },
+    "rangedStaminaReserve": 30
+  },
+  "phases": [
+    {
+      "phase": 0,
+      "requested": 6,
+      "escapes": 6,
+      "KO": 0,
+      "open": 0
+    },
+    {
+      "phase": 1,
+      "requested": 0,
+      "escapes": 0,
+      "KO": 0,
+      "open": 0
+    },
+    {
+      "phase": 2,
+      "requested": 0,
+      "escapes": 0,
+      "KO": 0,
+      "open": 0
+    }
+  ],
+  "pauses": [
+    {
+      "action": "Início ou retomada",
+      "timestamp": "2026-12-08T07:20:14.576Z",
+      "activeMs": 0,
+      "run": 182,
+      "floor": 90,
+      "scene": "cave"
+    },
+    {
+      "action": "Pausa solicitada",
+      "timestamp": "2026-12-08T07:25:39.685Z",
+      "activeMs": 234795,
+      "run": 182,
+      "floor": 95,
+      "scene": "cave"
+    },
+    {
+      "action": "Início ou retomada",
+      "timestamp": "2026-12-08T07:25:56.130Z",
+      "activeMs": 234795,
+      "run": 182,
+      "floor": 95,
+      "scene": "cave"
+    }
+  ],
+  "equipment": [
+    {
+      "timestamp": "2026-12-08T07:20:57.044Z",
+      "activeMs": 35000,
+      "action": "Equipamento conferido na superfície R29",
+      "phase": 0,
+      "scene": "town",
+      "run": 182,
+      "weapon": "weapon_sword_steel",
+      "worn": {
+        "armor": "item_armor_medium_bromecian",
+        "ring": "item_acc_ring_alihana",
+        "amulet": "item_acc_amulet_senya",
+        "shield": "item_shield_bromecian_kite"
+      },
+      "potions": 16,
+      "integrity": 92
+    }
+  ],
+  "bath": [],
+  "route": [
+    {
+      "phase": 0,
+      "run": 182,
+      "floor": 95,
+      "start": 60859,
+      "reason": "dois inimigos próximos e menos de 32 de vigor",
+      "nearby": 9,
+      "hp": 113,
+      "stamina": 27.255093005589256,
+      "stock": 15,
+      "result": "superfície",
+      "arrival": "farm",
+      "endHP": 127,
+      "durationMs": 14139
+    },
+    {
+      "phase": 0,
+      "run": 182,
+      "floor": 95,
+      "start": 96430,
+      "reason": "dois inimigos próximos e PV abaixo de 73%",
+      "nearby": 7,
+      "hp": 109,
+      "stamina": 102.7837616000879,
+      "stock": 16,
+      "result": "superfície",
+      "arrival": "farm",
+      "endHP": 115,
+      "durationMs": 20821
+    },
+    {
+      "phase": 0,
+      "run": 182,
+      "floor": 95,
+      "start": 148408,
+      "reason": "dois inimigos próximos e menos de 32 de vigor",
+      "nearby": 7,
+      "hp": 118,
+      "stamina": 31.556434300263593,
+      "stock": 13,
+      "result": "superfície",
+      "arrival": "farm",
+      "endHP": 149,
+      "durationMs": 15221
+    },
+    {
+      "phase": 0,
+      "run": 182,
+      "floor": 95,
+      "start": 205594,
+      "reason": "dois inimigos próximos e PV abaixo de 73%",
+      "nearby": 3,
+      "hp": 102,
+      "stamina": 57.227517800263584,
+      "stock": 15,
+      "result": "superfície",
+      "arrival": "farm",
+      "endHP": 150,
+      "durationMs": 5631
+    },
+    {
+      "phase": 0,
+      "run": 182,
+      "floor": 95,
+      "start": 242881,
+      "reason": "dois inimigos próximos e PV abaixo de 73%",
+      "nearby": 6,
+      "hp": 103,
+      "stamina": 86.12156890035145,
+      "stock": 15,
+      "result": "superfície",
+      "arrival": "farm",
+      "endHP": 143,
+      "durationMs": 7535
+    },
+    {
+      "phase": 0,
+      "run": 182,
+      "floor": 95,
+      "start": 279682,
+      "reason": "dois inimigos próximos e PV abaixo de 73%",
+      "nearby": 7,
+      "hp": 87,
+      "stamina": 51.44926499999986,
+      "stock": 16,
+      "result": "superfície",
+      "arrival": "farm",
+      "endHP": 138,
+      "durationMs": 16608
+    }
+  ],
+  "falls": [],
+  "observedArts": [
+    "enemy_corrupted_lich_shard / action_undead_lich_acolyte_melee",
+    "enemy_corrupted_lich_shard / action_undead_lich_acolyte_ranged"
+  ]
+}

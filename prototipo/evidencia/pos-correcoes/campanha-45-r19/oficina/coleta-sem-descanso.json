@@ -1,0 +1,316 @@
+{
+  "source": "prototipo/evidencia/pos-correcoes/campanha-45-r14/partida-final.json",
+  "hash": "f8a1de0d48725548dbd9a85a50ac2f2f8a95e6169a28428068f1148cb5f760d4",
+  "mode": "coleta",
+  "steps": [
+    {
+      "action": "Checkpoint de origem",
+      "state": {
+        "scene": "farm",
+        "house": null,
+        "door": null,
+        "panel": "",
+        "floor": 96,
+        "run": 19,
+        "x": 0.6187710225529115,
+        "y": 0.3550646244011856,
+        "hp": 23,
+        "mana": 15.671920000076241,
+        "energy": 11.73574000027179,
+        "day": 666,
+        "clock": 39990.18300001135,
+        "dead": false,
+        "gold": 5670,
+        "level": 62,
+        "xp": 18648,
+        "weapon": "weapon_sword_mithril",
+        "integrity": 0,
+        "station": 2,
+        "fang": 214,
+        "fiber": 334,
+        "oil": 0,
+        "free": 0,
+        "arrows": 3,
+        "kills": {
+          "hound": 45,
+          "shambler": 114
+        },
+        "target": null
+      }
+    },
+    {
+      "action": "Matilha de cães e espada de aço",
+      "state": {
+        "scene": "cave",
+        "house": null,
+        "door": null,
+        "panel": "",
+        "floor": 41,
+        "run": 19,
+        "x": 0.17,
+        "y": 0.8068359375,
+        "hp": 14,
+        "mana": 53.67192000007624,
+        "energy": 37.76061000018118,
+        "day": 666,
+        "clock": 40009.30850001115,
+        "dead": false,
+        "gold": 5670,
+        "level": 62,
+        "xp": 18648,
+        "weapon": "weapon_sword_steel",
+        "integrity": 100,
+        "station": 2,
+        "fang": 214,
+        "fiber": 334,
+        "oil": 0,
+        "free": 2,
+        "arrows": 3,
+        "kills": {
+          "hound": 45,
+          "shambler": 114
+        },
+        "target": null,
+        "enemies": [
+          {
+            "id": "19-41-e31",
+            "hp": 64,
+            "max": 64,
+            "type": "enemy_ember_hound",
+            "distance": 1691.4312216581557,
+            "sight": false,
+            "inReach": false
+          },
+          {
+            "id": "19-41-e32",
+            "hp": 64,
+            "max": 64,
+            "type": "enemy_ember_hound",
+            "distance": 1638.9128279441834,
+            "sight": false,
+            "inReach": false
+          },
+          {
+            "id": "19-41-e33",
+            "hp": 64,
+            "max": 64,
+            "type": "enemy_ember_hound",
+            "distance": 1591.77447447809,
+            "sight": false,
+            "inReach": false
+          },
+          {
+            "id": "19-41-e34",
+            "hp": 64,
+            "max": 64,
+            "type": "enemy_ember_hound",
+            "distance": 1659.1533436063105,
+            "sight": false,
+            "inReach": false
+          },
+          {
+            "id": "19-41-e35",
+            "hp": 64,
+            "max": 64,
+            "type": "enemy_ember_hound",
+            "distance": 1843.5392205212233,
+            "sight": false,
+            "inReach": false
+          },
+          {
+            "id": "19-41-e41",
+            "hp": 0,
+            "max": 64,
+            "type": "enemy_ember_hound",
+            "distance": 391.456022561922,
+            "sight": true,
+            "inReach": false
+          }
+        ]
+      }
+    },
+    {
+      "action": "Presa recebida na caverna",
+      "state": {
+        "scene": "cave",
+        "house": null,
+        "door": null,
+        "panel": "corpse",
+        "floor": 41,
+        "run": 19,
+        "x": 0.22118225962580348,
+        "y": 0.5882864592189221,
+        "hp": 0,
+        "mana": 17.67192000007624,
+        "energy": 50.77921999990938,
+        "day": 666,
+        "clock": 40016.16040001104,
+        "dead": true,
+        "gold": 0,
+        "level": 62,
+        "xp": 0,
+        "weapon": null,
+        "station": 2,
+        "fang": 0,
+        "fiber": 0,
+        "oil": 0,
+        "free": 40,
+        "arrows": 0,
+        "kills": {
+          "hound": 45,
+          "shambler": 114
+        },
+        "target": "19-41-e5",
+        "enemies": [
+          {
+            "id": "19-41-e31",
+            "hp": 64,
+            "max": 64,
+            "type": "enemy_ember_hound",
+            "distance": 1312.388045757733,
+            "sight": false,
+            "inReach": false
+          },
+          {
+            "id": "19-41-e32",
+            "hp": 64,
+            "max": 64,
+            "type": "enemy_ember_hound",
+            "distance": 1244.588635064644,
+            "sight": false,
+            "inReach": false
+          },
+          {
+            "id": "19-41-e33",
+            "hp": 64,
+            "max": 64,
+            "type": "enemy_ember_hound",
+            "distance": 1190.3097386533866,
+            "sight": false,
+            "inReach": false
+          },
+          {
+            "id": "19-41-e34",
+            "hp": 64,
+            "max": 64,
+            "type": "enemy_ember_hound",
+            "distance": 1252.408414934229,
+            "sight": false,
+            "inReach": false
+          },
+          {
+            "id": "19-41-e35",
+            "hp": 64,
+            "max": 64,
+            "type": "enemy_ember_hound",
+            "distance": 1448.0004810636262,
+            "sight": false,
+            "inReach": false
+          },
+          {
+            "id": "19-41-e41",
+            "hp": 0,
+            "max": 64,
+            "type": "enemy_ember_hound",
+            "distance": 472.3833008424711,
+            "sight": false,
+            "inReach": false
+          }
+        ]
+      }
+    }
+  ],
+  "errors": [],
+  "error": "AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:\n\n  assert.ok(s.fang>start)\n",
+  "last": {
+    "scene": "cave",
+    "house": null,
+    "door": null,
+    "panel": "corpse",
+    "floor": 41,
+    "run": 19,
+    "x": 0.22118225962580348,
+    "y": 0.5882864592189221,
+    "hp": 0,
+    "mana": 17.67192000007624,
+    "energy": 50.77921999990938,
+    "day": 666,
+    "clock": 40016.16040001104,
+    "dead": true,
+    "gold": 0,
+    "level": 62,
+    "xp": 0,
+    "weapon": null,
+    "station": 2,
+    "fang": 0,
+    "fiber": 0,
+    "oil": 0,
+    "free": 40,
+    "arrows": 0,
+    "kills": {
+      "hound": 45,
+      "shambler": 114
+    },
+    "target": "19-41-e5",
+    "enemies": [
+      {
+        "id": "19-41-e31",
+        "hp": 64,
+        "max": 64,
+        "type": "enemy_ember_hound",
+        "distance": 1312.388045757733,
+        "sight": false,
+        "inReach": false
+      },
+      {
+        "id": "19-41-e32",
+        "hp": 64,
+        "max": 64,
+        "type": "enemy_ember_hound",
+        "distance": 1244.588635064644,
+        "sight": false,
+        "inReach": false
+      },
+      {
+        "id": "19-41-e33",
+        "hp": 64,
+        "max": 64,
+        "type": "enemy_ember_hound",
+        "distance": 1190.3097386533866,
+        "sight": false,
+        "inReach": false
+      },
+      {
+        "id": "19-41-e34",
+        "hp": 64,
+        "max": 64,
+        "type": "enemy_ember_hound",
+        "distance": 1252.408414934229,
+        "sight": false,
+        "inReach": false
+      },
+      {
+        "id": "19-41-e35",
+        "hp": 64,
+        "max": 64,
+        "type": "enemy_ember_hound",
+        "distance": 1448.0004810636262,
+        "sight": false,
+        "inReach": false
+      },
+      {
+        "id": "19-41-e41",
+        "hp": 0,
+        "max": 64,
+        "type": "enemy_ember_hound",
+        "distance": 472.3833008424711,
+        "sight": false,
+        "inReach": false
+      }
+    ]
+  },
+  "options": [
+    "Despertar na Fonte",
+    "Anotar esta situação"
+  ]
+}

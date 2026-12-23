@@ -1,0 +1,20 @@
+{
+  "id": "House_Fishery",
+  "interactions": [
+    {
+      "route": "interior",
+      "panel": "interior",
+      "title": "Interior"
+    },
+    {
+      "route": "furniture:cleaning_table",
+      "panel": "market",
+      "title": "Mercado"
+    }
+  ],
+  "failures": [],
+  "entered": true,
+  "walkPx": 48,
+  "returnPx": 0,
+  "exited": true
+}

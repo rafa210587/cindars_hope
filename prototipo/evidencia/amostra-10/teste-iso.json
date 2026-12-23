@@ -1,0 +1,62 @@
+[
+  {
+    "id": "enemy_orc_grunt",
+    "count": 25,
+    "length": 60,
+    "checks": []
+  },
+  {
+    "id": "enemy_goblin_shredder",
+    "count": 25,
+    "length": 55,
+    "checks": []
+  },
+  {
+    "id": "enemy_drow_shadowblade",
+    "count": 25,
+    "length": 51,
+    "checks": []
+  },
+  {
+    "id": "enemy_thorn_archer",
+    "count": 25,
+    "length": 57,
+    "checks": []
+  },
+  {
+    "id": "enemy_abyssal_hound",
+    "count": 25,
+    "length": 54,
+    "checks": []
+  },
+  {
+    "id": "enemy_cave_stalker_cat",
+    "count": 25,
+    "length": 60,
+    "checks": []
+  },
+  {
+    "id": "enemy_blackstone_wyvern",
+    "count": 25,
+    "length": 60,
+    "checks": []
+  },
+  {
+    "id": "enemy_ember_scorpion",
+    "count": 25,
+    "length": 55,
+    "checks": []
+  },
+  {
+    "id": "boss_vel_karaum",
+    "count": 50,
+    "length": 110,
+    "checks": []
+  },
+  {
+    "id": "boss_ithryndor",
+    "count": 50,
+    "length": 110,
+    "checks": []
+  }
+]

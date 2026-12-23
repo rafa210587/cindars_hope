@@ -1,0 +1,89 @@
+{
+  "mode": "contra-ataque",
+  "id": "115-45-e21",
+  "key": "w",
+  "events": [
+    {
+      "t": 0.586,
+      "art": "action_ember_scorpion_special",
+      "kind": "windup",
+      "actor": "115-45-e21",
+      "target": "player",
+      "root": false,
+      "burn": 0,
+      "exposed": false
+    },
+    {
+      "t": 0.747,
+      "art": "spell_ice_nova",
+      "kind": "magic",
+      "actor": "player",
+      "target": "115-45-e21",
+      "root": false,
+      "burn": 0,
+      "exposed": false
+    },
+    {
+      "t": 1.032,
+      "art": "spell_ice_nova",
+      "kind": "impact",
+      "actor": "player",
+      "target": "115-45-e21",
+      "amount": 19,
+      "root": false,
+      "burn": 0,
+      "exposed": true
+    },
+    {
+      "t": 1.196,
+      "art": "weapon_sword_steel",
+      "kind": "impact",
+      "actor": "player",
+      "target": "115-45-e21",
+      "amount": 37,
+      "root": false,
+      "burn": 0,
+      "exposed": true
+    }
+  ],
+  "done": true,
+  "start": 58653.29810003257,
+  "initial": {
+    "hp": 100,
+    "enemyHP": 56,
+    "energy": 100,
+    "pos": [
+      0.8065188091149159,
+      0.328621036264815
+    ],
+    "foePos": [
+      0.8175865174482493,
+      0.328621036264815
+    ]
+  },
+  "t": 3.283,
+  "last": {
+    "t": 3.283,
+    "hp": 100,
+    "enemyHP": 0,
+    "energy": 96.14785580026363,
+    "pos": [
+      0.8065188091149159,
+      0.328621036264815
+    ],
+    "foePos": [
+      0.8175865174482493,
+      0.328621036264815
+    ],
+    "exposed": false
+  },
+  "tell": {
+    "t": 0.586,
+    "duration": 0.9,
+    "at": 1.4857999999585445
+  },
+  "exposure": {
+    "t": 1.032,
+    "left": 0.5999999999985448
+  }
+}

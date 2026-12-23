@@ -1,0 +1,2135 @@
+[
+  {
+    "stage": 1,
+    "type": "enemy_kobold_sentry",
+    "mode": "parado",
+    "initialRange": 21.5,
+    "spawn": false,
+    "ttk": null,
+    "elapsed": 40,
+    "hp": 67,
+    "enemyHp": 43,
+    "won": false,
+    "hits": [
+      {
+        "elapsed": 0.75,
+        "range": 32.5,
+        "damage": 3
+      },
+      {
+        "elapsed": 3.75,
+        "range": 76.6,
+        "damage": 3
+      },
+      {
+        "elapsed": 6.5,
+        "range": 32.5,
+        "damage": 3
+      },
+      {
+        "elapsed": 12,
+        "range": 32.5,
+        "damage": 2
+      },
+      {
+        "elapsed": 14.75,
+        "range": 76.6,
+        "damage": 3
+      },
+      {
+        "elapsed": 17.5,
+        "range": 32.5,
+        "damage": 3
+      },
+      {
+        "elapsed": 23,
+        "range": 32.5,
+        "damage": 2
+      },
+      {
+        "elapsed": 25.75,
+        "range": 76.6,
+        "damage": 3
+      },
+      {
+        "elapsed": 28.5,
+        "range": 32.5,
+        "damage": 3
+      },
+      {
+        "elapsed": 34,
+        "range": 32.5,
+        "damage": 2
+      },
+      {
+        "elapsed": 36.75,
+        "range": 76.6,
+        "damage": 3
+      },
+      {
+        "elapsed": 39.5,
+        "range": 32.5,
+        "damage": 3
+      }
+    ],
+    "telegraphs": [
+      {
+        "elapsed": 0.125,
+        "range": 21.5,
+        "art": "action_kobold_sentry_ranged"
+      },
+      {
+        "elapsed": 3,
+        "range": 98.6,
+        "art": "action_kobold_sentry_ranged"
+      },
+      {
+        "elapsed": 5.875,
+        "range": 32.5,
+        "art": "action_kobold_sentry_special"
+      },
+      {
+        "elapsed": 11.5,
+        "range": 32.5,
+        "art": "action_kobold_sentry_melee"
+      },
+      {
+        "elapsed": 14,
+        "range": 98.6,
+        "art": "action_kobold_sentry_ranged"
+      },
+      {
+        "elapsed": 16.875,
+        "range": 32.5,
+        "art": "action_kobold_sentry_special"
+      },
+      {
+        "elapsed": 22.5,
+        "range": 32.5,
+        "art": "action_kobold_sentry_melee"
+      },
+      {
+        "elapsed": 25,
+        "range": 98.6,
+        "art": "action_kobold_sentry_ranged"
+      },
+      {
+        "elapsed": 27.875,
+        "range": 32.5,
+        "art": "action_kobold_sentry_special"
+      },
+      {
+        "elapsed": 33.5,
+        "range": 32.5,
+        "art": "action_kobold_sentry_melee"
+      },
+      {
+        "elapsed": 36,
+        "range": 98.6,
+        "art": "action_kobold_sentry_ranged"
+      },
+      {
+        "elapsed": 38.875,
+        "range": 32.5,
+        "art": "action_kobold_sentry_special"
+      }
+    ],
+    "releases": [
+      {
+        "elapsed": 0.625,
+        "range": 21.5,
+        "art": "action_kobold_sentry_ranged"
+      },
+      {
+        "elapsed": 3.5,
+        "range": 98.6,
+        "art": "action_kobold_sentry_ranged"
+      },
+      {
+        "elapsed": 6.5,
+        "range": 32.5,
+        "art": "action_kobold_sentry_special"
+      },
+      {
+        "elapsed": 12,
+        "range": 32.5,
+        "art": "action_kobold_sentry_melee"
+      },
+      {
+        "elapsed": 14.5,
+        "range": 98.6,
+        "art": "action_kobold_sentry_ranged"
+      },
+      {
+        "elapsed": 17.5,
+        "range": 32.5,
+        "art": "action_kobold_sentry_special"
+      },
+      {
+        "elapsed": 23,
+        "range": 32.5,
+        "art": "action_kobold_sentry_melee"
+      },
+      {
+        "elapsed": 25.5,
+        "range": 98.6,
+        "art": "action_kobold_sentry_ranged"
+      },
+      {
+        "elapsed": 28.5,
+        "range": 32.5,
+        "art": "action_kobold_sentry_special"
+      },
+      {
+        "elapsed": 34,
+        "range": 32.5,
+        "art": "action_kobold_sentry_melee"
+      },
+      {
+        "elapsed": 36.5,
+        "range": 98.6,
+        "art": "action_kobold_sentry_ranged"
+      },
+      {
+        "elapsed": 39.5,
+        "range": 32.5,
+        "art": "action_kobold_sentry_special"
+      }
+    ]
+  },
+  {
+    "stage": 1,
+    "type": "enemy_kobold_sentry",
+    "mode": "espada",
+    "initialRange": 21.5,
+    "spawn": false,
+    "ttk": 0.375,
+    "elapsed": 0.5,
+    "hp": 100,
+    "enemyHp": 0,
+    "won": true,
+    "hits": [],
+    "telegraphs": [
+      {
+        "elapsed": 0.125,
+        "range": 21.5,
+        "art": "action_kobold_sentry_ranged"
+      }
+    ],
+    "releases": []
+  },
+  {
+    "stage": 1,
+    "type": "enemy_kobold_sentry",
+    "mode": "magia",
+    "initialRange": 21.5,
+    "spawn": false,
+    "ttk": 4.75,
+    "elapsed": 4.875,
+    "hp": 94,
+    "enemyHp": 0,
+    "won": true,
+    "hits": [
+      {
+        "elapsed": 0.75,
+        "range": 32.5,
+        "damage": 3
+      },
+      {
+        "elapsed": 3.75,
+        "range": 76.6,
+        "damage": 3
+      }
+    ],
+    "telegraphs": [
+      {
+        "elapsed": 0.125,
+        "range": 21.5,
+        "art": "action_kobold_sentry_ranged"
+      },
+      {
+        "elapsed": 3,
+        "range": 98.6,
+        "art": "action_kobold_sentry_ranged"
+      }
+    ],
+    "releases": [
+      {
+        "elapsed": 0.625,
+        "range": 21.5,
+        "art": "action_kobold_sentry_ranged"
+      },
+      {
+        "elapsed": 3.5,
+        "range": 98.6,
+        "art": "action_kobold_sentry_ranged"
+      }
+    ]
+  },
+  {
+    "stage": 1,
+    "type": "enemy_kobold_sentry",
+    "mode": "espada+magia",
+    "initialRange": 21.5,
+    "spawn": false,
+    "ttk": 0.375,
+    "elapsed": 0.5,
+    "hp": 100,
+    "enemyHp": 0,
+    "won": true,
+    "hits": [],
+    "telegraphs": [
+      {
+        "elapsed": 0.125,
+        "range": 21.5,
+        "art": "action_kobold_sentry_ranged"
+      }
+    ],
+    "releases": []
+  },
+  {
+    "stage": 1,
+    "type": "enemy_kobold_sentry",
+    "mode": "espada+magia+guarda",
+    "initialRange": 21.5,
+    "spawn": false,
+    "ttk": 0.375,
+    "elapsed": 0.5,
+    "hp": 100,
+    "enemyHp": 0,
+    "won": true,
+    "hits": [],
+    "telegraphs": [
+      {
+        "elapsed": 0.125,
+        "range": 21.5,
+        "art": "action_kobold_sentry_ranged"
+      }
+    ],
+    "releases": []
+  },
+  {
+    "stage": 1,
+    "type": "enemy_kobold_sentry",
+    "mode": "espada+magia+esquiva",
+    "initialRange": 21.5,
+    "spawn": false,
+    "ttk": 0.375,
+    "elapsed": 0.5,
+    "hp": 100,
+    "enemyHp": 0,
+    "won": true,
+    "hits": [],
+    "telegraphs": [
+      {
+        "elapsed": 0.125,
+        "range": 21.5,
+        "art": "action_kobold_sentry_ranged"
+      }
+    ],
+    "releases": []
+  },
+  {
+    "stage": 2,
+    "type": "enemy_rot_beetle",
+    "mode": "parado",
+    "initialRange": 21.5,
+    "spawn": false,
+    "ttk": null,
+    "elapsed": 40,
+    "hp": 68,
+    "enemyHp": 63,
+    "won": false,
+    "hits": [
+      {
+        "elapsed": 0.625,
+        "range": 21.5,
+        "damage": 2
+      },
+      {
+        "elapsed": 2.875,
+        "range": 21.5,
+        "damage": 2
+      },
+      {
+        "elapsed": 5.875,
+        "range": 21.5,
+        "damage": 2
+      },
+      {
+        "elapsed": 8.125,
+        "range": 21.5,
+        "damage": 2
+      },
+      {
+        "elapsed": 11.125,
+        "range": 21.5,
+        "damage": 2
+      },
+      {
+        "elapsed": 13.375,
+        "range": 21.5,
+        "damage": 2
+      },
+      {
+        "elapsed": 16.375,
+        "range": 21.5,
+        "damage": 2
+      },
+      {
+        "elapsed": 18.625,
+        "range": 21.5,
+        "damage": 2
+      },
+      {
+        "elapsed": 21.625,
+        "range": 21.5,
+        "damage": 2
+      },
+      {
+        "elapsed": 23.875,
+        "range": 21.5,
+        "damage": 2
+      },
+      {
+        "elapsed": 26.875,
+        "range": 21.5,
+        "damage": 2
+      },
+      {
+        "elapsed": 29.125,
+        "range": 21.5,
+        "damage": 2
+      },
+      {
+        "elapsed": 32.125,
+        "range": 21.5,
+        "damage": 2
+      },
+      {
+        "elapsed": 34.375,
+        "range": 21.5,
+        "damage": 2
+      },
+      {
+        "elapsed": 37.375,
+        "range": 21.5,
+        "damage": 2
+      },
+      {
+        "elapsed": 39.625,
+        "range": 21.5,
+        "damage": 2
+      }
+    ],
+    "telegraphs": [
+      {
+        "elapsed": 0.125,
+        "range": 21.5,
+        "art": "action_rot_beetle_melee"
+      },
+      {
+        "elapsed": 2.25,
+        "range": 21.5,
+        "art": "action_rot_beetle_special"
+      },
+      {
+        "elapsed": 5.375,
+        "range": 21.5,
+        "art": "action_rot_beetle_melee"
+      },
+      {
+        "elapsed": 7.5,
+        "range": 21.5,
+        "art": "action_rot_beetle_special"
+      },
+      {
+        "elapsed": 10.625,
+        "range": 21.5,
+        "art": "action_rot_beetle_melee"
+      },
+      {
+        "elapsed": 12.75,
+        "range": 21.5,
+        "art": "action_rot_beetle_special"
+      },
+      {
+        "elapsed": 15.875,
+        "range": 21.5,
+        "art": "action_rot_beetle_melee"
+      },
+      {
+        "elapsed": 18,
+        "range": 21.5,
+        "art": "action_rot_beetle_special"
+      },
+      {
+        "elapsed": 21.125,
+        "range": 21.5,
+        "art": "action_rot_beetle_melee"
+      },
+      {
+        "elapsed": 23.25,
+        "range": 21.5,
+        "art": "action_rot_beetle_special"
+      },
+      {
+        "elapsed": 26.375,
+        "range": 21.5,
+        "art": "action_rot_beetle_melee"
+      },
+      {
+        "elapsed": 28.5,
+        "range": 21.5,
+        "art": "action_rot_beetle_special"
+      },
+      {
+        "elapsed": 31.625,
+        "range": 21.5,
+        "art": "action_rot_beetle_melee"
+      },
+      {
+        "elapsed": 33.75,
+        "range": 21.5,
+        "art": "action_rot_beetle_special"
+      },
+      {
+        "elapsed": 36.875,
+        "range": 21.5,
+        "art": "action_rot_beetle_melee"
+      },
+      {
+        "elapsed": 39,
+        "range": 21.5,
+        "art": "action_rot_beetle_special"
+      }
+    ],
+    "releases": [
+      {
+        "elapsed": 0.625,
+        "range": 21.5,
+        "art": "action_rot_beetle_melee"
+      },
+      {
+        "elapsed": 2.875,
+        "range": 21.5,
+        "art": "action_rot_beetle_special"
+      },
+      {
+        "elapsed": 5.875,
+        "range": 21.5,
+        "art": "action_rot_beetle_melee"
+      },
+      {
+        "elapsed": 8.125,
+        "range": 21.5,
+        "art": "action_rot_beetle_special"
+      },
+      {
+        "elapsed": 11.125,
+        "range": 21.5,
+        "art": "action_rot_beetle_melee"
+      },
+      {
+        "elapsed": 13.375,
+        "range": 21.5,
+        "art": "action_rot_beetle_special"
+      },
+      {
+        "elapsed": 16.375,
+        "range": 21.5,
+        "art": "action_rot_beetle_melee"
+      },
+      {
+        "elapsed": 18.625,
+        "range": 21.5,
+        "art": "action_rot_beetle_special"
+      },
+      {
+        "elapsed": 21.625,
+        "range": 21.5,
+        "art": "action_rot_beetle_melee"
+      },
+      {
+        "elapsed": 23.875,
+        "range": 21.5,
+        "art": "action_rot_beetle_special"
+      },
+      {
+        "elapsed": 26.875,
+        "range": 21.5,
+        "art": "action_rot_beetle_melee"
+      },
+      {
+        "elapsed": 29.125,
+        "range": 21.5,
+        "art": "action_rot_beetle_special"
+      },
+      {
+        "elapsed": 32.125,
+        "range": 21.5,
+        "art": "action_rot_beetle_melee"
+      },
+      {
+        "elapsed": 34.375,
+        "range": 21.5,
+        "art": "action_rot_beetle_special"
+      },
+      {
+        "elapsed": 37.375,
+        "range": 21.5,
+        "art": "action_rot_beetle_melee"
+      },
+      {
+        "elapsed": 39.625,
+        "range": 21.5,
+        "art": "action_rot_beetle_special"
+      }
+    ]
+  },
+  {
+    "stage": 2,
+    "type": "enemy_rot_beetle",
+    "mode": "espada",
+    "initialRange": 21.5,
+    "spawn": false,
+    "ttk": 1.125,
+    "elapsed": 1.25,
+    "hp": 98,
+    "enemyHp": 0,
+    "won": true,
+    "hits": [
+      {
+        "elapsed": 0.625,
+        "range": 21.5,
+        "damage": 2
+      }
+    ],
+    "telegraphs": [
+      {
+        "elapsed": 0.125,
+        "range": 21.5,
+        "art": "action_rot_beetle_melee"
+      }
+    ],
+    "releases": [
+      {
+        "elapsed": 0.625,
+        "range": 21.5,
+        "art": "action_rot_beetle_melee"
+      }
+    ]
+  },
+  {
+    "stage": 2,
+    "type": "enemy_rot_beetle",
+    "mode": "magia",
+    "initialRange": 21.5,
+    "spawn": false,
+    "ttk": 7.75,
+    "elapsed": 7.875,
+    "hp": 94,
+    "enemyHp": 0,
+    "won": true,
+    "hits": [
+      {
+        "elapsed": 0.625,
+        "range": 21.5,
+        "damage": 2
+      },
+      {
+        "elapsed": 2.875,
+        "range": 21.5,
+        "damage": 2
+      },
+      {
+        "elapsed": 5.875,
+        "range": 21.5,
+        "damage": 2
+      }
+    ],
+    "telegraphs": [
+      {
+        "elapsed": 0.125,
+        "range": 21.5,
+        "art": "action_rot_beetle_melee"
+      },
+      {
+        "elapsed": 2.25,
+        "range": 21.5,
+        "art": "action_rot_beetle_special"
+      },
+      {
+        "elapsed": 5.375,
+        "range": 21.5,
+        "art": "action_rot_beetle_melee"
+      },
+      {
+        "elapsed": 7.5,
+        "range": 21.5,
+        "art": "action_rot_beetle_special"
+      }
+    ],
+    "releases": [
+      {
+        "elapsed": 0.625,
+        "range": 21.5,
+        "art": "action_rot_beetle_melee"
+      },
+      {
+        "elapsed": 2.875,
+        "range": 21.5,
+        "art": "action_rot_beetle_special"
+      },
+      {
+        "elapsed": 5.875,
+        "range": 21.5,
+        "art": "action_rot_beetle_melee"
+      }
+    ]
+  },
+  {
+    "stage": 2,
+    "type": "enemy_rot_beetle",
+    "mode": "espada+magia",
+    "initialRange": 21.5,
+    "spawn": false,
+    "ttk": 0.75,
+    "elapsed": 0.875,
+    "hp": 98,
+    "enemyHp": 0,
+    "won": true,
+    "hits": [
+      {
+        "elapsed": 0.625,
+        "range": 21.5,
+        "damage": 2
+      }
+    ],
+    "telegraphs": [
+      {
+        "elapsed": 0.125,
+        "range": 21.5,
+        "art": "action_rot_beetle_melee"
+      }
+    ],
+    "releases": [
+      {
+        "elapsed": 0.625,
+        "range": 21.5,
+        "art": "action_rot_beetle_melee"
+      }
+    ]
+  },
+  {
+    "stage": 2,
+    "type": "enemy_rot_beetle",
+    "mode": "espada+magia+guarda",
+    "initialRange": 21.5,
+    "spawn": false,
+    "ttk": 0.75,
+    "elapsed": 0.875,
+    "hp": 99,
+    "enemyHp": 0,
+    "won": true,
+    "hits": [
+      {
+        "elapsed": 0.625,
+        "range": 21.5,
+        "damage": 1
+      }
+    ],
+    "telegraphs": [
+      {
+        "elapsed": 0.125,
+        "range": 21.5,
+        "art": "action_rot_beetle_melee"
+      }
+    ],
+    "releases": [
+      {
+        "elapsed": 0.625,
+        "range": 21.5,
+        "art": "action_rot_beetle_melee"
+      }
+    ]
+  },
+  {
+    "stage": 2,
+    "type": "enemy_rot_beetle",
+    "mode": "espada+magia+esquiva",
+    "initialRange": 21.5,
+    "spawn": false,
+    "ttk": 0.75,
+    "elapsed": 0.875,
+    "hp": 100,
+    "enemyHp": 0,
+    "won": true,
+    "hits": [],
+    "telegraphs": [
+      {
+        "elapsed": 0.125,
+        "range": 21.5,
+        "art": "action_rot_beetle_melee"
+      }
+    ],
+    "releases": [
+      {
+        "elapsed": 0.625,
+        "range": 58.1,
+        "art": "action_rot_beetle_melee"
+      }
+    ]
+  },
+  {
+    "stage": 3,
+    "type": "enemy_grimfang_packleader",
+    "mode": "parado",
+    "initialRange": 21.5,
+    "spawn": false,
+    "ttk": null,
+    "elapsed": 40,
+    "hp": 81,
+    "enemyHp": 73,
+    "won": false,
+    "hits": [
+      {
+        "elapsed": 1,
+        "range": 17.9,
+        "damage": 7
+      },
+      {
+        "elapsed": 12.625,
+        "range": 17.9,
+        "damage": 4
+      },
+      {
+        "elapsed": 23.375,
+        "range": 17.9,
+        "damage": 4
+      },
+      {
+        "elapsed": 34.125,
+        "range": 17.9,
+        "damage": 4
+      }
+    ],
+    "telegraphs": [
+      {
+        "elapsed": 0.125,
+        "range": 21.5,
+        "art": "arenaLunge"
+      },
+      {
+        "elapsed": 3.5,
+        "range": 17.9,
+        "art": "action_grimfang_packleader_special"
+      },
+      {
+        "elapsed": 12.125,
+        "range": 17.9,
+        "art": "action_grimfang_packleader_melee"
+      },
+      {
+        "elapsed": 14.25,
+        "range": 17.9,
+        "art": "action_grimfang_packleader_special"
+      },
+      {
+        "elapsed": 22.875,
+        "range": 17.9,
+        "art": "action_grimfang_packleader_melee"
+      },
+      {
+        "elapsed": 25,
+        "range": 17.9,
+        "art": "action_grimfang_packleader_special"
+      },
+      {
+        "elapsed": 33.625,
+        "range": 17.9,
+        "art": "action_grimfang_packleader_melee"
+      },
+      {
+        "elapsed": 35.75,
+        "range": 17.9,
+        "art": "action_grimfang_packleader_special"
+      }
+    ],
+    "releases": [
+      {
+        "elapsed": 1,
+        "range": 17.9,
+        "art": "arenaLunge"
+      },
+      {
+        "elapsed": 4.125,
+        "range": 17.9,
+        "art": "action_grimfang_packleader_special"
+      },
+      {
+        "elapsed": 12.625,
+        "range": 17.9,
+        "art": "action_grimfang_packleader_melee"
+      },
+      {
+        "elapsed": 14.875,
+        "range": 17.9,
+        "art": "action_grimfang_packleader_special"
+      },
+      {
+        "elapsed": 23.375,
+        "range": 17.9,
+        "art": "action_grimfang_packleader_melee"
+      },
+      {
+        "elapsed": 25.625,
+        "range": 17.9,
+        "art": "action_grimfang_packleader_special"
+      },
+      {
+        "elapsed": 34.125,
+        "range": 17.9,
+        "art": "action_grimfang_packleader_melee"
+      },
+      {
+        "elapsed": 36.375,
+        "range": 17.9,
+        "art": "action_grimfang_packleader_special"
+      }
+    ]
+  },
+  {
+    "stage": 3,
+    "type": "enemy_grimfang_packleader",
+    "mode": "espada",
+    "initialRange": 21.5,
+    "spawn": false,
+    "ttk": 1.125,
+    "elapsed": 1.25,
+    "hp": 93,
+    "enemyHp": 0,
+    "won": true,
+    "hits": [
+      {
+        "elapsed": 1,
+        "range": 17.9,
+        "damage": 7
+      }
+    ],
+    "telegraphs": [
+      {
+        "elapsed": 0.125,
+        "range": 21.5,
+        "art": "arenaLunge"
+      }
+    ],
+    "releases": [
+      {
+        "elapsed": 1,
+        "range": 17.9,
+        "art": "arenaLunge"
+      }
+    ]
+  },
+  {
+    "stage": 3,
+    "type": "enemy_grimfang_packleader",
+    "mode": "magia",
+    "initialRange": 21.5,
+    "spawn": false,
+    "ttk": 9.25,
+    "elapsed": 9.375,
+    "hp": 93,
+    "enemyHp": 0,
+    "won": true,
+    "hits": [
+      {
+        "elapsed": 1,
+        "range": 17.9,
+        "damage": 7
+      }
+    ],
+    "telegraphs": [
+      {
+        "elapsed": 0.125,
+        "range": 21.5,
+        "art": "arenaLunge"
+      },
+      {
+        "elapsed": 3.5,
+        "range": 17.9,
+        "art": "action_grimfang_packleader_special"
+      }
+    ],
+    "releases": [
+      {
+        "elapsed": 1,
+        "range": 17.9,
+        "art": "arenaLunge"
+      },
+      {
+        "elapsed": 4.125,
+        "range": 17.9,
+        "art": "action_grimfang_packleader_special"
+      }
+    ]
+  },
+  {
+    "stage": 3,
+    "type": "enemy_grimfang_packleader",
+    "mode": "espada+magia",
+    "initialRange": 21.5,
+    "spawn": false,
+    "ttk": 0.75,
+    "elapsed": 0.875,
+    "hp": 100,
+    "enemyHp": 0,
+    "won": true,
+    "hits": [],
+    "telegraphs": [
+      {
+        "elapsed": 0.125,
+        "range": 21.5,
+        "art": "arenaLunge"
+      }
+    ],
+    "releases": []
+  },
+  {
+    "stage": 3,
+    "type": "enemy_grimfang_packleader",
+    "mode": "espada+magia+guarda",
+    "initialRange": 21.5,
+    "spawn": false,
+    "ttk": 0.75,
+    "elapsed": 0.875,
+    "hp": 100,
+    "enemyHp": 0,
+    "won": true,
+    "hits": [],
+    "telegraphs": [
+      {
+        "elapsed": 0.125,
+        "range": 21.5,
+        "art": "arenaLunge"
+      }
+    ],
+    "releases": []
+  },
+  {
+    "stage": 3,
+    "type": "enemy_grimfang_packleader",
+    "mode": "espada+magia+esquiva",
+    "initialRange": 21.5,
+    "spawn": false,
+    "ttk": 0.75,
+    "elapsed": 0.875,
+    "hp": 100,
+    "enemyHp": 0,
+    "won": true,
+    "hits": [],
+    "telegraphs": [
+      {
+        "elapsed": 0.125,
+        "range": 21.5,
+        "art": "arenaLunge"
+      }
+    ],
+    "releases": []
+  },
+  {
+    "stage": 1,
+    "type": "enemy_kobold_sentry",
+    "mode": "parado",
+    "initialRange": 144.4,
+    "spawn": true,
+    "ttk": null,
+    "elapsed": 40,
+    "hp": 67,
+    "enemyHp": 43,
+    "won": false,
+    "hits": [
+      {
+        "elapsed": 1,
+        "range": 144.4,
+        "damage": 3
+      },
+      {
+        "elapsed": 3.875,
+        "range": 111.3,
+        "damage": 3
+      },
+      {
+        "elapsed": 6.5,
+        "range": 34.2,
+        "damage": 3
+      },
+      {
+        "elapsed": 12,
+        "range": 34.2,
+        "damage": 2
+      },
+      {
+        "elapsed": 14.75,
+        "range": 78.3,
+        "damage": 3
+      },
+      {
+        "elapsed": 17.5,
+        "range": 34.2,
+        "damage": 3
+      },
+      {
+        "elapsed": 23,
+        "range": 34.2,
+        "damage": 2
+      },
+      {
+        "elapsed": 25.75,
+        "range": 78.3,
+        "damage": 3
+      },
+      {
+        "elapsed": 28.5,
+        "range": 34.2,
+        "damage": 3
+      },
+      {
+        "elapsed": 34,
+        "range": 34.2,
+        "damage": 2
+      },
+      {
+        "elapsed": 36.75,
+        "range": 78.3,
+        "damage": 3
+      },
+      {
+        "elapsed": 39.5,
+        "range": 34.2,
+        "damage": 3
+      }
+    ],
+    "telegraphs": [
+      {
+        "elapsed": 0.125,
+        "range": 144.4,
+        "art": "action_kobold_sentry_ranged"
+      },
+      {
+        "elapsed": 3,
+        "range": 144.4,
+        "art": "action_kobold_sentry_ranged"
+      },
+      {
+        "elapsed": 5.875,
+        "range": 34.2,
+        "art": "action_kobold_sentry_special"
+      },
+      {
+        "elapsed": 11.5,
+        "range": 34.2,
+        "art": "action_kobold_sentry_melee"
+      },
+      {
+        "elapsed": 14,
+        "range": 100.3,
+        "art": "action_kobold_sentry_ranged"
+      },
+      {
+        "elapsed": 16.875,
+        "range": 34.2,
+        "art": "action_kobold_sentry_special"
+      },
+      {
+        "elapsed": 22.5,
+        "range": 34.2,
+        "art": "action_kobold_sentry_melee"
+      },
+      {
+        "elapsed": 25,
+        "range": 100.3,
+        "art": "action_kobold_sentry_ranged"
+      },
+      {
+        "elapsed": 27.875,
+        "range": 34.2,
+        "art": "action_kobold_sentry_special"
+      },
+      {
+        "elapsed": 33.5,
+        "range": 34.2,
+        "art": "action_kobold_sentry_melee"
+      },
+      {
+        "elapsed": 36,
+        "range": 100.3,
+        "art": "action_kobold_sentry_ranged"
+      },
+      {
+        "elapsed": 38.875,
+        "range": 34.2,
+        "art": "action_kobold_sentry_special"
+      }
+    ],
+    "releases": [
+      {
+        "elapsed": 0.625,
+        "range": 144.4,
+        "art": "action_kobold_sentry_ranged"
+      },
+      {
+        "elapsed": 3.5,
+        "range": 144.4,
+        "art": "action_kobold_sentry_ranged"
+      },
+      {
+        "elapsed": 6.5,
+        "range": 34.2,
+        "art": "action_kobold_sentry_special"
+      },
+      {
+        "elapsed": 12,
+        "range": 34.2,
+        "art": "action_kobold_sentry_melee"
+      },
+      {
+        "elapsed": 14.5,
+        "range": 100.3,
+        "art": "action_kobold_sentry_ranged"
+      },
+      {
+        "elapsed": 17.5,
+        "range": 34.2,
+        "art": "action_kobold_sentry_special"
+      },
+      {
+        "elapsed": 23,
+        "range": 34.2,
+        "art": "action_kobold_sentry_melee"
+      },
+      {
+        "elapsed": 25.5,
+        "range": 100.3,
+        "art": "action_kobold_sentry_ranged"
+      },
+      {
+        "elapsed": 28.5,
+        "range": 34.2,
+        "art": "action_kobold_sentry_special"
+      },
+      {
+        "elapsed": 34,
+        "range": 34.2,
+        "art": "action_kobold_sentry_melee"
+      },
+      {
+        "elapsed": 36.5,
+        "range": 100.3,
+        "art": "action_kobold_sentry_ranged"
+      },
+      {
+        "elapsed": 39.5,
+        "range": 34.2,
+        "art": "action_kobold_sentry_special"
+      }
+    ]
+  },
+  {
+    "stage": 1,
+    "type": "enemy_kobold_sentry",
+    "mode": "espada",
+    "initialRange": 144.4,
+    "spawn": true,
+    "ttk": 4.125,
+    "elapsed": 4.25,
+    "hp": 94,
+    "enemyHp": 0,
+    "won": true,
+    "hits": [
+      {
+        "elapsed": 1,
+        "range": 144.4,
+        "damage": 3
+      },
+      {
+        "elapsed": 3.875,
+        "range": 111.3,
+        "damage": 3
+      }
+    ],
+    "telegraphs": [
+      {
+        "elapsed": 0.125,
+        "range": 144.4,
+        "art": "action_kobold_sentry_ranged"
+      },
+      {
+        "elapsed": 3,
+        "range": 144.4,
+        "art": "action_kobold_sentry_ranged"
+      }
+    ],
+    "releases": [
+      {
+        "elapsed": 0.625,
+        "range": 144.4,
+        "art": "action_kobold_sentry_ranged"
+      },
+      {
+        "elapsed": 3.5,
+        "range": 144.4,
+        "art": "action_kobold_sentry_ranged"
+      }
+    ]
+  },
+  {
+    "stage": 1,
+    "type": "enemy_kobold_sentry",
+    "mode": "magia",
+    "initialRange": 144.4,
+    "spawn": true,
+    "ttk": 4.75,
+    "elapsed": 4.875,
+    "hp": 94,
+    "enemyHp": 0,
+    "won": true,
+    "hits": [
+      {
+        "elapsed": 1,
+        "range": 144.4,
+        "damage": 3
+      },
+      {
+        "elapsed": 3.875,
+        "range": 111.3,
+        "damage": 3
+      }
+    ],
+    "telegraphs": [
+      {
+        "elapsed": 0.125,
+        "range": 144.4,
+        "art": "action_kobold_sentry_ranged"
+      },
+      {
+        "elapsed": 3,
+        "range": 144.4,
+        "art": "action_kobold_sentry_ranged"
+      }
+    ],
+    "releases": [
+      {
+        "elapsed": 0.625,
+        "range": 144.4,
+        "art": "action_kobold_sentry_ranged"
+      },
+      {
+        "elapsed": 3.5,
+        "range": 144.4,
+        "art": "action_kobold_sentry_ranged"
+      }
+    ]
+  },
+  {
+    "stage": 1,
+    "type": "enemy_kobold_sentry",
+    "mode": "espada+magia",
+    "initialRange": 144.4,
+    "spawn": true,
+    "ttk": 3.75,
+    "elapsed": 3.875,
+    "hp": 97,
+    "enemyHp": 0,
+    "won": true,
+    "hits": [
+      {
+        "elapsed": 1,
+        "range": 144.4,
+        "damage": 3
+      }
+    ],
+    "telegraphs": [
+      {
+        "elapsed": 0.125,
+        "range": 144.4,
+        "art": "action_kobold_sentry_ranged"
+      },
+      {
+        "elapsed": 3,
+        "range": 144.4,
+        "art": "action_kobold_sentry_ranged"
+      }
+    ],
+    "releases": [
+      {
+        "elapsed": 0.625,
+        "range": 144.4,
+        "art": "action_kobold_sentry_ranged"
+      },
+      {
+        "elapsed": 3.5,
+        "range": 144.4,
+        "art": "action_kobold_sentry_ranged"
+      }
+    ]
+  },
+  {
+    "stage": 1,
+    "type": "enemy_kobold_sentry",
+    "mode": "espada+magia+guarda",
+    "initialRange": 144.4,
+    "spawn": true,
+    "ttk": 3.75,
+    "elapsed": 3.875,
+    "hp": 98,
+    "enemyHp": 0,
+    "won": true,
+    "hits": [
+      {
+        "elapsed": 1,
+        "range": 144.4,
+        "damage": 2
+      }
+    ],
+    "telegraphs": [
+      {
+        "elapsed": 0.125,
+        "range": 144.4,
+        "art": "action_kobold_sentry_ranged"
+      },
+      {
+        "elapsed": 3,
+        "range": 144.4,
+        "art": "action_kobold_sentry_ranged"
+      }
+    ],
+    "releases": [
+      {
+        "elapsed": 0.625,
+        "range": 144.4,
+        "art": "action_kobold_sentry_ranged"
+      },
+      {
+        "elapsed": 3.5,
+        "range": 144.4,
+        "art": "action_kobold_sentry_ranged"
+      }
+    ]
+  },
+  {
+    "stage": 1,
+    "type": "enemy_kobold_sentry",
+    "mode": "espada+magia+esquiva",
+    "initialRange": 144.4,
+    "spawn": true,
+    "ttk": 4.125,
+    "elapsed": 4.25,
+    "hp": 100,
+    "enemyHp": 0,
+    "won": true,
+    "hits": [],
+    "telegraphs": [
+      {
+        "elapsed": 0.125,
+        "range": 144.4,
+        "art": "action_kobold_sentry_ranged"
+      },
+      {
+        "elapsed": 3,
+        "range": 154.2,
+        "art": "action_kobold_sentry_ranged"
+      }
+    ],
+    "releases": [
+      {
+        "elapsed": 0.625,
+        "range": 154.2,
+        "art": "action_kobold_sentry_ranged"
+      },
+      {
+        "elapsed": 3.5,
+        "range": 180.3,
+        "art": "action_kobold_sentry_ranged"
+      }
+    ]
+  },
+  {
+    "stage": 2,
+    "type": "enemy_rot_beetle",
+    "mode": "parado",
+    "initialRange": 144.4,
+    "spawn": true,
+    "ttk": null,
+    "elapsed": 40,
+    "hp": 70,
+    "enemyHp": 63,
+    "won": false,
+    "hits": [
+      {
+        "elapsed": 1.75,
+        "range": 89,
+        "damage": 2
+      },
+      {
+        "elapsed": 4,
+        "range": 39.7,
+        "damage": 2
+      },
+      {
+        "elapsed": 7,
+        "range": 39.7,
+        "damage": 2
+      },
+      {
+        "elapsed": 9.25,
+        "range": 39.7,
+        "damage": 2
+      },
+      {
+        "elapsed": 12.25,
+        "range": 39.7,
+        "damage": 2
+      },
+      {
+        "elapsed": 14.5,
+        "range": 39.7,
+        "damage": 2
+      },
+      {
+        "elapsed": 17.5,
+        "range": 39.7,
+        "damage": 2
+      },
+      {
+        "elapsed": 19.75,
+        "range": 39.7,
+        "damage": 2
+      },
+      {
+        "elapsed": 22.75,
+        "range": 39.7,
+        "damage": 2
+      },
+      {
+        "elapsed": 25,
+        "range": 39.7,
+        "damage": 2
+      },
+      {
+        "elapsed": 28,
+        "range": 39.7,
+        "damage": 2
+      },
+      {
+        "elapsed": 30.25,
+        "range": 39.7,
+        "damage": 2
+      },
+      {
+        "elapsed": 33.25,
+        "range": 39.7,
+        "damage": 2
+      },
+      {
+        "elapsed": 35.5,
+        "range": 39.7,
+        "damage": 2
+      },
+      {
+        "elapsed": 38.5,
+        "range": 39.7,
+        "damage": 2
+      }
+    ],
+    "telegraphs": [
+      {
+        "elapsed": 1.25,
+        "range": 89,
+        "art": "action_rot_beetle_melee"
+      },
+      {
+        "elapsed": 3.375,
+        "range": 39.7,
+        "art": "action_rot_beetle_special"
+      },
+      {
+        "elapsed": 6.5,
+        "range": 39.7,
+        "art": "action_rot_beetle_melee"
+      },
+      {
+        "elapsed": 8.625,
+        "range": 39.7,
+        "art": "action_rot_beetle_special"
+      },
+      {
+        "elapsed": 11.75,
+        "range": 39.7,
+        "art": "action_rot_beetle_melee"
+      },
+      {
+        "elapsed": 13.875,
+        "range": 39.7,
+        "art": "action_rot_beetle_special"
+      },
+      {
+        "elapsed": 17,
+        "range": 39.7,
+        "art": "action_rot_beetle_melee"
+      },
+      {
+        "elapsed": 19.125,
+        "range": 39.7,
+        "art": "action_rot_beetle_special"
+      },
+      {
+        "elapsed": 22.25,
+        "range": 39.7,
+        "art": "action_rot_beetle_melee"
+      },
+      {
+        "elapsed": 24.375,
+        "range": 39.7,
+        "art": "action_rot_beetle_special"
+      },
+      {
+        "elapsed": 27.5,
+        "range": 39.7,
+        "art": "action_rot_beetle_melee"
+      },
+      {
+        "elapsed": 29.625,
+        "range": 39.7,
+        "art": "action_rot_beetle_special"
+      },
+      {
+        "elapsed": 32.75,
+        "range": 39.7,
+        "art": "action_rot_beetle_melee"
+      },
+      {
+        "elapsed": 34.875,
+        "range": 39.7,
+        "art": "action_rot_beetle_special"
+      },
+      {
+        "elapsed": 38,
+        "range": 39.7,
+        "art": "action_rot_beetle_melee"
+      }
+    ],
+    "releases": [
+      {
+        "elapsed": 1.75,
+        "range": 89,
+        "art": "action_rot_beetle_melee"
+      },
+      {
+        "elapsed": 4,
+        "range": 39.7,
+        "art": "action_rot_beetle_special"
+      },
+      {
+        "elapsed": 7,
+        "range": 39.7,
+        "art": "action_rot_beetle_melee"
+      },
+      {
+        "elapsed": 9.25,
+        "range": 39.7,
+        "art": "action_rot_beetle_special"
+      },
+      {
+        "elapsed": 12.25,
+        "range": 39.7,
+        "art": "action_rot_beetle_melee"
+      },
+      {
+        "elapsed": 14.5,
+        "range": 39.7,
+        "art": "action_rot_beetle_special"
+      },
+      {
+        "elapsed": 17.5,
+        "range": 39.7,
+        "art": "action_rot_beetle_melee"
+      },
+      {
+        "elapsed": 19.75,
+        "range": 39.7,
+        "art": "action_rot_beetle_special"
+      },
+      {
+        "elapsed": 22.75,
+        "range": 39.7,
+        "art": "action_rot_beetle_melee"
+      },
+      {
+        "elapsed": 25,
+        "range": 39.7,
+        "art": "action_rot_beetle_special"
+      },
+      {
+        "elapsed": 28,
+        "range": 39.7,
+        "art": "action_rot_beetle_melee"
+      },
+      {
+        "elapsed": 30.25,
+        "range": 39.7,
+        "art": "action_rot_beetle_special"
+      },
+      {
+        "elapsed": 33.25,
+        "range": 39.7,
+        "art": "action_rot_beetle_melee"
+      },
+      {
+        "elapsed": 35.5,
+        "range": 39.7,
+        "art": "action_rot_beetle_special"
+      },
+      {
+        "elapsed": 38.5,
+        "range": 39.7,
+        "art": "action_rot_beetle_melee"
+      }
+    ]
+  },
+  {
+    "stage": 2,
+    "type": "enemy_rot_beetle",
+    "mode": "espada",
+    "initialRange": 144.4,
+    "spawn": true,
+    "ttk": 1.5,
+    "elapsed": 1.625,
+    "hp": 100,
+    "enemyHp": 0,
+    "won": true,
+    "hits": [],
+    "telegraphs": [
+      {
+        "elapsed": 1.25,
+        "range": 89,
+        "art": "action_rot_beetle_melee"
+      }
+    ],
+    "releases": []
+  },
+  {
+    "stage": 2,
+    "type": "enemy_rot_beetle",
+    "mode": "magia",
+    "initialRange": 144.4,
+    "spawn": true,
+    "ttk": 7.75,
+    "elapsed": 7.875,
+    "hp": 94,
+    "enemyHp": 0,
+    "won": true,
+    "hits": [
+      {
+        "elapsed": 1.75,
+        "range": 89,
+        "damage": 2
+      },
+      {
+        "elapsed": 4,
+        "range": 39.7,
+        "damage": 2
+      },
+      {
+        "elapsed": 7,
+        "range": 39.7,
+        "damage": 2
+      }
+    ],
+    "telegraphs": [
+      {
+        "elapsed": 1.25,
+        "range": 89,
+        "art": "action_rot_beetle_melee"
+      },
+      {
+        "elapsed": 3.375,
+        "range": 39.7,
+        "art": "action_rot_beetle_special"
+      },
+      {
+        "elapsed": 6.5,
+        "range": 39.7,
+        "art": "action_rot_beetle_melee"
+      }
+    ],
+    "releases": [
+      {
+        "elapsed": 1.75,
+        "range": 89,
+        "art": "action_rot_beetle_melee"
+      },
+      {
+        "elapsed": 4,
+        "range": 39.7,
+        "art": "action_rot_beetle_special"
+      },
+      {
+        "elapsed": 7,
+        "range": 39.7,
+        "art": "action_rot_beetle_melee"
+      }
+    ]
+  },
+  {
+    "stage": 2,
+    "type": "enemy_rot_beetle",
+    "mode": "espada+magia",
+    "initialRange": 144.4,
+    "spawn": true,
+    "ttk": 1.5,
+    "elapsed": 1.625,
+    "hp": 100,
+    "enemyHp": 0,
+    "won": true,
+    "hits": [],
+    "telegraphs": [
+      {
+        "elapsed": 1.25,
+        "range": 89,
+        "art": "action_rot_beetle_melee"
+      }
+    ],
+    "releases": []
+  },
+  {
+    "stage": 2,
+    "type": "enemy_rot_beetle",
+    "mode": "espada+magia+guarda",
+    "initialRange": 144.4,
+    "spawn": true,
+    "ttk": 1.5,
+    "elapsed": 1.625,
+    "hp": 100,
+    "enemyHp": 0,
+    "won": true,
+    "hits": [],
+    "telegraphs": [
+      {
+        "elapsed": 1.25,
+        "range": 89,
+        "art": "action_rot_beetle_melee"
+      }
+    ],
+    "releases": []
+  },
+  {
+    "stage": 2,
+    "type": "enemy_rot_beetle",
+    "mode": "espada+magia+esquiva",
+    "initialRange": 144.4,
+    "spawn": true,
+    "ttk": 1.5,
+    "elapsed": 1.625,
+    "hp": 100,
+    "enemyHp": 0,
+    "won": true,
+    "hits": [],
+    "telegraphs": [
+      {
+        "elapsed": 1.25,
+        "range": 89,
+        "art": "action_rot_beetle_melee"
+      }
+    ],
+    "releases": []
+  },
+  {
+    "stage": 3,
+    "type": "enemy_grimfang_packleader",
+    "mode": "parado",
+    "initialRange": 144.4,
+    "spawn": true,
+    "ttk": null,
+    "elapsed": 40,
+    "hp": 81,
+    "enemyHp": 73,
+    "won": false,
+    "hits": [
+      {
+        "elapsed": 1,
+        "range": 19.5,
+        "damage": 7
+      },
+      {
+        "elapsed": 12.625,
+        "range": 19.5,
+        "damage": 4
+      },
+      {
+        "elapsed": 23.375,
+        "range": 19.5,
+        "damage": 4
+      },
+      {
+        "elapsed": 34.125,
+        "range": 19.5,
+        "damage": 4
+      }
+    ],
+    "telegraphs": [
+      {
+        "elapsed": 0.125,
+        "range": 144.4,
+        "art": "arenaLunge"
+      },
+      {
+        "elapsed": 3.5,
+        "range": 19.5,
+        "art": "action_grimfang_packleader_special"
+      },
+      {
+        "elapsed": 12.125,
+        "range": 19.5,
+        "art": "action_grimfang_packleader_melee"
+      },
+      {
+        "elapsed": 14.25,
+        "range": 19.5,
+        "art": "action_grimfang_packleader_special"
+      },
+      {
+        "elapsed": 22.875,
+        "range": 19.5,
+        "art": "action_grimfang_packleader_melee"
+      },
+      {
+        "elapsed": 25,
+        "range": 19.5,
+        "art": "action_grimfang_packleader_special"
+      },
+      {
+        "elapsed": 33.625,
+        "range": 19.5,
+        "art": "action_grimfang_packleader_melee"
+      },
+      {
+        "elapsed": 35.75,
+        "range": 19.5,
+        "art": "action_grimfang_packleader_special"
+      }
+    ],
+    "releases": [
+      {
+        "elapsed": 1,
+        "range": 19.5,
+        "art": "arenaLunge"
+      },
+      {
+        "elapsed": 4.125,
+        "range": 19.5,
+        "art": "action_grimfang_packleader_special"
+      },
+      {
+        "elapsed": 12.625,
+        "range": 19.5,
+        "art": "action_grimfang_packleader_melee"
+      },
+      {
+        "elapsed": 14.875,
+        "range": 19.5,
+        "art": "action_grimfang_packleader_special"
+      },
+      {
+        "elapsed": 23.375,
+        "range": 19.5,
+        "art": "action_grimfang_packleader_melee"
+      },
+      {
+        "elapsed": 25.625,
+        "range": 19.5,
+        "art": "action_grimfang_packleader_special"
+      },
+      {
+        "elapsed": 34.125,
+        "range": 19.5,
+        "art": "action_grimfang_packleader_melee"
+      },
+      {
+        "elapsed": 36.375,
+        "range": 19.5,
+        "art": "action_grimfang_packleader_special"
+      }
+    ]
+  },
+  {
+    "stage": 3,
+    "type": "enemy_grimfang_packleader",
+    "mode": "espada",
+    "initialRange": 144.4,
+    "spawn": true,
+    "ttk": 1.875,
+    "elapsed": 2,
+    "hp": 93,
+    "enemyHp": 0,
+    "won": true,
+    "hits": [
+      {
+        "elapsed": 1,
+        "range": 19.5,
+        "damage": 7
+      }
+    ],
+    "telegraphs": [
+      {
+        "elapsed": 0.125,
+        "range": 144.4,
+        "art": "arenaLunge"
+      }
+    ],
+    "releases": [
+      {
+        "elapsed": 1,
+        "range": 19.5,
+        "art": "arenaLunge"
+      }
+    ]
+  },
+  {
+    "stage": 3,
+    "type": "enemy_grimfang_packleader",
+    "mode": "magia",
+    "initialRange": 144.4,
+    "spawn": true,
+    "ttk": 9.25,
+    "elapsed": 9.375,
+    "hp": 93,
+    "enemyHp": 0,
+    "won": true,
+    "hits": [
+      {
+        "elapsed": 1,
+        "range": 19.5,
+        "damage": 7
+      }
+    ],
+    "telegraphs": [
+      {
+        "elapsed": 0.125,
+        "range": 144.4,
+        "art": "arenaLunge"
+      },
+      {
+        "elapsed": 3.5,
+        "range": 19.5,
+        "art": "action_grimfang_packleader_special"
+      }
+    ],
+    "releases": [
+      {
+        "elapsed": 1,
+        "range": 19.5,
+        "art": "arenaLunge"
+      },
+      {
+        "elapsed": 4.125,
+        "range": 19.5,
+        "art": "action_grimfang_packleader_special"
+      }
+    ]
+  },
+  {
+    "stage": 3,
+    "type": "enemy_grimfang_packleader",
+    "mode": "espada+magia",
+    "initialRange": 144.4,
+    "spawn": true,
+    "ttk": 1.75,
+    "elapsed": 1.875,
+    "hp": 93,
+    "enemyHp": 0,
+    "won": true,
+    "hits": [
+      {
+        "elapsed": 1,
+        "range": 19.5,
+        "damage": 7
+      }
+    ],
+    "telegraphs": [
+      {
+        "elapsed": 0.125,
+        "range": 144.4,
+        "art": "arenaLunge"
+      }
+    ],
+    "releases": [
+      {
+        "elapsed": 1,
+        "range": 19.5,
+        "art": "arenaLunge"
+      }
+    ]
+  },
+  {
+    "stage": 3,
+    "type": "enemy_grimfang_packleader",
+    "mode": "espada+magia+guarda",
+    "initialRange": 144.4,
+    "spawn": true,
+    "ttk": 1.75,
+    "elapsed": 1.875,
+    "hp": 96,
+    "enemyHp": 0,
+    "won": true,
+    "hits": [
+      {
+        "elapsed": 1,
+        "range": 19.5,
+        "damage": 4
+      }
+    ],
+    "telegraphs": [
+      {
+        "elapsed": 0.125,
+        "range": 144.4,
+        "art": "arenaLunge"
+      }
+    ],
+    "releases": [
+      {
+        "elapsed": 1,
+        "range": 19.5,
+        "art": "arenaLunge"
+      }
+    ]
+  },
+  {
+    "stage": 3,
+    "type": "enemy_grimfang_packleader",
+    "mode": "espada+magia+esquiva",
+    "initialRange": 144.4,
+    "spawn": true,
+    "ttk": 1.75,
+    "elapsed": 1.875,
+    "hp": 100,
+    "enemyHp": 0,
+    "won": true,
+    "hits": [],
+    "telegraphs": [
+      {
+        "elapsed": 0.125,
+        "range": 144.4,
+        "art": "arenaLunge"
+      }
+    ],
+    "releases": [
+      {
+        "elapsed": 1,
+        "range": 54,
+        "art": "arenaLunge"
+      }
+    ]
+  }
+]

@@ -1,0 +1,1420 @@
+{
+  "metodo": "Uma campanha orgânica em Chromium, por teclado e interface. As correções de tempo estão no manifesto original. O teste partiu do save anterior às três escolhas.",
+  "inicio": {
+    "day": 585,
+    "level": 60,
+    "xp": 497,
+    "coins": 425,
+    "kills": 4760,
+    "corruption": 307
+  },
+  "fim": {
+    "day": 666,
+    "level": 62,
+    "xp": 18648,
+    "coins": 5670,
+    "kills": 5016,
+    "corruption": 329,
+    "run": 19,
+    "floor": 96,
+    "scene": "farm"
+  },
+  "fonte": [
+    {
+      "timestamp": "2026-12-07T14:15:52.927Z",
+      "choice": "Usar a Fonte",
+      "day": 585,
+      "alloyBefore": 78,
+      "alloyAfter": 78,
+      "corruptionBefore": 307,
+      "corruptionAfter": 307,
+      "feedback": "A tecnologia bromeciana permite explorar novas áreas. A corrupção pode retornar. Ithryndor desafia você em quatro fases."
+    },
+    {
+      "timestamp": "2026-12-07T14:15:53.678Z",
+      "choice": "Confirmar · Usar",
+      "ending": "use",
+      "day": 585,
+      "alloyBefore": 78,
+      "alloyAfter": 78,
+      "corruptionBefore": 307,
+      "corruptionAfter": 307,
+      "feedback": "A tecnologia bromeciana permite explorar novas áreas. A corrupção pode retornar. Ithryndor desafia você em quatro fases."
+    },
+    {
+      "timestamp": "2026-12-07T14:15:54.088Z",
+      "choice": "Explorar o filão bromeciano",
+      "ending": "use",
+      "day": 585,
+      "alloyBefore": 78,
+      "alloyAfter": 79,
+      "corruptionBefore": 307,
+      "corruptionAfter": 308,
+      "feedback": "Liga bromeciana extraída · corrupção 308."
+    },
+    {
+      "timestamp": "2026-12-07T14:15:54.880Z",
+      "choice": "Encontrar Ithryndor",
+      "ending": "use",
+      "day": 585,
+      "alloyBefore": 79,
+      "alloyAfter": 79,
+      "corruptionBefore": 308,
+      "corruptionAfter": 308,
+      "feedback": "Ithryndor desperta para o confronto final."
+    },
+    {
+      "timestamp": "2026-12-07T14:18:16.111Z",
+      "choice": "Explorar o filão bromeciano",
+      "ending": "use",
+      "day": 586,
+      "alloyBefore": 79,
+      "alloyAfter": 80,
+      "corruptionBefore": 308,
+      "corruptionAfter": 309,
+      "feedback": "Liga bromeciana extraída · corrupção 309."
+    },
+    {
+      "timestamp": "2026-12-07T14:18:16.997Z",
+      "choice": "Encontrar Ithryndor",
+      "ending": "use",
+      "day": 586,
+      "alloyBefore": 80,
+      "alloyAfter": 80,
+      "corruptionBefore": 309,
+      "corruptionAfter": 309,
+      "feedback": "Ithryndor desperta para o confronto final."
+    },
+    {
+      "timestamp": "2026-12-07T14:18:34.756Z",
+      "choice": "Encontrar Ithryndor",
+      "ending": "use",
+      "day": 586,
+      "alloyBefore": 80,
+      "alloyAfter": 80,
+      "corruptionBefore": 309,
+      "corruptionAfter": 309,
+      "feedback": "Ithryndor desperta para o confronto final."
+    }
+  ],
+  "fasesPorIncursao": {
+    "18": [
+      2,
+      3
+    ],
+    "19": [
+      1,
+      2,
+      3,
+      4
+    ]
+  },
+  "ithryndor": {
+    "antes": 0,
+    "depois": 1,
+    "derrota": [
+      {
+        "timestamp": "2026-12-07T14:18:39.609Z",
+        "bossBefore": {
+          "hp": 26,
+          "max": 405,
+          "phase": 4,
+          "distance": 20.307118959997897,
+          "visible": true
+        },
+        "finished": true,
+        "kills": 4768
+      }
+    ]
+  },
+  "retornosMapa": [
+    {
+      "timestamp": "2026-12-07T14:22:55.270Z",
+      "run": 19,
+      "floor": 101,
+      "day": 590,
+      "health": 100,
+      "corruption": 309,
+      "exposure": {
+        "next": 36395.00860000529,
+        "remaining": 12
+      },
+      "barrier": 0
+    },
+    {
+      "timestamp": "2026-12-07T14:23:28.302Z",
+      "run": 19,
+      "floor": 15,
+      "day": 590,
+      "health": 83,
+      "corruption": 309,
+      "exposure": {
+        "next": 36426.20520000528,
+        "remaining": 12
+      },
+      "barrier": 0
+    },
+    {
+      "timestamp": "2026-12-07T14:25:33.933Z",
+      "run": 19,
+      "floor": 40,
+      "day": 591,
+      "health": 100,
+      "corruption": 309,
+      "exposure": {
+        "next": 36550.60630000546,
+        "remaining": 12
+      },
+      "barrier": 0
+    },
+    {
+      "timestamp": "2026-12-07T14:47:57.448Z",
+      "run": 19,
+      "floor": 40,
+      "day": 614,
+      "health": 100,
+      "corruption": 309,
+      "exposure": {
+        "next": 37712.931800006474,
+        "remaining": 12
+      },
+      "barrier": 0
+    },
+    {
+      "timestamp": "2026-12-07T14:49:52.230Z",
+      "run": 19,
+      "floor": 65,
+      "day": 615,
+      "health": 100,
+      "corruption": 309,
+      "exposure": {
+        "next": 37825.447100006735,
+        "remaining": 12
+      },
+      "barrier": 0
+    },
+    {
+      "timestamp": "2026-12-07T14:50:37.044Z",
+      "run": 19,
+      "floor": 85,
+      "day": 616,
+      "health": 100,
+      "corruption": 309,
+      "exposure": {
+        "next": 37866.230300006864,
+        "remaining": 12
+      },
+      "barrier": 0
+    },
+    {
+      "timestamp": "2026-12-07T14:50:58.043Z",
+      "run": 19,
+      "floor": 85,
+      "day": 617,
+      "health": 100,
+      "corruption": 309,
+      "exposure": {
+        "next": 37886.794200006545,
+        "remaining": 12
+      },
+      "barrier": 0
+    },
+    {
+      "timestamp": "2026-12-07T14:51:18.222Z",
+      "run": 19,
+      "floor": 85,
+      "day": 618,
+      "health": 100,
+      "corruption": 309,
+      "exposure": {
+        "next": 37906.73260000644,
+        "remaining": 12
+      },
+      "barrier": 0
+    },
+    {
+      "timestamp": "2026-12-07T14:51:53.254Z",
+      "run": 19,
+      "floor": 101,
+      "day": 619,
+      "health": 100,
+      "corruption": 309,
+      "exposure": {
+        "next": 37941.0903000063,
+        "remaining": 12
+      },
+      "barrier": 0
+    },
+    {
+      "timestamp": "2026-12-07T14:52:25.601Z",
+      "run": 19,
+      "floor": 101,
+      "day": 619,
+      "health": 100,
+      "corruption": 309,
+      "exposure": {
+        "next": 37968.39370000665,
+        "remaining": 12
+      },
+      "barrier": 0
+    },
+    {
+      "timestamp": "2026-12-07T14:53:33.731Z",
+      "run": 19,
+      "floor": 65,
+      "day": 620,
+      "health": 100,
+      "corruption": 309,
+      "exposure": {
+        "next": 38033.054800006816,
+        "remaining": 12
+      },
+      "barrier": 0
+    },
+    {
+      "timestamp": "2026-12-07T14:54:27.565Z",
+      "run": 19,
+      "floor": 85,
+      "day": 621,
+      "health": 100,
+      "corruption": 309,
+      "exposure": {
+        "next": 38086.44610000678,
+        "remaining": 12
+      },
+      "barrier": 0
+    }
+  ],
+  "pulsosMedidos": {
+    "count": 366,
+    "examples": [
+      {
+        "from": 56,
+        "to": 55,
+        "remaining": 6,
+        "barrierFrom": 0,
+        "barrierTo": 0
+      },
+      {
+        "from": 100,
+        "to": 99,
+        "remaining": 10,
+        "barrierFrom": 0,
+        "barrierTo": 0
+      },
+      {
+        "from": 100,
+        "to": 99,
+        "remaining": 11,
+        "barrierFrom": 0,
+        "barrierTo": 0
+      },
+      {
+        "from": 99,
+        "to": 98,
+        "remaining": 10,
+        "barrierFrom": 0,
+        "barrierTo": 0
+      },
+      {
+        "from": 98,
+        "to": 97,
+        "remaining": 9,
+        "barrierFrom": 0,
+        "barrierTo": 0
+      },
+      {
+        "from": 86,
+        "to": 85,
+        "remaining": 6,
+        "barrierFrom": 0,
+        "barrierTo": 0
+      },
+      {
+        "from": 85,
+        "to": 84,
+        "remaining": 5,
+        "barrierFrom": 0,
+        "barrierTo": 0
+      },
+      {
+        "from": 84,
+        "to": 83,
+        "remaining": 4,
+        "barrierFrom": 0,
+        "barrierTo": 0
+      }
+    ]
+  },
+  "glacierMaw": {
+    "run": 19,
+    "floor": 40,
+    "beforeHP": 46,
+    "beforeHide": 0,
+    "afterHide": 1,
+    "priorKills": 5,
+    "afterKills": 6,
+    "feedback": "Glacier Maw derrotado · +160 XP · Saque aguardando retirada no inventário."
+  },
+  "dagna": {
+    "pedidos": [
+      {
+        "timestamp": "2026-12-07T14:23:27.240Z",
+        "op": "Concluir pedido 2/3",
+        "day": 590,
+        "goldBefore": 209,
+        "goldAfter": 429,
+        "xpBefore": 14926,
+        "xpAfter": 15202,
+        "hidesBefore": 0,
+        "hidesAfter": 0,
+        "feedback": "Pedido entregue · +220 ouro e +8 amizade."
+      },
+      {
+        "timestamp": "2026-12-07T14:31:06.560Z",
+        "op": "Concluir pedido 3/3",
+        "day": 593,
+        "goldBefore": 429,
+        "goldAfter": 913,
+        "xpBefore": 18215,
+        "xpAfter": 18942,
+        "hidesBefore": 1,
+        "hidesAfter": 0,
+        "feedback": "Pedido entregue · +484 ouro e +8 amizade."
+      }
+    ],
+    "interesse": [
+      {
+        "timestamp": "2026-12-07T14:41:28.048Z",
+        "day": 607,
+        "friend": 150,
+        "stage": 1
+      }
+    ],
+    "vinculo": [
+      {
+        "timestamp": "2026-12-07T14:43:40.738Z",
+        "day": 610,
+        "friend": 171,
+        "before": {
+          "stage": 1,
+          "gift": 3,
+          "talk": 2,
+          "day": 607
+        },
+        "after": {
+          "stage": 2,
+          "gift": 0,
+          "talk": 0,
+          "day": 607
+        }
+      },
+      {
+        "timestamp": "2026-12-07T14:45:53.087Z",
+        "day": 613,
+        "friend": 210,
+        "before": {
+          "stage": 2,
+          "gift": 3,
+          "talk": 2,
+          "day": 607
+        },
+        "after": {
+          "stage": 3,
+          "gift": 0,
+          "talk": 0,
+          "day": 607
+        }
+      }
+    ],
+    "saudacoesAntes": {
+      "interacoes": 25,
+      "linhas": [
+        "Opa! Cuidado com o carrinho, ele desce sozinho às vezes.",
+        "Festival? A pedreira para, mas eu não. Brincadeira: hoje descanso. Até pedra precisa de um dia sem picareta.",
+        "Na caverna, bata na parede antes de confiar nela. Som oco é aviso."
+      ]
+    },
+    "saudacoesDepois": [
+      {
+        "timestamp": "2026-12-07T14:47:08.570Z",
+        "day": 613,
+        "friend": 210,
+        "text": "Na caverna, bata na parede antes de confiar nela. Som oco é aviso."
+      },
+      {
+        "timestamp": "2026-12-07T14:47:53.899Z",
+        "day": 614,
+        "friend": 210,
+        "text": "Achei um fóssil na camada nova. Bicho grande, asa comprida. O vale  já foi fundo de mar? Ou céu de outra coisa que caiu aqui?"
+      }
+    ]
+  },
+  "respec": [
+    {
+      "timestamp": "2026-12-07T14:46:03.968Z",
+      "op": "Redistribuir pontos",
+      "beforeGold": 913,
+      "afterGold": 913,
+      "pointsBefore": 0,
+      "pointsAfter": 0,
+      "respecs": 0,
+      "oldRanks": {
+        "melee_iron_grip": 2,
+        "melee_dual_wield_flow": 2,
+        "melee_guarded_stance": 1,
+        "melee.avanco_aco": 3,
+        "ranged_steady_hand": 1,
+        "magic_mana_well": 5,
+        "ranged_quick_nock": 1,
+        "magic_arcane_edge": 5,
+        "magic_fire_spark": 5,
+        "magic_quick_channel": 3,
+        "magic_ice_bind": 3,
+        "magic_lightning_chain": 4
+      },
+      "newRanks": {
+        "melee_iron_grip": 2,
+        "melee_dual_wield_flow": 2,
+        "melee_guarded_stance": 1,
+        "melee.avanco_aco": 3,
+        "ranged_steady_hand": 1,
+        "magic_mana_well": 5,
+        "ranged_quick_nock": 1,
+        "magic_arcane_edge": 5,
+        "magic_fire_spark": 5,
+        "magic_quick_channel": 3,
+        "magic_ice_bind": 3,
+        "magic_lightning_chain": 4
+      }
+    },
+    {
+      "timestamp": "2026-12-07T14:46:04.304Z",
+      "op": "Confirmar redistribuição",
+      "beforeGold": 913,
+      "afterGold": 913,
+      "pointsBefore": 0,
+      "pointsAfter": 35,
+      "respecs": 1,
+      "oldRanks": {
+        "melee_iron_grip": 2,
+        "melee_dual_wield_flow": 2,
+        "melee_guarded_stance": 1,
+        "melee.avanco_aco": 3,
+        "ranged_steady_hand": 1,
+        "magic_mana_well": 5,
+        "ranged_quick_nock": 1,
+        "magic_arcane_edge": 5,
+        "magic_fire_spark": 5,
+        "magic_quick_channel": 3,
+        "magic_ice_bind": 3,
+        "magic_lightning_chain": 4
+      },
+      "newRanks": {}
+    }
+  ],
+  "arco": {
+    "antesDoPatch": [
+      {
+        "timestamp": "2026-12-07T14:46:25.352Z",
+        "rank": 1,
+        "reachBefore": 779.52,
+        "reachAfter": 896.45,
+        "after": "alihana",
+        "weapon": "weapon_bow_basic",
+        "points": 4
+      }
+    ],
+    "treinos": [
+      {
+        "timestamp": "2026-12-07T14:47:54.282Z",
+        "id": "ranged_capstone_eagle_focus",
+        "before": 1,
+        "after": 2,
+        "pointsBefore": 4,
+        "pointsAfter": 3,
+        "affinity": "alihana",
+        "reach": 779.52
+      },
+      {
+        "timestamp": "2026-12-07T14:47:54.715Z",
+        "id": "ranged_capstone_eagle_focus",
+        "before": 2,
+        "after": 3,
+        "pointsBefore": 3,
+        "pointsAfter": 2,
+        "affinity": "alihana",
+        "reach": 779.52
+      },
+      {
+        "timestamp": "2026-12-07T14:47:55.097Z",
+        "id": "ranged_marked_prey",
+        "before": 0,
+        "after": 1,
+        "pointsBefore": 2,
+        "pointsAfter": 1,
+        "affinity": "alihana",
+        "reach": 779.52
+      }
+    ],
+    "habilidades": [
+      {
+        "id": "skill_ranged_marked_prey",
+        "inputsComEfeito": 23,
+        "primeira": [
+          {
+            "timestamp": "2026-12-07T14:48:11.982Z",
+            "activeMs": 991294,
+            "action": "Habilidade de arco executada",
+            "id": "skill_ranged_marked_prey",
+            "slot": 1,
+            "weapon": "weapon_bow_basic",
+            "rank": 3,
+            "floor": 40,
+            "run": 19,
+            "energyBefore": 91.66176999990941,
+            "energyAfter": 82.23348000009061,
+            "ammoBefore": 46,
+            "ammoAfter": 46,
+            "cdBefore": 0,
+            "cdAfter": 37734.03210000647,
+            "reachBefore": 779.52,
+            "reachAfter": 904.24,
+            "lunarBefore": null,
+            "lunarAfter": {
+              "key": "19-40",
+              "members": [
+                "19-40-e18",
+                "19-40-e19",
+                "19-40-e20"
+              ],
+              "target": "19-40-e18",
+              "variant": "alihana",
+              "rank": 3,
+              "until": 37734.03210000647,
+              "lastAggro": 37724.33300000657
+            },
+            "visual": {
+              "art": "skill_ranged_marked_prey",
+              "at": 1796654891722,
+              "kind": "magic",
+              "speed": 1.5,
+              "target": "19-40-e18"
+            },
+            "feedback": "Presa Marcada · efeito aplicado"
+          }
+        ]
+      },
+      {
+        "id": "skill_ranged_multishot_fan",
+        "inputsComEfeito": 16,
+        "primeira": [
+          {
+            "timestamp": "2026-12-07T14:48:14.640Z",
+            "activeMs": 993592,
+            "action": "Habilidade de arco executada",
+            "id": "skill_ranged_multishot_fan",
+            "slot": 2,
+            "weapon": "weapon_bow_basic",
+            "rank": 3,
+            "floor": 40,
+            "run": 19,
+            "energyBefore": 59.794619999909415,
+            "energyAfter": 36.36518999981881,
+            "ammoBefore": 43,
+            "ammoAfter": 40,
+            "cdBefore": 0,
+            "cdAfter": 37734.73360000646,
+            "reachBefore": 779.52,
+            "reachAfter": 779.52,
+            "lunarBefore": {
+              "key": "19-40",
+              "members": [
+                "19-40-e18",
+                "19-40-e19",
+                "19-40-e20",
+                "19-40-e29",
+                "19-40-e31"
+              ],
+              "target": "19-40-e18",
+              "variant": "alihana",
+              "rank": 3,
+              "until": 37734.03210000647,
+              "lastAggro": 37726.73360000646
+            },
+            "lunarAfter": {
+              "key": "19-40",
+              "members": [
+                "19-40-e18",
+                "19-40-e19",
+                "19-40-e20",
+                "19-40-e29",
+                "19-40-e31"
+              ],
+              "target": "19-40-e18",
+              "variant": "alihana",
+              "rank": 3,
+              "until": 37734.03210000647,
+              "lastAggro": 37727.03390000642
+            },
+            "visual": {
+              "art": "skill_ranged_multishot_fan",
+              "at": 1796654894382,
+              "kind": "magic",
+              "speed": 1.5,
+              "target": "19-40-e31"
+            },
+            "feedback": "Recarga · 0.0 s"
+          }
+        ]
+      },
+      {
+        "id": "skill_ranged_charged_shot",
+        "inputsComEfeito": 1,
+        "primeira": [
+          {
+            "timestamp": "2026-12-07T14:49:57.842Z",
+            "activeMs": 1068565,
+            "action": "Habilidade de arco executada",
+            "id": "skill_ranged_charged_shot",
+            "slot": 2,
+            "weapon": "weapon_bow_basic",
+            "rank": 3,
+            "floor": 65,
+            "run": 19,
+            "energyBefore": 59.40423999981882,
+            "energyAfter": 47.983360000181214,
+            "ammoBefore": 11,
+            "ammoAfter": 10,
+            "cdBefore": 0,
+            "cdAfter": 37833.69730000657,
+            "reachBefore": 779.52,
+            "reachAfter": 779.52,
+            "lunarBefore": {
+              "key": "19-65",
+              "members": [
+                "19-65-e31",
+                "19-65-e33",
+                "19-65-e45",
+                "19-65-e32",
+                "19-65-e34",
+                "19-65-e12",
+                "19-65-e35",
+                "19-65-e15"
+              ],
+              "target": "19-65-e45",
+              "variant": "alihana",
+              "rank": 3,
+              "until": 37832.74770000664,
+              "lastAggro": 37827.69730000657
+            },
+            "lunarAfter": {
+              "key": "19-65",
+              "members": [
+                "19-65-e31",
+                "19-65-e33",
+                "19-65-e45",
+                "19-65-e32",
+                "19-65-e34",
+                "19-65-e12",
+                "19-65-e35",
+                "19-65-e15"
+              ],
+              "target": "19-65-e45",
+              "variant": "alihana",
+              "rank": 3,
+              "until": 37832.74770000664,
+              "lastAggro": 37828.00210000676
+            },
+            "visual": {
+              "art": "skill_ranged_charged_shot",
+              "at": 1796654997587,
+              "kind": "magic",
+              "speed": 1.5,
+              "target": "19-65-e32"
+            },
+            "feedback": "Disparo Carregado · Runic Warbeast · −29 PV"
+          }
+        ]
+      },
+      {
+        "id": "skill_ranged_line_piercer",
+        "inputsComEfeito": 5,
+        "primeira": [
+          {
+            "timestamp": "2026-12-07T14:50:40.353Z",
+            "activeMs": 1102410,
+            "action": "Habilidade de arco executada",
+            "id": "skill_ranged_line_piercer",
+            "slot": 3,
+            "weapon": "weapon_bow_basic",
+            "rank": 3,
+            "floor": 85,
+            "run": 19,
+            "energyBefore": 75.13228000009062,
+            "energyAfter": 57.699809999728224,
+            "ammoBefore": 51,
+            "ammoAfter": 50,
+            "cdBefore": 0,
+            "cdAfter": 37873.381300006884,
+            "reachBefore": 779.52,
+            "reachAfter": 779.52,
+            "lunarBefore": {
+              "key": "19-85",
+              "members": [
+                "19-85-e20",
+                "19-85-e21",
+                "19-85-e22",
+                "19-85-e23",
+                "19-85-e47",
+                "19-85-e48",
+                "19-85-e50",
+                "19-85-e52"
+              ],
+              "target": "19-85-e52",
+              "variant": "alihana",
+              "rank": 3,
+              "until": 37873.680100006815,
+              "lastAggro": 37866.381300006884
+            },
+            "lunarAfter": {
+              "key": "19-85",
+              "members": [
+                "19-85-e20",
+                "19-85-e21",
+                "19-85-e22",
+                "19-85-e23",
+                "19-85-e47",
+                "19-85-e48",
+                "19-85-e50",
+                "19-85-e52"
+              ],
+              "target": "19-85-e52",
+              "variant": "alihana",
+              "rank": 3,
+              "until": 37873.680100006815,
+              "lastAggro": 37866.680000006694
+            },
+            "visual": {
+              "art": "skill_ranged_line_piercer",
+              "at": 1796655040098,
+              "kind": "magic",
+              "speed": 1.5,
+              "target": "19-85-e50"
+            },
+            "feedback": "Linha Perfurante · Abyssal Void Reaver · −14 PV"
+          }
+        ]
+      },
+      {
+        "id": "skill_ranged_bleeding_arrow",
+        "inputsComEfeito": 1,
+        "primeira": [
+          {
+            "timestamp": "2026-12-07T14:50:42.732Z",
+            "activeMs": 1104042,
+            "action": "Habilidade de arco executada",
+            "id": "skill_ranged_bleeding_arrow",
+            "slot": 4,
+            "weapon": "weapon_bow_basic",
+            "rank": 3,
+            "floor": 85,
+            "run": 19,
+            "energyBefore": 41.69133000009061,
+            "energyAfter": 25.97500000000001,
+            "ammoBefore": 48,
+            "ammoAfter": 47,
+            "cdBefore": 0,
+            "cdAfter": 37874.78080000688,
+            "reachBefore": 779.52,
+            "reachAfter": 779.52,
+            "lunarBefore": {
+              "key": "19-85",
+              "members": [
+                "19-85-e20",
+                "19-85-e21",
+                "19-85-e22",
+                "19-85-e23",
+                "19-85-e47",
+                "19-85-e48",
+                "19-85-e50",
+                "19-85-e52",
+                "19-85-e49",
+                "19-85-e50-add2-1",
+                "19-85-e48-add2-1"
+              ],
+              "target": "19-85-e52",
+              "variant": "alihana",
+              "rank": 3,
+              "until": 37873.680100006815,
+              "lastAggro": 37868.78080000688
+            },
+            "lunarAfter": {
+              "key": "19-85",
+              "members": [
+                "19-85-e20",
+                "19-85-e21",
+                "19-85-e22",
+                "19-85-e23",
+                "19-85-e47",
+                "19-85-e48",
+                "19-85-e50",
+                "19-85-e52",
+                "19-85-e49",
+                "19-85-e50-add2-1",
+                "19-85-e48-add2-1"
+              ],
+              "target": "19-85-e52",
+              "variant": "alihana",
+              "rank": 3,
+              "until": 37873.680100006815,
+              "lastAggro": 37868.93010000684
+            },
+            "visual": {
+              "art": "skill_ranged_bleeding_arrow",
+              "at": 1796655042469,
+              "kind": "magic",
+              "speed": 1.5,
+              "target": "19-85-e47"
+            },
+            "feedback": "Flecha Sangrante · Abyssal Void Reaver · −16 PV"
+          }
+        ]
+      }
+    ],
+    "voosComAlihana": [
+      {
+        "run": 19,
+        "floor": 40,
+        "shot": {
+          "art": "weapon_bow_basic",
+          "at": 1796654892658,
+          "kind": "light",
+          "speed": 1.7249999999999999,
+          "target": "19-40-e18"
+        },
+        "window": {
+          "key": "19-40",
+          "members": [
+            "19-40-e18",
+            "19-40-e19",
+            "19-40-e20",
+            "19-40-e29",
+            "19-40-e31"
+          ],
+          "target": "19-40-e18",
+          "variant": "alihana",
+          "rank": 3,
+          "until": 37734.03210000647,
+          "lastAggro": 37725.38250000656
+        }
+      },
+      {
+        "run": 19,
+        "floor": 40,
+        "shot": {
+          "art": "weapon_bow_basic",
+          "at": 1796654892658,
+          "kind": "light",
+          "speed": 1.7249999999999999,
+          "target": "19-40-e18"
+        },
+        "window": {
+          "key": "19-40",
+          "members": [
+            "19-40-e18",
+            "19-40-e19",
+            "19-40-e20",
+            "19-40-e29",
+            "19-40-e31"
+          ],
+          "target": "19-40-e18",
+          "variant": "alihana",
+          "rank": 3,
+          "until": 37734.03210000647,
+          "lastAggro": 37725.98270000636
+        }
+      },
+      {
+        "run": 19,
+        "floor": 40,
+        "shot": {
+          "art": "weapon_bow_basic",
+          "at": 1796654950365,
+          "kind": "light",
+          "speed": 1.7249999999999999,
+          "target": "19-40-e39"
+        },
+        "window": {
+          "key": "19-40",
+          "members": [
+            "19-40-e39"
+          ],
+          "target": "19-40-e39",
+          "variant": "alihana",
+          "rank": 3,
+          "until": 37790.26730000668,
+          "lastAggro": 37781.169900006586
+        }
+      }
+    ],
+    "flechasConsumidas": 81,
+    "forja": [
+      {
+        "timestamp": "2026-12-07T14:52:18.302Z",
+        "op": "Fabricar · Arco de ferro meteórico",
+        "bagBefore": 5,
+        "bagAfter": 0,
+        "bowBefore": 0,
+        "bowAfter": 0,
+        "feedback": "Pedido registrado. Recolha na estação."
+      },
+      {
+        "timestamp": "2026-12-07T14:52:24.589Z",
+        "op": "Recolher · Arco de ferro meteórico",
+        "bagBefore": 0,
+        "bagAfter": 0,
+        "bowBefore": 0,
+        "bowAfter": 1,
+        "feedback": "Trabalho recolhido."
+      }
+    ],
+    "ferro": [
+      {
+        "timestamp": "2026-12-07T14:52:07.866Z",
+        "want": 5,
+        "chosen": true,
+        "beforeBag": 0,
+        "afterBag": 5,
+        "beforeChest": 18,
+        "afterChest": 13
+      }
+    ],
+    "ficha": [
+      {
+        "timestamp": "2026-12-07T14:52:25.955Z",
+        "build": "meteoric",
+        "before": {
+          "lightDamage": 64,
+          "attackCooldown": 0.34,
+          "reach": 779.52
+        },
+        "after": {
+          "lightDamage": 66,
+          "attackCooldown": 0.34,
+          "reach": 779.52
+        },
+        "from": "weapon_bow_basic",
+        "to": "weapon_bow_meteoric"
+      }
+    ],
+    "amostras": [
+      {
+        "timestamp": "2026-12-07T14:49:10.447Z",
+        "run": 19,
+        "floor": 40,
+        "build": "basic",
+        "kills": 1,
+        "initial": {
+          "run": 19,
+          "floor": 40,
+          "build": "basic",
+          "day": 614,
+          "kills": 4823,
+          "enemies": 1,
+          "arrows": 26,
+          "durability": 59,
+          "rank": 3,
+          "life": 86
+        },
+        "remaining": 0,
+        "arrows": 25,
+        "durability": 58,
+        "life": 76
+      },
+      {
+        "timestamp": "2026-12-07T14:49:59.943Z",
+        "run": 19,
+        "floor": 65,
+        "build": "basic",
+        "kills": 8,
+        "initial": {
+          "run": 19,
+          "floor": 65,
+          "build": "basic",
+          "day": 614,
+          "kills": 4824,
+          "enemies": 55,
+          "arrows": 25,
+          "durability": 58,
+          "rank": 3,
+          "life": 74
+        },
+        "remaining": 47,
+        "arrows": 8,
+        "durability": 42,
+        "life": 82
+      },
+      {
+        "timestamp": "2026-12-07T14:51:03.107Z",
+        "run": 19,
+        "floor": 85,
+        "build": "basic",
+        "kills": 8,
+        "initial": {
+          "run": 19,
+          "floor": 85,
+          "build": "basic",
+          "day": 615,
+          "kills": 4832,
+          "enemies": 62,
+          "arrows": 8,
+          "durability": 42,
+          "rank": 3,
+          "life": 49
+        },
+        "remaining": 59,
+        "arrows": 36,
+        "durability": 25,
+        "life": 64
+      },
+      {
+        "timestamp": "2026-12-07T14:51:55.890Z",
+        "run": 19,
+        "floor": 101,
+        "build": "basic",
+        "kills": 8,
+        "initial": {
+          "run": 19,
+          "floor": 101,
+          "build": "basic",
+          "day": 618,
+          "kills": 4840,
+          "enemies": 63,
+          "arrows": 36,
+          "durability": 25,
+          "rank": 3,
+          "life": 100
+        },
+        "remaining": 55,
+        "arrows": 19,
+        "durability": 11,
+        "life": 100
+      },
+      {
+        "timestamp": "2026-12-07T14:52:28.464Z",
+        "run": 19,
+        "floor": 40,
+        "build": "meteoric",
+        "kills": 0,
+        "initial": {
+          "run": 19,
+          "floor": 40,
+          "build": "meteoric",
+          "day": 619,
+          "kills": 4848,
+          "enemies": 0,
+          "arrows": 19,
+          "durability": 80,
+          "rank": 3,
+          "life": 100
+        },
+        "remaining": 0,
+        "arrows": 19,
+        "durability": 80,
+        "life": 100
+      },
+      {
+        "timestamp": "2026-12-07T14:53:35.642Z",
+        "run": 19,
+        "floor": 65,
+        "build": "meteoric",
+        "kills": 8,
+        "initial": {
+          "run": 19,
+          "floor": 65,
+          "build": "meteoric",
+          "day": 619,
+          "kills": 4848,
+          "enemies": 47,
+          "arrows": 19,
+          "durability": 80,
+          "rank": 3,
+          "life": 90
+        },
+        "remaining": 39,
+        "arrows": 52,
+        "durability": 67,
+        "life": 100
+      },
+      {
+        "timestamp": "2026-12-07T14:54:12.509Z",
+        "run": 19,
+        "floor": 85,
+        "build": "meteoric",
+        "kills": 8,
+        "initial": {
+          "run": 19,
+          "floor": 85,
+          "build": "meteoric",
+          "day": 620,
+          "kills": 4856,
+          "enemies": 59,
+          "arrows": 52,
+          "durability": 67,
+          "rank": 3,
+          "life": 95
+        },
+        "remaining": 51,
+        "arrows": 33,
+        "durability": 52,
+        "life": 34
+      },
+      {
+        "timestamp": "2026-12-07T14:55:15.214Z",
+        "run": 19,
+        "floor": 101,
+        "build": "meteoric",
+        "kills": 8,
+        "initial": {
+          "run": 19,
+          "floor": 101,
+          "build": "meteoric",
+          "day": 621,
+          "kills": 4864,
+          "enemies": 55,
+          "arrows": 33,
+          "durability": 52,
+          "rank": 3,
+          "life": 100
+        },
+        "remaining": 47,
+        "arrows": 11,
+        "durability": 36,
+        "life": 92
+      }
+    ]
+  },
+  "patrulhaZrix": {
+    "diario": [
+      {
+        "timestamp": "2026-12-07T15:09:39.381Z",
+        "op": "Pedido pessoal 1/3 · Zrix das Estradas",
+        "day": 640,
+        "quest": false,
+        "progress": 0,
+        "coinsBefore": 6149,
+        "coinsAfter": 6149,
+        "xpBefore": 4260,
+        "xpAfter": 4260,
+        "feedback": "Pedido pessoal aceito · Investigue · 3 × cave mark levels"
+      },
+      {
+        "timestamp": "2026-12-07T15:16:27.454Z",
+        "op": "Concluir pedido 1/3",
+        "day": 648,
+        "quest": true,
+        "progress": 3,
+        "coinsBefore": 6149,
+        "coinsAfter": 6214,
+        "xpBefore": 4887,
+        "xpAfter": 4952,
+        "feedback": "Pedido entregue · +65 ouro e +8 amizade."
+      }
+    ],
+    "marcas": [
+      {
+        "timestamp": "2026-12-07T15:10:01.978Z",
+        "op": "Investigar · cave mark levels",
+        "run": 19,
+        "floor": 65,
+        "before": 0,
+        "after": 1,
+        "occupied": {
+          "cave--65": true
+        },
+        "feedback": "Pista registrada."
+      },
+      {
+        "timestamp": "2026-12-07T15:14:28.646Z",
+        "op": "Investigar · cave mark levels",
+        "run": 19,
+        "floor": 5,
+        "before": 1,
+        "after": 2,
+        "occupied": {
+          "cave--65": true,
+          "cave--5": true
+        },
+        "feedback": "Pista registrada."
+      },
+      {
+        "timestamp": "2026-12-07T15:16:15.497Z",
+        "op": "Investigar · cave mark levels",
+        "run": 19,
+        "floor": 10,
+        "before": 2,
+        "after": 3,
+        "occupied": {
+          "cave--65": true,
+          "cave--5": true,
+          "cave--10": true
+        },
+        "feedback": "Pista registrada."
+      }
+    ],
+    "patrulhaFinal": [
+      {
+        "timestamp": "2026-12-07T15:16:39.952Z",
+        "run": 19,
+        "from": 10,
+        "floor": 90,
+        "guardians": [
+          {
+            "id": "enemy_void_herald",
+            "name": "Void Herald",
+            "hp": 252,
+            "phase": 1
+          }
+        ],
+        "weapon": "weapon_bow_meteoric",
+        "life": 100
+      }
+    ]
+  },
+  "estufa": {
+    "bloqueio": [
+      {
+        "timestamp": "2026-12-07T14:56:51.053Z",
+        "day": 622,
+        "season": "Véu",
+        "index": 0,
+        "reason": {
+          "disabled": true,
+          "text": "Plantar Semente de trigo\nFora de estação. Use a estufa.",
+          "title": ""
+        }
+      }
+    ],
+    "colheita": [
+      {
+        "timestamp": "2026-12-07T14:59:39.950Z",
+        "day": 626,
+        "season": "Véu",
+        "index": 10,
+        "quantity": 4
+      }
+    ],
+    "remessa": [
+      {
+        "timestamp": "2026-12-07T15:00:17.809Z",
+        "dayBefore": 626,
+        "dayAfter": 627,
+        "quantity": 4,
+        "before": 636,
+        "after": 732,
+        "receipt": 96
+      }
+    ]
+  },
+  "vinhedo": {
+    "safras": [
+      {
+        "timestamp": "2026-12-07T15:04:07.757Z",
+        "index": 1,
+        "day": 633,
+        "before": 0,
+        "after": 2,
+        "soilAfter": {
+          "tilled": true,
+          "seed": "item_seed_brigandini_grape",
+          "age": 3,
+          "watered": false,
+          "fert": false
+        }
+      },
+      {
+        "timestamp": "2026-12-07T15:04:09.339Z",
+        "index": 2,
+        "day": 633,
+        "before": 2,
+        "after": 4,
+        "soilAfter": {
+          "tilled": true,
+          "seed": "item_seed_brigandini_grape",
+          "age": 3,
+          "watered": false,
+          "fert": false
+        }
+      },
+      {
+        "timestamp": "2026-12-07T15:05:27.100Z",
+        "index": 1,
+        "day": 637,
+        "before": 4,
+        "after": 6,
+        "soilAfter": {
+          "tilled": true,
+          "seed": "item_seed_brigandini_grape",
+          "age": 3,
+          "watered": false,
+          "fert": false
+        }
+      }
+    ],
+    "vinho": [
+      {
+        "timestamp": "2026-12-07T15:08:03.758Z",
+        "day": 639,
+        "grapes": 0,
+        "before": 0,
+        "after": 3
+      }
+    ],
+    "venda": [
+      {
+        "timestamp": "2026-12-07T15:08:36.506Z",
+        "day": 640,
+        "quantity": 3,
+        "receipt": 360,
+        "before": 5789,
+        "after": 6149
+      }
+    ],
+    "festival": [
+      {
+        "timestamp": "2026-12-07T15:05:03.709Z",
+        "op": "Participar · Festival dos Véus",
+        "day": 637,
+        "hour": 8.333333333333332,
+        "acquired": false,
+        "done": false,
+        "gold": 692,
+        "xp": 4180,
+        "feedback": "Inscrição feita. Compre o véu na feira"
+      },
+      {
+        "timestamp": "2026-12-07T15:05:13.594Z",
+        "op": "Adquirir o véu dos ausentes",
+        "day": 637,
+        "hour": 20.5,
+        "acquired": true,
+        "done": false,
+        "gold": 677,
+        "xp": 4180,
+        "feedback": "Véu adquirido."
+      },
+      {
+        "timestamp": "2026-12-07T15:05:17.749Z",
+        "op": "Entregar · Festival dos Véus",
+        "day": 637,
+        "hour": 20.666666666666668,
+        "acquired": true,
+        "done": true,
+        "gold": 737,
+        "xp": 4260,
+        "feedback": "Festival concluído · 60 ouro."
+      }
+    ]
+  }
+}

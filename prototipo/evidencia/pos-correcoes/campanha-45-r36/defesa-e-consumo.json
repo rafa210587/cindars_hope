@@ -1,0 +1,138 @@
+{
+  "method": "Comandos por janela de quinze minutos. Impactos por arma equipada no piso observado. Deflexões sem marca de guarda têm causa indeterminada. A variação de PV no intervalo da poção pode incluir dano simultâneo.",
+  "groups": [
+    {
+      "phase": "espada",
+      "weapon": "weapon_sword_steel",
+      "directionalGuardInputs": 122,
+      "dodgeCommands": 91,
+      "dodgeFeedback": 91,
+      "guardedWithDamage": 48,
+      "guardedWithoutDamage": 10,
+      "otherDeflections": 75,
+      "observedGuardExamples": [
+        {
+          "run": 189,
+          "floor": 87,
+          "creature": "enemy_draconic_void_wyrm",
+          "art": "voidWyrmBreathBeam",
+          "kind": "impact",
+          "damage": 8
+        },
+        {
+          "run": 189,
+          "floor": 88,
+          "creature": "enemy_ninrorin_void_acolyte",
+          "art": "acolyteVoidLitany",
+          "kind": "impact",
+          "damage": 3
+        }
+      ],
+      "potionCount": 19,
+      "netHpAcrossPotionInputs": 999,
+      "fastestSameFloorPotionIntervalMs": 3962,
+      "intervalsUnderFourSeconds": 1
+    },
+    {
+      "phase": "arco",
+      "weapon": "weapon_bow_meteoric",
+      "directionalGuardInputs": 0,
+      "dodgeCommands": 198,
+      "dodgeFeedback": 198,
+      "guardedWithDamage": 0,
+      "guardedWithoutDamage": 0,
+      "otherDeflections": 91,
+      "observedGuardExamples": [],
+      "potionCount": 40,
+      "netHpAcrossPotionInputs": 2116,
+      "fastestSameFloorPotionIntervalMs": 1272,
+      "intervalsUnderFourSeconds": 5
+    },
+    {
+      "phase": "magia",
+      "weapon": "weapon_staff_meteoric",
+      "directionalGuardInputs": 0,
+      "dodgeCommands": 234,
+      "dodgeFeedback": 234,
+      "guardedWithDamage": 0,
+      "guardedWithoutDamage": 0,
+      "otherDeflections": 176,
+      "observedGuardExamples": [],
+      "potionCount": 88,
+      "netHpAcrossPotionInputs": 4656,
+      "fastestSameFloorPotionIntervalMs": 334,
+      "intervalsUnderFourSeconds": 42
+    }
+  ],
+  "festival": [
+    {
+      "timestamp": "2026-12-12T12:08:34.450Z",
+      "activeMs": 468251,
+      "action": "Visita ao estande do festival",
+      "day": 1925,
+      "festival": "Festival da Caravana",
+      "panel": "festival",
+      "enrolled": true,
+      "gift": false,
+      "feedback": "Inscrição feita. Escolte a carga da feira até o portão sul e vença duas emboscadas"
+    },
+    {
+      "timestamp": "2026-12-12T12:42:20.581Z",
+      "activeMs": 1970210,
+      "action": "Visita ao estande do festival",
+      "day": 1946,
+      "festival": "Festival das Luas",
+      "panel": "festival",
+      "enrolled": true,
+      "gift": false,
+      "feedback": "Inscrição feita. Escute três ecos na Fonte durante a noite"
+    },
+    {
+      "timestamp": "2026-12-12T12:52:23.828Z",
+      "activeMs": 2407467,
+      "action": "Visita ao estande do festival",
+      "day": 1960,
+      "festival": "Festival do Torneio",
+      "panel": "festival",
+      "enrolled": true,
+      "gift": false,
+      "feedback": "Inscrição feita. Vença três duelos de Alaric junto ao portão sul"
+    },
+    {
+      "timestamp": "2026-12-12T12:57:52.645Z",
+      "activeMs": 2638094,
+      "action": "Visita ao estande do festival",
+      "day": 1967,
+      "festival": "Festival da Colheita",
+      "panel": "festival",
+      "enrolled": true,
+      "gift": false,
+      "feedback": "Inscrição feita. Entregue uma colheita dourada"
+    }
+  ],
+  "conversation": [
+    {
+      "timestamp": "2026-12-12T12:18:29.885Z",
+      "activeMs": 921794,
+      "action": "Entrega da colheita ao morador",
+      "day": 1930,
+      "talk": "Conversar com Ser Alaric Veyr",
+      "gift": "Presentear · Uva Brigandini",
+      "before": {
+        "id": "npc_alaric",
+        "value": 45
+      },
+      "spoken": {
+        "id": "npc_alaric",
+        "value": 46
+      },
+      "after": {
+        "id": "npc_alaric",
+        "value": 48
+      },
+      "grapesBefore": 19,
+      "grapesAfter": 18,
+      "feedback": "Ser Alaric Veyr · amizade +2."
+    }
+  ]
+}

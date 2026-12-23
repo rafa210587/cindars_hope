@@ -1,0 +1,89 @@
+{
+  "source": "prototipo/evidencia/pos-correcoes/campanha-45-r7/partida-final.json",
+  "setup": "Cópia integral do fim da R7 no slot de teste. Nenhum item, local ou desbloqueio alterado.",
+  "rows": [
+    {
+      "action": "Campanha orgânica carregada",
+      "scene": "cave",
+      "day": 357,
+      "gold": 387,
+      "occupied": 40,
+      "ore": 120,
+      "bag": 0,
+      "chest": 0,
+      "jobs": []
+    },
+    {
+      "action": "Pedido de espada na forja cheia",
+      "scene": "farm",
+      "day": 357,
+      "gold": 387,
+      "occupied": 40,
+      "ore": 118,
+      "bag": 0,
+      "chest": 0,
+      "jobs": [
+        "recipe_forge_iron_sword"
+      ]
+    },
+    {
+      "action": "Coleta com mochila cheia",
+      "scene": "farm",
+      "day": 357,
+      "gold": 387,
+      "occupied": 40,
+      "ore": 118,
+      "bag": 0,
+      "chest": 0,
+      "jobs": [
+        "recipe_forge_iron_sword"
+      ],
+      "feedback": "Mochila cheia. Guarde um item no baú para liberar espaço."
+    },
+    {
+      "action": "Pedido recolhido depois de liberar uma vaga",
+      "scene": "farm",
+      "day": 357,
+      "gold": 387,
+      "occupied": 40,
+      "ore": 118,
+      "bag": 1,
+      "chest": 0,
+      "jobs": []
+    },
+    {
+      "action": "Espada guardada após recarga",
+      "scene": "farm",
+      "day": 357,
+      "gold": 387,
+      "occupied": 39,
+      "ore": 118,
+      "bag": 0,
+      "chest": 1,
+      "jobs": []
+    },
+    {
+      "action": "Espada retirada após recarga",
+      "scene": "farm",
+      "day": 357,
+      "gold": 387,
+      "occupied": 40,
+      "ore": 118,
+      "bag": 1,
+      "chest": 0,
+      "jobs": []
+    },
+    {
+      "action": "Espada vendida uma vez e recarregada",
+      "scene": "town",
+      "day": 357,
+      "gold": 417,
+      "occupied": 39,
+      "ore": 118,
+      "bag": 0,
+      "chest": 0,
+      "jobs": [],
+      "quote": 30
+    }
+  ]
+}

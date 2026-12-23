@@ -1,0 +1,37 @@
+{
+  "model": "claude-fable-5-2",
+  "usageModels": [
+    "claude-fable-5-2"
+  ],
+  "session": "e14e546e-5d8c-4ab9-9587-223200e2c8d3",
+  "sources": [
+    {
+      "f": ".specs/a_implementar/spec_prototipo_navegador_integral_v1.md",
+      "sha256": "afd9057919dbe30a1b4f0c0a219e01cb9f08f4132e9a807365d17633d1a2738a"
+    },
+    {
+      "f": "prototipo/piso-caverna.js",
+      "sha256": "157cfffbf3e7be80ea2053dc5b3a6576ee8f9c2892093b6527bab1562383ba48"
+    },
+    {
+      "f": "prototipo/mundo.js",
+      "sha256": "25439afae6c1e2fabcca91f07833be33a718fd3b7f7eb3e315f70ed9078f0e82"
+    },
+    {
+      "f": "prototipo/aventura.js",
+      "sha256": "9a266b877ef6567a6cd8836954217c01502f7fb81f29fa5ed133df0cdcaf7351"
+    },
+    {
+      "f": "prototipo/evidencia/cave-1280.webp",
+      "sha256": "e81da64f62bccea511be4f22ec90064f5c2d2634da593f99e41f57193caf58ae"
+    },
+    {
+      "f": "prototipo/evidencia/cave-412.webp",
+      "sha256": "95fcf32b404ffa4c5e2bee84637d6d1499e5174daed734cd4b6984d5411ed893"
+    },
+    {
+      "f": "prototipo/evidencia/fonte.webp",
+      "sha256": "7e9839f7211cf9f59f33be615a7d89be6f456560ef9a67ec62fb8159bb6a7ff8"
+    }
+  ]
+}

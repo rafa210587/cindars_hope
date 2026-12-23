@@ -1,0 +1,37 @@
+{
+  "final": {
+    "file": "partida-final.json",
+    "sha256": "55ee2b62a737a7fb3b441e9d6d034df332b75fefa7e27c016aa0205d0946805e",
+    "restored": true,
+    "scene": "town",
+    "run": 190,
+    "floor": 101,
+    "level": 81,
+    "xp": 29092,
+    "hp": 150,
+    "gold": 310135,
+    "limits": {
+      "hp": 150,
+      "energy": 116,
+      "mana": 190
+    },
+    "attributes": {
+      "strength": 12,
+      "constitution": 10,
+      "dexterity": 10,
+      "breath": 8,
+      "intelligence": 30,
+      "willpower": 10
+    },
+    "unspentAttributePoints": 0,
+    "skillPoints": 0,
+    "purchasedRanks": 45,
+    "slots": [
+      "skill_magic_lightning_chain",
+      "skill_magic_toxic_cloud",
+      "skill_magic_elemental_ward",
+      "skill_magic_fire_spark"
+    ],
+    "weapon": "weapon_staff_meteoric"
+  }
+}

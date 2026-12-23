@@ -1,0 +1,171 @@
+{
+  "source": "prototipo/evidencia/pos-correcoes/campanha-45-r8/partida-final.json",
+  "setup": "Cópia integral da R8 no slot de teste, sem edição de itens, afinidade, relógio ou localização.",
+  "rows": [
+    {
+      "action": "Campanha retomada",
+      "day": 407,
+      "hour": 9.333333333333332,
+      "scene": "farm",
+      "house": null,
+      "friend": 0,
+      "gifted": false,
+      "fish": {},
+      "energy": 100,
+      "history": "Chegada · Fazenda"
+    },
+    {
+      "action": "A mesma fisgada sobreviveu à recarga e entregou o peixe",
+      "day": 407,
+      "hour": 9.499999999999998,
+      "scene": "farm",
+      "house": null,
+      "friend": 0,
+      "gifted": false,
+      "fish": {
+        "item_fish_common": 1
+      },
+      "energy": 98,
+      "history": "Pescou Peixe comum!",
+      "hooked": "item_fish_common"
+    },
+    {
+      "action": "Peixe capturado no lago da fazenda",
+      "day": 407,
+      "hour": 9.499999999999998,
+      "scene": "farm",
+      "house": null,
+      "friend": 0,
+      "gifted": false,
+      "fish": {
+        "item_fish_common": 2
+      },
+      "energy": 96,
+      "history": "Pescou Peixe comum!",
+      "hooked": "item_fish_common"
+    },
+    {
+      "action": "Peixe capturado no lago da fazenda",
+      "day": 407,
+      "hour": 9.499999999999998,
+      "scene": "farm",
+      "house": null,
+      "friend": 0,
+      "gifted": false,
+      "fish": {
+        "item_fish_common": 3
+      },
+      "energy": 94,
+      "history": "Pescou Peixe comum!",
+      "hooked": "item_fish_common"
+    },
+    {
+      "action": "Peixe capturado no lago da fazenda",
+      "day": 407,
+      "hour": 9.499999999999998,
+      "scene": "farm",
+      "house": null,
+      "friend": 0,
+      "gifted": false,
+      "fish": {
+        "item_fish_common": 3,
+        "item_fish_amber_trout": 1
+      },
+      "energy": 92,
+      "history": "Pescou Truta de âmbar!",
+      "hooked": "item_fish_amber_trout"
+    },
+    {
+      "action": "Pescado persistiu após recarga",
+      "day": 407,
+      "hour": 9.499999999999998,
+      "scene": "farm",
+      "house": null,
+      "friend": 0,
+      "gifted": false,
+      "fish": {
+        "item_fish_common": 3,
+        "item_fish_amber_trout": 1
+      },
+      "energy": 92,
+      "history": "Pescou Truta de âmbar!"
+    },
+    {
+      "action": "Peixe oferecido a Sael",
+      "day": 407,
+      "hour": 9.999999999999996,
+      "scene": "interior",
+      "house": "House_Fishery",
+      "friend": 7,
+      "gifted": true,
+      "fish": {
+        "item_fish_common": 3
+      },
+      "energy": 92,
+      "history": "Sael Mare-Quieta · amizade +6.",
+      "item": "item_fish_amber_trout",
+      "label": "Truta de âmbar",
+      "previousFriend": 1
+    },
+    {
+      "action": "Segundo presente bloqueado no mesmo dia após recarga",
+      "day": 407,
+      "hour": 10.833333333333327,
+      "scene": "interior",
+      "house": "House_Fishery",
+      "friend": 7,
+      "gifted": true,
+      "fish": {
+        "item_fish_common": 3
+      },
+      "energy": 92,
+      "history": "Fica quieto um instante. A água está dizendo algo, e eu prefiro  ouvir antes de falar."
+    },
+    {
+      "action": "Peixe oferecido a Sael",
+      "day": 408,
+      "hour": 10.83333333333333,
+      "scene": "town",
+      "house": null,
+      "friend": 14,
+      "gifted": true,
+      "fish": {
+        "item_fish_common": 2
+      },
+      "energy": 100,
+      "history": "Sael Mare-Quieta · amizade +6.",
+      "item": "item_fish_common",
+      "label": "Peixe comum",
+      "previousFriend": 8
+    },
+    {
+      "action": "Amizade e consumo do segundo peixe após recarga",
+      "day": 408,
+      "hour": 10.83333333333333,
+      "scene": "town",
+      "house": null,
+      "friend": 14,
+      "gifted": true,
+      "fish": {
+        "item_fish_common": 2
+      },
+      "energy": 100,
+      "history": "Sael Mare-Quieta · amizade +6."
+    },
+    {
+      "action": "Peixe comum grelhado e guardado após recarregar",
+      "day": 408,
+      "hour": 10.999999999999996,
+      "scene": "farm",
+      "house": null,
+      "friend": 14,
+      "gifted": true,
+      "fish": {
+        "item_fish_common": 1
+      },
+      "energy": 100,
+      "history": "Trabalho recolhido.",
+      "porções": 1
+    }
+  ]
+}

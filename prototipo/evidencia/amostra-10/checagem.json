@@ -1,0 +1,62 @@
+[
+  {
+    "name": "Orc de infantaria",
+    "duration": 60,
+    "count": 25,
+    "issues": []
+  },
+  {
+    "name": "Goblin retalhador",
+    "duration": 55,
+    "count": 25,
+    "issues": []
+  },
+  {
+    "name": "Lâmina sombria",
+    "duration": 51,
+    "count": 25,
+    "issues": []
+  },
+  {
+    "name": "Arqueiro de espinhos",
+    "duration": 57,
+    "count": 25,
+    "issues": []
+  },
+  {
+    "name": "Cão abissal",
+    "duration": 54,
+    "count": 25,
+    "issues": []
+  },
+  {
+    "name": "Felino da caverna",
+    "duration": 60,
+    "count": 25,
+    "issues": []
+  },
+  {
+    "name": "Wyvern de pedra negra",
+    "duration": 60,
+    "count": 25,
+    "issues": []
+  },
+  {
+    "name": "Escorpião de brasa",
+    "duration": 55,
+    "count": 25,
+    "issues": []
+  },
+  {
+    "name": "Vel-Karaúm",
+    "duration": 110,
+    "count": 50,
+    "issues": []
+  },
+  {
+    "name": "Ithryndor",
+    "duration": 110,
+    "count": 50,
+    "issues": []
+  }
+]

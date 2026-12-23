@@ -127,6 +127,7 @@ CLAUDE.local.md
 /prototipo/evidencia/**/*.apk
 /prototipo/evidencia/**/*.zip
 /prototipo/evidencia/**/*.jsonl
+/prototipo/evidencia/**/*.tap
 /prototipo/evidencia/pos-correcoes/**/interromper
 /prototipo/evidencia/pos-correcoes/**/pausa-*
 /prototipo/evidencia/pos-correcoes/**/sessao.json

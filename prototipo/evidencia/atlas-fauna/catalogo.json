@@ -1,0 +1,3062 @@
+[
+  {
+    "id": "enemy_cave_mite_queen",
+    "kind": "Chefe",
+    "depth": 10,
+    "number": 1,
+    "alpha": 1,
+    "soft": true,
+    "filter": "none",
+    "height": 83,
+    "ratio": 1.2205881932202507,
+    "width": 320,
+    "frame": [
+      0,
+      14
+    ],
+    "gap": 164
+  },
+  {
+    "id": "enemy_meteor_ooze_king",
+    "kind": "Chefe",
+    "depth": 15,
+    "number": 2,
+    "alpha": 1,
+    "soft": true,
+    "filter": "none",
+    "height": 83,
+    "ratio": 1.2205881932202507,
+    "width": 320,
+    "frame": [
+      0,
+      3
+    ],
+    "gap": 164
+  },
+  {
+    "id": "enemy_fungal_patriarch",
+    "kind": "Chefe",
+    "depth": 20,
+    "number": 3,
+    "alpha": 1,
+    "soft": true,
+    "filter": "none",
+    "height": 83,
+    "ratio": 1.2205881932202507,
+    "width": 320,
+    "frame": [
+      0,
+      3
+    ],
+    "gap": 164
+  },
+  {
+    "id": "enemy_rimelock_colossus",
+    "kind": "Chefe",
+    "depth": 30,
+    "number": 4,
+    "alpha": 1,
+    "soft": true,
+    "filter": "none",
+    "height": 83,
+    "ratio": 1.2205881932202507,
+    "width": 320,
+    "frame": [
+      0,
+      13
+    ],
+    "gap": 164
+  },
+  {
+    "id": "enemy_glacier_maw",
+    "kind": "Chefe",
+    "depth": 40,
+    "number": 5,
+    "alpha": 1,
+    "soft": true,
+    "filter": "none",
+    "height": 63,
+    "ratio": 0.9241596320096184,
+    "width": 160,
+    "frame": [
+      0,
+      14
+    ],
+    "gap": 107
+  },
+  {
+    "id": "enemy_cindershard_wyrm",
+    "kind": "Chefe",
+    "depth": 50,
+    "number": 6,
+    "alpha": 1,
+    "soft": true,
+    "filter": "none",
+    "height": 115,
+    "ratio": 1.6913864963194902,
+    "width": 320,
+    "frame": [
+      0,
+      9
+    ],
+    "gap": 164
+  },
+  {
+    "id": "enemy_gravedelver_artificer_lord",
+    "kind": "Chefe",
+    "depth": 60,
+    "number": 7,
+    "alpha": 1,
+    "soft": true,
+    "filter": "none",
+    "height": 63,
+    "ratio": 0.9241596320096184,
+    "width": 160,
+    "frame": [
+      0,
+      0
+    ],
+    "gap": 107
+  },
+  {
+    "id": "enemy_draconic_guardian",
+    "kind": "Chefe",
+    "depth": 70,
+    "number": 8,
+    "alpha": 1,
+    "soft": true,
+    "filter": "none",
+    "height": 92,
+    "ratio": 1.3600839867311365,
+    "width": 320,
+    "frame": [
+      0,
+      10
+    ],
+    "gap": 164
+  },
+  {
+    "id": "enemy_meteor_ooze_king",
+    "kind": "Chefe",
+    "depth": 75,
+    "number": 9,
+    "alpha": 1,
+    "soft": true,
+    "filter": "none",
+    "height": 83,
+    "ratio": 1.2205881932202507,
+    "width": 320,
+    "frame": [
+      0,
+      2
+    ],
+    "gap": 164
+  },
+  {
+    "id": "enemy_abyssal_gatekeeper",
+    "kind": "Chefe",
+    "depth": 80,
+    "number": 10,
+    "alpha": 1,
+    "soft": true,
+    "filter": "none",
+    "height": 83,
+    "ratio": 1.2205881932202507,
+    "width": 320,
+    "frame": [
+      0,
+      6
+    ],
+    "gap": 164
+  },
+  {
+    "id": "enemy_void_herald",
+    "kind": "Chefe",
+    "depth": 90,
+    "number": 11,
+    "alpha": 1,
+    "soft": true,
+    "filter": "none",
+    "height": 83,
+    "ratio": 1.2205881932202507,
+    "width": 320,
+    "frame": [
+      0,
+      13
+    ],
+    "gap": 164
+  },
+  {
+    "id": "enemy_draconic_elder",
+    "kind": "Chefe",
+    "depth": 100,
+    "number": 12,
+    "alpha": 1,
+    "soft": true,
+    "filter": "none",
+    "height": 146,
+    "ratio": 2.144747825229869,
+    "width": 320,
+    "frame": [
+      0,
+      9
+    ],
+    "gap": 164
+  },
+  {
+    "id": "boss_archivist_of_silence",
+    "kind": "Chefe",
+    "depth": 101,
+    "number": 13,
+    "alpha": 1,
+    "soft": true,
+    "filter": "none",
+    "height": 83,
+    "ratio": 1.2205881932202507,
+    "width": 320,
+    "frame": [
+      0,
+      0
+    ],
+    "gap": 164
+  },
+  {
+    "id": "boss_cindrathel",
+    "kind": "Chefe",
+    "depth": 101,
+    "number": 14,
+    "alpha": 1,
+    "soft": true,
+    "filter": "none",
+    "height": 116,
+    "ratio": 1.7088234705083511,
+    "width": 320,
+    "frame": [
+      0,
+      3
+    ],
+    "gap": 164
+  },
+  {
+    "id": "boss_ithryndor",
+    "kind": "Chefe",
+    "depth": 101,
+    "number": 15,
+    "alpha": 1,
+    "soft": true,
+    "filter": "none",
+    "height": 164,
+    "ratio": 2.40630243806278,
+    "width": 320,
+    "frame": [
+      0,
+      13
+    ],
+    "gap": 164
+  },
+  {
+    "id": "boss_vel_karaum",
+    "kind": "Chefe",
+    "depth": 101,
+    "number": 16,
+    "alpha": 1,
+    "soft": true,
+    "filter": "none",
+    "height": 83,
+    "ratio": 1.2205881932202507,
+    "width": 320,
+    "frame": [
+      0,
+      1
+    ],
+    "gap": 164
+  },
+  {
+    "id": "enemy_burrow_matron",
+    "kind": "Minichefe",
+    "depth": 8,
+    "number": 17,
+    "alpha": 1,
+    "soft": true,
+    "filter": "none",
+    "height": 63,
+    "ratio": 0.9241596320096184,
+    "width": 160,
+    "frame": [
+      0,
+      15
+    ],
+    "gap": 107
+  },
+  {
+    "id": "enemy_scrounger_king",
+    "kind": "Minichefe",
+    "depth": 8,
+    "number": 18,
+    "alpha": 1,
+    "soft": true,
+    "filter": "none",
+    "height": 39,
+    "ratio": 0.575420148232404,
+    "width": 160,
+    "frame": [
+      0,
+      5
+    ],
+    "gap": 107
+  },
+  {
+    "id": "enemy_packlord_ruvash",
+    "kind": "Minichefe",
+    "depth": 20,
+    "number": 19,
+    "alpha": 1,
+    "soft": true,
+    "filter": "none",
+    "height": 46,
+    "ratio": 0.6800419933655683,
+    "width": 160,
+    "frame": [
+      0,
+      0
+    ],
+    "gap": 107
+  },
+  {
+    "id": "enemy_fungal_tyrant_sprout",
+    "kind": "Minichefe",
+    "depth": 22,
+    "number": 20,
+    "alpha": 1,
+    "soft": true,
+    "filter": "none",
+    "height": 63,
+    "ratio": 0.9241596320096184,
+    "width": 160,
+    "frame": [
+      0,
+      6
+    ],
+    "gap": 107
+  },
+  {
+    "id": "enemy_glacier_maw",
+    "kind": "Minichefe",
+    "depth": 36,
+    "number": 21,
+    "alpha": 1,
+    "soft": true,
+    "filter": "none",
+    "height": 63,
+    "ratio": 0.9241596320096184,
+    "width": 160,
+    "frame": [
+      0,
+      6
+    ],
+    "gap": 107
+  },
+  {
+    "id": "enemy_veilkin_witch",
+    "kind": "Minichefe",
+    "depth": 38,
+    "number": 22,
+    "alpha": 1,
+    "soft": true,
+    "filter": "none",
+    "height": 46,
+    "ratio": 0.6800419933655683,
+    "width": 160,
+    "frame": [
+      0,
+      14
+    ],
+    "gap": 107
+  },
+  {
+    "id": "enemy_ashwing_matriarch",
+    "kind": "Minichefe",
+    "depth": 50,
+    "number": 23,
+    "alpha": 1,
+    "soft": true,
+    "filter": "none",
+    "height": 63,
+    "ratio": 0.9241596320096184,
+    "width": 160,
+    "frame": [
+      0,
+      9
+    ],
+    "gap": 107
+  },
+  {
+    "id": "enemy_forge_tyrant_vask",
+    "kind": "Minichefe",
+    "depth": 52,
+    "number": 24,
+    "alpha": 1,
+    "soft": true,
+    "filter": "none",
+    "height": 63,
+    "ratio": 0.9241596320096184,
+    "width": 160,
+    "frame": [
+      0,
+      3
+    ],
+    "gap": 107
+  },
+  {
+    "id": "enemy_gnome_wargolem",
+    "kind": "Minichefe",
+    "depth": 66,
+    "number": 25,
+    "alpha": 1,
+    "soft": true,
+    "filter": "none",
+    "height": 83,
+    "ratio": 1.2205881932202507,
+    "width": 320,
+    "frame": [
+      0,
+      11
+    ],
+    "gap": 164
+  },
+  {
+    "id": "enemy_undead_lich_acolyte",
+    "kind": "Minichefe",
+    "depth": 68,
+    "number": 26,
+    "alpha": 1,
+    "soft": true,
+    "filter": "none",
+    "height": 46,
+    "ratio": 0.6800419933655683,
+    "width": 160,
+    "frame": [
+      0,
+      13
+    ],
+    "gap": 107
+  },
+  {
+    "id": "enemy_orc_warlord",
+    "kind": "Minichefe",
+    "depth": 80,
+    "number": 27,
+    "alpha": 1,
+    "soft": true,
+    "filter": "none",
+    "height": 63,
+    "ratio": 0.9241596320096184,
+    "width": 160,
+    "frame": [
+      0,
+      11
+    ],
+    "gap": 107
+  },
+  {
+    "id": "enemy_goblin_warchief",
+    "kind": "Minichefe",
+    "depth": 82,
+    "number": 28,
+    "alpha": 1,
+    "soft": true,
+    "filter": "none",
+    "height": 46,
+    "ratio": 0.6800419933655683,
+    "width": 160,
+    "frame": [
+      0,
+      12
+    ],
+    "gap": 107
+  },
+  {
+    "id": "enemy_heralds_hand",
+    "kind": "Minichefe",
+    "depth": 94,
+    "number": 29,
+    "alpha": 1,
+    "soft": true,
+    "filter": "none",
+    "height": 83,
+    "ratio": 1.2205881932202507,
+    "width": 320,
+    "frame": [
+      0,
+      14
+    ],
+    "gap": 164
+  },
+  {
+    "id": "enemy_gravelborn_twins",
+    "kind": "Minichefe",
+    "depth": 96,
+    "number": 30,
+    "alpha": 1,
+    "soft": true,
+    "filter": "none",
+    "height": 63,
+    "ratio": 0.9241596320096184,
+    "width": 160,
+    "frame": [
+      0,
+      4
+    ],
+    "gap": 107
+  },
+  {
+    "id": "enemy_blackroot_sprout",
+    "kind": "Regular",
+    "depth": 1,
+    "number": 31,
+    "alpha": 1,
+    "soft": true,
+    "filter": "none",
+    "height": 46,
+    "ratio": 0.6800419933655683,
+    "width": 160,
+    "frame": [
+      0,
+      7
+    ],
+    "gap": 107
+  },
+  {
+    "id": "enemy_cave_bat",
+    "kind": "Regular",
+    "depth": 1,
+    "number": 32,
+    "alpha": 1,
+    "soft": true,
+    "filter": "none",
+    "height": 39,
+    "ratio": 0.575420148232404,
+    "width": 160,
+    "frame": [
+      0,
+      15
+    ],
+    "gap": 107
+  },
+  {
+    "id": "enemy_cave_mite",
+    "kind": "Regular",
+    "depth": 1,
+    "number": 33,
+    "alpha": 1,
+    "soft": true,
+    "filter": "none",
+    "height": 30,
+    "ratio": 0.43592435472151814,
+    "width": 160,
+    "frame": [
+      0,
+      7
+    ],
+    "gap": 107
+  },
+  {
+    "id": "enemy_cracked_bone",
+    "kind": "Regular",
+    "depth": 1,
+    "number": 34,
+    "alpha": 1,
+    "soft": true,
+    "filter": "none",
+    "height": 39,
+    "ratio": 0.575420148232404,
+    "width": 160,
+    "frame": [
+      0,
+      6
+    ],
+    "gap": 107
+  },
+  {
+    "id": "enemy_glimmer_centipede",
+    "kind": "Regular",
+    "depth": 1,
+    "number": 35,
+    "alpha": 1,
+    "soft": true,
+    "filter": "none",
+    "height": 30,
+    "ratio": 0.43592435472151814,
+    "width": 160,
+    "frame": [
+      0,
+      0
+    ],
+    "gap": 107
+  },
+  {
+    "id": "enemy_goblin_grashnaar_scavenger",
+    "kind": "Regular",
+    "depth": 1,
+    "number": 36,
+    "alpha": 1,
+    "soft": true,
+    "filter": "none",
+    "height": 39,
+    "ratio": 0.575420148232404,
+    "width": 160,
+    "frame": [
+      0,
+      7
+    ],
+    "gap": 107
+  },
+  {
+    "id": "enemy_kobold_scout",
+    "kind": "Regular",
+    "depth": 1,
+    "number": 37,
+    "alpha": 1,
+    "soft": true,
+    "filter": "contrast(1.14)",
+    "height": 39,
+    "ratio": 0.575420148232404,
+    "width": 160,
+    "frame": [
+      0,
+      10
+    ],
+    "gap": 107
+  },
+  {
+    "id": "enemy_mossling",
+    "kind": "Regular",
+    "depth": 1,
+    "number": 38,
+    "alpha": 1,
+    "soft": true,
+    "filter": "none",
+    "height": 39,
+    "ratio": 0.575420148232404,
+    "width": 160,
+    "frame": [
+      0,
+      2
+    ],
+    "gap": 107
+  },
+  {
+    "id": "enemy_pale_grub",
+    "kind": "Regular",
+    "depth": 1,
+    "number": 39,
+    "alpha": 1,
+    "soft": true,
+    "filter": "none",
+    "height": 39,
+    "ratio": 0.575420148232404,
+    "width": 160,
+    "frame": [
+      0,
+      5
+    ],
+    "gap": 107
+  },
+  {
+    "id": "enemy_roost_cave_bat",
+    "kind": "Regular",
+    "depth": 1,
+    "number": 40,
+    "alpha": 1,
+    "soft": true,
+    "filter": "none",
+    "height": 30,
+    "ratio": 0.43592435472151814,
+    "width": 160,
+    "frame": [
+      0,
+      2
+    ],
+    "gap": 107
+  },
+  {
+    "id": "enemy_spore_crawler",
+    "kind": "Regular",
+    "depth": 1,
+    "number": 41,
+    "alpha": 1,
+    "soft": true,
+    "filter": "none",
+    "height": 39,
+    "ratio": 0.575420148232404,
+    "width": 160,
+    "frame": [
+      0,
+      1
+    ],
+    "gap": 107
+  },
+  {
+    "id": "enemy_stone_rat",
+    "kind": "Regular",
+    "depth": 1,
+    "number": 42,
+    "alpha": 1,
+    "soft": true,
+    "filter": "none",
+    "height": 39,
+    "ratio": 0.575420148232404,
+    "width": 160,
+    "frame": [
+      0,
+      10
+    ],
+    "gap": 107
+  },
+  {
+    "id": "enemy_verdant_mite",
+    "kind": "Regular",
+    "depth": 1,
+    "number": 43,
+    "alpha": 1,
+    "soft": true,
+    "filter": "contrast(1.14)",
+    "height": 30,
+    "ratio": 0.43592435472151814,
+    "width": 160,
+    "frame": [
+      0,
+      12
+    ],
+    "gap": 107
+  },
+  {
+    "id": "enemy_goblin_scrounger",
+    "kind": "Regular",
+    "depth": 2,
+    "number": 44,
+    "alpha": 1,
+    "soft": true,
+    "filter": "none",
+    "height": 39,
+    "ratio": 0.575420148232404,
+    "width": 160,
+    "frame": [
+      0,
+      1
+    ],
+    "gap": 107
+  },
+  {
+    "id": "enemy_kobold_sentry",
+    "kind": "Regular",
+    "depth": 2,
+    "number": 45,
+    "alpha": 1,
+    "soft": true,
+    "filter": "none",
+    "height": 39,
+    "ratio": 0.575420148232404,
+    "width": 160,
+    "frame": [
+      0,
+      5
+    ],
+    "gap": 107
+  },
+  {
+    "id": "enemy_mushroom_puffball",
+    "kind": "Regular",
+    "depth": 2,
+    "number": 46,
+    "alpha": 1,
+    "soft": true,
+    "filter": "none",
+    "height": 39,
+    "ratio": 0.575420148232404,
+    "width": 160,
+    "frame": [
+      0,
+      6
+    ],
+    "gap": 107
+  },
+  {
+    "id": "enemy_stone_burrower",
+    "kind": "Regular",
+    "depth": 2,
+    "number": 47,
+    "alpha": 1,
+    "soft": true,
+    "filter": "none",
+    "height": 39,
+    "ratio": 0.575420148232404,
+    "width": 160,
+    "frame": [
+      0,
+      7
+    ],
+    "gap": 107
+  },
+  {
+    "id": "enemy_bandit_scavenger",
+    "kind": "Regular",
+    "depth": 3,
+    "number": 48,
+    "alpha": 1,
+    "soft": true,
+    "filter": "none",
+    "height": 46,
+    "ratio": 0.6800419933655683,
+    "width": 160,
+    "frame": [
+      0,
+      6
+    ],
+    "gap": 107
+  },
+  {
+    "id": "enemy_rot_beetle",
+    "kind": "Regular",
+    "depth": 3,
+    "number": 49,
+    "alpha": 1,
+    "soft": true,
+    "filter": "none",
+    "height": 39,
+    "ratio": 0.575420148232404,
+    "width": 160,
+    "frame": [
+      0,
+      14
+    ],
+    "gap": 107
+  },
+  {
+    "id": "enemy_cracked_golem_shard",
+    "kind": "Regular",
+    "depth": 4,
+    "number": 50,
+    "alpha": 1,
+    "soft": true,
+    "filter": "none",
+    "height": 39,
+    "ratio": 0.575420148232404,
+    "width": 160,
+    "frame": [
+      0,
+      10
+    ],
+    "gap": 107
+  },
+  {
+    "id": "enemy_grimfang_packleader",
+    "kind": "Regular",
+    "depth": 4,
+    "number": 51,
+    "alpha": 1,
+    "soft": true,
+    "filter": "none",
+    "height": 46,
+    "ratio": 0.6800419933655683,
+    "width": 160,
+    "frame": [
+      0,
+      14
+    ],
+    "gap": 107
+  },
+  {
+    "id": "enemy_lake_lurker",
+    "kind": "Regular",
+    "depth": 5,
+    "number": 52,
+    "alpha": 1,
+    "soft": true,
+    "filter": "none",
+    "height": 46,
+    "ratio": 0.6800419933655683,
+    "width": 160,
+    "frame": [
+      0,
+      2
+    ],
+    "gap": 107
+  },
+  {
+    "id": "enemy_burrowing_maggot",
+    "kind": "Regular",
+    "depth": 11,
+    "number": 53,
+    "alpha": 1,
+    "soft": true,
+    "filter": "none",
+    "height": 46,
+    "ratio": 0.6800419933655683,
+    "width": 160,
+    "frame": [
+      0,
+      11
+    ],
+    "gap": 107
+  },
+  {
+    "id": "enemy_goblin_shaman",
+    "kind": "Regular",
+    "depth": 11,
+    "number": 54,
+    "alpha": 1,
+    "soft": true,
+    "filter": "none",
+    "height": 39,
+    "ratio": 0.575420148232404,
+    "width": 160,
+    "frame": [
+      0,
+      11
+    ],
+    "gap": 107
+  },
+  {
+    "id": "enemy_goblin_shredder",
+    "kind": "Regular",
+    "depth": 11,
+    "number": 55,
+    "alpha": 1,
+    "soft": true,
+    "filter": "none",
+    "height": 39,
+    "ratio": 0.575420148232404,
+    "width": 160,
+    "frame": [
+      0,
+      9
+    ],
+    "gap": 107
+  },
+  {
+    "id": "enemy_goblin_urudakh_trapper",
+    "kind": "Regular",
+    "depth": 11,
+    "number": 56,
+    "alpha": 1,
+    "soft": true,
+    "filter": "none",
+    "height": 39,
+    "ratio": 0.575420148232404,
+    "width": 160,
+    "frame": [
+      0,
+      12
+    ],
+    "gap": 107
+  },
+  {
+    "id": "enemy_hollow_stagling",
+    "kind": "Regular",
+    "depth": 11,
+    "number": 57,
+    "alpha": 1,
+    "soft": true,
+    "filter": "none",
+    "height": 46,
+    "ratio": 0.6800419933655683,
+    "width": 160,
+    "frame": [
+      0,
+      10
+    ],
+    "gap": 107
+  },
+  {
+    "id": "enemy_kobold_trapmaster",
+    "kind": "Regular",
+    "depth": 11,
+    "number": 58,
+    "alpha": 1,
+    "soft": true,
+    "filter": "none",
+    "height": 39,
+    "ratio": 0.575420148232404,
+    "width": 160,
+    "frame": [
+      0,
+      8
+    ],
+    "gap": 107
+  },
+  {
+    "id": "enemy_mycobulwark",
+    "kind": "Regular",
+    "depth": 11,
+    "number": 59,
+    "alpha": 1,
+    "soft": true,
+    "filter": "contrast(1.14)",
+    "height": 63,
+    "ratio": 0.9241596320096184,
+    "width": 160,
+    "frame": [
+      0,
+      14
+    ],
+    "gap": 107
+  },
+  {
+    "id": "enemy_nyx_moth",
+    "kind": "Regular",
+    "depth": 11,
+    "number": 60,
+    "alpha": 1,
+    "soft": true,
+    "filter": "none",
+    "height": 39,
+    "ratio": 0.575420148232404,
+    "width": 160,
+    "frame": [
+      0,
+      3
+    ],
+    "gap": 107
+  },
+  {
+    "id": "enemy_orc_nyx_stalker",
+    "kind": "Regular",
+    "depth": 11,
+    "number": 61,
+    "alpha": 1,
+    "soft": true,
+    "filter": "none",
+    "height": 46,
+    "ratio": 0.6800419933655683,
+    "width": 160,
+    "frame": [
+      0,
+      7
+    ],
+    "gap": 107
+  },
+  {
+    "id": "enemy_rootsnare",
+    "kind": "Regular",
+    "depth": 11,
+    "number": 62,
+    "alpha": 1,
+    "soft": true,
+    "filter": "none",
+    "height": 46,
+    "ratio": 0.6800419933655683,
+    "width": 160,
+    "frame": [
+      0,
+      15
+    ],
+    "gap": 107
+  },
+  {
+    "id": "enemy_rotcap_cluster",
+    "kind": "Regular",
+    "depth": 11,
+    "number": 63,
+    "alpha": 1,
+    "soft": true,
+    "filter": "none",
+    "height": 39,
+    "ratio": 0.575420148232404,
+    "width": 160,
+    "frame": [
+      0,
+      11
+    ],
+    "gap": 107
+  },
+  {
+    "id": "enemy_spore_imp",
+    "kind": "Regular",
+    "depth": 11,
+    "number": 64,
+    "alpha": 1,
+    "soft": true,
+    "filter": "contrast(1.14)",
+    "height": 39,
+    "ratio": 0.575420148232404,
+    "width": 160,
+    "frame": [
+      0,
+      13
+    ],
+    "gap": 107
+  },
+  {
+    "id": "enemy_thorn_archer",
+    "kind": "Regular",
+    "depth": 11,
+    "number": 65,
+    "alpha": 1,
+    "soft": true,
+    "filter": "none",
+    "height": 39,
+    "ratio": 0.575420148232404,
+    "width": 160,
+    "frame": [
+      0,
+      8
+    ],
+    "gap": 107
+  },
+  {
+    "id": "enemy_cave_leaper",
+    "kind": "Regular",
+    "depth": 12,
+    "number": 66,
+    "alpha": 1,
+    "soft": true,
+    "filter": "none",
+    "height": 46,
+    "ratio": 0.6800419933655683,
+    "width": 160,
+    "frame": [
+      0,
+      2
+    ],
+    "gap": 107
+  },
+  {
+    "id": "enemy_orc_grunt",
+    "kind": "Regular",
+    "depth": 12,
+    "number": 67,
+    "alpha": 1,
+    "soft": true,
+    "filter": "none",
+    "height": 46,
+    "ratio": 0.6800419933655683,
+    "width": 160,
+    "frame": [
+      0,
+      12
+    ],
+    "gap": 107
+  },
+  {
+    "id": "enemy_gravedelver_crossbowman",
+    "kind": "Regular",
+    "depth": 13,
+    "number": 68,
+    "alpha": 1,
+    "soft": true,
+    "filter": "none",
+    "height": 46,
+    "ratio": 0.6800419933655683,
+    "width": 160,
+    "frame": [
+      0,
+      6
+    ],
+    "gap": 107
+  },
+  {
+    "id": "enemy_orc_drummer",
+    "kind": "Regular",
+    "depth": 13,
+    "number": 69,
+    "alpha": 1,
+    "soft": true,
+    "filter": "none",
+    "height": 46,
+    "ratio": 0.6800419933655683,
+    "width": 160,
+    "frame": [
+      0,
+      2
+    ],
+    "gap": 107
+  },
+  {
+    "id": "enemy_fungal_spreader",
+    "kind": "Regular",
+    "depth": 14,
+    "number": 70,
+    "alpha": 1,
+    "soft": true,
+    "filter": "none",
+    "height": 46,
+    "ratio": 0.6800419933655683,
+    "width": 160,
+    "frame": [
+      0,
+      15
+    ],
+    "gap": 107
+  },
+  {
+    "id": "enemy_mycelial_warden",
+    "kind": "Regular",
+    "depth": 14,
+    "number": 71,
+    "alpha": 1,
+    "soft": true,
+    "filter": "none",
+    "height": 63,
+    "ratio": 0.9241596320096184,
+    "width": 160,
+    "frame": [
+      0,
+      14
+    ],
+    "gap": 107
+  },
+  {
+    "id": "enemy_cave_stalker_cat",
+    "kind": "Regular",
+    "depth": 15,
+    "number": 72,
+    "alpha": 1,
+    "soft": true,
+    "filter": "none",
+    "height": 46,
+    "ratio": 0.6800419933655683,
+    "width": 160,
+    "frame": [
+      0,
+      6
+    ],
+    "gap": 107
+  },
+  {
+    "id": "enemy_gloom_moth",
+    "kind": "Regular",
+    "depth": 15,
+    "number": 73,
+    "alpha": 1,
+    "soft": true,
+    "filter": "none",
+    "height": 39,
+    "ratio": 0.575420148232404,
+    "width": 160,
+    "frame": [
+      0,
+      9
+    ],
+    "gap": 107
+  },
+  {
+    "id": "enemy_spore_amalgam",
+    "kind": "Regular",
+    "depth": 17,
+    "number": 74,
+    "alpha": 1,
+    "soft": true,
+    "filter": "none",
+    "height": 46,
+    "ratio": 0.6800419933655683,
+    "width": 160,
+    "frame": [
+      0,
+      15
+    ],
+    "gap": 107
+  },
+  {
+    "id": "enemy_cold_cult_acolyte",
+    "kind": "Regular",
+    "depth": 26,
+    "number": 75,
+    "alpha": 1,
+    "soft": true,
+    "filter": "none",
+    "height": 46,
+    "ratio": 0.6800419933655683,
+    "width": 160,
+    "frame": [
+      0,
+      9
+    ],
+    "gap": 107
+  },
+  {
+    "id": "enemy_crystal_leaper",
+    "kind": "Regular",
+    "depth": 26,
+    "number": 76,
+    "alpha": 1,
+    "soft": true,
+    "filter": "none",
+    "height": 46,
+    "ratio": 0.6800419933655683,
+    "width": 160,
+    "frame": [
+      0,
+      11
+    ],
+    "gap": 107
+  },
+  {
+    "id": "enemy_duergar_frostdelver",
+    "kind": "Regular",
+    "depth": 26,
+    "number": 77,
+    "alpha": 1,
+    "soft": true,
+    "filter": "none",
+    "height": 46,
+    "ratio": 0.6800419933655683,
+    "width": 160,
+    "frame": [
+      0,
+      10
+    ],
+    "gap": 107
+  },
+  {
+    "id": "enemy_duergar_shieldbreaker",
+    "kind": "Regular",
+    "depth": 26,
+    "number": 78,
+    "alpha": 1,
+    "soft": true,
+    "filter": "none",
+    "height": 46,
+    "ratio": 0.6800419933655683,
+    "width": 160,
+    "frame": [
+      0,
+      11
+    ],
+    "gap": 107
+  },
+  {
+    "id": "enemy_frost_gnawer",
+    "kind": "Regular",
+    "depth": 26,
+    "number": 79,
+    "alpha": 1,
+    "soft": true,
+    "filter": "none",
+    "height": 39,
+    "ratio": 0.575420148232404,
+    "width": 160,
+    "frame": [
+      0,
+      12
+    ],
+    "gap": 107
+  },
+  {
+    "id": "enemy_frost_wailer",
+    "kind": "Regular",
+    "depth": 26,
+    "number": 80,
+    "alpha": 1,
+    "soft": true,
+    "filter": "none",
+    "height": 46,
+    "ratio": 0.6800419933655683,
+    "width": 160,
+    "frame": [
+      0,
+      3
+    ],
+    "gap": 107
+  },
+  {
+    "id": "enemy_frost_wisp",
+    "kind": "Regular",
+    "depth": 26,
+    "number": 81,
+    "alpha": 1,
+    "soft": true,
+    "filter": "none",
+    "height": 39,
+    "ratio": 0.575420148232404,
+    "width": 160,
+    "frame": [
+      0,
+      1
+    ],
+    "gap": 107
+  },
+  {
+    "id": "enemy_frostshard_wisp",
+    "kind": "Regular",
+    "depth": 26,
+    "number": 82,
+    "alpha": 1,
+    "soft": true,
+    "filter": "none",
+    "height": 30,
+    "ratio": 0.43592435472151814,
+    "width": 160,
+    "frame": [
+      0,
+      1
+    ],
+    "gap": 107
+  },
+  {
+    "id": "enemy_glacier_tick",
+    "kind": "Regular",
+    "depth": 26,
+    "number": 83,
+    "alpha": 1,
+    "soft": true,
+    "filter": "none",
+    "height": 39,
+    "ratio": 0.575420148232404,
+    "width": 160,
+    "frame": [
+      0,
+      12
+    ],
+    "gap": 107
+  },
+  {
+    "id": "enemy_glassbone",
+    "kind": "Regular",
+    "depth": 26,
+    "number": 84,
+    "alpha": 1,
+    "soft": true,
+    "filter": "none",
+    "height": 46,
+    "ratio": 0.6800419933655683,
+    "width": 160,
+    "frame": [
+      0,
+      6
+    ],
+    "gap": 107
+  },
+  {
+    "id": "enemy_icebound_sentinel",
+    "kind": "Regular",
+    "depth": 26,
+    "number": 85,
+    "alpha": 1,
+    "soft": true,
+    "filter": "none",
+    "height": 63,
+    "ratio": 0.9241596320096184,
+    "width": 160,
+    "frame": [
+      0,
+      3
+    ],
+    "gap": 107
+  },
+  {
+    "id": "enemy_undead_shambler",
+    "kind": "Regular",
+    "depth": 26,
+    "number": 86,
+    "alpha": 1,
+    "soft": true,
+    "filter": "none",
+    "height": 46,
+    "ratio": 0.6800419933655683,
+    "width": 160,
+    "frame": [
+      0,
+      12
+    ],
+    "gap": 107
+  },
+  {
+    "id": "enemy_veilkin_skirmisher",
+    "kind": "Regular",
+    "depth": 26,
+    "number": 87,
+    "alpha": 1,
+    "soft": true,
+    "filter": "none",
+    "height": 46,
+    "ratio": 0.6800419933655683,
+    "width": 160,
+    "frame": [
+      0,
+      4
+    ],
+    "gap": 107
+  },
+  {
+    "id": "enemy_mirrorfin_shoal",
+    "kind": "Regular",
+    "depth": 27,
+    "number": 88,
+    "alpha": 1,
+    "soft": true,
+    "filter": "contrast(1.14)",
+    "height": 30,
+    "ratio": 0.43592435472151814,
+    "width": 160,
+    "frame": [
+      0,
+      0
+    ],
+    "gap": 107
+  },
+  {
+    "id": "enemy_orc_berserker",
+    "kind": "Regular",
+    "depth": 27,
+    "number": 89,
+    "alpha": 1,
+    "soft": true,
+    "filter": "none",
+    "height": 46,
+    "ratio": 0.6800419933655683,
+    "width": 160,
+    "frame": [
+      0,
+      6
+    ],
+    "gap": 107
+  },
+  {
+    "id": "enemy_crystal_hound",
+    "kind": "Regular",
+    "depth": 28,
+    "number": 90,
+    "alpha": 1,
+    "soft": true,
+    "filter": "none",
+    "height": 46,
+    "ratio": 0.6800419933655683,
+    "width": 160,
+    "frame": [
+      0,
+      3
+    ],
+    "gap": 107
+  },
+  {
+    "id": "enemy_gravedelver_warder",
+    "kind": "Regular",
+    "depth": 28,
+    "number": 91,
+    "alpha": 1,
+    "soft": true,
+    "filter": "none",
+    "height": 46,
+    "ratio": 0.6800419933655683,
+    "width": 160,
+    "frame": [
+      0,
+      3
+    ],
+    "gap": 107
+  },
+  {
+    "id": "enemy_cultist_zealot",
+    "kind": "Regular",
+    "depth": 29,
+    "number": 92,
+    "alpha": 1,
+    "soft": true,
+    "filter": "none",
+    "height": 46,
+    "ratio": 0.6800419933655683,
+    "width": 160,
+    "frame": [
+      0,
+      13
+    ],
+    "gap": 107
+  },
+  {
+    "id": "enemy_veilkin_iceblade",
+    "kind": "Regular",
+    "depth": 29,
+    "number": 93,
+    "alpha": 1,
+    "soft": true,
+    "filter": "none",
+    "height": 46,
+    "ratio": 0.6800419933655683,
+    "width": 160,
+    "frame": [
+      0,
+      10
+    ],
+    "gap": 107
+  },
+  {
+    "id": "enemy_coldcult_preacher",
+    "kind": "Regular",
+    "depth": 30,
+    "number": 94,
+    "alpha": 1,
+    "soft": true,
+    "filter": "none",
+    "height": 46,
+    "ratio": 0.6800419933655683,
+    "width": 160,
+    "frame": [
+      0,
+      2
+    ],
+    "gap": 107
+  },
+  {
+    "id": "enemy_rime_stalker",
+    "kind": "Regular",
+    "depth": 30,
+    "number": 95,
+    "alpha": 1,
+    "soft": true,
+    "filter": "none",
+    "height": 46,
+    "ratio": 0.6800419933655683,
+    "width": 160,
+    "frame": [
+      0,
+      13
+    ],
+    "gap": 107
+  },
+  {
+    "id": "enemy_frostbound_revenant",
+    "kind": "Regular",
+    "depth": 32,
+    "number": 96,
+    "alpha": 1,
+    "soft": true,
+    "filter": "none",
+    "height": 63,
+    "ratio": 0.9241596320096184,
+    "width": 160,
+    "frame": [
+      0,
+      10
+    ],
+    "gap": 107
+  },
+  {
+    "id": "enemy_ash_crawler",
+    "kind": "Regular",
+    "depth": 41,
+    "number": 97,
+    "alpha": 1,
+    "soft": true,
+    "filter": "none",
+    "height": 46,
+    "ratio": 0.6800419933655683,
+    "width": 160,
+    "frame": [
+      0,
+      10
+    ],
+    "gap": 107
+  },
+  {
+    "id": "enemy_cinder_spitter",
+    "kind": "Regular",
+    "depth": 41,
+    "number": 98,
+    "alpha": 1,
+    "soft": true,
+    "filter": "none",
+    "height": 39,
+    "ratio": 0.575420148232404,
+    "width": 160,
+    "frame": [
+      0,
+      5
+    ],
+    "gap": 107
+  },
+  {
+    "id": "enemy_earth_elemental_minor",
+    "kind": "Regular",
+    "depth": 41,
+    "number": 99,
+    "alpha": 1,
+    "soft": true,
+    "filter": "none",
+    "height": 46,
+    "ratio": 0.6800419933655683,
+    "width": 160,
+    "frame": [
+      0,
+      2
+    ],
+    "gap": 107
+  },
+  {
+    "id": "enemy_ember_hound",
+    "kind": "Regular",
+    "depth": 41,
+    "number": 100,
+    "alpha": 1,
+    "soft": true,
+    "filter": "none",
+    "height": 46,
+    "ratio": 0.6800419933655683,
+    "width": 160,
+    "frame": [
+      0,
+      7
+    ],
+    "gap": 107
+  },
+  {
+    "id": "enemy_ember_tick",
+    "kind": "Regular",
+    "depth": 41,
+    "number": 101,
+    "alpha": 1,
+    "soft": true,
+    "filter": "none",
+    "height": 30,
+    "ratio": 0.43592435472151814,
+    "width": 160,
+    "frame": [
+      0,
+      10
+    ],
+    "gap": 107
+  },
+  {
+    "id": "enemy_furnace_warden",
+    "kind": "Regular",
+    "depth": 41,
+    "number": 102,
+    "alpha": 1,
+    "soft": true,
+    "filter": "none",
+    "height": 63,
+    "ratio": 0.9241596320096184,
+    "width": 160,
+    "frame": [
+      0,
+      12
+    ],
+    "gap": 107
+  },
+  {
+    "id": "enemy_lava_bulwark",
+    "kind": "Regular",
+    "depth": 41,
+    "number": 103,
+    "alpha": 1,
+    "soft": true,
+    "filter": "none",
+    "height": 83,
+    "ratio": 1.2205881932202507,
+    "width": 320,
+    "frame": [
+      0,
+      6
+    ],
+    "gap": 164
+  },
+  {
+    "id": "enemy_magma_slug",
+    "kind": "Regular",
+    "depth": 41,
+    "number": 104,
+    "alpha": 1,
+    "soft": true,
+    "filter": "none",
+    "height": 63,
+    "ratio": 0.9241596320096184,
+    "width": 160,
+    "frame": [
+      0,
+      11
+    ],
+    "gap": 107
+  },
+  {
+    "id": "enemy_orc_kaand_ashcaller",
+    "kind": "Regular",
+    "depth": 41,
+    "number": 105,
+    "alpha": 1,
+    "soft": true,
+    "filter": "none",
+    "height": 46,
+    "ratio": 0.6800419933655683,
+    "width": 160,
+    "frame": [
+      0,
+      2
+    ],
+    "gap": 107
+  },
+  {
+    "id": "enemy_orc_kaand_berserker",
+    "kind": "Regular",
+    "depth": 41,
+    "number": 106,
+    "alpha": 1,
+    "soft": true,
+    "filter": "none",
+    "height": 46,
+    "ratio": 0.6800419933655683,
+    "width": 160,
+    "frame": [
+      0,
+      0
+    ],
+    "gap": 107
+  },
+  {
+    "id": "enemy_scorched_cultist",
+    "kind": "Regular",
+    "depth": 41,
+    "number": 107,
+    "alpha": 1,
+    "soft": true,
+    "filter": "none",
+    "height": 46,
+    "ratio": 0.6800419933655683,
+    "width": 160,
+    "frame": [
+      0,
+      10
+    ],
+    "gap": 107
+  },
+  {
+    "id": "enemy_cave_burrower_elite",
+    "kind": "Regular",
+    "depth": 42,
+    "number": 108,
+    "alpha": 1,
+    "soft": true,
+    "filter": "none",
+    "height": 63,
+    "ratio": 0.9241596320096184,
+    "width": 160,
+    "frame": [
+      0,
+      2
+    ],
+    "gap": 107
+  },
+  {
+    "id": "enemy_ember_scorpion",
+    "kind": "Regular",
+    "depth": 43,
+    "number": 109,
+    "alpha": 1,
+    "soft": true,
+    "filter": "none",
+    "height": 46,
+    "ratio": 0.6800419933655683,
+    "width": 160,
+    "frame": [
+      0,
+      9
+    ],
+    "gap": 107
+  },
+  {
+    "id": "enemy_cinder_shade",
+    "kind": "Regular",
+    "depth": 44,
+    "number": 110,
+    "alpha": 1,
+    "soft": true,
+    "filter": "none",
+    "height": 46,
+    "ratio": 0.6800419933655683,
+    "width": 160,
+    "frame": [
+      0,
+      2
+    ],
+    "gap": 107
+  },
+  {
+    "id": "enemy_emberroot_horror",
+    "kind": "Regular",
+    "depth": 44,
+    "number": 111,
+    "alpha": 1,
+    "soft": true,
+    "filter": "none",
+    "height": 63,
+    "ratio": 0.9241596320096184,
+    "width": 160,
+    "frame": [
+      0,
+      4
+    ],
+    "gap": 107
+  },
+  {
+    "id": "enemy_sulfur_wyrmling",
+    "kind": "Regular",
+    "depth": 45,
+    "number": 112,
+    "alpha": 1,
+    "soft": true,
+    "filter": "none",
+    "height": 63,
+    "ratio": 0.9241596320096184,
+    "width": 160,
+    "frame": [
+      0,
+      1
+    ],
+    "gap": 107
+  },
+  {
+    "id": "enemy_veilkin_pyromancer",
+    "kind": "Regular",
+    "depth": 45,
+    "number": 113,
+    "alpha": 1,
+    "soft": true,
+    "filter": "none",
+    "height": 46,
+    "ratio": 0.6800419933655683,
+    "width": 160,
+    "frame": [
+      0,
+      0
+    ],
+    "gap": 107
+  },
+  {
+    "id": "enemy_corrupted_vine_horror",
+    "kind": "Regular",
+    "depth": 46,
+    "number": 114,
+    "alpha": 1,
+    "soft": true,
+    "filter": "none",
+    "height": 63,
+    "ratio": 0.9241596320096184,
+    "width": 160,
+    "frame": [
+      0,
+      4
+    ],
+    "gap": 107
+  },
+  {
+    "id": "enemy_veilkin_pyrecaller",
+    "kind": "Regular",
+    "depth": 46,
+    "number": 115,
+    "alpha": 1,
+    "soft": true,
+    "filter": "none",
+    "height": 46,
+    "ratio": 0.6800419933655683,
+    "width": 160,
+    "frame": [
+      0,
+      10
+    ],
+    "gap": 107
+  },
+  {
+    "id": "enemy_abyssal_hound",
+    "kind": "Regular",
+    "depth": 47,
+    "number": 116,
+    "alpha": 1,
+    "soft": true,
+    "filter": "brightness(1.16) saturate(1.06)",
+    "height": 46,
+    "ratio": 0.6800419933655683,
+    "width": 160,
+    "frame": [
+      0,
+      9
+    ],
+    "gap": 107
+  },
+  {
+    "id": "enemy_steam_golem_proto",
+    "kind": "Regular",
+    "depth": 48,
+    "number": 117,
+    "alpha": 1,
+    "soft": true,
+    "filter": "none",
+    "height": 63,
+    "ratio": 0.9241596320096184,
+    "width": 160,
+    "frame": [
+      0,
+      14
+    ],
+    "gap": 107
+  },
+  {
+    "id": "enemy_chromatic_hoardling",
+    "kind": "Regular",
+    "depth": 56,
+    "number": 118,
+    "alpha": 1,
+    "soft": true,
+    "filter": "none",
+    "height": 39,
+    "ratio": 0.575420148232404,
+    "width": 160,
+    "frame": [
+      0,
+      0
+    ],
+    "gap": 107
+  },
+  {
+    "id": "enemy_clockwork_guard",
+    "kind": "Regular",
+    "depth": 56,
+    "number": 119,
+    "alpha": 1,
+    "soft": true,
+    "filter": "none",
+    "height": 46,
+    "ratio": 0.6800419933655683,
+    "width": 160,
+    "frame": [
+      0,
+      8
+    ],
+    "gap": 107
+  },
+  {
+    "id": "enemy_gnome_gem_madcap",
+    "kind": "Regular",
+    "depth": 56,
+    "number": 120,
+    "alpha": 1,
+    "soft": true,
+    "filter": "none",
+    "height": 39,
+    "ratio": 0.575420148232404,
+    "width": 160,
+    "frame": [
+      0,
+      8
+    ],
+    "gap": 107
+  },
+  {
+    "id": "enemy_gnome_tinkerer",
+    "kind": "Regular",
+    "depth": 56,
+    "number": 121,
+    "alpha": 1,
+    "soft": true,
+    "filter": "none",
+    "height": 39,
+    "ratio": 0.575420148232404,
+    "width": 160,
+    "frame": [
+      0,
+      13
+    ],
+    "gap": 107
+  },
+  {
+    "id": "enemy_gnomorin_rune_tinker",
+    "kind": "Regular",
+    "depth": 56,
+    "number": 122,
+    "alpha": 1,
+    "soft": true,
+    "filter": "none",
+    "height": 39,
+    "ratio": 0.575420148232404,
+    "width": 160,
+    "frame": [
+      0,
+      10
+    ],
+    "gap": 107
+  },
+  {
+    "id": "enemy_hoardmaw",
+    "kind": "Regular",
+    "depth": 56,
+    "number": 123,
+    "alpha": 1,
+    "soft": true,
+    "filter": "none",
+    "height": 46,
+    "ratio": 0.6800419933655683,
+    "width": 160,
+    "frame": [
+      0,
+      12
+    ],
+    "gap": 107
+  },
+  {
+    "id": "enemy_mirror_adept",
+    "kind": "Regular",
+    "depth": 56,
+    "number": 124,
+    "alpha": 1,
+    "soft": true,
+    "filter": "none",
+    "height": 46,
+    "ratio": 0.6800419933655683,
+    "width": 160,
+    "frame": [
+      0,
+      12
+    ],
+    "gap": 107
+  },
+  {
+    "id": "enemy_ninrorin_phantom",
+    "kind": "Regular",
+    "depth": 56,
+    "number": 125,
+    "alpha": 1,
+    "soft": true,
+    "filter": "none",
+    "height": 46,
+    "ratio": 0.6800419933655683,
+    "width": 160,
+    "frame": [
+      0,
+      3
+    ],
+    "gap": 107
+  },
+  {
+    "id": "enemy_oathless_shade",
+    "kind": "Regular",
+    "depth": 56,
+    "number": 126,
+    "alpha": 1,
+    "soft": true,
+    "filter": "none",
+    "height": 46,
+    "ratio": 0.6800419933655683,
+    "width": 160,
+    "frame": [
+      0,
+      8
+    ],
+    "gap": 107
+  },
+  {
+    "id": "enemy_puzzle_golem",
+    "kind": "Regular",
+    "depth": 56,
+    "number": 127,
+    "alpha": 1,
+    "soft": true,
+    "filter": "none",
+    "height": 83,
+    "ratio": 1.2205881932202507,
+    "width": 320,
+    "frame": [
+      0,
+      5
+    ],
+    "gap": 164
+  },
+  {
+    "id": "enemy_rune_sentry_mk2",
+    "kind": "Regular",
+    "depth": 56,
+    "number": 128,
+    "alpha": 1,
+    "soft": true,
+    "filter": "none",
+    "height": 46,
+    "ratio": 0.6800419933655683,
+    "width": 160,
+    "frame": [
+      0,
+      8
+    ],
+    "gap": 107
+  },
+  {
+    "id": "enemy_rune_shard",
+    "kind": "Regular",
+    "depth": 56,
+    "number": 129,
+    "alpha": 1,
+    "soft": true,
+    "filter": "none",
+    "height": 39,
+    "ratio": 0.575420148232404,
+    "width": 160,
+    "frame": [
+      0,
+      4
+    ],
+    "gap": 107
+  },
+  {
+    "id": "enemy_sealed_knight",
+    "kind": "Regular",
+    "depth": 56,
+    "number": 130,
+    "alpha": 1,
+    "soft": true,
+    "filter": "none",
+    "height": 63,
+    "ratio": 0.9241596320096184,
+    "width": 160,
+    "frame": [
+      0,
+      15
+    ],
+    "gap": 107
+  },
+  {
+    "id": "enemy_construct_sentry",
+    "kind": "Regular",
+    "depth": 57,
+    "number": 131,
+    "alpha": 1,
+    "soft": true,
+    "filter": "none",
+    "height": 46,
+    "ratio": 0.6800419933655683,
+    "width": 160,
+    "frame": [
+      0,
+      12
+    ],
+    "gap": 107
+  },
+  {
+    "id": "enemy_ninrorin_echo_warrior",
+    "kind": "Regular",
+    "depth": 57,
+    "number": 132,
+    "alpha": 1,
+    "soft": true,
+    "filter": "none",
+    "height": 46,
+    "ratio": 0.6800419933655683,
+    "width": 160,
+    "frame": [
+      0,
+      11
+    ],
+    "gap": 107
+  },
+  {
+    "id": "enemy_mirror_golem",
+    "kind": "Regular",
+    "depth": 58,
+    "number": 133,
+    "alpha": 1,
+    "soft": true,
+    "filter": "none",
+    "height": 63,
+    "ratio": 0.9241596320096184,
+    "width": 160,
+    "frame": [
+      0,
+      5
+    ],
+    "gap": 107
+  },
+  {
+    "id": "enemy_night_haunt",
+    "kind": "Regular",
+    "depth": 58,
+    "number": 134,
+    "alpha": 1,
+    "soft": true,
+    "filter": "none",
+    "height": 46,
+    "ratio": 0.6800419933655683,
+    "width": 160,
+    "frame": [
+      0,
+      5
+    ],
+    "gap": 107
+  },
+  {
+    "id": "enemy_gravedelver_runepriest",
+    "kind": "Regular",
+    "depth": 60,
+    "number": 135,
+    "alpha": 1,
+    "soft": true,
+    "filter": "none",
+    "height": 46,
+    "ratio": 0.6800419933655683,
+    "width": 160,
+    "frame": [
+      0,
+      5
+    ],
+    "gap": 107
+  },
+  {
+    "id": "enemy_ruin_warden",
+    "kind": "Regular",
+    "depth": 60,
+    "number": 136,
+    "alpha": 1,
+    "soft": true,
+    "filter": "none",
+    "height": 63,
+    "ratio": 0.9241596320096184,
+    "width": 160,
+    "frame": [
+      0,
+      10
+    ],
+    "gap": 107
+  },
+  {
+    "id": "enemy_corrupted_orc_champion",
+    "kind": "Regular",
+    "depth": 62,
+    "number": 137,
+    "alpha": 1,
+    "soft": true,
+    "filter": "none",
+    "height": 63,
+    "ratio": 0.9241596320096184,
+    "width": 160,
+    "frame": [
+      0,
+      13
+    ],
+    "gap": 107
+  },
+  {
+    "id": "enemy_runic_warbeast",
+    "kind": "Regular",
+    "depth": 62,
+    "number": 138,
+    "alpha": 1,
+    "soft": true,
+    "filter": "none",
+    "height": 63,
+    "ratio": 0.9241596320096184,
+    "width": 160,
+    "frame": [
+      0,
+      11
+    ],
+    "gap": 107
+  },
+  {
+    "id": "enemy_abyssal_riftstalker",
+    "kind": "Regular",
+    "depth": 71,
+    "number": 139,
+    "alpha": 1,
+    "soft": true,
+    "filter": "brightness(1.16) saturate(1.06)",
+    "height": 46,
+    "ratio": 0.6800419933655683,
+    "width": 160,
+    "frame": [
+      0,
+      8
+    ],
+    "gap": 107
+  },
+  {
+    "id": "enemy_abyssal_void_reaver",
+    "kind": "Regular",
+    "depth": 71,
+    "number": 140,
+    "alpha": 1,
+    "soft": true,
+    "filter": "none",
+    "height": 46,
+    "ratio": 0.6800419933655683,
+    "width": 160,
+    "frame": [
+      0,
+      12
+    ],
+    "gap": 107
+  },
+  {
+    "id": "enemy_blackstone_thrall",
+    "kind": "Regular",
+    "depth": 71,
+    "number": 141,
+    "alpha": 1,
+    "soft": true,
+    "filter": "none",
+    "height": 46,
+    "ratio": 0.6800419933655683,
+    "width": 160,
+    "frame": [
+      0,
+      6
+    ],
+    "gap": 107
+  },
+  {
+    "id": "enemy_draconic_wyrmling",
+    "kind": "Regular",
+    "depth": 71,
+    "number": 142,
+    "alpha": 1,
+    "soft": true,
+    "filter": "none",
+    "height": 65,
+    "ratio": 0.9590335803873399,
+    "width": 160,
+    "frame": [
+      0,
+      2
+    ],
+    "gap": 107
+  },
+  {
+    "id": "enemy_drow_arcane_adept",
+    "kind": "Regular",
+    "depth": 71,
+    "number": 143,
+    "alpha": 1,
+    "soft": true,
+    "filter": "none",
+    "height": 39,
+    "ratio": 0.575420148232404,
+    "width": 160,
+    "frame": [
+      0,
+      4
+    ],
+    "gap": 107
+  },
+  {
+    "id": "enemy_drow_shadow_warden",
+    "kind": "Regular",
+    "depth": 71,
+    "number": 144,
+    "alpha": 1,
+    "soft": true,
+    "filter": "none",
+    "height": 63,
+    "ratio": 0.9241596320096184,
+    "width": 160,
+    "frame": [
+      0,
+      7
+    ],
+    "gap": 107
+  },
+  {
+    "id": "enemy_drow_shadowblade",
+    "kind": "Regular",
+    "depth": 71,
+    "number": 145,
+    "alpha": 1,
+    "soft": true,
+    "filter": "none",
+    "height": 46,
+    "ratio": 0.6800419933655683,
+    "width": 160,
+    "frame": [
+      0,
+      15
+    ],
+    "gap": 107
+  },
+  {
+    "id": "enemy_ninrorin_echo_shade",
+    "kind": "Regular",
+    "depth": 71,
+    "number": 146,
+    "alpha": 1,
+    "soft": true,
+    "filter": "none",
+    "height": 39,
+    "ratio": 0.575420148232404,
+    "width": 160,
+    "frame": [
+      0,
+      11
+    ],
+    "gap": 107
+  },
+  {
+    "id": "enemy_ninrorin_phasewalker",
+    "kind": "Regular",
+    "depth": 71,
+    "number": 147,
+    "alpha": 1,
+    "soft": true,
+    "filter": "none",
+    "height": 46,
+    "ratio": 0.6800419933655683,
+    "width": 160,
+    "frame": [
+      0,
+      14
+    ],
+    "gap": 107
+  },
+  {
+    "id": "enemy_shadow_sentinel",
+    "kind": "Regular",
+    "depth": 71,
+    "number": 148,
+    "alpha": 1,
+    "soft": true,
+    "filter": "none",
+    "height": 63,
+    "ratio": 0.9241596320096184,
+    "width": 160,
+    "frame": [
+      0,
+      5
+    ],
+    "gap": 107
+  },
+  {
+    "id": "enemy_void_brood_larva",
+    "kind": "Regular",
+    "depth": 71,
+    "number": 149,
+    "alpha": 1,
+    "soft": true,
+    "filter": "none",
+    "height": 30,
+    "ratio": 0.43592435472151814,
+    "width": 160,
+    "frame": [
+      0,
+      4
+    ],
+    "gap": 107
+  },
+  {
+    "id": "enemy_void_spitter",
+    "kind": "Regular",
+    "depth": 71,
+    "number": 150,
+    "alpha": 1,
+    "soft": true,
+    "filter": "none",
+    "height": 39,
+    "ratio": 0.575420148232404,
+    "width": 160,
+    "frame": [
+      0,
+      5
+    ],
+    "gap": 107
+  },
+  {
+    "id": "enemy_void_tick",
+    "kind": "Regular",
+    "depth": 71,
+    "number": 151,
+    "alpha": 1,
+    "soft": true,
+    "filter": "none",
+    "height": 30,
+    "ratio": 0.43592435472151814,
+    "width": 160,
+    "frame": [
+      0,
+      7
+    ],
+    "gap": 107
+  },
+  {
+    "id": "enemy_abyssal_lurker",
+    "kind": "Regular",
+    "depth": 72,
+    "number": 152,
+    "alpha": 1,
+    "soft": true,
+    "filter": "none",
+    "height": 63,
+    "ratio": 0.9241596320096184,
+    "width": 160,
+    "frame": [
+      0,
+      7
+    ],
+    "gap": 107
+  },
+  {
+    "id": "enemy_mindbound_thrall",
+    "kind": "Regular",
+    "depth": 72,
+    "number": 153,
+    "alpha": 1,
+    "soft": true,
+    "filter": "none",
+    "height": 46,
+    "ratio": 0.6800419933655683,
+    "width": 160,
+    "frame": [
+      0,
+      4
+    ],
+    "gap": 107
+  },
+  {
+    "id": "enemy_deep_angler",
+    "kind": "Regular",
+    "depth": 73,
+    "number": 154,
+    "alpha": 1,
+    "soft": true,
+    "filter": "none",
+    "height": 63,
+    "ratio": 0.9241596320096184,
+    "width": 160,
+    "frame": [
+      0,
+      12
+    ],
+    "gap": 107
+  },
+  {
+    "id": "enemy_gloomspine_lurker",
+    "kind": "Regular",
+    "depth": 73,
+    "number": 155,
+    "alpha": 1,
+    "soft": true,
+    "filter": "none",
+    "height": 63,
+    "ratio": 0.9241596320096184,
+    "width": 160,
+    "frame": [
+      0,
+      15
+    ],
+    "gap": 107
+  },
+  {
+    "id": "enemy_earth_elemental_greater",
+    "kind": "Regular",
+    "depth": 74,
+    "number": 156,
+    "alpha": 1,
+    "soft": true,
+    "filter": "none",
+    "height": 83,
+    "ratio": 1.2205881932202507,
+    "width": 320,
+    "frame": [
+      0,
+      8
+    ],
+    "gap": 164
+  },
+  {
+    "id": "enemy_veilkin_voidassassin",
+    "kind": "Regular",
+    "depth": 74,
+    "number": 157,
+    "alpha": 1,
+    "soft": true,
+    "filter": "none",
+    "height": 46,
+    "ratio": 0.6800419933655683,
+    "width": 160,
+    "frame": [
+      0,
+      15
+    ],
+    "gap": 107
+  },
+  {
+    "id": "enemy_nyx_shade_elemental",
+    "kind": "Regular",
+    "depth": 75,
+    "number": 158,
+    "alpha": 1,
+    "soft": true,
+    "filter": "brightness(1.16) saturate(1.06)",
+    "height": 46,
+    "ratio": 0.6800419933655683,
+    "width": 160,
+    "frame": [
+      0,
+      0
+    ],
+    "gap": 107
+  },
+  {
+    "id": "enemy_corrupt_pseudowyrm",
+    "kind": "Regular",
+    "depth": 76,
+    "number": 159,
+    "alpha": 1,
+    "soft": true,
+    "filter": "none",
+    "height": 82,
+    "ratio": 1.20315121903139,
+    "width": 320,
+    "frame": [
+      0,
+      7
+    ],
+    "gap": 164
+  },
+  {
+    "id": "enemy_whisper_of_veyraath",
+    "kind": "Regular",
+    "depth": 76,
+    "number": 160,
+    "alpha": 1,
+    "soft": true,
+    "filter": "none",
+    "height": 46,
+    "ratio": 0.6800419933655683,
+    "width": 160,
+    "frame": [
+      0,
+      7
+    ],
+    "gap": 107
+  },
+  {
+    "id": "enemy_blackstone_wyvern",
+    "kind": "Regular",
+    "depth": 86,
+    "number": 161,
+    "alpha": 1,
+    "soft": true,
+    "filter": "none",
+    "height": 122,
+    "ratio": 1.7960083414526546,
+    "width": 320,
+    "frame": [
+      0,
+      4
+    ],
+    "gap": 164
+  },
+  {
+    "id": "enemy_corrupted_bone_knight",
+    "kind": "Regular",
+    "depth": 86,
+    "number": 162,
+    "alpha": 1,
+    "soft": true,
+    "filter": "none",
+    "height": 63,
+    "ratio": 0.9241596320096184,
+    "width": 160,
+    "frame": [
+      0,
+      14
+    ],
+    "gap": 107
+  },
+  {
+    "id": "enemy_corrupted_draconic_spawn",
+    "kind": "Regular",
+    "depth": 86,
+    "number": 163,
+    "alpha": 1,
+    "soft": true,
+    "filter": "none",
+    "height": 74,
+    "ratio": 1.0810923997093649,
+    "width": 160,
+    "frame": [
+      0,
+      14
+    ],
+    "gap": 107
+  },
+  {
+    "id": "enemy_corrupted_lich_shard",
+    "kind": "Regular",
+    "depth": 86,
+    "number": 164,
+    "alpha": 1,
+    "soft": true,
+    "filter": "brightness(1.16) saturate(1.06)",
+    "height": 39,
+    "ratio": 0.575420148232404,
+    "width": 160,
+    "frame": [
+      0,
+      6
+    ],
+    "gap": 107
+  },
+  {
+    "id": "enemy_draconic_ashspitter",
+    "kind": "Regular",
+    "depth": 86,
+    "number": 165,
+    "alpha": 1,
+    "soft": true,
+    "filter": "none",
+    "height": 51,
+    "ratio": 0.7497898901210112,
+    "width": 160,
+    "frame": [
+      0,
+      0
+    ],
+    "gap": 107
+  },
+  {
+    "id": "enemy_draconic_elder_kin",
+    "kind": "Regular",
+    "depth": 86,
+    "number": 166,
+    "alpha": 1,
+    "soft": true,
+    "filter": "none",
+    "height": 128,
+    "ratio": 1.8831932123969584,
+    "width": 320,
+    "frame": [
+      0,
+      4
+    ],
+    "gap": 164
+  },
+  {
+    "id": "enemy_draconic_void_wyrm",
+    "kind": "Regular",
+    "depth": 86,
+    "number": 167,
+    "alpha": 1,
+    "soft": true,
+    "filter": "none",
+    "height": 101,
+    "ratio": 1.4821428060531616,
+    "width": 320,
+    "frame": [
+      0,
+      7
+    ],
+    "gap": 164
+  },
+  {
+    "id": "enemy_ninrorin_void_acolyte",
+    "kind": "Regular",
+    "depth": 86,
+    "number": 168,
+    "alpha": 1,
+    "soft": true,
+    "filter": "none",
+    "height": 46,
+    "ratio": 0.6800419933655683,
+    "width": 160,
+    "frame": [
+      0,
+      5
+    ],
+    "gap": 107
+  },
+  {
+    "id": "enemy_ninrorin_void_knight",
+    "kind": "Regular",
+    "depth": 86,
+    "number": 169,
+    "alpha": 1,
+    "soft": true,
+    "filter": "none",
+    "height": 63,
+    "ratio": 0.9241596320096184,
+    "width": 160,
+    "frame": [
+      0,
+      5
+    ],
+    "gap": 107
+  },
+  {
+    "id": "enemy_ninrorin_void_sentinel",
+    "kind": "Regular",
+    "depth": 86,
+    "number": 170,
+    "alpha": 1,
+    "soft": true,
+    "filter": "none",
+    "height": 63,
+    "ratio": 0.9241596320096184,
+    "width": 160,
+    "frame": [
+      0,
+      3
+    ],
+    "gap": 107
+  },
+  {
+    "id": "enemy_sealed_observer",
+    "kind": "Regular",
+    "depth": 86,
+    "number": 171,
+    "alpha": 1,
+    "soft": true,
+    "filter": "none",
+    "height": 63,
+    "ratio": 0.9241596320096184,
+    "width": 160,
+    "frame": [
+      0,
+      3
+    ],
+    "gap": 107
+  },
+  {
+    "id": "enemy_void_husk",
+    "kind": "Regular",
+    "depth": 86,
+    "number": 172,
+    "alpha": 1,
+    "soft": true,
+    "filter": "brightness(1.16) saturate(1.06)",
+    "height": 46,
+    "ratio": 0.6800419933655683,
+    "width": 160,
+    "frame": [
+      0,
+      5
+    ],
+    "gap": 107
+  },
+  {
+    "id": "enemy_void_tendril_watcher",
+    "kind": "Regular",
+    "depth": 86,
+    "number": 173,
+    "alpha": 1,
+    "soft": true,
+    "filter": "none",
+    "height": 83,
+    "ratio": 1.2205881932202507,
+    "width": 320,
+    "frame": [
+      0,
+      2
+    ],
+    "gap": 164
+  },
+  {
+    "id": "enemy_dread_chorister",
+    "kind": "Regular",
+    "depth": 87,
+    "number": 174,
+    "alpha": 1,
+    "soft": true,
+    "filter": "none",
+    "height": 46,
+    "ratio": 0.6800419933655683,
+    "width": 160,
+    "frame": [
+      0,
+      13
+    ],
+    "gap": 107
+  },
+  {
+    "id": "enemy_veilkin_blademaster",
+    "kind": "Regular",
+    "depth": 87,
+    "number": 175,
+    "alpha": 1,
+    "soft": true,
+    "filter": "none",
+    "height": 46,
+    "ratio": 0.6800419933655683,
+    "width": 160,
+    "frame": [
+      0,
+      15
+    ],
+    "gap": 107
+  },
+  {
+    "id": "enemy_reality_render",
+    "kind": "Regular",
+    "depth": 88,
+    "number": 176,
+    "alpha": 1,
+    "soft": true,
+    "filter": "none",
+    "height": 63,
+    "ratio": 0.9241596320096184,
+    "width": 160,
+    "frame": [
+      0,
+      7
+    ],
+    "gap": 107
+  },
+  {
+    "id": "enemy_starfall_remnant",
+    "kind": "Regular",
+    "depth": 88,
+    "number": 177,
+    "alpha": 1,
+    "soft": true,
+    "filter": "none",
+    "height": 63,
+    "ratio": 0.9241596320096184,
+    "width": 160,
+    "frame": [
+      0,
+      1
+    ],
+    "gap": 107
+  },
+  {
+    "id": "enemy_silence_warden",
+    "kind": "Regular",
+    "depth": 90,
+    "number": 178,
+    "alpha": 1,
+    "soft": true,
+    "filter": "none",
+    "height": 63,
+    "ratio": 0.9241596320096184,
+    "width": 160,
+    "frame": [
+      0,
+      10
+    ],
+    "gap": 107
+  },
+  {
+    "id": "enemy_veilkin_voidknight",
+    "kind": "Regular",
+    "depth": 90,
+    "number": 179,
+    "alpha": 1,
+    "soft": true,
+    "filter": "none",
+    "height": 63,
+    "ratio": 0.9241596320096184,
+    "width": 160,
+    "frame": [
+      0,
+      5
+    ],
+    "gap": 107
+  },
+  {
+    "id": "enemy_dread_choir",
+    "kind": "Regular",
+    "depth": 92,
+    "number": 180,
+    "alpha": 1,
+    "soft": true,
+    "filter": "none",
+    "height": 46,
+    "ratio": 0.6800419933655683,
+    "width": 160,
+    "frame": [
+      0,
+      6
+    ],
+    "gap": 107
+  }
+]

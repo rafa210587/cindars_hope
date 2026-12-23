@@ -1,0 +1,97 @@
+[
+  {
+    "response": "parado",
+    "config": {
+      "id": "161-100-e23",
+      "key": "s",
+      "floor": 100,
+      "run": 161,
+      "hp": 133,
+      "corruption": 1529
+    },
+    "events": [
+      {
+        "kind": "windup",
+        "art": "toxicBroodBreath",
+        "time": 79800.00650006495
+      },
+      {
+        "kind": "release",
+        "art": "toxicBroodBreath",
+        "time": 79801.04970006477
+      },
+      {
+        "kind": "impact",
+        "art": "toxicBroodBreath",
+        "amount": 8,
+        "time": 79801.04970006477
+      },
+      {
+        "kind": "hit",
+        "art": "toxicBroodBreath",
+        "time": 79801.04970006477
+      }
+    ],
+    "last": {
+      "hp": 122,
+      "x": 0.2860295155605805,
+      "y": 0.5059420631918348,
+      "clock": 79801.64660006488,
+      "pending": null,
+      "dot": "status_burn_minor",
+      "corruption": 1529
+    },
+    "target": {
+      "id": "toxicBroodBreath",
+      "form": 9,
+      "element": "poison",
+      "at": 79800.90650006494,
+      "duration": 0.9,
+      "x": 0.2800295155605806,
+      "y": 0.5059420631918348,
+      "conePx": 64
+    }
+  },
+  {
+    "response": "lateral",
+    "config": {
+      "id": "161-100-e23",
+      "key": "s",
+      "floor": 100,
+      "run": 161,
+      "hp": 133,
+      "corruption": 1529
+    },
+    "events": [
+      {
+        "kind": "windup",
+        "art": "toxicBroodBreath",
+        "time": 79799.99770006501
+      },
+      {
+        "kind": "release",
+        "art": "toxicBroodBreath",
+        "time": 79801.05460006486
+      }
+    ],
+    "last": {
+      "hp": 130,
+      "x": 0.2800295155605806,
+      "y": 0.5261113641293352,
+      "clock": 79801.65310006485,
+      "pending": null,
+      "dot": "status_burn_minor",
+      "corruption": 1529
+    },
+    "target": {
+      "id": "toxicBroodBreath",
+      "form": 9,
+      "element": "poison",
+      "at": 79800.897700065,
+      "duration": 0.9,
+      "x": 0.2800295155605806,
+      "y": 0.5059420631918348,
+      "conePx": 64
+    }
+  }
+]

@@ -1,0 +1,25 @@
+{
+  "id": "House_Workshop",
+  "interactions": [
+    {
+      "route": "interior",
+      "panel": "interior",
+      "title": "Interior"
+    },
+    {
+      "route": "furniture:counter_npc_nimble",
+      "panel": "market",
+      "title": "Mercado"
+    },
+    {
+      "route": "furniture:Station_Carpentry",
+      "panel": "workshop",
+      "title": "Oficina"
+    }
+  ],
+  "failures": [],
+  "entered": true,
+  "walkPx": 52,
+  "returnPx": 0,
+  "exited": true
+}

@@ -1,0 +1,29 @@
+{
+  "kind": "reconstructed-from-checkpoint",
+  "timestamp": "2026-12-07T17:04:40.628Z",
+  "loggedAt": "2026-12-07T17:36:27.880Z",
+  "activeMs": 913417,
+  "action": "Derrota da run 37 · ouro transferido aos pertences (checkpoint)",
+  "before": {
+    "gold": 7680,
+    "level": 63,
+    "day": 722,
+    "scene": "cave"
+  },
+  "after": {
+    "gold": 0,
+    "corpseGold": 7680,
+    "xp": 0,
+    "level": 63,
+    "day": 722,
+    "scene": "cave"
+  },
+  "delta": -7680,
+  "evidence": {
+    "prior": "2026-12-07T17:03:57.964Z",
+    "checkpoint": "2026-12-07T17:04:40.628Z",
+    "payout": "2026-12-07T17:04:46.938Z",
+    "restored": 7630,
+    "fee": 50
+  }
+}

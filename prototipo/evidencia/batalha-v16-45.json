@@ -1,0 +1,44 @@
+{
+  "depth": 45,
+  "weapon": "Arco",
+  "seed": 713,
+  "level": 30,
+  "attacks": 5,
+  "signals": [
+    [
+      0,
+      "enemy_orc_kaand_ashcaller",
+      "action_orc_drummer_special"
+    ],
+    [
+      79,
+      "enemy_orc_kaand_ashcaller",
+      "action_orc_drummer_special"
+    ]
+  ],
+  "heroStart": 140,
+  "opponents": [
+    [
+      "enemy_orc_kaand_berserker",
+      79
+    ],
+    [
+      "enemy_orc_kaand_ashcaller",
+      79
+    ],
+    [
+      "enemy_lava_bulwark",
+      81
+    ]
+  ],
+  "defenses": [
+    [
+      13,
+      "av:dodge"
+    ]
+  ],
+  "frames": 119,
+  "heroEnd": 140,
+  "enemyEnd": 0,
+  "remaining": 0
+}

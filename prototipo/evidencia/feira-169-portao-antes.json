@@ -1,0 +1,17 @@
+{
+  "day": 169,
+  "frames": 146,
+  "longest": 1,
+  "stationary": 0,
+  "blocked": {},
+  "opened": true,
+  "started": true,
+  "x": 429,
+  "y": 516,
+  "stop": [
+    772,
+    856
+  ],
+  "steps": 145,
+  "title": "Mercado"
+}

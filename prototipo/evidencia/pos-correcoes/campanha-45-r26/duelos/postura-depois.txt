@@ -1,0 +1,15 @@
+✔ a estocada comprometida tem dano alto, defesa frontal e janela para contra-atacar (11.9931ms)
+✔ postura ofensiva do guardião troca para defesa depois da estocada (1.563ms)
+✔ o escudo reduz o dano e a asa exposta recompensa a lança (1.6886ms)
+✔ chamado do guardião persiste uma ninhada de dois filhotes ao reabrir (4.6074ms)
+✔ Investida Quebra-Guarda interrompe a estocada que o escudo protegia (1.3686ms)
+✔ fase 3 respeita a postura anunciada e chama a ninhada após sua recuperação, sem esperar a recarga da fase anterior (0.8742ms)
+✔ um golpe fatal antes da resolução do chamado interrompe a ninhada e paga o abate uma vez (0.6887ms)
+ℹ tests 7
+ℹ suites 0
+ℹ pass 7
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 138.6618

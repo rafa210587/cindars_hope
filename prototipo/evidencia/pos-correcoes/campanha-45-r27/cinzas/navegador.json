@@ -1,0 +1,97 @@
+[
+  {
+    "response": "parado",
+    "config": {
+      "id": "153-91-e35",
+      "key": "s",
+      "floor": 91,
+      "run": 153,
+      "hp": 116
+    },
+    "events": [
+      {
+        "kind": "windup",
+        "art": "action_draconic_ashspitter_ember_cloud",
+        "time": 75548.08570005948
+      },
+      {
+        "kind": "release",
+        "art": "action_draconic_ashspitter_ember_cloud",
+        "radius": 24,
+        "time": 75548.98490005953
+      },
+      {
+        "kind": "impact",
+        "art": "action_draconic_ashspitter_ember_cloud",
+        "amount": 30,
+        "radius": 24,
+        "time": 75548.98490005953
+      },
+      {
+        "kind": "hit",
+        "art": "action_draconic_ashspitter_ember_cloud",
+        "radius": 24,
+        "time": 75548.98490005953
+      }
+    ],
+    "last": {
+      "hp": 84,
+      "x": 0.22842934360021935,
+      "y": 0.5949190636248416,
+      "clock": 75549.58570005948,
+      "pending": null,
+      "dot": "status_burn_minor"
+    },
+    "target": {
+      "id": "action_draconic_ashspitter_ember_cloud",
+      "form": 3,
+      "element": "fire",
+      "at": 75548.93570005949,
+      "duration": 0.85,
+      "x": 0.22842934360021935,
+      "y": 0.5949190636248416,
+      "radiusPx": 24
+    }
+  },
+  {
+    "response": "lateral",
+    "config": {
+      "id": "153-91-e35",
+      "key": "s",
+      "floor": 91,
+      "run": 153,
+      "hp": 116
+    },
+    "events": [
+      {
+        "kind": "windup",
+        "art": "action_draconic_ashspitter_ember_cloud",
+        "time": 75548.07930005963
+      },
+      {
+        "kind": "release",
+        "art": "action_draconic_ashspitter_ember_cloud",
+        "radius": 24,
+        "time": 75548.98210005958
+      }
+    ],
+    "last": {
+      "hp": 114,
+      "x": 0.22842934360021935,
+      "y": 0.6157178292498408,
+      "clock": 75549.57900005944,
+      "pending": null,
+      "dot": "status_poison"
+    },
+    "target": {
+      "id": "action_draconic_ashspitter_ember_cloud",
+      "form": 3,
+      "element": "fire",
+      "at": 75548.92930005964,
+      "duration": 0.85,
+      "x": 0.22842934360021935,
+      "y": 0.5949190636248416,
+      "radiusPx": 24
+    }
+  }
+]

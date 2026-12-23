@@ -1,0 +1,7299 @@
+{
+  "frameMs": 400,
+  "rows": [
+    {
+      "day": "Dia 1 de Semeio",
+      "hour": "09h00",
+      "start": 100,
+      "before": 100,
+      "forecast": 24,
+      "end": 124,
+      "energy": 69,
+      "harvest": [],
+      "plants": [
+        "item_seed_wheat",
+        "item_seed_wheat",
+        "item_seed_wheat",
+        "item_seed_wheat"
+      ],
+      "eggs": 0,
+      "sent": {
+        "item_material_fiber": 8
+      },
+      "revenue": {
+        "item_material_fiber": 24
+      },
+      "route": [
+        [
+          "Bosque",
+          13
+        ],
+        [
+          "Canteiros",
+          14
+        ],
+        [
+          "Próximo canteiro",
+          3
+        ],
+        [
+          "Próximo canteiro",
+          3
+        ],
+        [
+          "Próximo canteiro",
+          3
+        ],
+        [
+          "Caixa de remessas",
+          16
+        ],
+        [
+          "Descanso",
+          15
+        ]
+      ],
+      "weather": "Sol",
+      "buildings": [],
+      "animals": 0
+    },
+    {
+      "day": "Dia 2 de Semeio",
+      "hour": "09h50",
+      "start": 124,
+      "before": 124,
+      "forecast": 24,
+      "end": 148,
+      "energy": 81,
+      "harvest": [],
+      "plants": [
+        "item_seed_carrot",
+        "item_seed_carrot"
+      ],
+      "eggs": 0,
+      "sent": {
+        "item_material_fiber": 8
+      },
+      "revenue": {
+        "item_material_fiber": 24
+      },
+      "route": [
+        [
+          "Bosque",
+          30
+        ],
+        [
+          "Pesca",
+          21
+        ],
+        [
+          "Canteiros",
+          14
+        ],
+        [
+          "Próximo canteiro",
+          2
+        ],
+        [
+          "Próximo canteiro",
+          7
+        ],
+        [
+          "Próximo canteiro",
+          3
+        ],
+        [
+          "Caixa de remessas",
+          17
+        ],
+        [
+          "Descanso",
+          15
+        ]
+      ],
+      "weather": "Sol",
+      "buildings": [],
+      "animals": 0
+    },
+    {
+      "day": "Dia 3 de Semeio",
+      "hour": "09h40",
+      "start": 148,
+      "before": 148,
+      "forecast": 24,
+      "end": 172,
+      "energy": 91,
+      "harvest": [],
+      "plants": [],
+      "eggs": 0,
+      "sent": {
+        "item_material_fiber": 8
+      },
+      "revenue": {
+        "item_material_fiber": 24
+      },
+      "route": [
+        [
+          "Bosque",
+          30
+        ],
+        [
+          "Pesca",
+          21
+        ],
+        [
+          "Canteiros",
+          15
+        ],
+        [
+          "Próximo canteiro",
+          3
+        ],
+        [
+          "Próximo canteiro",
+          3
+        ],
+        [
+          "Próximo canteiro",
+          3
+        ],
+        [
+          "Caixa de remessas",
+          13
+        ],
+        [
+          "Descanso",
+          15
+        ]
+      ],
+      "weather": "Sol",
+      "buildings": [],
+      "animals": 0
+    },
+    {
+      "day": "Dia 4 de Semeio",
+      "hour": "09h40",
+      "start": 172,
+      "before": 172,
+      "forecast": 24,
+      "end": 196,
+      "energy": 98,
+      "harvest": [],
+      "plants": [
+        "item_seed_wheat"
+      ],
+      "eggs": 0,
+      "sent": {
+        "item_material_fiber": 8
+      },
+      "revenue": {
+        "item_material_fiber": 24
+      },
+      "route": [
+        [
+          "Bosque",
+          30
+        ],
+        [
+          "Canteiros",
+          16
+        ],
+        [
+          "Próximo canteiro",
+          7
+        ],
+        [
+          "Próximo canteiro",
+          3
+        ],
+        [
+          "Próximo canteiro",
+          3
+        ],
+        [
+          "Caixa de remessas",
+          17
+        ],
+        [
+          "Descanso",
+          15
+        ]
+      ],
+      "weather": "Tempestade",
+      "buildings": [],
+      "animals": 0
+    },
+    {
+      "day": "Dia 5 de Semeio",
+      "hour": "09h30",
+      "start": 196,
+      "before": 196,
+      "forecast": 48,
+      "end": 244,
+      "energy": 96,
+      "harvest": [
+        "Colher Trigo"
+      ],
+      "plants": [
+        "item_seed_wheat"
+      ],
+      "eggs": 0,
+      "sent": {
+        "item_material_fiber": 8,
+        "item_crop_wheat": 2
+      },
+      "revenue": {
+        "item_material_fiber": 24,
+        "item_crop_wheat": 24
+      },
+      "route": [
+        [
+          "Bosque",
+          30
+        ],
+        [
+          "Canteiros",
+          15
+        ],
+        [
+          "Próximo canteiro",
+          3
+        ],
+        [
+          "Próximo canteiro",
+          2
+        ],
+        [
+          "Próximo canteiro",
+          7
+        ],
+        [
+          "Caixa de remessas",
+          19
+        ],
+        [
+          "Descanso",
+          15
+        ]
+      ],
+      "weather": "Chuva",
+      "buildings": [],
+      "animals": 0
+    },
+    {
+      "day": "Dia 6 de Semeio",
+      "hour": "09h20",
+      "start": 244,
+      "before": 244,
+      "forecast": 56,
+      "end": 300,
+      "energy": 88,
+      "harvest": [
+        "Colher Cenoura"
+      ],
+      "plants": [],
+      "eggs": 0,
+      "sent": {
+        "item_material_fiber": 8,
+        "item_crop_carrot": 2
+      },
+      "revenue": {
+        "item_material_fiber": 24,
+        "item_crop_carrot": 32
+      },
+      "route": [
+        [
+          "Bosque",
+          30
+        ],
+        [
+          "Canteiros",
+          12
+        ],
+        [
+          "Próximo canteiro",
+          3
+        ],
+        [
+          "Próximo canteiro",
+          3
+        ],
+        [
+          "Próximo canteiro",
+          3
+        ],
+        [
+          "Caixa de remessas",
+          14
+        ],
+        [
+          "Descanso",
+          15
+        ]
+      ],
+      "weather": "Sol",
+      "buildings": [],
+      "animals": 0
+    },
+    {
+      "day": "Dia 7 de Semeio",
+      "hour": "10h00",
+      "start": 300,
+      "before": 50,
+      "forecast": 72,
+      "end": 122,
+      "energy": 91,
+      "harvest": [
+        "Colher Trigo",
+        "Colher Trigo"
+      ],
+      "plants": [
+        "item_seed_crystal_berry",
+        "item_seed_sunbell",
+        "item_seed_moonbean"
+      ],
+      "eggs": 0,
+      "sent": {
+        "item_material_fiber": 8,
+        "item_crop_wheat": 4
+      },
+      "revenue": {
+        "item_material_fiber": 24,
+        "item_crop_wheat": 48
+      },
+      "route": [
+        [
+          "Bosque",
+          30
+        ],
+        [
+          "Construções",
+          30
+        ],
+        [
+          "Canteiros",
+          15
+        ],
+        [
+          "Próximo canteiro",
+          3
+        ],
+        [
+          "Próximo canteiro",
+          7
+        ],
+        [
+          "Próximo canteiro",
+          3
+        ],
+        [
+          "Caixa de remessas",
+          18
+        ],
+        [
+          "Descanso",
+          15
+        ]
+      ],
+      "weather": "Sol",
+      "buildings": [],
+      "animals": 0
+    },
+    {
+      "day": "Dia 8 de Semeio",
+      "hour": "09h40",
+      "start": 122,
+      "before": 122,
+      "forecast": 80,
+      "end": 202,
+      "energy": 88,
+      "harvest": [
+        "Colher Trigo",
+        "Colher Cenoura"
+      ],
+      "plants": [
+        "item_seed_moonbean"
+      ],
+      "eggs": 0,
+      "sent": {
+        "item_material_fiber": 8,
+        "item_crop_wheat": 2,
+        "item_crop_carrot": 2
+      },
+      "revenue": {
+        "item_material_fiber": 24,
+        "item_crop_wheat": 24,
+        "item_crop_carrot": 32
+      },
+      "route": [
+        [
+          "Bosque",
+          30
+        ],
+        [
+          "Pesca",
+          21
+        ],
+        [
+          "Canteiros",
+          16
+        ],
+        [
+          "Próximo canteiro",
+          3
+        ],
+        [
+          "Próximo canteiro",
+          3
+        ],
+        [
+          "Próximo canteiro",
+          2
+        ],
+        [
+          "Caixa de remessas",
+          14
+        ],
+        [
+          "Descanso",
+          15
+        ]
+      ],
+      "weather": "Sol",
+      "buildings": [
+        "coop"
+      ],
+      "animals": 0
+    },
+    {
+      "day": "Dia 9 de Semeio",
+      "hour": "09h50",
+      "start": 202,
+      "before": 122,
+      "forecast": 24,
+      "end": 146,
+      "energy": 96,
+      "harvest": [],
+      "plants": [
+        "item_seed_thandra_wheat"
+      ],
+      "eggs": 0,
+      "sent": {
+        "item_material_fiber": 8
+      },
+      "revenue": {
+        "item_material_fiber": 24
+      },
+      "route": [
+        [
+          "Bosque",
+          30
+        ],
+        [
+          "Criação de animais",
+          11
+        ],
+        [
+          "Pesca",
+          13
+        ],
+        [
+          "Canteiros",
+          13
+        ],
+        [
+          "Próximo canteiro",
+          7
+        ],
+        [
+          "Próximo canteiro",
+          3
+        ],
+        [
+          "Próximo canteiro",
+          3
+        ],
+        [
+          "Caixa de remessas",
+          16
+        ],
+        [
+          "Descanso",
+          15
+        ]
+      ],
+      "weather": "Nublado",
+      "buildings": [
+        "coop"
+      ],
+      "animals": 1
+    },
+    {
+      "day": "Dia 10 de Semeio",
+      "hour": "09h40",
+      "start": 146,
+      "before": 146,
+      "forecast": 48,
+      "end": 194,
+      "energy": 94,
+      "harvest": [
+        "Colher Trigo"
+      ],
+      "plants": [],
+      "eggs": 0,
+      "sent": {
+        "item_material_fiber": 8,
+        "item_crop_wheat": 2
+      },
+      "revenue": {
+        "item_material_fiber": 24,
+        "item_crop_wheat": 24
+      },
+      "route": [
+        [
+          "Bosque",
+          30
+        ],
+        [
+          "Criação de animais",
+          11
+        ],
+        [
+          "Canteiros",
+          6
+        ],
+        [
+          "Próximo canteiro",
+          3
+        ],
+        [
+          "Próximo canteiro",
+          3
+        ],
+        [
+          "Próximo canteiro",
+          7
+        ],
+        [
+          "Caixa de remessas",
+          19
+        ],
+        [
+          "Descanso",
+          15
+        ]
+      ],
+      "weather": "Nublado",
+      "buildings": [
+        "coop"
+      ],
+      "animals": 1
+    },
+    {
+      "day": "Dia 11 de Semeio",
+      "hour": "09h50",
+      "start": 194,
+      "before": 194,
+      "forecast": 24,
+      "end": 218,
+      "energy": 100,
+      "harvest": [],
+      "plants": [],
+      "eggs": 0,
+      "sent": {
+        "item_material_fiber": 8
+      },
+      "revenue": {
+        "item_material_fiber": 24
+      },
+      "route": [
+        [
+          "Bosque",
+          30
+        ],
+        [
+          "Criação de animais",
+          11
+        ],
+        [
+          "Pesca",
+          13
+        ],
+        [
+          "Canteiros",
+          17
+        ],
+        [
+          "Próximo canteiro",
+          3
+        ],
+        [
+          "Próximo canteiro",
+          3
+        ],
+        [
+          "Próximo canteiro",
+          3
+        ],
+        [
+          "Caixa de remessas",
+          16
+        ],
+        [
+          "Descanso",
+          15
+        ]
+      ],
+      "weather": "Chuva",
+      "buildings": [
+        "coop"
+      ],
+      "animals": 1
+    },
+    {
+      "day": "Dia 12 de Semeio",
+      "hour": "09h30",
+      "start": 218,
+      "before": 218,
+      "forecast": 54,
+      "end": 272,
+      "energy": 88,
+      "harvest": [
+        "Colher Trigo"
+      ],
+      "plants": [
+        "item_seed_carrot",
+        "item_seed_moonbean"
+      ],
+      "eggs": 0,
+      "sent": {
+        "item_material_fiber": 10,
+        "item_crop_wheat": 2
+      },
+      "revenue": {
+        "item_material_fiber": 30,
+        "item_crop_wheat": 24
+      },
+      "route": [
+        [
+          "Bosque",
+          30
+        ],
+        [
+          "Criação de animais",
+          11
+        ],
+        [
+          "Canteiros",
+          8
+        ],
+        [
+          "Próximo canteiro",
+          2
+        ],
+        [
+          "Próximo canteiro",
+          7
+        ],
+        [
+          "Próximo canteiro",
+          3
+        ],
+        [
+          "Caixa de remessas",
+          17
+        ],
+        [
+          "Descanso",
+          15
+        ]
+      ],
+      "weather": "Sol",
+      "buildings": [
+        "coop"
+      ],
+      "animals": 1
+    },
+    {
+      "day": "Dia 13 de Semeio",
+      "hour": "09h50",
+      "start": 272,
+      "before": 272,
+      "forecast": 42,
+      "end": 314,
+      "energy": 94,
+      "harvest": [],
+      "plants": [
+        "item_seed_wheat"
+      ],
+      "eggs": 1,
+      "sent": {
+        "item_material_fiber": 10,
+        "item_animal_egg": 1
+      },
+      "revenue": {
+        "item_material_fiber": 30,
+        "item_animal_egg": 12
+      },
+      "route": [
+        [
+          "Bosque",
+          30
+        ],
+        [
+          "Criação de animais",
+          11
+        ],
+        [
+          "Pesca",
+          13
+        ],
+        [
+          "Canteiros",
+          15
+        ],
+        [
+          "Próximo canteiro",
+          3
+        ],
+        [
+          "Próximo canteiro",
+          3
+        ],
+        [
+          "Próximo canteiro",
+          3
+        ],
+        [
+          "Caixa de remessas",
+          13
+        ],
+        [
+          "Descanso",
+          15
+        ]
+      ],
+      "weather": "Sol",
+      "buildings": [
+        "coop"
+      ],
+      "animals": 1
+    },
+    {
+      "day": "Dia 14 de Semeio",
+      "hour": "09h50",
+      "start": 314,
+      "before": 289,
+      "forecast": 42,
+      "end": 331,
+      "energy": 90,
+      "harvest": [],
+      "plants": [
+        "item_seed_carrot"
+      ],
+      "eggs": 1,
+      "sent": {
+        "item_material_fiber": 10,
+        "item_animal_egg": 1
+      },
+      "revenue": {
+        "item_material_fiber": 30,
+        "item_animal_egg": 12
+      },
+      "route": [
+        [
+          "Bosque",
+          30
+        ],
+        [
+          "Criação de animais",
+          11
+        ],
+        [
+          "Pesca",
+          13
+        ],
+        [
+          "Canteiros",
+          12
+        ],
+        [
+          "Próximo canteiro",
+          7
+        ],
+        [
+          "Próximo canteiro",
+          3
+        ],
+        [
+          "Próximo canteiro",
+          3
+        ],
+        [
+          "Caixa de remessas",
+          17
+        ],
+        [
+          "Descanso",
+          15
+        ]
+      ],
+      "weather": "Nublado",
+      "buildings": [
+        "coop"
+      ],
+      "animals": 1
+    },
+    {
+      "day": "Dia 15 de Semeio",
+      "hour": "09h50",
+      "start": 331,
+      "before": 331,
+      "forecast": 42,
+      "end": 373,
+      "energy": 92,
+      "harvest": [],
+      "plants": [],
+      "eggs": 1,
+      "sent": {
+        "item_material_fiber": 10,
+        "item_animal_egg": 1
+      },
+      "revenue": {
+        "item_material_fiber": 30,
+        "item_animal_egg": 12
+      },
+      "route": [
+        [
+          "Bosque",
+          30
+        ],
+        [
+          "Criação de animais",
+          11
+        ],
+        [
+          "Pesca",
+          13
+        ],
+        [
+          "Canteiros",
+          15
+        ],
+        [
+          "Próximo canteiro",
+          3
+        ],
+        [
+          "Próximo canteiro",
+          2
+        ],
+        [
+          "Próximo canteiro",
+          7
+        ],
+        [
+          "Caixa de remessas",
+          19
+        ],
+        [
+          "Descanso",
+          15
+        ]
+      ],
+      "weather": "Nublado",
+      "buildings": [
+        "coop"
+      ],
+      "animals": 1
+    },
+    {
+      "day": "Dia 16 de Semeio",
+      "hour": "09h50",
+      "start": 373,
+      "before": 373,
+      "forecast": 48,
+      "end": 421,
+      "energy": 98,
+      "harvest": [],
+      "plants": [
+        "item_seed_moonbean"
+      ],
+      "eggs": 1,
+      "sent": {
+        "item_material_fiber": 10,
+        "item_animal_egg_premium": 1
+      },
+      "revenue": {
+        "item_material_fiber": 30,
+        "item_animal_egg_premium": 18
+      },
+      "route": [
+        [
+          "Bosque",
+          30
+        ],
+        [
+          "Criação de animais",
+          11
+        ],
+        [
+          "Pesca",
+          13
+        ],
+        [
+          "Canteiros",
+          16
+        ],
+        [
+          "Próximo canteiro",
+          3
+        ],
+        [
+          "Próximo canteiro",
+          3
+        ],
+        [
+          "Próximo canteiro",
+          3
+        ],
+        [
+          "Caixa de remessas",
+          14
+        ],
+        [
+          "Descanso",
+          15
+        ]
+      ],
+      "weather": "Chuva",
+      "buildings": [
+        "coop"
+      ],
+      "animals": 1
+    },
+    {
+      "day": "Dia 17 de Semeio",
+      "hour": "09h30",
+      "start": 421,
+      "before": 421,
+      "forecast": 184,
+      "end": 605,
+      "energy": 82,
+      "harvest": [
+        "Colher Baga de cristal",
+        "Colher Sineta solar",
+        "Colher Feijão-lua"
+      ],
+      "plants": [
+        "item_seed_sunbell",
+        "item_seed_wheat"
+      ],
+      "eggs": 1,
+      "sent": {
+        "item_material_fiber": 10,
+        "item_animal_egg_premium": 1,
+        "item_crop_crystal_berry": 1,
+        "item_crop_sunbell": 2,
+        "item_crop_moonbean": 2
+      },
+      "revenue": {
+        "item_material_fiber": 30,
+        "item_animal_egg_premium": 18,
+        "item_crop_crystal_berry": 48,
+        "item_crop_sunbell": 40,
+        "item_crop_moonbean": 48
+      },
+      "route": [
+        [
+          "Bosque",
+          30
+        ],
+        [
+          "Criação de animais",
+          11
+        ],
+        [
+          "Canteiros",
+          7
+        ],
+        [
+          "Próximo canteiro",
+          3
+        ],
+        [
+          "Próximo canteiro",
+          7
+        ],
+        [
+          "Próximo canteiro",
+          3
+        ],
+        [
+          "Caixa de remessas",
+          18
+        ],
+        [
+          "Descanso",
+          15
+        ]
+      ],
+      "weather": "Sol",
+      "buildings": [
+        "coop"
+      ],
+      "animals": 1
+    },
+    {
+      "day": "Dia 18 de Semeio",
+      "hour": "09h50",
+      "start": 605,
+      "before": 605,
+      "forecast": 168,
+      "end": 773,
+      "energy": 84,
+      "harvest": [
+        "Colher Feijão-lua",
+        "Colher Trigo de Thandra"
+      ],
+      "plants": [
+        "item_seed_crystal_berry",
+        "item_seed_moonbean"
+      ],
+      "eggs": 1,
+      "sent": {
+        "item_material_fiber": 10,
+        "item_animal_egg_premium": 1,
+        "item_crop_moonbean": 2,
+        "item_crop_thandra_wheat": 3
+      },
+      "revenue": {
+        "item_material_fiber": 30,
+        "item_animal_egg_premium": 18,
+        "item_crop_moonbean": 48,
+        "item_crop_thandra_wheat": 72
+      },
+      "route": [
+        [
+          "Bosque",
+          30
+        ],
+        [
+          "Criação de animais",
+          11
+        ],
+        [
+          "Pesca",
+          13
+        ],
+        [
+          "Canteiros",
+          16
+        ],
+        [
+          "Próximo canteiro",
+          3
+        ],
+        [
+          "Próximo canteiro",
+          3
+        ],
+        [
+          "Próximo canteiro",
+          2
+        ],
+        [
+          "Caixa de remessas",
+          14
+        ],
+        [
+          "Descanso",
+          15
+        ]
+      ],
+      "weather": "Sol",
+      "buildings": [
+        "coop"
+      ],
+      "animals": 1
+    },
+    {
+      "day": "Dia 19 de Semeio",
+      "hour": "09h50",
+      "start": 773,
+      "before": 748,
+      "forecast": 48,
+      "end": 796,
+      "energy": 92,
+      "harvest": [],
+      "plants": [],
+      "eggs": 1,
+      "sent": {
+        "item_material_fiber": 10,
+        "item_animal_egg_premium": 1
+      },
+      "revenue": {
+        "item_material_fiber": 30,
+        "item_animal_egg_premium": 18
+      },
+      "route": [
+        [
+          "Bosque",
+          30
+        ],
+        [
+          "Criação de animais",
+          11
+        ],
+        [
+          "Pesca",
+          13
+        ],
+        [
+          "Canteiros",
+          13
+        ],
+        [
+          "Próximo canteiro",
+          7
+        ],
+        [
+          "Próximo canteiro",
+          3
+        ],
+        [
+          "Próximo canteiro",
+          3
+        ],
+        [
+          "Caixa de remessas",
+          16
+        ],
+        [
+          "Descanso",
+          15
+        ]
+      ],
+      "weather": "Sol",
+      "buildings": [
+        "coop"
+      ],
+      "animals": 1
+    },
+    {
+      "day": "Dia 20 de Semeio",
+      "hour": "10h00",
+      "start": 796,
+      "before": 796,
+      "forecast": 48,
+      "end": 844,
+      "energy": 92,
+      "harvest": [],
+      "plants": [],
+      "eggs": 1,
+      "sent": {
+        "item_material_fiber": 10,
+        "item_animal_egg_premium": 1
+      },
+      "revenue": {
+        "item_material_fiber": 30,
+        "item_animal_egg_premium": 18
+      },
+      "route": [
+        [
+          "Bosque",
+          30
+        ],
+        [
+          "Criação de animais",
+          11
+        ],
+        [
+          "Pesca",
+          13
+        ],
+        [
+          "Canteiros",
+          13
+        ],
+        [
+          "Próximo canteiro",
+          3
+        ],
+        [
+          "Próximo canteiro",
+          3
+        ],
+        [
+          "Próximo canteiro",
+          7
+        ],
+        [
+          "Caixa de remessas",
+          19
+        ],
+        [
+          "Descanso",
+          15
+        ]
+      ],
+      "weather": "Nublado",
+      "buildings": [
+        "coop"
+      ],
+      "animals": 1
+    },
+    {
+      "day": "Dia 21 de Semeio",
+      "hour": "09h50",
+      "start": 844,
+      "before": 844,
+      "forecast": 80,
+      "end": 924,
+      "energy": 88,
+      "harvest": [
+        "Colher Cenoura"
+      ],
+      "plants": [
+        "item_seed_moonbean"
+      ],
+      "eggs": 1,
+      "sent": {
+        "item_material_fiber": 10,
+        "item_animal_egg_premium": 1,
+        "item_crop_carrot": 2
+      },
+      "revenue": {
+        "item_material_fiber": 30,
+        "item_animal_egg_premium": 18,
+        "item_crop_carrot": 32
+      },
+      "route": [
+        [
+          "Bosque",
+          30
+        ],
+        [
+          "Criação de animais",
+          11
+        ],
+        [
+          "Pesca",
+          13
+        ],
+        [
+          "Canteiros",
+          17
+        ],
+        [
+          "Próximo canteiro",
+          3
+        ],
+        [
+          "Próximo canteiro",
+          3
+        ],
+        [
+          "Próximo canteiro",
+          3
+        ],
+        [
+          "Caixa de remessas",
+          16
+        ],
+        [
+          "Descanso",
+          15
+        ]
+      ],
+      "weather": "Nublado",
+      "buildings": [
+        "coop"
+      ],
+      "animals": 1,
+      "nyx": {
+        "day": 21,
+        "kind": "patrol",
+        "lost": [],
+        "stopped": false,
+        "traces": 1
+      }
+    },
+    {
+      "day": "Dia 22 de Semeio",
+      "hour": "09h50",
+      "start": 924,
+      "before": 924,
+      "forecast": 108,
+      "end": 1032,
+      "energy": 92,
+      "harvest": [
+        "Colher Feijão-lua",
+        "Colher Trigo"
+      ],
+      "plants": [
+        "item_seed_sunbell",
+        "item_seed_sunbell"
+      ],
+      "eggs": 1,
+      "sent": {
+        "item_material_fiber": 10,
+        "item_animal_egg_premium": 1,
+        "item_crop_moonbean": 2,
+        "item_crop_wheat": 1
+      },
+      "revenue": {
+        "item_material_fiber": 30,
+        "item_animal_egg_premium": 18,
+        "item_crop_moonbean": 48,
+        "item_crop_wheat": 12
+      },
+      "route": [
+        [
+          "Bosque",
+          30
+        ],
+        [
+          "Criação de animais",
+          11
+        ],
+        [
+          "Pesca",
+          13
+        ],
+        [
+          "Canteiros",
+          14
+        ],
+        [
+          "Próximo canteiro",
+          2
+        ],
+        [
+          "Próximo canteiro",
+          7
+        ],
+        [
+          "Próximo canteiro",
+          3
+        ],
+        [
+          "Caixa de remessas",
+          17
+        ],
+        [
+          "Descanso",
+          15
+        ]
+      ],
+      "weather": "Chuva",
+      "buildings": [
+        "coop"
+      ],
+      "animals": 1
+    },
+    {
+      "day": "Dia 23 de Semeio",
+      "hour": "09h20",
+      "start": 1032,
+      "before": 1032,
+      "forecast": 128,
+      "end": 1160,
+      "energy": 84,
+      "harvest": [
+        "Colher Feijão-lua",
+        "Colher Cenoura"
+      ],
+      "plants": [
+        "item_seed_crystal_berry",
+        "item_seed_wheat"
+      ],
+      "eggs": 1,
+      "sent": {
+        "item_material_fiber": 10,
+        "item_animal_egg_premium": 1,
+        "item_crop_moonbean": 2,
+        "item_crop_carrot": 2
+      },
+      "revenue": {
+        "item_material_fiber": 30,
+        "item_animal_egg_premium": 18,
+        "item_crop_moonbean": 48,
+        "item_crop_carrot": 32
+      },
+      "route": [
+        [
+          "Bosque",
+          30
+        ],
+        [
+          "Criação de animais",
+          11
+        ],
+        [
+          "Canteiros",
+          6
+        ],
+        [
+          "Próximo canteiro",
+          3
+        ],
+        [
+          "Próximo canteiro",
+          3
+        ],
+        [
+          "Próximo canteiro",
+          3
+        ],
+        [
+          "Caixa de remessas",
+          13
+        ],
+        [
+          "Descanso",
+          15
+        ]
+      ],
+      "weather": "Sol",
+      "buildings": [
+        "coop"
+      ],
+      "animals": 1
+    },
+    {
+      "day": "Dia 24 de Semeio",
+      "hour": "09h40",
+      "start": 1160,
+      "before": 1135,
+      "forecast": 82,
+      "end": 1217,
+      "energy": 84,
+      "harvest": [
+        "Colher Sineta solar",
+        "Colher Trigo"
+      ],
+      "plants": [
+        "item_seed_wheat",
+        "item_seed_sunbell"
+      ],
+      "eggs": 1,
+      "sent": {
+        "item_animal_egg_premium": 1,
+        "item_crop_sunbell": 2,
+        "item_crop_wheat": 2
+      },
+      "revenue": {
+        "item_animal_egg_premium": 18,
+        "item_crop_sunbell": 40,
+        "item_crop_wheat": 24
+      },
+      "route": [
+        [
+          "Criação de animais",
+          22
+        ],
+        [
+          "Pesca",
+          13
+        ],
+        [
+          "Canteiros",
+          12
+        ],
+        [
+          "Próximo canteiro",
+          7
+        ],
+        [
+          "Próximo canteiro",
+          3
+        ],
+        [
+          "Próximo canteiro",
+          3
+        ],
+        [
+          "Caixa de remessas",
+          17
+        ],
+        [
+          "Descanso",
+          15
+        ]
+      ],
+      "weather": "Sol",
+      "buildings": [
+        "coop"
+      ],
+      "animals": 1
+    },
+    {
+      "day": "Dia 25 de Semeio",
+      "hour": "09h30",
+      "start": 1217,
+      "before": 1217,
+      "forecast": 18,
+      "end": 1235,
+      "energy": 92,
+      "harvest": [],
+      "plants": [],
+      "eggs": 1,
+      "sent": {
+        "item_animal_egg_premium": 1
+      },
+      "revenue": {
+        "item_animal_egg_premium": 18
+      },
+      "route": [
+        [
+          "Criação de animais",
+          22
+        ],
+        [
+          "Pesca",
+          13
+        ],
+        [
+          "Canteiros",
+          15
+        ],
+        [
+          "Próximo canteiro",
+          3
+        ],
+        [
+          "Próximo canteiro",
+          2
+        ],
+        [
+          "Próximo canteiro",
+          7
+        ],
+        [
+          "Caixa de remessas",
+          19
+        ],
+        [
+          "Descanso",
+          15
+        ]
+      ],
+      "weather": "Nublado",
+      "buildings": [
+        "coop"
+      ],
+      "animals": 1
+    },
+    {
+      "day": "Dia 26 de Semeio",
+      "hour": "09h30",
+      "start": 1235,
+      "before": 1235,
+      "forecast": 66,
+      "end": 1301,
+      "energy": 98,
+      "harvest": [
+        "Colher Baga de cristal"
+      ],
+      "plants": [],
+      "eggs": 1,
+      "sent": {
+        "item_animal_egg_premium": 1,
+        "item_crop_crystal_berry": 1
+      },
+      "revenue": {
+        "item_animal_egg_premium": 18,
+        "item_crop_crystal_berry": 48
+      },
+      "route": [
+        [
+          "Criação de animais",
+          22
+        ],
+        [
+          "Pesca",
+          13
+        ],
+        [
+          "Canteiros",
+          16
+        ],
+        [
+          "Próximo canteiro",
+          3
+        ],
+        [
+          "Próximo canteiro",
+          3
+        ],
+        [
+          "Próximo canteiro",
+          3
+        ],
+        [
+          "Caixa de remessas",
+          14
+        ],
+        [
+          "Descanso",
+          15
+        ]
+      ],
+      "weather": "Tempestade",
+      "buildings": [
+        "coop"
+      ],
+      "animals": 1
+    },
+    {
+      "day": "Dia 27 de Semeio",
+      "hour": "09h20",
+      "start": 1301,
+      "before": 1301,
+      "forecast": 42,
+      "end": 1343,
+      "energy": 98,
+      "harvest": [
+        "Colher Trigo"
+      ],
+      "plants": [],
+      "eggs": 1,
+      "sent": {
+        "item_animal_egg_premium": 1,
+        "item_crop_wheat": 2
+      },
+      "revenue": {
+        "item_animal_egg_premium": 18,
+        "item_crop_wheat": 24
+      },
+      "route": [
+        [
+          "Criação de animais",
+          22
+        ],
+        [
+          "Canteiros",
+          7
+        ],
+        [
+          "Próximo canteiro",
+          3
+        ],
+        [
+          "Próximo canteiro",
+          7
+        ],
+        [
+          "Próximo canteiro",
+          3
+        ],
+        [
+          "Caixa de remessas",
+          18
+        ],
+        [
+          "Descanso",
+          15
+        ]
+      ],
+      "weather": "Chuva",
+      "buildings": [
+        "coop"
+      ],
+      "animals": 1
+    },
+    {
+      "day": "Dia 28 de Semeio",
+      "hour": "09h00",
+      "start": 1343,
+      "before": 1343,
+      "forecast": 162,
+      "end": 1505,
+      "energy": 90,
+      "harvest": [
+        "Colher Baga de cristal",
+        "Colher Feijão-lua",
+        "Colher Feijão-lua"
+      ],
+      "plants": [],
+      "eggs": 1,
+      "sent": {
+        "item_animal_egg_premium": 1,
+        "item_crop_crystal_berry": 1,
+        "item_crop_moonbean": 4
+      },
+      "revenue": {
+        "item_animal_egg_premium": 18,
+        "item_crop_crystal_berry": 48,
+        "item_crop_moonbean": 96
+      },
+      "route": [
+        [
+          "Criação de animais",
+          22
+        ],
+        [
+          "Canteiros",
+          8
+        ],
+        [
+          "Próximo canteiro",
+          3
+        ],
+        [
+          "Próximo canteiro",
+          3
+        ],
+        [
+          "Próximo canteiro",
+          2
+        ],
+        [
+          "Caixa de remessas",
+          14
+        ],
+        [
+          "Descanso",
+          15
+        ]
+      ],
+      "weather": "Sol",
+      "buildings": [
+        "coop"
+      ],
+      "animals": 1,
+      "nyx": {
+        "day": 28,
+        "kind": "patrol",
+        "lost": [],
+        "stopped": false,
+        "traces": 1
+      }
+    },
+    {
+      "day": "Dia 1 de Brasa",
+      "hour": "09h50",
+      "start": 1505,
+      "before": 1480,
+      "forecast": 120,
+      "end": 1600,
+      "energy": 96,
+      "harvest": [
+        "Colher Sineta solar",
+        "Colher Sineta solar"
+      ],
+      "plants": [
+        "item_seed_moonbean",
+        "item_seed_moonbean",
+        "item_seed_moonbean",
+        "item_seed_moonbean"
+      ],
+      "eggs": 1,
+      "sent": {
+        "item_material_fiber": 10,
+        "item_animal_egg_premium": 1,
+        "item_crop_sunbell": 4
+      },
+      "revenue": {
+        "item_material_fiber": 30,
+        "item_animal_egg_premium": 18,
+        "item_crop_sunbell": 72
+      },
+      "route": [
+        [
+          "Bosque",
+          30
+        ],
+        [
+          "Criação de animais",
+          11
+        ],
+        [
+          "Pesca",
+          13
+        ],
+        [
+          "Canteiros",
+          13
+        ],
+        [
+          "Próximo canteiro",
+          7
+        ],
+        [
+          "Próximo canteiro",
+          3
+        ],
+        [
+          "Próximo canteiro",
+          3
+        ],
+        [
+          "Caixa de remessas",
+          16
+        ],
+        [
+          "Descanso",
+          15
+        ]
+      ],
+      "weather": "Sol",
+      "buildings": [
+        "coop"
+      ],
+      "animals": 1
+    },
+    {
+      "day": "Dia 2 de Brasa",
+      "hour": "09h40",
+      "start": 1600,
+      "before": 1600,
+      "forecast": 72,
+      "end": 1672,
+      "energy": 98,
+      "harvest": [
+        "Colher Trigo"
+      ],
+      "plants": [
+        "item_seed_moonbean",
+        "item_seed_moonbean",
+        "item_seed_moonbean",
+        "item_seed_moonbean"
+      ],
+      "eggs": 1,
+      "sent": {
+        "item_material_fiber": 10,
+        "item_animal_egg_premium": 1,
+        "item_crop_wheat": 2
+      },
+      "revenue": {
+        "item_material_fiber": 30,
+        "item_animal_egg_premium": 18,
+        "item_crop_wheat": 24
+      },
+      "route": [
+        [
+          "Bosque",
+          30
+        ],
+        [
+          "Criação de animais",
+          11
+        ],
+        [
+          "Canteiros",
+          6
+        ],
+        [
+          "Próximo canteiro",
+          3
+        ],
+        [
+          "Próximo canteiro",
+          3
+        ],
+        [
+          "Próximo canteiro",
+          7
+        ],
+        [
+          "Caixa de remessas",
+          19
+        ],
+        [
+          "Descanso",
+          15
+        ]
+      ],
+      "weather": "Sol",
+      "buildings": [
+        "coop"
+      ],
+      "animals": 1
+    },
+    {
+      "day": "Dia 3 de Brasa",
+      "hour": "09h30",
+      "start": 1672,
+      "before": 1672,
+      "forecast": 84,
+      "end": 1756,
+      "energy": 94,
+      "harvest": [
+        "Colher Sineta solar"
+      ],
+      "plants": [
+        "item_seed_brigandini_grape",
+        "item_seed_moonbean",
+        "item_seed_moonbean",
+        "item_seed_moonbean"
+      ],
+      "eggs": 1,
+      "sent": {
+        "item_material_fiber": 10,
+        "item_animal_egg_premium": 1,
+        "item_crop_sunbell": 2
+      },
+      "revenue": {
+        "item_material_fiber": 30,
+        "item_animal_egg_premium": 18,
+        "item_crop_sunbell": 36
+      },
+      "route": [
+        [
+          "Bosque",
+          30
+        ],
+        [
+          "Criação de animais",
+          11
+        ],
+        [
+          "Canteiros",
+          8
+        ],
+        [
+          "Próximo canteiro",
+          3
+        ],
+        [
+          "Próximo canteiro",
+          3
+        ],
+        [
+          "Próximo canteiro",
+          3
+        ],
+        [
+          "Caixa de remessas",
+          16
+        ],
+        [
+          "Descanso",
+          15
+        ]
+      ],
+      "weather": "Nublado",
+      "buildings": [
+        "coop"
+      ],
+      "animals": 1
+    },
+    {
+      "day": "Dia 4 de Brasa",
+      "hour": "09h30",
+      "start": 1756,
+      "before": 1756,
+      "forecast": 48,
+      "end": 1804,
+      "energy": 100,
+      "harvest": [],
+      "plants": [
+        "item_seed_moonbean",
+        "item_seed_moonbean",
+        "item_seed_moonbean",
+        "item_seed_moonbean"
+      ],
+      "eggs": 1,
+      "sent": {
+        "item_material_fiber": 10,
+        "item_animal_egg_premium": 1
+      },
+      "revenue": {
+        "item_material_fiber": 30,
+        "item_animal_egg_premium": 18
+      },
+      "route": [
+        [
+          "Bosque",
+          30
+        ],
+        [
+          "Criação de animais",
+          11
+        ],
+        [
+          "Canteiros",
+          8
+        ],
+        [
+          "Próximo canteiro",
+          2
+        ],
+        [
+          "Próximo canteiro",
+          7
+        ],
+        [
+          "Próximo canteiro",
+          3
+        ],
+        [
+          "Caixa de remessas",
+          17
+        ],
+        [
+          "Descanso",
+          15
+        ]
+      ],
+      "weather": "Chuva",
+      "buildings": [
+        "coop"
+      ],
+      "animals": 1
+    },
+    {
+      "day": "Dia 5 de Brasa",
+      "hour": "09h20",
+      "start": 1804,
+      "before": 1804,
+      "forecast": 48,
+      "end": 1852,
+      "energy": 100,
+      "harvest": [],
+      "plants": [
+        "item_seed_moonbean",
+        "item_seed_moonbean",
+        "item_seed_moonbean",
+        "item_seed_moonbean"
+      ],
+      "eggs": 1,
+      "sent": {
+        "item_material_fiber": 10,
+        "item_animal_egg_premium": 1
+      },
+      "revenue": {
+        "item_material_fiber": 30,
+        "item_animal_egg_premium": 18
+      },
+      "route": [
+        [
+          "Bosque",
+          30
+        ],
+        [
+          "Criação de animais",
+          11
+        ],
+        [
+          "Canteiros",
+          6
+        ],
+        [
+          "Próximo canteiro",
+          3
+        ],
+        [
+          "Próximo canteiro",
+          3
+        ],
+        [
+          "Próximo canteiro",
+          3
+        ],
+        [
+          "Caixa de remessas",
+          13
+        ],
+        [
+          "Descanso",
+          15
+        ]
+      ],
+      "weather": "Sol",
+      "buildings": [
+        "coop"
+      ],
+      "animals": 1
+    },
+    {
+      "day": "Dia 6 de Brasa",
+      "hour": "09h40",
+      "start": 1852,
+      "before": 1827,
+      "forecast": 48,
+      "end": 1875,
+      "energy": 98,
+      "harvest": [],
+      "plants": [
+        "item_seed_moonbean",
+        "item_seed_moonbean",
+        "item_seed_moonbean"
+      ],
+      "eggs": 1,
+      "sent": {
+        "item_material_fiber": 10,
+        "item_animal_egg_premium": 1
+      },
+      "revenue": {
+        "item_material_fiber": 30,
+        "item_animal_egg_premium": 18
+      },
+      "route": [
+        [
+          "Bosque",
+          30
+        ],
+        [
+          "Criação de animais",
+          11
+        ],
+        [
+          "Canteiros",
+          8
+        ],
+        [
+          "Próximo canteiro",
+          7
+        ],
+        [
+          "Próximo canteiro",
+          3
+        ],
+        [
+          "Próximo canteiro",
+          3
+        ],
+        [
+          "Caixa de remessas",
+          17
+        ],
+        [
+          "Descanso",
+          15
+        ]
+      ],
+      "weather": "Sol",
+      "buildings": [
+        "coop"
+      ],
+      "animals": 1
+    },
+    {
+      "day": "Dia 7 de Brasa",
+      "hour": "09h50",
+      "start": 1875,
+      "before": 1875,
+      "forecast": 48,
+      "end": 1923,
+      "energy": 98,
+      "harvest": [],
+      "plants": [
+        "item_seed_sunpepper",
+        "item_seed_moonbean",
+        "item_seed_moonbean",
+        "item_seed_moonbean"
+      ],
+      "eggs": 1,
+      "sent": {
+        "item_material_fiber": 10,
+        "item_animal_egg_premium": 1
+      },
+      "revenue": {
+        "item_material_fiber": 30,
+        "item_animal_egg_premium": 18
+      },
+      "route": [
+        [
+          "Bosque",
+          30
+        ],
+        [
+          "Criação de animais",
+          11
+        ],
+        [
+          "Pesca",
+          13
+        ],
+        [
+          "Canteiros",
+          15
+        ],
+        [
+          "Próximo canteiro",
+          3
+        ],
+        [
+          "Próximo canteiro",
+          2
+        ],
+        [
+          "Próximo canteiro",
+          7
+        ],
+        [
+          "Caixa de remessas",
+          19
+        ],
+        [
+          "Descanso",
+          15
+        ]
+      ],
+      "weather": "Sol",
+      "buildings": [
+        "coop"
+      ],
+      "animals": 1
+    },
+    {
+      "day": "Dia 8 de Brasa",
+      "hour": "09h30",
+      "start": 1923,
+      "before": 1923,
+      "forecast": 48,
+      "end": 1971,
+      "energy": 100,
+      "harvest": [],
+      "plants": [
+        "item_seed_moonbean",
+        "item_seed_moonbean",
+        "item_seed_moonbean",
+        "item_seed_moonbean"
+      ],
+      "eggs": 1,
+      "sent": {
+        "item_material_fiber": 10,
+        "item_animal_egg_premium": 1
+      },
+      "revenue": {
+        "item_material_fiber": 30,
+        "item_animal_egg_premium": 18
+      },
+      "route": [
+        [
+          "Bosque",
+          30
+        ],
+        [
+          "Criação de animais",
+          11
+        ],
+        [
+          "Canteiros",
+          6
+        ],
+        [
+          "Próximo canteiro",
+          3
+        ],
+        [
+          "Próximo canteiro",
+          3
+        ],
+        [
+          "Próximo canteiro",
+          3
+        ],
+        [
+          "Caixa de remessas",
+          14
+        ],
+        [
+          "Descanso",
+          15
+        ]
+      ],
+      "weather": "Nublado",
+      "buildings": [
+        "coop"
+      ],
+      "animals": 1
+    },
+    {
+      "day": "Dia 9 de Brasa",
+      "hour": "09h30",
+      "start": 1971,
+      "before": 1971,
+      "forecast": 48,
+      "end": 2019,
+      "energy": 98,
+      "harvest": [],
+      "plants": [
+        "item_seed_moonbean",
+        "item_seed_moonbean",
+        "item_seed_moonbean"
+      ],
+      "eggs": 1,
+      "sent": {
+        "item_material_fiber": 10,
+        "item_animal_egg_premium": 1
+      },
+      "revenue": {
+        "item_material_fiber": 30,
+        "item_animal_egg_premium": 18
+      },
+      "route": [
+        [
+          "Bosque",
+          30
+        ],
+        [
+          "Criação de animais",
+          11
+        ],
+        [
+          "Canteiros",
+          7
+        ],
+        [
+          "Próximo canteiro",
+          3
+        ],
+        [
+          "Próximo canteiro",
+          7
+        ],
+        [
+          "Próximo canteiro",
+          3
+        ],
+        [
+          "Caixa de remessas",
+          18
+        ],
+        [
+          "Descanso",
+          15
+        ]
+      ],
+      "weather": "Nublado",
+      "buildings": [
+        "coop"
+      ],
+      "animals": 1
+    },
+    {
+      "day": "Dia 10 de Brasa",
+      "hour": "09h50",
+      "start": 2019,
+      "before": 2019,
+      "forecast": 48,
+      "end": 2067,
+      "energy": 100,
+      "harvest": [],
+      "plants": [
+        "item_seed_moonbean",
+        "item_seed_moonbean",
+        "item_seed_moonbean"
+      ],
+      "eggs": 1,
+      "sent": {
+        "item_material_fiber": 10,
+        "item_animal_egg_premium": 1
+      },
+      "revenue": {
+        "item_material_fiber": 30,
+        "item_animal_egg_premium": 18
+      },
+      "route": [
+        [
+          "Bosque",
+          30
+        ],
+        [
+          "Criação de animais",
+          11
+        ],
+        [
+          "Pesca",
+          13
+        ],
+        [
+          "Canteiros",
+          16
+        ],
+        [
+          "Próximo canteiro",
+          3
+        ],
+        [
+          "Próximo canteiro",
+          3
+        ],
+        [
+          "Próximo canteiro",
+          2
+        ],
+        [
+          "Caixa de remessas",
+          14
+        ],
+        [
+          "Descanso",
+          15
+        ]
+      ],
+      "weather": "Chuva",
+      "buildings": [
+        "coop"
+      ],
+      "animals": 1
+    },
+    {
+      "day": "Dia 11 de Brasa",
+      "hour": "09h30",
+      "start": 2067,
+      "before": 2042,
+      "forecast": 48,
+      "end": 2090,
+      "energy": 100,
+      "harvest": [],
+      "plants": [
+        "item_seed_moonbean",
+        "item_seed_moonbean",
+        "item_seed_moonbean",
+        "item_seed_moonbean"
+      ],
+      "eggs": 1,
+      "sent": {
+        "item_material_fiber": 10,
+        "item_animal_egg_premium": 1
+      },
+      "revenue": {
+        "item_material_fiber": 30,
+        "item_animal_egg_premium": 18
+      },
+      "route": [
+        [
+          "Bosque",
+          30
+        ],
+        [
+          "Criação de animais",
+          11
+        ],
+        [
+          "Canteiros",
+          9
+        ],
+        [
+          "Próximo canteiro",
+          7
+        ],
+        [
+          "Próximo canteiro",
+          3
+        ],
+        [
+          "Próximo canteiro",
+          3
+        ],
+        [
+          "Caixa de remessas",
+          16
+        ],
+        [
+          "Descanso",
+          15
+        ]
+      ],
+      "weather": "Sol",
+      "buildings": [
+        "coop"
+      ],
+      "animals": 1
+    },
+    {
+      "day": "Dia 12 de Brasa",
+      "hour": "09h40",
+      "start": 2090,
+      "before": 2090,
+      "forecast": 48,
+      "end": 2138,
+      "energy": 98,
+      "harvest": [],
+      "plants": [
+        "item_seed_moonbean",
+        "item_seed_moonbean",
+        "item_seed_moonbean"
+      ],
+      "eggs": 1,
+      "sent": {
+        "item_material_fiber": 10,
+        "item_animal_egg_premium": 1
+      },
+      "revenue": {
+        "item_material_fiber": 30,
+        "item_animal_egg_premium": 18
+      },
+      "route": [
+        [
+          "Bosque",
+          30
+        ],
+        [
+          "Criação de animais",
+          11
+        ],
+        [
+          "Canteiros",
+          6
+        ],
+        [
+          "Próximo canteiro",
+          3
+        ],
+        [
+          "Próximo canteiro",
+          3
+        ],
+        [
+          "Próximo canteiro",
+          7
+        ],
+        [
+          "Caixa de remessas",
+          19
+        ],
+        [
+          "Descanso",
+          15
+        ]
+      ],
+      "weather": "Sol",
+      "buildings": [
+        "coop"
+      ],
+      "animals": 1
+    },
+    {
+      "day": "Dia 13 de Brasa",
+      "hour": "09h30",
+      "start": 2138,
+      "before": 2138,
+      "forecast": 132,
+      "end": 2270,
+      "energy": 86,
+      "harvest": [
+        "Colher Uva Brigandini"
+      ],
+      "plants": [
+        "item_seed_sunpepper",
+        "item_seed_sunpepper"
+      ],
+      "eggs": 1,
+      "sent": {
+        "item_material_fiber": 10,
+        "item_animal_egg_premium": 1,
+        "item_crop_brigandini_grape": 2
+      },
+      "revenue": {
+        "item_material_fiber": 30,
+        "item_animal_egg_premium": 18,
+        "item_crop_brigandini_grape": 84
+      },
+      "route": [
+        [
+          "Bosque",
+          30
+        ],
+        [
+          "Criação de animais",
+          11
+        ],
+        [
+          "Canteiros",
+          8
+        ],
+        [
+          "Próximo canteiro",
+          3
+        ],
+        [
+          "Próximo canteiro",
+          3
+        ],
+        [
+          "Próximo canteiro",
+          3
+        ],
+        [
+          "Caixa de remessas",
+          16
+        ],
+        [
+          "Descanso",
+          15
+        ]
+      ],
+      "weather": "Nublado",
+      "buildings": [
+        "coop"
+      ],
+      "animals": 1
+    },
+    {
+      "day": "Dia 14 de Brasa",
+      "hour": "09h50",
+      "start": 2270,
+      "before": 2270,
+      "forecast": 48,
+      "end": 2318,
+      "energy": 94,
+      "harvest": [],
+      "plants": [
+        "item_seed_brigandini_grape",
+        "item_seed_moonbean",
+        "item_seed_moonbean"
+      ],
+      "eggs": 1,
+      "sent": {
+        "item_material_fiber": 10,
+        "item_animal_egg_premium": 1
+      },
+      "revenue": {
+        "item_material_fiber": 30,
+        "item_animal_egg_premium": 18
+      },
+      "route": [
+        [
+          "Bosque",
+          30
+        ],
+        [
+          "Criação de animais",
+          11
+        ],
+        [
+          "Pesca",
+          13
+        ],
+        [
+          "Canteiros",
+          14
+        ],
+        [
+          "Próximo canteiro",
+          2
+        ],
+        [
+          "Próximo canteiro",
+          7
+        ],
+        [
+          "Próximo canteiro",
+          3
+        ],
+        [
+          "Caixa de remessas",
+          17
+        ],
+        [
+          "Descanso",
+          15
+        ]
+      ],
+      "weather": "Nublado",
+      "buildings": [
+        "coop"
+      ],
+      "animals": 1
+    },
+    {
+      "day": "Dia 15 de Brasa",
+      "hour": "09h40",
+      "start": 2318,
+      "before": 2318,
+      "forecast": 60,
+      "end": 2378,
+      "energy": 96,
+      "harvest": [],
+      "plants": [
+        "item_seed_sunpepper",
+        "item_seed_moonbean",
+        "item_seed_moonbean",
+        "item_seed_moonbean"
+      ],
+      "eggs": 2,
+      "sent": {
+        "item_material_fiber": 10,
+        "item_animal_egg": 1,
+        "item_animal_egg_premium": 1
+      },
+      "revenue": {
+        "item_material_fiber": 30,
+        "item_animal_egg": 12,
+        "item_animal_egg_premium": 18
+      },
+      "route": [
+        [
+          "Bosque",
+          30
+        ],
+        [
+          "Criação de animais",
+          11
+        ],
+        [
+          "Pesca",
+          13
+        ],
+        [
+          "Canteiros",
+          15
+        ],
+        [
+          "Próximo canteiro",
+          3
+        ],
+        [
+          "Próximo canteiro",
+          3
+        ],
+        [
+          "Próximo canteiro",
+          3
+        ],
+        [
+          "Caixa de remessas",
+          13
+        ],
+        [
+          "Descanso",
+          15
+        ]
+      ],
+      "weather": "Nublado",
+      "buildings": [
+        "coop"
+      ],
+      "animals": 1
+    },
+    {
+      "day": "Dia 16 de Brasa",
+      "hour": "09h40",
+      "start": 2378,
+      "before": 2353,
+      "forecast": 48,
+      "end": 2401,
+      "energy": 94,
+      "harvest": [],
+      "plants": [
+        "item_seed_moonbean"
+      ],
+      "eggs": 1,
+      "sent": {
+        "item_material_fiber": 10,
+        "item_animal_egg_premium": 1
+      },
+      "revenue": {
+        "item_material_fiber": 30,
+        "item_animal_egg_premium": 18
+      },
+      "route": [
+        [
+          "Bosque",
+          30
+        ],
+        [
+          "Criação de animais",
+          11
+        ],
+        [
+          "Canteiros",
+          8
+        ],
+        [
+          "Próximo canteiro",
+          7
+        ],
+        [
+          "Próximo canteiro",
+          3
+        ],
+        [
+          "Próximo canteiro",
+          3
+        ],
+        [
+          "Caixa de remessas",
+          17
+        ],
+        [
+          "Descanso",
+          15
+        ]
+      ],
+      "weather": "Sol",
+      "buildings": [
+        "coop"
+      ],
+      "animals": 1
+    },
+    {
+      "day": "Dia 17 de Brasa",
+      "hour": "09h50",
+      "start": 2401,
+      "before": 2401,
+      "forecast": 114,
+      "end": 2515,
+      "energy": 88,
+      "harvest": [
+        "Colher Pimenta solar"
+      ],
+      "plants": [
+        "item_seed_brigandini_grape"
+      ],
+      "eggs": 1,
+      "sent": {
+        "item_material_fiber": 10,
+        "item_animal_egg_premium": 1,
+        "item_crop_sunpepper": 2
+      },
+      "revenue": {
+        "item_material_fiber": 30,
+        "item_animal_egg_premium": 18,
+        "item_crop_sunpepper": 66
+      },
+      "route": [
+        [
+          "Bosque",
+          30
+        ],
+        [
+          "Criação de animais",
+          11
+        ],
+        [
+          "Pesca",
+          13
+        ],
+        [
+          "Canteiros",
+          15
+        ],
+        [
+          "Próximo canteiro",
+          3
+        ],
+        [
+          "Próximo canteiro",
+          2
+        ],
+        [
+          "Próximo canteiro",
+          7
+        ],
+        [
+          "Caixa de remessas",
+          19
+        ],
+        [
+          "Descanso",
+          15
+        ]
+      ],
+      "weather": "Sol",
+      "buildings": [
+        "coop"
+      ],
+      "animals": 1
+    },
+    {
+      "day": "Dia 18 de Brasa",
+      "hour": "09h50",
+      "start": 2515,
+      "before": 2515,
+      "forecast": 48,
+      "end": 2563,
+      "energy": 96,
+      "harvest": [],
+      "plants": [
+        "item_seed_moonbean",
+        "item_seed_moonbean"
+      ],
+      "eggs": 1,
+      "sent": {
+        "item_material_fiber": 10,
+        "item_animal_egg_premium": 1
+      },
+      "revenue": {
+        "item_material_fiber": 30,
+        "item_animal_egg_premium": 18
+      },
+      "route": [
+        [
+          "Bosque",
+          30
+        ],
+        [
+          "Criação de animais",
+          11
+        ],
+        [
+          "Pesca",
+          13
+        ],
+        [
+          "Canteiros",
+          16
+        ],
+        [
+          "Próximo canteiro",
+          3
+        ],
+        [
+          "Próximo canteiro",
+          3
+        ],
+        [
+          "Próximo canteiro",
+          3
+        ],
+        [
+          "Caixa de remessas",
+          14
+        ],
+        [
+          "Descanso",
+          15
+        ]
+      ],
+      "weather": "Sol",
+      "buildings": [
+        "coop"
+      ],
+      "animals": 1
+    },
+    {
+      "day": "Dia 19 de Brasa",
+      "hour": "09h50",
+      "start": 2563,
+      "before": 2563,
+      "forecast": 48,
+      "end": 2611,
+      "energy": 96,
+      "harvest": [],
+      "plants": [
+        "item_seed_moonbean",
+        "item_seed_moonbean"
+      ],
+      "eggs": 1,
+      "sent": {
+        "item_material_fiber": 10,
+        "item_animal_egg_premium": 1
+      },
+      "revenue": {
+        "item_material_fiber": 30,
+        "item_animal_egg_premium": 18
+      },
+      "route": [
+        [
+          "Bosque",
+          30
+        ],
+        [
+          "Criação de animais",
+          11
+        ],
+        [
+          "Pesca",
+          13
+        ],
+        [
+          "Canteiros",
+          13
+        ],
+        [
+          "Próximo canteiro",
+          3
+        ],
+        [
+          "Próximo canteiro",
+          7
+        ],
+        [
+          "Próximo canteiro",
+          3
+        ],
+        [
+          "Caixa de remessas",
+          18
+        ],
+        [
+          "Descanso",
+          15
+        ]
+      ],
+      "weather": "Nublado",
+      "buildings": [
+        "coop"
+      ],
+      "animals": 1
+    },
+    {
+      "day": "Dia 20 de Brasa",
+      "hour": "09h50",
+      "start": 2611,
+      "before": 2611,
+      "forecast": 48,
+      "end": 2659,
+      "energy": 92,
+      "harvest": [],
+      "plants": [],
+      "eggs": 1,
+      "sent": {
+        "item_material_fiber": 10,
+        "item_animal_egg_premium": 1
+      },
+      "revenue": {
+        "item_material_fiber": 30,
+        "item_animal_egg_premium": 18
+      },
+      "route": [
+        [
+          "Bosque",
+          30
+        ],
+        [
+          "Criação de animais",
+          11
+        ],
+        [
+          "Pesca",
+          13
+        ],
+        [
+          "Canteiros",
+          16
+        ],
+        [
+          "Próximo canteiro",
+          3
+        ],
+        [
+          "Próximo canteiro",
+          3
+        ],
+        [
+          "Próximo canteiro",
+          2
+        ],
+        [
+          "Caixa de remessas",
+          14
+        ],
+        [
+          "Descanso",
+          15
+        ]
+      ],
+      "weather": "Nublado",
+      "buildings": [
+        "coop"
+      ],
+      "animals": 1
+    },
+    {
+      "day": "Dia 21 de Brasa",
+      "hour": "09h50",
+      "start": 2659,
+      "before": 2634,
+      "forecast": 48,
+      "end": 2682,
+      "energy": 100,
+      "harvest": [],
+      "plants": [
+        "item_seed_moonbean"
+      ],
+      "eggs": 1,
+      "sent": {
+        "item_material_fiber": 10,
+        "item_animal_egg_premium": 1
+      },
+      "revenue": {
+        "item_material_fiber": 30,
+        "item_animal_egg_premium": 18
+      },
+      "route": [
+        [
+          "Bosque",
+          30
+        ],
+        [
+          "Criação de animais",
+          11
+        ],
+        [
+          "Pesca",
+          13
+        ],
+        [
+          "Canteiros",
+          13
+        ],
+        [
+          "Próximo canteiro",
+          7
+        ],
+        [
+          "Próximo canteiro",
+          3
+        ],
+        [
+          "Próximo canteiro",
+          3
+        ],
+        [
+          "Caixa de remessas",
+          16
+        ],
+        [
+          "Descanso",
+          15
+        ]
+      ],
+      "weather": "Chuva",
+      "buildings": [
+        "coop"
+      ],
+      "animals": 1,
+      "nyx": {
+        "day": 49,
+        "kind": "rare",
+        "lost": [],
+        "stopped": false,
+        "traces": 1
+      }
+    },
+    {
+      "day": "Dia 22 de Brasa",
+      "hour": "09h40",
+      "start": 2682,
+      "before": 2682,
+      "forecast": 132,
+      "end": 2814,
+      "energy": 96,
+      "harvest": [
+        "Colher Uva Brigandini"
+      ],
+      "plants": [
+        "item_seed_moonbean",
+        "item_seed_moonbean",
+        "item_seed_moonbean"
+      ],
+      "eggs": 1,
+      "sent": {
+        "item_material_fiber": 10,
+        "item_animal_egg_premium": 1,
+        "item_crop_brigandini_grape": 2
+      },
+      "revenue": {
+        "item_material_fiber": 30,
+        "item_animal_egg_premium": 18,
+        "item_crop_brigandini_grape": 84
+      },
+      "route": [
+        [
+          "Bosque",
+          30
+        ],
+        [
+          "Criação de animais",
+          11
+        ],
+        [
+          "Canteiros",
+          6
+        ],
+        [
+          "Próximo canteiro",
+          3
+        ],
+        [
+          "Próximo canteiro",
+          3
+        ],
+        [
+          "Próximo canteiro",
+          7
+        ],
+        [
+          "Caixa de remessas",
+          19
+        ],
+        [
+          "Descanso",
+          15
+        ]
+      ],
+      "weather": "Sol",
+      "buildings": [
+        "coop"
+      ],
+      "animals": 1
+    },
+    {
+      "day": "Dia 23 de Brasa",
+      "hour": "09h20",
+      "start": 2814,
+      "before": 2814,
+      "forecast": 246,
+      "end": 3060,
+      "energy": 86,
+      "harvest": [
+        "Colher Pimenta solar",
+        "Colher Pimenta solar",
+        "Colher Pimenta solar"
+      ],
+      "plants": [],
+      "eggs": 1,
+      "sent": {
+        "item_material_fiber": 10,
+        "item_animal_egg_premium": 1,
+        "item_crop_sunpepper": 6
+      },
+      "revenue": {
+        "item_material_fiber": 30,
+        "item_animal_egg_premium": 18,
+        "item_crop_sunpepper": 198
+      },
+      "route": [
+        [
+          "Bosque",
+          30
+        ],
+        [
+          "Criação de animais",
+          11
+        ],
+        [
+          "Canteiros",
+          8
+        ],
+        [
+          "Próximo canteiro",
+          3
+        ],
+        [
+          "Próximo canteiro",
+          3
+        ],
+        [
+          "Próximo canteiro",
+          3
+        ],
+        [
+          "Caixa de remessas",
+          16
+        ],
+        [
+          "Descanso",
+          15
+        ]
+      ],
+      "weather": "Sol",
+      "buildings": [
+        "coop"
+      ],
+      "animals": 1
+    },
+    {
+      "day": "Dia 24 de Brasa",
+      "hour": "09h40",
+      "start": 3060,
+      "before": 3060,
+      "forecast": 18,
+      "end": 3078,
+      "energy": 92,
+      "harvest": [],
+      "plants": [],
+      "eggs": 1,
+      "sent": {
+        "item_animal_egg_premium": 1
+      },
+      "revenue": {
+        "item_animal_egg_premium": 18
+      },
+      "route": [
+        [
+          "Criação de animais",
+          22
+        ],
+        [
+          "Pesca",
+          13
+        ],
+        [
+          "Canteiros",
+          14
+        ],
+        [
+          "Próximo canteiro",
+          2
+        ],
+        [
+          "Próximo canteiro",
+          7
+        ],
+        [
+          "Próximo canteiro",
+          3
+        ],
+        [
+          "Caixa de remessas",
+          17
+        ],
+        [
+          "Descanso",
+          15
+        ]
+      ],
+      "weather": "Nublado",
+      "buildings": [
+        "coop"
+      ],
+      "animals": 1
+    },
+    {
+      "day": "Dia 25 de Brasa",
+      "hour": "09h20",
+      "start": 3078,
+      "before": 3078,
+      "forecast": 84,
+      "end": 3162,
+      "energy": 92,
+      "harvest": [
+        "Colher Pimenta solar"
+      ],
+      "plants": [
+        "item_seed_wheat",
+        "item_seed_wheat",
+        "item_seed_wheat"
+      ],
+      "eggs": 1,
+      "sent": {
+        "item_animal_egg_premium": 1,
+        "item_crop_sunpepper": 2
+      },
+      "revenue": {
+        "item_animal_egg_premium": 18,
+        "item_crop_sunpepper": 66
+      },
+      "route": [
+        [
+          "Criação de animais",
+          22
+        ],
+        [
+          "Pesca",
+          13
+        ],
+        [
+          "Canteiros",
+          15
+        ],
+        [
+          "Próximo canteiro",
+          3
+        ],
+        [
+          "Próximo canteiro",
+          3
+        ],
+        [
+          "Próximo canteiro",
+          3
+        ],
+        [
+          "Caixa de remessas",
+          13
+        ],
+        [
+          "Descanso",
+          15
+        ]
+      ],
+      "weather": "Tempestade",
+      "buildings": [
+        "coop"
+      ],
+      "animals": 1
+    },
+    {
+      "day": "Dia 26 de Brasa",
+      "hour": "09h20",
+      "start": 3162,
+      "before": 3137,
+      "forecast": 18,
+      "end": 3155,
+      "energy": 100,
+      "harvest": [],
+      "plants": [],
+      "eggs": 1,
+      "sent": {
+        "item_animal_egg_premium": 1
+      },
+      "revenue": {
+        "item_animal_egg_premium": 18
+      },
+      "route": [
+        [
+          "Criação de animais",
+          22
+        ],
+        [
+          "Canteiros",
+          8
+        ],
+        [
+          "Próximo canteiro",
+          7
+        ],
+        [
+          "Próximo canteiro",
+          3
+        ],
+        [
+          "Próximo canteiro",
+          3
+        ],
+        [
+          "Caixa de remessas",
+          17
+        ],
+        [
+          "Descanso",
+          15
+        ]
+      ],
+      "weather": "Chuva",
+      "buildings": [
+        "coop"
+      ],
+      "animals": 1
+    },
+    {
+      "day": "Dia 27 de Brasa",
+      "hour": "09h20",
+      "start": 3155,
+      "before": 3155,
+      "forecast": 234,
+      "end": 3389,
+      "energy": 86,
+      "harvest": [
+        "Colher Pimenta solar",
+        "Colher Pimenta solar",
+        "Colher Uva Brigandini"
+      ],
+      "plants": [],
+      "eggs": 1,
+      "sent": {
+        "item_animal_egg_premium": 1,
+        "item_crop_sunpepper": 4,
+        "item_crop_brigandini_grape": 2
+      },
+      "revenue": {
+        "item_animal_egg_premium": 18,
+        "item_crop_sunpepper": 132,
+        "item_crop_brigandini_grape": 84
+      },
+      "route": [
+        [
+          "Criação de animais",
+          22
+        ],
+        [
+          "Canteiros",
+          8
+        ],
+        [
+          "Próximo canteiro",
+          3
+        ],
+        [
+          "Próximo canteiro",
+          2
+        ],
+        [
+          "Próximo canteiro",
+          7
+        ],
+        [
+          "Caixa de remessas",
+          19
+        ],
+        [
+          "Descanso",
+          15
+        ]
+      ],
+      "weather": "Sol",
+      "buildings": [
+        "coop"
+      ],
+      "animals": 1
+    },
+    {
+      "day": "Dia 28 de Brasa",
+      "hour": "09h20",
+      "start": 3389,
+      "before": 3389,
+      "forecast": 102,
+      "end": 3491,
+      "energy": 90,
+      "harvest": [
+        "Colher Uva Brigandini"
+      ],
+      "plants": [],
+      "eggs": 1,
+      "sent": {
+        "item_animal_egg_premium": 1,
+        "item_crop_brigandini_grape": 2
+      },
+      "revenue": {
+        "item_animal_egg_premium": 18,
+        "item_crop_brigandini_grape": 84
+      },
+      "route": [
+        [
+          "Criação de animais",
+          22
+        ],
+        [
+          "Pesca",
+          13
+        ],
+        [
+          "Canteiros",
+          16
+        ],
+        [
+          "Próximo canteiro",
+          3
+        ],
+        [
+          "Próximo canteiro",
+          3
+        ],
+        [
+          "Próximo canteiro",
+          3
+        ],
+        [
+          "Caixa de remessas",
+          14
+        ],
+        [
+          "Descanso",
+          15
+        ]
+      ],
+      "weather": "Sol",
+      "buildings": [
+        "coop"
+      ],
+      "animals": 1,
+      "nyx": {
+        "day": 56,
+        "kind": "patrol",
+        "lost": [],
+        "stopped": false,
+        "traces": 1
+      }
+    },
+    {
+      "day": "Dia 1 de Véu",
+      "hour": "10h00",
+      "start": 3491,
+      "before": 3491,
+      "forecast": 226,
+      "end": 3717,
+      "energy": 82,
+      "harvest": [
+        "Colher Trigo",
+        "Colher Uva Brigandini",
+        "Colher Pimenta solar"
+      ],
+      "plants": [
+        "item_seed_brigandini_grape",
+        "item_seed_brigandini_grape"
+      ],
+      "eggs": 1,
+      "sent": {
+        "item_material_fiber": 10,
+        "item_animal_egg_premium": 1,
+        "item_crop_wheat": 2,
+        "item_crop_brigandini_grape": 2,
+        "item_crop_sunpepper": 2
+      },
+      "revenue": {
+        "item_material_fiber": 30,
+        "item_animal_egg_premium": 18,
+        "item_crop_wheat": 27,
+        "item_crop_brigandini_grape": 84,
+        "item_crop_sunpepper": 67
+      },
+      "route": [
+        [
+          "Bosque",
+          30
+        ],
+        [
+          "Criação de animais",
+          11
+        ],
+        [
+          "Pesca",
+          13
+        ],
+        [
+          "Canteiros",
+          13
+        ],
+        [
+          "Próximo canteiro",
+          3
+        ],
+        [
+          "Próximo canteiro",
+          7
+        ],
+        [
+          "Próximo canteiro",
+          3
+        ],
+        [
+          "Caixa de remessas",
+          18
+        ],
+        [
+          "Descanso",
+          15
+        ]
+      ],
+      "weather": "Sol",
+      "buildings": [
+        "coop"
+      ],
+      "animals": 1
+    },
+    {
+      "day": "Dia 2 de Véu",
+      "hour": "09h40",
+      "start": 3717,
+      "before": 3717,
+      "forecast": 48,
+      "end": 3765,
+      "energy": 90,
+      "harvest": [],
+      "plants": [
+        "item_seed_brigandini_grape",
+        "item_seed_moonbean",
+        "item_seed_sunbell"
+      ],
+      "eggs": 1,
+      "sent": {
+        "item_material_fiber": 10,
+        "item_animal_egg_premium": 1
+      },
+      "revenue": {
+        "item_material_fiber": 30,
+        "item_animal_egg_premium": 18
+      },
+      "route": [
+        [
+          "Bosque",
+          30
+        ],
+        [
+          "Criação de animais",
+          11
+        ],
+        [
+          "Pesca",
+          13
+        ],
+        [
+          "Canteiros",
+          16
+        ],
+        [
+          "Próximo canteiro",
+          3
+        ],
+        [
+          "Próximo canteiro",
+          3
+        ],
+        [
+          "Próximo canteiro",
+          2
+        ],
+        [
+          "Caixa de remessas",
+          14
+        ],
+        [
+          "Descanso",
+          15
+        ]
+      ],
+      "weather": "Nublado",
+      "buildings": [
+        "coop"
+      ],
+      "animals": 1
+    },
+    {
+      "day": "Dia 3 de Véu",
+      "hour": "10h00",
+      "start": 3765,
+      "before": 3740,
+      "forecast": 142,
+      "end": 3882,
+      "energy": 90,
+      "harvest": [
+        "Colher Pimenta solar",
+        "Colher Trigo"
+      ],
+      "plants": [
+        "item_seed_sunbell"
+      ],
+      "eggs": 1,
+      "sent": {
+        "item_material_fiber": 10,
+        "item_animal_egg_premium": 1,
+        "item_crop_sunpepper": 2,
+        "item_crop_wheat": 2
+      },
+      "revenue": {
+        "item_material_fiber": 30,
+        "item_animal_egg_premium": 18,
+        "item_crop_sunpepper": 67,
+        "item_crop_wheat": 27
+      },
+      "route": [
+        [
+          "Bosque",
+          30
+        ],
+        [
+          "Criação de animais",
+          11
+        ],
+        [
+          "Pesca",
+          13
+        ],
+        [
+          "Canteiros",
+          13
+        ],
+        [
+          "Próximo canteiro",
+          7
+        ],
+        [
+          "Próximo canteiro",
+          3
+        ],
+        [
+          "Próximo canteiro",
+          3
+        ],
+        [
+          "Caixa de remessas",
+          16
+        ],
+        [
+          "Descanso",
+          15
+        ]
+      ],
+      "weather": "Nublado",
+      "buildings": [
+        "coop"
+      ],
+      "animals": 1
+    },
+    {
+      "day": "Dia 4 de Véu",
+      "hour": "09h50",
+      "start": 3882,
+      "before": 3882,
+      "forecast": 48,
+      "end": 3930,
+      "energy": 94,
+      "harvest": [],
+      "plants": [
+        "item_seed_sunbell"
+      ],
+      "eggs": 1,
+      "sent": {
+        "item_material_fiber": 10,
+        "item_animal_egg_premium": 1
+      },
+      "revenue": {
+        "item_material_fiber": 30,
+        "item_animal_egg_premium": 18
+      },
+      "route": [
+        [
+          "Bosque",
+          30
+        ],
+        [
+          "Criação de animais",
+          11
+        ],
+        [
+          "Pesca",
+          13
+        ],
+        [
+          "Canteiros",
+          13
+        ],
+        [
+          "Próximo canteiro",
+          3
+        ],
+        [
+          "Próximo canteiro",
+          3
+        ],
+        [
+          "Próximo canteiro",
+          7
+        ],
+        [
+          "Caixa de remessas",
+          19
+        ],
+        [
+          "Descanso",
+          15
+        ]
+      ],
+      "weather": "Sol",
+      "buildings": [
+        "coop"
+      ],
+      "animals": 1
+    },
+    {
+      "day": "Dia 5 de Véu",
+      "hour": "09h50",
+      "start": 3930,
+      "before": 3930,
+      "forecast": 48,
+      "end": 3978,
+      "energy": 94,
+      "harvest": [],
+      "plants": [
+        "item_seed_sunbell"
+      ],
+      "eggs": 1,
+      "sent": {
+        "item_material_fiber": 10,
+        "item_animal_egg_premium": 1
+      },
+      "revenue": {
+        "item_material_fiber": 30,
+        "item_animal_egg_premium": 18
+      },
+      "route": [
+        [
+          "Bosque",
+          30
+        ],
+        [
+          "Criação de animais",
+          11
+        ],
+        [
+          "Pesca",
+          13
+        ],
+        [
+          "Canteiros",
+          17
+        ],
+        [
+          "Próximo canteiro",
+          3
+        ],
+        [
+          "Próximo canteiro",
+          3
+        ],
+        [
+          "Próximo canteiro",
+          3
+        ],
+        [
+          "Caixa de remessas",
+          16
+        ],
+        [
+          "Descanso",
+          15
+        ]
+      ],
+      "weather": "Sol",
+      "buildings": [
+        "coop"
+      ],
+      "animals": 1
+    },
+    {
+      "day": "Dia 6 de Véu",
+      "hour": "09h50",
+      "start": 3978,
+      "before": 3978,
+      "forecast": 48,
+      "end": 4026,
+      "energy": 96,
+      "harvest": [],
+      "plants": [
+        "item_seed_sunbell",
+        "item_seed_sunbell"
+      ],
+      "eggs": 1,
+      "sent": {
+        "item_material_fiber": 10,
+        "item_animal_egg_premium": 1
+      },
+      "revenue": {
+        "item_material_fiber": 30,
+        "item_animal_egg_premium": 18
+      },
+      "route": [
+        [
+          "Bosque",
+          30
+        ],
+        [
+          "Criação de animais",
+          11
+        ],
+        [
+          "Pesca",
+          13
+        ],
+        [
+          "Canteiros",
+          14
+        ],
+        [
+          "Próximo canteiro",
+          2
+        ],
+        [
+          "Próximo canteiro",
+          7
+        ],
+        [
+          "Próximo canteiro",
+          3
+        ],
+        [
+          "Caixa de remessas",
+          17
+        ],
+        [
+          "Descanso",
+          15
+        ]
+      ],
+      "weather": "Sol",
+      "buildings": [
+        "coop"
+      ],
+      "animals": 1
+    },
+    {
+      "day": "Dia 7 de Véu",
+      "hour": "09h50",
+      "start": 4026,
+      "before": 4026,
+      "forecast": 48,
+      "end": 4074,
+      "energy": 98,
+      "harvest": [],
+      "plants": [
+        "item_seed_sunbell",
+        "item_seed_sunbell"
+      ],
+      "eggs": 1,
+      "sent": {
+        "item_material_fiber": 10,
+        "item_animal_egg_premium": 1
+      },
+      "revenue": {
+        "item_material_fiber": 30,
+        "item_animal_egg_premium": 18
+      },
+      "route": [
+        [
+          "Bosque",
+          30
+        ],
+        [
+          "Criação de animais",
+          11
+        ],
+        [
+          "Pesca",
+          13
+        ],
+        [
+          "Canteiros",
+          15
+        ],
+        [
+          "Próximo canteiro",
+          3
+        ],
+        [
+          "Próximo canteiro",
+          3
+        ],
+        [
+          "Próximo canteiro",
+          3
+        ],
+        [
+          "Caixa de remessas",
+          13
+        ],
+        [
+          "Descanso",
+          15
+        ]
+      ],
+      "weather": "Nublado",
+      "buildings": [
+        "coop"
+      ],
+      "animals": 1
+    },
+    {
+      "day": "Dia 8 de Véu",
+      "hour": "09h50",
+      "start": 4074,
+      "before": 4049,
+      "forecast": 90,
+      "end": 4139,
+      "energy": 90,
+      "harvest": [
+        "Colher Uva Brigandini"
+      ],
+      "plants": [],
+      "eggs": 1,
+      "sent": {
+        "item_material_fiber": 10,
+        "item_animal_egg_premium": 1,
+        "item_crop_brigandini_grape": 1
+      },
+      "revenue": {
+        "item_material_fiber": 30,
+        "item_animal_egg_premium": 18,
+        "item_crop_brigandini_grape": 42
+      },
+      "route": [
+        [
+          "Bosque",
+          30
+        ],
+        [
+          "Criação de animais",
+          11
+        ],
+        [
+          "Pesca",
+          13
+        ],
+        [
+          "Canteiros",
+          12
+        ],
+        [
+          "Próximo canteiro",
+          7
+        ],
+        [
+          "Próximo canteiro",
+          3
+        ],
+        [
+          "Próximo canteiro",
+          3
+        ],
+        [
+          "Caixa de remessas",
+          17
+        ],
+        [
+          "Descanso",
+          15
+        ]
+      ],
+      "weather": "Nublado",
+      "buildings": [
+        "coop"
+      ],
+      "animals": 1
+    },
+    {
+      "day": "Dia 9 de Véu",
+      "hour": "09h50",
+      "start": 4139,
+      "before": 4139,
+      "forecast": 216,
+      "end": 4355,
+      "energy": 94,
+      "harvest": [
+        "Colher Uva Brigandini",
+        "Colher Uva Brigandini"
+      ],
+      "plants": [
+        "item_seed_brigandini_grape"
+      ],
+      "eggs": 1,
+      "sent": {
+        "item_material_fiber": 10,
+        "item_animal_egg_premium": 1,
+        "item_crop_brigandini_grape": 4
+      },
+      "revenue": {
+        "item_material_fiber": 30,
+        "item_animal_egg_premium": 18,
+        "item_crop_brigandini_grape": 168
+      },
+      "route": [
+        [
+          "Bosque",
+          30
+        ],
+        [
+          "Criação de animais",
+          11
+        ],
+        [
+          "Pesca",
+          13
+        ],
+        [
+          "Canteiros",
+          15
+        ],
+        [
+          "Próximo canteiro",
+          3
+        ],
+        [
+          "Próximo canteiro",
+          2
+        ],
+        [
+          "Próximo canteiro",
+          7
+        ],
+        [
+          "Caixa de remessas",
+          19
+        ],
+        [
+          "Descanso",
+          15
+        ]
+      ],
+      "weather": "Chuva",
+      "buildings": [
+        "coop"
+      ],
+      "animals": 1
+    },
+    {
+      "day": "Dia 10 de Véu",
+      "hour": "09h30",
+      "start": 4355,
+      "before": 4355,
+      "forecast": 48,
+      "end": 4403,
+      "energy": 85,
+      "harvest": [],
+      "plants": [
+        "item_seed_sunbell",
+        "item_seed_sunbell"
+      ],
+      "eggs": 1,
+      "sent": {
+        "item_material_fiber": 10,
+        "item_animal_egg_premium": 1
+      },
+      "revenue": {
+        "item_material_fiber": 30,
+        "item_animal_egg_premium": 18
+      },
+      "route": [
+        [
+          "Bosque",
+          30
+        ],
+        [
+          "Criação de animais",
+          11
+        ],
+        [
+          "Canteiros",
+          6
+        ],
+        [
+          "Próximo canteiro",
+          3
+        ],
+        [
+          "Próximo canteiro",
+          3
+        ],
+        [
+          "Próximo canteiro",
+          3
+        ],
+        [
+          "Caixa de remessas",
+          14
+        ],
+        [
+          "Descanso",
+          15
+        ]
+      ],
+      "weather": "Sol",
+      "buildings": [
+        "coop"
+      ],
+      "animals": 1
+    },
+    {
+      "day": "Dia 11 de Véu",
+      "hour": "09h50",
+      "start": 4403,
+      "before": 4403,
+      "forecast": 48,
+      "end": 4451,
+      "energy": 92,
+      "harvest": [],
+      "plants": [],
+      "eggs": 1,
+      "sent": {
+        "item_material_fiber": 10,
+        "item_animal_egg_premium": 1
+      },
+      "revenue": {
+        "item_material_fiber": 30,
+        "item_animal_egg_premium": 18
+      },
+      "route": [
+        [
+          "Bosque",
+          30
+        ],
+        [
+          "Criação de animais",
+          11
+        ],
+        [
+          "Pesca",
+          13
+        ],
+        [
+          "Canteiros",
+          13
+        ],
+        [
+          "Próximo canteiro",
+          3
+        ],
+        [
+          "Próximo canteiro",
+          7
+        ],
+        [
+          "Próximo canteiro",
+          3
+        ],
+        [
+          "Caixa de remessas",
+          18
+        ],
+        [
+          "Descanso",
+          15
+        ]
+      ],
+      "weather": "Sol",
+      "buildings": [
+        "coop"
+      ],
+      "animals": 1
+    },
+    {
+      "day": "Dia 12 de Véu",
+      "hour": "09h50",
+      "start": 4451,
+      "before": 4451,
+      "forecast": 96,
+      "end": 4547,
+      "energy": 92,
+      "harvest": [
+        "Colher Feijão-lua"
+      ],
+      "plants": [
+        "item_seed_sunbell"
+      ],
+      "eggs": 1,
+      "sent": {
+        "item_material_fiber": 10,
+        "item_animal_egg_premium": 1,
+        "item_crop_moonbean": 2
+      },
+      "revenue": {
+        "item_material_fiber": 30,
+        "item_animal_egg_premium": 18,
+        "item_crop_moonbean": 48
+      },
+      "route": [
+        [
+          "Bosque",
+          30
+        ],
+        [
+          "Criação de animais",
+          11
+        ],
+        [
+          "Pesca",
+          13
+        ],
+        [
+          "Canteiros",
+          16
+        ],
+        [
+          "Próximo canteiro",
+          3
+        ],
+        [
+          "Próximo canteiro",
+          3
+        ],
+        [
+          "Próximo canteiro",
+          2
+        ],
+        [
+          "Caixa de remessas",
+          14
+        ],
+        [
+          "Descanso",
+          15
+        ]
+      ],
+      "weather": "Nublado",
+      "buildings": [
+        "coop"
+      ],
+      "animals": 1
+    },
+    {
+      "day": "Dia 13 de Véu",
+      "hour": "09h50",
+      "start": 4547,
+      "before": 4522,
+      "forecast": 48,
+      "end": 4570,
+      "energy": 96,
+      "harvest": [],
+      "plants": [
+        "item_seed_sunbell",
+        "item_seed_sunbell"
+      ],
+      "eggs": 1,
+      "sent": {
+        "item_material_fiber": 10,
+        "item_animal_egg_premium": 1
+      },
+      "revenue": {
+        "item_material_fiber": 30,
+        "item_animal_egg_premium": 18
+      },
+      "route": [
+        [
+          "Bosque",
+          30
+        ],
+        [
+          "Criação de animais",
+          11
+        ],
+        [
+          "Pesca",
+          13
+        ],
+        [
+          "Canteiros",
+          13
+        ],
+        [
+          "Próximo canteiro",
+          7
+        ],
+        [
+          "Próximo canteiro",
+          3
+        ],
+        [
+          "Próximo canteiro",
+          3
+        ],
+        [
+          "Caixa de remessas",
+          16
+        ],
+        [
+          "Descanso",
+          15
+        ]
+      ],
+      "weather": "Nublado",
+      "buildings": [
+        "coop"
+      ],
+      "animals": 1
+    },
+    {
+      "day": "Dia 14 de Véu",
+      "hour": "09h50",
+      "start": 4570,
+      "before": 4570,
+      "forecast": 216,
+      "end": 4786,
+      "energy": 90,
+      "harvest": [
+        "Colher Uva Brigandini",
+        "Colher Uva Brigandini"
+      ],
+      "plants": [
+        "item_seed_sunbell"
+      ],
+      "eggs": 1,
+      "sent": {
+        "item_material_fiber": 10,
+        "item_animal_egg_premium": 1,
+        "item_crop_brigandini_grape": 4
+      },
+      "revenue": {
+        "item_material_fiber": 30,
+        "item_animal_egg_premium": 18,
+        "item_crop_brigandini_grape": 168
+      },
+      "route": [
+        [
+          "Bosque",
+          30
+        ],
+        [
+          "Criação de animais",
+          11
+        ],
+        [
+          "Pesca",
+          13
+        ],
+        [
+          "Canteiros",
+          13
+        ],
+        [
+          "Próximo canteiro",
+          3
+        ],
+        [
+          "Próximo canteiro",
+          3
+        ],
+        [
+          "Próximo canteiro",
+          7
+        ],
+        [
+          "Caixa de remessas",
+          19
+        ],
+        [
+          "Descanso",
+          15
+        ]
+      ],
+      "weather": "Nublado",
+      "buildings": [
+        "coop"
+      ],
+      "animals": 1
+    },
+    {
+      "day": "Dia 15 de Véu",
+      "hour": "10h00",
+      "start": 4786,
+      "before": 4786,
+      "forecast": 228,
+      "end": 5014,
+      "energy": 96,
+      "harvest": [
+        "Colher Uva Brigandini",
+        "Colher Uva Brigandini"
+      ],
+      "plants": [
+        "item_seed_sunbell"
+      ],
+      "eggs": 2,
+      "sent": {
+        "item_material_fiber": 10,
+        "item_animal_egg": 1,
+        "item_animal_egg_premium": 1,
+        "item_crop_brigandini_grape": 4
+      },
+      "revenue": {
+        "item_material_fiber": 30,
+        "item_animal_egg": 12,
+        "item_animal_egg_premium": 18,
+        "item_crop_brigandini_grape": 168
+      },
+      "route": [
+        [
+          "Bosque",
+          30
+        ],
+        [
+          "Criação de animais",
+          11
+        ],
+        [
+          "Pesca",
+          13
+        ],
+        [
+          "Canteiros",
+          17
+        ],
+        [
+          "Próximo canteiro",
+          3
+        ],
+        [
+          "Próximo canteiro",
+          3
+        ],
+        [
+          "Próximo canteiro",
+          3
+        ],
+        [
+          "Caixa de remessas",
+          16
+        ],
+        [
+          "Descanso",
+          15
+        ]
+      ],
+      "weather": "Chuva",
+      "buildings": [
+        "coop"
+      ],
+      "animals": 1
+    },
+    {
+      "day": "Dia 16 de Véu",
+      "hour": "09h30",
+      "start": 5014,
+      "before": 5014,
+      "forecast": 216,
+      "end": 5230,
+      "energy": 83,
+      "harvest": [
+        "Colher Uva Brigandini",
+        "Colher Uva Brigandini"
+      ],
+      "plants": [
+        "item_seed_sunbell"
+      ],
+      "eggs": 1,
+      "sent": {
+        "item_material_fiber": 10,
+        "item_animal_egg_premium": 1,
+        "item_crop_brigandini_grape": 4
+      },
+      "revenue": {
+        "item_material_fiber": 30,
+        "item_animal_egg_premium": 18,
+        "item_crop_brigandini_grape": 168
+      },
+      "route": [
+        [
+          "Bosque",
+          30
+        ],
+        [
+          "Criação de animais",
+          11
+        ],
+        [
+          "Canteiros",
+          8
+        ],
+        [
+          "Próximo canteiro",
+          2
+        ],
+        [
+          "Próximo canteiro",
+          7
+        ],
+        [
+          "Próximo canteiro",
+          3
+        ],
+        [
+          "Caixa de remessas",
+          17
+        ],
+        [
+          "Descanso",
+          15
+        ]
+      ],
+      "weather": "Sol",
+      "buildings": [
+        "coop"
+      ],
+      "animals": 1
+    },
+    {
+      "day": "Dia 17 de Véu",
+      "hour": "09h40",
+      "start": 5230,
+      "before": 5230,
+      "forecast": 48,
+      "end": 5278,
+      "energy": 96,
+      "harvest": [],
+      "plants": [
+        "item_seed_sunbell",
+        "item_seed_sunbell"
+      ],
+      "eggs": 1,
+      "sent": {
+        "item_material_fiber": 10,
+        "item_animal_egg_premium": 1
+      },
+      "revenue": {
+        "item_material_fiber": 30,
+        "item_animal_egg_premium": 18
+      },
+      "route": [
+        [
+          "Bosque",
+          30
+        ],
+        [
+          "Criação de animais",
+          11
+        ],
+        [
+          "Pesca",
+          13
+        ],
+        [
+          "Canteiros",
+          15
+        ],
+        [
+          "Próximo canteiro",
+          3
+        ],
+        [
+          "Próximo canteiro",
+          3
+        ],
+        [
+          "Próximo canteiro",
+          3
+        ],
+        [
+          "Caixa de remessas",
+          13
+        ],
+        [
+          "Descanso",
+          15
+        ]
+      ],
+      "weather": "Sol",
+      "buildings": [
+        "coop"
+      ],
+      "animals": 1
+    },
+    {
+      "day": "Dia 18 de Véu",
+      "hour": "10h00",
+      "start": 5278,
+      "before": 5253,
+      "forecast": 48,
+      "end": 5301,
+      "energy": 90,
+      "harvest": [],
+      "plants": [
+        "item_seed_brigandini_grape"
+      ],
+      "eggs": 1,
+      "sent": {
+        "item_material_fiber": 10,
+        "item_animal_egg_premium": 1
+      },
+      "revenue": {
+        "item_material_fiber": 30,
+        "item_animal_egg_premium": 18
+      },
+      "route": [
+        [
+          "Bosque",
+          30
+        ],
+        [
+          "Criação de animais",
+          11
+        ],
+        [
+          "Pesca",
+          13
+        ],
+        [
+          "Canteiros",
+          12
+        ],
+        [
+          "Próximo canteiro",
+          7
+        ],
+        [
+          "Próximo canteiro",
+          3
+        ],
+        [
+          "Próximo canteiro",
+          3
+        ],
+        [
+          "Caixa de remessas",
+          17
+        ],
+        [
+          "Descanso",
+          15
+        ]
+      ],
+      "weather": "Nublado",
+      "buildings": [
+        "coop"
+      ],
+      "animals": 1
+    },
+    {
+      "day": "Dia 19 de Véu",
+      "hour": "09h50",
+      "start": 5301,
+      "before": 5301,
+      "forecast": 48,
+      "end": 5349,
+      "energy": 100,
+      "harvest": [],
+      "plants": [],
+      "eggs": 1,
+      "sent": {
+        "item_material_fiber": 10,
+        "item_animal_egg_premium": 1
+      },
+      "revenue": {
+        "item_material_fiber": 30,
+        "item_animal_egg_premium": 18
+      },
+      "route": [
+        [
+          "Bosque",
+          30
+        ],
+        [
+          "Criação de animais",
+          11
+        ],
+        [
+          "Pesca",
+          13
+        ],
+        [
+          "Canteiros",
+          15
+        ],
+        [
+          "Próximo canteiro",
+          3
+        ],
+        [
+          "Próximo canteiro",
+          2
+        ],
+        [
+          "Próximo canteiro",
+          7
+        ],
+        [
+          "Caixa de remessas",
+          19
+        ],
+        [
+          "Descanso",
+          15
+        ]
+      ],
+      "weather": "Tempestade",
+      "buildings": [
+        "coop"
+      ],
+      "animals": 1
+    },
+    {
+      "day": "Dia 20 de Véu",
+      "hour": "09h30",
+      "start": 5349,
+      "before": 5349,
+      "forecast": 132,
+      "end": 5481,
+      "energy": 74,
+      "harvest": [
+        "Colher Uva Brigandini"
+      ],
+      "plants": [
+        "item_seed_brigandini_grape",
+        "item_seed_sunbell"
+      ],
+      "eggs": 1,
+      "sent": {
+        "item_material_fiber": 10,
+        "item_animal_egg_premium": 1,
+        "item_crop_brigandini_grape": 2
+      },
+      "revenue": {
+        "item_material_fiber": 30,
+        "item_animal_egg_premium": 18,
+        "item_crop_brigandini_grape": 84
+      },
+      "route": [
+        [
+          "Bosque",
+          30
+        ],
+        [
+          "Criação de animais",
+          11
+        ],
+        [
+          "Canteiros",
+          6
+        ],
+        [
+          "Próximo canteiro",
+          3
+        ],
+        [
+          "Próximo canteiro",
+          3
+        ],
+        [
+          "Próximo canteiro",
+          3
+        ],
+        [
+          "Caixa de remessas",
+          14
+        ],
+        [
+          "Descanso",
+          15
+        ]
+      ],
+      "weather": "Chuva",
+      "buildings": [
+        "coop"
+      ],
+      "animals": 1
+    },
+    {
+      "day": "Dia 21 de Véu",
+      "hour": "09h30",
+      "start": 5481,
+      "before": 5481,
+      "forecast": 300,
+      "end": 5781,
+      "energy": 61,
+      "harvest": [
+        "Colher Uva Brigandini",
+        "Colher Uva Brigandini",
+        "Colher Uva Brigandini"
+      ],
+      "plants": [],
+      "eggs": 1,
+      "sent": {
+        "item_material_fiber": 10,
+        "item_animal_egg_premium": 1,
+        "item_crop_brigandini_grape": 6
+      },
+      "revenue": {
+        "item_material_fiber": 30,
+        "item_animal_egg_premium": 18,
+        "item_crop_brigandini_grape": 252
+      },
+      "route": [
+        [
+          "Bosque",
+          30
+        ],
+        [
+          "Criação de animais",
+          11
+        ],
+        [
+          "Canteiros",
+          7
+        ],
+        [
+          "Próximo canteiro",
+          3
+        ],
+        [
+          "Próximo canteiro",
+          7
+        ],
+        [
+          "Próximo canteiro",
+          3
+        ],
+        [
+          "Caixa de remessas",
+          18
+        ],
+        [
+          "Descanso",
+          15
+        ]
+      ],
+      "weather": "Sol",
+      "buildings": [
+        "coop"
+      ],
+      "animals": 1,
+      "nyx": {
+        "day": 77,
+        "kind": "calm",
+        "lost": [],
+        "stopped": false,
+        "traces": 0
+      }
+    },
+    {
+      "day": "Dia 22 de Véu",
+      "hour": "09h50",
+      "start": 5781,
+      "before": 5781,
+      "forecast": 48,
+      "end": 5829,
+      "energy": 92,
+      "harvest": [],
+      "plants": [],
+      "eggs": 1,
+      "sent": {
+        "item_material_fiber": 10,
+        "item_animal_egg_premium": 1
+      },
+      "revenue": {
+        "item_material_fiber": 30,
+        "item_animal_egg_premium": 18
+      },
+      "route": [
+        [
+          "Bosque",
+          30
+        ],
+        [
+          "Criação de animais",
+          11
+        ],
+        [
+          "Pesca",
+          13
+        ],
+        [
+          "Canteiros",
+          16
+        ],
+        [
+          "Próximo canteiro",
+          3
+        ],
+        [
+          "Próximo canteiro",
+          3
+        ],
+        [
+          "Próximo canteiro",
+          2
+        ],
+        [
+          "Caixa de remessas",
+          14
+        ],
+        [
+          "Descanso",
+          15
+        ]
+      ],
+      "weather": "Sol",
+      "buildings": [
+        "coop"
+      ],
+      "animals": 1
+    },
+    {
+      "day": "Dia 23 de Véu",
+      "hour": "09h50",
+      "start": 5829,
+      "before": 5804,
+      "forecast": 132,
+      "end": 5936,
+      "energy": 89,
+      "harvest": [
+        "Colher Uva Brigandini"
+      ],
+      "plants": [
+        "item_seed_sunbell"
+      ],
+      "eggs": 1,
+      "sent": {
+        "item_material_fiber": 10,
+        "item_animal_egg_premium": 1,
+        "item_crop_brigandini_grape": 2
+      },
+      "revenue": {
+        "item_material_fiber": 30,
+        "item_animal_egg_premium": 18,
+        "item_crop_brigandini_grape": 84
+      },
+      "route": [
+        [
+          "Bosque",
+          30
+        ],
+        [
+          "Criação de animais",
+          11
+        ],
+        [
+          "Pesca",
+          13
+        ],
+        [
+          "Canteiros",
+          13
+        ],
+        [
+          "Próximo canteiro",
+          7
+        ],
+        [
+          "Próximo canteiro",
+          3
+        ],
+        [
+          "Próximo canteiro",
+          3
+        ],
+        [
+          "Caixa de remessas",
+          16
+        ],
+        [
+          "Descanso",
+          15
+        ]
+      ],
+      "weather": "Sol",
+      "buildings": [
+        "coop"
+      ],
+      "animals": 1
+    },
+    {
+      "day": "Dia 24 de Véu",
+      "hour": "09h30",
+      "start": 5936,
+      "before": 5936,
+      "forecast": 18,
+      "end": 5954,
+      "energy": 100,
+      "harvest": [],
+      "plants": [
+        "item_seed_sunbell"
+      ],
+      "eggs": 1,
+      "sent": {
+        "item_animal_egg_premium": 1
+      },
+      "revenue": {
+        "item_animal_egg_premium": 18
+      },
+      "route": [
+        [
+          "Criação de animais",
+          22
+        ],
+        [
+          "Pesca",
+          13
+        ],
+        [
+          "Canteiros",
+          13
+        ],
+        [
+          "Próximo canteiro",
+          3
+        ],
+        [
+          "Próximo canteiro",
+          3
+        ],
+        [
+          "Próximo canteiro",
+          7
+        ],
+        [
+          "Caixa de remessas",
+          19
+        ],
+        [
+          "Descanso",
+          15
+        ]
+      ],
+      "weather": "Tempestade",
+      "buildings": [
+        "coop"
+      ],
+      "animals": 1
+    },
+    {
+      "day": "Dia 25 de Véu",
+      "hour": "09h10",
+      "start": 5954,
+      "before": 5954,
+      "forecast": 102,
+      "end": 6056,
+      "energy": 98,
+      "harvest": [
+        "Colher Uva Brigandini"
+      ],
+      "plants": [],
+      "eggs": 1,
+      "sent": {
+        "item_animal_egg_premium": 1,
+        "item_crop_brigandini_grape": 2
+      },
+      "revenue": {
+        "item_animal_egg_premium": 18,
+        "item_crop_brigandini_grape": 84
+      },
+      "route": [
+        [
+          "Criação de animais",
+          22
+        ],
+        [
+          "Canteiros",
+          8
+        ],
+        [
+          "Próximo canteiro",
+          3
+        ],
+        [
+          "Próximo canteiro",
+          3
+        ],
+        [
+          "Próximo canteiro",
+          3
+        ],
+        [
+          "Caixa de remessas",
+          16
+        ],
+        [
+          "Descanso",
+          15
+        ]
+      ],
+      "weather": "Chuva",
+      "buildings": [
+        "coop"
+      ],
+      "animals": 1
+    },
+    {
+      "day": "Dia 26 de Véu",
+      "hour": "09h20",
+      "start": 6056,
+      "before": 6056,
+      "forecast": 102,
+      "end": 6158,
+      "energy": 90,
+      "harvest": [
+        "Colher Uva Brigandini"
+      ],
+      "plants": [],
+      "eggs": 1,
+      "sent": {
+        "item_animal_egg_premium": 1,
+        "item_crop_brigandini_grape": 2
+      },
+      "revenue": {
+        "item_animal_egg_premium": 18,
+        "item_crop_brigandini_grape": 84
+      },
+      "route": [
+        [
+          "Criação de animais",
+          22
+        ],
+        [
+          "Canteiros",
+          8
+        ],
+        [
+          "Próximo canteiro",
+          2
+        ],
+        [
+          "Próximo canteiro",
+          7
+        ],
+        [
+          "Próximo canteiro",
+          3
+        ],
+        [
+          "Caixa de remessas",
+          17
+        ],
+        [
+          "Descanso",
+          15
+        ]
+      ],
+      "weather": "Sol",
+      "buildings": [
+        "coop"
+      ],
+      "animals": 1
+    },
+    {
+      "day": "Dia 27 de Véu",
+      "hour": "09h20",
+      "start": 6158,
+      "before": 6158,
+      "forecast": 102,
+      "end": 6260,
+      "energy": 92,
+      "harvest": [
+        "Colher Uva Brigandini"
+      ],
+      "plants": [],
+      "eggs": 1,
+      "sent": {
+        "item_animal_egg_premium": 1,
+        "item_crop_brigandini_grape": 2
+      },
+      "revenue": {
+        "item_animal_egg_premium": 18,
+        "item_crop_brigandini_grape": 84
+      },
+      "route": [
+        [
+          "Criação de animais",
+          22
+        ],
+        [
+          "Pesca",
+          13
+        ],
+        [
+          "Canteiros",
+          15
+        ],
+        [
+          "Próximo canteiro",
+          3
+        ],
+        [
+          "Próximo canteiro",
+          3
+        ],
+        [
+          "Próximo canteiro",
+          3
+        ],
+        [
+          "Caixa de remessas",
+          13
+        ],
+        [
+          "Descanso",
+          15
+        ]
+      ],
+      "weather": "Sol",
+      "buildings": [
+        "coop"
+      ],
+      "animals": 1
+    },
+    {
+      "day": "Dia 28 de Véu",
+      "hour": "09h40",
+      "start": 6260,
+      "before": 6235,
+      "forecast": 270,
+      "end": 6505,
+      "energy": 86,
+      "harvest": [
+        "Colher Uva Brigandini",
+        "Colher Uva Brigandini",
+        "Colher Uva Brigandini"
+      ],
+      "plants": [],
+      "eggs": 1,
+      "sent": {
+        "item_animal_egg_premium": 1,
+        "item_crop_brigandini_grape": 6
+      },
+      "revenue": {
+        "item_animal_egg_premium": 18,
+        "item_crop_brigandini_grape": 252
+      },
+      "route": [
+        [
+          "Criação de animais",
+          22
+        ],
+        [
+          "Pesca",
+          13
+        ],
+        [
+          "Canteiros",
+          12
+        ],
+        [
+          "Próximo canteiro",
+          7
+        ],
+        [
+          "Próximo canteiro",
+          3
+        ],
+        [
+          "Próximo canteiro",
+          3
+        ],
+        [
+          "Caixa de remessas",
+          17
+        ],
+        [
+          "Descanso",
+          15
+        ]
+      ],
+      "weather": "Sol",
+      "buildings": [
+        "coop"
+      ],
+      "animals": 1,
+      "nyx": {
+        "day": 84,
+        "kind": "patrol",
+        "lost": [],
+        "stopped": false,
+        "traces": 1
+      }
+    },
+    {
+      "day": "Dia 1 de Gelo",
+      "hour": "09h50",
+      "start": 6505,
+      "before": 6505,
+      "forecast": 142,
+      "end": 6647,
+      "energy": 76,
+      "harvest": [
+        "Colher Uva Brigandini"
+      ],
+      "plants": [
+        "item_seed_brigandini_grape",
+        "item_seed_brigandini_grape",
+        "item_seed_brigandini_grape"
+      ],
+      "eggs": 1,
+      "sent": {
+        "item_material_fiber": 10,
+        "item_animal_egg_premium": 1,
+        "item_crop_brigandini_grape": 2
+      },
+      "revenue": {
+        "item_material_fiber": 30,
+        "item_animal_egg_premium": 18,
+        "item_crop_brigandini_grape": 94
+      },
+      "route": [
+        [
+          "Bosque",
+          30
+        ],
+        [
+          "Criação de animais",
+          11
+        ],
+        [
+          "Pesca",
+          13
+        ],
+        [
+          "Canteiros",
+          15
+        ],
+        [
+          "Próximo canteiro",
+          3
+        ],
+        [
+          "Próximo canteiro",
+          2
+        ],
+        [
+          "Próximo canteiro",
+          7
+        ],
+        [
+          "Caixa de remessas",
+          19
+        ],
+        [
+          "Descanso",
+          15
+        ]
+      ],
+      "weather": "Nublado",
+      "buildings": [
+        "coop"
+      ],
+      "animals": 1
+    },
+    {
+      "day": "Dia 2 de Gelo",
+      "hour": "09h30",
+      "start": 6647,
+      "before": 6647,
+      "forecast": 142,
+      "end": 6789,
+      "energy": 58,
+      "harvest": [
+        "Colher Uva Brigandini"
+      ],
+      "plants": [
+        "item_seed_snow_radish",
+        "item_seed_brigandini_grape",
+        "item_seed_brigandini_grape"
+      ],
+      "eggs": 1,
+      "sent": {
+        "item_material_fiber": 10,
+        "item_animal_egg_premium": 1,
+        "item_crop_brigandini_grape": 2
+      },
+      "revenue": {
+        "item_material_fiber": 30,
+        "item_animal_egg_premium": 18,
+        "item_crop_brigandini_grape": 94
+      },
+      "route": [
+        [
+          "Bosque",
+          30
+        ],
+        [
+          "Criação de animais",
+          11
+        ],
+        [
+          "Canteiros",
+          6
+        ],
+        [
+          "Próximo canteiro",
+          3
+        ],
+        [
+          "Próximo canteiro",
+          3
+        ],
+        [
+          "Próximo canteiro",
+          3
+        ],
+        [
+          "Caixa de remessas",
+          14
+        ],
+        [
+          "Descanso",
+          15
+        ]
+      ],
+      "weather": "Nublado",
+      "buildings": [
+        "coop"
+      ],
+      "animals": 1
+    },
+    {
+      "day": "Dia 3 de Gelo",
+      "hour": "09h50",
+      "start": 6789,
+      "before": 6789,
+      "forecast": 142,
+      "end": 6931,
+      "energy": 68,
+      "harvest": [
+        "Colher Uva Brigandini"
+      ],
+      "plants": [
+        "item_seed_winter_leek",
+        "item_seed_brigandini_grape",
+        "item_seed_brigandini_grape"
+      ],
+      "eggs": 1,
+      "sent": {
+        "item_material_fiber": 10,
+        "item_animal_egg_premium": 1,
+        "item_crop_brigandini_grape": 2
+      },
+      "revenue": {
+        "item_material_fiber": 30,
+        "item_animal_egg_premium": 18,
+        "item_crop_brigandini_grape": 94
+      },
+      "route": [
+        [
+          "Bosque",
+          30
+        ],
+        [
+          "Criação de animais",
+          11
+        ],
+        [
+          "Pesca",
+          13
+        ],
+        [
+          "Canteiros",
+          13
+        ],
+        [
+          "Próximo canteiro",
+          3
+        ],
+        [
+          "Próximo canteiro",
+          7
+        ],
+        [
+          "Próximo canteiro",
+          3
+        ],
+        [
+          "Caixa de remessas",
+          18
+        ],
+        [
+          "Descanso",
+          15
+        ]
+      ],
+      "weather": "Neve",
+      "buildings": [
+        "coop"
+      ],
+      "animals": 1
+    },
+    {
+      "day": "Dia 4 de Gelo",
+      "hour": "09h50",
+      "start": 6931,
+      "before": 6931,
+      "forecast": 48,
+      "end": 6979,
+      "energy": 70,
+      "harvest": [],
+      "plants": [
+        "item_seed_winter_leek",
+        "item_seed_ember_berry",
+        "item_seed_brigandini_grape",
+        "item_seed_brigandini_grape"
+      ],
+      "eggs": 1,
+      "sent": {
+        "item_material_fiber": 10,
+        "item_animal_egg_premium": 1
+      },
+      "revenue": {
+        "item_material_fiber": 30,
+        "item_animal_egg_premium": 18
+      },
+      "route": [
+        [
+          "Bosque",
+          30
+        ],
+        [
+          "Criação de animais",
+          11
+        ],
+        [
+          "Pesca",
+          13
+        ],
+        [
+          "Canteiros",
+          16
+        ],
+        [
+          "Próximo canteiro",
+          3
+        ],
+        [
+          "Próximo canteiro",
+          3
+        ],
+        [
+          "Próximo canteiro",
+          2
+        ],
+        [
+          "Caixa de remessas",
+          14
+        ],
+        [
+          "Descanso",
+          15
+        ]
+      ],
+      "weather": "Sol",
+      "buildings": [
+        "coop"
+      ],
+      "animals": 1
+    },
+    {
+      "day": "Dia 5 de Gelo",
+      "hour": "09h50",
+      "start": 6979,
+      "before": 6954,
+      "forecast": 48,
+      "end": 7002,
+      "energy": 66,
+      "harvest": [],
+      "plants": [
+        "item_seed_snow_radish",
+        "item_seed_ember_berry",
+        "item_seed_brigandini_grape"
+      ],
+      "eggs": 1,
+      "sent": {
+        "item_material_fiber": 10,
+        "item_animal_egg_premium": 1
+      },
+      "revenue": {
+        "item_material_fiber": 30,
+        "item_animal_egg_premium": 18
+      },
+      "route": [
+        [
+          "Bosque",
+          30
+        ],
+        [
+          "Criação de animais",
+          11
+        ],
+        [
+          "Pesca",
+          13
+        ],
+        [
+          "Canteiros",
+          13
+        ],
+        [
+          "Próximo canteiro",
+          7
+        ],
+        [
+          "Próximo canteiro",
+          3
+        ],
+        [
+          "Próximo canteiro",
+          3
+        ],
+        [
+          "Caixa de remessas",
+          16
+        ],
+        [
+          "Descanso",
+          15
+        ]
+      ],
+      "weather": "Sol",
+      "buildings": [
+        "coop"
+      ],
+      "animals": 1
+    },
+    {
+      "day": "Dia 6 de Gelo",
+      "hour": "09h50",
+      "start": 7002,
+      "before": 7002,
+      "forecast": 48,
+      "end": 7050,
+      "energy": 66,
+      "harvest": [],
+      "plants": [
+        "item_seed_winter_leek",
+        "item_seed_snow_radish",
+        "item_seed_brigandini_grape"
+      ],
+      "eggs": 1,
+      "sent": {
+        "item_material_fiber": 10,
+        "item_animal_egg_premium": 1
+      },
+      "revenue": {
+        "item_material_fiber": 30,
+        "item_animal_egg_premium": 18
+      },
+      "route": [
+        [
+          "Bosque",
+          30
+        ],
+        [
+          "Criação de animais",
+          11
+        ],
+        [
+          "Pesca",
+          13
+        ],
+        [
+          "Canteiros",
+          13
+        ],
+        [
+          "Próximo canteiro",
+          3
+        ],
+        [
+          "Próximo canteiro",
+          3
+        ],
+        [
+          "Próximo canteiro",
+          7
+        ],
+        [
+          "Caixa de remessas",
+          19
+        ],
+        [
+          "Descanso",
+          15
+        ]
+      ],
+      "weather": "Nublado",
+      "buildings": [
+        "coop"
+      ],
+      "animals": 1
+    },
+    {
+      "day": "Dia 7 de Gelo",
+      "hour": "09h50",
+      "start": 7050,
+      "before": 7050,
+      "forecast": 48,
+      "end": 7098,
+      "energy": 74,
+      "harvest": [],
+      "plants": [
+        "item_seed_ember_berry",
+        "item_seed_brigandini_grape"
+      ],
+      "eggs": 1,
+      "sent": {
+        "item_material_fiber": 10,
+        "item_animal_egg_premium": 1
+      },
+      "revenue": {
+        "item_material_fiber": 30,
+        "item_animal_egg_premium": 18
+      },
+      "route": [
+        [
+          "Bosque",
+          30
+        ],
+        [
+          "Criação de animais",
+          11
+        ],
+        [
+          "Pesca",
+          13
+        ],
+        [
+          "Canteiros",
+          17
+        ],
+        [
+          "Próximo canteiro",
+          3
+        ],
+        [
+          "Próximo canteiro",
+          3
+        ],
+        [
+          "Próximo canteiro",
+          3
+        ],
+        [
+          "Caixa de remessas",
+          16
+        ],
+        [
+          "Descanso",
+          15
+        ]
+      ],
+      "weather": "Nublado",
+      "buildings": [
+        "coop"
+      ],
+      "animals": 1
+    },
+    {
+      "day": "Dia 8 de Gelo",
+      "hour": "09h50",
+      "start": 7098,
+      "before": 7098,
+      "forecast": 48,
+      "end": 7146,
+      "energy": 67,
+      "harvest": [],
+      "plants": [
+        "item_seed_winter_leek"
+      ],
+      "eggs": 1,
+      "sent": {
+        "item_material_fiber": 10,
+        "item_animal_egg_premium": 1
+      },
+      "revenue": {
+        "item_material_fiber": 30,
+        "item_animal_egg_premium": 18
+      },
+      "route": [
+        [
+          "Bosque",
+          30
+        ],
+        [
+          "Criação de animais",
+          11
+        ],
+        [
+          "Pesca",
+          13
+        ],
+        [
+          "Canteiros",
+          14
+        ],
+        [
+          "Próximo canteiro",
+          2
+        ],
+        [
+          "Próximo canteiro",
+          7
+        ],
+        [
+          "Próximo canteiro",
+          3
+        ],
+        [
+          "Caixa de remessas",
+          17
+        ],
+        [
+          "Descanso",
+          15
+        ]
+      ],
+      "weather": "Neve",
+      "buildings": [
+        "coop"
+      ],
+      "animals": 1
+    },
+    {
+      "day": "Dia 9 de Gelo",
+      "hour": "09h50",
+      "start": 7146,
+      "before": 7146,
+      "forecast": 48,
+      "end": 7194,
+      "energy": 69,
+      "harvest": [],
+      "plants": [],
+      "eggs": 1,
+      "sent": {
+        "item_material_fiber": 10,
+        "item_animal_egg_premium": 1
+      },
+      "revenue": {
+        "item_material_fiber": 30,
+        "item_animal_egg_premium": 18
+      },
+      "route": [
+        [
+          "Bosque",
+          30
+        ],
+        [
+          "Criação de animais",
+          11
+        ],
+        [
+          "Pesca",
+          13
+        ],
+        [
+          "Canteiros",
+          15
+        ],
+        [
+          "Próximo canteiro",
+          3
+        ],
+        [
+          "Próximo canteiro",
+          3
+        ],
+        [
+          "Próximo canteiro",
+          3
+        ],
+        [
+          "Caixa de remessas",
+          13
+        ],
+        [
+          "Descanso",
+          15
+        ]
+      ],
+      "weather": "Sol",
+      "buildings": [
+        "coop"
+      ],
+      "animals": 1
+    },
+    {
+      "day": "Dia 10 de Gelo",
+      "hour": "09h50",
+      "start": 7194,
+      "before": 7169,
+      "forecast": 48,
+      "end": 7217,
+      "energy": 68,
+      "harvest": [],
+      "plants": [],
+      "eggs": 1,
+      "sent": {
+        "item_material_fiber": 10,
+        "item_animal_egg_premium": 1
+      },
+      "revenue": {
+        "item_material_fiber": 30,
+        "item_animal_egg_premium": 18
+      },
+      "route": [
+        [
+          "Bosque",
+          30
+        ],
+        [
+          "Criação de animais",
+          11
+        ],
+        [
+          "Pesca",
+          13
+        ],
+        [
+          "Canteiros",
+          12
+        ],
+        [
+          "Próximo canteiro",
+          7
+        ],
+        [
+          "Próximo canteiro",
+          3
+        ],
+        [
+          "Próximo canteiro",
+          3
+        ],
+        [
+          "Caixa de remessas",
+          17
+        ],
+        [
+          "Descanso",
+          15
+        ]
+      ],
+      "weather": "Sol",
+      "buildings": [
+        "coop"
+      ],
+      "animals": 1
+    },
+    {
+      "day": "Dia 11 de Gelo",
+      "hour": "10h00",
+      "start": 7217,
+      "before": 7217,
+      "forecast": 68,
+      "end": 7285,
+      "energy": 65,
+      "harvest": [
+        "Colher Rabanete nevado"
+      ],
+      "plants": [
+        "item_seed_snow_radish"
+      ],
+      "eggs": 1,
+      "sent": {
+        "item_material_fiber": 10,
+        "item_animal_egg_premium": 1,
+        "item_crop_snow_radish": 2
+      },
+      "revenue": {
+        "item_material_fiber": 30,
+        "item_animal_egg_premium": 18,
+        "item_crop_snow_radish": 20
+      },
+      "route": [
+        [
+          "Bosque",
+          30
+        ],
+        [
+          "Criação de animais",
+          11
+        ],
+        [
+          "Pesca",
+          13
+        ],
+        [
+          "Canteiros",
+          15
+        ],
+        [
+          "Próximo canteiro",
+          3
+        ],
+        [
+          "Próximo canteiro",
+          2
+        ],
+        [
+          "Próximo canteiro",
+          7
+        ],
+        [
+          "Caixa de remessas",
+          19
+        ],
+        [
+          "Descanso",
+          15
+        ]
+      ],
+      "weather": "Sol",
+      "buildings": [
+        "coop"
+      ],
+      "animals": 1
+    },
+    {
+      "day": "Dia 12 de Gelo",
+      "hour": "09h40",
+      "start": 7285,
+      "before": 7285,
+      "forecast": 48,
+      "end": 7333,
+      "energy": 70,
+      "harvest": [],
+      "plants": [],
+      "eggs": 1,
+      "sent": {
+        "item_material_fiber": 10,
+        "item_animal_egg_premium": 1
+      },
+      "revenue": {
+        "item_material_fiber": 30,
+        "item_animal_egg_premium": 18
+      },
+      "route": [
+        [
+          "Bosque",
+          30
+        ],
+        [
+          "Criação de animais",
+          11
+        ],
+        [
+          "Pesca",
+          13
+        ],
+        [
+          "Canteiros",
+          16
+        ],
+        [
+          "Próximo canteiro",
+          3
+        ],
+        [
+          "Próximo canteiro",
+          3
+        ],
+        [
+          "Próximo canteiro",
+          3
+        ],
+        [
+          "Caixa de remessas",
+          14
+        ],
+        [
+          "Descanso",
+          15
+        ]
+      ],
+      "weather": "Nublado",
+      "buildings": [
+        "coop"
+      ],
+      "animals": 1
+    },
+    {
+      "day": "Dia 13 de Gelo",
+      "hour": "10h00",
+      "start": 7333,
+      "before": 7333,
+      "forecast": 68,
+      "end": 7401,
+      "energy": 64,
+      "harvest": [
+        "Colher Rabanete nevado"
+      ],
+      "plants": [
+        "item_seed_ember_berry"
+      ],
+      "eggs": 1,
+      "sent": {
+        "item_material_fiber": 10,
+        "item_animal_egg_premium": 1,
+        "item_crop_snow_radish": 2
+      },
+      "revenue": {
+        "item_material_fiber": 30,
+        "item_animal_egg_premium": 18,
+        "item_crop_snow_radish": 20
+      },
+      "route": [
+        [
+          "Bosque",
+          30
+        ],
+        [
+          "Criação de animais",
+          11
+        ],
+        [
+          "Pesca",
+          13
+        ],
+        [
+          "Canteiros",
+          13
+        ],
+        [
+          "Próximo canteiro",
+          3
+        ],
+        [
+          "Próximo canteiro",
+          7
+        ],
+        [
+          "Próximo canteiro",
+          3
+        ],
+        [
+          "Caixa de remessas",
+          18
+        ],
+        [
+          "Descanso",
+          15
+        ]
+      ],
+      "weather": "Nublado",
+      "buildings": [
+        "coop"
+      ],
+      "animals": 1
+    },
+    {
+      "day": "Dia 14 de Gelo",
+      "hour": "09h40",
+      "start": 7401,
+      "before": 7401,
+      "forecast": 48,
+      "end": 7449,
+      "energy": 70,
+      "harvest": [],
+      "plants": [],
+      "eggs": 1,
+      "sent": {
+        "item_material_fiber": 10,
+        "item_animal_egg_premium": 1
+      },
+      "revenue": {
+        "item_material_fiber": 30,
+        "item_animal_egg_premium": 18
+      },
+      "route": [
+        [
+          "Bosque",
+          30
+        ],
+        [
+          "Criação de animais",
+          11
+        ],
+        [
+          "Pesca",
+          13
+        ],
+        [
+          "Canteiros",
+          16
+        ],
+        [
+          "Próximo canteiro",
+          3
+        ],
+        [
+          "Próximo canteiro",
+          3
+        ],
+        [
+          "Próximo canteiro",
+          2
+        ],
+        [
+          "Caixa de remessas",
+          14
+        ],
+        [
+          "Descanso",
+          15
+        ]
+      ],
+      "weather": "Neve",
+      "buildings": [
+        "coop"
+      ],
+      "animals": 1
+    },
+    {
+      "day": "Dia 15 de Gelo",
+      "hour": "09h50",
+      "start": 7449,
+      "before": 7424,
+      "forecast": 80,
+      "end": 7504,
+      "energy": 64,
+      "harvest": [
+        "Colher Rabanete nevado"
+      ],
+      "plants": [
+        "item_seed_ember_berry"
+      ],
+      "eggs": 2,
+      "sent": {
+        "item_material_fiber": 10,
+        "item_animal_egg": 1,
+        "item_animal_egg_premium": 1,
+        "item_crop_snow_radish": 2
+      },
+      "revenue": {
+        "item_material_fiber": 30,
+        "item_animal_egg": 12,
+        "item_animal_egg_premium": 18,
+        "item_crop_snow_radish": 20
+      },
+      "route": [
+        [
+          "Bosque",
+          30
+        ],
+        [
+          "Criação de animais",
+          11
+        ],
+        [
+          "Pesca",
+          13
+        ],
+        [
+          "Canteiros",
+          13
+        ],
+        [
+          "Próximo canteiro",
+          7
+        ],
+        [
+          "Próximo canteiro",
+          3
+        ],
+        [
+          "Próximo canteiro",
+          3
+        ],
+        [
+          "Caixa de remessas",
+          16
+        ],
+        [
+          "Descanso",
+          15
+        ]
+      ],
+      "weather": "Sol",
+      "buildings": [
+        "coop"
+      ],
+      "animals": 1
+    },
+    {
+      "day": "Dia 16 de Gelo",
+      "hour": "10h00",
+      "start": 7504,
+      "before": 7504,
+      "forecast": 88,
+      "end": 7592,
+      "energy": 64,
+      "harvest": [
+        "Colher Alho-poró de inverno"
+      ],
+      "plants": [
+        "item_seed_snow_radish"
+      ],
+      "eggs": 1,
+      "sent": {
+        "item_material_fiber": 10,
+        "item_animal_egg_premium": 1,
+        "item_crop_winter_leek": 2
+      },
+      "revenue": {
+        "item_material_fiber": 30,
+        "item_animal_egg_premium": 18,
+        "item_crop_winter_leek": 40
+      },
+      "route": [
+        [
+          "Bosque",
+          30
+        ],
+        [
+          "Criação de animais",
+          11
+        ],
+        [
+          "Pesca",
+          13
+        ],
+        [
+          "Canteiros",
+          13
+        ],
+        [
+          "Próximo canteiro",
+          3
+        ],
+        [
+          "Próximo canteiro",
+          3
+        ],
+        [
+          "Próximo canteiro",
+          7
+        ],
+        [
+          "Caixa de remessas",
+          19
+        ],
+        [
+          "Descanso",
+          15
+        ]
+      ],
+      "weather": "Sol",
+      "buildings": [
+        "coop"
+      ],
+      "animals": 1
+    },
+    {
+      "day": "Dia 17 de Gelo",
+      "hour": "09h50",
+      "start": 7592,
+      "before": 7592,
+      "forecast": 48,
+      "end": 7640,
+      "energy": 70,
+      "harvest": [],
+      "plants": [],
+      "eggs": 1,
+      "sent": {
+        "item_material_fiber": 10,
+        "item_animal_egg_premium": 1
+      },
+      "revenue": {
+        "item_material_fiber": 30,
+        "item_animal_egg_premium": 18
+      },
+      "route": [
+        [
+          "Bosque",
+          30
+        ],
+        [
+          "Criação de animais",
+          11
+        ],
+        [
+          "Pesca",
+          13
+        ],
+        [
+          "Canteiros",
+          17
+        ],
+        [
+          "Próximo canteiro",
+          3
+        ],
+        [
+          "Próximo canteiro",
+          3
+        ],
+        [
+          "Próximo canteiro",
+          3
+        ],
+        [
+          "Caixa de remessas",
+          16
+        ],
+        [
+          "Descanso",
+          15
+        ]
+      ],
+      "weather": "Nublado",
+      "buildings": [
+        "coop"
+      ],
+      "animals": 1
+    },
+    {
+      "day": "Dia 18 de Gelo",
+      "hour": "09h50",
+      "start": 7640,
+      "before": 7640,
+      "forecast": 48,
+      "end": 7688,
+      "energy": 99,
+      "harvest": [],
+      "plants": [],
+      "eggs": 1,
+      "sent": {
+        "item_material_fiber": 10,
+        "item_animal_egg_premium": 1
+      },
+      "revenue": {
+        "item_material_fiber": 30,
+        "item_animal_egg_premium": 18
+      },
+      "route": [
+        [
+          "Bosque",
+          30
+        ],
+        [
+          "Criação de animais",
+          11
+        ],
+        [
+          "Pesca",
+          13
+        ],
+        [
+          "Canteiros",
+          14
+        ],
+        [
+          "Próximo canteiro",
+          2
+        ],
+        [
+          "Próximo canteiro",
+          7
+        ],
+        [
+          "Próximo canteiro",
+          3
+        ],
+        [
+          "Caixa de remessas",
+          17
+        ],
+        [
+          "Descanso",
+          15
+        ]
+      ],
+      "weather": "Tempestade",
+      "buildings": [
+        "coop"
+      ],
+      "animals": 1
+    },
+    {
+      "day": "Dia 19 de Gelo",
+      "hour": "09h30",
+      "start": 7688,
+      "before": 7688,
+      "forecast": 88,
+      "end": 7776,
+      "energy": 54,
+      "harvest": [
+        "Colher Alho-poró de inverno"
+      ],
+      "plants": [
+        "item_seed_snow_radish"
+      ],
+      "eggs": 1,
+      "sent": {
+        "item_material_fiber": 10,
+        "item_animal_egg_premium": 1,
+        "item_crop_winter_leek": 2
+      },
+      "revenue": {
+        "item_material_fiber": 30,
+        "item_animal_egg_premium": 18,
+        "item_crop_winter_leek": 40
+      },
+      "route": [
+        [
+          "Bosque",
+          30
+        ],
+        [
+          "Criação de animais",
+          11
+        ],
+        [
+          "Canteiros",
+          6
+        ],
+        [
+          "Próximo canteiro",
+          3
+        ],
+        [
+          "Próximo canteiro",
+          3
+        ],
+        [
+          "Próximo canteiro",
+          3
+        ],
+        [
+          "Caixa de remessas",
+          13
+        ],
+        [
+          "Descanso",
+          15
+        ]
+      ],
+      "weather": "Neve",
+      "buildings": [
+        "coop"
+      ],
+      "animals": 1
+    },
+    {
+      "day": "Dia 20 de Gelo",
+      "hour": "09h50",
+      "start": 7776,
+      "before": 7751,
+      "forecast": 88,
+      "end": 7839,
+      "energy": 64,
+      "harvest": [
+        "Colher Alho-poró de inverno"
+      ],
+      "plants": [
+        "item_seed_snow_radish"
+      ],
+      "eggs": 1,
+      "sent": {
+        "item_material_fiber": 10,
+        "item_animal_egg_premium": 1,
+        "item_crop_winter_leek": 2
+      },
+      "revenue": {
+        "item_material_fiber": 30,
+        "item_animal_egg_premium": 18,
+        "item_crop_winter_leek": 40
+      },
+      "route": [
+        [
+          "Bosque",
+          30
+        ],
+        [
+          "Criação de animais",
+          11
+        ],
+        [
+          "Pesca",
+          13
+        ],
+        [
+          "Canteiros",
+          12
+        ],
+        [
+          "Próximo canteiro",
+          7
+        ],
+        [
+          "Próximo canteiro",
+          3
+        ],
+        [
+          "Próximo canteiro",
+          3
+        ],
+        [
+          "Caixa de remessas",
+          17
+        ],
+        [
+          "Descanso",
+          15
+        ]
+      ],
+      "weather": "Sol",
+      "buildings": [
+        "coop"
+      ],
+      "animals": 1
+    },
+    {
+      "day": "Dia 21 de Gelo",
+      "hour": "09h50",
+      "start": 7839,
+      "before": 7839,
+      "forecast": 68,
+      "end": 7907,
+      "energy": 65,
+      "harvest": [
+        "Colher Rabanete nevado"
+      ],
+      "plants": [
+        "item_seed_snow_radish"
+      ],
+      "eggs": 1,
+      "sent": {
+        "item_material_fiber": 10,
+        "item_animal_egg_premium": 1,
+        "item_crop_snow_radish": 2
+      },
+      "revenue": {
+        "item_material_fiber": 30,
+        "item_animal_egg_premium": 18,
+        "item_crop_snow_radish": 20
+      },
+      "route": [
+        [
+          "Bosque",
+          30
+        ],
+        [
+          "Criação de animais",
+          11
+        ],
+        [
+          "Pesca",
+          13
+        ],
+        [
+          "Canteiros",
+          15
+        ],
+        [
+          "Próximo canteiro",
+          3
+        ],
+        [
+          "Próximo canteiro",
+          2
+        ],
+        [
+          "Próximo canteiro",
+          7
+        ],
+        [
+          "Caixa de remessas",
+          19
+        ],
+        [
+          "Descanso",
+          15
+        ]
+      ],
+      "weather": "Sol",
+      "buildings": [
+        "coop"
+      ],
+      "animals": 1,
+      "nyx": {
+        "day": 105,
+        "kind": "calm",
+        "lost": [],
+        "stopped": false,
+        "traces": 0
+      }
+    },
+    {
+      "day": "Dia 22 de Gelo",
+      "hour": "09h50",
+      "start": 7907,
+      "before": 7907,
+      "forecast": 48,
+      "end": 7955,
+      "energy": 70,
+      "harvest": [],
+      "plants": [],
+      "eggs": 1,
+      "sent": {
+        "item_material_fiber": 10,
+        "item_animal_egg_premium": 1
+      },
+      "revenue": {
+        "item_material_fiber": 30,
+        "item_animal_egg_premium": 18
+      },
+      "route": [
+        [
+          "Bosque",
+          30
+        ],
+        [
+          "Criação de animais",
+          11
+        ],
+        [
+          "Pesca",
+          13
+        ],
+        [
+          "Canteiros",
+          16
+        ],
+        [
+          "Próximo canteiro",
+          3
+        ],
+        [
+          "Próximo canteiro",
+          3
+        ],
+        [
+          "Próximo canteiro",
+          3
+        ],
+        [
+          "Caixa de remessas",
+          14
+        ],
+        [
+          "Descanso",
+          15
+        ]
+      ],
+      "weather": "Sol",
+      "buildings": [
+        "coop"
+      ],
+      "animals": 1
+    },
+    {
+      "day": "Dia 23 de Gelo",
+      "hour": "09h50",
+      "start": 7955,
+      "before": 7955,
+      "forecast": 68,
+      "end": 8023,
+      "energy": 64,
+      "harvest": [
+        "Colher Rabanete nevado"
+      ],
+      "plants": [
+        "item_seed_snow_radish"
+      ],
+      "eggs": 1,
+      "sent": {
+        "item_material_fiber": 10,
+        "item_animal_egg_premium": 1,
+        "item_crop_snow_radish": 2
+      },
+      "revenue": {
+        "item_material_fiber": 30,
+        "item_animal_egg_premium": 18,
+        "item_crop_snow_radish": 20
+      },
+      "route": [
+        [
+          "Bosque",
+          30
+        ],
+        [
+          "Criação de animais",
+          11
+        ],
+        [
+          "Pesca",
+          13
+        ],
+        [
+          "Canteiros",
+          13
+        ],
+        [
+          "Próximo canteiro",
+          3
+        ],
+        [
+          "Próximo canteiro",
+          7
+        ],
+        [
+          "Próximo canteiro",
+          3
+        ],
+        [
+          "Caixa de remessas",
+          18
+        ],
+        [
+          "Descanso",
+          15
+        ]
+      ],
+      "weather": "Nublado",
+      "buildings": [
+        "coop"
+      ],
+      "animals": 1
+    },
+    {
+      "day": "Dia 24 de Gelo",
+      "hour": "09h30",
+      "start": 8023,
+      "before": 8023,
+      "forecast": 106,
+      "end": 8129,
+      "energy": 86,
+      "harvest": [
+        "Colher Baga de brasa",
+        "Colher Alho-poró de inverno"
+      ],
+      "plants": [
+        "item_seed_snow_radish"
+      ],
+      "eggs": 1,
+      "sent": {
+        "item_animal_egg_premium": 1,
+        "item_crop_ember_berry": 2,
+        "item_crop_winter_leek": 2
+      },
+      "revenue": {
+        "item_animal_egg_premium": 18,
+        "item_crop_ember_berry": 48,
+        "item_crop_winter_leek": 40
+      },
+      "route": [
+        [
+          "Criação de animais",
+          22
+        ],
+        [
+          "Pesca",
+          13
+        ],
+        [
+          "Canteiros",
+          16
+        ],
+        [
+          "Próximo canteiro",
+          3
+        ],
+        [
+          "Próximo canteiro",
+          3
+        ],
+        [
+          "Próximo canteiro",
+          2
+        ],
+        [
+          "Caixa de remessas",
+          14
+        ],
+        [
+          "Descanso",
+          15
+        ]
+      ],
+      "weather": "Neve",
+      "buildings": [
+        "coop"
+      ],
+      "animals": 1
+    },
+    {
+      "day": "Dia 25 de Gelo",
+      "hour": "09h30",
+      "start": 8129,
+      "before": 8104,
+      "forecast": 18,
+      "end": 8122,
+      "energy": 92,
+      "harvest": [],
+      "plants": [],
+      "eggs": 1,
+      "sent": {
+        "item_animal_egg_premium": 1
+      },
+      "revenue": {
+        "item_animal_egg_premium": 18
+      },
+      "route": [
+        [
+          "Criação de animais",
+          22
+        ],
+        [
+          "Pesca",
+          13
+        ],
+        [
+          "Canteiros",
+          13
+        ],
+        [
+          "Próximo canteiro",
+          7
+        ],
+        [
+          "Próximo canteiro",
+          3
+        ],
+        [
+          "Próximo canteiro",
+          3
+        ],
+        [
+          "Caixa de remessas",
+          16
+        ],
+        [
+          "Descanso",
+          15
+        ]
+      ],
+      "weather": "Sol",
+      "buildings": [
+        "coop"
+      ],
+      "animals": 1
+    },
+    {
+      "day": "Dia 26 de Gelo",
+      "hour": "09h40",
+      "start": 8122,
+      "before": 8122,
+      "forecast": 18,
+      "end": 8140,
+      "energy": 92,
+      "harvest": [],
+      "plants": [],
+      "eggs": 1,
+      "sent": {
+        "item_animal_egg_premium": 1
+      },
+      "revenue": {
+        "item_animal_egg_premium": 18
+      },
+      "route": [
+        [
+          "Criação de animais",
+          22
+        ],
+        [
+          "Pesca",
+          13
+        ],
+        [
+          "Canteiros",
+          13
+        ],
+        [
+          "Próximo canteiro",
+          3
+        ],
+        [
+          "Próximo canteiro",
+          3
+        ],
+        [
+          "Próximo canteiro",
+          7
+        ],
+        [
+          "Caixa de remessas",
+          19
+        ],
+        [
+          "Descanso",
+          15
+        ]
+      ],
+      "weather": "Sol",
+      "buildings": [
+        "coop"
+      ],
+      "animals": 1
+    },
+    {
+      "day": "Dia 27 de Gelo",
+      "hour": "09h30",
+      "start": 8140,
+      "before": 8140,
+      "forecast": 66,
+      "end": 8206,
+      "energy": 90,
+      "harvest": [
+        "Colher Baga de brasa"
+      ],
+      "plants": [],
+      "eggs": 1,
+      "sent": {
+        "item_animal_egg_premium": 1,
+        "item_crop_ember_berry": 2
+      },
+      "revenue": {
+        "item_animal_egg_premium": 18,
+        "item_crop_ember_berry": 48
+      },
+      "route": [
+        [
+          "Criação de animais",
+          22
+        ],
+        [
+          "Pesca",
+          13
+        ],
+        [
+          "Canteiros",
+          17
+        ],
+        [
+          "Próximo canteiro",
+          3
+        ],
+        [
+          "Próximo canteiro",
+          3
+        ],
+        [
+          "Próximo canteiro",
+          3
+        ],
+        [
+          "Caixa de remessas",
+          16
+        ],
+        [
+          "Descanso",
+          15
+        ]
+      ],
+      "weather": "Sol",
+      "buildings": [
+        "coop"
+      ],
+      "animals": 1
+    },
+    {
+      "day": "Dia 28 de Gelo",
+      "hour": "09h30",
+      "start": 8206,
+      "before": 8206,
+      "forecast": 66,
+      "end": 8272,
+      "energy": 90,
+      "harvest": [
+        "Colher Baga de brasa"
+      ],
+      "plants": [],
+      "eggs": 1,
+      "sent": {
+        "item_animal_egg_premium": 1,
+        "item_crop_ember_berry": 2
+      },
+      "revenue": {
+        "item_animal_egg_premium": 18,
+        "item_crop_ember_berry": 48
+      },
+      "route": [
+        [
+          "Criação de animais",
+          22
+        ],
+        [
+          "Pesca",
+          13
+        ],
+        [
+          "Canteiros",
+          14
+        ],
+        [
+          "Próximo canteiro",
+          2
+        ],
+        [
+          "Próximo canteiro",
+          7
+        ],
+        [
+          "Próximo canteiro",
+          3
+        ],
+        [
+          "Caixa de remessas",
+          17
+        ],
+        [
+          "Descanso",
+          15
+        ]
+      ],
+      "weather": "Nublado",
+      "buildings": [
+        "coop"
+      ],
+      "animals": 1,
+      "nyx": {
+        "day": 112,
+        "kind": "patrol",
+        "lost": [],
+        "stopped": false,
+        "traces": 1
+      }
+    }
+  ]
+}

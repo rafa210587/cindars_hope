@@ -1,0 +1,55 @@
+✖ Sopro de Cinza marca onde o herói estava e respeita o raio anunciado (7.1689ms)
+✖ cinza pode queimar e a criatura de enxofre conserva veneno (14.3813ms)
+ℹ tests 2
+ℹ suites 0
+ℹ pass 0
+ℹ fail 2
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 153.7083
+
+✖ failing tests:
+
+test at prototipo\testes\cinzas-r27.test.cjs:21:1
+✖ Sopro de Cinza marca onde o herói estava e respeita o raio anunciado (7.1689ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + 'action_sulfur_wyrmling_special'
+  - 'action_draconic_ashspitter_ember_cloud'
+            ^
+  
+      at TestContext.<anonymous> (C:\projetos\codex-6-projetos-leve-20261019\restaurados\Cindars-Hope\prototipo\testes\cinzas-r27.test.cjs:23:10)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.start (node:internal/test_runner/test:1262:17)
+      at startSubtestAfterBootstrap (node:internal/test_runner/harness:387:17) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'action_sulfur_wyrmling_special',
+    expected: 'action_draconic_ashspitter_ember_cloud',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at prototipo\testes\cinzas-r27.test.cjs:29:1
+✖ cinza pode queimar e a criatura de enxofre conserva veneno (14.3813ms)
+  AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:
+  
+    assert.ok(outcomes.some(s=>s==='status_burn_minor'))
+  
+      at TestContext.<anonymous> (C:\projetos\codex-6-projetos-leve-20261019\restaurados\Cindars-Hope\prototipo\testes\cinzas-r27.test.cjs:31:10)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }

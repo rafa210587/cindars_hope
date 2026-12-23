@@ -1,0 +1,153 @@
+[
+  {
+    "response": "parado",
+    "config": {
+      "id": "185-70-e26",
+      "key": "s",
+      "weaponReady": 94362.77560007702,
+      "enemyHP": 92,
+      "floor": 70,
+      "run": 185,
+      "hp": 150,
+      "corruption": 1867
+    },
+    "events": [
+      {
+        "kind": "windup",
+        "art": "oathDrain",
+        "time": 94364.25910007699,
+        "displacement": 0,
+        "rootTime": 0,
+        "confusion": 0,
+        "dot": "status_bleed",
+        "vigorChange": 0.25270000000000437,
+        "wearChange": 0,
+        "healing": 0
+      },
+      {
+        "kind": "release",
+        "art": "oathDrain",
+        "time": 94365.15880007697,
+        "displacement": 0,
+        "rootTime": 0,
+        "confusion": 0,
+        "dot": "status_bleed",
+        "vigorChange": 0.28480999998301115,
+        "wearChange": 0,
+        "healing": 3,
+        "returnSwing": false
+      },
+      {
+        "kind": "impact",
+        "art": "oathDrain",
+        "amount": 6,
+        "time": 94365.15880007697,
+        "displacement": 0,
+        "rootTime": 0,
+        "confusion": 0,
+        "dot": "status_bleed",
+        "vigorChange": 0.28480999998301115,
+        "wearChange": 0,
+        "healing": 3,
+        "returnSwing": false
+      },
+      {
+        "kind": "hit",
+        "art": "oathDrain",
+        "time": 94365.15880007697,
+        "displacement": 0,
+        "rootTime": 0,
+        "confusion": 0,
+        "dot": "status_bleed",
+        "vigorChange": 0.28480999998301115,
+        "wearChange": 0,
+        "healing": 3,
+        "returnSwing": false
+      }
+    ],
+    "last": {
+      "enemyHP": 50,
+      "hp": 141,
+      "x": 0.20469010270663973,
+      "y": 0.6685769948369495,
+      "clock": 94365.90930007698,
+      "pending": null,
+      "dot": "status_bleed",
+      "corruption": 1867,
+      "weakness": 0,
+      "silenced": false
+    },
+    "target": {
+      "id": "oathDrain",
+      "form": 0,
+      "element": "arcane",
+      "at": 94365.079100077,
+      "duration": 0.82,
+      "x": 0.20469010270663973,
+      "y": 0.6685769948369495,
+      "sweepPx": 48
+    }
+  },
+  {
+    "response": "lateral",
+    "config": {
+      "id": "185-70-e26",
+      "key": "s",
+      "weaponReady": 94362.77560007702,
+      "enemyHP": 92,
+      "floor": 70,
+      "run": 185,
+      "hp": 150,
+      "corruption": 1867
+    },
+    "events": [
+      {
+        "kind": "windup",
+        "art": "oathDrain",
+        "time": 94364.26360007701,
+        "displacement": 0,
+        "rootTime": 0,
+        "confusion": 0,
+        "dot": "status_bleed",
+        "vigorChange": 0.27531000001133066,
+        "wearChange": 0,
+        "healing": 0
+      },
+      {
+        "kind": "release",
+        "art": "oathDrain",
+        "time": 94365.17190007701,
+        "displacement": 0,
+        "rootTime": 0,
+        "confusion": 0,
+        "dot": "status_bleed",
+        "vigorChange": 0.2925999999999931,
+        "wearChange": 0,
+        "healing": 0,
+        "returnSwing": false
+      }
+    ],
+    "last": {
+      "enemyHP": 47,
+      "hp": 147,
+      "x": 0.20469010270663973,
+      "y": 0.6893757604619488,
+      "clock": 94365.77730007701,
+      "pending": null,
+      "dot": "status_bleed",
+      "corruption": 1867,
+      "weakness": 0,
+      "silenced": false
+    },
+    "target": {
+      "id": "oathDrain",
+      "form": 0,
+      "element": "arcane",
+      "at": 94365.08360007702,
+      "duration": 0.82,
+      "x": 0.20469010270663973,
+      "y": 0.6685769948369495,
+      "sweepPx": 48
+    }
+  }
+]

@@ -1,0 +1,67 @@
+[
+  {
+    "xp": 8,
+    "kills": {
+      "enemy_goblin_scrounger": 1
+    },
+    "filled": 1,
+    "bag": {
+      "item_material_copper_ore": 1
+    },
+    "deliveries": {},
+    "feedback": "Goblin Scrounger derrotado · +8 XP"
+  },
+  {
+    "xp": 8,
+    "kills": {
+      "enemy_goblin_scrounger": 1
+    },
+    "filled": 40,
+    "bag": {
+      "fertilizer_improved": 1,
+      "fertilizer_simple": 1,
+      "item_acc_amulet_anya": 1,
+      "item_acc_amulet_kanthor": 1,
+      "item_acc_amulet_nyx": 1,
+      "item_acc_amulet_senya": 1,
+      "item_acc_charm_stoneheart": 1,
+      "item_acc_charm_thandra": 1,
+      "item_acc_ring_alihana": 1,
+      "item_acc_ring_emberward": 1,
+      "item_acc_ring_finan": 1,
+      "item_acc_ring_rootguard": 1,
+      "item_acc_ring_swiftcurrent": 1,
+      "item_acc_ring_thoren": 1,
+      "item_ammo_arrow_basic": 1,
+      "item_ammo_arrow_fire": 1,
+      "item_ammo_arrow_frost": 1,
+      "item_ammo_arrow_iron": 1,
+      "item_ammo_arrow_silver": 1,
+      "item_ammo_arrow_steel": 1,
+      "item_ammo_arrow_wood": 1,
+      "item_animal_chicken_chick": 1,
+      "item_animal_cow_calf": 1,
+      "item_animal_cow_milk": 1,
+      "item_animal_cow_milk_gold": 1,
+      "item_animal_cow_milk_silver": 1,
+      "item_animal_egg": 1,
+      "item_animal_egg_gold": 1,
+      "item_animal_egg_silver": 1,
+      "item_animal_feed": 1,
+      "item_animal_goat_kid": 1,
+      "item_animal_goat_milk": 1,
+      "item_animal_goat_milk_gold": 1,
+      "item_animal_goat_milk_silver": 1,
+      "item_animal_sheep_lamb": 1,
+      "item_animal_wool": 1,
+      "item_animal_wool_gold": 1,
+      "item_animal_wool_silver": 1,
+      "item_armor_heavy_blackstone": 1,
+      "item_armor_heavy_steel": 1
+    },
+    "deliveries": {
+      "item_material_copper_ore": 1
+    },
+    "feedback": "Goblin Scrounger derrotado · +8 XP · Saque aguardando retirada no inventário."
+  }
+]

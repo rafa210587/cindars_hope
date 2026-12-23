@@ -1,0 +1,25 @@
+{
+  "model": "claude-fable-5-2",
+  "usageModels": [
+    "claude-fable-5-2"
+  ],
+  "session": "1be65bcb-168a-45f2-9755-682e4bce251b",
+  "sources": [
+    {
+      "f": "prototipo/evidencia/ruas/anexos-revisao-fable.png",
+      "sha256": "1de952e2afba6b315371fdbb6ed1d87265552d45f15e3fc033ae2855a71359ca"
+    },
+    {
+      "f": "prototipo/evidencia/ruas/cartorio-painel-comparacao.webp",
+      "sha256": "b0c17a4fd8540a4decf9bab72eeec607c293a30ecdaff463745abab08b0b9978"
+    },
+    {
+      "f": "prototipo/evidencia/ruas/rodape-menus-360.webp",
+      "sha256": "6d927155e34bca2e903d28daa1fa30cfd0f0f00c31c418be82012ec71f25d9c2"
+    },
+    {
+      "f": "prototipo/evidencia/ruas/documento-registry.webp",
+      "sha256": "7aac3726bed0090f2c4a3e89ea8481cfe90ee2f98ba73275f3d96cd3214acfcc"
+    }
+  ]
+}

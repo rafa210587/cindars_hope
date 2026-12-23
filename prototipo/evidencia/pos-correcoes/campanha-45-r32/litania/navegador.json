@@ -1,0 +1,129 @@
+[
+  {
+    "response": "parado",
+    "config": {
+      "id": "183-90-e39",
+      "key": "s",
+      "floor": 90,
+      "run": 183,
+      "hp": 150,
+      "corruption": 1688
+    },
+    "events": [
+      {
+        "kind": "windup",
+        "art": "acolyteVoidLitany",
+        "time": 92034.40060007604,
+        "displacement": 0,
+        "rootTime": 0,
+        "confusion": 0,
+        "dot": "status_bleed"
+      },
+      {
+        "kind": "release",
+        "art": "acolyteVoidLitany",
+        "radius": 32,
+        "time": 92035.45800007602,
+        "displacement": 0,
+        "rootTime": 0,
+        "confusion": 0,
+        "dot": "status_bleed"
+      },
+      {
+        "kind": "impact",
+        "art": "acolyteVoidLitany",
+        "amount": 23,
+        "radius": 32,
+        "time": 92035.45800007602,
+        "displacement": 0,
+        "rootTime": 0,
+        "confusion": 0,
+        "dot": "status_bleed"
+      },
+      {
+        "kind": "hit",
+        "art": "acolyteVoidLitany",
+        "radius": 32,
+        "time": 92035.45800007602,
+        "displacement": 0,
+        "rootTime": 0,
+        "confusion": 0,
+        "dot": "status_bleed"
+      }
+    ],
+    "last": {
+      "hp": 127,
+      "x": 0.5534041455471892,
+      "y": 0.22790828166346003,
+      "clock": 92036.05900007603,
+      "pending": null,
+      "dot": "status_bleed",
+      "corruption": 1688,
+      "weakness": 3.3989999999903375,
+      "silenced": false
+    },
+    "target": {
+      "id": "acolyteVoidLitany",
+      "form": 3,
+      "element": "arcane",
+      "at": 92035.35060007604,
+      "duration": 0.95,
+      "x": 0.5534041455471892,
+      "y": 0.22790828166346003,
+      "radiusPx": 32
+    }
+  },
+  {
+    "response": "lateral",
+    "config": {
+      "id": "183-90-e39",
+      "key": "s",
+      "floor": 90,
+      "run": 183,
+      "hp": 150,
+      "corruption": 1688
+    },
+    "events": [
+      {
+        "kind": "windup",
+        "art": "acolyteVoidLitany",
+        "time": 92034.39040007605,
+        "displacement": 0,
+        "rootTime": 0,
+        "confusion": 0,
+        "dot": "status_bleed"
+      },
+      {
+        "kind": "release",
+        "art": "acolyteVoidLitany",
+        "radius": 32,
+        "time": 92035.45470007606,
+        "displacement": 0,
+        "rootTime": 0,
+        "confusion": 0,
+        "dot": "status_bleed"
+      }
+    ],
+    "last": {
+      "hp": 150,
+      "x": 0.5534041455471892,
+      "y": 0.24956775431971023,
+      "clock": 92036.04630007606,
+      "pending": null,
+      "dot": "status_bleed",
+      "corruption": 1688,
+      "weakness": 0,
+      "silenced": false
+    },
+    "target": {
+      "id": "acolyteVoidLitany",
+      "form": 3,
+      "element": "arcane",
+      "at": 92035.34040007605,
+      "duration": 0.95,
+      "x": 0.5534041455471892,
+      "y": 0.22790828166346003,
+      "radiusPx": 32
+    }
+  }
+]

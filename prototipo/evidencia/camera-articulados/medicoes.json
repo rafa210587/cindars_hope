@@ -1,0 +1,50 @@
+{
+  "heroi": {
+    "frames": 144,
+    "zoom": 1.8,
+    "canvas": [
+      1440,
+      784
+    ],
+    "before": 0,
+    "after": 144,
+    "stoppedBefore": 1,
+    "stoppedAfter": 144
+  },
+  "frente": {
+    "frames": 80,
+    "zoom": 1.8,
+    "canvas": [
+      1440,
+      784
+    ],
+    "before": 0,
+    "after": 80,
+    "stoppedBefore": 1,
+    "stoppedAfter": 80
+  },
+  "brumdar": {
+    "frames": 216,
+    "zoom": 1.8,
+    "canvas": [
+      1440,
+      784
+    ],
+    "before": 168,
+    "after": 216,
+    "stoppedBefore": 1,
+    "stoppedAfter": 48
+  },
+  "minerio": {
+    "frames": 80,
+    "zoom": 1.8,
+    "canvas": [
+      1440,
+      784
+    ],
+    "before": 0,
+    "after": 80,
+    "stoppedBefore": 1,
+    "stoppedAfter": 80
+  }
+}

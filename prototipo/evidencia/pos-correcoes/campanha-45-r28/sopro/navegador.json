@@ -1,0 +1,97 @@
+[
+  {
+    "response": "parado",
+    "config": {
+      "id": "159-100-e30",
+      "key": "s",
+      "floor": 100,
+      "run": 159,
+      "hp": 118,
+      "corruption": 1523
+    },
+    "events": [
+      {
+        "kind": "windup",
+        "art": "voidWyrmBreathBeam",
+        "time": 77832.52750006395
+      },
+      {
+        "kind": "release",
+        "art": "voidWyrmBreathBeam",
+        "time": 77833.72130006392
+      },
+      {
+        "kind": "impact",
+        "art": "voidWyrmBreathBeam",
+        "amount": 37,
+        "time": 77833.72130006392
+      },
+      {
+        "kind": "hit",
+        "art": "voidWyrmBreathBeam",
+        "time": 77833.72130006392
+      }
+    ],
+    "last": {
+      "hp": 79,
+      "x": 0.2171728426182716,
+      "y": 0.6778032959581521,
+      "clock": 77834.31620006401,
+      "pending": null,
+      "dot": "status_burn_minor",
+      "corruption": 1524
+    },
+    "target": {
+      "id": "voidWyrmBreathBeam",
+      "form": 2,
+      "element": "arcane",
+      "at": 77833.57750006396,
+      "duration": 1.05,
+      "x": 0.22815287214509586,
+      "y": 0.6778032959581521,
+      "beamWidth": 12
+    }
+  },
+  {
+    "response": "lateral",
+    "config": {
+      "id": "159-100-e30",
+      "key": "s",
+      "floor": 100,
+      "run": 159,
+      "hp": 118,
+      "corruption": 1523
+    },
+    "events": [
+      {
+        "kind": "windup",
+        "art": "voidWyrmBreathBeam",
+        "time": 77832.51700006396
+      },
+      {
+        "kind": "release",
+        "art": "voidWyrmBreathBeam",
+        "time": 77833.71700006396
+      }
+    ],
+    "last": {
+      "hp": 115,
+      "x": 0.2171728426182716,
+      "y": 0.6986020615831513,
+      "clock": 77834.4648000639,
+      "pending": null,
+      "dot": "status_burn_minor",
+      "corruption": 1523
+    },
+    "target": {
+      "id": "voidWyrmBreathBeam",
+      "form": 2,
+      "element": "arcane",
+      "at": 77833.56700006397,
+      "duration": 1.05,
+      "x": 0.2279934045283504,
+      "y": 0.6778032959581521,
+      "beamWidth": 12
+    }
+  }
+]

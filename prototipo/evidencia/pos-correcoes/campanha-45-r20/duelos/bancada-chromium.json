@@ -1,0 +1,573 @@
+{
+  "rows": [
+    {
+      "depth": 80,
+      "fraction": 1,
+      "mode": "parado",
+      "build": "weapon_sword_steel",
+      "armor": "item_armor_medium_bromecian",
+      "maxHp": 656,
+      "hit": 78,
+      "phaseAfterBlow": 1,
+      "phase": 1,
+      "windups": [
+        {
+          "id": "gateTentacles",
+          "form": 3,
+          "element": "arcane",
+          "at": 53589.782700025324,
+          "duration": 0.85,
+          "x": 0.5110862634217337,
+          "y": 0.4912497344933357,
+          "gatePhase": 1,
+          "radiusPx": 42
+        }
+      ],
+      "releases": [
+        {
+          "art": "gateTentacles",
+          "time": 0.88,
+          "hp": 80
+        }
+      ],
+      "result": {
+        "before": {
+          "x": 0.5110862634217337,
+          "y": 0.4912497344933357,
+          "hp": 100
+        },
+        "after": {
+          "x": 0.5110862634217337,
+          "y": 0.4912497344933357,
+          "hp": 80
+        },
+        "eye": true,
+        "confusion": false,
+        "adds": 2
+      }
+    },
+    {
+      "depth": 80,
+      "fraction": 1,
+      "mode": "sair",
+      "build": "weapon_sword_steel",
+      "armor": "item_armor_medium_bromecian",
+      "maxHp": 656,
+      "hit": 78,
+      "phaseAfterBlow": 1,
+      "phase": 1,
+      "windups": [
+        {
+          "id": "gateTentacles",
+          "form": 3,
+          "element": "arcane",
+          "at": 53589.782700025324,
+          "duration": 0.85,
+          "x": 0.5110862634217337,
+          "y": 0.4912497344933357,
+          "gatePhase": 1,
+          "radiusPx": 42
+        }
+      ],
+      "releases": [
+        {
+          "art": "gateTentacles",
+          "time": 0.88,
+          "hp": 100
+        }
+      ],
+      "result": {
+        "before": {
+          "x": 0.5312685550884003,
+          "y": 0.4912497344933357,
+          "hp": 100
+        },
+        "after": {
+          "x": 0.5312685550884003,
+          "y": 0.4912497344933357,
+          "hp": 100
+        },
+        "eye": true,
+        "confusion": false,
+        "adds": 2
+      }
+    },
+    {
+      "depth": 80,
+      "fraction": 0.73,
+      "mode": "parado",
+      "build": "weapon_sword_steel",
+      "armor": "item_armor_medium_bromecian",
+      "maxHp": 656,
+      "hit": 78,
+      "phaseAfterBlow": 2,
+      "phase": 2,
+      "windups": [
+        {
+          "id": "gatePortal",
+          "form": 9,
+          "element": "arcane",
+          "at": 53590.032700025324,
+          "duration": 1.1,
+          "x": 0.5110862634217337,
+          "y": 0.4912497344933357,
+          "gatePhase": 2,
+          "radiusPx": 40,
+          "landing": {
+            "x": 0.5254091800884003,
+            "y": 0.4912497344933357
+          }
+        }
+      ],
+      "releases": [
+        {
+          "art": "gatePortal",
+          "time": 1.13,
+          "hp": 100
+        }
+      ],
+      "result": {
+        "before": {
+          "x": 0.5110862634217337,
+          "y": 0.4912497344933357,
+          "hp": 100
+        },
+        "after": {
+          "x": 0.5254091800884003,
+          "y": 0.4912497344933357,
+          "hp": 100
+        },
+        "eye": true,
+        "confusion": false,
+        "adds": 2
+      }
+    },
+    {
+      "depth": 80,
+      "fraction": 0.73,
+      "mode": "sair",
+      "build": "weapon_sword_steel",
+      "armor": "item_armor_medium_bromecian",
+      "maxHp": 656,
+      "hit": 78,
+      "phaseAfterBlow": 2,
+      "phase": 2,
+      "windups": [
+        {
+          "id": "gatePortal",
+          "form": 9,
+          "element": "arcane",
+          "at": 53590.032700025324,
+          "duration": 1.1,
+          "x": 0.5110862634217337,
+          "y": 0.4912497344933357,
+          "gatePhase": 2,
+          "radiusPx": 40,
+          "landing": {
+            "x": 0.5254091800884003,
+            "y": 0.4912497344933357
+          }
+        }
+      ],
+      "releases": [
+        {
+          "art": "gatePortal",
+          "time": 1.13,
+          "hp": 100
+        }
+      ],
+      "result": {
+        "before": {
+          "x": 0.5306175134217337,
+          "y": 0.4912497344933357,
+          "hp": 100
+        },
+        "after": {
+          "x": 0.5306175134217337,
+          "y": 0.4912497344933357,
+          "hp": 100
+        },
+        "eye": true,
+        "confusion": false,
+        "adds": 2
+      }
+    },
+    {
+      "depth": 80,
+      "fraction": 0.41,
+      "mode": "parado",
+      "build": "weapon_sword_steel",
+      "armor": "item_armor_medium_bromecian",
+      "maxHp": 656,
+      "hit": 78,
+      "phaseAfterBlow": 3,
+      "phase": 3,
+      "windups": [
+        {
+          "id": "gateErosion",
+          "form": 3,
+          "element": "arcane",
+          "at": 53590.182700025325,
+          "duration": 1.25,
+          "x": 0.4993675134217337,
+          "y": 0.4912497344933357,
+          "gatePhase": 3,
+          "radiusPx": 208,
+          "safeRadiusPx": 120
+        }
+      ],
+      "releases": [
+        {
+          "art": "gateErosion",
+          "time": 1.28,
+          "hp": 100
+        }
+      ],
+      "result": {
+        "before": {
+          "x": 0.5110862634217337,
+          "y": 0.4912497344933357,
+          "hp": 100
+        },
+        "after": {
+          "x": 0.5110862634217337,
+          "y": 0.4912497344933357,
+          "hp": 100
+        },
+        "eye": true,
+        "confusion": false,
+        "adds": 2
+      }
+    },
+    {
+      "depth": 80,
+      "fraction": 0.41,
+      "mode": "sair",
+      "build": "weapon_sword_steel",
+      "armor": "item_armor_medium_bromecian",
+      "maxHp": 656,
+      "hit": 78,
+      "phaseAfterBlow": 3,
+      "phase": 3,
+      "windups": [
+        {
+          "id": "gateErosion",
+          "form": 3,
+          "element": "arcane",
+          "at": 53590.182700025325,
+          "duration": 1.25,
+          "x": 0.4993675134217337,
+          "y": 0.4912497344933357,
+          "gatePhase": 3,
+          "radiusPx": 208,
+          "safeRadiusPx": 120
+        }
+      ],
+      "releases": [
+        {
+          "art": "gateErosion",
+          "time": 1.28,
+          "hp": 100
+        }
+      ],
+      "result": {
+        "before": {
+          "x": 0.4993675134217337,
+          "y": 0.4912497344933357,
+          "hp": 100
+        },
+        "after": {
+          "x": 0.4993675134217337,
+          "y": 0.4912497344933357,
+          "hp": 100
+        },
+        "eye": true,
+        "confusion": false,
+        "adds": 2
+      }
+    },
+    {
+      "depth": 90,
+      "fraction": 1,
+      "mode": "parado",
+      "build": "weapon_sword_steel",
+      "armor": "item_armor_medium_bromecian",
+      "maxHp": 743,
+      "hit": 65,
+      "phaseAfterBlow": 1,
+      "phase": 1,
+      "windups": [
+        {
+          "id": "heraldLance",
+          "form": 2,
+          "element": "arcane",
+          "at": 53589.73270002533,
+          "duration": 0.8,
+          "x": 0.4752604166666667,
+          "y": 0.4296875,
+          "gatePhase": 1
+        }
+      ],
+      "releases": [
+        {
+          "art": "heraldLance",
+          "time": 0.83,
+          "hp": 100
+        }
+      ],
+      "result": {
+        "before": {
+          "x": 0.4752604166666667,
+          "y": 0.4296875,
+          "hp": 100
+        },
+        "after": {
+          "x": 0.4752604166666667,
+          "y": 0.4296875,
+          "hp": 100
+        },
+        "eye": false,
+        "confusion": false,
+        "adds": 0
+      }
+    },
+    {
+      "depth": 90,
+      "fraction": 1,
+      "mode": "sair",
+      "build": "weapon_sword_steel",
+      "armor": "item_armor_medium_bromecian",
+      "maxHp": 743,
+      "hit": 65,
+      "phaseAfterBlow": 1,
+      "phase": 1,
+      "windups": [
+        {
+          "id": "heraldLance",
+          "form": 2,
+          "element": "arcane",
+          "at": 53589.73270002533,
+          "duration": 0.8,
+          "x": 0.4752604166666667,
+          "y": 0.4296875,
+          "gatePhase": 1
+        }
+      ],
+      "releases": [
+        {
+          "art": "heraldLance",
+          "time": 0.83,
+          "hp": 100
+        }
+      ],
+      "result": {
+        "before": {
+          "x": 0.4752604166666667,
+          "y": 0.4296875,
+          "hp": 100
+        },
+        "after": {
+          "x": 0.4752604166666667,
+          "y": 0.4296875,
+          "hp": 100
+        },
+        "eye": false,
+        "confusion": false,
+        "adds": 0
+      }
+    },
+    {
+      "depth": 90,
+      "fraction": 0.73,
+      "mode": "parado",
+      "build": "weapon_sword_steel",
+      "armor": "item_armor_medium_bromecian",
+      "maxHp": 743,
+      "hit": 65,
+      "phaseAfterBlow": 2,
+      "phase": 2,
+      "windups": [
+        {
+          "id": "heraldInversion",
+          "form": 9,
+          "element": "arcane",
+          "at": 53589.932700025325,
+          "duration": 1,
+          "x": 0.4752604166666667,
+          "y": 0.4296875,
+          "gatePhase": 2,
+          "radiusPx": 56
+        }
+      ],
+      "releases": [
+        {
+          "art": "heraldInversion",
+          "time": 1.03,
+          "hp": 100
+        }
+      ],
+      "result": {
+        "before": {
+          "x": 0.4752604166666667,
+          "y": 0.4296875,
+          "hp": 100
+        },
+        "after": {
+          "x": 0.4752604166666667,
+          "y": 0.4296875,
+          "hp": 100
+        },
+        "eye": false,
+        "confusion": true,
+        "adds": 0
+      }
+    },
+    {
+      "depth": 90,
+      "fraction": 0.73,
+      "mode": "sair",
+      "build": "weapon_sword_steel",
+      "armor": "item_armor_medium_bromecian",
+      "maxHp": 743,
+      "hit": 65,
+      "phaseAfterBlow": 2,
+      "phase": 2,
+      "windups": [
+        {
+          "id": "heraldInversion",
+          "form": 9,
+          "element": "arcane",
+          "at": 53589.932700025325,
+          "duration": 1,
+          "x": 0.4752604166666667,
+          "y": 0.4296875,
+          "gatePhase": 2,
+          "radiusPx": 56
+        }
+      ],
+      "releases": [
+        {
+          "art": "heraldInversion",
+          "time": 1.03,
+          "hp": 100
+        }
+      ],
+      "result": {
+        "before": {
+          "x": 0.5,
+          "y": 0.4296875,
+          "hp": 100
+        },
+        "after": {
+          "x": 0.5,
+          "y": 0.4296875,
+          "hp": 100
+        },
+        "eye": false,
+        "confusion": false,
+        "adds": 0
+      }
+    },
+    {
+      "depth": 90,
+      "fraction": 0.41,
+      "mode": "parado",
+      "build": "weapon_sword_steel",
+      "armor": "item_armor_medium_bromecian",
+      "maxHp": 743,
+      "hit": 65,
+      "phaseAfterBlow": 3,
+      "phase": 3,
+      "windups": [
+        {
+          "id": "heraldRift",
+          "form": 3,
+          "element": "arcane",
+          "at": 53590.032700025324,
+          "duration": 1.1,
+          "x": 0.4752604166666667,
+          "y": 0.4296875,
+          "gatePhase": 3,
+          "radiusPx": 36,
+          "landing": {
+            "x": 0.48958333333333337,
+            "y": 0.4296875
+          }
+        }
+      ],
+      "releases": [
+        {
+          "art": "heraldRift",
+          "time": 1.13,
+          "hp": 60
+        }
+      ],
+      "result": {
+        "before": {
+          "x": 0.4752604166666667,
+          "y": 0.4296875,
+          "hp": 100
+        },
+        "after": {
+          "x": 0.48958333333333337,
+          "y": 0.4296875,
+          "hp": 60
+        },
+        "eye": false,
+        "confusion": false,
+        "adds": 0
+      }
+    },
+    {
+      "depth": 90,
+      "fraction": 0.41,
+      "mode": "sair",
+      "build": "weapon_sword_steel",
+      "armor": "item_armor_medium_bromecian",
+      "maxHp": 743,
+      "hit": 65,
+      "phaseAfterBlow": 3,
+      "phase": 3,
+      "windups": [
+        {
+          "id": "heraldRift",
+          "form": 3,
+          "element": "arcane",
+          "at": 53590.032700025324,
+          "duration": 1.1,
+          "x": 0.4752604166666667,
+          "y": 0.4296875,
+          "gatePhase": 3,
+          "radiusPx": 36,
+          "landing": {
+            "x": 0.48958333333333337,
+            "y": 0.4296875
+          }
+        }
+      ],
+      "releases": [
+        {
+          "art": "heraldRift",
+          "time": 1.13,
+          "hp": 100
+        }
+      ],
+      "result": {
+        "before": {
+          "x": 0.49348958333333337,
+          "y": 0.4296875,
+          "hp": 100
+        },
+        "after": {
+          "x": 0.49348958333333337,
+          "y": 0.4296875,
+          "hp": 100
+        },
+        "eye": false,
+        "confusion": false,
+        "adds": 0
+      }
+    }
+  ],
+  "errors": []
+}

@@ -1,0 +1,38 @@
+[
+  {
+    "source": "partida-final.json",
+    "quantity": 0,
+    "start": {
+      "text": "Poção de vida",
+      "count": null,
+      "disabled": false,
+      "title": "Atalho 1",
+      "visible": true
+    },
+    "end": {
+      "text": "Poção de vida",
+      "count": null,
+      "disabled": false,
+      "title": "Atalho 1",
+      "visible": true
+    }
+  },
+  {
+    "source": "antes-da-radial-spell_ice_nova.json",
+    "quantity": 12,
+    "start": {
+      "text": "Poção de vida",
+      "count": null,
+      "disabled": false,
+      "title": "Atalho 1",
+      "visible": true
+    },
+    "end": {
+      "text": "Poção de vida",
+      "count": null,
+      "disabled": false,
+      "title": "Atalho 1",
+      "visible": true
+    }
+  }
+]

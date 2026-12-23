@@ -1,0 +1,99 @@
+[
+  {
+    "response": "parado",
+    "config": {
+      "id": "159-92-e0",
+      "key": "s",
+      "floor": 92,
+      "run": 159,
+      "hp": 139,
+      "corruption": 1471
+    },
+    "events": [
+      {
+        "kind": "windup",
+        "art": "action_reality_render_special",
+        "time": 76774.36620006268
+      },
+      {
+        "kind": "release",
+        "art": "action_reality_render_special",
+        "time": 76775.26620006267
+      },
+      {
+        "kind": "impact",
+        "art": "action_reality_render_special",
+        "amount": 28,
+        "time": 76775.26620006267
+      },
+      {
+        "kind": "hit",
+        "art": "action_reality_render_special",
+        "time": 76775.26620006267
+      }
+    ],
+    "last": {
+      "hp": 109,
+      "x": 0.4239687499999999,
+      "y": 0.2734375,
+      "clock": 76775.87420006268,
+      "pending": null,
+      "dot": "status_poison",
+      "corruption": 1471,
+      "silenced": true
+    },
+    "target": {
+      "id": "action_reality_render_special",
+      "form": 11,
+      "element": "arcane",
+      "at": 76775.26620006267,
+      "duration": 0.9,
+      "x": 0.41796875,
+      "y": 0.2734375,
+      "chargeWidth": 16
+    }
+  },
+  {
+    "response": "lateral",
+    "config": {
+      "id": "159-92-e0",
+      "key": "s",
+      "floor": 92,
+      "run": 159,
+      "hp": 139,
+      "corruption": 1471
+    },
+    "events": [
+      {
+        "kind": "windup",
+        "art": "action_reality_render_special",
+        "time": 76774.3682000627
+      },
+      {
+        "kind": "release",
+        "art": "action_reality_render_special",
+        "time": 76775.4175000627
+      }
+    ],
+    "last": {
+      "hp": 137,
+      "x": 0.41796875,
+      "y": 0.2945255879687498,
+      "clock": 76776.0177000627,
+      "pending": null,
+      "dot": "status_poison",
+      "corruption": 1471,
+      "silenced": false
+    },
+    "target": {
+      "id": "action_reality_render_special",
+      "form": 11,
+      "element": "arcane",
+      "at": 76775.2682000627,
+      "duration": 0.9,
+      "x": 0.41796875,
+      "y": 0.2734375,
+      "chargeWidth": 16
+    }
+  }
+]

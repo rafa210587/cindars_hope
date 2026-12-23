@@ -1,0 +1,92 @@
+{
+  "supportResults": [
+    {
+      "withAlly": false,
+      "outOfRange": false,
+      "hpBefore": 135,
+      "hpAfter": 135,
+      "allyFrenzy": false
+    },
+    {
+      "withAlly": true,
+      "outOfRange": false,
+      "hpBefore": 135,
+      "hpAfter": 135,
+      "allyFrenzy": true
+    },
+    {
+      "withAlly": true,
+      "outOfRange": true,
+      "hpBefore": 135,
+      "hpAfter": 135,
+      "allyFrenzy": false
+    }
+  ],
+  "meteorPhases": [
+    {
+      "phase": 1,
+      "hp": 79,
+      "action": "action_stone_rat_melee"
+    },
+    {
+      "phase": 2,
+      "hp": 51,
+      "action": "action_cracked_bone_bone_swing"
+    },
+    {
+      "phase": 3,
+      "hp": 25,
+      "action": "action_furnace_warden_thermal_pulse"
+    }
+  ],
+  "unarmedMeteor": {
+    "hits": [
+      {
+        "before": 79,
+        "after": 51,
+        "phase": 2
+      },
+      {
+        "before": 51,
+        "after": 17,
+        "phase": 3
+      },
+      {
+        "before": 17,
+        "after": 0,
+        "phase": 3
+      }
+    ],
+    "mites": 2
+  },
+  "encounters": [
+    {
+      "floor": 70,
+      "boss": "enemy_draconic_guardian",
+      "hp": 165,
+      "xpDelta": 1100,
+      "loot": 1,
+      "carried": [],
+      "checkpointAtEntry": true,
+      "checkpointOnReload": true,
+      "gateOpen": true,
+      "forgeGranted": false,
+      "reloadAndRevisit": true
+    },
+    {
+      "floor": 75,
+      "boss": "enemy_meteor_ooze_king",
+      "hp": 79,
+      "xpDelta": 150,
+      "loot": null,
+      "carried": [
+        "life"
+      ],
+      "checkpointAtEntry": false,
+      "checkpointOnReload": true,
+      "gateOpen": true,
+      "forgeGranted": true,
+      "reloadAndRevisit": true
+    }
+  ]
+}

@@ -1,0 +1,34 @@
+{
+  "source": [
+    "campanha-45-r8/partida-final.json",
+    "campanha-45-r9/transacoes.jsonl",
+    "campanha-45-r9/eventos.jsonl",
+    "campanha-45-r9/partida-final.json"
+  ],
+  "starting": 5,
+  "purchases": 217,
+  "expense": 8680,
+  "paidPrices": [
+    40
+  ],
+  "shoppingDays": 46,
+  "confirmedConsumption": 217,
+  "ending": 5,
+  "hpGained": 6229,
+  "unusedPotential": 1366,
+  "fullHealing": 44,
+  "healedAtCap": 173,
+  "lowestPreviousHP": 44,
+  "highestPreviousHP": 77,
+  "byFloor": {
+    "76": 28,
+    "77": 23,
+    "78": 28,
+    "79": 31,
+    "80": 25,
+    "81": 18,
+    "82": 28,
+    "83": 21,
+    "84": 15
+  }
+}

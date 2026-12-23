@@ -1,0 +1,994 @@
+{
+  "initial": 78,
+  "accounted": 33,
+  "checkpointGold": 33,
+  "finalMatches": true,
+  "discardedEconomicActions": 45,
+  "continuityErrors": [],
+  "groups": {
+    "Derrota e transferência de ouro aos pertences": {
+      "quantity": 3,
+      "netGold": -236
+    },
+    "Pedir recuperação a Anya": {
+      "quantity": 3,
+      "netGold": 41
+    },
+    "Vender · Couro": {
+      "quantity": 71,
+      "netGold": 639
+    },
+    "Espada de aço": {
+      "quantity": 2,
+      "netGold": -600
+    },
+    "Reparar Espada de ferro": {
+      "quantity": 1,
+      "netGold": -30
+    },
+    "Reparar Arco básico": {
+      "quantity": 1,
+      "netGold": -8
+    },
+    "Aprender Ice Spike": {
+      "quantity": 1,
+      "netGold": -25
+    },
+    "Aprender Nova de Gelo": {
+      "quantity": 1,
+      "netGold": -25
+    },
+    "Dormir até amanhã": {
+      "quantity": 2,
+      "netGold": 655
+    },
+    "Espada de ferro": {
+      "quantity": 1,
+      "netGold": -120
+    },
+    "Reparar Espada de aço": {
+      "quantity": 4,
+      "netGold": -291
+    },
+    "Comprar · Armadura de couro": {
+      "quantity": 1,
+      "netGold": -35
+    },
+    "Comprar · Semente de trigo": {
+      "quantity": 2,
+      "netGold": -10
+    }
+  },
+  "entries": [
+    {
+      "time": "2026-12-07T02:26:05.670Z",
+      "action": "Derrota e transferência de ouro aos pertences",
+      "beforeGold": 78,
+      "afterGold": 0,
+      "beforeXP": 1374,
+      "afterXP": 0,
+      "level": 19,
+      "source": "turno"
+    },
+    {
+      "time": "2026-12-07T02:26:12.724Z",
+      "action": "Pedir recuperação a Anya",
+      "beforeGold": 0,
+      "afterGold": 28,
+      "beforeXP": 0,
+      "afterXP": 0,
+      "level": 19,
+      "source": "compra/venda/serviço"
+    },
+    {
+      "time": "2026-12-07T02:37:15.817Z",
+      "action": "Vender · Couro",
+      "beforeGold": 28,
+      "afterGold": 37,
+      "beforeXP": 3377,
+      "afterXP": 3377,
+      "level": 19,
+      "source": "compra/venda/serviço"
+    },
+    {
+      "time": "2026-12-07T02:37:16.157Z",
+      "action": "Vender · Couro",
+      "beforeGold": 37,
+      "afterGold": 46,
+      "beforeXP": 3377,
+      "afterXP": 3377,
+      "level": 19,
+      "source": "compra/venda/serviço"
+    },
+    {
+      "time": "2026-12-07T02:37:16.489Z",
+      "action": "Vender · Couro",
+      "beforeGold": 46,
+      "afterGold": 55,
+      "beforeXP": 3377,
+      "afterXP": 3377,
+      "level": 19,
+      "source": "compra/venda/serviço"
+    },
+    {
+      "time": "2026-12-07T02:37:16.835Z",
+      "action": "Vender · Couro",
+      "beforeGold": 55,
+      "afterGold": 64,
+      "beforeXP": 3377,
+      "afterXP": 3377,
+      "level": 19,
+      "source": "compra/venda/serviço"
+    },
+    {
+      "time": "2026-12-07T02:37:17.169Z",
+      "action": "Vender · Couro",
+      "beforeGold": 64,
+      "afterGold": 73,
+      "beforeXP": 3377,
+      "afterXP": 3377,
+      "level": 19,
+      "source": "compra/venda/serviço"
+    },
+    {
+      "time": "2026-12-07T02:37:17.506Z",
+      "action": "Vender · Couro",
+      "beforeGold": 73,
+      "afterGold": 82,
+      "beforeXP": 3377,
+      "afterXP": 3377,
+      "level": 19,
+      "source": "compra/venda/serviço"
+    },
+    {
+      "time": "2026-12-07T02:37:17.841Z",
+      "action": "Vender · Couro",
+      "beforeGold": 82,
+      "afterGold": 91,
+      "beforeXP": 3377,
+      "afterXP": 3377,
+      "level": 19,
+      "source": "compra/venda/serviço"
+    },
+    {
+      "time": "2026-12-07T02:37:18.189Z",
+      "action": "Vender · Couro",
+      "beforeGold": 91,
+      "afterGold": 100,
+      "beforeXP": 3377,
+      "afterXP": 3377,
+      "level": 19,
+      "source": "compra/venda/serviço"
+    },
+    {
+      "time": "2026-12-07T02:37:18.536Z",
+      "action": "Vender · Couro",
+      "beforeGold": 100,
+      "afterGold": 109,
+      "beforeXP": 3377,
+      "afterXP": 3377,
+      "level": 19,
+      "source": "compra/venda/serviço"
+    },
+    {
+      "time": "2026-12-07T02:37:18.869Z",
+      "action": "Vender · Couro",
+      "beforeGold": 109,
+      "afterGold": 118,
+      "beforeXP": 3377,
+      "afterXP": 3377,
+      "level": 19,
+      "source": "compra/venda/serviço"
+    },
+    {
+      "time": "2026-12-07T02:37:19.217Z",
+      "action": "Vender · Couro",
+      "beforeGold": 118,
+      "afterGold": 127,
+      "beforeXP": 3377,
+      "afterXP": 3377,
+      "level": 19,
+      "source": "compra/venda/serviço"
+    },
+    {
+      "time": "2026-12-07T02:37:19.562Z",
+      "action": "Vender · Couro",
+      "beforeGold": 127,
+      "afterGold": 136,
+      "beforeXP": 3377,
+      "afterXP": 3377,
+      "level": 19,
+      "source": "compra/venda/serviço"
+    },
+    {
+      "time": "2026-12-07T02:37:19.890Z",
+      "action": "Vender · Couro",
+      "beforeGold": 136,
+      "afterGold": 145,
+      "beforeXP": 3377,
+      "afterXP": 3377,
+      "level": 19,
+      "source": "compra/venda/serviço"
+    },
+    {
+      "time": "2026-12-07T02:37:20.219Z",
+      "action": "Vender · Couro",
+      "beforeGold": 145,
+      "afterGold": 154,
+      "beforeXP": 3377,
+      "afterXP": 3377,
+      "level": 19,
+      "source": "compra/venda/serviço"
+    },
+    {
+      "time": "2026-12-07T02:37:20.567Z",
+      "action": "Vender · Couro",
+      "beforeGold": 154,
+      "afterGold": 163,
+      "beforeXP": 3377,
+      "afterXP": 3377,
+      "level": 19,
+      "source": "compra/venda/serviço"
+    },
+    {
+      "time": "2026-12-07T02:37:20.907Z",
+      "action": "Vender · Couro",
+      "beforeGold": 163,
+      "afterGold": 172,
+      "beforeXP": 3377,
+      "afterXP": 3377,
+      "level": 19,
+      "source": "compra/venda/serviço"
+    },
+    {
+      "time": "2026-12-07T02:37:21.267Z",
+      "action": "Vender · Couro",
+      "beforeGold": 172,
+      "afterGold": 181,
+      "beforeXP": 3377,
+      "afterXP": 3377,
+      "level": 19,
+      "source": "compra/venda/serviço"
+    },
+    {
+      "time": "2026-12-07T02:37:21.602Z",
+      "action": "Vender · Couro",
+      "beforeGold": 181,
+      "afterGold": 190,
+      "beforeXP": 3377,
+      "afterXP": 3377,
+      "level": 19,
+      "source": "compra/venda/serviço"
+    },
+    {
+      "time": "2026-12-07T02:37:21.957Z",
+      "action": "Vender · Couro",
+      "beforeGold": 190,
+      "afterGold": 199,
+      "beforeXP": 3377,
+      "afterXP": 3377,
+      "level": 19,
+      "source": "compra/venda/serviço"
+    },
+    {
+      "time": "2026-12-07T02:37:22.327Z",
+      "action": "Vender · Couro",
+      "beforeGold": 199,
+      "afterGold": 208,
+      "beforeXP": 3377,
+      "afterXP": 3377,
+      "level": 19,
+      "source": "compra/venda/serviço"
+    },
+    {
+      "time": "2026-12-07T02:37:22.670Z",
+      "action": "Vender · Couro",
+      "beforeGold": 208,
+      "afterGold": 217,
+      "beforeXP": 3377,
+      "afterXP": 3377,
+      "level": 19,
+      "source": "compra/venda/serviço"
+    },
+    {
+      "time": "2026-12-07T02:37:23.037Z",
+      "action": "Vender · Couro",
+      "beforeGold": 217,
+      "afterGold": 226,
+      "beforeXP": 3377,
+      "afterXP": 3377,
+      "level": 19,
+      "source": "compra/venda/serviço"
+    },
+    {
+      "time": "2026-12-07T02:37:23.389Z",
+      "action": "Vender · Couro",
+      "beforeGold": 226,
+      "afterGold": 235,
+      "beforeXP": 3377,
+      "afterXP": 3377,
+      "level": 19,
+      "source": "compra/venda/serviço"
+    },
+    {
+      "time": "2026-12-07T02:37:23.737Z",
+      "action": "Vender · Couro",
+      "beforeGold": 235,
+      "afterGold": 244,
+      "beforeXP": 3377,
+      "afterXP": 3377,
+      "level": 19,
+      "source": "compra/venda/serviço"
+    },
+    {
+      "time": "2026-12-07T02:37:24.084Z",
+      "action": "Vender · Couro",
+      "beforeGold": 244,
+      "afterGold": 253,
+      "beforeXP": 3377,
+      "afterXP": 3377,
+      "level": 19,
+      "source": "compra/venda/serviço"
+    },
+    {
+      "time": "2026-12-07T02:37:24.420Z",
+      "action": "Vender · Couro",
+      "beforeGold": 253,
+      "afterGold": 262,
+      "beforeXP": 3377,
+      "afterXP": 3377,
+      "level": 19,
+      "source": "compra/venda/serviço"
+    },
+    {
+      "time": "2026-12-07T02:37:24.769Z",
+      "action": "Vender · Couro",
+      "beforeGold": 262,
+      "afterGold": 271,
+      "beforeXP": 3377,
+      "afterXP": 3377,
+      "level": 19,
+      "source": "compra/venda/serviço"
+    },
+    {
+      "time": "2026-12-07T02:37:25.100Z",
+      "action": "Vender · Couro",
+      "beforeGold": 271,
+      "afterGold": 280,
+      "beforeXP": 3377,
+      "afterXP": 3377,
+      "level": 19,
+      "source": "compra/venda/serviço"
+    },
+    {
+      "time": "2026-12-07T02:37:25.455Z",
+      "action": "Vender · Couro",
+      "beforeGold": 280,
+      "afterGold": 289,
+      "beforeXP": 3377,
+      "afterXP": 3377,
+      "level": 19,
+      "source": "compra/venda/serviço"
+    },
+    {
+      "time": "2026-12-07T02:37:25.822Z",
+      "action": "Vender · Couro",
+      "beforeGold": 289,
+      "afterGold": 298,
+      "beforeXP": 3377,
+      "afterXP": 3377,
+      "level": 19,
+      "source": "compra/venda/serviço"
+    },
+    {
+      "time": "2026-12-07T02:37:26.189Z",
+      "action": "Vender · Couro",
+      "beforeGold": 298,
+      "afterGold": 307,
+      "beforeXP": 3377,
+      "afterXP": 3377,
+      "level": 19,
+      "source": "compra/venda/serviço"
+    },
+    {
+      "time": "2026-12-07T02:37:26.765Z",
+      "action": "Vender · Couro",
+      "beforeGold": 307,
+      "afterGold": 316,
+      "beforeXP": 3377,
+      "afterXP": 3377,
+      "level": 19,
+      "source": "compra/venda/serviço"
+    },
+    {
+      "time": "2026-12-07T02:37:27.490Z",
+      "action": "Vender · Couro",
+      "beforeGold": 316,
+      "afterGold": 325,
+      "beforeXP": 3377,
+      "afterXP": 3377,
+      "level": 19,
+      "source": "compra/venda/serviço"
+    },
+    {
+      "time": "2026-12-07T02:37:27.967Z",
+      "action": "Vender · Couro",
+      "beforeGold": 325,
+      "afterGold": 334,
+      "beforeXP": 3377,
+      "afterXP": 3377,
+      "level": 19,
+      "source": "compra/venda/serviço"
+    },
+    {
+      "time": "2026-12-07T02:37:28.702Z",
+      "action": "Vender · Couro",
+      "beforeGold": 334,
+      "afterGold": 343,
+      "beforeXP": 3377,
+      "afterXP": 3377,
+      "level": 19,
+      "source": "compra/venda/serviço"
+    },
+    {
+      "time": "2026-12-07T02:37:29.173Z",
+      "action": "Vender · Couro",
+      "beforeGold": 343,
+      "afterGold": 352,
+      "beforeXP": 3377,
+      "afterXP": 3377,
+      "level": 19,
+      "source": "compra/venda/serviço"
+    },
+    {
+      "time": "2026-12-07T02:37:29.790Z",
+      "action": "Vender · Couro",
+      "beforeGold": 352,
+      "afterGold": 361,
+      "beforeXP": 3377,
+      "afterXP": 3377,
+      "level": 19,
+      "source": "compra/venda/serviço"
+    },
+    {
+      "time": "2026-12-07T02:37:30.291Z",
+      "action": "Vender · Couro",
+      "beforeGold": 361,
+      "afterGold": 370,
+      "beforeXP": 3377,
+      "afterXP": 3377,
+      "level": 19,
+      "source": "compra/venda/serviço"
+    },
+    {
+      "time": "2026-12-07T02:37:30.748Z",
+      "action": "Vender · Couro",
+      "beforeGold": 370,
+      "afterGold": 379,
+      "beforeXP": 3377,
+      "afterXP": 3377,
+      "level": 19,
+      "source": "compra/venda/serviço"
+    },
+    {
+      "time": "2026-12-07T02:37:31.179Z",
+      "action": "Vender · Couro",
+      "beforeGold": 379,
+      "afterGold": 388,
+      "beforeXP": 3377,
+      "afterXP": 3377,
+      "level": 19,
+      "source": "compra/venda/serviço"
+    },
+    {
+      "time": "2026-12-07T02:37:31.608Z",
+      "action": "Vender · Couro",
+      "beforeGold": 388,
+      "afterGold": 397,
+      "beforeXP": 3377,
+      "afterXP": 3377,
+      "level": 19,
+      "source": "compra/venda/serviço"
+    },
+    {
+      "time": "2026-12-07T02:37:31.993Z",
+      "action": "Vender · Couro",
+      "beforeGold": 397,
+      "afterGold": 406,
+      "beforeXP": 3377,
+      "afterXP": 3377,
+      "level": 19,
+      "source": "compra/venda/serviço"
+    },
+    {
+      "time": "2026-12-07T02:37:32.396Z",
+      "action": "Vender · Couro",
+      "beforeGold": 406,
+      "afterGold": 415,
+      "beforeXP": 3377,
+      "afterXP": 3377,
+      "level": 19,
+      "source": "compra/venda/serviço"
+    },
+    {
+      "time": "2026-12-07T02:37:32.771Z",
+      "action": "Vender · Couro",
+      "beforeGold": 415,
+      "afterGold": 424,
+      "beforeXP": 3377,
+      "afterXP": 3377,
+      "level": 19,
+      "source": "compra/venda/serviço"
+    },
+    {
+      "time": "2026-12-07T02:37:33.140Z",
+      "action": "Vender · Couro",
+      "beforeGold": 424,
+      "afterGold": 433,
+      "beforeXP": 3377,
+      "afterXP": 3377,
+      "level": 19,
+      "source": "compra/venda/serviço"
+    },
+    {
+      "time": "2026-12-07T02:37:41.966Z",
+      "action": "Espada de aço",
+      "beforeGold": 433,
+      "afterGold": 133,
+      "beforeXP": 3377,
+      "afterXP": 3377,
+      "level": 19,
+      "source": "compra/venda/serviço"
+    },
+    {
+      "time": "2026-12-07T02:37:53.848Z",
+      "action": "Reparar Espada de ferro",
+      "beforeGold": 133,
+      "afterGold": 103,
+      "beforeXP": 3377,
+      "afterXP": 3377,
+      "level": 19,
+      "source": "compra/venda/serviço"
+    },
+    {
+      "time": "2026-12-07T02:37:53.886Z",
+      "action": "Reparar Arco básico",
+      "beforeGold": 103,
+      "afterGold": 95,
+      "beforeXP": 3377,
+      "afterXP": 3377,
+      "level": 19,
+      "source": "compra/venda/serviço"
+    },
+    {
+      "time": "2026-12-07T02:44:28.356Z",
+      "action": "Aprender Ice Spike",
+      "beforeGold": 95,
+      "afterGold": 70,
+      "beforeXP": 654,
+      "afterXP": 654,
+      "level": 20,
+      "source": "compra/venda/serviço"
+    },
+    {
+      "time": "2026-12-07T02:44:28.695Z",
+      "action": "Aprender Nova de Gelo",
+      "beforeGold": 70,
+      "afterGold": 45,
+      "beforeXP": 654,
+      "afterXP": 654,
+      "level": 20,
+      "source": "compra/venda/serviço"
+    },
+    {
+      "time": "2026-12-07T02:46:12.944Z",
+      "action": "Derrota e transferência de ouro aos pertences",
+      "beforeGold": 45,
+      "afterGold": 0,
+      "beforeXP": 1714,
+      "afterXP": 0,
+      "level": 20,
+      "source": "turno"
+    },
+    {
+      "time": "2026-12-07T02:51:40.232Z",
+      "action": "Dormir até amanhã",
+      "beforeGold": 0,
+      "afterGold": 102,
+      "beforeXP": 0,
+      "afterXP": 0,
+      "level": 20,
+      "source": "compra/venda/serviço"
+    },
+    {
+      "time": "2026-12-07T02:51:46.916Z",
+      "action": "Pedir recuperação a Anya",
+      "beforeGold": 102,
+      "afterGold": 52,
+      "beforeXP": 0,
+      "afterXP": 0,
+      "level": 20,
+      "source": "compra/venda/serviço"
+    },
+    {
+      "time": "2026-12-07T02:52:28.231Z",
+      "action": "Dormir até amanhã",
+      "beforeGold": 52,
+      "afterGold": 605,
+      "beforeXP": 0,
+      "afterXP": 0,
+      "level": 20,
+      "source": "compra/venda/serviço"
+    },
+    {
+      "time": "2026-12-07T02:52:36.400Z",
+      "action": "Espada de aço",
+      "beforeGold": 605,
+      "afterGold": 305,
+      "beforeXP": 0,
+      "afterXP": 0,
+      "level": 20,
+      "source": "compra/venda/serviço"
+    },
+    {
+      "time": "2026-12-07T02:52:49.366Z",
+      "action": "Espada de ferro",
+      "beforeGold": 305,
+      "afterGold": 185,
+      "beforeXP": 0,
+      "afterXP": 0,
+      "level": 20,
+      "source": "compra/venda/serviço"
+    },
+    {
+      "time": "2026-12-07T03:02:38.046Z",
+      "action": "Reparar Espada de aço",
+      "beforeGold": 185,
+      "afterGold": 113,
+      "beforeXP": 763,
+      "afterXP": 763,
+      "level": 21,
+      "source": "compra/venda/serviço"
+    },
+    {
+      "time": "2026-12-07T03:08:47.537Z",
+      "action": "Derrota e transferência de ouro aos pertences",
+      "beforeGold": 113,
+      "afterGold": 0,
+      "beforeXP": 5087,
+      "afterXP": 0,
+      "level": 21,
+      "source": "turno"
+    },
+    {
+      "time": "2026-12-07T03:08:53.940Z",
+      "action": "Pedir recuperação a Anya",
+      "beforeGold": 0,
+      "afterGold": 63,
+      "beforeXP": 0,
+      "afterXP": 0,
+      "level": 21,
+      "source": "compra/venda/serviço"
+    },
+    {
+      "time": "2026-12-07T03:11:19.617Z",
+      "action": "Vender · Couro",
+      "beforeGold": 63,
+      "afterGold": 72,
+      "beforeXP": 1860,
+      "afterXP": 1860,
+      "level": 21,
+      "source": "compra/venda/serviço"
+    },
+    {
+      "time": "2026-12-07T03:11:19.942Z",
+      "action": "Vender · Couro",
+      "beforeGold": 72,
+      "afterGold": 81,
+      "beforeXP": 1860,
+      "afterXP": 1860,
+      "level": 21,
+      "source": "compra/venda/serviço"
+    },
+    {
+      "time": "2026-12-07T03:11:20.270Z",
+      "action": "Vender · Couro",
+      "beforeGold": 81,
+      "afterGold": 90,
+      "beforeXP": 1860,
+      "afterXP": 1860,
+      "level": 21,
+      "source": "compra/venda/serviço"
+    },
+    {
+      "time": "2026-12-07T03:11:20.591Z",
+      "action": "Vender · Couro",
+      "beforeGold": 90,
+      "afterGold": 99,
+      "beforeXP": 1860,
+      "afterXP": 1860,
+      "level": 21,
+      "source": "compra/venda/serviço"
+    },
+    {
+      "time": "2026-12-07T03:11:20.920Z",
+      "action": "Vender · Couro",
+      "beforeGold": 99,
+      "afterGold": 108,
+      "beforeXP": 1860,
+      "afterXP": 1860,
+      "level": 21,
+      "source": "compra/venda/serviço"
+    },
+    {
+      "time": "2026-12-07T03:11:21.240Z",
+      "action": "Vender · Couro",
+      "beforeGold": 108,
+      "afterGold": 117,
+      "beforeXP": 1860,
+      "afterXP": 1860,
+      "level": 21,
+      "source": "compra/venda/serviço"
+    },
+    {
+      "time": "2026-12-07T03:11:21.575Z",
+      "action": "Vender · Couro",
+      "beforeGold": 117,
+      "afterGold": 126,
+      "beforeXP": 1860,
+      "afterXP": 1860,
+      "level": 21,
+      "source": "compra/venda/serviço"
+    },
+    {
+      "time": "2026-12-07T03:11:21.921Z",
+      "action": "Vender · Couro",
+      "beforeGold": 126,
+      "afterGold": 135,
+      "beforeXP": 1860,
+      "afterXP": 1860,
+      "level": 21,
+      "source": "compra/venda/serviço"
+    },
+    {
+      "time": "2026-12-07T03:11:22.252Z",
+      "action": "Vender · Couro",
+      "beforeGold": 135,
+      "afterGold": 144,
+      "beforeXP": 1860,
+      "afterXP": 1860,
+      "level": 21,
+      "source": "compra/venda/serviço"
+    },
+    {
+      "time": "2026-12-07T03:11:22.582Z",
+      "action": "Vender · Couro",
+      "beforeGold": 144,
+      "afterGold": 153,
+      "beforeXP": 1860,
+      "afterXP": 1860,
+      "level": 21,
+      "source": "compra/venda/serviço"
+    },
+    {
+      "time": "2026-12-07T03:11:22.916Z",
+      "action": "Vender · Couro",
+      "beforeGold": 153,
+      "afterGold": 162,
+      "beforeXP": 1860,
+      "afterXP": 1860,
+      "level": 21,
+      "source": "compra/venda/serviço"
+    },
+    {
+      "time": "2026-12-07T03:11:23.239Z",
+      "action": "Vender · Couro",
+      "beforeGold": 162,
+      "afterGold": 171,
+      "beforeXP": 1860,
+      "afterXP": 1860,
+      "level": 21,
+      "source": "compra/venda/serviço"
+    },
+    {
+      "time": "2026-12-07T03:11:23.567Z",
+      "action": "Vender · Couro",
+      "beforeGold": 171,
+      "afterGold": 180,
+      "beforeXP": 1860,
+      "afterXP": 1860,
+      "level": 21,
+      "source": "compra/venda/serviço"
+    },
+    {
+      "time": "2026-12-07T03:11:24.206Z",
+      "action": "Comprar · Armadura de couro",
+      "beforeGold": 180,
+      "afterGold": 145,
+      "beforeXP": 1860,
+      "afterXP": 1860,
+      "level": 21,
+      "source": "compra/venda/serviço"
+    },
+    {
+      "time": "2026-12-07T03:11:35.924Z",
+      "action": "Reparar Espada de aço",
+      "beforeGold": 145,
+      "afterGold": 70,
+      "beforeXP": 1860,
+      "afterXP": 1860,
+      "level": 21,
+      "source": "compra/venda/serviço"
+    },
+    {
+      "time": "2026-12-07T03:21:28.476Z",
+      "action": "Vender · Couro",
+      "beforeGold": 70,
+      "afterGold": 79,
+      "beforeXP": 441,
+      "afterXP": 441,
+      "level": 22,
+      "source": "compra/venda/serviço"
+    },
+    {
+      "time": "2026-12-07T03:21:28.814Z",
+      "action": "Vender · Couro",
+      "beforeGold": 79,
+      "afterGold": 88,
+      "beforeXP": 441,
+      "afterXP": 441,
+      "level": 22,
+      "source": "compra/venda/serviço"
+    },
+    {
+      "time": "2026-12-07T03:21:29.153Z",
+      "action": "Vender · Couro",
+      "beforeGold": 88,
+      "afterGold": 97,
+      "beforeXP": 441,
+      "afterXP": 441,
+      "level": 22,
+      "source": "compra/venda/serviço"
+    },
+    {
+      "time": "2026-12-07T03:21:29.478Z",
+      "action": "Vender · Couro",
+      "beforeGold": 97,
+      "afterGold": 106,
+      "beforeXP": 441,
+      "afterXP": 441,
+      "level": 22,
+      "source": "compra/venda/serviço"
+    },
+    {
+      "time": "2026-12-07T03:21:29.835Z",
+      "action": "Vender · Couro",
+      "beforeGold": 106,
+      "afterGold": 115,
+      "beforeXP": 441,
+      "afterXP": 441,
+      "level": 22,
+      "source": "compra/venda/serviço"
+    },
+    {
+      "time": "2026-12-07T03:21:30.163Z",
+      "action": "Vender · Couro",
+      "beforeGold": 115,
+      "afterGold": 124,
+      "beforeXP": 441,
+      "afterXP": 441,
+      "level": 22,
+      "source": "compra/venda/serviço"
+    },
+    {
+      "time": "2026-12-07T03:21:30.495Z",
+      "action": "Vender · Couro",
+      "beforeGold": 124,
+      "afterGold": 133,
+      "beforeXP": 441,
+      "afterXP": 441,
+      "level": 22,
+      "source": "compra/venda/serviço"
+    },
+    {
+      "time": "2026-12-07T03:21:30.837Z",
+      "action": "Vender · Couro",
+      "beforeGold": 133,
+      "afterGold": 142,
+      "beforeXP": 441,
+      "afterXP": 441,
+      "level": 22,
+      "source": "compra/venda/serviço"
+    },
+    {
+      "time": "2026-12-07T03:21:31.179Z",
+      "action": "Vender · Couro",
+      "beforeGold": 142,
+      "afterGold": 151,
+      "beforeXP": 441,
+      "afterXP": 441,
+      "level": 22,
+      "source": "compra/venda/serviço"
+    },
+    {
+      "time": "2026-12-07T03:21:31.518Z",
+      "action": "Vender · Couro",
+      "beforeGold": 151,
+      "afterGold": 160,
+      "beforeXP": 441,
+      "afterXP": 441,
+      "level": 22,
+      "source": "compra/venda/serviço"
+    },
+    {
+      "time": "2026-12-07T03:21:31.854Z",
+      "action": "Vender · Couro",
+      "beforeGold": 160,
+      "afterGold": 169,
+      "beforeXP": 441,
+      "afterXP": 441,
+      "level": 22,
+      "source": "compra/venda/serviço"
+    },
+    {
+      "time": "2026-12-07T03:21:32.195Z",
+      "action": "Vender · Couro",
+      "beforeGold": 169,
+      "afterGold": 178,
+      "beforeXP": 441,
+      "afterXP": 441,
+      "level": 22,
+      "source": "compra/venda/serviço"
+    },
+    {
+      "time": "2026-12-07T03:21:32.549Z",
+      "action": "Vender · Couro",
+      "beforeGold": 178,
+      "afterGold": 187,
+      "beforeXP": 441,
+      "afterXP": 441,
+      "level": 22,
+      "source": "compra/venda/serviço"
+    },
+    {
+      "time": "2026-12-07T03:21:44.931Z",
+      "action": "Reparar Espada de aço",
+      "beforeGold": 187,
+      "afterGold": 112,
+      "beforeXP": 441,
+      "afterXP": 441,
+      "level": 22,
+      "source": "compra/venda/serviço"
+    },
+    {
+      "time": "2026-12-07T03:28:02.407Z",
+      "action": "Reparar Espada de aço",
+      "beforeGold": 112,
+      "afterGold": 43,
+      "beforeXP": 5086,
+      "afterXP": 5086,
+      "level": 22,
+      "source": "compra/venda/serviço"
+    },
+    {
+      "time": "2026-12-07T03:28:58.973Z",
+      "action": "Comprar · Semente de trigo",
+      "beforeGold": 43,
+      "afterGold": 38,
+      "beforeXP": 6064,
+      "afterXP": 6064,
+      "level": 22,
+      "source": "compra/venda/serviço"
+    },
+    {
+      "time": "2026-12-07T03:28:59.018Z",
+      "action": "Comprar · Semente de trigo",
+      "beforeGold": 38,
+      "afterGold": 33,
+      "beforeXP": 6064,
+      "afterXP": 6064,
+      "level": 22,
+      "source": "compra/venda/serviço"
+    }
+  ]
+}

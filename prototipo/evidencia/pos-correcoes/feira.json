@@ -1,0 +1,14 @@
+{
+  "wallet": 100,
+  "afterBow": 65,
+  "remaining": 45,
+  "bag": {
+    "item_seed_wheat": 4,
+    "item_seed_carrot": 2,
+    "fertilizer_simple": 1,
+    "item_animal_feed": 5,
+    "item_ammo_arrow_wood": 10
+  },
+  "scene": "town",
+  "day": 1
+}

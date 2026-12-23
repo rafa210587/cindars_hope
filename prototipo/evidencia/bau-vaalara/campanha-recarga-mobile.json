@@ -1,0 +1,69 @@
+{
+  "source": "base-bau.json",
+  "viewport": [
+    390,
+    844
+  ],
+  "rows": [
+    {
+      "action": "Retomada",
+      "day": 602,
+      "gold": 4626,
+      "bag": 153,
+      "chest": 33,
+      "places": 24,
+      "deliveries": 0,
+      "payout": 186000
+    },
+    {
+      "action": "Guardar 7",
+      "day": 602,
+      "gold": 4626,
+      "bag": 146,
+      "chest": 40,
+      "places": 24,
+      "deliveries": 0,
+      "payout": 186000
+    },
+    {
+      "action": "Guardar all",
+      "day": 602,
+      "gold": 4626,
+      "bag": 0,
+      "chest": 186,
+      "places": 24,
+      "deliveries": 0,
+      "payout": 186000
+    },
+    {
+      "action": "Retirar 33",
+      "day": 602,
+      "gold": 4626,
+      "bag": 33,
+      "chest": 153,
+      "places": 24,
+      "deliveries": 0,
+      "payout": 186000
+    },
+    {
+      "action": "Retirar all",
+      "day": 602,
+      "gold": 4626,
+      "bag": 186,
+      "chest": 0,
+      "places": 23,
+      "deliveries": 0,
+      "payout": 186000
+    },
+    {
+      "action": "Segunda recarga",
+      "day": 602,
+      "gold": 4626,
+      "bag": 186,
+      "chest": 0,
+      "places": 23,
+      "deliveries": 0,
+      "payout": 186000
+    }
+  ]
+}

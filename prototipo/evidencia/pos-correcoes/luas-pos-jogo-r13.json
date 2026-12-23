@@ -1,0 +1,126 @@
+{
+  "source": "campanha-45-r12/partida-final.json",
+  "rows": [
+    {
+      "action": "Campanha com aliança de Ithryndor",
+      "day": 589,
+      "hour": 11.666666666666657,
+      "scene": "cave",
+      "gold": 424,
+      "xp": 19349,
+      "level": 60,
+      "points": 0,
+      "ending": "protect",
+      "alliance": true,
+      "dish": 0,
+      "gift": 0,
+      "echoes": []
+    },
+    {
+      "action": "Inscrição e brindes",
+      "day": 602,
+      "hour": 8.166666666666666,
+      "scene": "town",
+      "gold": 424,
+      "xp": 19349,
+      "level": 60,
+      "points": 0,
+      "ending": "protect",
+      "alliance": true,
+      "dish": 1,
+      "gift": 1,
+      "mission": {
+        "kills": 4836,
+        "done": false
+      },
+      "echoes": []
+    },
+    {
+      "action": "Ainda de dia na Fonte",
+      "day": 602,
+      "hour": 8.333333333333332,
+      "scene": "town",
+      "gold": 424,
+      "xp": 19349,
+      "level": 60,
+      "points": 0,
+      "ending": "protect",
+      "alliance": true,
+      "dish": 1,
+      "gift": 1,
+      "mission": {
+        "kills": 4836,
+        "done": false
+      },
+      "echoes": []
+    },
+    {
+      "action": "Dois ecos persistiram",
+      "day": 602,
+      "hour": 18.333333333333332,
+      "scene": "town",
+      "gold": 424,
+      "xp": 19349,
+      "level": 60,
+      "points": 0,
+      "ending": "protect",
+      "alliance": true,
+      "dish": 1,
+      "gift": 1,
+      "mission": {
+        "kills": 4836,
+        "done": false
+      },
+      "echoes": [
+        "echo/Alihana",
+        "echo/Senya"
+      ]
+    },
+    {
+      "action": "Três ecos na barraca",
+      "day": 602,
+      "hour": 18.333333333333332,
+      "scene": "town",
+      "gold": 424,
+      "xp": 19349,
+      "level": 60,
+      "points": 0,
+      "ending": "protect",
+      "alliance": true,
+      "dish": 1,
+      "gift": 1,
+      "mission": {
+        "kills": 4836,
+        "done": false
+      },
+      "echoes": [
+        "echo/Alihana",
+        "echo/Senya",
+        "echo/Nyx"
+      ]
+    },
+    {
+      "action": "Recompensa após recarga",
+      "day": 602,
+      "hour": 18.5,
+      "scene": "town",
+      "gold": 474,
+      "xp": 19439,
+      "level": 60,
+      "points": 0,
+      "ending": "protect",
+      "alliance": true,
+      "dish": 1,
+      "gift": 1,
+      "mission": {
+        "kills": 4836,
+        "done": true
+      },
+      "echoes": [
+        "echo/Alihana",
+        "echo/Senya",
+        "echo/Nyx"
+      ]
+    }
+  ]
+}

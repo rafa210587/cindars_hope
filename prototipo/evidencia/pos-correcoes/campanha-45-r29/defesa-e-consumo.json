@@ -1,0 +1,149 @@
+{
+  "method": "Comandos por janela de quinze minutos. Impactos por arma equipada no piso observado. Deflexões sem marca de guarda têm causa indeterminada. A variação de PV no intervalo da poção pode incluir dano simultâneo.",
+  "groups": [
+    {
+      "phase": "espada",
+      "weapon": "weapon_sword_steel",
+      "directionalGuardInputs": 45,
+      "dodgeCommands": 202,
+      "dodgeFeedback": 202,
+      "guardedWithDamage": 28,
+      "guardedWithoutDamage": 2,
+      "otherDeflections": 175,
+      "observedGuardExamples": [
+        {
+          "run": 182,
+          "floor": 95,
+          "creature": "enemy_draconic_ashspitter",
+          "art": "action_draconic_ashspitter_ember_cloud",
+          "kind": "impact",
+          "damage": 7
+        },
+        {
+          "run": 182,
+          "floor": 96,
+          "creature": "enemy_ninrorin_void_acolyte",
+          "art": "action_nyx_shade_elemental_melee",
+          "kind": "impact",
+          "damage": 2
+        }
+      ],
+      "potionCount": 31,
+      "netHpAcrossPotionInputs": 1291,
+      "fastestSameFloorPotionIntervalMs": 641,
+      "intervalsUnderFourSeconds": 5
+    },
+    {
+      "phase": "arco",
+      "weapon": "weapon_bow_meteoric",
+      "directionalGuardInputs": 0,
+      "dodgeCommands": 149,
+      "dodgeFeedback": 149,
+      "guardedWithDamage": 0,
+      "guardedWithoutDamage": 0,
+      "otherDeflections": 117,
+      "observedGuardExamples": [],
+      "potionCount": 63,
+      "netHpAcrossPotionInputs": 2918,
+      "fastestSameFloorPotionIntervalMs": 965,
+      "intervalsUnderFourSeconds": 24
+    },
+    {
+      "phase": "magia",
+      "weapon": "weapon_staff_meteoric",
+      "directionalGuardInputs": 0,
+      "dodgeCommands": 98,
+      "dodgeFeedback": 98,
+      "guardedWithDamage": 0,
+      "guardedWithoutDamage": 0,
+      "otherDeflections": 118,
+      "observedGuardExamples": [],
+      "potionCount": 84,
+      "netHpAcrossPotionInputs": 3789,
+      "fastestSameFloorPotionIntervalMs": 332,
+      "intervalsUnderFourSeconds": 38
+    }
+  ],
+  "festival": [
+    {
+      "timestamp": "2026-12-08T07:20:36.184Z",
+      "activeMs": 18535,
+      "action": "Visita ao estande do festival",
+      "day": 1519,
+      "festival": "Festival da Colheita",
+      "panel": "festival",
+      "enrolled": true,
+      "gift": false,
+      "feedback": "Inscrição feita. Entregue uma colheita dourada"
+    },
+    {
+      "timestamp": "2026-12-08T07:37:00.211Z",
+      "activeMs": 709567,
+      "action": "Visita ao estande do festival",
+      "day": 1533,
+      "festival": "Festival dos Véus",
+      "panel": "festival",
+      "enrolled": true,
+      "gift": false,
+      "feedback": "Inscrição feita. Compre o véu na feira"
+    },
+    {
+      "timestamp": "2026-12-08T07:59:29.023Z",
+      "activeMs": 1657186,
+      "action": "Visita ao estande do festival",
+      "day": 1554,
+      "festival": "Festival da Vigília",
+      "panel": "festival",
+      "enrolled": true,
+      "gift": false,
+      "feedback": "Inscrição feita. Faça uma vigília junto à Fonte"
+    },
+    {
+      "timestamp": "2026-12-08T08:12:02.462Z",
+      "activeMs": 2197539,
+      "action": "Visita ao estande do festival",
+      "day": 1568,
+      "festival": "Festival do Ano Novo",
+      "panel": "festival",
+      "enrolled": true,
+      "gift": false,
+      "feedback": "Inscrição feita. Presenteie cinco moradores diferentes"
+    },
+    {
+      "timestamp": "2026-12-08T08:17:25.048Z",
+      "activeMs": 2424412,
+      "action": "Visita ao estande do festival",
+      "day": 1575,
+      "festival": "Festival do Plantio",
+      "panel": "festival",
+      "enrolled": true,
+      "gift": false,
+      "feedback": "Chegada · Cindar’s Hope"
+    }
+  ],
+  "conversation": [
+    {
+      "timestamp": "2026-12-08T07:41:59.377Z",
+      "activeMs": 920982,
+      "action": "Entrega da colheita ao morador",
+      "day": 1536,
+      "talk": "Conversar com Ser Alaric Veyr",
+      "gift": "Presentear · Uva Brigandini",
+      "before": {
+        "id": "npc_alaric",
+        "value": 24
+      },
+      "spoken": {
+        "id": "npc_alaric",
+        "value": 25
+      },
+      "after": {
+        "id": "npc_alaric",
+        "value": 27
+      },
+      "grapesBefore": 12,
+      "grapesAfter": 11,
+      "feedback": "Ser Alaric Veyr · amizade +2."
+    }
+  ]
+}

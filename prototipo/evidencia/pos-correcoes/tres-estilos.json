@@ -1,0 +1,412 @@
+[
+  {
+    "style": "espada",
+    "before": {
+      "weapon": "weapon_sword_iron",
+      "hp": 100,
+      "targetHp": 100,
+      "mana": 100,
+      "energy": 100,
+      "arrows": 0,
+      "dead": false,
+      "level": 1,
+      "xp": 0
+    },
+    "actions": [
+      {
+        "weapon": "weapon_sword_iron",
+        "hp": 100,
+        "targetHp": 78,
+        "mana": 100,
+        "energy": 92,
+        "arrows": 0,
+        "dead": false,
+        "level": 1,
+        "xp": 0,
+        "feedback": "Goblin Scrounger · −22 PV"
+      },
+      {
+        "weapon": "weapon_sword_iron",
+        "hp": 100,
+        "targetHp": 52,
+        "mana": 100,
+        "energy": 84.98640000009537,
+        "arrows": 0,
+        "dead": false,
+        "level": 1,
+        "xp": 0,
+        "feedback": "Goblin Scrounger · −26 PV"
+      },
+      {
+        "weapon": "weapon_sword_iron",
+        "hp": 100,
+        "targetHp": 30,
+        "mana": 100,
+        "energy": 77.88540000009539,
+        "arrows": 0,
+        "dead": false,
+        "level": 1,
+        "xp": 0,
+        "feedback": "Goblin Scrounger · −22 PV"
+      },
+      {
+        "weapon": "weapon_sword_iron",
+        "hp": 100,
+        "targetHp": 8,
+        "mana": 100,
+        "energy": 70.78619999980928,
+        "arrows": 0,
+        "dead": false,
+        "level": 1,
+        "xp": 0,
+        "feedback": "Goblin Scrounger · −22 PV"
+      },
+      {
+        "weapon": "weapon_sword_iron",
+        "hp": 100,
+        "targetHp": 0,
+        "mana": 100,
+        "energy": 63.686199999809276,
+        "arrows": 0,
+        "dead": false,
+        "level": 1,
+        "xp": 8,
+        "feedback": "Goblin Scrounger derrotado · +8 XP"
+      }
+    ]
+  },
+  {
+    "style": "arco",
+    "before": {
+      "weapon": "weapon_bow_wood",
+      "hp": 100,
+      "targetHp": 100,
+      "mana": 100,
+      "energy": 100,
+      "arrows": 19,
+      "dead": false,
+      "level": 1,
+      "xp": 0,
+      "feedback": "Flecha básica equipado."
+    },
+    "actions": [
+      {
+        "weapon": "weapon_bow_wood",
+        "hp": 100,
+        "targetHp": 83,
+        "mana": 100,
+        "energy": 94,
+        "arrows": 18,
+        "dead": false,
+        "level": 1,
+        "xp": 0,
+        "feedback": "Goblin Scrounger · −17 PV"
+      },
+      {
+        "weapon": "weapon_bow_wood",
+        "hp": 100,
+        "targetHp": 83,
+        "mana": 100,
+        "energy": 94.8422000002861,
+        "arrows": 18,
+        "dead": false,
+        "level": 1,
+        "xp": 0,
+        "feedback": "Recarga · 0.0 s"
+      },
+      {
+        "weapon": "weapon_bow_wood",
+        "hp": 100,
+        "targetHp": 63,
+        "mana": 100,
+        "energy": 90.0072000002861,
+        "arrows": 17,
+        "dead": false,
+        "level": 1,
+        "xp": 0,
+        "feedback": "Goblin Scrounger · −20 PV"
+      },
+      {
+        "weapon": "weapon_bow_wood",
+        "hp": 100,
+        "targetHp": 46,
+        "mana": 100,
+        "energy": 85.21840000009536,
+        "arrows": 16,
+        "dead": false,
+        "level": 1,
+        "xp": 0,
+        "feedback": "Goblin Scrounger · −17 PV"
+      },
+      {
+        "weapon": "weapon_bow_wood",
+        "hp": 100,
+        "targetHp": 29,
+        "mana": 100,
+        "energy": 80.41480000019072,
+        "arrows": 15,
+        "dead": false,
+        "level": 1,
+        "xp": 0,
+        "feedback": "Goblin Scrounger · −17 PV"
+      },
+      {
+        "weapon": "weapon_bow_wood",
+        "hp": 100,
+        "targetHp": 12,
+        "mana": 100,
+        "energy": 75.60740000009534,
+        "arrows": 14,
+        "dead": false,
+        "level": 1,
+        "xp": 0,
+        "feedback": "Goblin Scrounger · −17 PV"
+      },
+      {
+        "weapon": "weapon_bow_wood",
+        "hp": 100,
+        "targetHp": 0,
+        "mana": 100,
+        "energy": 70.80699999999997,
+        "arrows": 13,
+        "dead": false,
+        "level": 1,
+        "xp": 8,
+        "feedback": "Goblin Scrounger derrotado · +8 XP"
+      }
+    ]
+  },
+  {
+    "style": "magia",
+    "before": {
+      "weapon": "weapon_staff_oak",
+      "hp": 100,
+      "targetHp": 100,
+      "mana": 100,
+      "energy": 100,
+      "arrows": 0,
+      "dead": false,
+      "level": 1,
+      "xp": 0,
+      "feedback": "Cajado de carvalho na mão principal."
+    },
+    "actions": [
+      {
+        "weapon": "weapon_staff_oak",
+        "hp": 100,
+        "targetHp": 100,
+        "mana": 92,
+        "energy": 100,
+        "arrows": 0,
+        "dead": false,
+        "level": 1,
+        "xp": 0,
+        "feedback": "Projetil Arcano · conjurando"
+      },
+      {
+        "weapon": "weapon_staff_oak",
+        "hp": 100,
+        "targetHp": 88,
+        "mana": 92.39575999984743,
+        "energy": 100,
+        "arrows": 0,
+        "dead": false,
+        "level": 1,
+        "xp": 0,
+        "feedback": "Recarga · 0.3 s"
+      },
+      {
+        "weapon": "weapon_staff_oak",
+        "hp": 100,
+        "targetHp": 88,
+        "mana": 84.75455999984743,
+        "energy": 100,
+        "arrows": 0,
+        "dead": false,
+        "level": 1,
+        "xp": 0,
+        "feedback": "Projetil Arcano · conjurando"
+      },
+      {
+        "weapon": "weapon_staff_oak",
+        "hp": 100,
+        "targetHp": 76,
+        "mana": 85.11551999988558,
+        "energy": 100,
+        "arrows": 0,
+        "dead": false,
+        "level": 1,
+        "xp": 0,
+        "feedback": "Recarga · 0.3 s"
+      },
+      {
+        "weapon": "weapon_staff_oak",
+        "hp": 100,
+        "targetHp": 76,
+        "mana": 77.59391999988557,
+        "energy": 100,
+        "arrows": 0,
+        "dead": false,
+        "level": 1,
+        "xp": 0,
+        "feedback": "Projetil Arcano · conjurando"
+      },
+      {
+        "weapon": "weapon_staff_oak",
+        "hp": 100,
+        "targetHp": 64,
+        "mana": 77.95655999984743,
+        "energy": 100,
+        "arrows": 0,
+        "dead": false,
+        "level": 1,
+        "xp": 0,
+        "feedback": "Recarga · 0.3 s"
+      },
+      {
+        "weapon": "weapon_staff_oak",
+        "hp": 100,
+        "targetHp": 64,
+        "mana": 70.31415999984743,
+        "energy": 100,
+        "arrows": 0,
+        "dead": false,
+        "level": 1,
+        "xp": 0,
+        "feedback": "Projetil Arcano · conjurando"
+      },
+      {
+        "weapon": "weapon_staff_oak",
+        "hp": 97,
+        "targetHp": 52,
+        "mana": 71.03440000000002,
+        "energy": 100,
+        "arrows": 0,
+        "dead": false,
+        "level": 1,
+        "xp": 0,
+        "feedback": "Recarga · 0.2 s"
+      },
+      {
+        "weapon": "weapon_staff_oak",
+        "hp": 97,
+        "targetHp": 52,
+        "mana": 63.15463999996187,
+        "energy": 100,
+        "arrows": 0,
+        "dead": false,
+        "level": 1,
+        "xp": 0,
+        "feedback": "Projetil Arcano · conjurando"
+      },
+      {
+        "weapon": "weapon_staff_oak",
+        "hp": 97,
+        "targetHp": 40,
+        "mana": 63.519279999923725,
+        "energy": 100,
+        "arrows": 0,
+        "dead": false,
+        "level": 1,
+        "xp": 0,
+        "feedback": "Recarga · 0.3 s"
+      },
+      {
+        "weapon": "weapon_staff_oak",
+        "hp": 97,
+        "targetHp": 40,
+        "mana": 55.87527999992373,
+        "energy": 100,
+        "arrows": 0,
+        "dead": false,
+        "level": 1,
+        "xp": 0,
+        "feedback": "Projetil Arcano · conjurando"
+      },
+      {
+        "weapon": "weapon_staff_oak",
+        "hp": 97,
+        "targetHp": 28,
+        "mana": 56.35607999992372,
+        "energy": 100,
+        "arrows": 0,
+        "dead": false,
+        "level": 1,
+        "xp": 0,
+        "feedback": "Recarga · 0.2 s"
+      },
+      {
+        "weapon": "weapon_staff_oak",
+        "hp": 97,
+        "targetHp": 28,
+        "mana": 48.72511999988557,
+        "energy": 100,
+        "arrows": 0,
+        "dead": false,
+        "level": 1,
+        "xp": 0,
+        "feedback": "Projetil Arcano · conjurando"
+      },
+      {
+        "weapon": "weapon_staff_oak",
+        "hp": 94,
+        "targetHp": 16,
+        "mana": 49.08055999984743,
+        "energy": 100,
+        "arrows": 0,
+        "dead": false,
+        "level": 1,
+        "xp": 0,
+        "feedback": "Recarga · 0.4 s"
+      },
+      {
+        "weapon": "weapon_staff_oak",
+        "hp": 94,
+        "targetHp": 16,
+        "mana": 41.43815999984743,
+        "energy": 100,
+        "arrows": 0,
+        "dead": false,
+        "level": 1,
+        "xp": 0,
+        "feedback": "Projetil Arcano · conjurando"
+      },
+      {
+        "weapon": "weapon_staff_oak",
+        "hp": 94,
+        "targetHp": 4,
+        "mana": 41.91431999988558,
+        "energy": 100,
+        "arrows": 0,
+        "dead": false,
+        "level": 1,
+        "xp": 0,
+        "feedback": "Recarga · 0.2 s"
+      },
+      {
+        "weapon": "weapon_staff_oak",
+        "hp": 94,
+        "targetHp": 4,
+        "mana": 34.28567999992373,
+        "energy": 100,
+        "arrows": 0,
+        "dead": false,
+        "level": 1,
+        "xp": 0,
+        "feedback": "Projetil Arcano · conjurando"
+      },
+      {
+        "weapon": "weapon_staff_oak",
+        "hp": 94,
+        "targetHp": 0,
+        "mana": 34.648400000000024,
+        "energy": 100,
+        "arrows": 0,
+        "dead": false,
+        "level": 1,
+        "xp": 8,
+        "feedback": "Recarga · 0.3 s"
+      }
+    ]
+  }
+]

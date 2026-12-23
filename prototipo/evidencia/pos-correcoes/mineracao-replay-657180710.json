@@ -1,0 +1,709 @@
+[
+  {
+    "action": "Chegada pela fazenda",
+    "hp": 100,
+    "dead": false,
+    "kills": {},
+    "range": 292.65679558144564,
+    "x": 0.21354166666666666,
+    "y": 0.798828125,
+    "day": 1,
+    "scene": "cave",
+    "world": 657180710,
+    "floor": 1,
+    "gold": 100,
+    "energy": 100,
+    "bag": {
+      "item_seed_wheat": 4,
+      "item_seed_carrot": 2,
+      "fertilizer_simple": 1,
+      "item_animal_feed": 5
+    },
+    "pick": 1,
+    "ores": [
+      {
+        "id": "1-1-n0",
+        "type": "resnode_ore_copper_b0",
+        "remaining": 2
+      },
+      {
+        "id": "1-1-n1",
+        "type": "resnode_ore_copper_b0",
+        "remaining": 2
+      },
+      {
+        "id": "1-1-n2",
+        "type": "resnode_ore_iron_b0",
+        "remaining": 3
+      },
+      {
+        "id": "1-1-n3",
+        "type": "resnode_ore_iron_b0",
+        "remaining": 3
+      },
+      {
+        "id": "1-1-n4",
+        "type": "resnode_ore_iron_b0",
+        "remaining": 3
+      },
+      {
+        "id": "1-1-n5",
+        "type": "resnode_ore_iron_b0",
+        "remaining": 3
+      }
+    ],
+    "feedback": "Chegada · Caverna"
+  },
+  {
+    "action": "Conferência de aproximação",
+    "hp": 97,
+    "dead": false,
+    "kills": {
+      "enemy_goblin_grashnaar_scavenger": 4
+    },
+    "range": 134.69800920785556,
+    "x": 0.25,
+    "y": 0.5466932508680554,
+    "day": 1,
+    "scene": "cave",
+    "world": 657180710,
+    "floor": 1,
+    "gold": 100,
+    "energy": 67.70180000019074,
+    "bag": {
+      "item_seed_wheat": 4,
+      "item_seed_carrot": 2,
+      "fertilizer_simple": 1,
+      "item_animal_feed": 5,
+      "item_material_leather": 6,
+      "item_material_copper_ore": 1,
+      "item_material_fiber": 1,
+      "item_material_iron_ore": 1
+    },
+    "pick": 1,
+    "ores": [
+      {
+        "id": "1-1-n0",
+        "type": "resnode_ore_copper_b0",
+        "remaining": 2
+      },
+      {
+        "id": "1-1-n1",
+        "type": "resnode_ore_copper_b0",
+        "remaining": 2
+      },
+      {
+        "id": "1-1-n2",
+        "type": "resnode_ore_iron_b0",
+        "remaining": 3
+      },
+      {
+        "id": "1-1-n3",
+        "type": "resnode_ore_iron_b0",
+        "remaining": 3
+      },
+      {
+        "id": "1-1-n4",
+        "type": "resnode_ore_iron_b0",
+        "remaining": 3
+      },
+      {
+        "id": "1-1-n5",
+        "type": "resnode_ore_iron_b0",
+        "remaining": 3
+      }
+    ],
+    "feedback": "Goblin Grashnaar Scavenger derrotado · +13 XP"
+  },
+  {
+    "action": "Veio de Cobre",
+    "hp": 95,
+    "dead": false,
+    "kills": {
+      "enemy_goblin_grashnaar_scavenger": 4
+    },
+    "range": 91.80188636712873,
+    "x": 0.17267565160134887,
+    "y": 0.2451245885131344,
+    "day": 1,
+    "scene": "cave",
+    "world": 657180710,
+    "floor": 1,
+    "gold": 100,
+    "energy": 79.01559999990471,
+    "bag": {
+      "item_seed_wheat": 4,
+      "item_seed_carrot": 2,
+      "fertilizer_simple": 1,
+      "item_animal_feed": 5,
+      "item_material_leather": 6,
+      "item_material_copper_ore": 1,
+      "item_material_fiber": 1,
+      "item_material_iron_ore": 1
+    },
+    "pick": 1,
+    "ores": [
+      {
+        "id": "1-1-n0",
+        "type": "resnode_ore_copper_b0",
+        "remaining": 2
+      },
+      {
+        "id": "1-1-n1",
+        "type": "resnode_ore_copper_b0",
+        "remaining": 1
+      },
+      {
+        "id": "1-1-n2",
+        "type": "resnode_ore_iron_b0",
+        "remaining": 3
+      },
+      {
+        "id": "1-1-n3",
+        "type": "resnode_ore_iron_b0",
+        "remaining": 3
+      },
+      {
+        "id": "1-1-n4",
+        "type": "resnode_ore_iron_b0",
+        "remaining": 3
+      },
+      {
+        "id": "1-1-n5",
+        "type": "resnode_ore_iron_b0",
+        "remaining": 3
+      }
+    ],
+    "feedback": "Veio de Cobre · faltam 1 golpes."
+  },
+  {
+    "action": "Veio de Cobre",
+    "hp": 95,
+    "dead": false,
+    "kills": {
+      "enemy_goblin_grashnaar_scavenger": 4,
+      "enemy_cave_bat": 1
+    },
+    "range": 969.842742989064,
+    "x": 0.17267565160134887,
+    "y": 0.2451245885131344,
+    "day": 1,
+    "scene": "cave",
+    "world": 657180710,
+    "floor": 1,
+    "gold": 100,
+    "energy": 67.01559999990471,
+    "bag": {
+      "item_seed_wheat": 4,
+      "item_seed_carrot": 2,
+      "fertilizer_simple": 1,
+      "item_animal_feed": 5,
+      "item_material_leather": 8,
+      "item_material_copper_ore": 2,
+      "item_material_fiber": 1,
+      "item_material_iron_ore": 1,
+      "item_material_sinew": 2,
+      "item_material_stone": 1
+    },
+    "pick": 1,
+    "ores": [
+      {
+        "id": "1-1-n0",
+        "type": "resnode_ore_copper_b0",
+        "remaining": 2
+      },
+      {
+        "id": "1-1-n1",
+        "type": "resnode_ore_copper_b0",
+        "remaining": 0
+      },
+      {
+        "id": "1-1-n2",
+        "type": "resnode_ore_iron_b0",
+        "remaining": 3
+      },
+      {
+        "id": "1-1-n3",
+        "type": "resnode_ore_iron_b0",
+        "remaining": 3
+      },
+      {
+        "id": "1-1-n4",
+        "type": "resnode_ore_iron_b0",
+        "remaining": 3
+      },
+      {
+        "id": "1-1-n5",
+        "type": "resnode_ore_iron_b0",
+        "remaining": 3
+      }
+    ],
+    "feedback": "Veio extraído · Copper Ore"
+  },
+  {
+    "action": "Conferência de aproximação",
+    "hp": 95,
+    "dead": false,
+    "kills": {
+      "enemy_goblin_grashnaar_scavenger": 4,
+      "enemy_cave_bat": 1
+    },
+    "range": 516.4262103945922,
+    "x": 0.34718917462384274,
+    "y": 0.2638888888888889,
+    "day": 1,
+    "scene": "cave",
+    "world": 657180710,
+    "floor": 1,
+    "gold": 100,
+    "energy": 76.01839999961858,
+    "bag": {
+      "item_seed_wheat": 4,
+      "item_seed_carrot": 2,
+      "fertilizer_simple": 1,
+      "item_animal_feed": 5,
+      "item_material_leather": 8,
+      "item_material_copper_ore": 2,
+      "item_material_fiber": 1,
+      "item_material_iron_ore": 1,
+      "item_material_sinew": 2,
+      "item_material_stone": 1
+    },
+    "pick": 1,
+    "ores": [
+      {
+        "id": "1-1-n0",
+        "type": "resnode_ore_copper_b0",
+        "remaining": 2
+      },
+      {
+        "id": "1-1-n1",
+        "type": "resnode_ore_copper_b0",
+        "remaining": 0
+      },
+      {
+        "id": "1-1-n2",
+        "type": "resnode_ore_iron_b0",
+        "remaining": 3
+      },
+      {
+        "id": "1-1-n3",
+        "type": "resnode_ore_iron_b0",
+        "remaining": 3
+      },
+      {
+        "id": "1-1-n4",
+        "type": "resnode_ore_iron_b0",
+        "remaining": 3
+      },
+      {
+        "id": "1-1-n5",
+        "type": "resnode_ore_iron_b0",
+        "remaining": 3
+      }
+    ],
+    "feedback": "Veio extraído · Copper Ore"
+  },
+  {
+    "action": "Conferência de aproximação",
+    "hp": 88,
+    "dead": false,
+    "kills": {
+      "enemy_goblin_grashnaar_scavenger": 4,
+      "enemy_cave_bat": 1,
+      "enemy_spore_crawler": 5,
+      "enemy_kobold_scout": 4
+    },
+    "range": 90.01765105113458,
+    "x": 0.5951461607284011,
+    "y": 0.35105257442593496,
+    "day": 1,
+    "scene": "cave",
+    "world": 657180710,
+    "floor": 1,
+    "gold": 100,
+    "energy": 9.412799999713908,
+    "bag": {
+      "item_seed_wheat": 4,
+      "item_seed_carrot": 2,
+      "fertilizer_simple": 1,
+      "item_animal_feed": 5,
+      "item_material_leather": 13,
+      "item_material_copper_ore": 2,
+      "item_material_fiber": 4,
+      "item_material_iron_ore": 1,
+      "item_material_sinew": 2,
+      "item_material_stone": 1,
+      "item_material_spores": 5
+    },
+    "pick": 1,
+    "ores": [
+      {
+        "id": "1-1-n0",
+        "type": "resnode_ore_copper_b0",
+        "remaining": 2
+      },
+      {
+        "id": "1-1-n1",
+        "type": "resnode_ore_copper_b0",
+        "remaining": 0
+      },
+      {
+        "id": "1-1-n2",
+        "type": "resnode_ore_iron_b0",
+        "remaining": 3
+      },
+      {
+        "id": "1-1-n3",
+        "type": "resnode_ore_iron_b0",
+        "remaining": 3
+      },
+      {
+        "id": "1-1-n4",
+        "type": "resnode_ore_iron_b0",
+        "remaining": 3
+      },
+      {
+        "id": "1-1-n5",
+        "type": "resnode_ore_iron_b0",
+        "remaining": 3
+      }
+    ],
+    "feedback": "Recarga · 0.2 s"
+  },
+  {
+    "action": "Conferência de aproximação",
+    "hp": 69,
+    "dead": false,
+    "kills": {
+      "enemy_goblin_grashnaar_scavenger": 4,
+      "enemy_cave_bat": 1,
+      "enemy_spore_crawler": 5,
+      "enemy_kobold_scout": 4
+    },
+    "range": 49.835257291739666,
+    "x": 0.8078755885567318,
+    "y": 0.48959116061287544,
+    "day": 1,
+    "scene": "cave",
+    "world": 657180710,
+    "floor": 1,
+    "gold": 100,
+    "energy": 2.017399999618542,
+    "bag": {
+      "item_seed_wheat": 4,
+      "item_seed_carrot": 2,
+      "fertilizer_simple": 1,
+      "item_animal_feed": 5,
+      "item_material_leather": 13,
+      "item_material_copper_ore": 2,
+      "item_material_fiber": 4,
+      "item_material_iron_ore": 1,
+      "item_material_sinew": 2,
+      "item_material_stone": 1,
+      "item_material_spores": 5
+    },
+    "pick": 1,
+    "ores": [
+      {
+        "id": "1-1-n0",
+        "type": "resnode_ore_copper_b0",
+        "remaining": 2
+      },
+      {
+        "id": "1-1-n1",
+        "type": "resnode_ore_copper_b0",
+        "remaining": 0
+      },
+      {
+        "id": "1-1-n2",
+        "type": "resnode_ore_iron_b0",
+        "remaining": 3
+      },
+      {
+        "id": "1-1-n3",
+        "type": "resnode_ore_iron_b0",
+        "remaining": 3
+      },
+      {
+        "id": "1-1-n4",
+        "type": "resnode_ore_iron_b0",
+        "remaining": 3
+      },
+      {
+        "id": "1-1-n5",
+        "type": "resnode_ore_iron_b0",
+        "remaining": 3
+      }
+    ],
+    "feedback": "Guarda erguida."
+  },
+  {
+    "action": "Veio de Cobre",
+    "hp": 58,
+    "dead": false,
+    "kills": {
+      "enemy_goblin_grashnaar_scavenger": 4,
+      "enemy_cave_bat": 1,
+      "enemy_spore_crawler": 5,
+      "enemy_kobold_scout": 4
+    },
+    "range": 32.277354960071094,
+    "x": 0.8842222728587962,
+    "y": 0.5833333333333334,
+    "day": 1,
+    "scene": "cave",
+    "world": 657180710,
+    "floor": 1,
+    "gold": 100,
+    "energy": 2.5263999996185427,
+    "bag": {
+      "item_seed_wheat": 4,
+      "item_seed_carrot": 2,
+      "fertilizer_simple": 1,
+      "item_animal_feed": 5,
+      "item_material_leather": 13,
+      "item_material_copper_ore": 2,
+      "item_material_fiber": 4,
+      "item_material_iron_ore": 1,
+      "item_material_sinew": 2,
+      "item_material_stone": 1,
+      "item_material_spores": 5
+    },
+    "pick": 1,
+    "ores": [
+      {
+        "id": "1-1-n0",
+        "type": "resnode_ore_copper_b0",
+        "remaining": 1
+      },
+      {
+        "id": "1-1-n1",
+        "type": "resnode_ore_copper_b0",
+        "remaining": 0
+      },
+      {
+        "id": "1-1-n2",
+        "type": "resnode_ore_iron_b0",
+        "remaining": 3
+      },
+      {
+        "id": "1-1-n3",
+        "type": "resnode_ore_iron_b0",
+        "remaining": 3
+      },
+      {
+        "id": "1-1-n4",
+        "type": "resnode_ore_iron_b0",
+        "remaining": 3
+      },
+      {
+        "id": "1-1-n5",
+        "type": "resnode_ore_iron_b0",
+        "remaining": 3
+      }
+    ],
+    "feedback": "Veio de Cobre · faltam 1 golpes."
+  },
+  {
+    "action": "Veio de Cobre",
+    "hp": 58,
+    "dead": false,
+    "kills": {
+      "enemy_goblin_grashnaar_scavenger": 4,
+      "enemy_cave_bat": 1,
+      "enemy_spore_crawler": 5,
+      "enemy_kobold_scout": 4
+    },
+    "range": 32.277354960071094,
+    "x": 0.8842222728587962,
+    "y": 0.5833333333333334,
+    "day": 1,
+    "scene": "cave",
+    "world": 657180710,
+    "floor": 1,
+    "gold": 100,
+    "energy": 1.5263999996185427,
+    "bag": {
+      "item_seed_wheat": 4,
+      "item_seed_carrot": 2,
+      "fertilizer_simple": 1,
+      "item_animal_feed": 5,
+      "item_material_leather": 13,
+      "item_material_copper_ore": 3,
+      "item_material_fiber": 4,
+      "item_material_iron_ore": 1,
+      "item_material_sinew": 2,
+      "item_material_stone": 2,
+      "item_material_spores": 5
+    },
+    "pick": 1,
+    "ores": [
+      {
+        "id": "1-1-n0",
+        "type": "resnode_ore_copper_b0",
+        "remaining": 0
+      },
+      {
+        "id": "1-1-n1",
+        "type": "resnode_ore_copper_b0",
+        "remaining": 0
+      },
+      {
+        "id": "1-1-n2",
+        "type": "resnode_ore_iron_b0",
+        "remaining": 3
+      },
+      {
+        "id": "1-1-n3",
+        "type": "resnode_ore_iron_b0",
+        "remaining": 3
+      },
+      {
+        "id": "1-1-n4",
+        "type": "resnode_ore_iron_b0",
+        "remaining": 3
+      },
+      {
+        "id": "1-1-n5",
+        "type": "resnode_ore_iron_b0",
+        "remaining": 3
+      }
+    ],
+    "feedback": "Veio extraído · Copper Ore"
+  },
+  {
+    "action": "Melhoria comprada na oficina",
+    "hp": 58,
+    "dead": false,
+    "kills": {
+      "enemy_goblin_grashnaar_scavenger": 4,
+      "enemy_cave_bat": 1,
+      "enemy_spore_crawler": 5,
+      "enemy_kobold_scout": 4
+    },
+    "range": 9999,
+    "x": 0.705,
+    "y": 0.493,
+    "day": 1,
+    "scene": "farm",
+    "world": 657180710,
+    "floor": 1,
+    "gold": 80,
+    "energy": 1.5263999996185427,
+    "bag": {
+      "item_seed_wheat": 4,
+      "item_seed_carrot": 2,
+      "fertilizer_simple": 1,
+      "item_animal_feed": 5,
+      "item_material_leather": 13,
+      "item_material_copper_ore": 3,
+      "item_material_fiber": 4,
+      "item_material_iron_ore": 1,
+      "item_material_sinew": 2,
+      "item_material_stone": 0,
+      "item_material_spores": 5
+    },
+    "pick": 2,
+    "ores": [
+      {
+        "id": "1-1-n0",
+        "type": "resnode_ore_copper_b0",
+        "remaining": 0
+      },
+      {
+        "id": "1-1-n1",
+        "type": "resnode_ore_copper_b0",
+        "remaining": 0
+      },
+      {
+        "id": "1-1-n2",
+        "type": "resnode_ore_iron_b0",
+        "remaining": 3
+      },
+      {
+        "id": "1-1-n3",
+        "type": "resnode_ore_iron_b0",
+        "remaining": 3
+      },
+      {
+        "id": "1-1-n4",
+        "type": "resnode_ore_iron_b0",
+        "remaining": 3
+      },
+      {
+        "id": "1-1-n5",
+        "type": "resnode_ore_iron_b0",
+        "remaining": 3
+      }
+    ],
+    "feedback": "Picareta grau 2."
+  },
+  {
+    "action": "Retomada",
+    "hp": 58,
+    "dead": false,
+    "kills": {
+      "enemy_goblin_grashnaar_scavenger": 4,
+      "enemy_cave_bat": 1,
+      "enemy_spore_crawler": 5,
+      "enemy_kobold_scout": 4
+    },
+    "range": 9999,
+    "x": 0.705,
+    "y": 0.493,
+    "day": 1,
+    "scene": "farm",
+    "world": 657180710,
+    "floor": 1,
+    "gold": 80,
+    "energy": 1.5263999996185427,
+    "bag": {
+      "item_seed_wheat": 4,
+      "item_seed_carrot": 2,
+      "fertilizer_simple": 1,
+      "item_animal_feed": 5,
+      "item_material_leather": 13,
+      "item_material_copper_ore": 3,
+      "item_material_fiber": 4,
+      "item_material_iron_ore": 1,
+      "item_material_sinew": 2,
+      "item_material_stone": 0,
+      "item_material_spores": 5
+    },
+    "pick": 2,
+    "ores": [
+      {
+        "id": "1-1-n0",
+        "type": "resnode_ore_copper_b0",
+        "remaining": 0
+      },
+      {
+        "id": "1-1-n1",
+        "type": "resnode_ore_copper_b0",
+        "remaining": 0
+      },
+      {
+        "id": "1-1-n2",
+        "type": "resnode_ore_iron_b0",
+        "remaining": 3
+      },
+      {
+        "id": "1-1-n3",
+        "type": "resnode_ore_iron_b0",
+        "remaining": 3
+      },
+      {
+        "id": "1-1-n4",
+        "type": "resnode_ore_iron_b0",
+        "remaining": 3
+      },
+      {
+        "id": "1-1-n5",
+        "type": "resnode_ore_iron_b0",
+        "remaining": 3
+      }
+    ],
+    "feedback": "Picareta grau 2."
+  }
+]

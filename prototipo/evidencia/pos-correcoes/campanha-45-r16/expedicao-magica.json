@@ -1,0 +1,2017 @@
+{
+  "bow": {
+    "shots": [
+      {
+        "run": 46,
+        "floor": 65,
+        "hold": "curto",
+        "consumed": 1,
+        "seconds": 0.3119000000951928,
+        "reach": 175.9146666802052,
+        "feedback": "Disparo Carregado · Clockwork Guard · −15 PV"
+      },
+      {
+        "run": 46,
+        "floor": 65,
+        "hold": "completo",
+        "consumed": 2,
+        "seconds": 1.3597999999547028,
+        "reach": 288,
+        "feedback": "Disparo Carregado · Gnomorin Rune Tinker derrotado · +230 XP"
+      },
+      {
+        "run": 47,
+        "floor": 65,
+        "hold": "completo",
+        "consumed": 1,
+        "seconds": 1.193799999949988,
+        "reach": 288,
+        "feedback": "Disparo Carregado · Runic Warbeast · −25 PV"
+      },
+      {
+        "run": 48,
+        "floor": 65,
+        "hold": "intermediário",
+        "consumed": 1,
+        "seconds": 0.7419000000954838,
+        "reach": 237.07022223580213,
+        "feedback": "Disparo Carregado · Oathless Shade · −21 PV"
+      },
+      {
+        "run": 48,
+        "floor": 65,
+        "hold": "intermediário",
+        "consumed": 1,
+        "seconds": 0.7409999999945285,
+        "reach": 236.94222222144404,
+        "feedback": "Disparo Carregado · Gnomorin Rune Tinker · −21 PV"
+      },
+      {
+        "run": 49,
+        "floor": 65,
+        "hold": "intermediário",
+        "consumed": 1,
+        "seconds": 0.7584000001006643,
+        "reach": 239.4168889032056,
+        "feedback": "Disparo Carregado · Gravedelver Runepriest · −21 PV"
+      }
+    ],
+    "mark": [
+      {
+        "run": 49,
+        "floor": 65,
+        "rank": 3,
+        "target": [
+          "49-65-e24"
+        ],
+        "duration": [
+          10
+        ]
+      },
+      {
+        "run": 51,
+        "floor": 65,
+        "rank": 3,
+        "target": [
+          "51-65-e47"
+        ],
+        "duration": [
+          10
+        ]
+      }
+    ]
+  },
+  "elderMeasurements": [
+    {
+      "id": "38-100/38-100-boss",
+      "species": "enemy_draconic_elder",
+      "illusion": false,
+      "boss": true,
+      "run": 38,
+      "floor": 100,
+      "maxHp": 291,
+      "startHp": 291,
+      "first": 80053.29999995232,
+      "firstClock": 44877.09250001894,
+      "interrupted": false,
+      "hits": 8,
+      "wallMs": 5552,
+      "gameMs": 5551,
+      "weapon": "weapon_sword_steel",
+      "spell": "spell_flame_cone",
+      "feedback": "Draconic Elder derrotado · +4500 XP · Saque aguardando retirada no inventário.",
+      "time": "2026-12-07T17:07:29.263Z",
+      "activeMs": 1048933
+    },
+    {
+      "id": "43-100/43-100-boss",
+      "species": "enemy_draconic_elder",
+      "illusion": false,
+      "boss": true,
+      "run": 43,
+      "floor": 100,
+      "maxHp": 830,
+      "startHp": 830,
+      "first": 257483.09999990463,
+      "firstClock": 45613.92260001975,
+      "interrupted": false,
+      "hits": 20,
+      "wallMs": 25650,
+      "gameMs": 23631,
+      "weapon": "weapon_staff_meteoric",
+      "spell": "spell_ice_spike",
+      "feedback": "Recarga · 0.4 s",
+      "time": "2026-12-07T17:24:20.582Z",
+      "activeMs": 1830657
+    }
+  ],
+  "contactsWithElder": [
+    {
+      "timestamp": "2026-12-07T17:23:56.720Z",
+      "kind": "Magia",
+      "feedback": "Espinho de Gelo · Draconic Elder · −19 PV",
+      "spell": "spell_ice_spike",
+      "weapon": "weapon_staff_meteoric"
+    },
+    {
+      "timestamp": "2026-12-07T17:23:58.283Z",
+      "kind": "Magia",
+      "feedback": "Espinho de Gelo · Draconic Elder · −19 PV",
+      "spell": "spell_ice_spike",
+      "weapon": "weapon_staff_meteoric"
+    },
+    {
+      "timestamp": "2026-12-07T17:24:01.899Z",
+      "kind": "Magia",
+      "feedback": "Espinho de Gelo · Draconic Elder · −15 PV",
+      "spell": "spell_ice_spike",
+      "weapon": "weapon_staff_meteoric"
+    },
+    {
+      "timestamp": "2026-12-07T17:24:05.018Z",
+      "kind": "Magia",
+      "feedback": "Espinho de Gelo · Draconic Elder · −24 PV",
+      "spell": "spell_ice_spike",
+      "weapon": "weapon_staff_meteoric"
+    },
+    {
+      "timestamp": "2026-12-07T17:24:07.799Z",
+      "kind": "Magia",
+      "feedback": "Espinho de Gelo · Draconic Elder · −19 PV",
+      "spell": "spell_ice_spike",
+      "weapon": "weapon_staff_meteoric"
+    },
+    {
+      "timestamp": "2026-12-07T17:24:10.619Z",
+      "kind": "Magia",
+      "feedback": "Espinho de Gelo · Draconic Elder · −45 PV",
+      "spell": "spell_ice_spike",
+      "weapon": "weapon_staff_meteoric"
+    },
+    {
+      "timestamp": "2026-12-07T17:24:12.968Z",
+      "kind": "Ataque",
+      "feedback": "Draconic Elder · −43 PV",
+      "spell": "spell_ice_spike",
+      "weapon": "weapon_staff_meteoric"
+    },
+    {
+      "timestamp": "2026-12-07T17:24:14.122Z",
+      "kind": "Ataque",
+      "feedback": "Draconic Elder · −54 PV",
+      "spell": "spell_ice_spike",
+      "weapon": "weapon_staff_meteoric"
+    },
+    {
+      "timestamp": "2026-12-07T17:24:14.504Z",
+      "kind": "Ataque",
+      "feedback": "Draconic Elder · −54 PV",
+      "spell": "spell_ice_spike",
+      "weapon": "weapon_staff_meteoric"
+    },
+    {
+      "timestamp": "2026-12-07T17:24:15.766Z",
+      "kind": "Ataque",
+      "feedback": "Draconic Elder · −54 PV",
+      "spell": "spell_ice_spike",
+      "weapon": "weapon_staff_meteoric"
+    },
+    {
+      "timestamp": "2026-12-07T17:24:17.188Z",
+      "kind": "Magia",
+      "feedback": "Espinho de Gelo · Draconic Elder · −19 PV",
+      "spell": "spell_ice_spike",
+      "weapon": "weapon_staff_meteoric"
+    },
+    {
+      "timestamp": "2026-12-07T17:24:18.317Z",
+      "kind": "Ataque",
+      "feedback": "Draconic Elder · −56 PV",
+      "spell": "spell_ice_spike",
+      "weapon": "weapon_staff_meteoric"
+    },
+    {
+      "timestamp": "2026-12-07T17:24:19.379Z",
+      "kind": "Ataque",
+      "feedback": "Draconic Elder · −56 PV",
+      "spell": "spell_ice_spike",
+      "weapon": "weapon_staff_meteoric"
+    }
+  ],
+  "season": {
+    "confirmedGrapeHarvests": [
+      {
+        "timestamp": "2026-12-07T17:39:58.197Z",
+        "activeMs": 2507997,
+        "action": "Cuidado na lavoura de inverno",
+        "op": "Colher Uva Brigandini",
+        "day": 762,
+        "hour": 8.333333333333332,
+        "scene": "farm",
+        "before": {
+          "life": 100,
+          "coins": 30954,
+          "xp": 0
+        },
+        "after": {
+          "life": 100,
+          "coins": 30954,
+          "xp": 0
+        },
+        "info": "Colheita guardada na mochila.",
+        "grapesBefore": 0,
+        "grapesAfter": 2
+      }
+    ],
+    "festival": [
+      {
+        "timestamp": "2026-12-07T17:43:29.476Z",
+        "activeMs": 2651129,
+        "action": "Missão da Vigília",
+        "op": "Participar · Festival da Vigília",
+        "day": 770,
+        "hour": 8.333333333333332,
+        "scene": "town",
+        "before": {
+          "life": 100,
+          "coins": 39444,
+          "xp": 0
+        },
+        "after": {
+          "life": 100,
+          "coins": 39444,
+          "xp": 0
+        },
+        "info": "Inscrição feita. Faça uma vigília junto à Fonte",
+        "grapesBefore": 2,
+        "grapesAfter": 2
+      },
+      {
+        "timestamp": "2026-12-07T17:43:48.291Z",
+        "activeMs": 2665793,
+        "action": "Missão da Vigília",
+        "op": "Receber o prato e o presente",
+        "day": 770,
+        "hour": 19.000000000000004,
+        "scene": "town",
+        "before": {
+          "life": 100,
+          "coins": 39444,
+          "xp": 0
+        },
+        "after": {
+          "life": 100,
+          "coins": 39444,
+          "xp": 0
+        },
+        "info": "Você recebeu o prato e o presente de Festival da Vigília.",
+        "grapesBefore": 2,
+        "grapesAfter": 2
+      },
+      {
+        "timestamp": "2026-12-07T17:43:48.660Z",
+        "activeMs": 2666128,
+        "action": "Missão da Vigília",
+        "op": "Entregar · Festival da Vigília",
+        "day": 770,
+        "hour": 19.000000000000004,
+        "scene": "town",
+        "before": {
+          "life": 100,
+          "coins": 39444,
+          "xp": 0
+        },
+        "after": {
+          "life": 100,
+          "coins": 39474,
+          "xp": 70
+        },
+        "info": "Festival concluído · 30 ouro.",
+        "grapesBefore": 2,
+        "grapesAfter": 2
+      }
+    ],
+    "vigil": [
+      {
+        "timestamp": "2026-12-07T17:43:43.275Z",
+        "activeMs": 2660883,
+        "action": "A chama da Vigília",
+        "op": "Velar junto à Fonte",
+        "day": 770,
+        "hour": 18.833333333333336,
+        "scene": "town",
+        "before": {
+          "life": 100,
+          "coins": 39444,
+          "xp": 0
+        },
+        "after": {
+          "life": 100,
+          "coins": 39444,
+          "xp": 0
+        },
+        "info": "A chama da vigília foi acesa.",
+        "grapesBefore": 2,
+        "grapesAfter": 2
+      }
+    ],
+    "catches": [
+      {
+        "timestamp": "2026-12-07T17:43:55.404Z",
+        "activeMs": 2671893,
+        "action": "Peixe da estação após a Vigília",
+        "op": "Recolher a linha",
+        "day": 770,
+        "hour": 19.16666666666667,
+        "scene": "farm",
+        "before": {
+          "life": 100,
+          "coins": 39474,
+          "xp": 70
+        },
+        "after": {
+          "life": 100,
+          "coins": 39474,
+          "xp": 70
+        },
+        "info": "Cedo demais. O peixe escapou.",
+        "grapesBefore": 2,
+        "grapesAfter": 2
+      },
+      {
+        "timestamp": "2026-12-07T17:43:57.009Z",
+        "activeMs": 2672538,
+        "action": "Peixe da estação após a Vigília",
+        "op": "Recolher a linha",
+        "day": 770,
+        "hour": 19.16666666666667,
+        "scene": "farm",
+        "before": {
+          "life": 100,
+          "coins": 39474,
+          "xp": 70
+        },
+        "after": {
+          "life": 100,
+          "coins": 39474,
+          "xp": 70
+        },
+        "info": "Cedo demais. O peixe escapou.",
+        "grapesBefore": 2,
+        "grapesAfter": 2
+      },
+      {
+        "timestamp": "2026-12-07T17:43:58.591Z",
+        "activeMs": 2673184,
+        "action": "Peixe da estação após a Vigília",
+        "op": "Recolher a linha",
+        "day": 770,
+        "hour": 19.16666666666667,
+        "scene": "farm",
+        "before": {
+          "life": 100,
+          "coins": 39474,
+          "xp": 70
+        },
+        "after": {
+          "life": 100,
+          "coins": 39474,
+          "xp": 70
+        },
+        "info": "Cedo demais. O peixe escapou.",
+        "grapesBefore": 2,
+        "grapesAfter": 2
+      },
+      {
+        "timestamp": "2026-12-07T17:44:00.187Z",
+        "activeMs": 2673832,
+        "action": "Peixe da estação após a Vigília",
+        "op": "Recolher a linha",
+        "day": 770,
+        "hour": 19.16666666666667,
+        "scene": "farm",
+        "before": {
+          "life": 100,
+          "coins": 39474,
+          "xp": 70
+        },
+        "after": {
+          "life": 100,
+          "coins": 39474,
+          "xp": 70
+        },
+        "info": "Cedo demais. O peixe escapou.",
+        "grapesBefore": 2,
+        "grapesAfter": 2
+      },
+      {
+        "timestamp": "2026-12-07T17:44:01.760Z",
+        "activeMs": 2674478,
+        "action": "Peixe da estação após a Vigília",
+        "op": "Recolher a linha",
+        "day": 770,
+        "hour": 19.16666666666667,
+        "scene": "farm",
+        "before": {
+          "life": 100,
+          "coins": 39474,
+          "xp": 70
+        },
+        "after": {
+          "life": 100,
+          "coins": 39474,
+          "xp": 70
+        },
+        "info": "Cedo demais. O peixe escapou.",
+        "grapesBefore": 2,
+        "grapesAfter": 2
+      },
+      {
+        "timestamp": "2026-12-07T17:44:03.351Z",
+        "activeMs": 2675120,
+        "action": "Peixe da estação após a Vigília",
+        "op": "Recolher a linha",
+        "day": 770,
+        "hour": 19.16666666666667,
+        "scene": "farm",
+        "before": {
+          "life": 100,
+          "coins": 39474,
+          "xp": 70
+        },
+        "after": {
+          "life": 100,
+          "coins": 39474,
+          "xp": 70
+        },
+        "info": "Cedo demais. O peixe escapou.",
+        "grapesBefore": 2,
+        "grapesAfter": 2
+      },
+      {
+        "timestamp": "2026-12-07T17:44:04.937Z",
+        "activeMs": 2675760,
+        "action": "Peixe da estação após a Vigília",
+        "op": "Recolher a linha",
+        "day": 770,
+        "hour": 19.16666666666667,
+        "scene": "farm",
+        "before": {
+          "life": 100,
+          "coins": 39474,
+          "xp": 70
+        },
+        "after": {
+          "life": 100,
+          "coins": 39474,
+          "xp": 70
+        },
+        "info": "Cedo demais. O peixe escapou.",
+        "grapesBefore": 2,
+        "grapesAfter": 2
+      },
+      {
+        "timestamp": "2026-12-07T17:44:06.533Z",
+        "activeMs": 2676404,
+        "action": "Peixe da estação após a Vigília",
+        "op": "Recolher a linha",
+        "day": 770,
+        "hour": 19.16666666666667,
+        "scene": "farm",
+        "before": {
+          "life": 100,
+          "coins": 39474,
+          "xp": 70
+        },
+        "after": {
+          "life": 100,
+          "coins": 39474,
+          "xp": 70
+        },
+        "info": "Cedo demais. O peixe escapou.",
+        "grapesBefore": 2,
+        "grapesAfter": 2
+      },
+      {
+        "timestamp": "2026-12-07T17:44:08.107Z",
+        "activeMs": 2677054,
+        "action": "Peixe da estação após a Vigília",
+        "op": "Recolher a linha",
+        "day": 770,
+        "hour": 19.16666666666667,
+        "scene": "farm",
+        "before": {
+          "life": 100,
+          "coins": 39474,
+          "xp": 70
+        },
+        "after": {
+          "life": 100,
+          "coins": 39474,
+          "xp": 70
+        },
+        "info": "Cedo demais. O peixe escapou.",
+        "grapesBefore": 2,
+        "grapesAfter": 2
+      },
+      {
+        "timestamp": "2026-12-07T17:44:09.705Z",
+        "activeMs": 2677701,
+        "action": "Peixe da estação após a Vigília",
+        "op": "Recolher a linha",
+        "day": 770,
+        "hour": 19.16666666666667,
+        "scene": "farm",
+        "before": {
+          "life": 100,
+          "coins": 39474,
+          "xp": 70
+        },
+        "after": {
+          "life": 100,
+          "coins": 39474,
+          "xp": 70
+        },
+        "info": "Cedo demais. O peixe escapou.",
+        "grapesBefore": 2,
+        "grapesAfter": 2
+      },
+      {
+        "timestamp": "2026-12-07T17:44:11.288Z",
+        "activeMs": 2678344,
+        "action": "Peixe da estação após a Vigília",
+        "op": "Recolher a linha",
+        "day": 770,
+        "hour": 19.16666666666667,
+        "scene": "farm",
+        "before": {
+          "life": 100,
+          "coins": 39474,
+          "xp": 70
+        },
+        "after": {
+          "life": 100,
+          "coins": 39474,
+          "xp": 70
+        },
+        "info": "Cedo demais. O peixe escapou.",
+        "grapesBefore": 2,
+        "grapesAfter": 2
+      },
+      {
+        "timestamp": "2026-12-07T17:44:12.872Z",
+        "activeMs": 2678983,
+        "action": "Peixe da estação após a Vigília",
+        "op": "Recolher a linha",
+        "day": 770,
+        "hour": 19.16666666666667,
+        "scene": "farm",
+        "before": {
+          "life": 100,
+          "coins": 39474,
+          "xp": 70
+        },
+        "after": {
+          "life": 100,
+          "coins": 39474,
+          "xp": 70
+        },
+        "info": "Cedo demais. O peixe escapou.",
+        "grapesBefore": 2,
+        "grapesAfter": 2
+      },
+      {
+        "timestamp": "2026-12-07T17:44:14.467Z",
+        "activeMs": 2679631,
+        "action": "Peixe da estação após a Vigília",
+        "op": "Recolher a linha",
+        "day": 770,
+        "hour": 19.16666666666667,
+        "scene": "farm",
+        "before": {
+          "life": 100,
+          "coins": 39474,
+          "xp": 70
+        },
+        "after": {
+          "life": 100,
+          "coins": 39474,
+          "xp": 70
+        },
+        "info": "Cedo demais. O peixe escapou.",
+        "grapesBefore": 2,
+        "grapesAfter": 2
+      },
+      {
+        "timestamp": "2026-12-07T17:44:16.057Z",
+        "activeMs": 2680284,
+        "action": "Peixe da estação após a Vigília",
+        "op": "Recolher a linha",
+        "day": 770,
+        "hour": 19.16666666666667,
+        "scene": "farm",
+        "before": {
+          "life": 100,
+          "coins": 39474,
+          "xp": 70
+        },
+        "after": {
+          "life": 100,
+          "coins": 39474,
+          "xp": 70
+        },
+        "info": "Cedo demais. O peixe escapou.",
+        "grapesBefore": 2,
+        "grapesAfter": 2
+      },
+      {
+        "timestamp": "2026-12-07T17:44:17.655Z",
+        "activeMs": 2680931,
+        "action": "Peixe da estação após a Vigília",
+        "op": "Recolher a linha",
+        "day": 770,
+        "hour": 19.16666666666667,
+        "scene": "farm",
+        "before": {
+          "life": 100,
+          "coins": 39474,
+          "xp": 70
+        },
+        "after": {
+          "life": 100,
+          "coins": 39474,
+          "xp": 70
+        },
+        "info": "Cedo demais. O peixe escapou.",
+        "grapesBefore": 2,
+        "grapesAfter": 2
+      },
+      {
+        "timestamp": "2026-12-07T17:44:19.239Z",
+        "activeMs": 2681574,
+        "action": "Peixe da estação após a Vigília",
+        "op": "Recolher a linha",
+        "day": 770,
+        "hour": 19.16666666666667,
+        "scene": "farm",
+        "before": {
+          "life": 100,
+          "coins": 39474,
+          "xp": 70
+        },
+        "after": {
+          "life": 100,
+          "coins": 39474,
+          "xp": 70
+        },
+        "info": "Cedo demais. O peixe escapou.",
+        "grapesBefore": 2,
+        "grapesAfter": 2
+      },
+      {
+        "timestamp": "2026-12-07T17:44:20.836Z",
+        "activeMs": 2682223,
+        "action": "Peixe da estação após a Vigília",
+        "op": "Recolher a linha",
+        "day": 770,
+        "hour": 19.16666666666667,
+        "scene": "farm",
+        "before": {
+          "life": 100,
+          "coins": 39474,
+          "xp": 70
+        },
+        "after": {
+          "life": 100,
+          "coins": 39474,
+          "xp": 70
+        },
+        "info": "Cedo demais. O peixe escapou.",
+        "grapesBefore": 2,
+        "grapesAfter": 2
+      },
+      {
+        "timestamp": "2026-12-07T17:44:22.442Z",
+        "activeMs": 2682868,
+        "action": "Peixe da estação após a Vigília",
+        "op": "Recolher a linha",
+        "day": 770,
+        "hour": 19.16666666666667,
+        "scene": "farm",
+        "before": {
+          "life": 100,
+          "coins": 39474,
+          "xp": 70
+        },
+        "after": {
+          "life": 100,
+          "coins": 39474,
+          "xp": 70
+        },
+        "info": "Cedo demais. O peixe escapou.",
+        "grapesBefore": 2,
+        "grapesAfter": 2
+      },
+      {
+        "timestamp": "2026-12-07T17:44:24.058Z",
+        "activeMs": 2683527,
+        "action": "Peixe da estação após a Vigília",
+        "op": "Recolher a linha",
+        "day": 770,
+        "hour": 19.16666666666667,
+        "scene": "farm",
+        "before": {
+          "life": 100,
+          "coins": 39474,
+          "xp": 70
+        },
+        "after": {
+          "life": 100,
+          "coins": 39474,
+          "xp": 70
+        },
+        "info": "Cedo demais. O peixe escapou.",
+        "grapesBefore": 2,
+        "grapesAfter": 2
+      },
+      {
+        "timestamp": "2026-12-07T17:44:25.655Z",
+        "activeMs": 2684171,
+        "action": "Peixe da estação após a Vigília",
+        "op": "Recolher a linha",
+        "day": 770,
+        "hour": 19.16666666666667,
+        "scene": "farm",
+        "before": {
+          "life": 100,
+          "coins": 39474,
+          "xp": 70
+        },
+        "after": {
+          "life": 100,
+          "coins": 39474,
+          "xp": 70
+        },
+        "info": "Cedo demais. O peixe escapou.",
+        "grapesBefore": 2,
+        "grapesAfter": 2
+      },
+      {
+        "timestamp": "2026-12-07T17:44:27.252Z",
+        "activeMs": 2684815,
+        "action": "Peixe da estação após a Vigília",
+        "op": "Recolher a linha",
+        "day": 770,
+        "hour": 19.16666666666667,
+        "scene": "farm",
+        "before": {
+          "life": 100,
+          "coins": 39474,
+          "xp": 70
+        },
+        "after": {
+          "life": 100,
+          "coins": 39474,
+          "xp": 70
+        },
+        "info": "Cedo demais. O peixe escapou.",
+        "grapesBefore": 2,
+        "grapesAfter": 2
+      },
+      {
+        "timestamp": "2026-12-07T17:44:28.838Z",
+        "activeMs": 2685459,
+        "action": "Peixe da estação após a Vigília",
+        "op": "Recolher a linha",
+        "day": 770,
+        "hour": 19.16666666666667,
+        "scene": "farm",
+        "before": {
+          "life": 100,
+          "coins": 39474,
+          "xp": 70
+        },
+        "after": {
+          "life": 100,
+          "coins": 39474,
+          "xp": 70
+        },
+        "info": "Cedo demais. O peixe escapou.",
+        "grapesBefore": 2,
+        "grapesAfter": 2
+      },
+      {
+        "timestamp": "2026-12-07T17:44:30.420Z",
+        "activeMs": 2686087,
+        "action": "Peixe da estação após a Vigília",
+        "op": "Recolher a linha",
+        "day": 770,
+        "hour": 19.16666666666667,
+        "scene": "farm",
+        "before": {
+          "life": 100,
+          "coins": 39474,
+          "xp": 70
+        },
+        "after": {
+          "life": 100,
+          "coins": 39474,
+          "xp": 70
+        },
+        "info": "Cedo demais. O peixe escapou.",
+        "grapesBefore": 2,
+        "grapesAfter": 2
+      },
+      {
+        "timestamp": "2026-12-07T17:44:32.006Z",
+        "activeMs": 2686730,
+        "action": "Peixe da estação após a Vigília",
+        "op": "Recolher a linha",
+        "day": 770,
+        "hour": 19.16666666666667,
+        "scene": "farm",
+        "before": {
+          "life": 100,
+          "coins": 39474,
+          "xp": 70
+        },
+        "after": {
+          "life": 100,
+          "coins": 39474,
+          "xp": 70
+        },
+        "info": "Cedo demais. O peixe escapou.",
+        "grapesBefore": 2,
+        "grapesAfter": 2
+      },
+      {
+        "timestamp": "2026-12-07T17:44:33.586Z",
+        "activeMs": 2687378,
+        "action": "Peixe da estação após a Vigília",
+        "op": "Recolher a linha",
+        "day": 770,
+        "hour": 19.16666666666667,
+        "scene": "farm",
+        "before": {
+          "life": 100,
+          "coins": 39474,
+          "xp": 70
+        },
+        "after": {
+          "life": 100,
+          "coins": 39474,
+          "xp": 70
+        },
+        "info": "Cedo demais. O peixe escapou.",
+        "grapesBefore": 2,
+        "grapesAfter": 2
+      },
+      {
+        "timestamp": "2026-12-07T17:44:35.174Z",
+        "activeMs": 2688021,
+        "action": "Peixe da estação após a Vigília",
+        "op": "Recolher a linha",
+        "day": 770,
+        "hour": 19.16666666666667,
+        "scene": "farm",
+        "before": {
+          "life": 100,
+          "coins": 39474,
+          "xp": 70
+        },
+        "after": {
+          "life": 100,
+          "coins": 39474,
+          "xp": 70
+        },
+        "info": "Cedo demais. O peixe escapou.",
+        "grapesBefore": 2,
+        "grapesAfter": 2
+      },
+      {
+        "timestamp": "2026-12-07T17:44:36.782Z",
+        "activeMs": 2688667,
+        "action": "Peixe da estação após a Vigília",
+        "op": "Recolher a linha",
+        "day": 770,
+        "hour": 19.16666666666667,
+        "scene": "farm",
+        "before": {
+          "life": 100,
+          "coins": 39474,
+          "xp": 70
+        },
+        "after": {
+          "life": 100,
+          "coins": 39474,
+          "xp": 70
+        },
+        "info": "Cedo demais. O peixe escapou.",
+        "grapesBefore": 2,
+        "grapesAfter": 2
+      },
+      {
+        "timestamp": "2026-12-07T17:44:38.369Z",
+        "activeMs": 2689314,
+        "action": "Peixe da estação após a Vigília",
+        "op": "Recolher a linha",
+        "day": 770,
+        "hour": 19.16666666666667,
+        "scene": "farm",
+        "before": {
+          "life": 100,
+          "coins": 39474,
+          "xp": 70
+        },
+        "after": {
+          "life": 100,
+          "coins": 39474,
+          "xp": 70
+        },
+        "info": "Cedo demais. O peixe escapou.",
+        "grapesBefore": 2,
+        "grapesAfter": 2
+      }
+    ]
+  },
+  "method": "Uma campanha no Chromium, com entradas de teclado, ponteiro e controles da interface. Os andares explorados e as tentativas são registrados por run. A comparação de equipamento na ficha preserva o personagem, os combates atravessam populações distintas.",
+  "source": "../campanha-45-r15/partida-final.json",
+  "current": {
+    "activeMs": 2700181.482300009,
+    "world": 1492271417,
+    "run": 59,
+    "floor": 1,
+    "scene": "farm",
+    "level": 63,
+    "xp": 70,
+    "gold": 39474
+  },
+  "rollback": [
+    {
+      "kind": "rollback",
+      "timestamp": "2026-12-07T16:52:30.478Z",
+      "sourceCheckpoint": "2026-12-07T16:51:50.417Z",
+      "sourceActiveMs": 508023.2831,
+      "discardedMs": 3918.7168999999994,
+      "reason": "A derrota interrompeu o menu de salvar; retomada do último checkpoint persistido."
+    },
+    {
+      "kind": "rollback",
+      "timestamp": "2026-12-07T17:04:16.415Z",
+      "sourceCheckpoint": "2026-12-07T17:04:01.484Z",
+      "sourceActiveMs": 913417.1205000005,
+      "discardedMs": 0,
+      "reason": "A derrota interrompeu a escolha de rota antes do próximo checkpoint."
+    },
+    {
+      "kind": "rollback",
+      "timestamp": "2026-12-07T17:43:10.281Z",
+      "sourceCheckpoint": "2026-12-07T17:42:47.274Z",
+      "sourceActiveMs": 2642239.1656000065,
+      "discardedMs": 2531.8343999935314,
+      "reason": "O mapa nomeia a barraca pelo festival ativo. Corrigido o destino para Festival da Vigília."
+    }
+  ],
+  "finalBossCredit": {
+    "boss_vel_karaum": [
+      1,
+      1
+    ],
+    "boss_cindrathel": [
+      1,
+      1
+    ],
+    "boss_archivist_of_silence": [
+      1,
+      1
+    ],
+    "enemy_draconic_elder": [
+      1,
+      3
+    ]
+  },
+  "guardian": [
+    {
+      "run": 34,
+      "floor": 100,
+      "spawnObservedHP": 291,
+      "minHP": 291,
+      "phases": [
+        1
+      ],
+      "first": "2026-12-07T16:55:20.356Z",
+      "kill": null
+    },
+    {
+      "run": 35,
+      "floor": 100,
+      "spawnObservedHP": 291,
+      "minHP": 291,
+      "phases": [
+        1
+      ],
+      "first": "2026-12-07T16:57:05.472Z",
+      "kill": null
+    },
+    {
+      "run": 36,
+      "floor": 100,
+      "spawnObservedHP": 291,
+      "minHP": 291,
+      "phases": [
+        1
+      ],
+      "first": "2026-12-07T16:58:42.929Z",
+      "kill": null
+    },
+    {
+      "run": 38,
+      "floor": 100,
+      "spawnObservedHP": 291,
+      "minHP": 0,
+      "phases": [
+        1,
+        3,
+        4
+      ],
+      "first": "2026-12-07T17:07:13.756Z",
+      "kill": "2026-12-07T17:13:03.095Z"
+    },
+    {
+      "run": 39,
+      "floor": 100,
+      "spawnObservedHP": 830,
+      "minHP": 830,
+      "phases": [
+        1
+      ],
+      "first": "2026-12-07T17:14:15.607Z",
+      "kill": null
+    },
+    {
+      "run": 40,
+      "floor": 100,
+      "spawnObservedHP": 830,
+      "minHP": 830,
+      "phases": [
+        1
+      ],
+      "first": "2026-12-07T17:16:59.083Z",
+      "kill": null
+    },
+    {
+      "run": 41,
+      "floor": 100,
+      "spawnObservedHP": 830,
+      "minHP": 830,
+      "phases": [
+        1
+      ],
+      "first": "2026-12-07T17:19:26.996Z",
+      "kill": null
+    },
+    {
+      "run": 42,
+      "floor": 100,
+      "spawnObservedHP": 830,
+      "minHP": 830,
+      "phases": [
+        1
+      ],
+      "first": "2026-12-07T17:21:23.818Z",
+      "kill": null
+    },
+    {
+      "run": 43,
+      "floor": 100,
+      "spawnObservedHP": 830,
+      "minHP": 0,
+      "phases": [
+        1,
+        2,
+        3
+      ],
+      "first": "2026-12-07T17:23:35.941Z",
+      "kill": "2026-12-07T17:24:20.583Z"
+    },
+    {
+      "run": 44,
+      "floor": 100,
+      "spawnObservedHP": 830,
+      "minHP": 529,
+      "phases": [
+        1,
+        2
+      ],
+      "first": "2026-12-07T17:25:25.167Z",
+      "kill": null
+    },
+    {
+      "run": 45,
+      "floor": 100,
+      "spawnObservedHP": 830,
+      "minHP": 722,
+      "phases": [
+        1
+      ],
+      "first": "2026-12-07T17:26:56.012Z",
+      "kill": null
+    }
+  ],
+  "explored": [
+    1,
+    15,
+    20,
+    65,
+    95,
+    96,
+    99,
+    100,
+    101
+  ],
+  "stairs": [
+    {
+      "run": 39,
+      "from": 100,
+      "to": 99,
+      "timestamp": "2026-12-07T17:14:57.040Z"
+    },
+    {
+      "run": 40,
+      "from": 100,
+      "to": 99,
+      "timestamp": "2026-12-07T17:17:44.223Z"
+    },
+    {
+      "run": 41,
+      "from": 100,
+      "to": 99,
+      "timestamp": "2026-12-07T17:20:16.863Z"
+    },
+    {
+      "run": 42,
+      "from": 100,
+      "to": 99,
+      "timestamp": "2026-12-07T17:21:52.258Z"
+    }
+  ],
+  "zones": [
+    {
+      "run": 39,
+      "floor": 99,
+      "kills": 7,
+      "seconds": 45.88,
+      "hp": [
+        58,
+        76
+      ],
+      "mana": [
+        15.496460799858085,
+        12.006047999763465
+      ],
+      "potions": [
+        16,
+        3
+      ],
+      "weapon": "weapon_staff_meteoric"
+    }
+  ],
+  "training": [
+    {
+      "timestamp": "2026-12-07T16:41:45.170Z",
+      "activeMs": 75087,
+      "action": "Ponto investido na expedição",
+      "id": "magic.chama_breve",
+      "before": 0,
+      "after": 1,
+      "pointsBefore": 7,
+      "pointsAfter": 6
+    },
+    {
+      "timestamp": "2026-12-07T16:41:45.525Z",
+      "activeMs": 75481,
+      "action": "Ponto investido na expedição",
+      "id": "magic.rajada_gelida",
+      "before": 0,
+      "after": 1,
+      "pointsBefore": 6,
+      "pointsAfter": 5
+    },
+    {
+      "timestamp": "2026-12-07T16:41:45.894Z",
+      "activeMs": 75847,
+      "action": "Ponto investido na expedição",
+      "id": "magic_mana_well",
+      "before": 1,
+      "after": 2,
+      "pointsBefore": 5,
+      "pointsAfter": 4
+    },
+    {
+      "timestamp": "2026-12-07T16:41:46.261Z",
+      "activeMs": 76211,
+      "action": "Ponto investido na expedição",
+      "id": "magic_mana_well",
+      "before": 2,
+      "after": 3,
+      "pointsBefore": 4,
+      "pointsAfter": 3
+    },
+    {
+      "timestamp": "2026-12-07T16:41:46.606Z",
+      "activeMs": 76565,
+      "action": "Ponto investido na expedição",
+      "id": "magic_mana_well",
+      "before": 3,
+      "after": 4,
+      "pointsBefore": 3,
+      "pointsAfter": 2
+    },
+    {
+      "timestamp": "2026-12-07T16:41:46.941Z",
+      "activeMs": 76900,
+      "action": "Ponto investido na expedição",
+      "id": "magic_mana_well",
+      "before": 4,
+      "after": 5,
+      "pointsBefore": 2,
+      "pointsAfter": 1
+    },
+    {
+      "timestamp": "2026-12-07T16:41:47.284Z",
+      "activeMs": 77237,
+      "action": "Ponto investido na expedição",
+      "id": "magic_arcane_edge",
+      "before": 1,
+      "after": 2,
+      "pointsBefore": 1,
+      "pointsAfter": 0
+    }
+  ],
+  "skills": {
+    "skill_magic_chama_breve": 51,
+    "skill_magic_rajada_gelida": 3,
+    "skill_magic_lightning_chain": 16,
+    "skill_magic_elemental_ward": 25
+  },
+  "fungal": {
+    "initialQueue": 12,
+    "sourceKills": 9,
+    "endKills": 16,
+    "claimed": [
+      {
+        "timestamp": "2026-12-07T17:06:33.561Z",
+        "activeMs": 1006522,
+        "action": "Fio recebido do saque aguardando espaço",
+        "before": {
+          "spores": 57,
+          "queuedThread": 27,
+          "queuedHeart": 6,
+          "thread": 0,
+          "heart": 0,
+          "small": 0,
+          "medium": 0,
+          "jobs": [],
+          "mana": 150,
+          "max": 150
+        },
+        "after": {
+          "spores": 57,
+          "queuedThread": 26,
+          "queuedHeart": 6,
+          "thread": 1,
+          "heart": 0,
+          "small": 0,
+          "medium": 0,
+          "jobs": [],
+          "mana": 150,
+          "max": 150
+        },
+        "initialQueue": 12
+      },
+      {
+        "timestamp": "2026-12-07T17:06:38.083Z",
+        "activeMs": 1011012,
+        "action": "Fio recebido do saque aguardando espaço",
+        "before": {
+          "spores": 55,
+          "queuedThread": 26,
+          "queuedHeart": 6,
+          "thread": 0,
+          "heart": 0,
+          "small": 0,
+          "medium": 0,
+          "jobs": [
+            "item_consumable_potion_mp_small"
+          ],
+          "mana": 150,
+          "max": 150
+        },
+        "after": {
+          "spores": 55,
+          "queuedThread": 25,
+          "queuedHeart": 6,
+          "thread": 1,
+          "heart": 0,
+          "small": 0,
+          "medium": 0,
+          "jobs": [
+            "item_consumable_potion_mp_small"
+          ],
+          "mana": 150,
+          "max": 150
+        },
+        "initialQueue": 12
+      }
+    ],
+    "made": [
+      {
+        "timestamp": "2026-12-07T17:06:39.376Z",
+        "activeMs": 1011355,
+        "action": "Poção de mana fabricada",
+        "op": "Recolher · Poção pequena de mana",
+        "after": {
+          "spores": 55,
+          "queuedThread": 25,
+          "queuedHeart": 6,
+          "thread": 1,
+          "heart": 0,
+          "small": 1,
+          "medium": 0,
+          "jobs": [],
+          "mana": 150,
+          "max": 150
+        },
+        "run": 38,
+        "floor": 15
+      }
+    ],
+    "used": [
+      {
+        "timestamp": "2026-12-07T17:06:45.309Z",
+        "activeMs": 1015283,
+        "action": "Poção de mana de fabricação própria consumida",
+        "before": {
+          "spores": 55,
+          "queuedThread": 25,
+          "queuedHeart": 6,
+          "thread": 1,
+          "heart": 0,
+          "small": 1,
+          "medium": 0,
+          "jobs": [],
+          "mana": 79.7619967998581,
+          "max": 150
+        },
+        "after": {
+          "spores": 55,
+          "queuedThread": 25,
+          "queuedHeart": 6,
+          "thread": 1,
+          "heart": 0,
+          "small": 0,
+          "medium": 0,
+          "jobs": [],
+          "mana": 139.76199679985808,
+          "max": 150
+        },
+        "run": 38,
+        "floor": 15
+      }
+    ]
+  },
+  "equipment": {
+    "metal": [
+      {
+        "timestamp": "2026-12-07T17:10:00.889Z",
+        "activeMs": 1151929,
+        "action": "Ferro retirado para equipamento de magia",
+        "target": "item_weapon_staff_meteoric",
+        "beforeChest": 13,
+        "afterChest": 8,
+        "beforeBag": 0,
+        "afterBag": 5
+      },
+      {
+        "timestamp": "2026-12-07T17:10:32.313Z",
+        "activeMs": 1174602,
+        "action": "Ferro retirado para equipamento de magia",
+        "target": "item_armor_robe_meteoric",
+        "beforeChest": 8,
+        "afterChest": 3,
+        "beforeBag": 0,
+        "afterBag": 5
+      }
+    ],
+    "workshop": [
+      {
+        "timestamp": "2026-12-07T17:10:16.299Z",
+        "activeMs": 1164721,
+        "action": "Ofício meteórico da expedição",
+        "op": "Forja",
+        "target": "item_weapon_staff_meteoric",
+        "before": 5,
+        "after": 5,
+        "staff": false,
+        "robe": false,
+        "jobs": []
+      },
+      {
+        "timestamp": "2026-12-07T17:10:16.625Z",
+        "activeMs": 1165051,
+        "action": "Ofício meteórico da expedição",
+        "op": "Fabricar · Cajado de ferro meteórico",
+        "target": "item_weapon_staff_meteoric",
+        "before": 5,
+        "after": 0,
+        "staff": false,
+        "robe": false,
+        "jobs": [
+          "item_weapon_staff_meteoric"
+        ]
+      },
+      {
+        "timestamp": "2026-12-07T17:10:22.970Z",
+        "activeMs": 1165369,
+        "action": "Ofício meteórico da expedição",
+        "op": "Recolher · Cajado de ferro meteórico",
+        "target": "item_weapon_staff_meteoric",
+        "before": 0,
+        "after": 0,
+        "staff": true,
+        "robe": false,
+        "jobs": []
+      },
+      {
+        "timestamp": "2026-12-07T17:10:47.265Z",
+        "activeMs": 1187225,
+        "action": "Ofício meteórico da expedição",
+        "op": "Fabricar · Veste de ferro meteórico",
+        "target": "item_armor_robe_meteoric",
+        "before": 5,
+        "after": 0,
+        "staff": true,
+        "robe": false,
+        "jobs": [
+          "item_armor_robe_meteoric"
+        ]
+      },
+      {
+        "timestamp": "2026-12-07T17:10:53.313Z",
+        "activeMs": 1187543,
+        "action": "Ofício meteórico da expedição",
+        "op": "Recolher · Veste de ferro meteórico",
+        "target": "item_armor_robe_meteoric",
+        "before": 0,
+        "after": 0,
+        "staff": true,
+        "robe": true,
+        "jobs": []
+      }
+    ],
+    "panels": [
+      {
+        "op": "Preparar Cajado de ferro meteórico",
+        "weapon": [
+          "weapon_sword_steel",
+          "weapon_sword_steel"
+        ],
+        "armor": [
+          "item_armor_medium_bromecian",
+          "item_armor_medium_bromecian"
+        ],
+        "amulet": [
+          null,
+          null
+        ],
+        "changes": {},
+        "spellCosts": [
+          {
+            "spell_fireball": 25,
+            "spell_ice_spike": 20,
+            "spell_heal": 30
+          },
+          {
+            "spell_fireball": 25,
+            "spell_ice_spike": 20,
+            "spell_heal": 30
+          }
+        ]
+      },
+      {
+        "op": "Principal · Cajado de ferro meteórico",
+        "weapon": [
+          "weapon_sword_steel",
+          "weapon_staff_meteoric"
+        ],
+        "armor": [
+          "item_armor_medium_bromecian",
+          "item_armor_medium_bromecian"
+        ],
+        "amulet": [
+          null,
+          null
+        ],
+        "changes": {
+          "lightDamage": [
+            64,
+            57
+          ],
+          "heavyDamage": [
+            112,
+            100
+          ],
+          "attackEnergy": [
+            8,
+            5
+          ],
+          "attackCooldown": [
+            0.32,
+            0.43
+          ],
+          "reach": [
+            134.4,
+            118.27
+          ],
+          "durability": [
+            63,
+            100
+          ]
+        },
+        "spellCosts": [
+          {
+            "spell_fireball": 25,
+            "spell_ice_spike": 20,
+            "spell_heal": 30
+          },
+          {
+            "spell_fireball": 25,
+            "spell_ice_spike": 20,
+            "spell_heal": 30
+          }
+        ]
+      },
+      {
+        "op": "Equipar Veste de ferro meteórico",
+        "weapon": [
+          "weapon_staff_meteoric",
+          "weapon_staff_meteoric"
+        ],
+        "armor": [
+          "item_armor_medium_bromecian",
+          "item_armor_robe_meteoric"
+        ],
+        "amulet": [
+          null,
+          null
+        ],
+        "changes": {
+          "vigorRegen": [
+            1.9,
+            2
+          ],
+          "defense": [
+            17,
+            11
+          ],
+          "physicalResist": [
+            6,
+            1
+          ],
+          "dodgeRecovery": [
+            1.26,
+            1.2
+          ],
+          "dodgeDistance": [
+            51.3,
+            54
+          ],
+          "speed": [
+            96,
+            100
+          ]
+        },
+        "spellCosts": [
+          {
+            "spell_fireball": 25,
+            "spell_ice_spike": 20,
+            "spell_heal": 30
+          },
+          {
+            "spell_fireball": 25,
+            "spell_ice_spike": 20,
+            "spell_heal": 30
+          }
+        ]
+      },
+      {
+        "op": "Equipar Amulet of Senya",
+        "weapon": [
+          "weapon_staff_meteoric",
+          "weapon_staff_meteoric"
+        ],
+        "armor": [
+          "item_armor_robe_meteoric",
+          "item_armor_robe_meteoric"
+        ],
+        "amulet": [
+          null,
+          "item_acc_amulet_senya"
+        ],
+        "changes": {
+          "spellMana": [
+            30,
+            33
+          ],
+          "magicBonus": [
+            0,
+            10
+          ],
+          "manaSurcharge": [
+            0,
+            10
+          ]
+        },
+        "spellCosts": [
+          {
+            "spell_fireball": 25,
+            "spell_ice_spike": 20,
+            "spell_heal": 30
+          },
+          {
+            "spell_fireball": 28,
+            "spell_ice_spike": 22,
+            "spell_heal": 33
+          }
+        ]
+      }
+    ],
+    "finished": 1
+  },
+  "expedition": {
+    "manufactured": 8,
+    "repairs": [
+      {
+        "timestamp": "2026-12-07T17:23:22.291Z",
+        "activeMs": 1778494,
+        "action": "Cajado meteórico reparado no balcão",
+        "before": {
+          "spores": 39,
+          "thread": 1,
+          "queued": 17,
+          "mp": 8,
+          "jobs": [],
+          "staff": 0,
+          "gold": 32904,
+          "hp": 100,
+          "mana": 150
+        },
+        "after": {
+          "spores": 39,
+          "thread": 1,
+          "queued": 17,
+          "mp": 8,
+          "jobs": [],
+          "staff": 100,
+          "gold": 32566,
+          "hp": 100,
+          "mana": 150
+        },
+        "price": 338
+      }
+    ],
+    "equipped": [
+      {
+        "timestamp": "2026-12-07T17:23:22.691Z",
+        "activeMs": 1779006,
+        "action": "Preparo para o Ancião concluído",
+        "run": 43,
+        "day": 742,
+        "weapon": "weapon_staff_meteoric",
+        "stats": {
+          "spores": 39,
+          "thread": 1,
+          "queued": 17,
+          "mp": 8,
+          "jobs": [],
+          "staff": 100,
+          "gold": 32566,
+          "hp": 100,
+          "mana": 150
+        },
+        "healthPotions": 13
+      }
+    ],
+    "potionsUsed": [
+      {
+        "timestamp": "2026-12-07T17:23:41.602Z",
+        "activeMs": 1793562,
+        "action": "Mana alquímica usada diante do Ancião",
+        "run": 43,
+        "floor": 100,
+        "boss": {
+          "id": "enemy_draconic_elder",
+          "name": "Draconic Elder",
+          "hp": 830,
+          "phase": 1
+        },
+        "visible": 30.27758238284382,
+        "before": {
+          "spores": 39,
+          "thread": 1,
+          "queued": 17,
+          "mp": 8,
+          "jobs": [],
+          "staff": 99,
+          "gold": 32446,
+          "hp": 100,
+          "mana": 42.21117440004727
+        },
+        "after": {
+          "spores": 39,
+          "thread": 1,
+          "queued": 17,
+          "mp": 7,
+          "jobs": [],
+          "staff": 99,
+          "gold": 32446,
+          "hp": 100,
+          "mana": 102.21117440004727
+        }
+      },
+      {
+        "timestamp": "2026-12-07T17:23:44.015Z",
+        "activeMs": 1795986,
+        "action": "Mana alquímica usada diante do Ancião",
+        "run": 43,
+        "floor": 100,
+        "boss": {
+          "id": "enemy_draconic_elder",
+          "name": "Draconic Elder",
+          "hp": 830,
+          "phase": 1
+        },
+        "visible": 40.26397136298552,
+        "before": {
+          "spores": 39,
+          "thread": 1,
+          "queued": 17,
+          "mp": 7,
+          "jobs": [],
+          "staff": 99,
+          "gold": 32446,
+          "hp": 96,
+          "mana": 49.437123199905365
+        },
+        "after": {
+          "spores": 39,
+          "thread": 1,
+          "queued": 17,
+          "mp": 6,
+          "jobs": [],
+          "staff": 99,
+          "gold": 32446,
+          "hp": 96,
+          "mana": 109.43712319990536
+        }
+      },
+      {
+        "timestamp": "2026-12-07T17:23:48.702Z",
+        "activeMs": 1800309,
+        "action": "Mana alquímica usada diante do Ancião",
+        "run": 43,
+        "floor": 100,
+        "boss": {
+          "id": "enemy_draconic_elder",
+          "name": "Draconic Elder",
+          "hp": 830,
+          "phase": 1
+        },
+        "visible": 44.35640310414915,
+        "before": {
+          "spores": 39,
+          "thread": 1,
+          "queued": 17,
+          "mp": 6,
+          "jobs": [],
+          "staff": 98,
+          "gold": 32446,
+          "hp": 55,
+          "mana": 36.75272000000002
+        },
+        "after": {
+          "spores": 39,
+          "thread": 1,
+          "queued": 17,
+          "mp": 5,
+          "jobs": [],
+          "staff": 98,
+          "gold": 32446,
+          "hp": 55,
+          "mana": 96.75272000000001
+        }
+      },
+      {
+        "timestamp": "2026-12-07T17:23:54.156Z",
+        "activeMs": 1805676,
+        "action": "Mana alquímica usada diante do Ancião",
+        "run": 43,
+        "floor": 100,
+        "boss": {
+          "id": "enemy_draconic_elder",
+          "name": "Draconic Elder",
+          "hp": 830,
+          "phase": 1
+        },
+        "visible": 37.00169334287932,
+        "before": {
+          "spores": 39,
+          "thread": 1,
+          "queued": 17,
+          "mp": 5,
+          "jobs": [],
+          "staff": 97,
+          "gold": 32446,
+          "hp": 75,
+          "mana": 2.9546688000946233
+        },
+        "after": {
+          "spores": 39,
+          "thread": 1,
+          "queued": 17,
+          "mp": 4,
+          "jobs": [],
+          "staff": 97,
+          "gold": 32446,
+          "hp": 75,
+          "mana": 62.95466880009462
+        }
+      },
+      {
+        "timestamp": "2026-12-07T17:23:56.872Z",
+        "activeMs": 1808319,
+        "action": "Mana alquímica usada diante do Ancião",
+        "run": 43,
+        "floor": 100,
+        "boss": {
+          "id": "enemy_draconic_elder",
+          "name": "Draconic Elder",
+          "hp": 757,
+          "phase": 1
+        },
+        "visible": 37.00169334287932,
+        "before": {
+          "spores": 39,
+          "thread": 1,
+          "queued": 17,
+          "mp": 4,
+          "jobs": [],
+          "staff": 96,
+          "gold": 32446,
+          "hp": 70,
+          "mana": 43.3316
+        },
+        "after": {
+          "spores": 39,
+          "thread": 1,
+          "queued": 17,
+          "mp": 3,
+          "jobs": [],
+          "staff": 96,
+          "gold": 32446,
+          "hp": 70,
+          "mana": 103.33160000000001
+        }
+      },
+      {
+        "timestamp": "2026-12-07T17:23:59.298Z",
+        "activeMs": 1810447,
+        "action": "Mana alquímica usada diante do Ancião",
+        "run": 43,
+        "floor": 100,
+        "boss": {
+          "id": "enemy_draconic_elder",
+          "name": "Draconic Elder",
+          "hp": 684,
+          "phase": 1
+        },
+        "visible": 30.782604181143213,
+        "before": {
+          "spores": 39,
+          "thread": 1,
+          "queued": 17,
+          "mp": 3,
+          "jobs": [],
+          "staff": 95,
+          "gold": 32446,
+          "hp": 75,
+          "mana": 50.694246400047305
+        },
+        "after": {
+          "spores": 39,
+          "thread": 1,
+          "queued": 17,
+          "mp": 2,
+          "jobs": [],
+          "staff": 95,
+          "gold": 32446,
+          "hp": 75,
+          "mana": 110.6942464000473
+        }
+      },
+      {
+        "timestamp": "2026-12-07T17:24:06.051Z",
+        "activeMs": 1816833,
+        "action": "Mana alquímica usada diante do Ancião",
+        "run": 43,
+        "floor": 100,
+        "boss": {
+          "id": "enemy_draconic_elder",
+          "name": "Draconic Elder",
+          "hp": 593,
+          "phase": 1
+        },
+        "visible": 27.45797213081637,
+        "before": {
+          "spores": 39,
+          "thread": 1,
+          "queued": 17,
+          "mp": 2,
+          "jobs": [],
+          "staff": 94,
+          "gold": 32446,
+          "hp": 98,
+          "mana": 7.0862975999526965
+        },
+        "after": {
+          "spores": 39,
+          "thread": 1,
+          "queued": 17,
+          "mp": 1,
+          "jobs": [],
+          "staff": 94,
+          "gold": 32446,
+          "hp": 98,
+          "mana": 67.0862975999527
+        }
+      },
+      {
+        "timestamp": "2026-12-07T17:24:07.899Z",
+        "activeMs": 1818673,
+        "action": "Mana alquímica usada diante do Ancião",
+        "run": 43,
+        "floor": 100,
+        "boss": {
+          "id": "enemy_draconic_elder",
+          "name": "Draconic Elder",
+          "hp": 574,
+          "phase": 1
+        },
+        "visible": 26.323202807254997,
+        "before": {
+          "spores": 39,
+          "thread": 1,
+          "queued": 17,
+          "mp": 1,
+          "jobs": [],
+          "staff": 94,
+          "gold": 32446,
+          "hp": 65,
+          "mana": 46.71982400000002
+        },
+        "after": {
+          "spores": 39,
+          "thread": 1,
+          "queued": 17,
+          "mp": 0,
+          "jobs": [],
+          "staff": 94,
+          "gold": 32446,
+          "hp": 65,
+          "mana": 106.71982400000002
+        }
+      }
+    ]
+  },
+  "restored": true
+}

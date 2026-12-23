@@ -1,0 +1,278 @@
+{
+  "before": {
+    "attributes": {
+      "strength": 12,
+      "constitution": 10,
+      "dexterity": 10,
+      "breath": 8
+    },
+    "rows": {
+      "lightDamage": 26,
+      "heavyDamage": 46,
+      "baseCrit": 5,
+      "attackEnergy": 5,
+      "attackCooldown": 0.43,
+      "reach": 35.2,
+      "durability": 84,
+      "durabilityMax": 100,
+      "spellBarrier": 40,
+      "spellMana": 22,
+      "hp": 150,
+      "mana": 140,
+      "manaRegen": 2.32,
+      "energy": 116,
+      "vigorRegen": 2,
+      "defense": 11,
+      "fireMitigation": 0,
+      "iceMitigation": 0,
+      "physicalResist": 1,
+      "blockReduction": 50,
+      "dodgeCost": 6,
+      "dodgeRecovery": 1.2,
+      "dodgeDistance": 54,
+      "speed": 100,
+      "buyDiscount": 0,
+      "saleBonus": 0,
+      "healing": 0,
+      "food": 0,
+      "sturdiness": 0,
+      "loot": 10,
+      "posture": 0,
+      "knockback": 0,
+      "fatigue": 0,
+      "produce": 0,
+      "guardHeal": 0,
+      "magicBonus": 10,
+      "manaSurcharge": 10,
+      "root": 0,
+      "chill": 0,
+      "ember": 0,
+      "exposure": 0,
+      "livingWater": 0,
+      "trapSight": 0
+    },
+    "level": 64,
+    "gold": 34193,
+    "skills": 0,
+    "ranks": {
+      "magic_mana_well": 4,
+      "magic_arcane_edge": 3,
+      "magic_fire_spark": 3,
+      "magic_quick_channel": 2,
+      "magic_ice_bind": 1,
+      "magic_lightning_chain": 2,
+      "magic_toxic_cloud": 3,
+      "magic_elemental_ward": 1,
+      "ranged_steady_hand": 4,
+      "ranged_marked_prey": 3,
+      "ranged_long_sight": 1,
+      "ranged_charged_shot": 3,
+      "ranged_quick_nock": 2,
+      "ranged_line_piercer": 1,
+      "melee_iron_grip": 2,
+      "melee_guarded_stance": 2
+    },
+    "weapon": "weapon_staff_meteoric",
+    "hp": 107,
+    "mana": 105,
+    "energy": 31.72004999999997
+  },
+  "purchases": [
+    {
+      "id": "intelligence",
+      "before": 0,
+      "after": 1
+    },
+    {
+      "id": "intelligence",
+      "before": 1,
+      "after": 2
+    },
+    {
+      "id": "intelligence",
+      "before": 2,
+      "after": 3
+    },
+    {
+      "id": "intelligence",
+      "before": 3,
+      "after": 4
+    },
+    {
+      "id": "intelligence",
+      "before": 4,
+      "after": 5
+    },
+    {
+      "id": "intelligence",
+      "before": 5,
+      "after": 6
+    },
+    {
+      "id": "intelligence",
+      "before": 6,
+      "after": 7
+    },
+    {
+      "id": "intelligence",
+      "before": 7,
+      "after": 8
+    },
+    {
+      "id": "intelligence",
+      "before": 8,
+      "after": 9
+    },
+    {
+      "id": "intelligence",
+      "before": 9,
+      "after": 10
+    },
+    {
+      "id": "intelligence",
+      "before": 10,
+      "after": 11
+    },
+    {
+      "id": "intelligence",
+      "before": 11,
+      "after": 12
+    },
+    {
+      "id": "intelligence",
+      "before": 12,
+      "after": 13
+    },
+    {
+      "id": "willpower",
+      "before": 0,
+      "after": 1
+    },
+    {
+      "id": "willpower",
+      "before": 1,
+      "after": 2
+    },
+    {
+      "id": "willpower",
+      "before": 2,
+      "after": 3
+    },
+    {
+      "id": "willpower",
+      "before": 3,
+      "after": 4
+    },
+    {
+      "id": "willpower",
+      "before": 4,
+      "after": 5
+    },
+    {
+      "id": "willpower",
+      "before": 5,
+      "after": 6
+    },
+    {
+      "id": "willpower",
+      "before": 6,
+      "after": 7
+    },
+    {
+      "id": "willpower",
+      "before": 7,
+      "after": 8
+    },
+    {
+      "id": "willpower",
+      "before": 8,
+      "after": 9
+    },
+    {
+      "id": "willpower",
+      "before": 9,
+      "after": 10
+    }
+  ],
+  "after": {
+    "attributes": {
+      "strength": 12,
+      "constitution": 10,
+      "dexterity": 10,
+      "breath": 8,
+      "intelligence": 13,
+      "willpower": 10
+    },
+    "rows": {
+      "lightDamage": 39,
+      "heavyDamage": 68,
+      "baseCrit": 5,
+      "attackEnergy": 5,
+      "attackCooldown": 0.43,
+      "reach": 35.2,
+      "durability": 84,
+      "durabilityMax": 100,
+      "spellBarrier": 40,
+      "spellMana": 22,
+      "hp": 150,
+      "mana": 180,
+      "manaRegen": 2.32,
+      "energy": 116,
+      "vigorRegen": 2,
+      "defense": 11,
+      "fireMitigation": 0,
+      "iceMitigation": 0,
+      "physicalResist": 1,
+      "blockReduction": 50,
+      "dodgeCost": 6,
+      "dodgeRecovery": 1.2,
+      "dodgeDistance": 54,
+      "speed": 100,
+      "buyDiscount": 0,
+      "saleBonus": 0,
+      "healing": 0,
+      "food": 0,
+      "sturdiness": 0,
+      "loot": 10,
+      "posture": 0,
+      "knockback": 0,
+      "fatigue": 0,
+      "produce": 0,
+      "guardHeal": 0,
+      "magicBonus": 10,
+      "manaSurcharge": 10,
+      "root": 0,
+      "chill": 0,
+      "ember": 0,
+      "exposure": 0,
+      "livingWater": 0,
+      "trapSight": 0
+    },
+    "level": 64,
+    "gold": 34193,
+    "skills": 0,
+    "ranks": {
+      "magic_mana_well": 4,
+      "magic_arcane_edge": 3,
+      "magic_fire_spark": 3,
+      "magic_quick_channel": 2,
+      "magic_ice_bind": 1,
+      "magic_lightning_chain": 2,
+      "magic_toxic_cloud": 3,
+      "magic_elemental_ward": 1,
+      "ranged_steady_hand": 4,
+      "ranged_marked_prey": 3,
+      "ranged_long_sight": 1,
+      "ranged_charged_shot": 3,
+      "ranged_quick_nock": 2,
+      "ranged_line_piercer": 1,
+      "melee_iron_grip": 2,
+      "melee_guarded_stance": 2
+    },
+    "weapon": "weapon_staff_meteoric",
+    "hp": 107,
+    "mana": 105,
+    "energy": 31.72004999999997,
+    "display": "Distribuir atributos · 0 pontos"
+  }
+}

@@ -1,0 +1,55 @@
+{
+  "width": 412,
+  "height": 850,
+  "source": "Botões da Fonte, mapa da cidade, Fazenda e entrada na caverna no Chromium; adversários e armadilha isolados.",
+  "before": {
+    "scene": "town",
+    "level": 60,
+    "hp": 100,
+    "day": 1,
+    "alloy": 0,
+    "ending": "use",
+    "corruption": 0,
+    "remaining": 0
+  },
+  "benefit": {
+    "scene": "town",
+    "level": 60,
+    "hp": 100,
+    "day": 1,
+    "alloy": 1,
+    "ending": "use",
+    "corruption": 1,
+    "remaining": 0
+  },
+  "entered": {
+    "scene": "cave",
+    "level": 60,
+    "hp": 100,
+    "day": 1,
+    "alloy": 1,
+    "ending": "use",
+    "corruption": 1,
+    "remaining": 2
+  },
+  "after": {
+    "scene": "cave",
+    "level": 60,
+    "hp": 98,
+    "day": 1,
+    "alloy": 1,
+    "ending": "use",
+    "corruption": 1,
+    "remaining": 0
+  },
+  "restored": {
+    "scene": "cave",
+    "level": 60,
+    "hp": 98,
+    "day": 1,
+    "alloy": 1,
+    "ending": "use",
+    "corruption": 1,
+    "remaining": 0
+  }
+}

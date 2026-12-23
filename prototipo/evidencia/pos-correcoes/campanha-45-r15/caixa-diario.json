@@ -1,0 +1,499 @@
+{
+  "firstDay": 666,
+  "lastDay": 706,
+  "daysObserved": 41,
+  "daysWithActivity": 12,
+  "opening": 5670,
+  "closing": 4420,
+  "income": 24000,
+  "outgo": 25250,
+  "net": -1250,
+  "perObservedDay": {
+    "income": 585.3658536585366,
+    "outgo": 615.8536585365854,
+    "net": -30.48780487804878
+  },
+  "days": [
+    {
+      "day": 666,
+      "income": 0,
+      "outgo": 0,
+      "transactions": 0,
+      "groups": {},
+      "opening": 5670,
+      "closing": 5670
+    },
+    {
+      "day": 667,
+      "income": 5570,
+      "outgo": 5670,
+      "transactions": 4,
+      "groups": {
+        "Aprender Cone de Chamas": {
+          "income": 0,
+          "outgo": 25,
+          "transactions": 1
+        },
+        "Aprender Heal": {
+          "income": 0,
+          "outgo": 25,
+          "transactions": 1
+        },
+        "Derrota · ouro nos pertences": {
+          "income": 0,
+          "outgo": 5620,
+          "transactions": 1
+        },
+        "Pedir recuperação a Anya": {
+          "income": 5570,
+          "outgo": 0,
+          "transactions": 1
+        }
+      },
+      "opening": 5670,
+      "closing": 5570
+    },
+    {
+      "day": 668,
+      "income": 0,
+      "outgo": 250,
+      "transactions": 1,
+      "groups": {
+        "Confirmar redistribuição": {
+          "income": 0,
+          "outgo": 250,
+          "transactions": 1
+        }
+      },
+      "opening": 5570,
+      "closing": 5320
+    },
+    {
+      "day": 669,
+      "income": 0,
+      "outgo": 0,
+      "transactions": 0,
+      "groups": {},
+      "opening": 5320,
+      "closing": 5320
+    },
+    {
+      "day": 670,
+      "income": 0,
+      "outgo": 0,
+      "transactions": 0,
+      "groups": {},
+      "opening": 5320,
+      "closing": 5320
+    },
+    {
+      "day": 671,
+      "income": 0,
+      "outgo": 0,
+      "transactions": 0,
+      "groups": {},
+      "opening": 5320,
+      "closing": 5320
+    },
+    {
+      "day": 672,
+      "income": 0,
+      "outgo": 75,
+      "transactions": 1,
+      "groups": {
+        "Reparar Espada de aço": {
+          "income": 0,
+          "outgo": 75,
+          "transactions": 1
+        }
+      },
+      "opening": 5320,
+      "closing": 5245
+    },
+    {
+      "day": 673,
+      "income": 0,
+      "outgo": 0,
+      "transactions": 0,
+      "groups": {},
+      "opening": 5245,
+      "closing": 5245
+    },
+    {
+      "day": 674,
+      "income": 0,
+      "outgo": 0,
+      "transactions": 0,
+      "groups": {},
+      "opening": 5245,
+      "closing": 5245
+    },
+    {
+      "day": 675,
+      "income": 0,
+      "outgo": 0,
+      "transactions": 0,
+      "groups": {},
+      "opening": 5245,
+      "closing": 5245
+    },
+    {
+      "day": 676,
+      "income": 0,
+      "outgo": 75,
+      "transactions": 1,
+      "groups": {
+        "Reparar Espada de aço": {
+          "income": 0,
+          "outgo": 75,
+          "transactions": 1
+        }
+      },
+      "opening": 5245,
+      "closing": 5170
+    },
+    {
+      "day": 677,
+      "income": 0,
+      "outgo": 250,
+      "transactions": 1,
+      "groups": {
+        "Confirmar redistribuição": {
+          "income": 0,
+          "outgo": 250,
+          "transactions": 1
+        }
+      },
+      "opening": 5170,
+      "closing": 4920
+    },
+    {
+      "day": 678,
+      "income": 0,
+      "outgo": 0,
+      "transactions": 0,
+      "groups": {},
+      "opening": 4920,
+      "closing": 4920
+    },
+    {
+      "day": 679,
+      "income": 0,
+      "outgo": 0,
+      "transactions": 0,
+      "groups": {},
+      "opening": 4920,
+      "closing": 4920
+    },
+    {
+      "day": 680,
+      "income": 0,
+      "outgo": 0,
+      "transactions": 0,
+      "groups": {},
+      "opening": 4920,
+      "closing": 4920
+    },
+    {
+      "day": 681,
+      "income": 0,
+      "outgo": 75,
+      "transactions": 1,
+      "groups": {
+        "Reparar Espada de aço": {
+          "income": 0,
+          "outgo": 75,
+          "transactions": 1
+        }
+      },
+      "opening": 4920,
+      "closing": 4845
+    },
+    {
+      "day": 682,
+      "income": 0,
+      "outgo": 0,
+      "transactions": 0,
+      "groups": {},
+      "opening": 4845,
+      "closing": 4845
+    },
+    {
+      "day": 683,
+      "income": 0,
+      "outgo": 0,
+      "transactions": 0,
+      "groups": {},
+      "opening": 4845,
+      "closing": 4845
+    },
+    {
+      "day": 684,
+      "income": 0,
+      "outgo": 0,
+      "transactions": 0,
+      "groups": {},
+      "opening": 4845,
+      "closing": 4845
+    },
+    {
+      "day": 685,
+      "income": 0,
+      "outgo": 0,
+      "transactions": 0,
+      "groups": {},
+      "opening": 4845,
+      "closing": 4845
+    },
+    {
+      "day": 686,
+      "income": 4795,
+      "outgo": 4845,
+      "transactions": 2,
+      "groups": {
+        "Derrota · ouro nos pertences": {
+          "income": 0,
+          "outgo": 4845,
+          "transactions": 1
+        },
+        "Pedir recuperação a Anya": {
+          "income": 4795,
+          "outgo": 0,
+          "transactions": 1
+        }
+      },
+      "opening": 4845,
+      "closing": 4795
+    },
+    {
+      "day": 687,
+      "income": 0,
+      "outgo": 75,
+      "transactions": 1,
+      "groups": {
+        "Reparar Espada de aço": {
+          "income": 0,
+          "outgo": 75,
+          "transactions": 1
+        }
+      },
+      "opening": 4795,
+      "closing": 4720
+    },
+    {
+      "day": 688,
+      "income": 0,
+      "outgo": 0,
+      "transactions": 0,
+      "groups": {},
+      "opening": 4720,
+      "closing": 4720
+    },
+    {
+      "day": 689,
+      "income": 0,
+      "outgo": 0,
+      "transactions": 0,
+      "groups": {},
+      "opening": 4720,
+      "closing": 4720
+    },
+    {
+      "day": 690,
+      "income": 0,
+      "outgo": 0,
+      "transactions": 0,
+      "groups": {},
+      "opening": 4720,
+      "closing": 4720
+    },
+    {
+      "day": 691,
+      "income": 0,
+      "outgo": 0,
+      "transactions": 0,
+      "groups": {},
+      "opening": 4720,
+      "closing": 4720
+    },
+    {
+      "day": 692,
+      "income": 0,
+      "outgo": 0,
+      "transactions": 0,
+      "groups": {},
+      "opening": 4720,
+      "closing": 4720
+    },
+    {
+      "day": 693,
+      "income": 0,
+      "outgo": 0,
+      "transactions": 0,
+      "groups": {},
+      "opening": 4720,
+      "closing": 4720
+    },
+    {
+      "day": 694,
+      "income": 4595,
+      "outgo": 4720,
+      "transactions": 3,
+      "groups": {
+        "Reparar Espada de aço": {
+          "income": 0,
+          "outgo": 75,
+          "transactions": 1
+        },
+        "Derrota · ouro nos pertences": {
+          "income": 0,
+          "outgo": 4645,
+          "transactions": 1
+        },
+        "Pedir recuperação a Anya": {
+          "income": 4595,
+          "outgo": 0,
+          "transactions": 1
+        }
+      },
+      "opening": 4720,
+      "closing": 4595
+    },
+    {
+      "day": 695,
+      "income": 0,
+      "outgo": 0,
+      "transactions": 0,
+      "groups": {},
+      "opening": 4595,
+      "closing": 4595
+    },
+    {
+      "day": 696,
+      "income": 0,
+      "outgo": 0,
+      "transactions": 0,
+      "groups": {},
+      "opening": 4595,
+      "closing": 4595
+    },
+    {
+      "day": 697,
+      "income": 0,
+      "outgo": 0,
+      "transactions": 0,
+      "groups": {},
+      "opening": 4595,
+      "closing": 4595
+    },
+    {
+      "day": 698,
+      "income": 0,
+      "outgo": 0,
+      "transactions": 0,
+      "groups": {},
+      "opening": 4595,
+      "closing": 4595
+    },
+    {
+      "day": 699,
+      "income": 0,
+      "outgo": 0,
+      "transactions": 0,
+      "groups": {},
+      "opening": 4595,
+      "closing": 4595
+    },
+    {
+      "day": 700,
+      "income": 4545,
+      "outgo": 4595,
+      "transactions": 2,
+      "groups": {
+        "Derrota · ouro nos pertences": {
+          "income": 0,
+          "outgo": 4595,
+          "transactions": 1
+        },
+        "Pedir recuperação a Anya": {
+          "income": 4545,
+          "outgo": 0,
+          "transactions": 1
+        }
+      },
+      "opening": 4595,
+      "closing": 4545
+    },
+    {
+      "day": 701,
+      "income": 0,
+      "outgo": 0,
+      "transactions": 0,
+      "groups": {},
+      "opening": 4545,
+      "closing": 4545
+    },
+    {
+      "day": 702,
+      "income": 4495,
+      "outgo": 4545,
+      "transactions": 2,
+      "groups": {
+        "Derrota · ouro nos pertences": {
+          "income": 0,
+          "outgo": 4545,
+          "transactions": 1
+        },
+        "Pedir recuperação a Anya": {
+          "income": 4495,
+          "outgo": 0,
+          "transactions": 1
+        }
+      },
+      "opening": 4545,
+      "closing": 4495
+    },
+    {
+      "day": 703,
+      "income": 0,
+      "outgo": 75,
+      "transactions": 1,
+      "groups": {
+        "Reparar Espada de aço": {
+          "income": 0,
+          "outgo": 75,
+          "transactions": 1
+        }
+      },
+      "opening": 4495,
+      "closing": 4420
+    },
+    {
+      "day": 704,
+      "income": 0,
+      "outgo": 0,
+      "transactions": 0,
+      "groups": {},
+      "opening": 4420,
+      "closing": 4420
+    },
+    {
+      "day": 705,
+      "income": 0,
+      "outgo": 0,
+      "transactions": 0,
+      "groups": {},
+      "opening": 4420,
+      "closing": 4420
+    },
+    {
+      "day": 706,
+      "income": 0,
+      "outgo": 0,
+      "transactions": 0,
+      "groups": {},
+      "opening": 4420,
+      "closing": 4420
+    }
+  ]
+}

@@ -1,0 +1,96 @@
+{
+  "origin": "antes-da-radial-senya_rupture.json",
+  "rows": [
+    {
+      "action": "Cópia de combate R27",
+      "time": 320.19999980926514,
+      "clock": 78380.91060006474,
+      "hp": 115,
+      "cap": 150,
+      "count": 20,
+      "slot": "item_consumable_potion_hp_small",
+      "day": 1466,
+      "run": 159,
+      "floor": 100,
+      "feedback": "Ruptura de Senya preparada."
+    },
+    {
+      "action": "Ferimento real antes das doses",
+      "time": 2282.5999999046326,
+      "clock": 78382.77920006467,
+      "hp": 61,
+      "cap": 150,
+      "count": 20,
+      "slot": "item_consumable_potion_hp_small",
+      "day": 1466,
+      "run": 159,
+      "floor": 100,
+      "feedback": "Poção pequena de vida × 20"
+    },
+    {
+      "action": "Dose na mochila",
+      "time": 2317.699999809265,
+      "clock": 78382.77920006467,
+      "hp": 114,
+      "cap": 150,
+      "count": 19,
+      "slot": "item_consumable_potion_hp_small",
+      "day": 1466,
+      "run": 159,
+      "floor": 100,
+      "feedback": "Consumido · Poção pequena de vida"
+    },
+    {
+      "action": "Dose pelo atalho interno",
+      "time": 2348.199999809265,
+      "clock": 78382.77920006467,
+      "hp": 150,
+      "cap": 150,
+      "count": 18,
+      "slot": "item_consumable_potion_hp_small",
+      "day": 1466,
+      "run": 159,
+      "floor": 100,
+      "feedback": "Consumido · Poção pequena de vida"
+    },
+    {
+      "action": "Tentativa com vida cheia",
+      "time": 2719.199999809265,
+      "clock": 78382.77920006467,
+      "hp": 150,
+      "cap": 150,
+      "count": 18,
+      "slot": "item_consumable_potion_hp_small",
+      "day": 1466,
+      "run": 159,
+      "floor": 100,
+      "feedback": "Este item não recuperaria nenhum ponto agora."
+    },
+    {
+      "action": "Dose pelo botão público do HUD",
+      "time": 3292.0999999046326,
+      "clock": 78383.37920006468,
+      "hp": 150,
+      "cap": 150,
+      "count": 17,
+      "slot": "item_consumable_potion_hp_small",
+      "day": 1466,
+      "run": 159,
+      "floor": 100,
+      "feedback": "Consumido · Poção pequena de vida"
+    },
+    {
+      "action": "Estoque após reabrir",
+      "time": 222.89999985694885,
+      "clock": 78383.37920006468,
+      "hp": 150,
+      "cap": 150,
+      "count": 17,
+      "slot": "item_consumable_potion_hp_small",
+      "day": 1466,
+      "run": 159,
+      "floor": 100,
+      "feedback": "Consumido · Poção pequena de vida"
+    }
+  ]
+}

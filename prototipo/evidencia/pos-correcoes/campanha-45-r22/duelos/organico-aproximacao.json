@@ -1,0 +1,1052 @@
+{
+  "hash": "e2569744a9f3d6ea7c20505c32f30546e0ebb88a2ff0f23f359f048ddacf28c0",
+  "inputs": [
+    {
+      "t": 0,
+      "k": "a",
+      "on": true
+    },
+    {
+      "t": 0,
+      "k": "Space"
+    },
+    {
+      "t": 0.08779999995022081,
+      "k": "a",
+      "on": false
+    },
+    {
+      "t": 0.08779999995022081,
+      "k": "s",
+      "on": true
+    },
+    {
+      "t": 0.5334000000948436,
+      "k": "s",
+      "on": false
+    },
+    {
+      "t": 0.5334000000948436,
+      "k": "a",
+      "on": true
+    },
+    {
+      "t": 1.5827999999528402,
+      "k": "Space"
+    },
+    {
+      "t": 3.2340999999069027,
+      "k": "Space"
+    },
+    {
+      "t": 4.884400000104506,
+      "k": "Space"
+    },
+    {
+      "t": 6.533099999920523,
+      "k": "Space"
+    },
+    {
+      "t": 8.0330999999278,
+      "k": "Space"
+    },
+    {
+      "t": 9.5337999999756,
+      "k": "Space"
+    },
+    {
+      "t": 9.683500000021013,
+      "k": "a",
+      "on": false
+    },
+    {
+      "t": 9.683500000021013,
+      "k": "d",
+      "on": true
+    },
+    {
+      "t": 9.982000000025437,
+      "k": "d",
+      "on": false
+    },
+    {
+      "t": 9.982000000025437,
+      "k": "a",
+      "on": true
+    },
+    {
+      "t": 11.184099999933096,
+      "k": "Space"
+    },
+    {
+      "t": 11.78359999992972,
+      "k": "w",
+      "on": true
+    },
+    {
+      "t": 11.932599999927334,
+      "k": "w",
+      "on": false
+    },
+    {
+      "t": 12.683599999938451,
+      "k": "s",
+      "on": true
+    },
+    {
+      "t": null,
+      "k": "a",
+      "on": false
+    },
+    {
+      "t": null,
+      "k": "s",
+      "on": false
+    }
+  ],
+  "first": {
+    "t": 0,
+    "x": 0.7729729818807795,
+    "y": 0.47942941606771966,
+    "hp": 100,
+    "energy": 38.35300999972804,
+    "clock": 62854.97570003986,
+    "distance": 566.3218341548408,
+    "near": "121-64-e41",
+    "pack": 6,
+    "dead": false
+  },
+  "last": {
+    "t": 13.284299999984796,
+    "x": 0.6052421173048433,
+    "y": 0.5193783617880406,
+    "hp": 61,
+    "energy": 15.593179999637432,
+    "clock": 62868.260000039845,
+    "distance": 92.56329181870646,
+    "near": "121-64-e45",
+    "pending": {
+      "id": "action_runic_warbeast_special",
+      "form": 11,
+      "element": "arcane",
+      "at": 62869.16000003985,
+      "duration": 0.9,
+      "x": 0.6052421173048433,
+      "y": 0.5193783617880406,
+      "chargeWidth": 24
+    },
+    "pack": 6,
+    "dead": false
+  },
+  "events": [
+    {
+      "kind": "dodge",
+      "t": 0.08779999995022081,
+      "target": "player",
+      "actor": "player"
+    },
+    {
+      "kind": "windup",
+      "t": 0.08779999995022081,
+      "art": "action_gnome_tinkerer_ranged",
+      "target": "player",
+      "actor": "121-64-e40"
+    },
+    {
+      "kind": "release",
+      "t": 0.38309999990451615,
+      "art": "action_construct_sentry_melee",
+      "target": "action_construct_sentry_melee",
+      "actor": "121-64-e39-add3-0"
+    },
+    {
+      "kind": "release",
+      "t": 0.6834000000962988,
+      "art": "action_gnome_tinkerer_ranged",
+      "target": "action_gnome_tinkerer_ranged",
+      "actor": "121-64-e40"
+    },
+    {
+      "kind": "windup",
+      "t": 0.6834000000962988,
+      "art": "action_night_haunt_special",
+      "target": "player",
+      "actor": "121-64-e29"
+    },
+    {
+      "kind": "release",
+      "t": 1.4325999999055057,
+      "art": "action_night_haunt_special",
+      "target": "action_night_haunt_special",
+      "actor": "121-64-e29"
+    },
+    {
+      "kind": "impact",
+      "t": 1.4325999999055057,
+      "art": "action_night_haunt_special",
+      "amount": 5,
+      "target": "player",
+      "actor": "121-64-e29"
+    },
+    {
+      "kind": "dodge",
+      "t": 1.7344000000957749,
+      "target": "player",
+      "actor": "player"
+    },
+    {
+      "kind": "windup",
+      "t": 1.7344000000957749,
+      "art": "action_night_haunt_melee",
+      "target": "player",
+      "actor": "121-64-e26"
+    },
+    {
+      "kind": "release",
+      "t": 2.1825000000026193,
+      "art": "action_night_haunt_melee",
+      "target": "action_night_haunt_melee",
+      "actor": "121-64-e26"
+    },
+    {
+      "kind": "deflect",
+      "t": 2.1825000000026193,
+      "art": "action_night_haunt_melee",
+      "amount": 0,
+      "target": "player",
+      "actor": "121-64-e26"
+    },
+    {
+      "kind": "windup",
+      "t": 2.33209999990504,
+      "art": "action_gnome_tinkerer_special",
+      "target": "player",
+      "actor": "121-64-e40"
+    },
+    {
+      "kind": "windup",
+      "t": 2.4844999999986612,
+      "art": "action_night_haunt_melee",
+      "target": "player",
+      "actor": "121-64-e27"
+    },
+    {
+      "kind": "windup",
+      "t": 2.7827999999572057,
+      "art": "action_gnome_wargolem_melee",
+      "target": "player",
+      "actor": "121-64-e8"
+    },
+    {
+      "kind": "release",
+      "t": 2.9340999999112682,
+      "art": "action_night_haunt_melee",
+      "target": "action_night_haunt_melee",
+      "actor": "121-64-e27"
+    },
+    {
+      "kind": "impact",
+      "t": 2.9340999999112682,
+      "art": "action_night_haunt_melee",
+      "amount": 11,
+      "target": "player",
+      "actor": "121-64-e27"
+    },
+    {
+      "kind": "windup",
+      "t": 2.9340999999112682,
+      "art": "action_night_haunt_melee",
+      "target": "player",
+      "actor": "121-64-e28"
+    },
+    {
+      "kind": "release",
+      "t": 3.0822999999581953,
+      "art": "action_gnome_tinkerer_special",
+      "target": "action_gnome_tinkerer_special",
+      "actor": "121-64-e40"
+    },
+    {
+      "kind": "dodge",
+      "t": 3.3832999999576714,
+      "target": "player",
+      "actor": "player"
+    },
+    {
+      "kind": "release",
+      "t": 3.3832999999576714,
+      "art": "action_night_haunt_melee",
+      "target": "action_night_haunt_melee",
+      "actor": "121-64-e28"
+    },
+    {
+      "kind": "deflect",
+      "t": 3.3832999999576714,
+      "art": "action_night_haunt_melee",
+      "amount": 0,
+      "target": "player",
+      "actor": "121-64-e28"
+    },
+    {
+      "kind": "windup",
+      "t": 3.682099999910861,
+      "art": "action_night_haunt_special",
+      "target": "player",
+      "actor": "121-64-e26"
+    },
+    {
+      "kind": "release",
+      "t": 3.8340999999127234,
+      "art": "action_gnome_wargolem_melee",
+      "target": "action_gnome_wargolem_melee",
+      "actor": "121-64-e8"
+    },
+    {
+      "kind": "deflect",
+      "t": 3.8340999999127234,
+      "art": "action_gnome_wargolem_melee",
+      "amount": 0,
+      "target": "player",
+      "actor": "121-64-e8"
+    },
+    {
+      "kind": "windup",
+      "t": 4.132299999961106,
+      "art": "action_construct_sentry_melee",
+      "target": "player",
+      "actor": "121-64-e40-add3-0"
+    },
+    {
+      "kind": "release",
+      "t": 4.283299999959127,
+      "art": "action_night_haunt_special",
+      "target": "action_night_haunt_special",
+      "actor": "121-64-e26"
+    },
+    {
+      "kind": "impact",
+      "t": 4.283299999959127,
+      "art": "action_night_haunt_special",
+      "amount": 5,
+      "target": "player",
+      "actor": "121-64-e26"
+    },
+    {
+      "kind": "windup",
+      "t": 4.283299999959127,
+      "art": "action_gnome_tinkerer_melee",
+      "target": "player",
+      "actor": "121-64-e39"
+    },
+    {
+      "kind": "release",
+      "t": 4.733099999910337,
+      "art": "action_gnome_tinkerer_melee",
+      "target": "action_gnome_tinkerer_melee",
+      "actor": "121-64-e39"
+    },
+    {
+      "kind": "impact",
+      "t": 4.733099999910337,
+      "art": "action_gnome_tinkerer_melee",
+      "amount": 1,
+      "target": "player",
+      "actor": "121-64-e39"
+    },
+    {
+      "kind": "dodge",
+      "t": 5.03390000010404,
+      "target": "player",
+      "actor": "player"
+    },
+    {
+      "kind": "windup",
+      "t": 5.03390000010404,
+      "art": "action_night_haunt_special",
+      "target": "player",
+      "actor": "121-64-e28"
+    },
+    {
+      "kind": "release",
+      "t": 5.182299999964016,
+      "art": "action_construct_sentry_melee",
+      "target": "action_construct_sentry_melee",
+      "actor": "121-64-e40-add3-0"
+    },
+    {
+      "kind": "deflect",
+      "t": 5.182299999964016,
+      "art": "action_construct_sentry_melee",
+      "amount": 0,
+      "target": "player",
+      "actor": "121-64-e40-add3-0"
+    },
+    {
+      "kind": "windup",
+      "t": 5.483099999917613,
+      "art": "action_night_haunt_special",
+      "target": "player",
+      "actor": "121-64-e27"
+    },
+    {
+      "kind": "release",
+      "t": 5.634299999968789,
+      "art": "action_night_haunt_special",
+      "target": "action_night_haunt_special",
+      "actor": "121-64-e28"
+    },
+    {
+      "kind": "deflect",
+      "t": 5.634299999968789,
+      "art": "action_night_haunt_special",
+      "amount": 0,
+      "target": "player",
+      "actor": "121-64-e28"
+    },
+    {
+      "kind": "windup",
+      "t": 5.932900000116206,
+      "art": "action_gnome_wargolem_special",
+      "target": "player",
+      "actor": "121-64-e8"
+    },
+    {
+      "kind": "release",
+      "t": 6.08459999992192,
+      "art": "action_night_haunt_special",
+      "target": "action_night_haunt_special",
+      "actor": "121-64-e27"
+    },
+    {
+      "kind": "impact",
+      "t": 6.08459999992192,
+      "art": "action_night_haunt_special",
+      "amount": 11,
+      "target": "player",
+      "actor": "121-64-e27"
+    },
+    {
+      "kind": "release",
+      "t": 6.533099999920523,
+      "art": "action_gnome_wargolem_special",
+      "target": "action_gnome_wargolem_special",
+      "actor": "121-64-e8"
+    },
+    {
+      "kind": "dodge",
+      "t": 6.682400000114285,
+      "target": "player",
+      "actor": "player"
+    },
+    {
+      "kind": "windup",
+      "t": 6.682400000114285,
+      "art": "action_gnome_tinkerer_ranged",
+      "target": "player",
+      "actor": "121-64-e39"
+    },
+    {
+      "kind": "deflect",
+      "t": 6.833200000066427,
+      "art": "action_gnome_wargolem_special",
+      "amount": 0,
+      "target": "player",
+      "actor": "121-64-e8"
+    },
+    {
+      "kind": "release",
+      "t": 6.98429999997461,
+      "art": "action_gnome_wargolem_special",
+      "target": "action_gnome_wargolem_special",
+      "actor": "121-64-e8"
+    },
+    {
+      "kind": "deflect",
+      "t": 7.282799999971758,
+      "art": "action_gnome_wargolem_special",
+      "amount": 0,
+      "target": "player",
+      "actor": "121-64-e8"
+    },
+    {
+      "kind": "release",
+      "t": 7.282799999971758,
+      "art": "action_gnome_tinkerer_ranged",
+      "target": "action_gnome_tinkerer_ranged",
+      "actor": "121-64-e39"
+    },
+    {
+      "kind": "release",
+      "t": 7.43479999997362,
+      "art": "action_gnome_wargolem_special",
+      "target": "action_gnome_wargolem_special",
+      "actor": "121-64-e8"
+    },
+    {
+      "kind": "windup",
+      "t": 7.43479999997362,
+      "art": "action_gnome_tinkerer_melee",
+      "target": "player",
+      "actor": "121-64-e40"
+    },
+    {
+      "kind": "impact",
+      "t": 7.583099999923434,
+      "art": "action_gnome_tinkerer_ranged",
+      "amount": 4,
+      "target": "player",
+      "actor": "121-64-e39"
+    },
+    {
+      "kind": "impact",
+      "t": 7.734400000117603,
+      "art": "action_gnome_wargolem_special",
+      "amount": 1,
+      "target": "player",
+      "actor": "121-64-e8"
+    },
+    {
+      "kind": "release",
+      "t": 7.884000000020023,
+      "art": "action_gnome_tinkerer_melee",
+      "target": "action_gnome_tinkerer_melee",
+      "actor": "121-64-e40"
+    },
+    {
+      "kind": "impact",
+      "t": 7.884000000020023,
+      "art": "action_gnome_tinkerer_melee",
+      "amount": 1,
+      "target": "player",
+      "actor": "121-64-e40"
+    },
+    {
+      "kind": "windup",
+      "t": 7.884000000020023,
+      "art": "action_night_haunt_melee",
+      "target": "player",
+      "actor": "121-64-e26"
+    },
+    {
+      "kind": "dodge",
+      "t": 8.182799999973213,
+      "target": "player",
+      "actor": "player"
+    },
+    {
+      "kind": "release",
+      "t": 8.333099999923434,
+      "art": "action_night_haunt_melee",
+      "target": "action_night_haunt_melee",
+      "actor": "121-64-e26"
+    },
+    {
+      "kind": "windup",
+      "t": 8.632900000113295,
+      "art": "action_gnome_wargolem_melee",
+      "target": "player",
+      "actor": "121-64-e7"
+    },
+    {
+      "kind": "windup",
+      "t": 9.5337999999756,
+      "art": "action_gnome_wargolem_special",
+      "target": "player",
+      "actor": "121-64-e6"
+    },
+    {
+      "kind": "dodge",
+      "t": 9.683500000021013,
+      "target": "player",
+      "actor": "player"
+    },
+    {
+      "kind": "release",
+      "t": 9.683500000021013,
+      "art": "action_gnome_wargolem_melee",
+      "target": "action_gnome_wargolem_melee",
+      "actor": "121-64-e7"
+    },
+    {
+      "kind": "release",
+      "t": 10.284599999933562,
+      "art": "action_gnome_wargolem_special",
+      "target": "action_gnome_wargolem_special",
+      "actor": "121-64-e6"
+    },
+    {
+      "kind": "windup",
+      "t": 10.284599999933562,
+      "art": "action_gnome_wargolem_melee",
+      "target": "player",
+      "actor": "121-64-e5"
+    },
+    {
+      "kind": "release",
+      "t": 10.732599999930244,
+      "art": "action_gnome_wargolem_special",
+      "target": "action_gnome_wargolem_special",
+      "actor": "121-64-e6"
+    },
+    {
+      "kind": "release",
+      "t": 11.184099999933096,
+      "art": "action_gnome_wargolem_special",
+      "target": "action_gnome_wargolem_special",
+      "actor": "121-64-e6"
+    },
+    {
+      "kind": "windup",
+      "t": 11.184099999933096,
+      "art": "action_night_haunt_special",
+      "target": "player",
+      "actor": "121-64-e26"
+    },
+    {
+      "kind": "dodge",
+      "t": 11.333900000121503,
+      "target": "player",
+      "actor": "player"
+    },
+    {
+      "kind": "release",
+      "t": 11.333900000121503,
+      "art": "action_gnome_wargolem_melee",
+      "target": "action_gnome_wargolem_melee",
+      "actor": "121-64-e5"
+    },
+    {
+      "kind": "deflect",
+      "t": 11.333900000121503,
+      "art": "action_gnome_wargolem_melee",
+      "amount": 0,
+      "target": "player",
+      "actor": "121-64-e5"
+    },
+    {
+      "kind": "windup",
+      "t": 11.78359999992972,
+      "art": "action_gnome_wargolem_special",
+      "target": "player",
+      "actor": "121-64-e7"
+    },
+    {
+      "kind": "release",
+      "t": 11.932599999927334,
+      "art": "action_night_haunt_special",
+      "target": "action_night_haunt_special",
+      "actor": "121-64-e26"
+    },
+    {
+      "kind": "deflect",
+      "t": 11.932599999927334,
+      "art": "action_night_haunt_special",
+      "amount": 0,
+      "target": "player",
+      "actor": "121-64-e26"
+    },
+    {
+      "kind": "release",
+      "t": 12.3840000000273,
+      "art": "action_gnome_wargolem_special",
+      "target": "action_gnome_wargolem_special",
+      "actor": "121-64-e7"
+    },
+    {
+      "kind": "release",
+      "t": 12.833200000080978,
+      "art": "action_gnome_wargolem_special",
+      "target": "action_gnome_wargolem_special",
+      "actor": "121-64-e7"
+    },
+    {
+      "kind": "windup",
+      "t": 13.133200000076613,
+      "art": "action_night_haunt_melee",
+      "target": "player",
+      "actor": "121-64-e29"
+    },
+    {
+      "kind": "release",
+      "t": 13.284299999984796,
+      "art": "action_gnome_wargolem_special",
+      "target": "action_gnome_wargolem_special",
+      "actor": "121-64-e7"
+    },
+    {
+      "kind": "windup",
+      "t": 13.284299999984796,
+      "art": "action_runic_warbeast_special",
+      "target": "player",
+      "actor": "121-64-e45"
+    }
+  ],
+  "frames": [
+    {
+      "t": 0,
+      "x": 0.7729729818807795,
+      "y": 0.47942941606771966,
+      "hp": 100,
+      "energy": 38.35300999972804,
+      "clock": 62854.97570003986,
+      "distance": 566.3218341548408,
+      "near": "121-64-e41",
+      "pack": 6,
+      "dead": false
+    },
+    {
+      "t": 0.5334000000948436,
+      "x": 0.7512333568807802,
+      "y": 0.49928097856772,
+      "hp": 100,
+      "energy": 33.366469999909235,
+      "clock": 62855.509100039955,
+      "distance": 512.9416822059378,
+      "near": "121-64-e41",
+      "pack": 6,
+      "dead": false
+    },
+    {
+      "t": 0.9837000000479748,
+      "x": 0.7386266693807807,
+      "y": 0.5040056504427198,
+      "hp": 100,
+      "energy": 34.222039999818634,
+      "clock": 62855.95940003991,
+      "distance": 490.80217546985205,
+      "near": "121-64-e45",
+      "pending": null,
+      "pack": 6,
+      "dead": false
+    },
+    {
+      "t": 1.5827999999528402,
+      "x": 0.7386266693807807,
+      "y": 0.5040056504427198,
+      "hp": 95,
+      "energy": 35.36032999963743,
+      "clock": 62856.55850003981,
+      "distance": 490.80217546985205,
+      "near": "121-64-e45",
+      "pending": null,
+      "pack": 6,
+      "dead": false
+    },
+    {
+      "t": 2.1825000000026193,
+      "x": 0.7386266693807807,
+      "y": 0.5040056504427198,
+      "hp": 95,
+      "energy": 30.499759999728028,
+      "clock": 62857.15820003986,
+      "distance": 490.80217546985205,
+      "near": "121-64-e45",
+      "pending": null,
+      "pack": 6,
+      "dead": false
+    },
+    {
+      "t": 2.7827999999572057,
+      "x": 0.7386266693807807,
+      "y": 0.5040056504427198,
+      "hp": 95,
+      "energy": 31.640329999637427,
+      "clock": 62857.75850003982,
+      "distance": 490.80217546985205,
+      "near": "121-64-e45",
+      "pending": null,
+      "pack": 6,
+      "dead": false
+    },
+    {
+      "t": 3.2340999999069027,
+      "x": 0.7386266693807807,
+      "y": 0.5040056504427198,
+      "hp": 84,
+      "energy": 32.49779999954683,
+      "clock": 62858.20980003977,
+      "distance": 490.80217546985205,
+      "near": "121-64-e45",
+      "pending": null,
+      "pack": 6,
+      "dead": false
+    },
+    {
+      "t": 3.8340999999127234,
+      "x": 0.7386266693807807,
+      "y": 0.5040056504427198,
+      "hp": 84,
+      "energy": 27.637799999546825,
+      "clock": 62858.80980003977,
+      "distance": 490.80217546985205,
+      "near": "121-64-e45",
+      "pending": null,
+      "pack": 6,
+      "dead": false
+    },
+    {
+      "t": 4.432400000099733,
+      "x": 0.7386266693807807,
+      "y": 0.5040056504427198,
+      "hp": 79,
+      "energy": 28.77456999990922,
+      "clock": 62859.40810003996,
+      "distance": 490.80217546985205,
+      "near": "121-64-e45",
+      "pending": null,
+      "pack": 6,
+      "dead": false
+    },
+    {
+      "t": 4.884400000104506,
+      "x": 0.7386266693807807,
+      "y": 0.5040056504427198,
+      "hp": 78,
+      "energy": 29.633369999909224,
+      "clock": 62859.860100039965,
+      "distance": 490.80217546985205,
+      "near": "121-64-e45",
+      "pending": null,
+      "pack": 6,
+      "dead": false
+    },
+    {
+      "t": 5.483099999917613,
+      "x": 0.7386266693807807,
+      "y": 0.5040056504427198,
+      "hp": 78,
+      "energy": 24.770899999546828,
+      "clock": 62860.45880003978,
+      "distance": 490.80217546985205,
+      "near": "121-64-e45",
+      "pending": null,
+      "pack": 6,
+      "dead": false
+    },
+    {
+      "t": 6.08459999992192,
+      "x": 0.7386266693807807,
+      "y": 0.5040056504427198,
+      "hp": 67,
+      "energy": 25.913749999546827,
+      "clock": 62861.06030003978,
+      "distance": 490.80217546985205,
+      "near": "121-64-e45",
+      "pending": null,
+      "pack": 6,
+      "dead": false
+    },
+    {
+      "t": 6.682400000114285,
+      "x": 0.7386266693807807,
+      "y": 0.5040056504427198,
+      "hp": 67,
+      "energy": 21.049569999909224,
+      "clock": 62861.658100039975,
+      "distance": 490.80217546985205,
+      "near": "121-64-e45",
+      "pending": null,
+      "pack": 6,
+      "dead": false
+    },
+    {
+      "t": 7.133799999974144,
+      "x": 0.7386266693807807,
+      "y": 0.5040056504427198,
+      "hp": 67,
+      "energy": 21.90722999963743,
+      "clock": 62862.109500039835,
+      "distance": 490.80217546985205,
+      "near": "121-64-e45",
+      "pending": null,
+      "pack": 6,
+      "dead": false
+    },
+    {
+      "t": 7.734400000117603,
+      "x": 0.7386266693807807,
+      "y": 0.5040056504427198,
+      "hp": 62,
+      "energy": 23.048369999909227,
+      "clock": 62862.71010003998,
+      "distance": 486.1363927713463,
+      "near": "121-64-e41",
+      "pack": 6,
+      "dead": false
+    },
+    {
+      "t": 8.333099999923434,
+      "x": 0.7304110828423195,
+      "y": 0.5040056504427198,
+      "hp": 61,
+      "energy": 18.18589999954683,
+      "clock": 62863.308800039784,
+      "distance": 466.5148242623485,
+      "near": "121-64-e45",
+      "pending": null,
+      "pack": 6,
+      "dead": false
+    },
+    {
+      "t": 8.783400000116671,
+      "x": 0.71339923909232,
+      "y": 0.5040056504427198,
+      "hp": 61,
+      "energy": 19.041469999909225,
+      "clock": 62863.75910003998,
+      "distance": 416.58308128475767,
+      "near": "121-64-e45",
+      "pending": null,
+      "pack": 6,
+      "dead": false
+    },
+    {
+      "t": 9.383599999928265,
+      "x": 0.6907079578423208,
+      "y": 0.5040056504427198,
+      "hp": 61,
+      "energy": 20.18184999954683,
+      "clock": 62864.35930003979,
+      "distance": 351.03827375100053,
+      "near": "121-64-e45",
+      "pending": null,
+      "pack": 6,
+      "dead": false
+    },
+    {
+      "t": 9.982000000025437,
+      "x": 0.6714904265923214,
+      "y": 0.5040056504427198,
+      "hp": 61,
+      "energy": 15.318809999728026,
+      "clock": 62864.957700039886,
+      "distance": 297.0138225743062,
+      "near": "121-64-e45",
+      "pending": null,
+      "pack": 6,
+      "dead": false
+    },
+    {
+      "t": 10.43400000003021,
+      "x": 0.6601466765923218,
+      "y": 0.5040056504427198,
+      "hp": 61,
+      "energy": 16.177609999728027,
+      "clock": 62865.40970003989,
+      "distance": 266.12544207243525,
+      "near": "121-64-e45",
+      "pending": null,
+      "pack": 6,
+      "dead": false
+    },
+    {
+      "t": 11.033200000078068,
+      "x": 0.6601466765923218,
+      "y": 0.5040056504427198,
+      "hp": 61,
+      "energy": 17.31608999981863,
+      "clock": 62866.00890003994,
+      "distance": 266.12544207243525,
+      "near": "121-64-e45",
+      "pending": null,
+      "pack": 6,
+      "dead": false
+    },
+    {
+      "t": 11.632099999929778,
+      "x": 0.657620801592322,
+      "y": 0.5040056504427198,
+      "hp": 61,
+      "energy": 12.453999999546832,
+      "clock": 62866.60780003979,
+      "distance": 259.3842647689212,
+      "near": "121-64-e45",
+      "pending": null,
+      "pack": 6,
+      "dead": false
+    },
+    {
+      "t": 12.083400000119582,
+      "x": 0.6448919782243666,
+      "y": 0.4986594922837548,
+      "hp": 61,
+      "energy": 13.311469999909228,
+      "clock": 62867.05910003998,
+      "distance": 232.87202033430916,
+      "near": "121-64-e45",
+      "pending": null,
+      "pack": 6,
+      "dead": false
+    },
+    {
+      "t": 12.683599999938451,
+      "x": 0.6222044782243675,
+      "y": 0.4986594922837548,
+      "hp": 61,
+      "energy": 14.451849999546832,
+      "clock": 62867.6593000398,
+      "distance": 182.37051578933648,
+      "near": "121-64-e45",
+      "pending": null,
+      "pack": 6,
+      "dead": false
+    },
+    {
+      "t": 13.284299999984796,
+      "x": 0.6052421173048433,
+      "y": 0.5193783617880406,
+      "hp": 61,
+      "energy": 15.593179999637432,
+      "clock": 62868.260000039845,
+      "distance": 92.56329181870646,
+      "near": "121-64-e45",
+      "pending": {
+        "id": "action_runic_warbeast_special",
+        "form": 11,
+        "element": "arcane",
+        "at": 62869.16000003985,
+        "duration": 0.9,
+        "x": 0.6052421173048433,
+        "y": 0.5193783617880406,
+        "chargeWidth": 24
+      },
+      "pack": 6,
+      "dead": false
+    }
+  ],
+  "tell": {
+    "mob": "121-64-e45",
+    "attack": {
+      "id": "action_runic_warbeast_special",
+      "form": 11,
+      "element": "arcane",
+      "at": 62869.16000003985,
+      "duration": 0.9,
+      "x": 0.6052421173048433,
+      "y": 0.5193783617880406,
+      "chargeWidth": 24
+    },
+    "hero": {
+      "t": 13.284299999984796,
+      "x": 0.6052421173048433,
+      "y": 0.5193783617880406,
+      "hp": 61,
+      "energy": 15.593179999637432,
+      "clock": 62868.260000039845,
+      "distance": 92.56329181870646,
+      "near": "121-64-e45",
+      "pending": {
+        "id": "action_runic_warbeast_special",
+        "form": 11,
+        "element": "arcane",
+        "at": 62869.16000003985,
+        "duration": 0.9,
+        "x": 0.6052421173048433,
+        "y": 0.5193783617880406,
+        "chargeWidth": 24
+      },
+      "pack": 6,
+      "dead": false
+    }
+  }
+}

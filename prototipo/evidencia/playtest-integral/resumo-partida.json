@@ -1,0 +1,26 @@
+{
+  "segundos": 1586,
+  "andar_max": 14,
+  "nivel": 5,
+  "xp_no_nivel": 56,
+  "mortes_por_andar": [
+    6,
+    10,
+    12,
+    14,
+    10,
+    10,
+    10,
+    14,
+    10,
+    10
+  ],
+  "vitorias": 185,
+  "especies_derrotadas": 30,
+  "dia": 8,
+  "ouro_final": 556,
+  "semente": 53975465,
+  "talentos": {
+    "melee_iron_grip": 2
+  }
+}

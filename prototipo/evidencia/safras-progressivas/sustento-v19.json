@@ -1,0 +1,197 @@
+{
+  "metodo": "Simulação com dispatcher, deslocamentos abreviados, 112 dias, 100 ouro iniciais por partida. Margens isoladas usam estoque a valor base menos adoção e ração avulsa, antes de obras.",
+  "galinhas": [
+    {
+      "estrategia": "compra",
+      "ouroInicial": 100,
+      "ouroFinal": 13608,
+      "dias": 112,
+      "diasAdocao": [
+        10,
+        11
+      ],
+      "custos": 2163,
+      "remessa": 15671,
+      "sementes": 888,
+      "construcoes": 250,
+      "racao": 865,
+      "adocoes": 160,
+      "vigor": 2046,
+      "trigoDesviado": 0,
+      "producao": 0,
+      "compras": 205,
+      "consumo": 205,
+      "estoque": 5,
+      "remessaSacrificada": 0
+    },
+    {
+      "estrategia": "mista",
+      "ouroInicial": 100,
+      "ouroFinal": 13767,
+      "dias": 112,
+      "diasAdocao": [
+        10,
+        11
+      ],
+      "custos": 1718,
+      "remessa": 15385,
+      "sementes": 888,
+      "construcoes": 250,
+      "racao": 420,
+      "adocoes": 160,
+      "vigor": 2096,
+      "trigoDesviado": 25,
+      "producao": 100,
+      "compras": 100,
+      "consumo": 205,
+      "estoque": 0,
+      "remessaSacrificada": 286
+    },
+    {
+      "estrategia": "producao",
+      "ouroInicial": 100,
+      "ouroFinal": 13896,
+      "dias": 112,
+      "diasAdocao": [
+        10,
+        11
+      ],
+      "custos": 1298,
+      "remessa": 15094,
+      "sementes": 888,
+      "construcoes": 250,
+      "racao": 0,
+      "adocoes": 160,
+      "vigor": 2146,
+      "trigoDesviado": 50,
+      "producao": 200,
+      "compras": 0,
+      "consumo": 205,
+      "estoque": 0,
+      "remessaSacrificada": 577
+    }
+  ],
+  "vacas": [
+    {
+      "rota": "racao",
+      "ouroFinal": 17710,
+      "custos": 5581,
+      "remessa": 23191,
+      "sementes": 1336,
+      "construcoes": 1050,
+      "racao": 2675,
+      "adocoes": 520,
+      "vigor": 2868,
+      "capim": 0,
+      "racoes": 179,
+      "cortes": 0,
+      "madeiraEnviada": 0,
+      "madeirasCerca": 0,
+      "parcelas": 14,
+      "estoqueRacao": 3,
+      "liquido": 17610,
+      "porDia": 157.23214285714286,
+      "porVigor": 6.140167364016737
+    },
+    {
+      "rota": "clareiras",
+      "ouroFinal": 18185,
+      "custos": 5106,
+      "remessa": 23191,
+      "sementes": 1336,
+      "construcoes": 1050,
+      "racao": 2200,
+      "adocoes": 520,
+      "vigor": 2872,
+      "capim": 32,
+      "racoes": 147,
+      "cortes": 0,
+      "madeiraEnviada": 0,
+      "madeirasCerca": 0,
+      "parcelas": 14,
+      "estoqueRacao": 4,
+      "liquido": 18085,
+      "porDia": 161.47321428571428,
+      "porVigor": 6.297005571030641
+    },
+    {
+      "rota": "pasto",
+      "ouroFinal": 19525,
+      "custos": 3716,
+      "remessa": 23141,
+      "sementes": 1321,
+      "construcoes": 1050,
+      "racao": 825,
+      "adocoes": 520,
+      "vigor": 2916,
+      "capim": 123,
+      "racoes": 56,
+      "cortes": 3,
+      "madeiraEnviada": 0,
+      "madeirasCerca": 15,
+      "parcelas": 14,
+      "estoqueRacao": 2,
+      "liquido": 19425,
+      "porDia": 173.4375,
+      "porVigor": 6.661522633744856
+    }
+  ],
+  "margens": [
+    {
+      "id": "animal_chicken",
+      "unidades": 109,
+      "base": 1308,
+      "adocao": 80,
+      "racao": 560,
+      "margem": 668
+    },
+    {
+      "id": "animal_cow",
+      "unidades": 107,
+      "base": 3745,
+      "adocao": 260,
+      "racao": 1680,
+      "margem": 1805
+    },
+    {
+      "id": "animal_goat",
+      "unidades": 53,
+      "base": 2650,
+      "adocao": 180,
+      "racao": 1120,
+      "margem": 1350
+    },
+    {
+      "id": "animal_sheep",
+      "unidades": 36,
+      "base": 2700,
+      "adocao": 180,
+      "racao": 1120,
+      "margem": 1400
+    },
+    {
+      "id": "animal_duck",
+      "unidades": 54,
+      "base": 1944,
+      "adocao": 150,
+      "racao": 1120,
+      "margem": 674
+    },
+    {
+      "id": "animal_rabbit",
+      "unidades": 26,
+      "base": 2080,
+      "adocao": 210,
+      "racao": 560,
+      "margem": 1310
+    },
+    {
+      "id": "animal_pig",
+      "unidades": 24,
+      "base": 2280,
+      "adocao": 310,
+      "racao": 1680,
+      "margem": 290
+    }
+  ]
+}

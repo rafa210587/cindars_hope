@@ -1,0 +1,1436 @@
+{
+  "method": "Bancada determinística isolada. Saves reais de R8/9/12/15. Quatro sementes, aberturas 0 e 1 s, entrada de ataque a cada 0,5 s e cap de 75 s. Vigor/mana/PV cheios. Arco e magia começam a 190 px; espada e híbrido a 36. Sem outros habitantes iniciais, armadilha, esquiva, bloqueio, regeneração de recursos ou consumível artificial; invocações do chefe preservadas.",
+  "summary": [
+    {
+      "style": "espada",
+      "total": 8,
+      "wins": 8,
+      "kos": 0,
+      "ttk": [
+        2,
+        2
+      ],
+      "resolutions": [
+        1,
+        1
+      ],
+      "resolvedPhase": [
+        2,
+        3
+      ]
+    },
+    {
+      "style": "arco",
+      "total": 8,
+      "wins": 8,
+      "kos": 0,
+      "ttk": [
+        2,
+        2.5
+      ],
+      "resolutions": [
+        1,
+        1
+      ],
+      "resolvedPhase": [
+        3,
+        4
+      ]
+    },
+    {
+      "style": "magia",
+      "total": 8,
+      "wins": 0,
+      "kos": 8,
+      "ttk": null,
+      "resolutions": [
+        2,
+        3
+      ],
+      "resolvedPhase": [
+        1,
+        2
+      ]
+    },
+    {
+      "style": "híbrido",
+      "total": 8,
+      "wins": 8,
+      "kos": 0,
+      "ttk": [
+        2,
+        2
+      ],
+      "resolutions": [
+        1,
+        1
+      ],
+      "resolvedPhase": [
+        2,
+        4
+      ]
+    }
+  ],
+  "trials": [
+    {
+      "round": 15,
+      "style": "espada",
+      "seed": 1492271417,
+      "opening": 0,
+      "level": 63,
+      "weapon": "weapon_sword_steel",
+      "spell": "spell_heal",
+      "durability": 80,
+      "arrows": 3,
+      "baseHp": 291,
+      "won": true,
+      "dead": false,
+      "time": 2.05,
+      "ttk": 2,
+      "hpLeft": 0,
+      "phases": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "starts": 1,
+      "completed": 1,
+      "phaseMoves": [
+        {
+          "stage": "preparo",
+          "phase": 1,
+          "id": "action_draconic_elder_melee",
+          "time": 0.05
+        },
+        {
+          "stage": "resolução",
+          "phase": 2,
+          "id": "action_draconic_elder_melee",
+          "time": 0.55
+        }
+      ],
+      "damage": 36
+    },
+    {
+      "round": 15,
+      "style": "espada",
+      "seed": 1492271417,
+      "opening": 1,
+      "level": 63,
+      "weapon": "weapon_sword_steel",
+      "spell": "spell_heal",
+      "durability": 80,
+      "arrows": 3,
+      "baseHp": 291,
+      "won": true,
+      "dead": false,
+      "time": 2.05,
+      "ttk": 2,
+      "hpLeft": 0,
+      "phases": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "starts": 1,
+      "completed": 1,
+      "phaseMoves": [
+        {
+          "stage": "preparo",
+          "phase": 2,
+          "id": "action_draconic_elder_melee",
+          "time": 1
+        },
+        {
+          "stage": "resolução",
+          "phase": 3,
+          "id": "action_draconic_elder_melee",
+          "time": 1.5
+        }
+      ],
+      "damage": 41
+    },
+    {
+      "round": 15,
+      "style": "espada",
+      "seed": 1377371928,
+      "opening": 0,
+      "level": 63,
+      "weapon": "weapon_sword_steel",
+      "spell": "spell_heal",
+      "durability": 80,
+      "arrows": 3,
+      "baseHp": 291,
+      "won": true,
+      "dead": false,
+      "time": 2.05,
+      "ttk": 2,
+      "hpLeft": 0,
+      "phases": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "starts": 1,
+      "completed": 1,
+      "phaseMoves": [
+        {
+          "stage": "preparo",
+          "phase": 1,
+          "id": "action_draconic_elder_melee",
+          "time": 0.05
+        },
+        {
+          "stage": "resolução",
+          "phase": 2,
+          "id": "action_draconic_elder_melee",
+          "time": 0.55
+        }
+      ],
+      "damage": 36
+    },
+    {
+      "round": 15,
+      "style": "espada",
+      "seed": 1377371928,
+      "opening": 1,
+      "level": 63,
+      "weapon": "weapon_sword_steel",
+      "spell": "spell_heal",
+      "durability": 80,
+      "arrows": 3,
+      "baseHp": 291,
+      "won": true,
+      "dead": false,
+      "time": 2.05,
+      "ttk": 2,
+      "hpLeft": 0,
+      "phases": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "starts": 1,
+      "completed": 1,
+      "phaseMoves": [
+        {
+          "stage": "preparo",
+          "phase": 2,
+          "id": "action_draconic_elder_melee",
+          "time": 1
+        },
+        {
+          "stage": "resolução",
+          "phase": 3,
+          "id": "action_draconic_elder_melee",
+          "time": 1.5
+        }
+      ],
+      "damage": 41
+    },
+    {
+      "round": 15,
+      "style": "espada",
+      "seed": 1933287346,
+      "opening": 0,
+      "level": 63,
+      "weapon": "weapon_sword_steel",
+      "spell": "spell_heal",
+      "durability": 80,
+      "arrows": 3,
+      "baseHp": 291,
+      "won": true,
+      "dead": false,
+      "time": 2.05,
+      "ttk": 2,
+      "hpLeft": 0,
+      "phases": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "starts": 1,
+      "completed": 1,
+      "phaseMoves": [
+        {
+          "stage": "preparo",
+          "phase": 1,
+          "id": "action_draconic_elder_melee",
+          "time": 0.05
+        },
+        {
+          "stage": "resolução",
+          "phase": 2,
+          "id": "action_draconic_elder_melee",
+          "time": 0.55
+        }
+      ],
+      "damage": 36
+    },
+    {
+      "round": 15,
+      "style": "espada",
+      "seed": 1933287346,
+      "opening": 1,
+      "level": 63,
+      "weapon": "weapon_sword_steel",
+      "spell": "spell_heal",
+      "durability": 80,
+      "arrows": 3,
+      "baseHp": 291,
+      "won": true,
+      "dead": false,
+      "time": 2.05,
+      "ttk": 2,
+      "hpLeft": 0,
+      "phases": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "starts": 1,
+      "completed": 1,
+      "phaseMoves": [
+        {
+          "stage": "preparo",
+          "phase": 2,
+          "id": "action_draconic_elder_melee",
+          "time": 1
+        },
+        {
+          "stage": "resolução",
+          "phase": 3,
+          "id": "action_draconic_elder_melee",
+          "time": 1.5
+        }
+      ],
+      "damage": 41
+    },
+    {
+      "round": 15,
+      "style": "espada",
+      "seed": 900624490,
+      "opening": 0,
+      "level": 63,
+      "weapon": "weapon_sword_steel",
+      "spell": "spell_heal",
+      "durability": 80,
+      "arrows": 3,
+      "baseHp": 291,
+      "won": true,
+      "dead": false,
+      "time": 2.05,
+      "ttk": 2,
+      "hpLeft": 0,
+      "phases": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "starts": 1,
+      "completed": 1,
+      "phaseMoves": [
+        {
+          "stage": "preparo",
+          "phase": 1,
+          "id": "action_draconic_elder_melee",
+          "time": 0.05
+        },
+        {
+          "stage": "resolução",
+          "phase": 2,
+          "id": "action_draconic_elder_melee",
+          "time": 0.55
+        }
+      ],
+      "damage": 36
+    },
+    {
+      "round": 15,
+      "style": "espada",
+      "seed": 900624490,
+      "opening": 1,
+      "level": 63,
+      "weapon": "weapon_sword_steel",
+      "spell": "spell_heal",
+      "durability": 80,
+      "arrows": 3,
+      "baseHp": 291,
+      "won": true,
+      "dead": false,
+      "time": 2.05,
+      "ttk": 2,
+      "hpLeft": 0,
+      "phases": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "starts": 1,
+      "completed": 1,
+      "phaseMoves": [
+        {
+          "stage": "preparo",
+          "phase": 2,
+          "id": "action_draconic_elder_melee",
+          "time": 1
+        },
+        {
+          "stage": "resolução",
+          "phase": 3,
+          "id": "action_draconic_elder_melee",
+          "time": 1.5
+        }
+      ],
+      "damage": 41
+    },
+    {
+      "round": 9,
+      "style": "arco",
+      "seed": 1492271417,
+      "opening": 0,
+      "level": 50,
+      "weapon": "weapon_bow_basic",
+      "spell": "spell_ice_spike",
+      "durability": 31,
+      "arrows": 21,
+      "baseHp": 291,
+      "won": true,
+      "dead": false,
+      "time": 2.55,
+      "ttk": 2.5,
+      "hpLeft": 0,
+      "phases": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "starts": 1,
+      "completed": 1,
+      "phaseMoves": [
+        {
+          "stage": "preparo",
+          "phase": 2,
+          "id": "action_draconic_elder_special",
+          "time": 0.7
+        },
+        {
+          "stage": "resolução",
+          "phase": 3,
+          "id": "action_draconic_elder_special",
+          "time": 1.55
+        }
+      ],
+      "damage": 9
+    },
+    {
+      "round": 9,
+      "style": "arco",
+      "seed": 1492271417,
+      "opening": 1,
+      "level": 50,
+      "weapon": "weapon_bow_basic",
+      "spell": "spell_ice_spike",
+      "durability": 31,
+      "arrows": 21,
+      "baseHp": 291,
+      "won": true,
+      "dead": false,
+      "time": 2.55,
+      "ttk": 2.5,
+      "hpLeft": 0,
+      "phases": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "starts": 1,
+      "completed": 1,
+      "phaseMoves": [
+        {
+          "stage": "preparo",
+          "phase": 3,
+          "id": "action_draconic_elder_special",
+          "time": 1.05
+        },
+        {
+          "stage": "resolução",
+          "phase": 3,
+          "id": "action_draconic_elder_special",
+          "time": 1.9
+        }
+      ],
+      "damage": 9
+    },
+    {
+      "round": 9,
+      "style": "arco",
+      "seed": 1377371928,
+      "opening": 0,
+      "level": 50,
+      "weapon": "weapon_bow_basic",
+      "spell": "spell_ice_spike",
+      "durability": 31,
+      "arrows": 21,
+      "baseHp": 291,
+      "won": true,
+      "dead": false,
+      "time": 2.05,
+      "ttk": 2,
+      "hpLeft": 0,
+      "phases": [
+        2,
+        3,
+        4
+      ],
+      "starts": 1,
+      "completed": 1,
+      "phaseMoves": [
+        {
+          "stage": "preparo",
+          "phase": 2,
+          "id": "action_draconic_elder_special",
+          "time": 0.7
+        },
+        {
+          "stage": "resolução",
+          "phase": 4,
+          "id": "action_draconic_elder_special",
+          "time": 1.55
+        }
+      ],
+      "damage": 0
+    },
+    {
+      "round": 9,
+      "style": "arco",
+      "seed": 1377371928,
+      "opening": 1,
+      "level": 50,
+      "weapon": "weapon_bow_basic",
+      "spell": "spell_ice_spike",
+      "durability": 31,
+      "arrows": 21,
+      "baseHp": 291,
+      "won": true,
+      "dead": false,
+      "time": 2.05,
+      "ttk": 2,
+      "hpLeft": 0,
+      "phases": [
+        2,
+        3,
+        4
+      ],
+      "starts": 1,
+      "completed": 1,
+      "phaseMoves": [
+        {
+          "stage": "preparo",
+          "phase": 3,
+          "id": "action_draconic_elder_special",
+          "time": 1.05
+        },
+        {
+          "stage": "resolução",
+          "phase": 4,
+          "id": "action_draconic_elder_special",
+          "time": 1.9
+        }
+      ],
+      "damage": 0
+    },
+    {
+      "round": 9,
+      "style": "arco",
+      "seed": 1933287346,
+      "opening": 0,
+      "level": 50,
+      "weapon": "weapon_bow_basic",
+      "spell": "spell_ice_spike",
+      "durability": 31,
+      "arrows": 21,
+      "baseHp": 291,
+      "won": true,
+      "dead": false,
+      "time": 2.55,
+      "ttk": 2.5,
+      "hpLeft": 0,
+      "phases": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "starts": 1,
+      "completed": 1,
+      "phaseMoves": [
+        {
+          "stage": "preparo",
+          "phase": 2,
+          "id": "action_draconic_elder_special",
+          "time": 0.7
+        },
+        {
+          "stage": "resolução",
+          "phase": 3,
+          "id": "action_draconic_elder_special",
+          "time": 1.55
+        }
+      ],
+      "damage": 0
+    },
+    {
+      "round": 9,
+      "style": "arco",
+      "seed": 1933287346,
+      "opening": 1,
+      "level": 50,
+      "weapon": "weapon_bow_basic",
+      "spell": "spell_ice_spike",
+      "durability": 31,
+      "arrows": 21,
+      "baseHp": 291,
+      "won": true,
+      "dead": false,
+      "time": 2.55,
+      "ttk": 2.5,
+      "hpLeft": 0,
+      "phases": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "starts": 1,
+      "completed": 1,
+      "phaseMoves": [
+        {
+          "stage": "preparo",
+          "phase": 3,
+          "id": "action_draconic_elder_special",
+          "time": 1.05
+        },
+        {
+          "stage": "resolução",
+          "phase": 3,
+          "id": "action_draconic_elder_special",
+          "time": 1.9
+        }
+      ],
+      "damage": 9
+    },
+    {
+      "round": 9,
+      "style": "arco",
+      "seed": 900624490,
+      "opening": 0,
+      "level": 50,
+      "weapon": "weapon_bow_basic",
+      "spell": "spell_ice_spike",
+      "durability": 31,
+      "arrows": 21,
+      "baseHp": 291,
+      "won": true,
+      "dead": false,
+      "time": 2.05,
+      "ttk": 2,
+      "hpLeft": 0,
+      "phases": [
+        2,
+        3,
+        4
+      ],
+      "starts": 1,
+      "completed": 1,
+      "phaseMoves": [
+        {
+          "stage": "preparo",
+          "phase": 2,
+          "id": "action_draconic_elder_special",
+          "time": 0.7
+        },
+        {
+          "stage": "resolução",
+          "phase": 4,
+          "id": "action_draconic_elder_special",
+          "time": 1.55
+        }
+      ],
+      "damage": 0
+    },
+    {
+      "round": 9,
+      "style": "arco",
+      "seed": 900624490,
+      "opening": 1,
+      "level": 50,
+      "weapon": "weapon_bow_basic",
+      "spell": "spell_ice_spike",
+      "durability": 31,
+      "arrows": 21,
+      "baseHp": 291,
+      "won": true,
+      "dead": false,
+      "time": 2.05,
+      "ttk": 2,
+      "hpLeft": 0,
+      "phases": [
+        2,
+        3,
+        4
+      ],
+      "starts": 1,
+      "completed": 1,
+      "phaseMoves": [
+        {
+          "stage": "preparo",
+          "phase": 3,
+          "id": "action_draconic_elder_special",
+          "time": 1.05
+        },
+        {
+          "stage": "resolução",
+          "phase": 4,
+          "id": "action_draconic_elder_special",
+          "time": 1.9
+        }
+      ],
+      "damage": 0
+    },
+    {
+      "round": 12,
+      "style": "magia",
+      "seed": 1492271417,
+      "opening": 0,
+      "level": 60,
+      "weapon": "weapon_axe_blackstone",
+      "spell": "spell_fireball",
+      "durability": 71,
+      "arrows": 58,
+      "baseHp": 291,
+      "won": false,
+      "dead": true,
+      "time": 12.65,
+      "ttk": null,
+      "hpLeft": 154,
+      "phases": [
+        1,
+        2
+      ],
+      "starts": 2,
+      "completed": 2,
+      "phaseMoves": [
+        {
+          "stage": "preparo",
+          "phase": 1,
+          "id": "action_draconic_elder_special",
+          "time": 0.7
+        },
+        {
+          "stage": "resolução",
+          "phase": 1,
+          "id": "action_draconic_elder_special",
+          "time": 1.5
+        },
+        {
+          "stage": "preparo",
+          "phase": 2,
+          "id": "action_draconic_elder_special",
+          "time": 7.5
+        },
+        {
+          "stage": "resolução",
+          "phase": 2,
+          "id": "action_draconic_elder_special",
+          "time": 8.3
+        }
+      ],
+      "damage": 100
+    },
+    {
+      "round": 12,
+      "style": "magia",
+      "seed": 1492271417,
+      "opening": 1,
+      "level": 60,
+      "weapon": "weapon_axe_blackstone",
+      "spell": "spell_fireball",
+      "durability": 71,
+      "arrows": 58,
+      "baseHp": 291,
+      "won": false,
+      "dead": true,
+      "time": 12.75,
+      "ttk": null,
+      "hpLeft": 154,
+      "phases": [
+        1,
+        2
+      ],
+      "starts": 2,
+      "completed": 2,
+      "phaseMoves": [
+        {
+          "stage": "preparo",
+          "phase": 1,
+          "id": "action_draconic_elder_special",
+          "time": 1
+        },
+        {
+          "stage": "resolução",
+          "phase": 1,
+          "id": "action_draconic_elder_special",
+          "time": 1.8
+        },
+        {
+          "stage": "preparo",
+          "phase": 2,
+          "id": "action_draconic_elder_special",
+          "time": 7.8
+        },
+        {
+          "stage": "resolução",
+          "phase": 2,
+          "id": "action_draconic_elder_special",
+          "time": 8.6
+        }
+      ],
+      "damage": 100
+    },
+    {
+      "round": 12,
+      "style": "magia",
+      "seed": 1377371928,
+      "opening": 0,
+      "level": 60,
+      "weapon": "weapon_axe_blackstone",
+      "spell": "spell_fireball",
+      "durability": 71,
+      "arrows": 58,
+      "baseHp": 291,
+      "won": false,
+      "dead": true,
+      "time": 12.65,
+      "ttk": null,
+      "hpLeft": 154,
+      "phases": [
+        1,
+        2
+      ],
+      "starts": 2,
+      "completed": 2,
+      "phaseMoves": [
+        {
+          "stage": "preparo",
+          "phase": 1,
+          "id": "action_draconic_elder_special",
+          "time": 0.7
+        },
+        {
+          "stage": "resolução",
+          "phase": 1,
+          "id": "action_draconic_elder_special",
+          "time": 1.5
+        },
+        {
+          "stage": "preparo",
+          "phase": 2,
+          "id": "action_draconic_elder_special",
+          "time": 7.5
+        },
+        {
+          "stage": "resolução",
+          "phase": 2,
+          "id": "action_draconic_elder_special",
+          "time": 8.3
+        }
+      ],
+      "damage": 100
+    },
+    {
+      "round": 12,
+      "style": "magia",
+      "seed": 1377371928,
+      "opening": 1,
+      "level": 60,
+      "weapon": "weapon_axe_blackstone",
+      "spell": "spell_fireball",
+      "durability": 71,
+      "arrows": 58,
+      "baseHp": 291,
+      "won": false,
+      "dead": true,
+      "time": 12.75,
+      "ttk": null,
+      "hpLeft": 154,
+      "phases": [
+        1,
+        2
+      ],
+      "starts": 2,
+      "completed": 2,
+      "phaseMoves": [
+        {
+          "stage": "preparo",
+          "phase": 1,
+          "id": "action_draconic_elder_special",
+          "time": 1
+        },
+        {
+          "stage": "resolução",
+          "phase": 1,
+          "id": "action_draconic_elder_special",
+          "time": 1.8
+        },
+        {
+          "stage": "preparo",
+          "phase": 2,
+          "id": "action_draconic_elder_special",
+          "time": 7.8
+        },
+        {
+          "stage": "resolução",
+          "phase": 2,
+          "id": "action_draconic_elder_special",
+          "time": 8.6
+        }
+      ],
+      "damage": 100
+    },
+    {
+      "round": 12,
+      "style": "magia",
+      "seed": 1933287346,
+      "opening": 0,
+      "level": 60,
+      "weapon": "weapon_axe_blackstone",
+      "spell": "spell_fireball",
+      "durability": 71,
+      "arrows": 58,
+      "baseHp": 291,
+      "won": false,
+      "dead": true,
+      "time": 14.25,
+      "ttk": null,
+      "hpLeft": 154,
+      "phases": [
+        1,
+        2
+      ],
+      "starts": 2,
+      "completed": 2,
+      "phaseMoves": [
+        {
+          "stage": "preparo",
+          "phase": 1,
+          "id": "action_draconic_elder_special",
+          "time": 0.7
+        },
+        {
+          "stage": "resolução",
+          "phase": 1,
+          "id": "action_draconic_elder_special",
+          "time": 1.5
+        },
+        {
+          "stage": "preparo",
+          "phase": 2,
+          "id": "action_draconic_elder_special",
+          "time": 7.5
+        },
+        {
+          "stage": "resolução",
+          "phase": 2,
+          "id": "action_draconic_elder_special",
+          "time": 8.3
+        }
+      ],
+      "damage": 100
+    },
+    {
+      "round": 12,
+      "style": "magia",
+      "seed": 1933287346,
+      "opening": 1,
+      "level": 60,
+      "weapon": "weapon_axe_blackstone",
+      "spell": "spell_fireball",
+      "durability": 71,
+      "arrows": 58,
+      "baseHp": 291,
+      "won": false,
+      "dead": true,
+      "time": 14.4,
+      "ttk": null,
+      "hpLeft": 154,
+      "phases": [
+        1,
+        2
+      ],
+      "starts": 2,
+      "completed": 2,
+      "phaseMoves": [
+        {
+          "stage": "preparo",
+          "phase": 1,
+          "id": "action_draconic_elder_special",
+          "time": 1
+        },
+        {
+          "stage": "resolução",
+          "phase": 1,
+          "id": "action_draconic_elder_special",
+          "time": 1.8
+        },
+        {
+          "stage": "preparo",
+          "phase": 2,
+          "id": "action_draconic_elder_special",
+          "time": 7.8
+        },
+        {
+          "stage": "resolução",
+          "phase": 2,
+          "id": "action_draconic_elder_special",
+          "time": 8.6
+        }
+      ],
+      "damage": 100
+    },
+    {
+      "round": 12,
+      "style": "magia",
+      "seed": 900624490,
+      "opening": 0,
+      "level": 60,
+      "weapon": "weapon_axe_blackstone",
+      "spell": "spell_fireball",
+      "durability": 71,
+      "arrows": 58,
+      "baseHp": 291,
+      "won": false,
+      "dead": true,
+      "time": 12.65,
+      "ttk": null,
+      "hpLeft": 154,
+      "phases": [
+        1,
+        2
+      ],
+      "starts": 2,
+      "completed": 2,
+      "phaseMoves": [
+        {
+          "stage": "preparo",
+          "phase": 1,
+          "id": "action_draconic_elder_special",
+          "time": 0.7
+        },
+        {
+          "stage": "resolução",
+          "phase": 1,
+          "id": "action_draconic_elder_special",
+          "time": 1.5
+        },
+        {
+          "stage": "preparo",
+          "phase": 2,
+          "id": "action_draconic_elder_special",
+          "time": 7.5
+        },
+        {
+          "stage": "resolução",
+          "phase": 2,
+          "id": "action_draconic_elder_special",
+          "time": 8.3
+        }
+      ],
+      "damage": 100
+    },
+    {
+      "round": 12,
+      "style": "magia",
+      "seed": 900624490,
+      "opening": 1,
+      "level": 60,
+      "weapon": "weapon_axe_blackstone",
+      "spell": "spell_fireball",
+      "durability": 71,
+      "arrows": 58,
+      "baseHp": 291,
+      "won": false,
+      "dead": true,
+      "time": 15.1,
+      "ttk": null,
+      "hpLeft": 154,
+      "phases": [
+        1,
+        2
+      ],
+      "starts": 3,
+      "completed": 3,
+      "phaseMoves": [
+        {
+          "stage": "preparo",
+          "phase": 1,
+          "id": "action_draconic_elder_special",
+          "time": 1
+        },
+        {
+          "stage": "resolução",
+          "phase": 1,
+          "id": "action_draconic_elder_special",
+          "time": 1.8
+        },
+        {
+          "stage": "preparo",
+          "phase": 2,
+          "id": "action_draconic_elder_special",
+          "time": 7.8
+        },
+        {
+          "stage": "resolução",
+          "phase": 2,
+          "id": "action_draconic_elder_special",
+          "time": 8.6
+        },
+        {
+          "stage": "preparo",
+          "phase": 2,
+          "id": "action_draconic_elder_melee",
+          "time": 14.6
+        },
+        {
+          "stage": "resolução",
+          "phase": 2,
+          "id": "action_draconic_elder_melee",
+          "time": 15.1
+        }
+      ],
+      "damage": 100
+    },
+    {
+      "round": 8,
+      "style": "híbrido",
+      "seed": 1492271417,
+      "opening": 0,
+      "level": 47,
+      "weapon": "weapon_sword_mithril",
+      "spell": "spell_fireball",
+      "durability": 79,
+      "arrows": 59,
+      "baseHp": 291,
+      "won": true,
+      "dead": false,
+      "time": 2.05,
+      "ttk": 2,
+      "hpLeft": 0,
+      "phases": [
+        2,
+        3,
+        4
+      ],
+      "starts": 1,
+      "completed": 1,
+      "phaseMoves": [
+        {
+          "stage": "preparo",
+          "phase": 2,
+          "id": "action_draconic_elder_melee",
+          "time": 0.05
+        },
+        {
+          "stage": "resolução",
+          "phase": 2,
+          "id": "action_draconic_elder_melee",
+          "time": 0.6
+        }
+      ],
+      "damage": 36
+    },
+    {
+      "round": 8,
+      "style": "híbrido",
+      "seed": 1492271417,
+      "opening": 1,
+      "level": 47,
+      "weapon": "weapon_sword_mithril",
+      "spell": "spell_fireball",
+      "durability": 79,
+      "arrows": 59,
+      "baseHp": 291,
+      "won": true,
+      "dead": false,
+      "time": 2.05,
+      "ttk": 2,
+      "hpLeft": 0,
+      "phases": [
+        2,
+        3,
+        4
+      ],
+      "starts": 1,
+      "completed": 1,
+      "phaseMoves": [
+        {
+          "stage": "preparo",
+          "phase": 3,
+          "id": "action_draconic_elder_melee",
+          "time": 1.05
+        },
+        {
+          "stage": "resolução",
+          "phase": 4,
+          "id": "action_draconic_elder_melee",
+          "time": 1.6
+        }
+      ],
+      "damage": 45
+    },
+    {
+      "round": 8,
+      "style": "híbrido",
+      "seed": 1377371928,
+      "opening": 0,
+      "level": 47,
+      "weapon": "weapon_sword_mithril",
+      "spell": "spell_fireball",
+      "durability": 79,
+      "arrows": 59,
+      "baseHp": 291,
+      "won": true,
+      "dead": false,
+      "time": 2.05,
+      "ttk": 2,
+      "hpLeft": 0,
+      "phases": [
+        2,
+        3,
+        4
+      ],
+      "starts": 1,
+      "completed": 1,
+      "phaseMoves": [
+        {
+          "stage": "preparo",
+          "phase": 2,
+          "id": "action_draconic_elder_melee",
+          "time": 0.05
+        },
+        {
+          "stage": "resolução",
+          "phase": 2,
+          "id": "action_draconic_elder_melee",
+          "time": 0.6
+        }
+      ],
+      "damage": 36
+    },
+    {
+      "round": 8,
+      "style": "híbrido",
+      "seed": 1377371928,
+      "opening": 1,
+      "level": 47,
+      "weapon": "weapon_sword_mithril",
+      "spell": "spell_fireball",
+      "durability": 79,
+      "arrows": 59,
+      "baseHp": 291,
+      "won": true,
+      "dead": false,
+      "time": 2.05,
+      "ttk": 2,
+      "hpLeft": 0,
+      "phases": [
+        2,
+        3,
+        4
+      ],
+      "starts": 1,
+      "completed": 1,
+      "phaseMoves": [
+        {
+          "stage": "preparo",
+          "phase": 3,
+          "id": "action_draconic_elder_melee",
+          "time": 1.05
+        },
+        {
+          "stage": "resolução",
+          "phase": 4,
+          "id": "action_draconic_elder_melee",
+          "time": 1.6
+        }
+      ],
+      "damage": 45
+    },
+    {
+      "round": 8,
+      "style": "híbrido",
+      "seed": 1933287346,
+      "opening": 0,
+      "level": 47,
+      "weapon": "weapon_sword_mithril",
+      "spell": "spell_fireball",
+      "durability": 79,
+      "arrows": 59,
+      "baseHp": 291,
+      "won": true,
+      "dead": false,
+      "time": 2.05,
+      "ttk": 2,
+      "hpLeft": 0,
+      "phases": [
+        2,
+        3,
+        4
+      ],
+      "starts": 1,
+      "completed": 1,
+      "phaseMoves": [
+        {
+          "stage": "preparo",
+          "phase": 2,
+          "id": "action_draconic_elder_melee",
+          "time": 0.05
+        },
+        {
+          "stage": "resolução",
+          "phase": 2,
+          "id": "action_draconic_elder_melee",
+          "time": 0.6
+        }
+      ],
+      "damage": 36
+    },
+    {
+      "round": 8,
+      "style": "híbrido",
+      "seed": 1933287346,
+      "opening": 1,
+      "level": 47,
+      "weapon": "weapon_sword_mithril",
+      "spell": "spell_fireball",
+      "durability": 79,
+      "arrows": 59,
+      "baseHp": 291,
+      "won": true,
+      "dead": false,
+      "time": 2.05,
+      "ttk": 2,
+      "hpLeft": 0,
+      "phases": [
+        2,
+        3,
+        4
+      ],
+      "starts": 1,
+      "completed": 1,
+      "phaseMoves": [
+        {
+          "stage": "preparo",
+          "phase": 3,
+          "id": "action_draconic_elder_melee",
+          "time": 1.05
+        },
+        {
+          "stage": "resolução",
+          "phase": 4,
+          "id": "action_draconic_elder_melee",
+          "time": 1.6
+        }
+      ],
+      "damage": 45
+    },
+    {
+      "round": 8,
+      "style": "híbrido",
+      "seed": 900624490,
+      "opening": 0,
+      "level": 47,
+      "weapon": "weapon_sword_mithril",
+      "spell": "spell_fireball",
+      "durability": 79,
+      "arrows": 59,
+      "baseHp": 291,
+      "won": true,
+      "dead": false,
+      "time": 2.05,
+      "ttk": 2,
+      "hpLeft": 0,
+      "phases": [
+        2,
+        3,
+        4
+      ],
+      "starts": 1,
+      "completed": 1,
+      "phaseMoves": [
+        {
+          "stage": "preparo",
+          "phase": 2,
+          "id": "action_draconic_elder_melee",
+          "time": 0.05
+        },
+        {
+          "stage": "resolução",
+          "phase": 2,
+          "id": "action_draconic_elder_melee",
+          "time": 0.6
+        }
+      ],
+      "damage": 36
+    },
+    {
+      "round": 8,
+      "style": "híbrido",
+      "seed": 900624490,
+      "opening": 1,
+      "level": 47,
+      "weapon": "weapon_sword_mithril",
+      "spell": "spell_fireball",
+      "durability": 79,
+      "arrows": 59,
+      "baseHp": 291,
+      "won": true,
+      "dead": false,
+      "time": 2.05,
+      "ttk": 2,
+      "hpLeft": 0,
+      "phases": [
+        2,
+        3,
+        4
+      ],
+      "starts": 1,
+      "completed": 1,
+      "phaseMoves": [
+        {
+          "stage": "preparo",
+          "phase": 3,
+          "id": "action_draconic_elder_melee",
+          "time": 1.05
+        },
+        {
+          "stage": "resolução",
+          "phase": 4,
+          "id": "action_draconic_elder_melee",
+          "time": 1.6
+        }
+      ],
+      "damage": 45
+    }
+  ]
+}

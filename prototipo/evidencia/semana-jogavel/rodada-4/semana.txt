@@ -1,0 +1,28 @@
+tela 412 780;foto;botao Iniciar campanha;esperar 1500;e;e;e;e;e;esperar 1500;foto;clique 212 305;esperar 1700;botao Ferramentas;botao Enxada;esperar 1000;botao Sementes;clique 357 686;esperar 1000;clique 112 156;clique 353 684;esperar 950;foto;t;m
+botao Caminhar até ↓;foto;botao Descanso;ver Dormir até amanhã;botao Dormir até amanhã;esperar 1250;ver Dia 2;foto;j;botao Ver mapa;foto;botao Ir para Cindar;esperar 1900;m;botao Caminhar até o objetivo;esperar 9300;foto;w 900;esperar 1550;m;botao Caminhar até o objetivo;esperar 4200;botao Conversar;foto;Escape;j;botao Concluir;foto;Escape;m
+foto
+foto
+w 600;esperar 1000;foto;m;botao Caminhar até o objetivo;ver Conversar;botao Conversar;foto;Escape;j;botao Concluir;foto;Escape;m;botao Sair pela porta;esperar 1800;m;botao Ir para Fazenda;esperar 1450;m;botao Canteiros;esperar 5900
+foto
+botao Regar;esperar 600;foto;Escape;m;botao Descanso;ver Dormir até amanhã;botao Dormir até amanhã;esperar 1250;foto;m;botao Canteiros;ver Canteiro anterior;foto;botao Regar;esperar 600;foto;Escape;m;botao Descanso;ver Dormir até amanhã;botao Dormir até amanhã;esperar 1250;foto;m;botao Canteiros;ver Canteiro anterior;foto;botao Colher;esperar 690;foto;Escape;m;botao Caixa de remessas;ver Confirmar envio
+foto
+botao Trigo ·;botao Tudo;foto;botao Confirmar envio;esperar 550;foto;Escape;m;botao Descanso;ver Dormir até amanhã;botao Dormir até amanhã;esperar 1250;ver Dia 5;foto;reabrir;esperar 1200;botao Continuar campanha;esperar 1800;foto;m;botao Ir para Caverna;esperar 1350;x;esperar 750;x;foto;m
+foto
+Escape;d 1050;x;esperar 850;x;foto;m;foto;botao Escada de saída;ver Sair para a fazenda;foto;botao Sair para a fazenda;esperar 1300;foto;i;botao Equipamento e reparo
+Escape;reabrir;esperar 1250;botao Continuar campanha;esperar 1600;foto;m;botao Descanso;ver Aguardar 1 hora;botao Aguardar 1 hora;botao Aguardar 1 hora;botao Aguardar 1 hora;botao Aguardar 1 hora;botao Aguardar 1 hora;botao Aguardar 1 hora;botao Aguardar 1 hora;botao Aguardar 1 hora;foto;Escape;m;botao Ir para Cindar;esperar 1700;foto;m;botao Distritos e endereços;ver Mercado oeste;botao Mercado oeste;foto;botao Caminhar até · Ferraria;esperar 11800;foto;w 1400;esperar 1400;m
+foto
+foto
+foto
+botao Caminhar até ↓;foto;botao Dagna;ver Conversar;foto;botao Conversar;foto;botao Em que você trabalha;foto;Escape;m;botao Brumdar;ver Conversar;foto;botao Consultar o comércio;esperar 700;foto;botao Equipamento e reparo;foto;botao Reparar conjunto;foto;botao Confirmar reparo;esperar 700;foto
+reabrir;esperar 1250;botao Continuar campanha;esperar 1750;foto;i;botao Equipamento e reparo;foto;Escape;m;botao Sair pela porta;esperar 1700;m;botao Ir para Fazenda;esperar 1450;foto;m;botao Descanso;ver Dormir até amanhã;botao Dormir até amanhã;esperar 1250;ver Dia 6;foto;m
+foto
+botao Dormir agora;esperar 1400;foto
+reabrir;esperar 1300;botao Continuar campanha;esperar 1500;foto;m;botao Ir para Caverna;esperar 1350;foto;d 1150;foto;m;botao Escada de saída;ver Sair para a fazenda;foto;botao Sair para a fazenda;esperar 1400;foto;m;botao Descanso;ver Aguardar 1 hora;foto
+foto
+botao Dormir até amanhã;ver Dia 7;esperar 1250;foto;m;botao Ir para Cindar;esperar 1700;m;foto;botao Festival do Plantio;ver Receber o prato;botao Receber o prato;foto;botao Participar;foto;Escape;m;botao Ir para Fazenda;esperar 1450;m;botao Canteiros;esperar 7200;foto
+foto
+botao Plantar Semente de Trigo de Thandra;esperar 500;foto;botao Próximo canteiro;esperar 2300;foto
+botao Preparar a terra;esperar 650;botao Plantar Semente de Trigo de Thandra;esperar 500;foto;botao Próximo canteiro;esperar 850;botao Preparar a terra;esperar 650;botao Plantar Semente de Trigo de Thandra;esperar 500;foto;botao Próximo canteiro;esperar 850;botao Preparar a terra;esperar 650;botao Plantar Semente de Trigo de Thandra;esperar 500;foto;botao Próximo canteiro;esperar 850;botao Preparar a terra;esperar 650;botao Plantar Semente de Trigo de Thandra;esperar 500;foto;Escape;m;botao Ir para Cindar;esperar 1700;m;botao Festival do Plantio;ver Entregar · Festival;foto;botao Entregar · Festival;foto
+foto
+Escape;reabrir;esperar 1600;botao Continuar campanha;esperar 1600;foto;m;botao Festival do Plantio;ver Objetivo concluído neste ano;foto;Escape;i;botao Equipamento e reparo;foto
+Escape;m;botao Ir para Fazenda;esperar 1450;m;botao Descanso;ver Dormir até amanhã;botao Dormir até amanhã;esperar 1250;ver Dia 8;foto

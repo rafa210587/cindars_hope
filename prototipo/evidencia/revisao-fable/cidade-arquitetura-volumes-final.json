@@ -1,0 +1,25 @@
+{
+  "model": "claude-fable-5-2",
+  "usageModels": [
+    "claude-fable-5-2"
+  ],
+  "session": "a82d4487-9b22-47b2-862b-a33f357f582f",
+  "sources": [
+    {
+      "f": "prototipo/evidencia/ruas/arquitetura-comercio-casas.webp",
+      "sha256": "34b579db6da1eb4308ab55644848dd72eac0179b5a988fc179d63860ac05666d"
+    },
+    {
+      "f": "prototipo/evidencia/ruas/arquitetura-anexos.webp",
+      "sha256": "64be2c4cd68309c30872658b3fe150ff7abb30881bec0f3b148cbfc12e88366a"
+    },
+    {
+      "f": "prototipo/evidencia/ruas/arquitetura-rua.webp",
+      "sha256": "62fa527dbcc608601ec7651b193f41f32fed6e814dc88ed13e068858d457908d"
+    },
+    {
+      "f": "prototipo/evidencia/ruas/arquitetura-sylveth-renko.webp",
+      "sha256": "8dc8a9696125c9b75a3c61c676a122a412f88c75f0608c4175d64a8414082810"
+    }
+  ]
+}

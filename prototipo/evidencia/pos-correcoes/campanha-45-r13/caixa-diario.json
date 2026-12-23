@@ -1,0 +1,594 @@
+{
+  "firstDay": 585,
+  "lastDay": 624,
+  "daysObserved": 40,
+  "daysWithActivity": 16,
+  "opening": 425,
+  "closing": 5433,
+  "income": 6048,
+  "outgo": 1040,
+  "net": 5008,
+  "perObservedDay": {
+    "income": 151.2,
+    "outgo": 26,
+    "net": 125.2
+  },
+  "days": [
+    {
+      "day": 585,
+      "income": 0,
+      "outgo": 0,
+      "transactions": 0,
+      "groups": {},
+      "opening": 425,
+      "closing": 425
+    },
+    {
+      "day": 586,
+      "income": 0,
+      "outgo": 200,
+      "transactions": 5,
+      "groups": {
+        "Comprar · Poção de vida": {
+          "income": 0,
+          "outgo": 200,
+          "transactions": 5
+        }
+      },
+      "opening": 425,
+      "closing": 225
+    },
+    {
+      "day": 587,
+      "income": 100,
+      "outgo": 205,
+      "transactions": 9,
+      "groups": {
+        "Comprar · Poção de vida": {
+          "income": 0,
+          "outgo": 160,
+          "transactions": 4
+        },
+        "Comprar · Semente de trigo": {
+          "income": 0,
+          "outgo": 10,
+          "transactions": 2
+        },
+        "Concluir · Registros Perdidos": {
+          "income": 40,
+          "outgo": 0,
+          "transactions": 1
+        },
+        "Concluir · O Eco da Agua": {
+          "income": 60,
+          "outgo": 0,
+          "transactions": 1
+        },
+        "Construir · Galinheiro": {
+          "income": 0,
+          "outgo": 35,
+          "transactions": 1
+        }
+      },
+      "opening": 225,
+      "closing": 120
+    },
+    {
+      "day": 588,
+      "income": 588,
+      "outgo": 85,
+      "transactions": 3,
+      "groups": {
+        "Adotar · Galinha": {
+          "income": 0,
+          "outgo": 80,
+          "transactions": 1
+        },
+        "Vender · Escama de dragonete": {
+          "income": 588,
+          "outgo": 0,
+          "transactions": 1
+        },
+        "Comprar ração": {
+          "income": 0,
+          "outgo": 5,
+          "transactions": 1
+        }
+      },
+      "opening": 120,
+      "closing": 623
+    },
+    {
+      "day": 589,
+      "income": 230,
+      "outgo": 200,
+      "transactions": 7,
+      "groups": {
+        "Comprar · Poção de vida": {
+          "income": 0,
+          "outgo": 200,
+          "transactions": 5
+        },
+        "Concluir · O Guardiao da Agua": {
+          "income": 80,
+          "outgo": 0,
+          "transactions": 1
+        },
+        "Concluir · O Fragmento da Agua": {
+          "income": 150,
+          "outgo": 0,
+          "transactions": 1
+        }
+      },
+      "opening": 623,
+      "closing": 653
+    },
+    {
+      "day": 590,
+      "income": 690,
+      "outgo": 100,
+      "transactions": 10,
+      "groups": {
+        "Concluir · Registros de Prata": {
+          "income": 90,
+          "outgo": 0,
+          "transactions": 1
+        },
+        "Concluir · O Visitante Velado": {
+          "income": 100,
+          "outgo": 0,
+          "transactions": 1
+        },
+        "Concluir · A Cancao Embaixo": {
+          "income": 120,
+          "outgo": 0,
+          "transactions": 1
+        },
+        "Concluir · O Portao de Gelo": {
+          "income": 160,
+          "outgo": 0,
+          "transactions": 1
+        },
+        "Concluir · O Fragmento da Memoria": {
+          "income": 220,
+          "outgo": 0,
+          "transactions": 1
+        },
+        "Comprar · Flecha de madeira ×10": {
+          "income": 0,
+          "outgo": 100,
+          "transactions": 5
+        }
+      },
+      "opening": 653,
+      "closing": 1243
+    },
+    {
+      "day": 591,
+      "income": 0,
+      "outgo": 0,
+      "transactions": 0,
+      "groups": {},
+      "opening": 1243,
+      "closing": 1243
+    },
+    {
+      "day": 592,
+      "income": 0,
+      "outgo": 0,
+      "transactions": 0,
+      "groups": {},
+      "opening": 1243,
+      "closing": 1243
+    },
+    {
+      "day": 593,
+      "income": 390,
+      "outgo": 0,
+      "transactions": 2,
+      "groups": {
+        "Concluir · O Livro-Razao da Pedra Negra": {
+          "income": 180,
+          "outgo": 0,
+          "transactions": 1
+        },
+        "Concluir · A Misericordia do Servo": {
+          "income": 210,
+          "outgo": 0,
+          "transactions": 1
+        }
+      },
+      "opening": 1243,
+      "closing": 1633
+    },
+    {
+      "day": 594,
+      "income": 750,
+      "outgo": 0,
+      "transactions": 3,
+      "groups": {
+        "Concluir · O Sacerdote Silencioso": {
+          "income": 200,
+          "outgo": 0,
+          "transactions": 1
+        },
+        "Concluir · O Guardiao do Silencio": {
+          "income": 230,
+          "outgo": 0,
+          "transactions": 1
+        },
+        "Concluir · O Fragmento da Vida": {
+          "income": 320,
+          "outgo": 0,
+          "transactions": 1
+        }
+      },
+      "opening": 1633,
+      "closing": 2383
+    },
+    {
+      "day": 595,
+      "income": 2290,
+      "outgo": 0,
+      "transactions": 6,
+      "groups": {
+        "Concluir · A Litania Completa": {
+          "income": 280,
+          "outgo": 0,
+          "transactions": 1
+        },
+        "Concluir · O Carcereiro": {
+          "income": 360,
+          "outgo": 0,
+          "transactions": 1
+        },
+        "Concluir · Vel-Karaum": {
+          "income": 400,
+          "outgo": 0,
+          "transactions": 1
+        },
+        "Concluir · Lembranca Quebrada": {
+          "income": 500,
+          "outgo": 0,
+          "transactions": 1
+        },
+        "Concluir · A Ultima Pergunta da Fonte": {
+          "income": 700,
+          "outgo": 0,
+          "transactions": 1
+        },
+        "Entregar · Suprimentos para Cindar": {
+          "income": 50,
+          "outgo": 0,
+          "transactions": 1
+        }
+      },
+      "opening": 2383,
+      "closing": 4673
+    },
+    {
+      "day": 596,
+      "income": 102,
+      "outgo": 0,
+      "transactions": 3,
+      "groups": {
+        "Remessa liquidada ao amanhecer": {
+          "income": 12,
+          "outgo": 0,
+          "transactions": 1
+        },
+        "Entregar · Ferramentas para a Cidade": {
+          "income": 30,
+          "outgo": 0,
+          "transactions": 1
+        },
+        "Entregar · Eco das Cavernas": {
+          "income": 60,
+          "outgo": 0,
+          "transactions": 1
+        }
+      },
+      "opening": 4673,
+      "closing": 4775
+    },
+    {
+      "day": 597,
+      "income": 44,
+      "outgo": 0,
+      "transactions": 1,
+      "groups": {
+        "Concluir pedido 1/3": {
+          "income": 44,
+          "outgo": 0,
+          "transactions": 1
+        }
+      },
+      "opening": 4775,
+      "closing": 4819
+    },
+    {
+      "day": 598,
+      "income": 0,
+      "outgo": 70,
+      "transactions": 1,
+      "groups": {
+        "Construir · Celeiro": {
+          "income": 0,
+          "outgo": 70,
+          "transactions": 1
+        }
+      },
+      "opening": 4819,
+      "closing": 4749
+    },
+    {
+      "day": 599,
+      "income": 0,
+      "outgo": 180,
+      "transactions": 1,
+      "groups": {
+        "Adotar · Cabra": {
+          "income": 0,
+          "outgo": 180,
+          "transactions": 1
+        }
+      },
+      "opening": 4749,
+      "closing": 4569
+    },
+    {
+      "day": 600,
+      "income": 0,
+      "outgo": 0,
+      "transactions": 0,
+      "groups": {},
+      "opening": 4569,
+      "closing": 4569
+    },
+    {
+      "day": 601,
+      "income": 0,
+      "outgo": 0,
+      "transactions": 0,
+      "groups": {},
+      "opening": 4569,
+      "closing": 4569
+    },
+    {
+      "day": 602,
+      "income": 57,
+      "outgo": 0,
+      "transactions": 1,
+      "groups": {
+        "Concluir pedido 1/3": {
+          "income": 57,
+          "outgo": 0,
+          "transactions": 1
+        }
+      },
+      "opening": 4569,
+      "closing": 4626
+    },
+    {
+      "day": 603,
+      "income": 28,
+      "outgo": 0,
+      "transactions": 1,
+      "groups": {
+        "Aguardar 1 hora": {
+          "income": 28,
+          "outgo": 0,
+          "transactions": 1
+        }
+      },
+      "opening": 4626,
+      "closing": 4654
+    },
+    {
+      "day": 604,
+      "income": 0,
+      "outgo": 0,
+      "transactions": 0,
+      "groups": {},
+      "opening": 4654,
+      "closing": 4654
+    },
+    {
+      "day": 605,
+      "income": 704,
+      "outgo": 0,
+      "transactions": 2,
+      "groups": {
+        "Concluir pedido 2/3": {
+          "income": 220,
+          "outgo": 0,
+          "transactions": 1
+        },
+        "Concluir pedido 3/3": {
+          "income": 484,
+          "outgo": 0,
+          "transactions": 1
+        }
+      },
+      "opening": 4654,
+      "closing": 5358
+    },
+    {
+      "day": 606,
+      "income": 75,
+      "outgo": 0,
+      "transactions": 1,
+      "groups": {
+        "Remessa liquidada ao amanhecer": {
+          "income": 75,
+          "outgo": 0,
+          "transactions": 1
+        }
+      },
+      "opening": 5358,
+      "closing": 5433
+    },
+    {
+      "day": 607,
+      "income": 0,
+      "outgo": 0,
+      "transactions": 0,
+      "groups": {},
+      "opening": 5433,
+      "closing": 5433
+    },
+    {
+      "day": 608,
+      "income": 0,
+      "outgo": 0,
+      "transactions": 0,
+      "groups": {},
+      "opening": 5433,
+      "closing": 5433
+    },
+    {
+      "day": 609,
+      "income": 0,
+      "outgo": 0,
+      "transactions": 0,
+      "groups": {},
+      "opening": 5433,
+      "closing": 5433
+    },
+    {
+      "day": 610,
+      "income": 0,
+      "outgo": 0,
+      "transactions": 0,
+      "groups": {},
+      "opening": 5433,
+      "closing": 5433
+    },
+    {
+      "day": 611,
+      "income": 0,
+      "outgo": 0,
+      "transactions": 0,
+      "groups": {},
+      "opening": 5433,
+      "closing": 5433
+    },
+    {
+      "day": 612,
+      "income": 0,
+      "outgo": 0,
+      "transactions": 0,
+      "groups": {},
+      "opening": 5433,
+      "closing": 5433
+    },
+    {
+      "day": 613,
+      "income": 0,
+      "outgo": 0,
+      "transactions": 0,
+      "groups": {},
+      "opening": 5433,
+      "closing": 5433
+    },
+    {
+      "day": 614,
+      "income": 0,
+      "outgo": 0,
+      "transactions": 0,
+      "groups": {},
+      "opening": 5433,
+      "closing": 5433
+    },
+    {
+      "day": 615,
+      "income": 0,
+      "outgo": 0,
+      "transactions": 0,
+      "groups": {},
+      "opening": 5433,
+      "closing": 5433
+    },
+    {
+      "day": 616,
+      "income": 0,
+      "outgo": 0,
+      "transactions": 0,
+      "groups": {},
+      "opening": 5433,
+      "closing": 5433
+    },
+    {
+      "day": 617,
+      "income": 0,
+      "outgo": 0,
+      "transactions": 0,
+      "groups": {},
+      "opening": 5433,
+      "closing": 5433
+    },
+    {
+      "day": 618,
+      "income": 0,
+      "outgo": 0,
+      "transactions": 0,
+      "groups": {},
+      "opening": 5433,
+      "closing": 5433
+    },
+    {
+      "day": 619,
+      "income": 0,
+      "outgo": 0,
+      "transactions": 0,
+      "groups": {},
+      "opening": 5433,
+      "closing": 5433
+    },
+    {
+      "day": 620,
+      "income": 0,
+      "outgo": 0,
+      "transactions": 0,
+      "groups": {},
+      "opening": 5433,
+      "closing": 5433
+    },
+    {
+      "day": 621,
+      "income": 0,
+      "outgo": 0,
+      "transactions": 0,
+      "groups": {},
+      "opening": 5433,
+      "closing": 5433
+    },
+    {
+      "day": 622,
+      "income": 0,
+      "outgo": 0,
+      "transactions": 0,
+      "groups": {},
+      "opening": 5433,
+      "closing": 5433
+    },
+    {
+      "day": 623,
+      "income": 0,
+      "outgo": 0,
+      "transactions": 0,
+      "groups": {},
+      "opening": 5433,
+      "closing": 5433
+    },
+    {
+      "day": 624,
+      "income": 0,
+      "outgo": 0,
+      "transactions": 0,
+      "groups": {},
+      "opening": 5433,
+      "closing": 5433
+    }
+  ]
+}

@@ -1,0 +1,71 @@
+{
+  "source": "prototipo/evidencia/pos-correcoes/campanha-45-r17/partida-final.json",
+  "startHash": "5aa6f2ce04fe28dedc52f586e905c9e88dc4e6b5d4c52f9db3a4898b93a380bc",
+  "rows": [
+    {
+      "action": "Retomada integral da R17",
+      "scene": "farm",
+      "house": null,
+      "day": 840,
+      "hour": 9.999999999999993,
+      "gold": 57072,
+      "wool": 23,
+      "premium": 5,
+      "license": false,
+      "charter": true,
+      "history": "Chegada · Fazenda"
+    },
+    {
+      "action": "Licença com desconto emitida por Tovin no escritório",
+      "scene": "interior",
+      "house": "House_Tovin",
+      "day": 840,
+      "hour": 10.166666666666659,
+      "gold": 56942,
+      "wool": 23,
+      "premium": 5,
+      "license": true,
+      "charter": true,
+      "history": "Documento emitido · Licença de barraca."
+    },
+    {
+      "action": "Venda de uma lã de primeira pela carta comercial",
+      "scene": "town",
+      "house": null,
+      "day": 840,
+      "hour": 10.499999999999991,
+      "gold": 57008,
+      "wool": 23,
+      "premium": 4,
+      "license": true,
+      "charter": true,
+      "history": "Venda na barraca concluída · +66 ouro."
+    },
+    {
+      "action": "Venda de uma lã comum na mesma barraca",
+      "scene": "town",
+      "house": null,
+      "day": 840,
+      "hour": 10.499999999999991,
+      "gold": 57048,
+      "wool": 22,
+      "premium": 4,
+      "license": true,
+      "charter": true,
+      "history": "Venda na barraca concluída · +40 ouro."
+    },
+    {
+      "action": "Recarga após a venda",
+      "scene": "town",
+      "house": null,
+      "day": 840,
+      "hour": 10.499999999999991,
+      "gold": 57048,
+      "wool": 22,
+      "premium": 4,
+      "license": true,
+      "charter": true,
+      "history": "Venda na barraca concluída · +40 ouro."
+    }
+  ]
+}

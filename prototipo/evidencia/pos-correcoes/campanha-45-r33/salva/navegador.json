@@ -1,0 +1,134 @@
+[
+  {
+    "response": "parado",
+    "config": {
+      "id": "183-80-e3",
+      "key": "s",
+      "floor": 80,
+      "run": 183,
+      "hp": 150,
+      "corruption": 1678
+    },
+    "events": [
+      {
+        "kind": "windup",
+        "art": "corrosiveVolley",
+        "time": 91474.79920007559,
+        "displacement": 0,
+        "rootTime": 0,
+        "confusion": 0,
+        "dot": "status_poison",
+        "vigorChange": 0.2849999999999966,
+        "wearChange": 0
+      },
+      {
+        "kind": "release",
+        "art": "corrosiveVolley",
+        "time": 91475.8494000756,
+        "displacement": 0,
+        "rootTime": 0,
+        "confusion": 0,
+        "dot": "status_poison",
+        "vigorChange": 0.28385999998300804,
+        "wearChange": 0
+      },
+      {
+        "kind": "impact",
+        "art": "corrosiveVolley",
+        "amount": 7,
+        "time": 91476.14950007561,
+        "displacement": 0,
+        "rootTime": 0,
+        "confusion": 0,
+        "dot": "status_poison",
+        "vigorChange": 0.28728000000566567,
+        "wearChange": -2
+      }
+    ],
+    "last": {
+      "hp": 143,
+      "x": 0.6560324501577037,
+      "y": 0.5917415632636711,
+      "clock": 91476.45150007562,
+      "pending": null,
+      "dot": "status_poison",
+      "corruption": 1678,
+      "weakness": 0,
+      "silenced": false
+    },
+    "target": {
+      "id": "corrosiveVolley",
+      "form": 1,
+      "element": "arcane",
+      "at": 91475.74920007559,
+      "duration": 0.95,
+      "x": 0.6560324501577037,
+      "y": 0.5917415632636711,
+      "volley": [
+        -0.22,
+        0,
+        0.22
+      ]
+    }
+  },
+  {
+    "response": "lateral",
+    "config": {
+      "id": "183-80-e3",
+      "key": "s",
+      "floor": 80,
+      "run": 183,
+      "hp": 150,
+      "corruption": 1678
+    },
+    "events": [
+      {
+        "kind": "windup",
+        "art": "corrosiveVolley",
+        "time": 91474.8097000756,
+        "displacement": 0,
+        "rootTime": 0,
+        "confusion": 0,
+        "dot": "status_poison",
+        "vigorChange": 0.2910799999773559,
+        "wearChange": 0
+      },
+      {
+        "kind": "release",
+        "art": "corrosiveVolley",
+        "time": 91475.86580007563,
+        "displacement": 0,
+        "rootTime": 0,
+        "confusion": 0,
+        "dot": "status_poison",
+        "vigorChange": 0.30153000000565555,
+        "wearChange": 0
+      }
+    ],
+    "last": {
+      "hp": 150,
+      "x": 0.6560324501577037,
+      "y": 0.6229368757636699,
+      "clock": 91476.45960007563,
+      "pending": null,
+      "dot": "status_poison",
+      "corruption": 1678,
+      "weakness": 0,
+      "silenced": false
+    },
+    "target": {
+      "id": "corrosiveVolley",
+      "form": 1,
+      "element": "arcane",
+      "at": 91475.75970007559,
+      "duration": 0.95,
+      "x": 0.6560324501577037,
+      "y": 0.5917415632636711,
+      "volley": [
+        -0.22,
+        0,
+        0.22
+      ]
+    }
+  }
+]

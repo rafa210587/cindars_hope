@@ -1,0 +1,28 @@
+{
+  "log": [
+    {
+      "item": "Baga de cristal",
+      "n": 1,
+      "added": 48,
+      "total": 64
+    },
+    {
+      "item": "Cogumelo luminoso",
+      "n": 3,
+      "added": 42,
+      "total": 106
+    },
+    {
+      "item": "Tendão",
+      "n": 1,
+      "added": 20,
+      "total": 126
+    }
+  ],
+  "initialGold": 16844,
+  "paid": 16970,
+  "receipt": 126,
+  "finalGold": 16890,
+  "smallBefore": 6,
+  "smallAfter": 8
+}

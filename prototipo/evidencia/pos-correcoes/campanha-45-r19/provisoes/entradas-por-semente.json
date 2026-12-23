@@ -1,0 +1,370 @@
+[
+  {
+    "run": 77,
+    "approach": "marco",
+    "entry": {
+      "nearest": 361,
+      "nearby": 2,
+      "packs": 2,
+      "x": 0.5,
+      "y": 0.6
+    },
+    "exit": {
+      "nearest": 372,
+      "nearby": 1,
+      "packs": 1
+    },
+    "total": 60,
+    "firstDamage": 2.9,
+    "firstHostileHit": 2.9,
+    "hostileDamage": 93,
+    "lowestHp": 0,
+    "endHp": 0,
+    "dead": true
+  },
+  {
+    "run": 77,
+    "approach": "escada",
+    "entry": {
+      "nearest": 417,
+      "nearby": 0,
+      "packs": 0,
+      "x": 0.17,
+      "y": 0.8068359375
+    },
+    "exit": {
+      "nearest": 372,
+      "nearby": 1,
+      "packs": 1
+    },
+    "total": 60,
+    "firstDamage": 3,
+    "firstHostileHit": null,
+    "hostileDamage": 0,
+    "lowestHp": 92,
+    "endHp": 92,
+    "dead": false
+  },
+  {
+    "run": 78,
+    "approach": "marco",
+    "entry": {
+      "nearest": 364,
+      "nearby": 2,
+      "packs": 2,
+      "x": 0.5,
+      "y": 0.6
+    },
+    "exit": {
+      "nearest": 358,
+      "nearby": 1,
+      "packs": 1
+    },
+    "total": 60,
+    "firstDamage": 3,
+    "firstHostileHit": 7,
+    "hostileDamage": 14,
+    "lowestHp": 78,
+    "endHp": 78,
+    "dead": false
+  },
+  {
+    "run": 78,
+    "approach": "escada",
+    "entry": {
+      "nearest": 380,
+      "nearby": 0,
+      "packs": 0,
+      "x": 0.17,
+      "y": 0.8068359375
+    },
+    "exit": {
+      "nearest": 358,
+      "nearby": 1,
+      "packs": 1
+    },
+    "total": 60,
+    "firstDamage": 3,
+    "firstHostileHit": null,
+    "hostileDamage": 0,
+    "lowestHp": 92,
+    "endHp": 92,
+    "dead": false
+  },
+  {
+    "run": 79,
+    "approach": "marco",
+    "entry": {
+      "nearest": 362,
+      "nearby": 3,
+      "packs": 2,
+      "x": 0.5,
+      "y": 0.6
+    },
+    "exit": {
+      "nearest": 356,
+      "nearby": 0,
+      "packs": 0
+    },
+    "total": 60,
+    "firstDamage": 2.8,
+    "firstHostileHit": 2.8,
+    "hostileDamage": 56,
+    "lowestHp": 36,
+    "endHp": 36,
+    "dead": false
+  },
+  {
+    "run": 79,
+    "approach": "escada",
+    "entry": {
+      "nearest": 359,
+      "nearby": 1,
+      "packs": 1,
+      "x": 0.17,
+      "y": 0.8068359375
+    },
+    "exit": {
+      "nearest": 356,
+      "nearby": 0,
+      "packs": 0
+    },
+    "total": 60,
+    "firstDamage": 2.7,
+    "firstHostileHit": 2.7,
+    "hostileDamage": 42,
+    "lowestHp": 50,
+    "endHp": 50,
+    "dead": false
+  },
+  {
+    "run": 80,
+    "approach": "marco",
+    "entry": {
+      "nearest": 369,
+      "nearby": 2,
+      "packs": 2,
+      "x": 0.5,
+      "y": 0.6
+    },
+    "exit": {
+      "nearest": 351,
+      "nearby": 2,
+      "packs": 2
+    },
+    "total": 60,
+    "firstDamage": 2.85,
+    "firstHostileHit": 2.85,
+    "hostileDamage": 42,
+    "lowestHp": 50,
+    "endHp": 50,
+    "dead": false
+  },
+  {
+    "run": 80,
+    "approach": "escada",
+    "entry": {
+      "nearest": 411,
+      "nearby": 0,
+      "packs": 0,
+      "x": 0.17,
+      "y": 0.8068359375
+    },
+    "exit": {
+      "nearest": 351,
+      "nearby": 2,
+      "packs": 2
+    },
+    "total": 60,
+    "firstDamage": 3,
+    "firstHostileHit": null,
+    "hostileDamage": 0,
+    "lowestHp": 92,
+    "endHp": 92,
+    "dead": false
+  },
+  {
+    "run": 81,
+    "approach": "marco",
+    "entry": {
+      "nearest": 361,
+      "nearby": 2,
+      "packs": 2,
+      "x": 0.5,
+      "y": 0.6
+    },
+    "exit": {
+      "nearest": 375,
+      "nearby": 1,
+      "packs": 1
+    },
+    "total": 60,
+    "firstDamage": 2.75,
+    "firstHostileHit": 2.75,
+    "hostileDamage": 53,
+    "lowestHp": 39,
+    "endHp": 39,
+    "dead": false
+  },
+  {
+    "run": 81,
+    "approach": "escada",
+    "entry": {
+      "nearest": 395,
+      "nearby": 0,
+      "packs": 0,
+      "x": 0.17,
+      "y": 0.8068359375
+    },
+    "exit": {
+      "nearest": 375,
+      "nearby": 1,
+      "packs": 1
+    },
+    "total": 60,
+    "firstDamage": 3,
+    "firstHostileHit": null,
+    "hostileDamage": 0,
+    "lowestHp": 92,
+    "endHp": 92,
+    "dead": false
+  },
+  {
+    "run": 82,
+    "approach": "marco",
+    "entry": {
+      "nearest": 389,
+      "nearby": 0,
+      "packs": 0,
+      "x": 0.5,
+      "y": 0.6
+    },
+    "exit": {
+      "nearest": 351,
+      "nearby": 0,
+      "packs": 0
+    },
+    "total": 60,
+    "firstDamage": 3,
+    "firstHostileHit": 3.25,
+    "hostileDamage": 94,
+    "lowestHp": 0,
+    "endHp": 0,
+    "dead": true
+  },
+  {
+    "run": 82,
+    "approach": "escada",
+    "entry": {
+      "nearest": 420,
+      "nearby": 0,
+      "packs": 0,
+      "x": 0.17,
+      "y": 0.8068359375
+    },
+    "exit": {
+      "nearest": 351,
+      "nearby": 0,
+      "packs": 0
+    },
+    "total": 60,
+    "firstDamage": 3,
+    "firstHostileHit": null,
+    "hostileDamage": 0,
+    "lowestHp": 92,
+    "endHp": 92,
+    "dead": false
+  },
+  {
+    "run": 83,
+    "approach": "marco",
+    "entry": {
+      "nearest": 362,
+      "nearby": 3,
+      "packs": 3,
+      "x": 0.5,
+      "y": 0.6
+    },
+    "exit": {
+      "nearest": 358,
+      "nearby": 0,
+      "packs": 0
+    },
+    "total": 60,
+    "firstDamage": 2.85,
+    "firstHostileHit": 2.85,
+    "hostileDamage": 57,
+    "lowestHp": 35,
+    "endHp": 35,
+    "dead": false
+  },
+  {
+    "run": 83,
+    "approach": "escada",
+    "entry": {
+      "nearest": 363,
+      "nearby": 1,
+      "packs": 1,
+      "x": 0.17,
+      "y": 0.8068359375
+    },
+    "exit": {
+      "nearest": 358,
+      "nearby": 0,
+      "packs": 0
+    },
+    "total": 60,
+    "firstDamage": 2.65,
+    "firstHostileHit": 2.65,
+    "hostileDamage": 36,
+    "lowestHp": 56,
+    "endHp": 56,
+    "dead": false
+  },
+  {
+    "run": 84,
+    "approach": "marco",
+    "entry": {
+      "nearest": 362,
+      "nearby": 0,
+      "packs": 0,
+      "x": 0.5,
+      "y": 0.6
+    },
+    "exit": {
+      "nearest": 438,
+      "nearby": 0,
+      "packs": 0
+    },
+    "total": 60,
+    "firstDamage": 3,
+    "firstHostileHit": 8.15,
+    "hostileDamage": 35,
+    "lowestHp": 57,
+    "endHp": 57,
+    "dead": false
+  },
+  {
+    "run": 84,
+    "approach": "escada",
+    "entry": {
+      "nearest": 372,
+      "nearby": 1,
+      "packs": 1,
+      "x": 0.17,
+      "y": 0.8068359375
+    },
+    "exit": {
+      "nearest": 438,
+      "nearby": 0,
+      "packs": 0
+    },
+    "total": 60,
+    "firstDamage": 2.8,
+    "firstHostileHit": 2.8,
+    "hostileDamage": 76,
+    "lowestHp": 16,
+    "endHp": 16,
+    "dead": false
+  }
+]

@@ -1,0 +1,50 @@
+{
+  "right": {
+    "total": 8760,
+    "covered": 0,
+    "hits": {},
+    "worst": {}
+  },
+  "downright": {
+    "total": 8760,
+    "covered": 0,
+    "hits": {},
+    "worst": {}
+  },
+  "down": {
+    "total": 8760,
+    "covered": 0,
+    "hits": {},
+    "worst": {}
+  },
+  "downleft": {
+    "total": 8760,
+    "covered": 0,
+    "hits": {},
+    "worst": {}
+  },
+  "left": {
+    "total": 8760,
+    "covered": 0,
+    "hits": {},
+    "worst": {}
+  },
+  "upleft": {
+    "total": 8760,
+    "covered": 0,
+    "hits": {},
+    "worst": {}
+  },
+  "up": {
+    "total": 8760,
+    "covered": 0,
+    "hits": {},
+    "worst": {}
+  },
+  "upright": {
+    "total": 8760,
+    "covered": 0,
+    "hits": {},
+    "worst": {}
+  }
+}

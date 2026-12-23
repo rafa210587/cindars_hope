@@ -1,0 +1,25 @@
+{
+  "id": "House_Archive",
+  "interactions": [
+    {
+      "route": "interior",
+      "panel": "interior",
+      "title": "Interior"
+    },
+    {
+      "route": "furniture:counter_npc_thalindra",
+      "panel": "market",
+      "title": "Mercado"
+    },
+    {
+      "route": "furniture:service_thalindra_analysis",
+      "panel": "services",
+      "title": "Serviços da cidade"
+    }
+  ],
+  "failures": [],
+  "entered": true,
+  "walkPx": 50,
+  "returnPx": 0,
+  "exited": true
+}

@@ -1,0 +1,377 @@
+[
+  {
+    "action": "Cópia integral da campanha R2, sem ajustes",
+    "day": 71,
+    "hour": 10.99999999999999,
+    "gold": 78,
+    "friend": 0,
+    "quests": [
+      false,
+      false,
+      false
+    ],
+    "rarity": 0,
+    "service": false,
+    "tome": 0,
+    "known": [
+      "arcane_projectile",
+      "spell_minor_heal",
+      "anya_echo",
+      "senya_rupture",
+      "spell_arcane_barrier",
+      "spell_fireball"
+    ]
+  },
+  {
+    "action": "Presente e conversa pessoal",
+    "day": 72,
+    "hour": 20.5,
+    "gold": 78,
+    "friend": 7,
+    "quests": [
+      false,
+      false,
+      false
+    ],
+    "rarity": 0,
+    "service": false,
+    "tome": 0,
+    "known": [
+      "arcane_projectile",
+      "spell_minor_heal",
+      "anya_echo",
+      "senya_rupture",
+      "spell_arcane_barrier",
+      "spell_fireball"
+    ]
+  },
+  {
+    "action": "Presente e conversa pessoal",
+    "day": 73,
+    "hour": 0.9999999999999999,
+    "gold": 78,
+    "friend": 14,
+    "quests": [
+      false,
+      false,
+      false
+    ],
+    "rarity": 0,
+    "service": false,
+    "tome": 0,
+    "known": [
+      "arcane_projectile",
+      "spell_minor_heal",
+      "anya_echo",
+      "senya_rupture",
+      "spell_arcane_barrier",
+      "spell_fireball"
+    ]
+  },
+  {
+    "action": "Testemunho após meia-noite",
+    "day": 73,
+    "hour": 0.9999999999999999,
+    "gold": 135,
+    "friend": 22,
+    "quests": [
+      true,
+      false,
+      false
+    ],
+    "rarity": 0,
+    "service": false,
+    "tome": 0,
+    "known": [
+      "arcane_projectile",
+      "spell_minor_heal",
+      "anya_echo",
+      "senya_rupture",
+      "spell_arcane_barrier",
+      "spell_fireball"
+    ]
+  },
+  {
+    "action": "Presente e conversa pessoal",
+    "day": 74,
+    "hour": 1.1666666666666692,
+    "gold": 135,
+    "friend": 29,
+    "quests": [
+      true,
+      false,
+      false
+    ],
+    "rarity": 0,
+    "service": false,
+    "tome": 0,
+    "known": [
+      "arcane_projectile",
+      "spell_minor_heal",
+      "anya_echo",
+      "senya_rupture",
+      "spell_arcane_barrier",
+      "spell_fireball"
+    ]
+  },
+  {
+    "action": "Presente e conversa pessoal",
+    "day": 75,
+    "hour": 1.0000000000000082,
+    "gold": 135,
+    "friend": 36,
+    "quests": [
+      true,
+      false,
+      false
+    ],
+    "rarity": 0,
+    "service": false,
+    "tome": 0,
+    "known": [
+      "arcane_projectile",
+      "spell_minor_heal",
+      "anya_echo",
+      "senya_rupture",
+      "spell_arcane_barrier",
+      "spell_fireball"
+    ]
+  },
+  {
+    "action": "Três pistas entregues",
+    "day": 75,
+    "hour": 21.16666666666668,
+    "gold": 381,
+    "friend": 44,
+    "quests": [
+      true,
+      true,
+      false
+    ],
+    "rarity": 0,
+    "service": false,
+    "tome": 0,
+    "known": [
+      "arcane_projectile",
+      "spell_minor_heal",
+      "anya_echo",
+      "senya_rupture",
+      "spell_arcane_barrier",
+      "spell_fireball"
+    ]
+  },
+  {
+    "action": "Presente e conversa pessoal",
+    "day": 76,
+    "hour": 0.6666666666666784,
+    "gold": 381,
+    "friend": 51,
+    "quests": [
+      true,
+      true,
+      false
+    ],
+    "rarity": 0,
+    "service": false,
+    "tome": 0,
+    "known": [
+      "arcane_projectile",
+      "spell_minor_heal",
+      "anya_echo",
+      "senya_rupture",
+      "spell_arcane_barrier",
+      "spell_fireball"
+    ]
+  },
+  {
+    "action": "Presente e conversa pessoal",
+    "day": 77,
+    "hour": 0.5000000000000142,
+    "gold": 381,
+    "friend": 58,
+    "quests": [
+      true,
+      true,
+      false
+    ],
+    "rarity": 0,
+    "service": false,
+    "tome": 0,
+    "known": [
+      "arcane_projectile",
+      "spell_minor_heal",
+      "anya_echo",
+      "senya_rupture",
+      "spell_arcane_barrier",
+      "spell_fireball"
+    ]
+  },
+  {
+    "action": "Presente e conversa pessoal",
+    "day": 78,
+    "hour": 1.3333333333333501,
+    "gold": 381,
+    "friend": 65,
+    "quests": [
+      true,
+      true,
+      false
+    ],
+    "rarity": 0,
+    "service": false,
+    "tome": 0,
+    "known": [
+      "arcane_projectile",
+      "spell_minor_heal",
+      "anya_echo",
+      "senya_rupture",
+      "spell_arcane_barrier",
+      "spell_fireball"
+    ]
+  },
+  {
+    "action": "Insígnia recebida",
+    "day": 78,
+    "hour": 1.6666666666666836,
+    "gold": 1071,
+    "friend": 73,
+    "quests": [
+      true,
+      true,
+      true
+    ],
+    "rarity": 1,
+    "service": true,
+    "tome": 0,
+    "known": [
+      "arcane_projectile",
+      "spell_minor_heal",
+      "anya_echo",
+      "senya_rupture",
+      "spell_arcane_barrier",
+      "spell_fireball"
+    ]
+  },
+  {
+    "action": "Retomada orgânica",
+    "day": 78,
+    "hour": 1.6666666666666836,
+    "gold": 1071,
+    "friend": 73,
+    "quests": [
+      true,
+      true,
+      true
+    ],
+    "rarity": 1,
+    "service": true,
+    "tome": 0,
+    "known": [
+      "arcane_projectile",
+      "spell_minor_heal",
+      "anya_echo",
+      "senya_rupture",
+      "spell_arcane_barrier",
+      "spell_fireball"
+    ]
+  },
+  {
+    "action": "Insígnia após reabrir",
+    "day": 78,
+    "hour": 21.00000000000002,
+    "gold": 1071,
+    "friend": 73,
+    "quests": [
+      true,
+      true,
+      true
+    ],
+    "rarity": 1,
+    "service": true,
+    "tome": 0,
+    "known": [
+      "arcane_projectile",
+      "spell_minor_heal",
+      "anya_echo",
+      "senya_rupture",
+      "spell_arcane_barrier",
+      "spell_fireball"
+    ]
+  },
+  {
+    "action": "Tomo encomendado",
+    "day": 78,
+    "hour": 21.00000000000002,
+    "gold": 971,
+    "friend": 73,
+    "quests": [
+      true,
+      true,
+      true
+    ],
+    "rarity": 1,
+    "service": true,
+    "book": {
+      "id": "tome_ice_studies",
+      "ready": 79
+    },
+    "tome": 0,
+    "known": [
+      "arcane_projectile",
+      "spell_minor_heal",
+      "anya_echo",
+      "senya_rupture",
+      "spell_arcane_barrier",
+      "spell_fireball"
+    ]
+  },
+  {
+    "action": "Tomo de gelo recebido após reabrir",
+    "day": 79,
+    "hour": 8,
+    "gold": 971,
+    "friend": 73,
+    "quests": [
+      true,
+      true,
+      true
+    ],
+    "rarity": 1,
+    "service": true,
+    "book": null,
+    "tome": 1,
+    "known": [
+      "arcane_projectile",
+      "spell_minor_heal",
+      "anya_echo",
+      "senya_rupture",
+      "spell_arcane_barrier",
+      "spell_fireball"
+    ]
+  },
+  {
+    "action": "Três estudos, magia no grimório após reabrir",
+    "day": 79,
+    "hour": 8,
+    "gold": 971,
+    "friend": 73,
+    "quests": [
+      true,
+      true,
+      true
+    ],
+    "rarity": 1,
+    "service": true,
+    "book": null,
+    "tome": 0,
+    "known": [
+      "arcane_projectile",
+      "spell_minor_heal",
+      "anya_echo",
+      "senya_rupture",
+      "spell_arcane_barrier",
+      "spell_fireball",
+      "spell_ice_spike"
+    ]
+  }
+]

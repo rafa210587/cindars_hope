@@ -1,0 +1,666 @@
+[
+  {
+    "action": "Campanha nova",
+    "seconds": 0,
+    "day": 1,
+    "hour": 8,
+    "scene": "farm",
+    "friend": 0,
+    "gold": 100,
+    "chain": {},
+    "permit": false,
+    "charter": false
+  },
+  {
+    "action": "Formulário solicitado",
+    "seconds": 13,
+    "day": 1,
+    "hour": 8.499999999999998,
+    "scene": "town",
+    "house": null,
+    "friend": 3,
+    "gold": 100,
+    "wood": 11,
+    "chain": {
+      "sq_tovin_1": {
+        "n": 0,
+        "kills": {},
+        "done": false
+      }
+    },
+    "permit": false,
+    "charter": false,
+    "history": "Pedido pessoal aceito · Entregue · 1 × stamped forms"
+  },
+  {
+    "action": "Último estado alcançado",
+    "seconds": 78,
+    "day": 1,
+    "hour": 11.166666666666655,
+    "scene": "town",
+    "house": null,
+    "friend": 3,
+    "gold": 100,
+    "wood": 11,
+    "chain": {
+      "sq_tovin_1": {
+        "n": 0,
+        "kills": {},
+        "done": false
+      }
+    },
+    "permit": false,
+    "charter": false,
+    "history": "Obtido · stamped forms"
+  },
+  {
+    "action": "Retomada do checkpoint orgânico",
+    "seconds": 0,
+    "day": 1,
+    "hour": 11.166666666666655,
+    "scene": "town",
+    "house": null,
+    "friend": 3,
+    "gold": 100,
+    "wood": 11,
+    "chain": {
+      "sq_tovin_1": {
+        "n": 0,
+        "kills": {},
+        "done": false
+      }
+    },
+    "permit": false,
+    "charter": false,
+    "history": "Obtido · stamped forms"
+  },
+  {
+    "action": "Formulário entregue",
+    "seconds": 9,
+    "day": 1,
+    "hour": 11.499999999999988,
+    "scene": "interior",
+    "house": "House_Tovin",
+    "friend": 11,
+    "gold": 144,
+    "wood": 11,
+    "chain": {
+      "sq_tovin_1": {
+        "n": 0,
+        "kills": {},
+        "done": true
+      }
+    },
+    "permit": false,
+    "charter": false,
+    "history": "Pedido entregue · +44 ouro e +8 amizade."
+  },
+  {
+    "action": "Visita da manhã",
+    "seconds": 25,
+    "day": 2,
+    "hour": 8.333333333333332,
+    "scene": "town",
+    "house": null,
+    "friend": 14,
+    "gold": 144,
+    "wood": 10,
+    "chain": {
+      "sq_tovin_1": {
+        "n": 0,
+        "kills": {},
+        "done": true
+      }
+    },
+    "permit": false,
+    "charter": false,
+    "history": "Tovin Maos-de-Selo · amizade +2."
+  },
+  {
+    "action": "Visita da manhã",
+    "seconds": 41,
+    "day": 3,
+    "hour": 8.333333333333332,
+    "scene": "town",
+    "house": null,
+    "friend": 17,
+    "gold": 144,
+    "wood": 9,
+    "chain": {
+      "sq_tovin_1": {
+        "n": 0,
+        "kills": {},
+        "done": true
+      }
+    },
+    "permit": false,
+    "charter": false,
+    "history": "Tovin Maos-de-Selo · amizade +2."
+  },
+  {
+    "action": "Visita da manhã",
+    "seconds": 57,
+    "day": 4,
+    "hour": 8.166666666666666,
+    "scene": "town",
+    "house": null,
+    "friend": 20,
+    "gold": 144,
+    "wood": 8,
+    "chain": {
+      "sq_tovin_1": {
+        "n": 0,
+        "kills": {},
+        "done": true
+      }
+    },
+    "permit": false,
+    "charter": false,
+    "history": "Tovin Maos-de-Selo · amizade +2."
+  },
+  {
+    "action": "Visita da manhã",
+    "seconds": 72,
+    "day": 5,
+    "hour": 8.333333333333332,
+    "scene": "town",
+    "house": null,
+    "friend": 23,
+    "gold": 144,
+    "wood": 7,
+    "chain": {
+      "sq_tovin_1": {
+        "n": 0,
+        "kills": {},
+        "done": true
+      }
+    },
+    "permit": false,
+    "charter": false,
+    "history": "Tovin Maos-de-Selo · amizade +2."
+  },
+  {
+    "action": "Visita da manhã",
+    "seconds": 88,
+    "day": 6,
+    "hour": 8.333333333333332,
+    "scene": "town",
+    "house": null,
+    "friend": 26,
+    "gold": 144,
+    "wood": 6,
+    "chain": {
+      "sq_tovin_1": {
+        "n": 0,
+        "kills": {},
+        "done": true
+      }
+    },
+    "permit": false,
+    "charter": false,
+    "history": "Tovin Maos-de-Selo · amizade +2."
+  },
+  {
+    "action": "Visita da manhã",
+    "seconds": 103,
+    "day": 7,
+    "hour": 8.333333333333332,
+    "scene": "town",
+    "house": null,
+    "friend": 29,
+    "gold": 144,
+    "wood": 5,
+    "chain": {
+      "sq_tovin_1": {
+        "n": 0,
+        "kills": {},
+        "done": true
+      }
+    },
+    "permit": false,
+    "charter": false,
+    "history": "Tovin Maos-de-Selo · amizade +2."
+  },
+  {
+    "action": "Visita da manhã",
+    "seconds": 119,
+    "day": 8,
+    "hour": 8.333333333333332,
+    "scene": "town",
+    "house": null,
+    "friend": 32,
+    "gold": 144,
+    "wood": 4,
+    "chain": {
+      "sq_tovin_1": {
+        "n": 0,
+        "kills": {},
+        "done": true
+      }
+    },
+    "permit": false,
+    "charter": false,
+    "history": "Tovin Maos-de-Selo · amizade +2."
+  },
+  {
+    "action": "Testemunho noturno de Yael",
+    "seconds": 143,
+    "day": 8,
+    "hour": 21.333333333333332,
+    "scene": "town",
+    "house": null,
+    "friend": 32,
+    "gold": 144,
+    "wood": 4,
+    "chain": {
+      "sq_tovin_1": {
+        "n": 0,
+        "kills": {},
+        "done": true
+      },
+      "sq_tovin_2": {
+        "n": 1,
+        "kills": {},
+        "done": false,
+        "contacts": {
+          "npc_yael-8": true
+        }
+      }
+    },
+    "permit": false,
+    "charter": false,
+    "history": "Shhh. Fale baixo. Os melhores negócios sussurram."
+  },
+  {
+    "action": "Testemunho entregue",
+    "seconds": 159,
+    "day": 9,
+    "hour": 8.333333333333332,
+    "scene": "town",
+    "house": null,
+    "friend": 41,
+    "gold": 326,
+    "wood": 4,
+    "chain": {
+      "sq_tovin_1": {
+        "n": 0,
+        "kills": {},
+        "done": true
+      },
+      "sq_tovin_2": {
+        "n": 1,
+        "kills": {},
+        "done": true,
+        "contacts": {
+          "npc_yael-8": true
+        }
+      }
+    },
+    "permit": false,
+    "charter": false,
+    "history": "Pedido entregue · +182 ouro e +8 amizade."
+  },
+  {
+    "action": "Assinatura de npc_pip",
+    "seconds": 178,
+    "day": 9,
+    "hour": 8.999999999999996,
+    "scene": "town",
+    "house": null,
+    "friend": 41,
+    "gold": 326,
+    "wood": 4,
+    "chain": {
+      "sq_tovin_1": {
+        "n": 0,
+        "kills": {},
+        "done": true
+      },
+      "sq_tovin_2": {
+        "n": 1,
+        "kills": {},
+        "done": true,
+        "contacts": {
+          "npc_yael-8": true
+        }
+      },
+      "sq_tovin_3": {
+        "n": 1,
+        "kills": {},
+        "done": false,
+        "contacts": {
+          "npc_pip": true
+        }
+      }
+    },
+    "permit": false,
+    "charter": false,
+    "history": "OI! Você é o da fazenda, né? NÉ?!"
+  },
+  {
+    "action": "Assinatura de npc_sylveth",
+    "seconds": 189,
+    "day": 9,
+    "hour": 9.499999999999995,
+    "scene": "town",
+    "house": null,
+    "friend": 41,
+    "gold": 326,
+    "wood": 4,
+    "chain": {
+      "sq_tovin_1": {
+        "n": 0,
+        "kills": {},
+        "done": true
+      },
+      "sq_tovin_2": {
+        "n": 1,
+        "kills": {},
+        "done": true,
+        "contacts": {
+          "npc_yael-8": true
+        }
+      },
+      "sq_tovin_3": {
+        "n": 2,
+        "kills": {},
+        "done": false,
+        "contacts": {
+          "npc_pip": true,
+          "npc_sylveth": true
+        }
+      }
+    },
+    "permit": false,
+    "charter": false,
+    "history": "Sementes frescas, chegadas hoje! Sinta o cheiro de terra boa acordando."
+  },
+  {
+    "action": "Assinatura de npc_eiran",
+    "seconds": 196,
+    "day": 9,
+    "hour": 9.833333333333327,
+    "scene": "town",
+    "house": null,
+    "friend": 41,
+    "gold": 326,
+    "wood": 4,
+    "chain": {
+      "sq_tovin_1": {
+        "n": 0,
+        "kills": {},
+        "done": true
+      },
+      "sq_tovin_2": {
+        "n": 1,
+        "kills": {},
+        "done": true,
+        "contacts": {
+          "npc_yael-8": true
+        }
+      },
+      "sq_tovin_3": {
+        "n": 3,
+        "kills": {},
+        "done": false,
+        "contacts": {
+          "npc_pip": true,
+          "npc_sylveth": true,
+          "npc_eiran": true
+        }
+      }
+    },
+    "permit": false,
+    "charter": false,
+    "history": "Ei! Você assustou as galinhas. Brincadeira, elas se assustam sozinhas."
+  },
+  {
+    "action": "Assinatura de npc_dagna",
+    "seconds": 205,
+    "day": 9,
+    "hour": 10.166666666666659,
+    "scene": "town",
+    "house": null,
+    "friend": 41,
+    "gold": 326,
+    "wood": 4,
+    "chain": {
+      "sq_tovin_1": {
+        "n": 0,
+        "kills": {},
+        "done": true
+      },
+      "sq_tovin_2": {
+        "n": 1,
+        "kills": {},
+        "done": true,
+        "contacts": {
+          "npc_yael-8": true
+        }
+      },
+      "sq_tovin_3": {
+        "n": 4,
+        "kills": {},
+        "done": false,
+        "contacts": {
+          "npc_pip": true,
+          "npc_sylveth": true,
+          "npc_eiran": true,
+          "npc_dagna": true
+        }
+      }
+    },
+    "permit": false,
+    "charter": false,
+    "history": "Opa! Cuidado com o carrinho, ele desce sozinho às vezes."
+  },
+  {
+    "action": "Assinatura de npc_alaric",
+    "seconds": 217,
+    "day": 9,
+    "hour": 10.666666666666657,
+    "scene": "town",
+    "house": null,
+    "friend": 41,
+    "gold": 326,
+    "wood": 4,
+    "chain": {
+      "sq_tovin_1": {
+        "n": 0,
+        "kills": {},
+        "done": true
+      },
+      "sq_tovin_2": {
+        "n": 1,
+        "kills": {},
+        "done": true,
+        "contacts": {
+          "npc_yael-8": true
+        }
+      },
+      "sq_tovin_3": {
+        "n": 5,
+        "kills": {},
+        "done": false,
+        "contacts": {
+          "npc_pip": true,
+          "npc_sylveth": true,
+          "npc_eiran": true,
+          "npc_dagna": true,
+          "npc_alaric": true
+        }
+      }
+    },
+    "permit": false,
+    "charter": false,
+    "history": "Alto. ...Ah, é você. Pode passar."
+  },
+  {
+    "action": "Carta comercial obtida",
+    "seconds": 229,
+    "day": 9,
+    "hour": 11.166666666666655,
+    "scene": "interior",
+    "house": "House_Tovin",
+    "friend": 49,
+    "gold": 744,
+    "wood": 4,
+    "chain": {
+      "sq_tovin_1": {
+        "n": 0,
+        "kills": {},
+        "done": true
+      },
+      "sq_tovin_2": {
+        "n": 1,
+        "kills": {},
+        "done": true,
+        "contacts": {
+          "npc_yael-8": true
+        }
+      },
+      "sq_tovin_3": {
+        "n": 5,
+        "kills": {},
+        "done": true,
+        "contacts": {
+          "npc_pip": true,
+          "npc_sylveth": true,
+          "npc_eiran": true,
+          "npc_dagna": true,
+          "npc_alaric": true,
+          "npc_tovin": true
+        }
+      }
+    },
+    "permit": false,
+    "charter": true,
+    "history": "Pedido entregue · +418 ouro e +8 amizade."
+  },
+  {
+    "action": "Carta após recarregar",
+    "seconds": 229,
+    "day": 9,
+    "hour": 11.166666666666655,
+    "scene": "interior",
+    "house": "House_Tovin",
+    "friend": 49,
+    "gold": 744,
+    "wood": 4,
+    "chain": {
+      "sq_tovin_1": {
+        "n": 0,
+        "kills": {},
+        "done": true
+      },
+      "sq_tovin_2": {
+        "n": 1,
+        "kills": {},
+        "done": true,
+        "contacts": {
+          "npc_yael-8": true
+        }
+      },
+      "sq_tovin_3": {
+        "n": 5,
+        "kills": {},
+        "done": true,
+        "contacts": {
+          "npc_pip": true,
+          "npc_sylveth": true,
+          "npc_eiran": true,
+          "npc_dagna": true,
+          "npc_alaric": true,
+          "npc_tovin": true
+        }
+      }
+    },
+    "permit": false,
+    "charter": true,
+    "history": "Pedido entregue · +418 ouro e +8 amizade."
+  },
+  {
+    "action": "Licença emitida",
+    "seconds": 231,
+    "day": 9,
+    "hour": 11.166666666666655,
+    "scene": "interior",
+    "house": "House_Tovin",
+    "friend": 49,
+    "gold": 614,
+    "wood": 4,
+    "chain": {
+      "sq_tovin_1": {
+        "n": 0,
+        "kills": {},
+        "done": true
+      },
+      "sq_tovin_2": {
+        "n": 1,
+        "kills": {},
+        "done": true,
+        "contacts": {
+          "npc_yael-8": true
+        }
+      },
+      "sq_tovin_3": {
+        "n": 5,
+        "kills": {},
+        "done": true,
+        "contacts": {
+          "npc_pip": true,
+          "npc_sylveth": true,
+          "npc_eiran": true,
+          "npc_dagna": true,
+          "npc_alaric": true,
+          "npc_tovin": true
+        }
+      }
+    },
+    "permit": true,
+    "charter": true,
+    "history": "Licença de barraca concedido."
+  },
+  {
+    "action": "Licença após reabrir",
+    "seconds": 231,
+    "day": 9,
+    "hour": 11.166666666666655,
+    "scene": "interior",
+    "house": "House_Tovin",
+    "friend": 49,
+    "gold": 614,
+    "wood": 4,
+    "chain": {
+      "sq_tovin_1": {
+        "n": 0,
+        "kills": {},
+        "done": true
+      },
+      "sq_tovin_2": {
+        "n": 1,
+        "kills": {},
+        "done": true,
+        "contacts": {
+          "npc_yael-8": true
+        }
+      },
+      "sq_tovin_3": {
+        "n": 5,
+        "kills": {},
+        "done": true,
+        "contacts": {
+          "npc_pip": true,
+          "npc_sylveth": true,
+          "npc_eiran": true,
+          "npc_dagna": true,
+          "npc_alaric": true,
+          "npc_tovin": true
+        }
+      }
+    },
+    "permit": true,
+    "charter": true,
+    "history": "Licença de barraca concedido."
+  }
+]

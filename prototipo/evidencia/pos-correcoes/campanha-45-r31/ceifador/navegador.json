@@ -1,0 +1,123 @@
+[
+  {
+    "response": "parado",
+    "config": {
+      "id": "183-85-e16",
+      "key": "s",
+      "floor": 85,
+      "run": 183,
+      "hp": 130,
+      "corruption": 1632
+    },
+    "events": [
+      {
+        "kind": "windup",
+        "art": "reaverPhaseRend",
+        "time": 89729.07700007535,
+        "displacement": 0,
+        "rootTime": 0,
+        "confusion": 0,
+        "dot": "status_burn_minor"
+      },
+      {
+        "kind": "release",
+        "art": "reaverPhaseRend",
+        "time": 89730.12700007533,
+        "displacement": 18.431999999999675,
+        "rootTime": 0,
+        "confusion": 2,
+        "dot": "status_burn_minor"
+      },
+      {
+        "kind": "impact",
+        "art": "reaverPhaseRend",
+        "amount": 39,
+        "time": 89730.12700007533,
+        "displacement": 18.431999999999675,
+        "rootTime": 0,
+        "confusion": 2,
+        "dot": "status_burn_minor"
+      },
+      {
+        "kind": "hit",
+        "art": "reaverPhaseRend",
+        "time": 89730.12700007533,
+        "displacement": 18.431999999999675,
+        "rootTime": 0,
+        "confusion": 2,
+        "dot": "status_burn_minor"
+      }
+    ],
+    "last": {
+      "hp": 88,
+      "x": 0.4460034702837423,
+      "y": 0.29105173081130054,
+      "clock": 89730.87600007532,
+      "pending": null,
+      "dot": "status_burn_minor",
+      "corruption": 1632,
+      "silenced": false
+    },
+    "target": {
+      "id": "reaverPhaseRend",
+      "form": 11,
+      "element": "arcane",
+      "at": 89729.97700007535,
+      "duration": 0.9,
+      "x": 0.4400034702837424,
+      "y": 0.29105173081130054,
+      "chargeWidth": 16
+    }
+  },
+  {
+    "response": "lateral",
+    "config": {
+      "id": "183-85-e16",
+      "key": "s",
+      "floor": 85,
+      "run": 183,
+      "hp": 130,
+      "corruption": 1632
+    },
+    "events": [
+      {
+        "kind": "windup",
+        "art": "reaverPhaseRend",
+        "time": 89729.08650007537,
+        "displacement": 0,
+        "rootTime": 0,
+        "confusion": 0,
+        "dot": "status_burn_minor"
+      },
+      {
+        "kind": "release",
+        "art": "reaverPhaseRend",
+        "time": 89729.98950007536,
+        "displacement": 0,
+        "rootTime": 0,
+        "confusion": 0,
+        "dot": "status_burn_minor"
+      }
+    ],
+    "last": {
+      "hp": 126,
+      "x": 0.4400034702837424,
+      "y": 0.31271120346755077,
+      "clock": 89730.58920007537,
+      "pending": null,
+      "dot": "status_burn_minor",
+      "corruption": 1632,
+      "silenced": false
+    },
+    "target": {
+      "id": "reaverPhaseRend",
+      "form": 11,
+      "element": "arcane",
+      "at": 89729.98650007536,
+      "duration": 0.9,
+      "x": 0.4400034702837424,
+      "y": 0.29105173081130054,
+      "chargeWidth": 16
+    }
+  }
+]

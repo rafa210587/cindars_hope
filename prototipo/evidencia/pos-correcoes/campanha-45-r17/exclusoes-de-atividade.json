@@ -1,0 +1,5 @@
+[
+  {"startActiveMs":21803,"endActiveMs":64936,"reason":"Espera improdutiva após a primeira abertura da banca: a mala cheia impedia comprar. Os dias do calendário permanecem no save."},
+  {"startActiveMs":1655076,"endActiveMs":1724919,"reason":"Busca sem segunda assinatura: o roteiro mudava o morador enquanto atravessava a porta. O trajeto e a hora continuam no save."},
+  {"startActiveMs":1785694,"endActiveMs":1846443,"reason":"No caminho até Renko o roteiro voltava à agenda em dez segundos, antes da chegada. As quatro inversões de rumo foram descartadas do tempo ativo."}
+]

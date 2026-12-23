@@ -1,0 +1,515 @@
+[
+  {
+    "boss": "enemy_draconic_elder",
+    "family": "staff",
+    "seed": 1492271417,
+    "defend": "elder-rota",
+    "guards": 22,
+    "dodges": 22,
+    "potions": 2,
+    "level": 63,
+    "initialLevel": 63,
+    "maxHp": 830,
+    "limits": {
+      "hp": 100,
+      "energy": 100,
+      "mana": 110
+    },
+    "firstDamage": 0.05,
+    "elapsed": 98.25,
+    "ttk": null,
+    "remainingHp": 68,
+    "dead": true,
+    "damageTaken": 100,
+    "casts": 65,
+    "castCounts": {
+      "skill_magic_toxic_cloud": 4,
+      "arcane_projectile": 61
+    },
+    "vision": {
+      "lost": 3,
+      "recovered": 3,
+      "routeSteps": 12
+    },
+    "blows": 0,
+    "charged": 0,
+    "breaths": 20,
+    "phases": [
+      1,
+      2,
+      3
+    ],
+    "actions": [
+      {
+        "release": "action_draconic_elder_melee",
+        "phase": 1,
+        "t": 0.55
+      },
+      {
+        "release": "action_draconic_elder_kin_elder_breath",
+        "phase": 1,
+        "t": 3.15
+      },
+      {
+        "release": "action_draconic_elder_kin_elder_breath",
+        "phase": 1,
+        "t": 8.95
+      },
+      {
+        "release": "action_draconic_elder_kin_elder_breath",
+        "phase": 1,
+        "t": 14.75
+      },
+      {
+        "release": "pounce",
+        "phase": 2,
+        "t": 21.05
+      },
+      {
+        "release": "pounce",
+        "phase": 2,
+        "t": 24.5
+      },
+      {
+        "release": "pounce",
+        "phase": 2,
+        "t": 27.95
+      },
+      {
+        "release": "pounce",
+        "phase": 2,
+        "t": 31.4
+      },
+      {
+        "release": "pounce",
+        "phase": 2,
+        "t": 34.85
+      },
+      {
+        "release": "pounce",
+        "phase": 2,
+        "t": 38.3
+      },
+      {
+        "release": "pounce",
+        "phase": 2,
+        "t": 41.75
+      },
+      {
+        "release": "pounce",
+        "phase": 2,
+        "t": 45.2
+      },
+      {
+        "release": "pounce",
+        "phase": 2,
+        "t": 48.65
+      },
+      {
+        "release": "pounce",
+        "phase": 2,
+        "t": 52.1
+      },
+      {
+        "release": "pounce",
+        "phase": 2,
+        "t": 55.55
+      },
+      {
+        "release": "pounce",
+        "phase": 2,
+        "t": 59
+      },
+      {
+        "release": "pounce",
+        "phase": 2,
+        "t": 62.45
+      },
+      {
+        "release": "action_draconic_elder_special",
+        "phase": 3,
+        "t": 66
+      },
+      {
+        "release": "action_draconic_elder_special",
+        "phase": 3,
+        "t": 72.8
+      },
+      {
+        "release": "action_draconic_elder_special",
+        "phase": 3,
+        "t": 79.6
+      },
+      {
+        "release": "action_draconic_elder_special",
+        "phase": 3,
+        "t": 86.4
+      },
+      {
+        "release": "action_draconic_elder_special",
+        "phase": 3,
+        "t": 93.2
+      }
+    ],
+    "interrupted": 0,
+    "initialIntegrity": 100,
+    "samples": [
+      {
+        "t": 30,
+        "boss": 429,
+        "phase": 2,
+        "uses": 7,
+        "player": 100,
+        "mana": 3,
+        "distance": 33,
+        "visible": true,
+        "otherLiving": 0
+      },
+      {
+        "t": 60,
+        "boss": 300,
+        "phase": 2,
+        "uses": 16,
+        "player": 88,
+        "mana": 9,
+        "distance": 18,
+        "visible": true,
+        "otherLiving": 0
+      },
+      {
+        "t": 90,
+        "boss": 120,
+        "phase": 3,
+        "uses": 21,
+        "player": 29,
+        "mana": 8,
+        "distance": 39,
+        "visible": true,
+        "otherLiving": 4
+      }
+    ]
+  },
+  {
+    "boss": "enemy_draconic_elder",
+    "family": "staff",
+    "seed": 1377371928,
+    "defend": "elder-rota",
+    "guards": 18,
+    "dodges": 18,
+    "potions": 2,
+    "level": 63,
+    "initialLevel": 63,
+    "maxHp": 830,
+    "limits": {
+      "hp": 100,
+      "energy": 100,
+      "mana": 110
+    },
+    "firstDamage": 0.05,
+    "elapsed": 75,
+    "ttk": null,
+    "remainingHp": 165,
+    "dead": true,
+    "damageTaken": 100,
+    "casts": 53,
+    "castCounts": {
+      "skill_magic_toxic_cloud": 4,
+      "arcane_projectile": 49
+    },
+    "vision": {
+      "lost": 7,
+      "recovered": 7,
+      "routeSteps": 31
+    },
+    "blows": 0,
+    "charged": 0,
+    "breaths": 15,
+    "phases": [
+      1,
+      2,
+      3
+    ],
+    "actions": [
+      {
+        "release": "action_draconic_elder_melee",
+        "phase": 1,
+        "t": 0.55
+      },
+      {
+        "release": "action_draconic_elder_kin_elder_breath",
+        "phase": 1,
+        "t": 3.15
+      },
+      {
+        "release": "action_draconic_elder_kin_elder_breath",
+        "phase": 1,
+        "t": 8.95
+      },
+      {
+        "release": "action_draconic_elder_kin_elder_breath",
+        "phase": 1,
+        "t": 14.75
+      },
+      {
+        "release": "pounce",
+        "phase": 2,
+        "t": 20.05
+      },
+      {
+        "release": "pounce",
+        "phase": 2,
+        "t": 23.5
+      },
+      {
+        "release": "pounce",
+        "phase": 2,
+        "t": 26.95
+      },
+      {
+        "release": "pounce",
+        "phase": 2,
+        "t": 30.4
+      },
+      {
+        "release": "pounce",
+        "phase": 2,
+        "t": 33.85
+      },
+      {
+        "release": "pounce",
+        "phase": 2,
+        "t": 37.3
+      },
+      {
+        "release": "pounce",
+        "phase": 2,
+        "t": 40.75
+      },
+      {
+        "release": "pounce",
+        "phase": 2,
+        "t": 44.2
+      },
+      {
+        "release": "pounce",
+        "phase": 2,
+        "t": 47.65
+      },
+      {
+        "release": "pounce",
+        "phase": 2,
+        "t": 51.1
+      },
+      {
+        "release": "pounce",
+        "phase": 2,
+        "t": 54.55
+      },
+      {
+        "release": "action_draconic_elder_special",
+        "phase": 3,
+        "t": 59
+      },
+      {
+        "release": "action_draconic_elder_special",
+        "phase": 3,
+        "t": 65.8
+      },
+      {
+        "release": "action_draconic_elder_special",
+        "phase": 3,
+        "t": 72.6
+      }
+    ],
+    "interrupted": 1,
+    "initialIntegrity": 100,
+    "samples": [
+      {
+        "t": 30,
+        "boss": 400,
+        "phase": 2,
+        "uses": 7,
+        "player": 100,
+        "mana": 3,
+        "distance": 139,
+        "visible": true,
+        "otherLiving": 0
+      },
+      {
+        "t": 60,
+        "boss": 267,
+        "phase": 3,
+        "uses": 16,
+        "player": 96,
+        "mana": 9,
+        "distance": 121,
+        "visible": true,
+        "otherLiving": 2
+      }
+    ]
+  },
+  {
+    "boss": "enemy_draconic_elder",
+    "family": "staff",
+    "seed": 1933287346,
+    "defend": "elder-rota",
+    "guards": 19,
+    "dodges": 19,
+    "potions": 2,
+    "level": 63,
+    "initialLevel": 63,
+    "maxHp": 830,
+    "limits": {
+      "hp": 100,
+      "energy": 100,
+      "mana": 110
+    },
+    "firstDamage": 0.05,
+    "elapsed": 79.75,
+    "ttk": null,
+    "remainingHp": 148,
+    "dead": true,
+    "damageTaken": 100,
+    "casts": 56,
+    "castCounts": {
+      "skill_magic_toxic_cloud": 4,
+      "arcane_projectile": 52
+    },
+    "vision": {
+      "lost": 3,
+      "recovered": 3,
+      "routeSteps": 12
+    },
+    "blows": 0,
+    "charged": 0,
+    "breaths": 16,
+    "phases": [
+      1,
+      2,
+      3
+    ],
+    "actions": [
+      {
+        "release": "action_draconic_elder_melee",
+        "phase": 1,
+        "t": 0.55
+      },
+      {
+        "release": "action_draconic_elder_kin_elder_breath",
+        "phase": 1,
+        "t": 3.15
+      },
+      {
+        "release": "action_draconic_elder_kin_elder_breath",
+        "phase": 1,
+        "t": 8.95
+      },
+      {
+        "release": "action_draconic_elder_kin_elder_breath",
+        "phase": 1,
+        "t": 14.75
+      },
+      {
+        "release": "pounce",
+        "phase": 2,
+        "t": 20.85
+      },
+      {
+        "release": "pounce",
+        "phase": 2,
+        "t": 24.3
+      },
+      {
+        "release": "pounce",
+        "phase": 2,
+        "t": 27.75
+      },
+      {
+        "release": "pounce",
+        "phase": 2,
+        "t": 31.2
+      },
+      {
+        "release": "pounce",
+        "phase": 2,
+        "t": 34.65
+      },
+      {
+        "release": "pounce",
+        "phase": 2,
+        "t": 38.1
+      },
+      {
+        "release": "pounce",
+        "phase": 2,
+        "t": 41.55
+      },
+      {
+        "release": "pounce",
+        "phase": 2,
+        "t": 45
+      },
+      {
+        "release": "pounce",
+        "phase": 2,
+        "t": 48.45
+      },
+      {
+        "release": "pounce",
+        "phase": 2,
+        "t": 51.9
+      },
+      {
+        "release": "pounce",
+        "phase": 2,
+        "t": 55.35
+      },
+      {
+        "release": "pounce",
+        "phase": 2,
+        "t": 58.8
+      },
+      {
+        "release": "action_draconic_elder_special",
+        "phase": 3,
+        "t": 62
+      },
+      {
+        "release": "action_draconic_elder_special",
+        "phase": 3,
+        "t": 68.8
+      },
+      {
+        "release": "action_draconic_elder_special",
+        "phase": 3,
+        "t": 75.6
+      }
+    ],
+    "interrupted": 0,
+    "initialIntegrity": 100,
+    "samples": [
+      {
+        "t": 30,
+        "boss": 415,
+        "phase": 2,
+        "uses": 7,
+        "player": 100,
+        "mana": 3,
+        "distance": 33,
+        "visible": true,
+        "otherLiving": 0
+      },
+      {
+        "t": 60,
+        "boss": 276,
+        "phase": 2,
+        "uses": 16,
+        "player": 92,
+        "mana": 9,
+        "distance": 18,
+        "visible": true,
+        "otherLiving": 0
+      }
+    ]
+  }
+]

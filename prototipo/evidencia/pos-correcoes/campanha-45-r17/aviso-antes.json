@@ -1,0 +1,372 @@
+{
+  "fixture": "Quatro skills equipadas, arco íntegro, 12 flechas e corredor livre. Eventos Chromium de toque com dois contatos independentes; sem teclado para combate.",
+  "rows": [
+    {
+      "width": 412,
+      "height": 850,
+      "layout": {
+        "stage": {
+          "x": 0,
+          "y": 51,
+          "w": 412,
+          "h": 598
+        },
+        "stick": {
+          "x": 9,
+          "y": 682,
+          "w": 82,
+          "h": 82
+        },
+        "slots": [
+          {
+            "x": 99,
+            "y": 748,
+            "w": 73.75,
+            "h": 44,
+            "label": "Habilidade 1 · Disparo Carregado",
+            "enabled": true,
+            "hit": true
+          },
+          {
+            "x": 175.75,
+            "y": 748,
+            "w": 73.75,
+            "h": 44,
+            "label": "Habilidade 2 · Linha Perfurante",
+            "enabled": true,
+            "hit": true
+          },
+          {
+            "x": 252.5,
+            "y": 748,
+            "w": 73.75,
+            "h": 44,
+            "label": "Habilidade 3 · Flecha Sangrante",
+            "enabled": true,
+            "hit": true
+          },
+          {
+            "x": 329.25,
+            "y": 748,
+            "w": 73.75,
+            "h": 44,
+            "label": "Habilidade 4 · Tiro Triplo",
+            "enabled": true,
+            "hit": true
+          }
+        ]
+      },
+      "cancelled": {
+        "x": 0.796875,
+        "y": 0.1953125,
+        "held": null,
+        "clock": 0.2227999999523163,
+        "energy": 100,
+        "arrows": 12,
+        "cooldowns": {},
+        "menu": ""
+      },
+      "initial": {
+        "x": 0.796875,
+        "y": 0.1953125,
+        "held": null,
+        "clock": 0.2227999999523163,
+        "energy": 100,
+        "arrows": 12,
+        "cooldowns": {},
+        "menu": ""
+      },
+      "begun": {
+        "x": 0.8008177408854169,
+        "y": 0.1953125,
+        "held": "skill_ranged_charged_shot",
+        "clock": 0.2227999999523163,
+        "energy": 100,
+        "arrows": 12,
+        "cooldowns": {},
+        "menu": ""
+      },
+      "walking": {
+        "x": 0.8244466145833347,
+        "y": 0.1953125,
+        "held": "skill_ranged_charged_shot",
+        "clock": 0.9725,
+        "energy": 100,
+        "arrows": 12,
+        "cooldowns": {},
+        "menu": ""
+      },
+      "released": {
+        "x": 0.825762174479168,
+        "y": 0.1953125,
+        "held": null,
+        "clock": 0.9725,
+        "energy": 79,
+        "arrows": 11,
+        "cooldowns": {
+          "skill_ranged_charged_shot": 6.9725
+        },
+        "menu": ""
+      },
+      "casts": [
+        {
+          "skill": "skill_ranged_line_piercer",
+          "x": 0.8283893554687514,
+          "y": 0.1953125,
+          "held": null,
+          "clock": 1.1220999999046326,
+          "energy": 61.29919999980927,
+          "arrows": 10,
+          "cooldowns": {
+            "skill_ranged_charged_shot": 6.9725,
+            "skill_ranged_line_piercer": 7.9725
+          },
+          "menu": ""
+        },
+        {
+          "skill": "skill_ranged_bleeding_arrow",
+          "x": 0.8310125976562515,
+          "y": 0.1953125,
+          "held": null,
+          "clock": 1.1220999999046326,
+          "energy": 45.29919999980927,
+          "arrows": 9,
+          "cooldowns": {
+            "skill_ranged_charged_shot": 6.9725,
+            "skill_ranged_line_piercer": 7.9725,
+            "skill_ranged_bleeding_arrow": 7.122099999904632
+          },
+          "menu": ""
+        },
+        {
+          "skill": "skill_ranged_multishot_fan",
+          "x": 0.8336397786458348,
+          "y": 0.1953125,
+          "held": null,
+          "clock": 1.3232999999523163,
+          "energy": 21.701599999904637,
+          "arrows": 6,
+          "cooldowns": {
+            "skill_ranged_charged_shot": 6.9725,
+            "skill_ranged_line_piercer": 7.9725,
+            "skill_ranged_bleeding_arrow": 7.122099999904632,
+            "skill_ranged_multishot_fan": 9.122099999904632
+          },
+          "menu": ""
+        }
+      ],
+      "done": {
+        "x": 0.8336397786458348,
+        "y": 0.1953125,
+        "held": null,
+        "clock": 1.3232999999523163,
+        "energy": 21.701599999904637,
+        "arrows": 6,
+        "cooldowns": {
+          "skill_ranged_charged_shot": 6.9725,
+          "skill_ranged_line_piercer": 7.9725,
+          "skill_ranged_bleeding_arrow": 7.122099999904632,
+          "skill_ranged_multishot_fan": 9.122099999904632
+        },
+        "menu": ""
+      },
+      "feedback": {
+        "rect": {
+          "x": 108.125,
+          "y": 653.25,
+          "w": 195.75,
+          "h": 41.75
+        },
+        "covered": [
+          "#touchActions"
+        ],
+        "text": "Tiro Triplo · sem contato",
+        "visible": true
+      }
+    },
+    {
+      "width": 850,
+      "height": 412,
+      "layout": {
+        "stage": {
+          "x": 0,
+          "y": 46,
+          "w": 850,
+          "h": 203.15625
+        },
+        "stick": {
+          "x": 9,
+          "y": 268.65625,
+          "w": 62,
+          "h": 62
+        },
+        "slots": [
+          {
+            "x": 271,
+            "y": 301.15625,
+            "w": 140.25,
+            "h": 44,
+            "label": "Habilidade 1 · Disparo Carregado",
+            "enabled": true,
+            "hit": true
+          },
+          {
+            "x": 414.25,
+            "y": 301.15625,
+            "w": 140.25,
+            "h": 44,
+            "label": "Habilidade 2 · Linha Perfurante",
+            "enabled": true,
+            "hit": true
+          },
+          {
+            "x": 557.5,
+            "y": 301.15625,
+            "w": 140.25,
+            "h": 44,
+            "label": "Habilidade 3 · Flecha Sangrante",
+            "enabled": true,
+            "hit": true
+          },
+          {
+            "x": 700.75,
+            "y": 301.15625,
+            "w": 140.25,
+            "h": 44,
+            "label": "Habilidade 4 · Tiro Triplo",
+            "enabled": true,
+            "hit": true
+          }
+        ]
+      },
+      "cancelled": {
+        "x": 0.796875,
+        "y": 0.1953125,
+        "held": null,
+        "clock": 0.09030000019073486,
+        "energy": 100,
+        "arrows": 12,
+        "cooldowns": {},
+        "menu": ""
+      },
+      "initial": {
+        "x": 0.796875,
+        "y": 0.1953125,
+        "held": null,
+        "clock": 0.09030000019073486,
+        "energy": 100,
+        "arrows": 12,
+        "cooldowns": {},
+        "menu": ""
+      },
+      "begun": {
+        "x": 0.80080986328125,
+        "y": 0.1953125,
+        "held": "skill_ranged_charged_shot",
+        "clock": 0.09030000019073486,
+        "energy": 100,
+        "arrows": 12,
+        "cooldowns": {},
+        "menu": ""
+      },
+      "walking": {
+        "x": 0.8244426757812511,
+        "y": 0.1953125,
+        "held": "skill_ranged_charged_shot",
+        "clock": 0.8115000002384186,
+        "energy": 100,
+        "arrows": 12,
+        "cooldowns": {},
+        "menu": ""
+      },
+      "released": {
+        "x": 0.8264120768229178,
+        "y": 0.1953125,
+        "held": null,
+        "clock": 0.9655000002384186,
+        "energy": 77,
+        "arrows": 11,
+        "cooldowns": {
+          "skill_ranged_charged_shot": 6.965500000238419
+        },
+        "menu": ""
+      },
+      "casts": [
+        {
+          "skill": "skill_ranged_line_piercer",
+          "x": 0.8290353190104179,
+          "y": 0.1953125,
+          "held": null,
+          "clock": 0.9655000002384186,
+          "energy": 59,
+          "arrows": 10,
+          "cooldowns": {
+            "skill_ranged_charged_shot": 6.965500000238419,
+            "skill_ranged_line_piercer": 7.965500000238419
+          },
+          "menu": ""
+        },
+        {
+          "skill": "skill_ranged_bleeding_arrow",
+          "x": 0.831658561197918,
+          "y": 0.1953125,
+          "held": null,
+          "clock": 1.1550000002384186,
+          "energy": 43.379,
+          "arrows": 9,
+          "cooldowns": {
+            "skill_ranged_charged_shot": 6.965500000238419,
+            "skill_ranged_line_piercer": 7.965500000238419,
+            "skill_ranged_bleeding_arrow": 6.965500000238419
+          },
+          "menu": ""
+        },
+        {
+          "skill": "skill_ranged_multishot_fan",
+          "x": 0.8342857421875015,
+          "y": 0.1953125,
+          "held": null,
+          "clock": 1.2591000001430512,
+          "energy": 19.58719999980926,
+          "arrows": 6,
+          "cooldowns": {
+            "skill_ranged_charged_shot": 6.965500000238419,
+            "skill_ranged_line_piercer": 7.965500000238419,
+            "skill_ranged_bleeding_arrow": 6.965500000238419,
+            "skill_ranged_multishot_fan": 9.155000000238418
+          },
+          "menu": ""
+        }
+      ],
+      "done": {
+        "x": 0.8342857421875015,
+        "y": 0.1953125,
+        "held": null,
+        "clock": 1.2591000001430512,
+        "energy": 19.58719999980926,
+        "arrows": 6,
+        "cooldowns": {
+          "skill_ranged_charged_shot": 6.965500000238419,
+          "skill_ranged_line_piercer": 7.965500000238419,
+          "skill_ranged_bleeding_arrow": 6.965500000238419,
+          "skill_ranged_multishot_fan": 9.155000000238418
+        },
+        "menu": ""
+      },
+      "feedback": {
+        "rect": {
+          "x": 327.125,
+          "y": 242.25,
+          "w": 195.75,
+          "h": 41.75
+        },
+        "covered": [
+          "#stage",
+          "#touchActions"
+        ],
+        "text": "Tiro Triplo · sem contato",
+        "visible": true
+      }
+    }
+  ]
+}

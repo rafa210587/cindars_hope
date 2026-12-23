@@ -1,0 +1,404 @@
+[
+  {
+    "floor": 64,
+    "type": "enemy_runic_warbeast",
+    "uses": 0,
+    "mode": "bando-parado",
+    "id": "121-64-e43",
+    "key": "s",
+    "events": [
+      {
+        "kind": "windup",
+        "art": "action_runic_warbeast_melee",
+        "time": 61598.93080003747,
+        "target": "player",
+        "actor": "121-64-e44"
+      },
+      {
+        "kind": "windup",
+        "art": "action_runic_warbeast_melee",
+        "time": 61599.31210003742,
+        "target": "player",
+        "actor": "121-64-e43"
+      },
+      {
+        "kind": "windup",
+        "art": "action_runic_warbeast_special",
+        "time": 61599.91360003742,
+        "target": "player",
+        "actor": "121-64-e45"
+      },
+      {
+        "kind": "release",
+        "art": "action_runic_warbeast_melee",
+        "time": 61600.06620003733,
+        "target": "action_runic_warbeast_melee",
+        "actor": "121-64-e44"
+      },
+      {
+        "kind": "impact",
+        "art": "action_runic_warbeast_melee",
+        "amount": 10,
+        "time": 61600.06620003733,
+        "target": "player",
+        "actor": "121-64-e44"
+      },
+      {
+        "kind": "hit",
+        "art": "action_runic_warbeast_melee",
+        "time": 61600.06620003733,
+        "target": "player",
+        "actor": "121-64-e44"
+      },
+      {
+        "kind": "release",
+        "art": "action_runic_warbeast_melee",
+        "time": 61600.377000037275,
+        "target": "action_runic_warbeast_melee",
+        "actor": "121-64-e43"
+      },
+      {
+        "kind": "impact",
+        "art": "action_runic_warbeast_melee",
+        "amount": 10,
+        "time": 61600.377000037275,
+        "target": "player",
+        "actor": "121-64-e43"
+      },
+      {
+        "kind": "hit",
+        "art": "action_runic_warbeast_melee",
+        "time": 61600.377000037275,
+        "target": "player",
+        "actor": "121-64-e43"
+      },
+      {
+        "kind": "windup",
+        "art": "action_runic_warbeast_special",
+        "time": 61600.377000037275,
+        "target": "player",
+        "actor": "121-64-e42"
+      },
+      {
+        "kind": "release",
+        "art": "action_runic_warbeast_special",
+        "time": 61600.81740003737,
+        "target": "action_runic_warbeast_special",
+        "actor": "121-64-e45"
+      },
+      {
+        "kind": "windup",
+        "art": "action_runic_warbeast_special",
+        "time": 61600.81740003737,
+        "target": "player",
+        "actor": "121-64-e41"
+      },
+      {
+        "kind": "windup",
+        "art": "action_runic_warbeast_special",
+        "time": 61601.26310003742,
+        "target": "player",
+        "actor": "121-64-e46"
+      },
+      {
+        "kind": "release",
+        "art": "action_runic_warbeast_special",
+        "time": 61601.41290003737,
+        "target": "action_runic_warbeast_special",
+        "actor": "121-64-e42"
+      },
+      {
+        "kind": "release",
+        "art": "action_runic_warbeast_special",
+        "time": 61601.87760003742,
+        "target": "action_runic_warbeast_special",
+        "actor": "121-64-e41"
+      },
+      {
+        "kind": "windup",
+        "art": "action_runic_warbeast_special",
+        "time": 61602.03160003742,
+        "target": "player",
+        "actor": "121-64-e44"
+      },
+      {
+        "kind": "release",
+        "art": "action_runic_warbeast_special",
+        "time": 61602.317700037325,
+        "target": "action_runic_warbeast_special",
+        "actor": "121-64-e46"
+      },
+      {
+        "kind": "windup",
+        "art": "action_runic_warbeast_special",
+        "time": 61602.476400037376,
+        "target": "player",
+        "actor": "121-64-e43"
+      },
+      {
+        "kind": "release",
+        "art": "action_runic_warbeast_special",
+        "time": 61603.07590003738,
+        "target": "action_runic_warbeast_special",
+        "actor": "121-64-e44"
+      },
+      {
+        "kind": "impact",
+        "art": "action_runic_warbeast_special",
+        "amount": 38,
+        "time": 61603.07590003738,
+        "target": "player",
+        "actor": "121-64-e44"
+      },
+      {
+        "kind": "hit",
+        "art": "action_runic_warbeast_special",
+        "time": 61603.07590003738,
+        "target": "player",
+        "actor": "121-64-e44"
+      }
+    ],
+    "initial": {
+      "hp": 90,
+      "energy": 40.482200000286,
+      "mana": 37,
+      "foe": 96,
+      "time": 61598.822100037425,
+      "pos": [
+        0.6602029926886227,
+        0.72265625
+      ],
+      "mob": [
+        0.671875,
+        0.7265625
+      ],
+      "adds": 0
+    },
+    "tell": {
+      "id": "action_runic_warbeast_melee",
+      "form": 0,
+      "element": "arcane",
+      "at": 61599.93080003747,
+      "duration": 1,
+      "x": 0.6602029926886227,
+      "y": 0.72265625,
+      "hp": 90,
+      "pos": [
+        0.6602029926886227,
+        0.72265625
+      ],
+      "mob": [
+        0.6510416666666666,
+        0.7265625
+      ],
+      "time": 61598.93080003747
+    },
+    "last": {
+      "hp": 32,
+      "energy": 48.989800000190634,
+      "mana": 49,
+      "foe": 96,
+      "time": 61603.07590003738,
+      "pos": [
+        0.6626029926886227,
+        0.72145625
+      ],
+      "mob": [
+        0.671875,
+        0.7265625
+      ],
+      "adds": 0
+    },
+    "done": true
+  },
+  {
+    "floor": 64,
+    "type": "enemy_runic_warbeast",
+    "uses": 0,
+    "mode": "bando-saida",
+    "id": "121-64-e43",
+    "key": "s",
+    "events": [
+      {
+        "kind": "windup",
+        "art": "action_runic_warbeast_melee",
+        "time": 61598.919400037375,
+        "target": "player",
+        "actor": "121-64-e44"
+      },
+      {
+        "kind": "dodge",
+        "time": 61599.33250003752,
+        "target": "player",
+        "actor": "player"
+      },
+      {
+        "kind": "windup",
+        "art": "action_runic_warbeast_special",
+        "time": 61599.48180003747,
+        "target": "player",
+        "actor": "121-64-e43"
+      },
+      {
+        "kind": "release",
+        "art": "action_runic_warbeast_melee",
+        "time": 61599.93120003757,
+        "target": "action_runic_warbeast_melee",
+        "actor": "121-64-e44"
+      },
+      {
+        "kind": "windup",
+        "art": "action_runic_warbeast_special",
+        "time": 61599.93120003757,
+        "target": "player",
+        "actor": "121-64-e41"
+      },
+      {
+        "kind": "windup",
+        "art": "action_runic_warbeast_special",
+        "time": 61600.381500037525,
+        "target": "player",
+        "actor": "121-64-e46"
+      },
+      {
+        "kind": "release",
+        "art": "action_runic_warbeast_special",
+        "time": 61600.532200037575,
+        "target": "action_runic_warbeast_special",
+        "actor": "121-64-e43"
+      },
+      {
+        "kind": "impact",
+        "art": "action_runic_warbeast_special",
+        "amount": 38,
+        "time": 61600.532200037575,
+        "target": "player",
+        "actor": "121-64-e43"
+      },
+      {
+        "kind": "hit",
+        "art": "action_runic_warbeast_special",
+        "time": 61600.532200037575,
+        "target": "player",
+        "actor": "121-64-e43"
+      },
+      {
+        "kind": "release",
+        "art": "action_runic_warbeast_special",
+        "time": 61600.83270003758,
+        "target": "action_runic_warbeast_special",
+        "actor": "121-64-e41"
+      },
+      {
+        "kind": "impact",
+        "art": "action_runic_warbeast_special",
+        "amount": 38,
+        "time": 61600.83270003758,
+        "target": "player",
+        "actor": "121-64-e41"
+      },
+      {
+        "kind": "hit",
+        "art": "action_runic_warbeast_special",
+        "time": 61600.83270003758,
+        "target": "player",
+        "actor": "121-64-e41"
+      },
+      {
+        "kind": "windup",
+        "art": "action_runic_warbeast_special",
+        "time": 61600.83270003758,
+        "target": "player",
+        "actor": "121-64-e45"
+      },
+      {
+        "kind": "release",
+        "art": "action_runic_warbeast_special",
+        "time": 61601.28180003748,
+        "target": "action_runic_warbeast_special",
+        "actor": "121-64-e46"
+      },
+      {
+        "kind": "windup",
+        "art": "action_runic_warbeast_special",
+        "time": 61601.28180003748,
+        "target": "player",
+        "actor": "121-64-e42"
+      },
+      {
+        "kind": "release",
+        "art": "action_runic_warbeast_special",
+        "time": 61601.88340003738,
+        "target": "action_runic_warbeast_special",
+        "actor": "121-64-e45"
+      },
+      {
+        "kind": "impact",
+        "art": "action_runic_warbeast_special",
+        "amount": 14,
+        "time": 61601.88340003738,
+        "target": "player",
+        "actor": "121-64-e45"
+      },
+      {
+        "kind": "hit",
+        "art": "action_runic_warbeast_special",
+        "time": 61601.88340003738,
+        "target": "player",
+        "actor": "121-64-e45"
+      }
+    ],
+    "initial": {
+      "hp": 90,
+      "energy": 40.482200000286,
+      "mana": 37,
+      "foe": 96,
+      "time": 61598.822100037425,
+      "pos": [
+        0.6602029926886227,
+        0.72265625
+      ],
+      "mob": [
+        0.671875,
+        0.7265625
+      ],
+      "adds": 0
+    },
+    "tell": {
+      "id": "action_runic_warbeast_melee",
+      "form": 0,
+      "element": "arcane",
+      "at": 61599.919400037375,
+      "duration": 1,
+      "x": 0.6602029926886227,
+      "y": 0.72265625,
+      "hp": 90,
+      "pos": [
+        0.6602029926886227,
+        0.72265625
+      ],
+      "mob": [
+        0.6510416666666666,
+        0.7265625
+      ],
+      "time": 61598.919400037375
+    },
+    "last": {
+      "hp": 0,
+      "energy": 40.604800000190636,
+      "mana": 44,
+      "foe": 96,
+      "time": 61601.88340003738,
+      "pos": [
+        0.6782029926886224,
+        0.7785644531250007
+      ],
+      "mob": [
+        0.6639313066975365,
+        0.7764844168299709
+      ],
+      "adds": 0
+    },
+    "done": true
+  }
+]

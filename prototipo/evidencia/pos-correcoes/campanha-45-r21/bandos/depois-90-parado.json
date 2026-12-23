@@ -1,0 +1,155 @@
+{
+  "source": "90-vitoria.json",
+  "sha256": "3604d3407c2eafa756dddad3f114795b1fa3efffdac761d24d32e4bb4726d033",
+  "initial": {
+    "hp": 73,
+    "energy": 42.243200000286066,
+    "x": 0.4946190831233221,
+    "y": 0.505817513573872
+  },
+  "end": {
+    "t": 2.309,
+    "hp": 0,
+    "energy": 46.861000000476785,
+    "x": 0.4946190831233221,
+    "y": 0.505817513573872,
+    "dead": true
+  },
+  "inputs": [],
+  "events": [
+    {
+      "kind": "release",
+      "t": 0.211,
+      "actor": "94-90-e20",
+      "art": "action_veilkin_blademaster_special",
+      "target": "action_veilkin_blademaster_special"
+    },
+    {
+      "kind": "impact",
+      "t": 0.211,
+      "actor": "94-90-e20",
+      "art": "action_veilkin_blademaster_special",
+      "target": "player",
+      "amount": 3
+    },
+    {
+      "kind": "release",
+      "t": 0.36,
+      "actor": "94-90-e7",
+      "art": "action_dread_chorister_special",
+      "target": "action_dread_chorister_special"
+    },
+    {
+      "kind": "impact",
+      "t": 0.36,
+      "actor": "94-90-e7",
+      "art": "action_dread_chorister_special",
+      "target": "player",
+      "amount": 14
+    },
+    {
+      "kind": "windup",
+      "t": 0.36,
+      "actor": "94-90-e5",
+      "art": "action_dread_chorister_special",
+      "target": "player"
+    },
+    {
+      "kind": "release",
+      "t": 0.661,
+      "actor": "94-90-e20",
+      "art": "action_veilkin_blademaster_special",
+      "target": "action_veilkin_blademaster_special"
+    },
+    {
+      "kind": "impact",
+      "t": 0.661,
+      "actor": "94-90-e20",
+      "art": "action_veilkin_blademaster_special",
+      "target": "player",
+      "amount": 3
+    },
+    {
+      "kind": "windup",
+      "t": 0.809,
+      "actor": "94-90-e24",
+      "art": "action_nyx_shade_elemental_special",
+      "target": "player"
+    },
+    {
+      "kind": "release",
+      "t": 0.96,
+      "actor": "94-90-e5",
+      "art": "action_dread_chorister_special",
+      "target": "action_dread_chorister_special"
+    },
+    {
+      "kind": "impact",
+      "t": 0.96,
+      "actor": "94-90-e5",
+      "art": "action_dread_chorister_special",
+      "target": "player",
+      "amount": 14
+    },
+    {
+      "kind": "release",
+      "t": 1.41,
+      "actor": "94-90-e24",
+      "art": "action_nyx_shade_elemental_special",
+      "target": "action_nyx_shade_elemental_special"
+    },
+    {
+      "kind": "impact",
+      "t": 1.41,
+      "actor": "94-90-e24",
+      "art": "action_nyx_shade_elemental_special",
+      "target": "player",
+      "amount": 13
+    },
+    {
+      "kind": "windup",
+      "t": 1.41,
+      "actor": "94-90-e26",
+      "art": "action_nyx_shade_elemental_melee",
+      "target": "player"
+    },
+    {
+      "kind": "release",
+      "t": 1.86,
+      "actor": "94-90-e26",
+      "art": "action_nyx_shade_elemental_melee",
+      "target": "action_nyx_shade_elemental_melee"
+    },
+    {
+      "kind": "impact",
+      "t": 1.86,
+      "actor": "94-90-e26",
+      "art": "action_nyx_shade_elemental_melee",
+      "target": "player",
+      "amount": 11
+    },
+    {
+      "kind": "windup",
+      "t": 1.86,
+      "actor": "94-90-e19",
+      "art": "action_veilkin_blademaster_melee",
+      "target": "player"
+    },
+    {
+      "kind": "release",
+      "t": 2.309,
+      "actor": "94-90-e19",
+      "art": "action_veilkin_blademaster_melee",
+      "target": "action_veilkin_blademaster_melee"
+    },
+    {
+      "kind": "impact",
+      "t": 2.309,
+      "actor": "94-90-e19",
+      "art": "action_veilkin_blademaster_melee",
+      "target": "player",
+      "amount": 13
+    }
+  ],
+  "errors": []
+}

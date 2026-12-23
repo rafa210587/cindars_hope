@@ -1,0 +1,116 @@
+{
+  "mode": "flanco",
+  "id": "115-45-e21",
+  "key": "w",
+  "events": [
+    {
+      "t": 0.585,
+      "art": "action_ember_scorpion_special",
+      "kind": "windup",
+      "actor": "115-45-e21",
+      "target": "player",
+      "root": false,
+      "burn": 0,
+      "exposed": false
+    },
+    {
+      "t": 1.486,
+      "art": "action_ember_scorpion_special",
+      "kind": "release",
+      "actor": "115-45-e21",
+      "target": "action_ember_scorpion_special",
+      "root": false,
+      "burn": 4,
+      "exposed": false
+    },
+    {
+      "t": 1.486,
+      "art": "action_ember_scorpion_special",
+      "kind": "impact",
+      "actor": "115-45-e21",
+      "target": "player",
+      "amount": 1,
+      "root": false,
+      "burn": 4,
+      "exposed": false
+    },
+    {
+      "t": 1.934,
+      "art": "action_ember_scorpion_special",
+      "kind": "release",
+      "actor": "115-45-e21",
+      "target": "action_ember_scorpion_special",
+      "root": false,
+      "burn": 4,
+      "exposed": false
+    },
+    {
+      "t": 1.934,
+      "art": "action_ember_scorpion_special",
+      "kind": "impact",
+      "actor": "115-45-e21",
+      "target": "player",
+      "amount": 1,
+      "root": false,
+      "burn": 4,
+      "exposed": false
+    },
+    {
+      "t": 2.384,
+      "art": "action_ember_scorpion_special",
+      "kind": "release",
+      "actor": "115-45-e21",
+      "target": "action_ember_scorpion_special",
+      "root": false,
+      "burn": 4,
+      "exposed": false
+    },
+    {
+      "t": 2.384,
+      "art": "action_ember_scorpion_special",
+      "kind": "impact",
+      "actor": "115-45-e21",
+      "target": "player",
+      "amount": 1,
+      "root": false,
+      "burn": 4,
+      "exposed": false
+    }
+  ],
+  "done": true,
+  "start": 58653.29810003257,
+  "initial": {
+    "hp": 100,
+    "enemyHP": 56,
+    "energy": 100,
+    "pos": [
+      0.8065188091149159,
+      0.328621036264815
+    ],
+    "foePos": [
+      0.8175865174482493,
+      0.328621036264815
+    ]
+  },
+  "t": 3.283,
+  "last": {
+    "t": 3.283,
+    "hp": 97,
+    "enemyHP": 56,
+    "energy": 100,
+    "pos": [
+      0.7885188091149162,
+      0.28678208892106555
+    ],
+    "foePos": [
+      0.7936995058799698,
+      0.29196278568611933
+    ],
+    "exposed": false
+  },
+  "tell": {
+    "t": 0.585,
+    "duration": 0.9,
+    "at": 1.4848999998575891
+  }
+}

@@ -1,0 +1,159 @@
+{
+  "method": "Tempo do primeiro dano observado até a morte. O relógio de jogo desconta pausas. A distribuição requer vida cheia na primeira redução observada e nenhum retorno de um outro andar ou cena. Uma leitura por tick pode agrupar efeitos simultâneos.",
+  "captured": 269,
+  "observedDeaths": 269,
+  "illusions": 0,
+  "duplicates": 0,
+  "interrupted": 151,
+  "alreadyDamaged": 16,
+  "eligible": {
+    "samples": 104,
+    "singleSampleKills": 0,
+    "medianGameMs": 1201,
+    "p90GameMs": 5825,
+    "medianWallMs": 1201
+  },
+  "multipleHits": {
+    "samples": 104,
+    "singleSampleKills": 0,
+    "medianGameMs": 1201,
+    "p90GameMs": 5825,
+    "medianWallMs": 1201
+  },
+  "perSpecies": {
+    "enemy_blackstone_wyvern": {
+      "samples": 4,
+      "singleSampleKills": 0,
+      "medianGameMs": 753,
+      "p90GameMs": 1800,
+      "medianWallMs": 753
+    },
+    "enemy_corrupted_bone_knight": {
+      "samples": 1,
+      "singleSampleKills": 0,
+      "medianGameMs": 6890,
+      "p90GameMs": 6890,
+      "medianWallMs": 7199
+    },
+    "enemy_corrupted_draconic_spawn": {
+      "samples": 4,
+      "singleSampleKills": 0,
+      "medianGameMs": 1500,
+      "p90GameMs": 5825,
+      "medianWallMs": 1501
+    },
+    "enemy_corrupted_lich_shard": {
+      "samples": 6,
+      "singleSampleKills": 0,
+      "medianGameMs": 742,
+      "p90GameMs": 6135,
+      "medianWallMs": 742
+    },
+    "enemy_draconic_ashspitter": {
+      "samples": 12,
+      "singleSampleKills": 0,
+      "medianGameMs": 749,
+      "p90GameMs": 2400,
+      "medianWallMs": 738
+    },
+    "enemy_draconic_elder_kin": {
+      "samples": 8,
+      "singleSampleKills": 0,
+      "medianGameMs": 754,
+      "p90GameMs": 2703,
+      "medianWallMs": 743
+    },
+    "enemy_draconic_void_wyrm": {
+      "samples": 8,
+      "singleSampleKills": 0,
+      "medianGameMs": 748,
+      "p90GameMs": 4486,
+      "medianWallMs": 737
+    },
+    "enemy_draconic_wyrmling": {
+      "samples": 16,
+      "singleSampleKills": 0,
+      "medianGameMs": 2256,
+      "p90GameMs": 8097,
+      "medianWallMs": 2256
+    },
+    "enemy_dread_choir": {
+      "samples": 7,
+      "singleSampleKills": 0,
+      "medianGameMs": 2707,
+      "p90GameMs": 16047,
+      "medianWallMs": 2707
+    },
+    "enemy_dread_chorister": {
+      "samples": 1,
+      "singleSampleKills": 0,
+      "medianGameMs": 4948,
+      "p90GameMs": 4948,
+      "medianWallMs": 4948
+    },
+    "enemy_ninrorin_void_acolyte": {
+      "samples": 4,
+      "singleSampleKills": 0,
+      "medianGameMs": 1044,
+      "p90GameMs": 1792,
+      "medianWallMs": 1051
+    },
+    "enemy_ninrorin_void_knight": {
+      "samples": 1,
+      "singleSampleKills": 0,
+      "medianGameMs": 1492,
+      "p90GameMs": 1492,
+      "medianWallMs": 1492
+    },
+    "enemy_ninrorin_void_sentinel": {
+      "samples": 1,
+      "singleSampleKills": 0,
+      "medianGameMs": 3001,
+      "p90GameMs": 3001,
+      "medianWallMs": 3002
+    },
+    "enemy_reality_render": {
+      "samples": 6,
+      "singleSampleKills": 0,
+      "medianGameMs": 442,
+      "p90GameMs": 9067,
+      "medianWallMs": 435
+    },
+    "enemy_starfall_remnant": {
+      "samples": 3,
+      "singleSampleKills": 0,
+      "medianGameMs": 1781,
+      "p90GameMs": 10775,
+      "medianWallMs": 1948
+    },
+    "enemy_undead_shambler": {
+      "samples": 10,
+      "singleSampleKills": 0,
+      "medianGameMs": 749,
+      "p90GameMs": 3443,
+      "medianWallMs": 749
+    },
+    "enemy_veilkin_blademaster": {
+      "samples": 6,
+      "singleSampleKills": 0,
+      "medianGameMs": 1351,
+      "p90GameMs": 3301,
+      "medianWallMs": 1351
+    },
+    "enemy_veilkin_voidknight": {
+      "samples": 3,
+      "singleSampleKills": 0,
+      "medianGameMs": 1049,
+      "p90GameMs": 1508,
+      "medianWallMs": 1049
+    },
+    "enemy_void_husk": {
+      "samples": 3,
+      "singleSampleKills": 0,
+      "medianGameMs": 1635,
+      "p90GameMs": 8821,
+      "medianWallMs": 1636
+    }
+  },
+  "bosses": []
+}

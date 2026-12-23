@@ -1,0 +1,136 @@
+{
+  "mode": "antigo",
+  "source": "prototipo/evidencia/pos-correcoes/campanha-45-r9/partida-final.json",
+  "steps": [
+    {
+      "action": "Origem",
+      "state": {
+        "scene": "cave",
+        "floor": 84,
+        "run": 18,
+        "hp": 86,
+        "dead": false,
+        "clock": 28053.905100004897,
+        "weapon": "weapon_bow_basic",
+        "crest": 0,
+        "duel": null,
+        "done": false,
+        "members": [],
+        "others": [
+          {
+            "id": "18-84-e57",
+            "type": "enemy_drow_shadow_warden",
+            "hp": 19,
+            "pack": "",
+            "distance": 92,
+            "sight": true,
+            "uses": 8
+          },
+          {
+            "id": "18-84-e2",
+            "type": "enemy_abyssal_void_reaver",
+            "hp": 37,
+            "pack": "18-84-b0",
+            "distance": 204,
+            "sight": false,
+            "uses": 7
+          },
+          {
+            "id": "18-84-e27",
+            "type": "enemy_void_spitter",
+            "hp": 92,
+            "pack": "18-84-b27",
+            "distance": 239,
+            "sight": false,
+            "uses": 6
+          },
+          {
+            "id": "18-84-e60",
+            "type": "enemy_drow_shadow_warden",
+            "hp": 94,
+            "pack": "",
+            "distance": 373,
+            "sight": false,
+            "uses": 1
+          },
+          {
+            "id": "18-84-e3",
+            "type": "enemy_abyssal_void_reaver",
+            "hp": 14,
+            "pack": "18-84-b0",
+            "distance": 382,
+            "sight": false,
+            "uses": 6
+          }
+        ],
+        "options": []
+      }
+    },
+    {
+      "action": "Interrupção",
+      "state": {
+        "scene": "cave",
+        "floor": 83,
+        "run": 18,
+        "hp": 0,
+        "dead": true,
+        "clock": 28077.484700005098,
+        "weapon": null,
+        "crest": 0,
+        "duel": null,
+        "done": false,
+        "members": [],
+        "others": [
+          {
+            "id": "18-83-e32",
+            "type": "enemy_drow_shadowblade",
+            "hp": 105,
+            "pack": "18-83-b29",
+            "distance": 82,
+            "sight": true,
+            "uses": 7
+          },
+          {
+            "id": "18-83-e48-add2-0",
+            "type": "enemy_abyssal_lurker",
+            "hp": 117,
+            "pack": "",
+            "distance": 108,
+            "sight": true,
+            "uses": 11
+          },
+          {
+            "id": "18-83-e60",
+            "type": "enemy_corrupt_pseudowyrm",
+            "hp": 107,
+            "pack": "",
+            "distance": 128,
+            "sight": true,
+            "uses": 6
+          },
+          {
+            "id": "18-83-e5",
+            "type": "enemy_ninrorin_phasewalker",
+            "hp": 106,
+            "pack": "18-83-b0",
+            "distance": 143,
+            "sight": true,
+            "uses": 5
+          },
+          {
+            "id": "18-83-e4",
+            "type": "enemy_ninrorin_phasewalker",
+            "hp": 106,
+            "pack": "18-83-b0",
+            "distance": 145,
+            "sight": false,
+            "uses": 1
+          }
+        ],
+        "options": []
+      }
+    }
+  ],
+  "errors": [],
+  "failure": "Condição ausente · [...document.querySelectorAll('#panelBody button:not(.blocked):not(:disabled)')].some(b=>b.firstChild?.textContent.trim()===\"Subir ao andar 82\") ·  bolsa · 399 × Couro, 118 × Corrupted Blackstone Shard, 275 × Fibra e mais 30 tipos de item\n\nVolte ao andar 83 para recolher os pertences ou peça a Anya na Fonte por 50 moedas. O ouro do corpo pode cobrir a taxa.\n\nUma nova derrota substitui estes pertences pelos da próxima queda.\n\nUsar Lágrima da Deusa\nSem lágrima no corpo\nDespertar na Fonte\nNova incursão; os marcos permanecem\nAnotar esta situação · "
+}

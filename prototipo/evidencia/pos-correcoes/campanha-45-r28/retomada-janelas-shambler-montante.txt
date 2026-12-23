@@ -1,0 +1,1 @@
+Registrar versão que separa a batida do shambler da continuação do montante; dados anteriores mantidos

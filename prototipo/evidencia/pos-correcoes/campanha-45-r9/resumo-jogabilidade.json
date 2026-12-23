@@ -1,0 +1,284 @@
+{
+  "start": {
+    "world": 1492271417,
+    "run": 18,
+    "floor": 76,
+    "scene": "farm",
+    "day": 407,
+    "level": 47,
+    "xp": 1644,
+    "points": 1,
+    "kills": 3639,
+    "gold": 424,
+    "mana": 140,
+    "hp": 100,
+    "energy": 100,
+    "checkpoints": [
+      1,
+      5,
+      10,
+      15,
+      20,
+      25,
+      30,
+      35,
+      40,
+      45,
+      50,
+      55,
+      60,
+      65,
+      70,
+      75
+    ],
+    "ranks": {
+      "melee_iron_grip": 2,
+      "melee_dual_wield_flow": 2,
+      "melee_guarded_stance": 1,
+      "melee.avanco_aco": 3,
+      "ranged_steady_hand": 1,
+      "magic_mana_well": 4,
+      "ranged_quick_nock": 1,
+      "magic_arcane_edge": 4,
+      "magic_fire_spark": 4,
+      "magic_quick_channel": 3
+    },
+    "equipment": {
+      "right": "weapon_sword_mithril",
+      "left": null,
+      "worn": {
+        "armor": "item_armor_medium_bromecian",
+        "ring": "item_acc_ring_alihana"
+      },
+      "durability": {
+        "weapon_sword_steel": 100,
+        "weapon_sword_iron": 100,
+        "weapon_dagger_copper": 100,
+        "weapon_sword_mithril": 79,
+        "weapon_bow_basic": 66
+      }
+    },
+    "bag": {
+      "item_material_leather": 351,
+      "item_blackstone_corrupted_shard": 103,
+      "item_material_fiber": 261,
+      "item_material_sinew": 76,
+      "item_material_grub_meat": 23,
+      "item_material_frost_core": 127,
+      "item_material_void_ichor": 371,
+      "item_material_white_pelt": 22,
+      "item_essence_void": 21,
+      "item_material_rot_gland": 183,
+      "item_material_shade_ash": 101,
+      "item_material_night_essence": 149,
+      "item_material_iron_ore": 131,
+      "item_material_abyssal_fang": 43,
+      "item_material_phantom_essence": 39,
+      "item_material_copper_ore": 82,
+      "item_material_chitin": 129,
+      "item_crop_wheat": 27,
+      "item_material_stone": 142,
+      "item_material_ember_fang": 119,
+      "item_essence_fire": 56,
+      "item_material_gears": 239,
+      "item_material_spark_dust": 162,
+      "item_material_magma_chitin": 61,
+      "item_essence_lightning": 16,
+      "item_material_warden_core": 20,
+      "item_material_turret_core": 29,
+      "item_material_wyrmling_scale": 112,
+      "item_material_bromecian_alloy": 81,
+      "item_ammo_arrow_wood": 59,
+      "item_material_lurker_eye": 86,
+      "item_seed_wheat": 2,
+      "item_acc_amulet_nyx": 1,
+      "item_shop_armor_leather": 1,
+      "item_consumable_potion_hp_small": 5
+    },
+    "egg": false,
+    "eggDay": null,
+    "hatched": true
+  },
+  "end": {
+    "world": 1492271417,
+    "run": 18,
+    "floor": 84,
+    "scene": "cave",
+    "day": 453,
+    "level": 50,
+    "xp": 8006,
+    "points": 3,
+    "kills": 3960,
+    "gold": 142,
+    "mana": 71.303344,
+    "hp": 86,
+    "energy": 38.8151300000906,
+    "checkpoints": [
+      1,
+      5,
+      10,
+      15,
+      20,
+      25,
+      30,
+      35,
+      40,
+      45,
+      50,
+      55,
+      60,
+      65,
+      70,
+      75,
+      80
+    ],
+    "ranks": {
+      "melee_iron_grip": 2,
+      "melee_dual_wield_flow": 2,
+      "melee_guarded_stance": 1,
+      "melee.avanco_aco": 3,
+      "ranged_steady_hand": 1,
+      "magic_mana_well": 4,
+      "ranged_quick_nock": 1,
+      "magic_arcane_edge": 4,
+      "magic_fire_spark": 4,
+      "magic_quick_channel": 3
+    },
+    "equipment": {
+      "right": "weapon_bow_basic",
+      "left": null,
+      "worn": {
+        "armor": "item_armor_medium_bromecian",
+        "ring": "item_acc_ring_alihana"
+      },
+      "durability": {
+        "weapon_sword_steel": 100,
+        "weapon_sword_iron": 100,
+        "weapon_dagger_copper": 100,
+        "weapon_sword_mithril": 60,
+        "weapon_bow_basic": 31
+      }
+    },
+    "bag": {
+      "item_material_leather": 399,
+      "item_blackstone_corrupted_shard": 118,
+      "item_material_fiber": 275,
+      "item_material_sinew": 76,
+      "item_material_grub_meat": 23,
+      "item_material_frost_core": 127,
+      "item_material_void_ichor": 466,
+      "item_material_rot_gland": 183,
+      "item_material_shade_ash": 101,
+      "item_material_night_essence": 203,
+      "item_material_iron_ore": 151,
+      "item_material_abyssal_fang": 47,
+      "item_material_phantom_essence": 39,
+      "item_material_copper_ore": 87,
+      "item_material_chitin": 129,
+      "item_crop_wheat": 27,
+      "item_material_stone": 142,
+      "item_material_ember_fang": 119,
+      "item_essence_fire": 56,
+      "item_material_gears": 239,
+      "item_material_spark_dust": 162,
+      "item_material_magma_chitin": 61,
+      "item_material_turret_core": 29,
+      "item_material_wyrmling_scale": 139,
+      "item_material_bromecian_alloy": 76,
+      "item_ammo_arrow_wood": 21,
+      "item_material_lurker_eye": 150,
+      "item_seed_wheat": 1,
+      "item_shop_armor_leather": 1,
+      "item_armor_medium_bromecian": 1,
+      "item_essence_void": 30,
+      "item_acc_amulet_kanthor": 1,
+      "item_consumable_potion_hp_small": 5
+    },
+    "egg": false,
+    "eggDay": null,
+    "hatched": true
+  },
+  "activeMs": 2700228.89,
+  "wallMinutes": 52.9249,
+  "floors": {
+    "76": {
+      "activeMs": 54072,
+      "level": 47,
+      "run": 18
+    },
+    "77": {
+      "activeMs": 359474,
+      "level": 47,
+      "run": 18
+    },
+    "78": {
+      "activeMs": 662274,
+      "level": 47,
+      "run": 18
+    },
+    "79": {
+      "activeMs": 984383,
+      "level": 48,
+      "run": 18
+    },
+    "80": {
+      "activeMs": 1370964,
+      "level": 48,
+      "run": 18
+    },
+    "81": {
+      "activeMs": 1688444,
+      "level": 49,
+      "run": 18
+    },
+    "82": {
+      "activeMs": 1865581,
+      "level": 49,
+      "run": 18
+    },
+    "83": {
+      "activeMs": 2258944,
+      "level": 49,
+      "run": 18
+    },
+    "84": {
+      "activeMs": 2498766,
+      "level": 50,
+      "run": 18
+    }
+  },
+  "spells": {
+    "spell_ice_nova": {
+      "attempts": 24,
+      "spentManaObserved": 15
+    },
+    "spell_ice_spike": {
+      "attempts": 8,
+      "spentManaObserved": 8
+    },
+    "spell_minor_heal": {
+      "attempts": 1,
+      "spentManaObserved": 1
+    },
+    "spell_fireball": {
+      "attempts": 9,
+      "spentManaObserved": 9
+    },
+    "spell_arcane_barrier": {
+      "attempts": 3,
+      "spentManaObserved": 3
+    }
+  },
+  "training": [],
+  "nests": [],
+  "defeatsCount": 0,
+  "defeatsByRun": [],
+  "potions": {
+    "attempts": 217,
+    "correctCountAndHp": 217,
+    "hpRestored": 6229
+  },
+  "timeCorrections": [],
+  "restored": true,
+  "sha256": "29782e1bd7adf535abf4f3dfa01c3cc7d7571387cb5c6a5296a5e140e13f840f"
+}

@@ -1,0 +1,349 @@
+{
+  "hash": "fa9185da2ea9e3bd0271e8ef8699d3675aa21070d8fadc8d1d92df94078351e0",
+  "rows": [
+    {
+      "action": "Início",
+      "wall": 0,
+      "t": 99555.66070007866,
+      "scene": "cave",
+      "floor": 75,
+      "run": 188,
+      "hp": 137,
+      "mana": 166,
+      "v": 27.680799999892713,
+      "x": 0.2231524635456204,
+      "y": 0.9013824157926805,
+      "dead": false,
+      "pack": [
+        [
+          "188-75-e34",
+          50
+        ],
+        [
+          "188-75-e35",
+          50
+        ],
+        [
+          "188-75-e36",
+          50
+        ],
+        [
+          "188-75-e37",
+          50
+        ],
+        [
+          "188-75-e38",
+          96
+        ]
+      ],
+      "sight": true,
+      "nearest": "188-75-e37",
+      "dx": 9.933972015225152,
+      "dy": -9.1233699912259,
+      "d": 13.487760377322756,
+      "threat": 0.2385000000067521,
+      "manaCasting": false,
+      "commands": [
+        "av:light",
+        "av:heavy",
+        "av:charge",
+        "av:block",
+        "av:dodge",
+        "av:magic",
+        "av:breathe",
+        "av:slot:0",
+        "av:slot:1",
+        "av:slot:2",
+        "av:slot:3"
+      ],
+      "potions": 17,
+      "quick": 0,
+      "gold": 230071,
+      "kills": 8793,
+      "panel": ""
+    },
+    {
+      "action": "Decisão por vigor",
+      "wall": 0.01,
+      "t": 99555.66070007866,
+      "scene": "cave",
+      "floor": 75,
+      "run": 188,
+      "hp": 137,
+      "mana": 166,
+      "v": 27.680799999892713,
+      "x": 0.2231524635456204,
+      "y": 0.9013824157926805,
+      "dead": false,
+      "pack": [
+        [
+          "188-75-e34",
+          50
+        ],
+        [
+          "188-75-e35",
+          50
+        ],
+        [
+          "188-75-e36",
+          50
+        ],
+        [
+          "188-75-e37",
+          50
+        ],
+        [
+          "188-75-e38",
+          96
+        ]
+      ],
+      "sight": true,
+      "nearest": "188-75-e37",
+      "dx": 9.933972015225152,
+      "dy": -9.1233699912259,
+      "d": 13.487760377322756,
+      "threat": 0.2385000000067521,
+      "manaCasting": false,
+      "commands": [
+        "av:light",
+        "av:heavy",
+        "av:charge",
+        "av:block",
+        "av:dodge",
+        "av:magic",
+        "av:breathe",
+        "av:slot:0",
+        "av:slot:1",
+        "av:slot:2",
+        "av:slot:3"
+      ],
+      "potions": 17,
+      "quick": 0,
+      "gold": 230071,
+      "kills": 8793,
+      "panel": ""
+    },
+    {
+      "action": "Superfície alcançada",
+      "wall": 2.668,
+      "t": 99558.17900007866,
+      "scene": "farm",
+      "floor": 75,
+      "run": 188,
+      "hp": 122,
+      "mana": 173,
+      "v": 32.71739999988676,
+      "x": 0.5,
+      "y": 0.6,
+      "dead": false,
+      "pack": [
+        [
+          "188-75-e34",
+          50
+        ],
+        [
+          "188-75-e35",
+          50
+        ],
+        [
+          "188-75-e36",
+          50
+        ],
+        [
+          "188-75-e37",
+          50
+        ],
+        [
+          "188-75-e38",
+          96
+        ]
+      ],
+      "sight": true,
+      "nearest": "188-75-e38",
+      "dx": -689.4911596625743,
+      "dy": 383.63210448996006,
+      "d": 789.0320974765458,
+      "threat": null,
+      "manaCasting": false,
+      "commands": [],
+      "potions": 17,
+      "quick": 0,
+      "gold": 230071,
+      "kills": 8793,
+      "panel": ""
+    },
+    {
+      "action": "Retornou ao andar",
+      "wall": 4.662,
+      "t": 99560.13850007864,
+      "scene": "cave",
+      "floor": 75,
+      "run": 188,
+      "hp": 122,
+      "mana": 177,
+      "v": 62.10989999988676,
+      "x": 0.18777261019773114,
+      "y": 0.7628741985093757,
+      "dead": false,
+      "pack": [
+        [
+          "188-75-e34",
+          50
+        ],
+        [
+          "188-75-e35",
+          50
+        ],
+        [
+          "188-75-e36",
+          50
+        ],
+        [
+          "188-75-e37",
+          50
+        ],
+        [
+          "188-75-e38",
+          96
+        ]
+      ],
+      "sight": true,
+      "nearest": "188-75-e34",
+      "dx": -11.895503084634612,
+      "dy": 162.32732282346979,
+      "d": 162.76259622121887,
+      "threat": null,
+      "manaCasting": false,
+      "commands": [
+        "av:light",
+        "av:heavy",
+        "av:charge",
+        "av:block",
+        "av:dodge",
+        "av:magic",
+        "av:breathe",
+        "av:slot:0",
+        "av:slot:1",
+        "av:slot:2",
+        "av:slot:3"
+      ],
+      "potions": 17,
+      "quick": 0,
+      "gold": 230071,
+      "kills": 8793,
+      "panel": ""
+    },
+    {
+      "action": "Retoma o combate",
+      "wall": 4.664,
+      "t": 99560.13850007864,
+      "scene": "cave",
+      "floor": 75,
+      "run": 188,
+      "hp": 122,
+      "mana": 177,
+      "v": 62.10989999988676,
+      "x": 0.18777261019773114,
+      "y": 0.7628741985093757,
+      "dead": false,
+      "pack": [
+        [
+          "188-75-e34",
+          50
+        ],
+        [
+          "188-75-e35",
+          50
+        ],
+        [
+          "188-75-e36",
+          50
+        ],
+        [
+          "188-75-e37",
+          50
+        ],
+        [
+          "188-75-e38",
+          96
+        ]
+      ],
+      "sight": true,
+      "nearest": "188-75-e34",
+      "dx": -11.895503084634612,
+      "dy": 162.32732282346979,
+      "d": 162.76259622121887,
+      "threat": null,
+      "manaCasting": false,
+      "commands": [
+        "av:light",
+        "av:heavy",
+        "av:charge",
+        "av:block",
+        "av:dodge",
+        "av:magic",
+        "av:breathe",
+        "av:slot:0",
+        "av:slot:1",
+        "av:slot:2",
+        "av:slot:3"
+      ],
+      "potions": 17,
+      "quick": 0,
+      "gold": 230071,
+      "kills": 8793,
+      "panel": ""
+    },
+    {
+      "action": "Fim",
+      "wall": 14.559,
+      "t": 99570.0384000786,
+      "scene": "cave",
+      "floor": 75,
+      "run": 188,
+      "hp": 76,
+      "mana": 6,
+      "v": 41.909699999898656,
+      "x": 0.28432083093532234,
+      "y": 0.8076375982755941,
+      "dead": false,
+      "pack": [
+        [
+          "188-75-e34",
+          0
+        ],
+        [
+          "188-75-e35",
+          0
+        ],
+        [
+          "188-75-e36",
+          0
+        ],
+        [
+          "188-75-e37",
+          0
+        ],
+        [
+          "188-75-e38",
+          0
+        ]
+      ],
+      "dx": 0,
+      "dy": 0,
+      "d": null,
+      "threat": 0.1501999999891268,
+      "manaCasting": false,
+      "commands": [
+        "av:block",
+        "av:dodge",
+        "av:breathe"
+      ],
+      "potions": 17,
+      "quick": 0,
+      "gold": 230071,
+      "kills": 8805,
+      "panel": ""
+    }
+  ]
+}

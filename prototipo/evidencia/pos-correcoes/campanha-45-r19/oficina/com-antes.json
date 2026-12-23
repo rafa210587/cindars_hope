@@ -1,0 +1,493 @@
+{
+  "source": "prototipo/evidencia/pos-correcoes/campanha-45-r19/oficina/antes-do-golpe.json",
+  "hash": "d4b105927ee9cb0f6155b1ef548de0cb292143dc50441199e24b454e4535efe1",
+  "mode": "com",
+  "steps": [
+    {
+      "action": "Checkpoint de origem",
+      "state": {
+        "scene": "cave",
+        "house": null,
+        "door": null,
+        "panel": "",
+        "floor": 65,
+        "run": 19,
+        "x": 0.7134068050506789,
+        "y": 0.47155645909064825,
+        "hp": 89,
+        "mana": 100,
+        "energy": 87.9659299996376,
+        "day": 668,
+        "clock": 40076.160600011586,
+        "dead": false,
+        "gold": 6120,
+        "level": 62,
+        "xp": 18923,
+        "weapon": "weapon_bow_basic",
+        "integrity": 9,
+        "station": 4,
+        "fang": 214,
+        "fiber": 333,
+        "oil": 1,
+        "free": 0,
+        "arrows": 1,
+        "kills": {
+          "hound": 46,
+          "shambler": 114
+        },
+        "target": null,
+        "enemies": [
+          {
+            "id": "19-65-e5",
+            "hp": 0,
+            "max": 87,
+            "type": "enemy_oathless_shade",
+            "distance": 41.659601680184366,
+            "sight": true,
+            "inReach": false,
+            "recover": 40076.02600001169,
+            "screen": true
+          },
+          {
+            "id": "19-65-e6",
+            "hp": 87,
+            "max": 87,
+            "type": "enemy_oathless_shade",
+            "distance": 52.87085724634316,
+            "sight": true,
+            "inReach": true,
+            "recover": 38806.103500009485,
+            "screen": true
+          },
+          {
+            "id": "19-65-e7",
+            "hp": 87,
+            "max": 87,
+            "type": "enemy_oathless_shade",
+            "distance": 30.878994890111496,
+            "sight": true,
+            "inReach": true,
+            "recover": 38805.19750000948,
+            "screen": true
+          },
+          {
+            "id": "19-65-e8",
+            "hp": 0,
+            "max": 87,
+            "type": "enemy_oathless_shade",
+            "distance": 23.653695800524535,
+            "sight": true,
+            "inReach": false,
+            "screen": true
+          },
+          {
+            "id": "19-65-e9",
+            "hp": 87,
+            "max": 87,
+            "type": "enemy_oathless_shade",
+            "distance": 330.3406178701598,
+            "sight": false,
+            "inReach": false,
+            "screen": false
+          },
+          {
+            "id": "19-65-e10",
+            "hp": 21,
+            "max": 87,
+            "type": "enemy_oathless_shade",
+            "distance": 576.3315543932649,
+            "sight": false,
+            "inReach": false,
+            "recover": 38802.20150000947,
+            "screen": false
+          },
+          {
+            "id": "19-65-e52",
+            "hp": 0,
+            "max": 87,
+            "type": "enemy_oathless_shade",
+            "distance": 1405.0087552082935,
+            "sight": true,
+            "inReach": false,
+            "recover": 37991.78880000655,
+            "screen": false
+          }
+        ]
+      }
+    },
+    {
+      "action": "Inventário antes de atacar",
+      "state": {
+        "scene": "cave",
+        "house": null,
+        "door": null,
+        "panel": "inventory",
+        "floor": 65,
+        "run": 19,
+        "x": 0.7134068050506789,
+        "y": 0.47155645909064825,
+        "hp": 89,
+        "mana": 100,
+        "energy": 87.9659299996376,
+        "day": 668,
+        "clock": 40076.160600011586,
+        "dead": false,
+        "gold": 6120,
+        "level": 62,
+        "xp": 18923,
+        "weapon": "weapon_bow_basic",
+        "integrity": 9,
+        "station": 4,
+        "fang": 214,
+        "fiber": 333,
+        "oil": 0,
+        "coating": {
+          "weapon": "weapon_bow_basic",
+          "element": "fire",
+          "until": 40256.160600011586
+        },
+        "free": 1,
+        "arrows": 1,
+        "kills": {
+          "hound": 46,
+          "shambler": 114
+        },
+        "target": null,
+        "enemies": [
+          {
+            "id": "19-65-e5",
+            "hp": 0,
+            "max": 87,
+            "type": "enemy_oathless_shade",
+            "distance": 41.659601680184366,
+            "sight": true,
+            "inReach": false,
+            "recover": 40076.02600001169,
+            "screen": true
+          },
+          {
+            "id": "19-65-e6",
+            "hp": 87,
+            "max": 87,
+            "type": "enemy_oathless_shade",
+            "distance": 52.87085724634316,
+            "sight": true,
+            "inReach": true,
+            "recover": 38806.103500009485,
+            "screen": true
+          },
+          {
+            "id": "19-65-e7",
+            "hp": 87,
+            "max": 87,
+            "type": "enemy_oathless_shade",
+            "distance": 30.878994890111496,
+            "sight": true,
+            "inReach": true,
+            "recover": 38805.19750000948,
+            "screen": true
+          },
+          {
+            "id": "19-65-e8",
+            "hp": 0,
+            "max": 87,
+            "type": "enemy_oathless_shade",
+            "distance": 23.653695800524535,
+            "sight": true,
+            "inReach": false,
+            "screen": true
+          },
+          {
+            "id": "19-65-e9",
+            "hp": 87,
+            "max": 87,
+            "type": "enemy_oathless_shade",
+            "distance": 330.3406178701598,
+            "sight": false,
+            "inReach": false,
+            "screen": false
+          },
+          {
+            "id": "19-65-e10",
+            "hp": 21,
+            "max": 87,
+            "type": "enemy_oathless_shade",
+            "distance": 576.3315543932649,
+            "sight": false,
+            "inReach": false,
+            "recover": 38802.20150000947,
+            "screen": false
+          },
+          {
+            "id": "19-65-e52",
+            "hp": 0,
+            "max": 87,
+            "type": "enemy_oathless_shade",
+            "distance": 1405.0087552082935,
+            "sight": true,
+            "inReach": false,
+            "recover": 37991.78880000655,
+            "screen": false
+          }
+        ]
+      }
+    },
+    {
+      "action": "Primeiro acerto registrado",
+      "state": {
+        "scene": "cave",
+        "house": null,
+        "door": null,
+        "panel": "",
+        "floor": 65,
+        "run": 19,
+        "x": 0.7134068050506789,
+        "y": 0.47155645909064825,
+        "hp": 83,
+        "mana": 100,
+        "energy": 81.5290899998188,
+        "day": 668,
+        "clock": 40076.45700001168,
+        "dead": false,
+        "gold": 6120,
+        "level": 62,
+        "xp": 18923,
+        "weapon": "weapon_bow_basic",
+        "integrity": 8,
+        "station": 4,
+        "fang": 214,
+        "fiber": 333,
+        "oil": 0,
+        "coating": {
+          "weapon": "weapon_bow_basic",
+          "element": "fire",
+          "until": 40256.160600011586
+        },
+        "free": 2,
+        "arrows": 0,
+        "kills": {
+          "hound": 46,
+          "shambler": 114
+        },
+        "target": "19-65-e6",
+        "enemies": [
+          {
+            "id": "19-65-e5",
+            "hp": 0,
+            "max": 87,
+            "type": "enemy_oathless_shade",
+            "distance": 41.659601680184366,
+            "sight": true,
+            "inReach": false,
+            "recover": 40076.02600001169,
+            "screen": true
+          },
+          {
+            "id": "19-65-e6",
+            "hp": 22,
+            "max": 87,
+            "type": "enemy_oathless_shade",
+            "distance": 42.21324261316662,
+            "sight": true,
+            "inReach": true,
+            "recover": 38806.103500009485,
+            "screen": true
+          },
+          {
+            "id": "19-65-e7",
+            "hp": 87,
+            "max": 87,
+            "type": "enemy_oathless_shade",
+            "distance": 30.878994890111496,
+            "sight": true,
+            "inReach": true,
+            "recover": 40076.75700001168,
+            "screen": true
+          },
+          {
+            "id": "19-65-e8",
+            "hp": 0,
+            "max": 87,
+            "type": "enemy_oathless_shade",
+            "distance": 23.653695800524535,
+            "sight": true,
+            "inReach": false,
+            "screen": true
+          },
+          {
+            "id": "19-65-e9",
+            "hp": 87,
+            "max": 87,
+            "type": "enemy_oathless_shade",
+            "distance": 330.3406178701598,
+            "sight": false,
+            "inReach": false,
+            "screen": false
+          },
+          {
+            "id": "19-65-e10",
+            "hp": 21,
+            "max": 87,
+            "type": "enemy_oathless_shade",
+            "distance": 576.3315543932649,
+            "sight": false,
+            "inReach": false,
+            "recover": 38802.20150000947,
+            "screen": false
+          },
+          {
+            "id": "19-65-e52",
+            "hp": 0,
+            "max": 87,
+            "type": "enemy_oathless_shade",
+            "distance": 1405.0087552082935,
+            "sight": true,
+            "inReach": false,
+            "recover": 37991.78880000655,
+            "screen": false
+          }
+        ]
+      }
+    }
+  ],
+  "errors": [],
+  "itemDetails": "1 · Couro × 455\n2 · Lasca corrompida de pedra negra × 99\n3 · Lasca corrompida de pedra negra × 67\n4 · Fibra × 333\n5 · Tendão × 89\n6 · Núcleo glacial × 128\n7 · Icor do vazio × 605\n8 · Glândula putrefata × 326\n9 · Cinza de sombra × 104\n10 · Essência da noite × 357\n11 · Minério de ferro × 99\n12 · Minério de ferro × 29\n13 · Presa abissal × 109\n14 · Minério de cobre × 97\n15 · Quitina × 129\n16 · Trigo × 45\n17 · Pedra × 99\n18 · Pedra × 35\n19 · Presa de brasa × 214\n20 · Essência de fogo × 75\n21 · Engrenagens × 239\n22 · Pó de faísca × 162\n23 · Quitina de magma × 61\n24 · Escama de dragonete × 592\n25 · Liga bromeciana × 85\n27 · Olho de espreitador × 195\n28 · Armadura de couro × 1\n29 · Armadura média de liga bromeciana × 1\n30 · Essência do vazio × 59\n31 · Pedra negra estabilizada × 26\n32 · Relíquia de Kanthor × 1\n33 · Fruto de mana × 1\n34 · Amuleto de Kanthor × 1\n35 · Amuleto de Senya × 1\n36 · Flecha de madeira × 1\n37 · Semente de trigo × 1\n38 · Madeira × 2\n39 · Núcleo de guardião × 1\n40 · Véu dos ausentes × 1\nAtribuir à barra rápida…\n1 · Livre\n2 · Livre\n3 · Livre\n4 · Livre\n5 · Livre\n6 · Livre\nConsumir\n+25% contra criaturas vulneráveis · arma atual · 180 s\nDescartar pilha…\nAnotar esta situação",
+  "attackStart": {
+    "scene": "cave",
+    "house": null,
+    "door": null,
+    "panel": "",
+    "floor": 65,
+    "run": 19,
+    "x": 0.7134068050506789,
+    "y": 0.47155645909064825,
+    "hp": 89,
+    "mana": 100,
+    "energy": 87.9659299996376,
+    "day": 668,
+    "clock": 40076.160600011586,
+    "dead": false,
+    "gold": 6120,
+    "level": 62,
+    "xp": 18923,
+    "weapon": "weapon_bow_basic",
+    "integrity": 9,
+    "station": 4,
+    "fang": 214,
+    "fiber": 333,
+    "oil": 0,
+    "coating": {
+      "weapon": "weapon_bow_basic",
+      "element": "fire",
+      "until": 40256.160600011586
+    },
+    "free": 1,
+    "arrows": 1,
+    "kills": {
+      "hound": 46,
+      "shambler": 114
+    },
+    "target": null,
+    "enemies": [
+      {
+        "id": "19-65-e5",
+        "hp": 0,
+        "max": 87,
+        "type": "enemy_oathless_shade",
+        "distance": 41.659601680184366,
+        "sight": true,
+        "inReach": false,
+        "recover": 40076.02600001169,
+        "screen": true
+      },
+      {
+        "id": "19-65-e6",
+        "hp": 87,
+        "max": 87,
+        "type": "enemy_oathless_shade",
+        "distance": 52.87085724634316,
+        "sight": true,
+        "inReach": true,
+        "recover": 38806.103500009485,
+        "screen": true
+      },
+      {
+        "id": "19-65-e7",
+        "hp": 87,
+        "max": 87,
+        "type": "enemy_oathless_shade",
+        "distance": 30.878994890111496,
+        "sight": true,
+        "inReach": true,
+        "recover": 38805.19750000948,
+        "screen": true
+      },
+      {
+        "id": "19-65-e8",
+        "hp": 0,
+        "max": 87,
+        "type": "enemy_oathless_shade",
+        "distance": 23.653695800524535,
+        "sight": true,
+        "inReach": false,
+        "screen": true
+      },
+      {
+        "id": "19-65-e9",
+        "hp": 87,
+        "max": 87,
+        "type": "enemy_oathless_shade",
+        "distance": 330.3406178701598,
+        "sight": false,
+        "inReach": false,
+        "screen": false
+      },
+      {
+        "id": "19-65-e10",
+        "hp": 21,
+        "max": 87,
+        "type": "enemy_oathless_shade",
+        "distance": 576.3315543932649,
+        "sight": false,
+        "inReach": false,
+        "recover": 38802.20150000947,
+        "screen": false
+      },
+      {
+        "id": "19-65-e52",
+        "hp": 0,
+        "max": 87,
+        "type": "enemy_oathless_shade",
+        "distance": 1405.0087552082935,
+        "sight": true,
+        "inReach": false,
+        "recover": 37991.78880000655,
+        "screen": false
+      }
+    ]
+  },
+  "impacts": [
+    {
+      "kind": "impact",
+      "at": 1796675755157,
+      "scene": "cave",
+      "floor": 65,
+      "run": 19,
+      "x": 0.7134068050506789,
+      "y": 0.47155645909064825,
+      "tx": 0.7215280448956005,
+      "ty": 0.44879552074795614,
+      "actor": "player",
+      "target": "19-65-e6",
+      "delay": 0,
+      "art": "weapon_bow_basic",
+      "amount": 65,
+      "critical": false,
+      "down": false,
+      "creature": "enemy_oathless_shade",
+      "boss": false,
+      "exposed": false
+    }
+  ],
+  "damage": 65
+}

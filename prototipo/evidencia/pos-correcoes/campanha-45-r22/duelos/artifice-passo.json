@@ -1,0 +1,171 @@
+{
+  "setup": {
+    "key": "s",
+    "run": 122,
+    "gear": "weapon_bow_meteoric"
+  },
+  "mode": "passo",
+  "sourceHash": "594b6bff6535142f0f84252600afeadc6ffb9373b9c9ce5bee9fe271d69ae9be",
+  "first": {
+    "t": 63209.38330004081,
+    "hp": 100,
+    "energy": 100,
+    "phase": 3,
+    "foe": 138,
+    "action": "",
+    "adds": 0,
+    "exposed": 0,
+    "pending": null,
+    "ammo": 59,
+    "dx": 87.75385394409966,
+    "dy": 0
+  },
+  "last": {
+    "t": 63211.30380004082,
+    "hp": 98,
+    "energy": 100,
+    "phase": 3,
+    "foe": 138,
+    "action": "",
+    "adds": 0,
+    "exposed": 1.348299999954179,
+    "pending": null,
+    "ammo": 59,
+    "dx": 97.65327218409982,
+    "dy": -23.23199999999906
+  },
+  "rows": [
+    {
+      "t": 63209.38330004081,
+      "hp": 100,
+      "energy": 100,
+      "phase": 3,
+      "foe": 138,
+      "action": "",
+      "adds": 0,
+      "exposed": 0,
+      "pending": null,
+      "ammo": 59,
+      "dx": 87.75385394409966,
+      "dy": 0
+    },
+    {
+      "t": 63209.80370004091,
+      "hp": 100,
+      "energy": 100,
+      "phase": 3,
+      "foe": 138,
+      "action": "artificerOverload",
+      "adds": 0,
+      "exposed": 0,
+      "pending": {
+        "id": "artificerOverload",
+        "form": 3,
+        "element": "lightning",
+        "at": 63211.00370004091,
+        "duration": 1.2,
+        "x": 0.5422048412057617,
+        "y": 0.5234375,
+        "lanes": [
+          {
+            "x": 0.6151215078724284,
+            "y": 0.546875,
+            "tx": 0.5422048412057617,
+            "ty": 0.546875
+          },
+          {
+            "x": 0.6151215078724284,
+            "y": 0.5234375,
+            "tx": 0.5422048412057617,
+            "ty": 0.5234375
+          },
+          {
+            "x": 0.6151215078724284,
+            "y": 0.5,
+            "tx": 0.5422048412057617,
+            "ty": 0.5
+          }
+        ],
+        "beamWidth": 12
+      },
+      "ammo": 59,
+      "dx": 97.65327218409982,
+      "dy": 0
+    },
+    {
+      "t": 63210.25320004091,
+      "hp": 99,
+      "energy": 100,
+      "phase": 3,
+      "foe": 138,
+      "action": "artificerOverload",
+      "adds": 0,
+      "exposed": 0,
+      "pending": {
+        "id": "artificerOverload",
+        "form": 3,
+        "element": "lightning",
+        "at": 63211.00370004091,
+        "duration": 1.2,
+        "x": 0.5422048412057617,
+        "y": 0.5234375,
+        "lanes": [
+          {
+            "x": 0.6151215078724284,
+            "y": 0.546875,
+            "tx": 0.5422048412057617,
+            "ty": 0.546875
+          },
+          {
+            "x": 0.6151215078724284,
+            "y": 0.5234375,
+            "tx": 0.5422048412057617,
+            "ty": 0.5234375
+          },
+          {
+            "x": 0.6151215078724284,
+            "y": 0.5,
+            "tx": 0.5422048412057617,
+            "ty": 0.5
+          }
+        ],
+        "beamWidth": 12
+      },
+      "ammo": 59,
+      "dx": 97.65327218409982,
+      "dy": -23.23199999999906
+    },
+    {
+      "t": 63211.152100040774,
+      "hp": 98,
+      "energy": 100,
+      "phase": 3,
+      "foe": 138,
+      "action": "",
+      "adds": 0,
+      "exposed": 1.5,
+      "pending": null,
+      "ammo": 59,
+      "dx": 97.65327218409982,
+      "dy": -23.23199999999906
+    }
+  ],
+  "events": [
+    {
+      "t": 63209.80370004091,
+      "kind": "windup",
+      "target": "player",
+      "actor": "122-60-boss",
+      "art": "artificerOverload",
+      "lanes": 0
+    },
+    {
+      "t": 63211.152100040774,
+      "kind": "release",
+      "target": "artificerOverload",
+      "actor": "122-60-boss",
+      "art": "artificerOverload",
+      "lanes": 3
+    }
+  ]
+}

@@ -1,0 +1,557 @@
+{
+  "setup": {
+    "key": null,
+    "run": 122,
+    "gear": "weapon_bow_meteoric"
+  },
+  "mode": "arco",
+  "sourceHash": "594b6bff6535142f0f84252600afeadc6ffb9373b9c9ce5bee9fe271d69ae9be",
+  "first": {
+    "t": 63209.436400040955,
+    "hp": 100,
+    "energy": 100,
+    "phase": 1,
+    "foe": 483,
+    "action": "",
+    "adds": 0,
+    "exposed": 0,
+    "pending": null,
+    "ammo": 59,
+    "dx": 324.98745085632424,
+    "dy": -151.6608103996184
+  },
+  "last": {
+    "t": 63214.2972000409,
+    "hp": 95,
+    "energy": 31.844880000090598,
+    "phase": 3,
+    "foe": 0,
+    "action": "artificerOverload",
+    "adds": 2,
+    "exposed": 0,
+    "pending": {
+      "id": "artificerOverload",
+      "form": 3,
+      "element": "lightning",
+      "at": 63214.59130004104,
+      "duration": 1.2,
+      "x": 0.492648537062286,
+      "y": 0.636558229465505,
+      "lanes": [
+        {
+          "x": 0.5619104049476744,
+          "y": 0.5951035221385831,
+          "tx": 0.5489334771075536,
+          "ty": 0.6081578290858195
+        },
+        {
+          "x": 0.5532075336495168,
+          "y": 0.5756381303784017,
+          "tx": 0.492648537062286,
+          "ty": 0.636558229465505
+        },
+        {
+          "x": 0.5445046623513592,
+          "y": 0.5561727386182204,
+          "tx": 0.4839456657641284,
+          "ty": 0.6170928377053236
+        }
+      ],
+      "beamWidth": 12
+    },
+    "ammo": 48,
+    "dx": 65.91330088242546,
+    "dy": -44.204220096144354
+  },
+  "rows": [
+    {
+      "t": 63209.436400040955,
+      "hp": 100,
+      "energy": 100,
+      "phase": 1,
+      "foe": 483,
+      "action": "",
+      "adds": 0,
+      "exposed": 0,
+      "pending": null,
+      "ammo": 59,
+      "dx": 324.98745085632424,
+      "dy": -151.6608103996184
+    },
+    {
+      "t": 63209.64200004086,
+      "hp": 100,
+      "energy": 100,
+      "phase": 1,
+      "foe": 483,
+      "action": "action_gravedelver_artificer_lord_special",
+      "adds": 0,
+      "exposed": 0,
+      "pending": {
+        "id": "action_gravedelver_artificer_lord_special",
+        "form": 10,
+        "element": "physical",
+        "at": 63210.442000040865,
+        "duration": 0.8,
+        "x": 0.6044681786925065,
+        "y": 0.5268722749152452,
+        "broodOpening": true
+      },
+      "ammo": 59,
+      "dx": 307.3819889433804,
+      "dy": -149.7655809735777
+    },
+    {
+      "t": 63210.24940004096,
+      "hp": 99,
+      "energy": 87.1540600001812,
+      "phase": 1,
+      "foe": 483,
+      "action": "action_gravedelver_artificer_lord_special",
+      "adds": 0,
+      "exposed": 0,
+      "pending": {
+        "id": "action_gravedelver_artificer_lord_special",
+        "form": 10,
+        "element": "physical",
+        "at": 63210.442000040865,
+        "duration": 0.8,
+        "x": 0.6044681786925065,
+        "y": 0.5268722749152452,
+        "broodOpening": true
+      },
+      "ammo": 57,
+      "dx": 307.3819889433804,
+      "dy": -149.7655809735777
+    },
+    {
+      "t": 63210.54830004105,
+      "hp": 99,
+      "energy": 87.7219700003624,
+      "phase": 1,
+      "foe": 483,
+      "action": "",
+      "adds": 2,
+      "exposed": 0,
+      "pending": null,
+      "ammo": 57,
+      "dx": 288.60205649893544,
+      "dy": -144.07669208468883
+    },
+    {
+      "t": 63211.149200040905,
+      "hp": 98,
+      "energy": 74.86368000009061,
+      "phase": 1,
+      "foe": 483,
+      "action": "",
+      "adds": 2,
+      "exposed": 0,
+      "pending": null,
+      "ammo": 55,
+      "dx": 189.97913289828,
+      "dy": -120.98535238632735
+    },
+    {
+      "t": 63211.59780004105,
+      "hp": 98,
+      "energy": 68.7160200003624,
+      "phase": 1,
+      "foe": 414,
+      "action": "",
+      "adds": 2,
+      "exposed": 0,
+      "pending": null,
+      "ammo": 54,
+      "dx": 149.53827261933077,
+      "dy": -100.28662845232657
+    },
+    {
+      "t": 63212.048400040956,
+      "hp": 98,
+      "energy": 62.572160000181206,
+      "phase": 1,
+      "foe": 345,
+      "action": "",
+      "adds": 2,
+      "exposed": 0,
+      "pending": null,
+      "ammo": 53,
+      "dx": 118.5366219113597,
+      "dy": -79.49562310298984
+    },
+    {
+      "t": 63212.19900004086,
+      "hp": 97,
+      "energy": 62.85830000000001,
+      "phase": 1,
+      "foe": 345,
+      "action": "",
+      "adds": 2,
+      "exposed": 0,
+      "pending": null,
+      "ammo": 53,
+      "dx": 108.1752180173255,
+      "dy": -72.54683170421049
+    },
+    {
+      "t": 63212.49870004091,
+      "hp": 97,
+      "energy": 56.427730000090605,
+      "phase": 2,
+      "foe": 276,
+      "action": "",
+      "adds": 2,
+      "exposed": 0,
+      "pending": null,
+      "ammo": 52,
+      "dx": 92.5601023473481,
+      "dy": -62.07468115702909
+    },
+    {
+      "t": 63212.941600041,
+      "hp": 97,
+      "energy": 50.2692400002718,
+      "phase": 2,
+      "foe": 207,
+      "action": "",
+      "adds": 2,
+      "exposed": 0,
+      "pending": null,
+      "ammo": 51,
+      "dx": 76.78642101802018,
+      "dy": -51.49618983777532
+    },
+    {
+      "t": 63213.24690004095,
+      "hp": 96,
+      "energy": 50.8493100001812,
+      "phase": 2,
+      "foe": 207,
+      "action": "",
+      "adds": 2,
+      "exposed": 0,
+      "pending": null,
+      "ammo": 51,
+      "dx": 65.91330088242546,
+      "dy": -44.204220096144354
+    },
+    {
+      "t": 63213.39130004104,
+      "hp": 96,
+      "energy": 44.123670000362395,
+      "phase": 3,
+      "foe": 138,
+      "action": "artificerOverload",
+      "adds": 2,
+      "exposed": 0,
+      "pending": {
+        "id": "artificerOverload",
+        "form": 3,
+        "element": "lightning",
+        "at": 63214.59130004104,
+        "duration": 1.2,
+        "x": 0.492648537062286,
+        "y": 0.636558229465505,
+        "lanes": [
+          {
+            "x": 0.5619104049476744,
+            "y": 0.5951035221385831,
+            "tx": 0.5489334771075536,
+            "ty": 0.6081578290858195
+          },
+          {
+            "x": 0.5532075336495168,
+            "y": 0.5756381303784017,
+            "tx": 0.492648537062286,
+            "ty": 0.636558229465505
+          },
+          {
+            "x": 0.5445046623513592,
+            "y": 0.5561727386182204,
+            "tx": 0.4839456657641284,
+            "ty": 0.6170928377053236
+          }
+        ],
+        "beamWidth": 12
+      },
+      "ammo": 50,
+      "dx": 65.91330088242546,
+      "dy": -44.204220096144354
+    },
+    {
+      "t": 63213.85200004085,
+      "hp": 96,
+      "energy": 37.999,
+      "phase": 3,
+      "foe": 69,
+      "action": "artificerOverload",
+      "adds": 2,
+      "exposed": 0,
+      "pending": {
+        "id": "artificerOverload",
+        "form": 3,
+        "element": "lightning",
+        "at": 63214.59130004104,
+        "duration": 1.2,
+        "x": 0.492648537062286,
+        "y": 0.636558229465505,
+        "lanes": [
+          {
+            "x": 0.5619104049476744,
+            "y": 0.5951035221385831,
+            "tx": 0.5489334771075536,
+            "ty": 0.6081578290858195
+          },
+          {
+            "x": 0.5532075336495168,
+            "y": 0.5756381303784017,
+            "tx": 0.492648537062286,
+            "ty": 0.636558229465505
+          },
+          {
+            "x": 0.5445046623513592,
+            "y": 0.5561727386182204,
+            "tx": 0.4839456657641284,
+            "ty": 0.6170928377053236
+          }
+        ],
+        "beamWidth": 12
+      },
+      "ammo": 49,
+      "dx": 65.91330088242546,
+      "dy": -44.204220096144354
+    },
+    {
+      "t": 63214.147600041,
+      "hp": 95,
+      "energy": 38.560640000271796,
+      "phase": 3,
+      "foe": 69,
+      "action": "artificerOverload",
+      "adds": 2,
+      "exposed": 0,
+      "pending": {
+        "id": "artificerOverload",
+        "form": 3,
+        "element": "lightning",
+        "at": 63214.59130004104,
+        "duration": 1.2,
+        "x": 0.492648537062286,
+        "y": 0.636558229465505,
+        "lanes": [
+          {
+            "x": 0.5619104049476744,
+            "y": 0.5951035221385831,
+            "tx": 0.5489334771075536,
+            "ty": 0.6081578290858195
+          },
+          {
+            "x": 0.5532075336495168,
+            "y": 0.5756381303784017,
+            "tx": 0.492648537062286,
+            "ty": 0.636558229465505
+          },
+          {
+            "x": 0.5445046623513592,
+            "y": 0.5561727386182204,
+            "tx": 0.4839456657641284,
+            "ty": 0.6170928377053236
+          }
+        ],
+        "beamWidth": 12
+      },
+      "ammo": 49,
+      "dx": 65.91330088242546,
+      "dy": -44.204220096144354
+    },
+    {
+      "t": 63214.2972000409,
+      "hp": 95,
+      "energy": 31.844880000090598,
+      "phase": 3,
+      "foe": 0,
+      "action": "artificerOverload",
+      "adds": 2,
+      "exposed": 0,
+      "pending": {
+        "id": "artificerOverload",
+        "form": 3,
+        "element": "lightning",
+        "at": 63214.59130004104,
+        "duration": 1.2,
+        "x": 0.492648537062286,
+        "y": 0.636558229465505,
+        "lanes": [
+          {
+            "x": 0.5619104049476744,
+            "y": 0.5951035221385831,
+            "tx": 0.5489334771075536,
+            "ty": 0.6081578290858195
+          },
+          {
+            "x": 0.5532075336495168,
+            "y": 0.5756381303784017,
+            "tx": 0.492648537062286,
+            "ty": 0.636558229465505
+          },
+          {
+            "x": 0.5445046623513592,
+            "y": 0.5561727386182204,
+            "tx": 0.4839456657641284,
+            "ty": 0.6170928377053236
+          }
+        ],
+        "beamWidth": 12
+      },
+      "ammo": 48,
+      "dx": 65.91330088242546,
+      "dy": -44.204220096144354
+    }
+  ],
+  "events": [
+    {
+      "t": 63209.64200004086,
+      "kind": "windup",
+      "target": "122-60-boss",
+      "actor": "122-60-boss",
+      "art": "action_gravedelver_artificer_lord_special",
+      "lanes": 0
+    },
+    {
+      "t": 63210.54830004105,
+      "kind": "release",
+      "target": "action_gravedelver_artificer_lord_special",
+      "actor": "122-60-boss",
+      "art": "action_gravedelver_artificer_lord_special",
+      "lanes": 0
+    },
+    {
+      "t": 63211.59780004105,
+      "kind": "light",
+      "target": "122-60-boss",
+      "actor": "player",
+      "art": "weapon_bow_meteoric",
+      "lanes": 0
+    },
+    {
+      "t": 63211.59780004105,
+      "kind": "impact",
+      "target": "122-60-boss",
+      "actor": "player",
+      "art": "weapon_bow_meteoric",
+      "amount": 69,
+      "lanes": 0
+    },
+    {
+      "t": 63212.048400040956,
+      "kind": "light",
+      "target": "122-60-boss",
+      "actor": "player",
+      "art": "weapon_bow_meteoric",
+      "lanes": 0
+    },
+    {
+      "t": 63212.048400040956,
+      "kind": "impact",
+      "target": "122-60-boss",
+      "actor": "player",
+      "art": "weapon_bow_meteoric",
+      "amount": 69,
+      "lanes": 0
+    },
+    {
+      "t": 63212.49870004091,
+      "kind": "light",
+      "target": "122-60-boss",
+      "actor": "player",
+      "art": "weapon_bow_meteoric",
+      "lanes": 0
+    },
+    {
+      "t": 63212.49870004091,
+      "kind": "impact",
+      "target": "122-60-boss",
+      "actor": "player",
+      "art": "weapon_bow_meteoric",
+      "amount": 69,
+      "lanes": 0
+    },
+    {
+      "t": 63212.941600041,
+      "kind": "light",
+      "target": "122-60-boss",
+      "actor": "player",
+      "art": "weapon_bow_meteoric",
+      "lanes": 0
+    },
+    {
+      "t": 63212.941600041,
+      "kind": "impact",
+      "target": "122-60-boss",
+      "actor": "player",
+      "art": "weapon_bow_meteoric",
+      "amount": 69,
+      "lanes": 0
+    },
+    {
+      "t": 63213.39130004104,
+      "kind": "light",
+      "target": "122-60-boss",
+      "actor": "player",
+      "art": "weapon_bow_meteoric",
+      "lanes": 0
+    },
+    {
+      "t": 63213.39130004104,
+      "kind": "impact",
+      "target": "122-60-boss",
+      "actor": "player",
+      "art": "weapon_bow_meteoric",
+      "amount": 69,
+      "lanes": 0
+    },
+    {
+      "t": 63213.39130004104,
+      "kind": "windup",
+      "target": "player",
+      "actor": "122-60-boss",
+      "art": "artificerOverload",
+      "lanes": 0
+    },
+    {
+      "t": 63213.85200004085,
+      "kind": "light",
+      "target": "122-60-boss",
+      "actor": "player",
+      "art": "weapon_bow_meteoric",
+      "lanes": 0
+    },
+    {
+      "t": 63213.85200004085,
+      "kind": "impact",
+      "target": "122-60-boss",
+      "actor": "player",
+      "art": "weapon_bow_meteoric",
+      "amount": 69,
+      "lanes": 0
+    },
+    {
+      "t": 63214.2972000409,
+      "kind": "light",
+      "target": "122-60-boss",
+      "actor": "player",
+      "art": "weapon_bow_meteoric",
+      "lanes": 0
+    },
+    {
+      "t": 63214.2972000409,
+      "kind": "impact",
+      "target": "122-60-boss",
+      "actor": "player",
+      "art": "weapon_bow_meteoric",
+      "amount": 69,
+      "lanes": 0
+    }
+  ]
+}

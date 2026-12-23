@@ -1,0 +1,13727 @@
+[
+ {
+  "type": "boss_archivist_of_silence",
+  "results": [
+   {
+    "dir": "right",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     1,
+     7,
+     1,
+     1,
+     15,
+     15
+    ],
+    "poses": 29
+   },
+   {
+    "dir": "downRight",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     1,
+     7,
+     1,
+     1,
+     15,
+     15
+    ],
+    "poses": 29
+   },
+   {
+    "dir": "down",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     1,
+     7,
+     1,
+     1,
+     15,
+     15
+    ],
+    "poses": 29
+   },
+   {
+    "dir": "upRight",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     1,
+     7,
+     1,
+     1,
+     15,
+     15
+    ],
+    "poses": 29
+   },
+   {
+    "dir": "up",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     1,
+     7,
+     1,
+     1,
+     15,
+     15
+    ],
+    "poses": 29
+   }
+  ]
+ },
+ {
+  "type": "boss_cindrathel",
+  "results": [
+   {
+    "dir": "right",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     3,
+     16,
+     7,
+     7,
+     11,
+     15,
+     15,
+     15,
+     13,
+     13
+    ],
+    "poses": 68
+   },
+   {
+    "dir": "downRight",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     3,
+     16,
+     7,
+     7,
+     11,
+     15,
+     15,
+     15,
+     13,
+     13
+    ],
+    "poses": 61
+   },
+   {
+    "dir": "down",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     3,
+     16,
+     7,
+     7,
+     11,
+     15,
+     15,
+     15,
+     13,
+     13
+    ],
+    "poses": 61
+   },
+   {
+    "dir": "upRight",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     3,
+     16,
+     7,
+     7,
+     11,
+     15,
+     15,
+     15,
+     13,
+     13
+    ],
+    "poses": 61
+   },
+   {
+    "dir": "up",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     3,
+     16,
+     7,
+     7,
+     11,
+     15,
+     15,
+     15,
+     13,
+     13
+    ],
+    "poses": 61
+   }
+  ]
+ },
+ {
+  "type": "boss_ithryndor",
+  "results": [
+   {
+    "dir": "right",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     8,
+     8,
+     10,
+     10,
+     16,
+     16,
+     16,
+     16
+    ],
+    "poses": 53
+   },
+   {
+    "dir": "downRight",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     7,
+     16,
+     8,
+     8,
+     16,
+     16,
+     16,
+     16
+    ],
+    "poses": 63
+   },
+   {
+    "dir": "down",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     7,
+     16,
+     8,
+     8,
+     16,
+     16,
+     16,
+     16
+    ],
+    "poses": 63
+   },
+   {
+    "dir": "upRight",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     7,
+     16,
+     10,
+     10,
+     16,
+     16,
+     16,
+     16
+    ],
+    "poses": 65
+   },
+   {
+    "dir": "up",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     7,
+     16,
+     8,
+     8,
+     16,
+     16,
+     16,
+     16
+    ],
+    "poses": 63
+   }
+  ]
+ },
+ {
+  "type": "boss_vel_karaum",
+  "results": [
+   {
+    "dir": "right",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     1,
+     7,
+     1,
+     1,
+     15,
+     15
+    ],
+    "poses": 29
+   },
+   {
+    "dir": "downRight",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     1,
+     7,
+     1,
+     1,
+     15,
+     15
+    ],
+    "poses": 29
+   },
+   {
+    "dir": "down",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     1,
+     7,
+     1,
+     1,
+     15,
+     15
+    ],
+    "poses": 29
+   },
+   {
+    "dir": "upRight",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     1,
+     7,
+     1,
+     1,
+     15,
+     15
+    ],
+    "poses": 29
+   },
+   {
+    "dir": "up",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     1,
+     7,
+     1,
+     1,
+     15,
+     15
+    ],
+    "poses": 29
+   }
+  ]
+ },
+ {
+  "type": "enemy_abyssal_gatekeeper",
+  "results": [
+   {
+    "dir": "right",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     16,
+     16,
+     16,
+     16,
+     16,
+     16,
+     16
+    ],
+    "poses": 58
+   },
+   {
+    "dir": "downRight",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     16,
+     16,
+     16,
+     16,
+     16,
+     16,
+     16
+    ],
+    "poses": 58
+   },
+   {
+    "dir": "down",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     16,
+     16,
+     16,
+     16,
+     16,
+     16,
+     16
+    ],
+    "poses": 58
+   },
+   {
+    "dir": "upRight",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     16,
+     16,
+     16,
+     16,
+     16,
+     16,
+     16
+    ],
+    "poses": 58
+   },
+   {
+    "dir": "up",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     16,
+     16,
+     16,
+     16,
+     16,
+     16,
+     16
+    ],
+    "poses": 58
+   }
+  ]
+ },
+ {
+  "type": "enemy_abyssal_hound",
+  "results": [
+   {
+    "dir": "right",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     7,
+     16,
+     15,
+     15,
+     16,
+     16
+    ],
+    "poses": 49
+   },
+   {
+    "dir": "downRight",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     7,
+     16,
+     15,
+     15,
+     16,
+     16
+    ],
+    "poses": 49
+   },
+   {
+    "dir": "down",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     3,
+     7,
+     5,
+     5,
+     15,
+     15
+    ],
+    "poses": 25
+   },
+   {
+    "dir": "upRight",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     7,
+     16,
+     15,
+     15,
+     16,
+     16
+    ],
+    "poses": 49
+   },
+   {
+    "dir": "up",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     9,
+     9,
+     15,
+     15,
+     16,
+     16
+    ],
+    "poses": 37
+   }
+  ]
+ },
+ {
+  "type": "enemy_abyssal_lurker",
+  "results": [
+   {
+    "dir": "right",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     1,
+     7,
+     1,
+     1,
+     15,
+     15,
+     15
+    ],
+    "poses": 29
+   },
+   {
+    "dir": "downRight",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     1,
+     7,
+     1,
+     1,
+     15,
+     15,
+     15
+    ],
+    "poses": 29
+   },
+   {
+    "dir": "down",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     1,
+     7,
+     1,
+     1,
+     15,
+     15,
+     15
+    ],
+    "poses": 29
+   },
+   {
+    "dir": "upRight",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     1,
+     7,
+     1,
+     1,
+     15,
+     15,
+     15
+    ],
+    "poses": 29
+   },
+   {
+    "dir": "up",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     1,
+     7,
+     1,
+     1,
+     15,
+     15,
+     15
+    ],
+    "poses": 29
+   }
+  ]
+ },
+ {
+  "type": "enemy_abyssal_riftstalker",
+  "results": [
+   {
+    "dir": "right",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     1,
+     7,
+     1,
+     1,
+     15,
+     15,
+     15,
+     15
+    ],
+    "poses": 29
+   },
+   {
+    "dir": "downRight",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     1,
+     7,
+     1,
+     1,
+     15,
+     15,
+     15,
+     15
+    ],
+    "poses": 29
+   },
+   {
+    "dir": "down",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     1,
+     7,
+     1,
+     1,
+     15,
+     15,
+     15,
+     15
+    ],
+    "poses": 29
+   },
+   {
+    "dir": "upRight",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     1,
+     7,
+     1,
+     1,
+     15,
+     15,
+     15,
+     15
+    ],
+    "poses": 29
+   },
+   {
+    "dir": "up",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     1,
+     7,
+     1,
+     1,
+     15,
+     15,
+     15,
+     15
+    ],
+    "poses": 29
+   }
+  ]
+ },
+ {
+  "type": "enemy_abyssal_void_reaver",
+  "results": [
+   {
+    "dir": "right",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     1,
+     7,
+     1,
+     1,
+     15,
+     15,
+     15,
+     15
+    ],
+    "poses": 29
+   },
+   {
+    "dir": "downRight",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     1,
+     7,
+     1,
+     1,
+     15,
+     15,
+     15,
+     15
+    ],
+    "poses": 29
+   },
+   {
+    "dir": "down",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     1,
+     7,
+     1,
+     1,
+     15,
+     15,
+     15,
+     15
+    ],
+    "poses": 29
+   },
+   {
+    "dir": "upRight",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     1,
+     7,
+     1,
+     1,
+     15,
+     15,
+     15,
+     15
+    ],
+    "poses": 29
+   },
+   {
+    "dir": "up",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     1,
+     7,
+     1,
+     1,
+     15,
+     15,
+     15,
+     15
+    ],
+    "poses": 29
+   }
+  ]
+ },
+ {
+  "type": "enemy_ash_crawler",
+  "results": [
+   {
+    "dir": "right",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     3,
+     16,
+     8,
+     8,
+     13,
+     14
+    ],
+    "poses": 53
+   },
+   {
+    "dir": "downRight",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     16,
+     16,
+     16,
+     16,
+     16,
+     16
+    ],
+    "poses": 78
+   },
+   {
+    "dir": "down",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     16,
+     16,
+     16,
+     16,
+     16,
+     16
+    ],
+    "poses": 76
+   },
+   {
+    "dir": "upRight",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     16,
+     16,
+     16,
+     16,
+     16,
+     16
+    ],
+    "poses": 78
+   },
+   {
+    "dir": "up",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     16,
+     16,
+     16,
+     16,
+     16,
+     16
+    ],
+    "poses": 78
+   }
+  ]
+ },
+ {
+  "type": "enemy_ashwing_matriarch",
+  "results": [
+   {
+    "dir": "right",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     8,
+     8,
+     10,
+     10,
+     16,
+     16,
+     16
+    ],
+    "poses": 53
+   },
+   {
+    "dir": "downRight",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     7,
+     16,
+     8,
+     8,
+     16,
+     16,
+     16
+    ],
+    "poses": 63
+   },
+   {
+    "dir": "down",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     7,
+     16,
+     8,
+     8,
+     16,
+     16,
+     16
+    ],
+    "poses": 63
+   },
+   {
+    "dir": "upRight",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     7,
+     16,
+     10,
+     10,
+     16,
+     16,
+     16
+    ],
+    "poses": 65
+   },
+   {
+    "dir": "up",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     7,
+     16,
+     8,
+     8,
+     16,
+     16,
+     16
+    ],
+    "poses": 63
+   }
+  ]
+ },
+ {
+  "type": "enemy_bandit_scavenger",
+  "results": [
+   {
+    "dir": "right",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     1,
+     7,
+     1,
+     1,
+     15,
+     15
+    ],
+    "poses": 29
+   },
+   {
+    "dir": "downRight",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     1,
+     7,
+     1,
+     1,
+     15,
+     15
+    ],
+    "poses": 29
+   },
+   {
+    "dir": "down",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     1,
+     7,
+     1,
+     1,
+     15,
+     15
+    ],
+    "poses": 29
+   },
+   {
+    "dir": "upRight",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     1,
+     7,
+     1,
+     1,
+     15,
+     15
+    ],
+    "poses": 29
+   },
+   {
+    "dir": "up",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     1,
+     7,
+     1,
+     1,
+     15,
+     15
+    ],
+    "poses": 29
+   }
+  ]
+ },
+ {
+  "type": "enemy_blackroot_sprout",
+  "results": [
+   {
+    "dir": "right",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     16,
+     16,
+     16,
+     16,
+     16,
+     16
+    ],
+    "poses": 58
+   },
+   {
+    "dir": "downRight",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     16,
+     16,
+     16,
+     16,
+     16,
+     16
+    ],
+    "poses": 58
+   },
+   {
+    "dir": "down",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     16,
+     16,
+     16,
+     16,
+     16,
+     16
+    ],
+    "poses": 58
+   },
+   {
+    "dir": "upRight",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     16,
+     16,
+     16,
+     16,
+     16,
+     16
+    ],
+    "poses": 58
+   },
+   {
+    "dir": "up",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     16,
+     16,
+     16,
+     16,
+     16,
+     16
+    ],
+    "poses": 58
+   }
+  ]
+ },
+ {
+  "type": "enemy_blackstone_thrall",
+  "results": [
+   {
+    "dir": "right",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     1,
+     7,
+     1,
+     1,
+     15,
+     15,
+     15
+    ],
+    "poses": 29
+   },
+   {
+    "dir": "downRight",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     1,
+     7,
+     1,
+     1,
+     15,
+     15,
+     15
+    ],
+    "poses": 29
+   },
+   {
+    "dir": "down",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     1,
+     7,
+     1,
+     1,
+     15,
+     15,
+     15
+    ],
+    "poses": 29
+   },
+   {
+    "dir": "upRight",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     1,
+     7,
+     1,
+     1,
+     15,
+     15,
+     15
+    ],
+    "poses": 29
+   },
+   {
+    "dir": "up",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     1,
+     7,
+     1,
+     1,
+     15,
+     15,
+     15
+    ],
+    "poses": 29
+   }
+  ]
+ },
+ {
+  "type": "enemy_blackstone_wyvern",
+  "results": [
+   {
+    "dir": "right",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     8,
+     8,
+     10,
+     10,
+     16,
+     16,
+     16
+    ],
+    "poses": 53
+   },
+   {
+    "dir": "downRight",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     7,
+     16,
+     8,
+     8,
+     16,
+     16,
+     16
+    ],
+    "poses": 63
+   },
+   {
+    "dir": "down",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     7,
+     16,
+     8,
+     8,
+     16,
+     16,
+     16
+    ],
+    "poses": 63
+   },
+   {
+    "dir": "upRight",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     7,
+     16,
+     10,
+     10,
+     16,
+     16,
+     16
+    ],
+    "poses": 65
+   },
+   {
+    "dir": "up",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     7,
+     16,
+     8,
+     8,
+     16,
+     16,
+     16
+    ],
+    "poses": 63
+   }
+  ]
+ },
+ {
+  "type": "enemy_burrow_matron",
+  "results": [
+   {
+    "dir": "right",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     3,
+     16,
+     8,
+     8,
+     13,
+     14
+    ],
+    "poses": 53
+   },
+   {
+    "dir": "downRight",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     16,
+     16,
+     16,
+     16,
+     16,
+     16
+    ],
+    "poses": 78
+   },
+   {
+    "dir": "down",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     16,
+     16,
+     16,
+     16,
+     16,
+     16
+    ],
+    "poses": 76
+   },
+   {
+    "dir": "upRight",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     16,
+     16,
+     16,
+     16,
+     16,
+     16
+    ],
+    "poses": 78
+   },
+   {
+    "dir": "up",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     16,
+     16,
+     16,
+     16,
+     16,
+     16
+    ],
+    "poses": 78
+   }
+  ]
+ },
+ {
+  "type": "enemy_burrowing_maggot",
+  "results": [
+   {
+    "dir": "right",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     3,
+     16,
+     8,
+     8,
+     13,
+     14
+    ],
+    "poses": 53
+   },
+   {
+    "dir": "downRight",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     3,
+     16,
+     7,
+     7,
+     15,
+     15
+    ],
+    "poses": 56
+   },
+   {
+    "dir": "down",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     3,
+     16,
+     7,
+     7,
+     15,
+     15
+    ],
+    "poses": 56
+   },
+   {
+    "dir": "upRight",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     3,
+     16,
+     7,
+     7,
+     15,
+     15
+    ],
+    "poses": 56
+   },
+   {
+    "dir": "up",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     3,
+     16,
+     7,
+     7,
+     15,
+     15
+    ],
+    "poses": 56
+   }
+  ]
+ },
+ {
+  "type": "enemy_cave_bat",
+  "results": [
+   {
+    "dir": "right",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     8,
+     8,
+     10,
+     10,
+     16,
+     16
+    ],
+    "poses": 53
+   },
+   {
+    "dir": "downRight",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     7,
+     16,
+     8,
+     8,
+     16,
+     16
+    ],
+    "poses": 63
+   },
+   {
+    "dir": "down",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     7,
+     16,
+     8,
+     8,
+     16,
+     16
+    ],
+    "poses": 63
+   },
+   {
+    "dir": "upRight",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     7,
+     16,
+     10,
+     10,
+     16,
+     16
+    ],
+    "poses": 65
+   },
+   {
+    "dir": "up",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     7,
+     16,
+     8,
+     8,
+     16,
+     16
+    ],
+    "poses": 63
+   }
+  ]
+ },
+ {
+  "type": "enemy_cave_burrower_elite",
+  "results": [
+   {
+    "dir": "right",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     3,
+     16,
+     8,
+     8,
+     13,
+     14
+    ],
+    "poses": 53
+   },
+   {
+    "dir": "downRight",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     16,
+     16,
+     16,
+     16,
+     16,
+     16
+    ],
+    "poses": 78
+   },
+   {
+    "dir": "down",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     16,
+     16,
+     16,
+     16,
+     16,
+     16
+    ],
+    "poses": 76
+   },
+   {
+    "dir": "upRight",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     16,
+     16,
+     16,
+     16,
+     16,
+     16
+    ],
+    "poses": 78
+   },
+   {
+    "dir": "up",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     16,
+     16,
+     16,
+     16,
+     16,
+     16
+    ],
+    "poses": 78
+   }
+  ]
+ },
+ {
+  "type": "enemy_cave_leaper",
+  "results": [
+   {
+    "dir": "right",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     3,
+     16,
+     10,
+     10,
+     15,
+     16
+    ],
+    "poses": 59
+   },
+   {
+    "dir": "downRight",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     3,
+     16,
+     7,
+     7,
+     15,
+     15
+    ],
+    "poses": 56
+   },
+   {
+    "dir": "down",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     3,
+     16,
+     7,
+     7,
+     15,
+     15
+    ],
+    "poses": 56
+   },
+   {
+    "dir": "upRight",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     7,
+     16,
+     10,
+     10,
+     16,
+     16
+    ],
+    "poses": 65
+   },
+   {
+    "dir": "up",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     7,
+     16,
+     8,
+     8,
+     16,
+     16
+    ],
+    "poses": 63
+   }
+  ]
+ },
+ {
+  "type": "enemy_cave_mite",
+  "results": [
+   {
+    "dir": "right",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     3,
+     7,
+     8,
+     8,
+     13,
+     14
+    ],
+    "poses": 43
+   },
+   {
+    "dir": "downRight",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     16,
+     16,
+     16,
+     16,
+     16,
+     16
+    ],
+    "poses": 78
+   },
+   {
+    "dir": "down",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     16,
+     16,
+     16,
+     16,
+     16,
+     16
+    ],
+    "poses": 76
+   },
+   {
+    "dir": "upRight",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     16,
+     16,
+     16,
+     16,
+     16,
+     16
+    ],
+    "poses": 78
+   },
+   {
+    "dir": "up",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     16,
+     16,
+     16,
+     16,
+     16,
+     16
+    ],
+    "poses": 78
+   }
+  ]
+ },
+ {
+  "type": "enemy_cave_mite_queen",
+  "results": [
+   {
+    "dir": "right",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     3,
+     7,
+     8,
+     8,
+     13,
+     14,
+     13
+    ],
+    "poses": 43
+   },
+   {
+    "dir": "downRight",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     16,
+     16,
+     16,
+     16,
+     16,
+     16,
+     16
+    ],
+    "poses": 78
+   },
+   {
+    "dir": "down",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     16,
+     16,
+     16,
+     16,
+     16,
+     16,
+     16
+    ],
+    "poses": 76
+   },
+   {
+    "dir": "upRight",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     16,
+     16,
+     16,
+     16,
+     16,
+     16,
+     16
+    ],
+    "poses": 78
+   },
+   {
+    "dir": "up",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     16,
+     16,
+     16,
+     16,
+     16,
+     16,
+     16
+    ],
+    "poses": 78
+   }
+  ]
+ },
+ {
+  "type": "enemy_cave_stalker_cat",
+  "results": [
+   {
+    "dir": "right",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     3,
+     16,
+     10,
+     10,
+     15,
+     16
+    ],
+    "poses": 59
+   },
+   {
+    "dir": "downRight",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     3,
+     16,
+     7,
+     7,
+     15,
+     15
+    ],
+    "poses": 56
+   },
+   {
+    "dir": "down",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     3,
+     16,
+     7,
+     7,
+     15,
+     15
+    ],
+    "poses": 56
+   },
+   {
+    "dir": "upRight",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     7,
+     16,
+     10,
+     10,
+     16,
+     16
+    ],
+    "poses": 65
+   },
+   {
+    "dir": "up",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     7,
+     16,
+     8,
+     8,
+     16,
+     16
+    ],
+    "poses": 63
+   }
+  ]
+ },
+ {
+  "type": "enemy_chromatic_hoardling",
+  "results": [
+   {
+    "dir": "right",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     1,
+     7,
+     1,
+     1,
+     15,
+     15
+    ],
+    "poses": 29
+   },
+   {
+    "dir": "downRight",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     1,
+     7,
+     1,
+     1,
+     15,
+     15
+    ],
+    "poses": 29
+   },
+   {
+    "dir": "down",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     1,
+     7,
+     1,
+     1,
+     15,
+     15
+    ],
+    "poses": 29
+   },
+   {
+    "dir": "upRight",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     1,
+     7,
+     1,
+     1,
+     15,
+     15
+    ],
+    "poses": 29
+   },
+   {
+    "dir": "up",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     1,
+     7,
+     1,
+     1,
+     15,
+     15
+    ],
+    "poses": 29
+   }
+  ]
+ },
+ {
+  "type": "enemy_cinder_shade",
+  "results": [
+   {
+    "dir": "right",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     3,
+     16,
+     7,
+     7,
+     13,
+     13
+    ],
+    "poses": 37
+   },
+   {
+    "dir": "downRight",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     3,
+     16,
+     7,
+     7,
+     13,
+     13
+    ],
+    "poses": 37
+   },
+   {
+    "dir": "down",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     3,
+     16,
+     7,
+     7,
+     13,
+     13
+    ],
+    "poses": 37
+   },
+   {
+    "dir": "upRight",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     3,
+     16,
+     7,
+     7,
+     13,
+     13
+    ],
+    "poses": 37
+   },
+   {
+    "dir": "up",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     3,
+     16,
+     7,
+     7,
+     13,
+     13
+    ],
+    "poses": 37
+   }
+  ]
+ },
+ {
+  "type": "enemy_cinder_spitter",
+  "results": [
+   {
+    "dir": "right",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     16,
+     16,
+     16,
+     16,
+     16,
+     16
+    ],
+    "poses": 58
+   },
+   {
+    "dir": "downRight",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     16,
+     16,
+     16,
+     16,
+     16,
+     16
+    ],
+    "poses": 58
+   },
+   {
+    "dir": "down",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     16,
+     16,
+     16,
+     16,
+     16,
+     16
+    ],
+    "poses": 58
+   },
+   {
+    "dir": "upRight",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     16,
+     16,
+     16,
+     16,
+     16,
+     16
+    ],
+    "poses": 58
+   },
+   {
+    "dir": "up",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     16,
+     16,
+     16,
+     16,
+     16,
+     16
+    ],
+    "poses": 58
+   }
+  ]
+ },
+ {
+  "type": "enemy_cindershard_wyrm",
+  "results": [
+   {
+    "dir": "right",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     8,
+     8,
+     10,
+     10,
+     16,
+     16,
+     16,
+     16
+    ],
+    "poses": 69
+   },
+   {
+    "dir": "downRight",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     7,
+     16,
+     8,
+     8,
+     16,
+     16,
+     16,
+     16
+    ],
+    "poses": 63
+   },
+   {
+    "dir": "down",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     7,
+     16,
+     8,
+     8,
+     16,
+     16,
+     16,
+     16
+    ],
+    "poses": 63
+   },
+   {
+    "dir": "upRight",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     7,
+     16,
+     10,
+     10,
+     16,
+     16,
+     16,
+     16
+    ],
+    "poses": 65
+   },
+   {
+    "dir": "up",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     7,
+     16,
+     8,
+     8,
+     16,
+     16,
+     16,
+     16
+    ],
+    "poses": 63
+   }
+  ]
+ },
+ {
+  "type": "enemy_clockwork_guard",
+  "results": [
+   {
+    "dir": "right",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     1,
+     7,
+     1,
+     1,
+     15,
+     15
+    ],
+    "poses": 29
+   },
+   {
+    "dir": "downRight",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     1,
+     7,
+     1,
+     1,
+     15,
+     15
+    ],
+    "poses": 29
+   },
+   {
+    "dir": "down",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     1,
+     7,
+     1,
+     1,
+     15,
+     15
+    ],
+    "poses": 29
+   },
+   {
+    "dir": "upRight",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     1,
+     7,
+     1,
+     1,
+     15,
+     15
+    ],
+    "poses": 29
+   },
+   {
+    "dir": "up",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     1,
+     7,
+     1,
+     1,
+     15,
+     15
+    ],
+    "poses": 29
+   }
+  ]
+ },
+ {
+  "type": "enemy_cold_cult_acolyte",
+  "results": [
+   {
+    "dir": "right",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     3,
+     16,
+     7,
+     7,
+     13,
+     15,
+     13
+    ],
+    "poses": 51
+   },
+   {
+    "dir": "downRight",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     3,
+     16,
+     7,
+     7,
+     13,
+     15,
+     13
+    ],
+    "poses": 51
+   },
+   {
+    "dir": "down",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     3,
+     16,
+     7,
+     7,
+     13,
+     15,
+     13
+    ],
+    "poses": 51
+   },
+   {
+    "dir": "upRight",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     3,
+     16,
+     7,
+     7,
+     13,
+     15,
+     13
+    ],
+    "poses": 51
+   },
+   {
+    "dir": "up",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     3,
+     16,
+     7,
+     7,
+     13,
+     15,
+     13
+    ],
+    "poses": 51
+   }
+  ]
+ },
+ {
+  "type": "enemy_coldcult_preacher",
+  "results": [
+   {
+    "dir": "right",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     3,
+     16,
+     7,
+     7,
+     13,
+     15,
+     13
+    ],
+    "poses": 51
+   },
+   {
+    "dir": "downRight",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     3,
+     16,
+     7,
+     7,
+     13,
+     15,
+     13
+    ],
+    "poses": 51
+   },
+   {
+    "dir": "down",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     3,
+     16,
+     7,
+     7,
+     13,
+     15,
+     13
+    ],
+    "poses": 51
+   },
+   {
+    "dir": "upRight",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     3,
+     16,
+     7,
+     7,
+     13,
+     15,
+     13
+    ],
+    "poses": 51
+   },
+   {
+    "dir": "up",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     3,
+     16,
+     7,
+     7,
+     13,
+     15,
+     13
+    ],
+    "poses": 51
+   }
+  ]
+ },
+ {
+  "type": "enemy_construct_sentry",
+  "results": [
+   {
+    "dir": "right",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     1,
+     7,
+     1,
+     1,
+     15,
+     15
+    ],
+    "poses": 29
+   },
+   {
+    "dir": "downRight",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     1,
+     7,
+     1,
+     1,
+     15,
+     15
+    ],
+    "poses": 29
+   },
+   {
+    "dir": "down",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     1,
+     7,
+     1,
+     1,
+     15,
+     15
+    ],
+    "poses": 29
+   },
+   {
+    "dir": "upRight",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     1,
+     7,
+     1,
+     1,
+     15,
+     15
+    ],
+    "poses": 29
+   },
+   {
+    "dir": "up",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     1,
+     7,
+     1,
+     1,
+     15,
+     15
+    ],
+    "poses": 29
+   }
+  ]
+ },
+ {
+  "type": "enemy_corrupt_pseudowyrm",
+  "results": [
+   {
+    "dir": "right",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     7,
+     16,
+     10,
+     10,
+     16,
+     16,
+     16
+    ],
+    "poses": 64
+   },
+   {
+    "dir": "downRight",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     7,
+     16,
+     8,
+     8,
+     16,
+     16,
+     16
+    ],
+    "poses": 63
+   },
+   {
+    "dir": "down",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     7,
+     16,
+     8,
+     8,
+     16,
+     16,
+     16
+    ],
+    "poses": 63
+   },
+   {
+    "dir": "upRight",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     7,
+     16,
+     10,
+     10,
+     16,
+     16,
+     16
+    ],
+    "poses": 65
+   },
+   {
+    "dir": "up",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     7,
+     16,
+     8,
+     8,
+     16,
+     16,
+     16
+    ],
+    "poses": 63
+   }
+  ]
+ },
+ {
+  "type": "enemy_corrupted_bone_knight",
+  "results": [
+   {
+    "dir": "right",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     1,
+     7,
+     1,
+     1,
+     15,
+     15
+    ],
+    "poses": 29
+   },
+   {
+    "dir": "downRight",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     1,
+     7,
+     1,
+     1,
+     15,
+     15
+    ],
+    "poses": 29
+   },
+   {
+    "dir": "down",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     1,
+     7,
+     1,
+     1,
+     15,
+     15
+    ],
+    "poses": 29
+   },
+   {
+    "dir": "upRight",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     1,
+     7,
+     1,
+     1,
+     15,
+     15
+    ],
+    "poses": 29
+   },
+   {
+    "dir": "up",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     1,
+     7,
+     1,
+     1,
+     15,
+     15
+    ],
+    "poses": 29
+   }
+  ]
+ },
+ {
+  "type": "enemy_corrupted_draconic_spawn",
+  "results": [
+   {
+    "dir": "right",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     8,
+     8,
+     10,
+     10,
+     16,
+     16
+    ],
+    "poses": 53
+   },
+   {
+    "dir": "downRight",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     7,
+     16,
+     8,
+     8,
+     16,
+     16
+    ],
+    "poses": 63
+   },
+   {
+    "dir": "down",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     7,
+     16,
+     8,
+     8,
+     16,
+     16
+    ],
+    "poses": 63
+   },
+   {
+    "dir": "upRight",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     7,
+     16,
+     10,
+     10,
+     16,
+     16
+    ],
+    "poses": 65
+   },
+   {
+    "dir": "up",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     7,
+     16,
+     8,
+     8,
+     16,
+     16
+    ],
+    "poses": 63
+   }
+  ]
+ },
+ {
+  "type": "enemy_corrupted_lich_shard",
+  "results": [
+   {
+    "dir": "right",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     3,
+     16,
+     7,
+     7,
+     13,
+     15,
+     13
+    ],
+    "poses": 51
+   },
+   {
+    "dir": "downRight",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     3,
+     16,
+     7,
+     7,
+     13,
+     15,
+     13
+    ],
+    "poses": 51
+   },
+   {
+    "dir": "down",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     3,
+     16,
+     7,
+     7,
+     13,
+     15,
+     13
+    ],
+    "poses": 51
+   },
+   {
+    "dir": "upRight",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     3,
+     16,
+     7,
+     7,
+     13,
+     15,
+     13
+    ],
+    "poses": 51
+   },
+   {
+    "dir": "up",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     3,
+     16,
+     7,
+     7,
+     13,
+     15,
+     13
+    ],
+    "poses": 51
+   }
+  ]
+ },
+ {
+  "type": "enemy_corrupted_orc_champion",
+  "results": [
+   {
+    "dir": "right",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     3,
+     16,
+     11,
+     11,
+     14,
+     15,
+     15
+    ],
+    "poses": 51
+   },
+   {
+    "dir": "downRight",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     3,
+     16,
+     11,
+     11,
+     14,
+     15,
+     15
+    ],
+    "poses": 51
+   },
+   {
+    "dir": "down",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     3,
+     16,
+     5,
+     5,
+     14,
+     15,
+     15
+    ],
+    "poses": 43
+   },
+   {
+    "dir": "upRight",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     3,
+     16,
+     11,
+     11,
+     14,
+     15,
+     15
+    ],
+    "poses": 51
+   },
+   {
+    "dir": "up",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     3,
+     16,
+     5,
+     5,
+     14,
+     15,
+     15
+    ],
+    "poses": 43
+   }
+  ]
+ },
+ {
+  "type": "enemy_corrupted_vine_horror",
+  "results": [
+   {
+    "dir": "right",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     16,
+     16,
+     16,
+     16,
+     16,
+     16
+    ],
+    "poses": 58
+   },
+   {
+    "dir": "downRight",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     16,
+     16,
+     16,
+     16,
+     16,
+     16
+    ],
+    "poses": 58
+   },
+   {
+    "dir": "down",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     16,
+     16,
+     16,
+     16,
+     16,
+     16
+    ],
+    "poses": 58
+   },
+   {
+    "dir": "upRight",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     16,
+     16,
+     16,
+     16,
+     16,
+     16
+    ],
+    "poses": 58
+   },
+   {
+    "dir": "up",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     16,
+     16,
+     16,
+     16,
+     16,
+     16
+    ],
+    "poses": 58
+   }
+  ]
+ },
+ {
+  "type": "enemy_cracked_bone",
+  "results": [
+   {
+    "dir": "right",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     1,
+     7,
+     1,
+     1,
+     15,
+     15,
+     15
+    ],
+    "poses": 29
+   },
+   {
+    "dir": "downRight",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     1,
+     7,
+     1,
+     1,
+     15,
+     15,
+     15
+    ],
+    "poses": 29
+   },
+   {
+    "dir": "down",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     1,
+     7,
+     1,
+     1,
+     15,
+     15,
+     15
+    ],
+    "poses": 29
+   },
+   {
+    "dir": "upRight",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     1,
+     7,
+     1,
+     1,
+     15,
+     15,
+     15
+    ],
+    "poses": 29
+   },
+   {
+    "dir": "up",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     1,
+     7,
+     1,
+     1,
+     15,
+     15,
+     15
+    ],
+    "poses": 29
+   }
+  ]
+ },
+ {
+  "type": "enemy_cracked_golem_shard",
+  "results": [
+   {
+    "dir": "right",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     16,
+     16,
+     16,
+     16,
+     16,
+     16
+    ],
+    "poses": 58
+   },
+   {
+    "dir": "downRight",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     16,
+     16,
+     16,
+     16,
+     16,
+     16
+    ],
+    "poses": 58
+   },
+   {
+    "dir": "down",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     16,
+     16,
+     16,
+     16,
+     16,
+     16
+    ],
+    "poses": 58
+   },
+   {
+    "dir": "upRight",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     16,
+     16,
+     16,
+     16,
+     16,
+     16
+    ],
+    "poses": 58
+   },
+   {
+    "dir": "up",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     16,
+     16,
+     16,
+     16,
+     16,
+     16
+    ],
+    "poses": 58
+   }
+  ]
+ },
+ {
+  "type": "enemy_crystal_hound",
+  "results": [
+   {
+    "dir": "right",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     3,
+     16,
+     10,
+     10,
+     15,
+     16
+    ],
+    "poses": 59
+   },
+   {
+    "dir": "downRight",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     3,
+     16,
+     7,
+     7,
+     15,
+     15
+    ],
+    "poses": 56
+   },
+   {
+    "dir": "down",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     3,
+     16,
+     7,
+     7,
+     15,
+     15
+    ],
+    "poses": 56
+   },
+   {
+    "dir": "upRight",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     7,
+     16,
+     10,
+     10,
+     16,
+     16
+    ],
+    "poses": 65
+   },
+   {
+    "dir": "up",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     7,
+     16,
+     8,
+     8,
+     16,
+     16
+    ],
+    "poses": 63
+   }
+  ]
+ },
+ {
+  "type": "enemy_crystal_leaper",
+  "results": [
+   {
+    "dir": "right",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     16,
+     16,
+     16,
+     16,
+     16,
+     16
+    ],
+    "poses": 58
+   },
+   {
+    "dir": "downRight",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     16,
+     16,
+     16,
+     16,
+     16,
+     16
+    ],
+    "poses": 58
+   },
+   {
+    "dir": "down",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     16,
+     16,
+     16,
+     16,
+     16,
+     16
+    ],
+    "poses": 58
+   },
+   {
+    "dir": "upRight",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     16,
+     16,
+     16,
+     16,
+     16,
+     16
+    ],
+    "poses": 58
+   },
+   {
+    "dir": "up",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     16,
+     16,
+     16,
+     16,
+     16,
+     16
+    ],
+    "poses": 58
+   }
+  ]
+ },
+ {
+  "type": "enemy_cultist_zealot",
+  "results": [
+   {
+    "dir": "right",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     1,
+     7,
+     1,
+     1,
+     15,
+     15,
+     15
+    ],
+    "poses": 29
+   },
+   {
+    "dir": "downRight",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     1,
+     7,
+     1,
+     1,
+     15,
+     15,
+     15
+    ],
+    "poses": 29
+   },
+   {
+    "dir": "down",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     1,
+     7,
+     1,
+     1,
+     15,
+     15,
+     15
+    ],
+    "poses": 29
+   },
+   {
+    "dir": "upRight",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     1,
+     7,
+     1,
+     1,
+     15,
+     15,
+     15
+    ],
+    "poses": 29
+   },
+   {
+    "dir": "up",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     1,
+     7,
+     1,
+     1,
+     15,
+     15,
+     15
+    ],
+    "poses": 29
+   }
+  ]
+ },
+ {
+  "type": "enemy_deep_angler",
+  "results": [
+   {
+    "dir": "right",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     3,
+     16,
+     10,
+     10,
+     15,
+     16
+    ],
+    "poses": 59
+   },
+   {
+    "dir": "downRight",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     3,
+     16,
+     7,
+     7,
+     15,
+     15
+    ],
+    "poses": 56
+   },
+   {
+    "dir": "down",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     3,
+     16,
+     7,
+     7,
+     15,
+     15
+    ],
+    "poses": 56
+   },
+   {
+    "dir": "upRight",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     7,
+     16,
+     10,
+     10,
+     16,
+     16
+    ],
+    "poses": 65
+   },
+   {
+    "dir": "up",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     7,
+     16,
+     8,
+     8,
+     16,
+     16
+    ],
+    "poses": 63
+   }
+  ]
+ },
+ {
+  "type": "enemy_draconic_ashspitter",
+  "results": [
+   {
+    "dir": "right",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     7,
+     16,
+     10,
+     10,
+     16,
+     16,
+     16
+    ],
+    "poses": 64
+   },
+   {
+    "dir": "downRight",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     7,
+     16,
+     8,
+     8,
+     16,
+     16,
+     16
+    ],
+    "poses": 63
+   },
+   {
+    "dir": "down",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     7,
+     16,
+     8,
+     8,
+     16,
+     16,
+     16
+    ],
+    "poses": 63
+   },
+   {
+    "dir": "upRight",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     7,
+     16,
+     10,
+     10,
+     16,
+     16,
+     16
+    ],
+    "poses": 65
+   },
+   {
+    "dir": "up",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     7,
+     16,
+     8,
+     8,
+     16,
+     16,
+     16
+    ],
+    "poses": 63
+   }
+  ]
+ },
+ {
+  "type": "enemy_draconic_elder",
+  "results": [
+   {
+    "dir": "right",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     8,
+     8,
+     10,
+     10,
+     16,
+     16,
+     16,
+     16,
+     16
+    ],
+    "poses": 53
+   },
+   {
+    "dir": "downRight",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     7,
+     16,
+     8,
+     8,
+     16,
+     16,
+     16,
+     16,
+     16
+    ],
+    "poses": 63
+   },
+   {
+    "dir": "down",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     7,
+     16,
+     8,
+     8,
+     16,
+     16,
+     16,
+     16,
+     16
+    ],
+    "poses": 63
+   },
+   {
+    "dir": "upRight",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     7,
+     16,
+     10,
+     10,
+     16,
+     16,
+     16,
+     16,
+     16
+    ],
+    "poses": 65
+   },
+   {
+    "dir": "up",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     7,
+     16,
+     8,
+     8,
+     16,
+     16,
+     16,
+     16,
+     16
+    ],
+    "poses": 63
+   }
+  ]
+ },
+ {
+  "type": "enemy_draconic_elder_kin",
+  "results": [
+   {
+    "dir": "right",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     8,
+     8,
+     10,
+     10,
+     16,
+     16
+    ],
+    "poses": 53
+   },
+   {
+    "dir": "downRight",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     7,
+     16,
+     8,
+     8,
+     16,
+     16
+    ],
+    "poses": 63
+   },
+   {
+    "dir": "down",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     7,
+     16,
+     8,
+     8,
+     16,
+     16
+    ],
+    "poses": 63
+   },
+   {
+    "dir": "upRight",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     7,
+     16,
+     10,
+     10,
+     16,
+     16
+    ],
+    "poses": 65
+   },
+   {
+    "dir": "up",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     7,
+     16,
+     8,
+     8,
+     16,
+     16
+    ],
+    "poses": 63
+   }
+  ]
+ },
+ {
+  "type": "enemy_draconic_guardian",
+  "results": [
+   {
+    "dir": "right",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     7,
+     16,
+     10,
+     10,
+     16,
+     16,
+     16
+    ],
+    "poses": 64
+   },
+   {
+    "dir": "downRight",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     7,
+     16,
+     8,
+     8,
+     16,
+     16,
+     16
+    ],
+    "poses": 63
+   },
+   {
+    "dir": "down",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     7,
+     16,
+     8,
+     8,
+     16,
+     16,
+     16
+    ],
+    "poses": 63
+   },
+   {
+    "dir": "upRight",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     7,
+     16,
+     10,
+     10,
+     16,
+     16,
+     16
+    ],
+    "poses": 65
+   },
+   {
+    "dir": "up",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     7,
+     16,
+     8,
+     8,
+     16,
+     16,
+     16
+    ],
+    "poses": 63
+   }
+  ]
+ },
+ {
+  "type": "enemy_draconic_void_wyrm",
+  "results": [
+   {
+    "dir": "right",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     7,
+     16,
+     10,
+     10,
+     16,
+     16,
+     16
+    ],
+    "poses": 64
+   },
+   {
+    "dir": "downRight",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     7,
+     16,
+     8,
+     8,
+     16,
+     16,
+     16
+    ],
+    "poses": 63
+   },
+   {
+    "dir": "down",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     7,
+     16,
+     8,
+     8,
+     16,
+     16,
+     16
+    ],
+    "poses": 63
+   },
+   {
+    "dir": "upRight",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     7,
+     16,
+     10,
+     10,
+     16,
+     16,
+     16
+    ],
+    "poses": 65
+   },
+   {
+    "dir": "up",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     7,
+     16,
+     8,
+     8,
+     16,
+     16,
+     16
+    ],
+    "poses": 63
+   }
+  ]
+ },
+ {
+  "type": "enemy_draconic_wyrmling",
+  "results": [
+   {
+    "dir": "right",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     8,
+     8,
+     10,
+     10,
+     16,
+     16
+    ],
+    "poses": 53
+   },
+   {
+    "dir": "downRight",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     7,
+     16,
+     8,
+     8,
+     16,
+     16
+    ],
+    "poses": 63
+   },
+   {
+    "dir": "down",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     7,
+     16,
+     8,
+     8,
+     16,
+     16
+    ],
+    "poses": 63
+   },
+   {
+    "dir": "upRight",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     7,
+     16,
+     10,
+     10,
+     16,
+     16
+    ],
+    "poses": 65
+   },
+   {
+    "dir": "up",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     7,
+     16,
+     8,
+     8,
+     16,
+     16
+    ],
+    "poses": 63
+   }
+  ]
+ },
+ {
+  "type": "enemy_dread_choir",
+  "results": [
+   {
+    "dir": "right",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     3,
+     16,
+     7,
+     7,
+     13,
+     15,
+     13,
+     15
+    ],
+    "poses": 51
+   },
+   {
+    "dir": "downRight",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     3,
+     16,
+     7,
+     7,
+     13,
+     15,
+     13,
+     15
+    ],
+    "poses": 51
+   },
+   {
+    "dir": "down",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     3,
+     16,
+     7,
+     7,
+     13,
+     15,
+     13,
+     15
+    ],
+    "poses": 51
+   },
+   {
+    "dir": "upRight",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     3,
+     16,
+     7,
+     7,
+     13,
+     15,
+     13,
+     15
+    ],
+    "poses": 51
+   },
+   {
+    "dir": "up",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     3,
+     16,
+     7,
+     7,
+     13,
+     15,
+     13,
+     15
+    ],
+    "poses": 51
+   }
+  ]
+ },
+ {
+  "type": "enemy_dread_chorister",
+  "results": [
+   {
+    "dir": "right",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     3,
+     16,
+     7,
+     7,
+     13,
+     15,
+     13
+    ],
+    "poses": 51
+   },
+   {
+    "dir": "downRight",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     3,
+     16,
+     7,
+     7,
+     13,
+     15,
+     13
+    ],
+    "poses": 51
+   },
+   {
+    "dir": "down",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     3,
+     16,
+     7,
+     7,
+     13,
+     15,
+     13
+    ],
+    "poses": 51
+   },
+   {
+    "dir": "upRight",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     3,
+     16,
+     7,
+     7,
+     13,
+     15,
+     13
+    ],
+    "poses": 51
+   },
+   {
+    "dir": "up",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     3,
+     16,
+     7,
+     7,
+     13,
+     15,
+     13
+    ],
+    "poses": 51
+   }
+  ]
+ },
+ {
+  "type": "enemy_drow_arcane_adept",
+  "results": [
+   {
+    "dir": "right",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     3,
+     16,
+     7,
+     7,
+     13,
+     15,
+     13
+    ],
+    "poses": 51
+   },
+   {
+    "dir": "downRight",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     3,
+     16,
+     7,
+     7,
+     13,
+     15,
+     13
+    ],
+    "poses": 51
+   },
+   {
+    "dir": "down",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     3,
+     16,
+     7,
+     7,
+     13,
+     15,
+     13
+    ],
+    "poses": 51
+   },
+   {
+    "dir": "upRight",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     3,
+     16,
+     7,
+     7,
+     13,
+     15,
+     13
+    ],
+    "poses": 51
+   },
+   {
+    "dir": "up",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     3,
+     16,
+     7,
+     7,
+     13,
+     15,
+     13
+    ],
+    "poses": 51
+   }
+  ]
+ },
+ {
+  "type": "enemy_drow_shadow_warden",
+  "results": [
+   {
+    "dir": "right",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     1,
+     7,
+     1,
+     1,
+     15,
+     15,
+     15
+    ],
+    "poses": 29
+   },
+   {
+    "dir": "downRight",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     1,
+     7,
+     1,
+     1,
+     15,
+     15,
+     15
+    ],
+    "poses": 29
+   },
+   {
+    "dir": "down",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     1,
+     7,
+     1,
+     1,
+     15,
+     15,
+     15
+    ],
+    "poses": 29
+   },
+   {
+    "dir": "upRight",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     1,
+     7,
+     1,
+     1,
+     15,
+     15,
+     15
+    ],
+    "poses": 29
+   },
+   {
+    "dir": "up",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     1,
+     7,
+     1,
+     1,
+     15,
+     15,
+     15
+    ],
+    "poses": 29
+   }
+  ]
+ },
+ {
+  "type": "enemy_drow_shadowblade",
+  "results": [
+   {
+    "dir": "right",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     1,
+     7,
+     1,
+     1,
+     15,
+     15,
+     15
+    ],
+    "poses": 29
+   },
+   {
+    "dir": "downRight",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     1,
+     7,
+     1,
+     1,
+     15,
+     15,
+     15
+    ],
+    "poses": 29
+   },
+   {
+    "dir": "down",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     1,
+     7,
+     1,
+     1,
+     15,
+     15,
+     15
+    ],
+    "poses": 29
+   },
+   {
+    "dir": "upRight",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     1,
+     7,
+     1,
+     1,
+     15,
+     15,
+     15
+    ],
+    "poses": 29
+   },
+   {
+    "dir": "up",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     1,
+     7,
+     1,
+     1,
+     15,
+     15,
+     15
+    ],
+    "poses": 29
+   }
+  ]
+ },
+ {
+  "type": "enemy_duergar_frostdelver",
+  "results": [
+   {
+    "dir": "right",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     1,
+     7,
+     1,
+     1,
+     15,
+     15
+    ],
+    "poses": 29
+   },
+   {
+    "dir": "downRight",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     1,
+     7,
+     1,
+     1,
+     15,
+     15
+    ],
+    "poses": 29
+   },
+   {
+    "dir": "down",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     1,
+     7,
+     1,
+     1,
+     15,
+     15
+    ],
+    "poses": 29
+   },
+   {
+    "dir": "upRight",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     1,
+     7,
+     1,
+     1,
+     15,
+     15
+    ],
+    "poses": 29
+   },
+   {
+    "dir": "up",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     1,
+     7,
+     1,
+     1,
+     15,
+     15
+    ],
+    "poses": 29
+   }
+  ]
+ },
+ {
+  "type": "enemy_duergar_shieldbreaker",
+  "results": [
+   {
+    "dir": "right",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     1,
+     7,
+     1,
+     1,
+     15,
+     15
+    ],
+    "poses": 29
+   },
+   {
+    "dir": "downRight",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     1,
+     7,
+     1,
+     1,
+     15,
+     15
+    ],
+    "poses": 29
+   },
+   {
+    "dir": "down",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     1,
+     7,
+     1,
+     1,
+     15,
+     15
+    ],
+    "poses": 29
+   },
+   {
+    "dir": "upRight",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     1,
+     7,
+     1,
+     1,
+     15,
+     15
+    ],
+    "poses": 29
+   },
+   {
+    "dir": "up",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     1,
+     7,
+     1,
+     1,
+     15,
+     15
+    ],
+    "poses": 29
+   }
+  ]
+ },
+ {
+  "type": "enemy_earth_elemental_greater",
+  "results": [
+   {
+    "dir": "right",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     1,
+     7,
+     1,
+     1,
+     15,
+     15
+    ],
+    "poses": 29
+   },
+   {
+    "dir": "downRight",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     1,
+     7,
+     1,
+     1,
+     15,
+     15
+    ],
+    "poses": 29
+   },
+   {
+    "dir": "down",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     1,
+     7,
+     1,
+     1,
+     15,
+     15
+    ],
+    "poses": 29
+   },
+   {
+    "dir": "upRight",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     1,
+     7,
+     1,
+     1,
+     15,
+     15
+    ],
+    "poses": 29
+   },
+   {
+    "dir": "up",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     1,
+     7,
+     1,
+     1,
+     15,
+     15
+    ],
+    "poses": 29
+   }
+  ]
+ },
+ {
+  "type": "enemy_earth_elemental_minor",
+  "results": [
+   {
+    "dir": "right",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     1,
+     7,
+     1,
+     1,
+     15,
+     15
+    ],
+    "poses": 29
+   },
+   {
+    "dir": "downRight",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     1,
+     7,
+     1,
+     1,
+     15,
+     15
+    ],
+    "poses": 29
+   },
+   {
+    "dir": "down",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     1,
+     7,
+     1,
+     1,
+     15,
+     15
+    ],
+    "poses": 29
+   },
+   {
+    "dir": "upRight",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     1,
+     7,
+     1,
+     1,
+     15,
+     15
+    ],
+    "poses": 29
+   },
+   {
+    "dir": "up",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     1,
+     7,
+     1,
+     1,
+     15,
+     15
+    ],
+    "poses": 29
+   }
+  ]
+ },
+ {
+  "type": "enemy_ember_hound",
+  "results": [
+   {
+    "dir": "right",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     3,
+     16,
+     10,
+     10,
+     15,
+     16
+    ],
+    "poses": 59
+   },
+   {
+    "dir": "downRight",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     3,
+     16,
+     7,
+     7,
+     15,
+     15
+    ],
+    "poses": 56
+   },
+   {
+    "dir": "down",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     3,
+     16,
+     7,
+     7,
+     15,
+     15
+    ],
+    "poses": 56
+   },
+   {
+    "dir": "upRight",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     7,
+     16,
+     10,
+     10,
+     16,
+     16
+    ],
+    "poses": 65
+   },
+   {
+    "dir": "up",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     7,
+     16,
+     8,
+     8,
+     16,
+     16
+    ],
+    "poses": 63
+   }
+  ]
+ },
+ {
+  "type": "enemy_ember_scorpion",
+  "results": [
+   {
+    "dir": "right",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     3,
+     7,
+     8,
+     8,
+     13,
+     14
+    ],
+    "poses": 43
+   },
+   {
+    "dir": "downRight",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     16,
+     16,
+     16,
+     16,
+     16,
+     16
+    ],
+    "poses": 78
+   },
+   {
+    "dir": "down",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     16,
+     16,
+     16,
+     16,
+     16,
+     16
+    ],
+    "poses": 76
+   },
+   {
+    "dir": "upRight",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     16,
+     16,
+     16,
+     16,
+     16,
+     16
+    ],
+    "poses": 78
+   },
+   {
+    "dir": "up",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     16,
+     16,
+     16,
+     16,
+     16,
+     16
+    ],
+    "poses": 78
+   }
+  ]
+ },
+ {
+  "type": "enemy_ember_tick",
+  "results": [
+   {
+    "dir": "right",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     3,
+     7,
+     8,
+     8,
+     13,
+     13
+    ],
+    "poses": 30
+   },
+   {
+    "dir": "downRight",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     16,
+     16,
+     16,
+     16,
+     16,
+     16
+    ],
+    "poses": 62
+   },
+   {
+    "dir": "down",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     16,
+     16,
+     16,
+     16,
+     16,
+     16
+    ],
+    "poses": 60
+   },
+   {
+    "dir": "upRight",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     16,
+     16,
+     16,
+     16,
+     16,
+     16
+    ],
+    "poses": 62
+   },
+   {
+    "dir": "up",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     16,
+     16,
+     16,
+     16,
+     16,
+     16
+    ],
+    "poses": 62
+   }
+  ]
+ },
+ {
+  "type": "enemy_emberroot_horror",
+  "results": [
+   {
+    "dir": "right",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     16,
+     16,
+     16,
+     16,
+     16,
+     16
+    ],
+    "poses": 58
+   },
+   {
+    "dir": "downRight",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     16,
+     16,
+     16,
+     16,
+     16,
+     16
+    ],
+    "poses": 58
+   },
+   {
+    "dir": "down",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     16,
+     16,
+     16,
+     16,
+     16,
+     16
+    ],
+    "poses": 58
+   },
+   {
+    "dir": "upRight",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     16,
+     16,
+     16,
+     16,
+     16,
+     16
+    ],
+    "poses": 58
+   },
+   {
+    "dir": "up",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     16,
+     16,
+     16,
+     16,
+     16,
+     16
+    ],
+    "poses": 58
+   }
+  ]
+ },
+ {
+  "type": "enemy_forge_tyrant_vask",
+  "results": [
+   {
+    "dir": "right",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     1,
+     7,
+     1,
+     1,
+     15,
+     15
+    ],
+    "poses": 29
+   },
+   {
+    "dir": "downRight",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     1,
+     7,
+     1,
+     1,
+     15,
+     15
+    ],
+    "poses": 29
+   },
+   {
+    "dir": "down",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     1,
+     7,
+     1,
+     1,
+     15,
+     15
+    ],
+    "poses": 29
+   },
+   {
+    "dir": "upRight",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     1,
+     7,
+     1,
+     1,
+     15,
+     15
+    ],
+    "poses": 29
+   },
+   {
+    "dir": "up",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     1,
+     7,
+     1,
+     1,
+     15,
+     15
+    ],
+    "poses": 29
+   }
+  ]
+ },
+ {
+  "type": "enemy_frost_gnawer",
+  "results": [
+   {
+    "dir": "right",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     3,
+     16,
+     9,
+     9,
+     14,
+     15
+    ],
+    "poses": 56
+   },
+   {
+    "dir": "downRight",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     3,
+     16,
+     7,
+     7,
+     15,
+     15
+    ],
+    "poses": 56
+   },
+   {
+    "dir": "down",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     3,
+     16,
+     7,
+     7,
+     15,
+     15
+    ],
+    "poses": 56
+   },
+   {
+    "dir": "upRight",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     7,
+     16,
+     10,
+     10,
+     16,
+     16
+    ],
+    "poses": 65
+   },
+   {
+    "dir": "up",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     7,
+     16,
+     8,
+     8,
+     16,
+     16
+    ],
+    "poses": 63
+   }
+  ]
+ },
+ {
+  "type": "enemy_frost_wailer",
+  "results": [
+   {
+    "dir": "right",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     3,
+     16,
+     7,
+     7,
+     13,
+     15,
+     13
+    ],
+    "poses": 51
+   },
+   {
+    "dir": "downRight",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     3,
+     16,
+     7,
+     7,
+     13,
+     15,
+     13
+    ],
+    "poses": 51
+   },
+   {
+    "dir": "down",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     3,
+     16,
+     7,
+     7,
+     13,
+     15,
+     13
+    ],
+    "poses": 51
+   },
+   {
+    "dir": "upRight",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     3,
+     16,
+     7,
+     7,
+     13,
+     15,
+     13
+    ],
+    "poses": 51
+   },
+   {
+    "dir": "up",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     3,
+     16,
+     7,
+     7,
+     13,
+     15,
+     13
+    ],
+    "poses": 51
+   }
+  ]
+ },
+ {
+  "type": "enemy_frost_wisp",
+  "results": [
+   {
+    "dir": "right",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     16,
+     16,
+     16,
+     16,
+     16,
+     16,
+     16
+    ],
+    "poses": 65
+   },
+   {
+    "dir": "downRight",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     16,
+     16,
+     16,
+     16,
+     16,
+     16,
+     16
+    ],
+    "poses": 65
+   },
+   {
+    "dir": "down",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     16,
+     16,
+     16,
+     16,
+     16,
+     16,
+     16
+    ],
+    "poses": 65
+   },
+   {
+    "dir": "upRight",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     16,
+     16,
+     16,
+     16,
+     16,
+     16,
+     16
+    ],
+    "poses": 65
+   },
+   {
+    "dir": "up",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     16,
+     16,
+     16,
+     16,
+     16,
+     16,
+     16
+    ],
+    "poses": 65
+   }
+  ]
+ },
+ {
+  "type": "enemy_frostbound_revenant",
+  "results": [
+   {
+    "dir": "right",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     1,
+     7,
+     1,
+     1,
+     15,
+     15
+    ],
+    "poses": 29
+   },
+   {
+    "dir": "downRight",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     1,
+     7,
+     1,
+     1,
+     15,
+     15
+    ],
+    "poses": 29
+   },
+   {
+    "dir": "down",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     1,
+     7,
+     1,
+     1,
+     15,
+     15
+    ],
+    "poses": 29
+   },
+   {
+    "dir": "upRight",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     1,
+     7,
+     1,
+     1,
+     15,
+     15
+    ],
+    "poses": 29
+   },
+   {
+    "dir": "up",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     1,
+     7,
+     1,
+     1,
+     15,
+     15
+    ],
+    "poses": 29
+   }
+  ]
+ },
+ {
+  "type": "enemy_frostshard_wisp",
+  "results": [
+   {
+    "dir": "right",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     16,
+     16,
+     16,
+     16,
+     16,
+     16,
+     16
+    ],
+    "poses": 63
+   },
+   {
+    "dir": "downRight",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     16,
+     16,
+     16,
+     16,
+     16,
+     16,
+     16
+    ],
+    "poses": 63
+   },
+   {
+    "dir": "down",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     16,
+     16,
+     16,
+     16,
+     16,
+     16,
+     16
+    ],
+    "poses": 61
+   },
+   {
+    "dir": "upRight",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     16,
+     16,
+     16,
+     16,
+     16,
+     16,
+     16
+    ],
+    "poses": 63
+   },
+   {
+    "dir": "up",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     16,
+     16,
+     16,
+     16,
+     16,
+     16,
+     16
+    ],
+    "poses": 61
+   }
+  ]
+ },
+ {
+  "type": "enemy_fungal_patriarch",
+  "results": [
+   {
+    "dir": "right",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     16,
+     16,
+     16,
+     16,
+     16,
+     16
+    ],
+    "poses": 58
+   },
+   {
+    "dir": "downRight",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     16,
+     16,
+     16,
+     16,
+     16,
+     16
+    ],
+    "poses": 58
+   },
+   {
+    "dir": "down",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     16,
+     16,
+     16,
+     16,
+     16,
+     16
+    ],
+    "poses": 58
+   },
+   {
+    "dir": "upRight",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     16,
+     16,
+     16,
+     16,
+     16,
+     16
+    ],
+    "poses": 58
+   },
+   {
+    "dir": "up",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     16,
+     16,
+     16,
+     16,
+     16,
+     16
+    ],
+    "poses": 58
+   }
+  ]
+ },
+ {
+  "type": "enemy_fungal_spreader",
+  "results": [
+   {
+    "dir": "right",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     16,
+     16,
+     16,
+     16,
+     16,
+     16,
+     16
+    ],
+    "poses": 72
+   },
+   {
+    "dir": "downRight",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     16,
+     16,
+     16,
+     16,
+     16,
+     16,
+     16
+    ],
+    "poses": 72
+   },
+   {
+    "dir": "down",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     16,
+     16,
+     16,
+     16,
+     16,
+     16,
+     16
+    ],
+    "poses": 72
+   },
+   {
+    "dir": "upRight",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     16,
+     16,
+     16,
+     16,
+     16,
+     16,
+     16
+    ],
+    "poses": 72
+   },
+   {
+    "dir": "up",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     16,
+     16,
+     16,
+     16,
+     16,
+     16,
+     16
+    ],
+    "poses": 72
+   }
+  ]
+ },
+ {
+  "type": "enemy_fungal_tyrant_sprout",
+  "results": [
+   {
+    "dir": "right",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     16,
+     16,
+     16,
+     16,
+     16,
+     16
+    ],
+    "poses": 58
+   },
+   {
+    "dir": "downRight",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     16,
+     16,
+     16,
+     16,
+     16,
+     16
+    ],
+    "poses": 58
+   },
+   {
+    "dir": "down",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     16,
+     16,
+     16,
+     16,
+     16,
+     16
+    ],
+    "poses": 58
+   },
+   {
+    "dir": "upRight",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     16,
+     16,
+     16,
+     16,
+     16,
+     16
+    ],
+    "poses": 58
+   },
+   {
+    "dir": "up",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     16,
+     16,
+     16,
+     16,
+     16,
+     16
+    ],
+    "poses": 58
+   }
+  ]
+ },
+ {
+  "type": "enemy_furnace_warden",
+  "results": [
+   {
+    "dir": "right",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     1,
+     7,
+     1,
+     1,
+     15,
+     15
+    ],
+    "poses": 29
+   },
+   {
+    "dir": "downRight",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     1,
+     7,
+     1,
+     1,
+     15,
+     15
+    ],
+    "poses": 29
+   },
+   {
+    "dir": "down",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     1,
+     7,
+     1,
+     1,
+     15,
+     15
+    ],
+    "poses": 29
+   },
+   {
+    "dir": "upRight",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     1,
+     7,
+     1,
+     1,
+     15,
+     15
+    ],
+    "poses": 29
+   },
+   {
+    "dir": "up",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     1,
+     7,
+     1,
+     1,
+     15,
+     15
+    ],
+    "poses": 29
+   }
+  ]
+ },
+ {
+  "type": "enemy_glacier_maw",
+  "results": [
+   {
+    "dir": "right",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     3,
+     16,
+     9,
+     9,
+     14,
+     15
+    ],
+    "poses": 56
+   },
+   {
+    "dir": "downRight",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     3,
+     16,
+     7,
+     7,
+     15,
+     15
+    ],
+    "poses": 56
+   },
+   {
+    "dir": "down",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     3,
+     16,
+     7,
+     7,
+     15,
+     15
+    ],
+    "poses": 56
+   },
+   {
+    "dir": "upRight",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     7,
+     16,
+     10,
+     10,
+     16,
+     16
+    ],
+    "poses": 65
+   },
+   {
+    "dir": "up",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     7,
+     16,
+     8,
+     8,
+     16,
+     16
+    ],
+    "poses": 63
+   }
+  ]
+ },
+ {
+  "type": "enemy_glacier_tick",
+  "results": [
+   {
+    "dir": "right",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     3,
+     7,
+     8,
+     8,
+     13,
+     14
+    ],
+    "poses": 43
+   },
+   {
+    "dir": "downRight",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     16,
+     16,
+     16,
+     16,
+     16,
+     16
+    ],
+    "poses": 78
+   },
+   {
+    "dir": "down",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     16,
+     16,
+     16,
+     16,
+     16,
+     16
+    ],
+    "poses": 76
+   },
+   {
+    "dir": "upRight",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     16,
+     16,
+     16,
+     16,
+     16,
+     16
+    ],
+    "poses": 78
+   },
+   {
+    "dir": "up",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     16,
+     16,
+     16,
+     16,
+     16,
+     16
+    ],
+    "poses": 78
+   }
+  ]
+ },
+ {
+  "type": "enemy_glassbone",
+  "results": [
+   {
+    "dir": "right",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     1,
+     7,
+     1,
+     1,
+     15,
+     15
+    ],
+    "poses": 29
+   },
+   {
+    "dir": "downRight",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     1,
+     7,
+     1,
+     1,
+     15,
+     15
+    ],
+    "poses": 29
+   },
+   {
+    "dir": "down",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     1,
+     7,
+     1,
+     1,
+     15,
+     15
+    ],
+    "poses": 29
+   },
+   {
+    "dir": "upRight",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     1,
+     7,
+     1,
+     1,
+     15,
+     15
+    ],
+    "poses": 29
+   },
+   {
+    "dir": "up",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     1,
+     7,
+     1,
+     1,
+     15,
+     15
+    ],
+    "poses": 29
+   }
+  ]
+ },
+ {
+  "type": "enemy_glimmer_centipede",
+  "results": [
+   {
+    "dir": "right",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     6,
+     16,
+     10,
+     10,
+     15,
+     16
+    ],
+    "poses": 62
+   },
+   {
+    "dir": "downRight",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     16,
+     16,
+     16,
+     16,
+     16,
+     16
+    ],
+    "poses": 78
+   },
+   {
+    "dir": "down",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     16,
+     16,
+     16,
+     16,
+     16,
+     16
+    ],
+    "poses": 76
+   },
+   {
+    "dir": "upRight",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     16,
+     16,
+     16,
+     16,
+     16,
+     16
+    ],
+    "poses": 78
+   },
+   {
+    "dir": "up",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     16,
+     16,
+     16,
+     16,
+     16,
+     16
+    ],
+    "poses": 78
+   }
+  ]
+ },
+ {
+  "type": "enemy_gloom_moth",
+  "results": [
+   {
+    "dir": "right",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     8,
+     8,
+     10,
+     10,
+     16,
+     16
+    ],
+    "poses": 53
+   },
+   {
+    "dir": "downRight",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     7,
+     16,
+     8,
+     8,
+     16,
+     16
+    ],
+    "poses": 63
+   },
+   {
+    "dir": "down",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     7,
+     16,
+     8,
+     8,
+     16,
+     16
+    ],
+    "poses": 63
+   },
+   {
+    "dir": "upRight",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     7,
+     16,
+     10,
+     10,
+     16,
+     16
+    ],
+    "poses": 65
+   },
+   {
+    "dir": "up",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     7,
+     16,
+     8,
+     8,
+     16,
+     16
+    ],
+    "poses": 63
+   }
+  ]
+ },
+ {
+  "type": "enemy_gloomspine_lurker",
+  "results": [
+   {
+    "dir": "right",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     16,
+     16,
+     16,
+     16,
+     16,
+     16
+    ],
+    "poses": 58
+   },
+   {
+    "dir": "downRight",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     16,
+     16,
+     16,
+     16,
+     16,
+     16
+    ],
+    "poses": 58
+   },
+   {
+    "dir": "down",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     16,
+     16,
+     16,
+     16,
+     16,
+     16
+    ],
+    "poses": 58
+   },
+   {
+    "dir": "upRight",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     16,
+     16,
+     16,
+     16,
+     16,
+     16
+    ],
+    "poses": 58
+   },
+   {
+    "dir": "up",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     16,
+     16,
+     16,
+     16,
+     16,
+     16
+    ],
+    "poses": 58
+   }
+  ]
+ },
+ {
+  "type": "enemy_gnome_gem_madcap",
+  "results": [
+   {
+    "dir": "right",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     1,
+     7,
+     1,
+     1,
+     15,
+     15,
+     15
+    ],
+    "poses": 29
+   },
+   {
+    "dir": "downRight",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     1,
+     7,
+     1,
+     1,
+     15,
+     15,
+     15
+    ],
+    "poses": 29
+   },
+   {
+    "dir": "down",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     1,
+     7,
+     1,
+     1,
+     15,
+     15,
+     15
+    ],
+    "poses": 29
+   },
+   {
+    "dir": "upRight",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     1,
+     7,
+     1,
+     1,
+     15,
+     15,
+     15
+    ],
+    "poses": 29
+   },
+   {
+    "dir": "up",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     1,
+     7,
+     1,
+     1,
+     15,
+     15,
+     15
+    ],
+    "poses": 29
+   }
+  ]
+ },
+ {
+  "type": "enemy_gnome_tinkerer",
+  "results": [
+   {
+    "dir": "right",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     16,
+     16,
+     16,
+     16,
+     16,
+     16,
+     16
+    ],
+    "poses": 68
+   },
+   {
+    "dir": "downRight",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     16,
+     16,
+     16,
+     16,
+     16,
+     16,
+     16
+    ],
+    "poses": 68
+   },
+   {
+    "dir": "down",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     16,
+     16,
+     16,
+     16,
+     16,
+     16,
+     16
+    ],
+    "poses": 66
+   },
+   {
+    "dir": "upRight",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     16,
+     16,
+     16,
+     16,
+     16,
+     16,
+     16
+    ],
+    "poses": 68
+   },
+   {
+    "dir": "up",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     16,
+     16,
+     16,
+     16,
+     16,
+     16,
+     16
+    ],
+    "poses": 66
+   }
+  ]
+ },
+ {
+  "type": "enemy_gnome_wargolem",
+  "results": [
+   {
+    "dir": "right",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     1,
+     7,
+     1,
+     1,
+     15,
+     15,
+     15
+    ],
+    "poses": 29
+   },
+   {
+    "dir": "downRight",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     1,
+     7,
+     1,
+     1,
+     15,
+     15,
+     15
+    ],
+    "poses": 29
+   },
+   {
+    "dir": "down",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     1,
+     7,
+     1,
+     1,
+     15,
+     15,
+     15
+    ],
+    "poses": 29
+   },
+   {
+    "dir": "upRight",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     1,
+     7,
+     1,
+     1,
+     15,
+     15,
+     15
+    ],
+    "poses": 29
+   },
+   {
+    "dir": "up",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     1,
+     7,
+     1,
+     1,
+     15,
+     15,
+     15
+    ],
+    "poses": 29
+   }
+  ]
+ },
+ {
+  "type": "enemy_gnomorin_rune_tinker",
+  "results": [
+   {
+    "dir": "right",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     1,
+     7,
+     1,
+     1,
+     15,
+     15,
+     15
+    ],
+    "poses": 29
+   },
+   {
+    "dir": "downRight",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     1,
+     7,
+     1,
+     1,
+     15,
+     15,
+     15
+    ],
+    "poses": 29
+   },
+   {
+    "dir": "down",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     1,
+     7,
+     1,
+     1,
+     15,
+     15,
+     15
+    ],
+    "poses": 29
+   },
+   {
+    "dir": "upRight",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     1,
+     7,
+     1,
+     1,
+     15,
+     15,
+     15
+    ],
+    "poses": 29
+   },
+   {
+    "dir": "up",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     1,
+     7,
+     1,
+     1,
+     15,
+     15,
+     15
+    ],
+    "poses": 29
+   }
+  ]
+ },
+ {
+  "type": "enemy_goblin_grashnaar_scavenger",
+  "results": [
+   {
+    "dir": "right",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     1,
+     7,
+     1,
+     1,
+     15,
+     15
+    ],
+    "poses": 29
+   },
+   {
+    "dir": "downRight",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     1,
+     7,
+     1,
+     1,
+     15,
+     15
+    ],
+    "poses": 29
+   },
+   {
+    "dir": "down",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     1,
+     7,
+     1,
+     1,
+     15,
+     15
+    ],
+    "poses": 29
+   },
+   {
+    "dir": "upRight",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     1,
+     7,
+     1,
+     1,
+     15,
+     15
+    ],
+    "poses": 29
+   },
+   {
+    "dir": "up",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     1,
+     7,
+     1,
+     1,
+     15,
+     15
+    ],
+    "poses": 29
+   }
+  ]
+ },
+ {
+  "type": "enemy_goblin_scrounger",
+  "results": [
+   {
+    "dir": "right",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     1,
+     7,
+     1,
+     1,
+     15,
+     15
+    ],
+    "poses": 29
+   },
+   {
+    "dir": "downRight",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     1,
+     7,
+     1,
+     1,
+     15,
+     15
+    ],
+    "poses": 29
+   },
+   {
+    "dir": "down",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     1,
+     7,
+     1,
+     1,
+     15,
+     15
+    ],
+    "poses": 29
+   },
+   {
+    "dir": "upRight",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     1,
+     7,
+     1,
+     1,
+     15,
+     15
+    ],
+    "poses": 29
+   },
+   {
+    "dir": "up",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     1,
+     7,
+     1,
+     1,
+     15,
+     15
+    ],
+    "poses": 29
+   }
+  ]
+ },
+ {
+  "type": "enemy_goblin_shaman",
+  "results": [
+   {
+    "dir": "right",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     1,
+     7,
+     1,
+     1,
+     15,
+     15,
+     15
+    ],
+    "poses": 29
+   },
+   {
+    "dir": "downRight",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     1,
+     7,
+     1,
+     1,
+     15,
+     15,
+     15
+    ],
+    "poses": 29
+   },
+   {
+    "dir": "down",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     1,
+     7,
+     1,
+     1,
+     15,
+     15,
+     15
+    ],
+    "poses": 29
+   },
+   {
+    "dir": "upRight",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     1,
+     7,
+     1,
+     1,
+     15,
+     15,
+     15
+    ],
+    "poses": 29
+   },
+   {
+    "dir": "up",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     1,
+     7,
+     1,
+     1,
+     15,
+     15,
+     15
+    ],
+    "poses": 29
+   }
+  ]
+ },
+ {
+  "type": "enemy_goblin_shredder",
+  "results": [
+   {
+    "dir": "right",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     1,
+     7,
+     1,
+     1,
+     15,
+     15
+    ],
+    "poses": 29
+   },
+   {
+    "dir": "downRight",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     1,
+     7,
+     1,
+     1,
+     15,
+     15
+    ],
+    "poses": 29
+   },
+   {
+    "dir": "down",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     1,
+     7,
+     1,
+     1,
+     15,
+     15
+    ],
+    "poses": 29
+   },
+   {
+    "dir": "upRight",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     1,
+     7,
+     1,
+     1,
+     15,
+     15
+    ],
+    "poses": 29
+   },
+   {
+    "dir": "up",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     1,
+     7,
+     1,
+     1,
+     15,
+     15
+    ],
+    "poses": 29
+   }
+  ]
+ },
+ {
+  "type": "enemy_goblin_urudakh_trapper",
+  "results": [
+   {
+    "dir": "right",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     1,
+     7,
+     1,
+     1,
+     15,
+     15
+    ],
+    "poses": 29
+   },
+   {
+    "dir": "downRight",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     1,
+     7,
+     1,
+     1,
+     15,
+     15
+    ],
+    "poses": 29
+   },
+   {
+    "dir": "down",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     1,
+     7,
+     1,
+     1,
+     15,
+     15
+    ],
+    "poses": 29
+   },
+   {
+    "dir": "upRight",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     1,
+     7,
+     1,
+     1,
+     15,
+     15
+    ],
+    "poses": 29
+   },
+   {
+    "dir": "up",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     1,
+     7,
+     1,
+     1,
+     15,
+     15
+    ],
+    "poses": 29
+   }
+  ]
+ },
+ {
+  "type": "enemy_goblin_warchief",
+  "results": [
+   {
+    "dir": "right",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     1,
+     7,
+     1,
+     1,
+     15,
+     15
+    ],
+    "poses": 29
+   },
+   {
+    "dir": "downRight",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     1,
+     7,
+     1,
+     1,
+     15,
+     15
+    ],
+    "poses": 29
+   },
+   {
+    "dir": "down",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     1,
+     7,
+     1,
+     1,
+     15,
+     15
+    ],
+    "poses": 29
+   },
+   {
+    "dir": "upRight",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     1,
+     7,
+     1,
+     1,
+     15,
+     15
+    ],
+    "poses": 29
+   },
+   {
+    "dir": "up",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     1,
+     7,
+     1,
+     1,
+     15,
+     15
+    ],
+    "poses": 29
+   }
+  ]
+ },
+ {
+  "type": "enemy_gravedelver_artificer_lord",
+  "results": [
+   {
+    "dir": "right",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     1,
+     7,
+     1,
+     1,
+     15,
+     15,
+     15
+    ],
+    "poses": 29
+   },
+   {
+    "dir": "downRight",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     1,
+     7,
+     1,
+     1,
+     15,
+     15,
+     15
+    ],
+    "poses": 29
+   },
+   {
+    "dir": "down",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     1,
+     7,
+     1,
+     1,
+     15,
+     15,
+     15
+    ],
+    "poses": 29
+   },
+   {
+    "dir": "upRight",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     1,
+     7,
+     1,
+     1,
+     15,
+     15,
+     15
+    ],
+    "poses": 29
+   },
+   {
+    "dir": "up",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     1,
+     7,
+     1,
+     1,
+     15,
+     15,
+     15
+    ],
+    "poses": 29
+   }
+  ]
+ },
+ {
+  "type": "enemy_gravedelver_crossbowman",
+  "results": [
+   {
+    "dir": "right",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     1,
+     7,
+     1,
+     1,
+     15,
+     15,
+     15
+    ],
+    "poses": 29
+   },
+   {
+    "dir": "downRight",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     1,
+     7,
+     1,
+     1,
+     15,
+     15,
+     15
+    ],
+    "poses": 29
+   },
+   {
+    "dir": "down",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     1,
+     7,
+     1,
+     1,
+     15,
+     15,
+     15
+    ],
+    "poses": 29
+   },
+   {
+    "dir": "upRight",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     1,
+     7,
+     1,
+     1,
+     15,
+     15,
+     15
+    ],
+    "poses": 29
+   },
+   {
+    "dir": "up",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     1,
+     7,
+     1,
+     1,
+     15,
+     15,
+     15
+    ],
+    "poses": 29
+   }
+  ]
+ },
+ {
+  "type": "enemy_gravedelver_runepriest",
+  "results": [
+   {
+    "dir": "right",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     3,
+     16,
+     7,
+     7,
+     13,
+     15,
+     13
+    ],
+    "poses": 51
+   },
+   {
+    "dir": "downRight",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     3,
+     16,
+     7,
+     7,
+     13,
+     15,
+     13
+    ],
+    "poses": 51
+   },
+   {
+    "dir": "down",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     3,
+     16,
+     7,
+     7,
+     13,
+     15,
+     13
+    ],
+    "poses": 51
+   },
+   {
+    "dir": "upRight",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     3,
+     16,
+     7,
+     7,
+     13,
+     15,
+     13
+    ],
+    "poses": 51
+   },
+   {
+    "dir": "up",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     3,
+     16,
+     7,
+     7,
+     13,
+     15,
+     13
+    ],
+    "poses": 51
+   }
+  ]
+ },
+ {
+  "type": "enemy_gravedelver_warder",
+  "results": [
+   {
+    "dir": "right",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     16,
+     16,
+     16,
+     16,
+     16,
+     16
+    ],
+    "poses": 58
+   },
+   {
+    "dir": "downRight",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     16,
+     16,
+     16,
+     16,
+     16,
+     16
+    ],
+    "poses": 58
+   },
+   {
+    "dir": "down",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     16,
+     16,
+     16,
+     16,
+     16,
+     16
+    ],
+    "poses": 58
+   },
+   {
+    "dir": "upRight",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     16,
+     16,
+     16,
+     16,
+     16,
+     16
+    ],
+    "poses": 58
+   },
+   {
+    "dir": "up",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     16,
+     16,
+     16,
+     16,
+     16,
+     16
+    ],
+    "poses": 58
+   }
+  ]
+ },
+ {
+  "type": "enemy_gravelborn_twins",
+  "results": [
+   {
+    "dir": "right",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     1,
+     7,
+     1,
+     1,
+     15,
+     15,
+     15
+    ],
+    "poses": 29
+   },
+   {
+    "dir": "downRight",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     1,
+     7,
+     1,
+     1,
+     15,
+     15,
+     15
+    ],
+    "poses": 29
+   },
+   {
+    "dir": "down",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     1,
+     7,
+     1,
+     1,
+     15,
+     15,
+     15
+    ],
+    "poses": 29
+   },
+   {
+    "dir": "upRight",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     1,
+     7,
+     1,
+     1,
+     15,
+     15,
+     15
+    ],
+    "poses": 29
+   },
+   {
+    "dir": "up",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     1,
+     7,
+     1,
+     1,
+     15,
+     15,
+     15
+    ],
+    "poses": 29
+   }
+  ]
+ },
+ {
+  "type": "enemy_grimfang_packleader",
+  "results": [
+   {
+    "dir": "right",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     3,
+     16,
+     10,
+     10,
+     15,
+     16,
+     15
+    ],
+    "poses": 59
+   },
+   {
+    "dir": "downRight",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     3,
+     16,
+     7,
+     7,
+     15,
+     15,
+     15
+    ],
+    "poses": 56
+   },
+   {
+    "dir": "down",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     3,
+     16,
+     7,
+     7,
+     15,
+     15,
+     15
+    ],
+    "poses": 56
+   },
+   {
+    "dir": "upRight",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     7,
+     16,
+     10,
+     10,
+     16,
+     16,
+     16
+    ],
+    "poses": 65
+   },
+   {
+    "dir": "up",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     7,
+     16,
+     8,
+     8,
+     16,
+     16,
+     16
+    ],
+    "poses": 63
+   }
+  ]
+ },
+ {
+  "type": "enemy_heralds_hand",
+  "results": [
+   {
+    "dir": "right",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     1,
+     7,
+     1,
+     1,
+     15,
+     15
+    ],
+    "poses": 29
+   },
+   {
+    "dir": "downRight",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     1,
+     7,
+     1,
+     1,
+     15,
+     15
+    ],
+    "poses": 29
+   },
+   {
+    "dir": "down",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     1,
+     7,
+     1,
+     1,
+     15,
+     15
+    ],
+    "poses": 29
+   },
+   {
+    "dir": "upRight",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     1,
+     7,
+     1,
+     1,
+     15,
+     15
+    ],
+    "poses": 29
+   },
+   {
+    "dir": "up",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     1,
+     7,
+     1,
+     1,
+     15,
+     15
+    ],
+    "poses": 29
+   }
+  ]
+ },
+ {
+  "type": "enemy_hoardmaw",
+  "results": [
+   {
+    "dir": "right",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     3,
+     16,
+     9,
+     9,
+     14,
+     15
+    ],
+    "poses": 56
+   },
+   {
+    "dir": "downRight",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     3,
+     16,
+     7,
+     7,
+     15,
+     15
+    ],
+    "poses": 56
+   },
+   {
+    "dir": "down",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     3,
+     16,
+     7,
+     7,
+     15,
+     15
+    ],
+    "poses": 56
+   },
+   {
+    "dir": "upRight",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     7,
+     16,
+     10,
+     10,
+     16,
+     16
+    ],
+    "poses": 65
+   },
+   {
+    "dir": "up",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     7,
+     16,
+     8,
+     8,
+     16,
+     16
+    ],
+    "poses": 63
+   }
+  ]
+ },
+ {
+  "type": "enemy_hollow_stagling",
+  "results": [
+   {
+    "dir": "right",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     3,
+     16,
+     10,
+     10,
+     15,
+     16
+    ],
+    "poses": 59
+   },
+   {
+    "dir": "downRight",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     3,
+     16,
+     7,
+     7,
+     15,
+     15
+    ],
+    "poses": 56
+   },
+   {
+    "dir": "down",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     3,
+     16,
+     7,
+     7,
+     15,
+     15
+    ],
+    "poses": 56
+   },
+   {
+    "dir": "upRight",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     7,
+     16,
+     10,
+     10,
+     16,
+     16
+    ],
+    "poses": 65
+   },
+   {
+    "dir": "up",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     7,
+     16,
+     8,
+     8,
+     16,
+     16
+    ],
+    "poses": 63
+   }
+  ]
+ },
+ {
+  "type": "enemy_icebound_sentinel",
+  "results": [
+   {
+    "dir": "right",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     1,
+     7,
+     1,
+     1,
+     15,
+     15
+    ],
+    "poses": 29
+   },
+   {
+    "dir": "downRight",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     1,
+     7,
+     1,
+     1,
+     15,
+     15
+    ],
+    "poses": 29
+   },
+   {
+    "dir": "down",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     1,
+     7,
+     1,
+     1,
+     15,
+     15
+    ],
+    "poses": 29
+   },
+   {
+    "dir": "upRight",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     1,
+     7,
+     1,
+     1,
+     15,
+     15
+    ],
+    "poses": 29
+   },
+   {
+    "dir": "up",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     1,
+     7,
+     1,
+     1,
+     15,
+     15
+    ],
+    "poses": 29
+   }
+  ]
+ },
+ {
+  "type": "enemy_kobold_scout",
+  "results": [
+   {
+    "dir": "right",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     1,
+     7,
+     1,
+     1,
+     15,
+     15,
+     15
+    ],
+    "poses": 29
+   },
+   {
+    "dir": "downRight",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     1,
+     7,
+     1,
+     1,
+     15,
+     15,
+     15
+    ],
+    "poses": 29
+   },
+   {
+    "dir": "down",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     1,
+     7,
+     1,
+     1,
+     15,
+     15,
+     15
+    ],
+    "poses": 29
+   },
+   {
+    "dir": "upRight",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     1,
+     7,
+     1,
+     1,
+     15,
+     15,
+     15
+    ],
+    "poses": 29
+   },
+   {
+    "dir": "up",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     1,
+     7,
+     1,
+     1,
+     15,
+     15,
+     15
+    ],
+    "poses": 29
+   }
+  ]
+ },
+ {
+  "type": "enemy_kobold_sentry",
+  "results": [
+   {
+    "dir": "right",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     1,
+     7,
+     1,
+     1,
+     15,
+     15,
+     15
+    ],
+    "poses": 29
+   },
+   {
+    "dir": "downRight",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     1,
+     7,
+     1,
+     1,
+     15,
+     15,
+     15
+    ],
+    "poses": 29
+   },
+   {
+    "dir": "down",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     1,
+     7,
+     1,
+     1,
+     15,
+     15,
+     15
+    ],
+    "poses": 29
+   },
+   {
+    "dir": "upRight",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     1,
+     7,
+     1,
+     1,
+     15,
+     15,
+     15
+    ],
+    "poses": 29
+   },
+   {
+    "dir": "up",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     1,
+     7,
+     1,
+     1,
+     15,
+     15,
+     15
+    ],
+    "poses": 29
+   }
+  ]
+ },
+ {
+  "type": "enemy_kobold_trapmaster",
+  "results": [
+   {
+    "dir": "right",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     1,
+     7,
+     1,
+     1,
+     15,
+     15,
+     15
+    ],
+    "poses": 29
+   },
+   {
+    "dir": "downRight",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     1,
+     7,
+     1,
+     1,
+     15,
+     15,
+     15
+    ],
+    "poses": 29
+   },
+   {
+    "dir": "down",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     1,
+     7,
+     1,
+     1,
+     15,
+     15,
+     15
+    ],
+    "poses": 29
+   },
+   {
+    "dir": "upRight",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     1,
+     7,
+     1,
+     1,
+     15,
+     15,
+     15
+    ],
+    "poses": 29
+   },
+   {
+    "dir": "up",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     1,
+     7,
+     1,
+     1,
+     15,
+     15,
+     15
+    ],
+    "poses": 29
+   }
+  ]
+ },
+ {
+  "type": "enemy_lake_lurker",
+  "results": [
+   {
+    "dir": "right",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     3,
+     16,
+     10,
+     10,
+     15,
+     16
+    ],
+    "poses": 59
+   },
+   {
+    "dir": "downRight",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     3,
+     16,
+     7,
+     7,
+     15,
+     15
+    ],
+    "poses": 56
+   },
+   {
+    "dir": "down",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     3,
+     16,
+     7,
+     7,
+     15,
+     15
+    ],
+    "poses": 56
+   },
+   {
+    "dir": "upRight",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     7,
+     16,
+     10,
+     10,
+     16,
+     16
+    ],
+    "poses": 65
+   },
+   {
+    "dir": "up",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     7,
+     16,
+     8,
+     8,
+     16,
+     16
+    ],
+    "poses": 63
+   }
+  ]
+ },
+ {
+  "type": "enemy_lava_bulwark",
+  "results": [
+   {
+    "dir": "right",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     1,
+     7,
+     1,
+     1,
+     15,
+     15
+    ],
+    "poses": 29
+   },
+   {
+    "dir": "downRight",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     1,
+     7,
+     1,
+     1,
+     15,
+     15
+    ],
+    "poses": 29
+   },
+   {
+    "dir": "down",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     1,
+     7,
+     1,
+     1,
+     15,
+     15
+    ],
+    "poses": 29
+   },
+   {
+    "dir": "upRight",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     1,
+     7,
+     1,
+     1,
+     15,
+     15
+    ],
+    "poses": 29
+   },
+   {
+    "dir": "up",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     1,
+     7,
+     1,
+     1,
+     15,
+     15
+    ],
+    "poses": 29
+   }
+  ]
+ },
+ {
+  "type": "enemy_magma_slug",
+  "results": [
+   {
+    "dir": "right",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     3,
+     16,
+     8,
+     8,
+     13,
+     14
+    ],
+    "poses": 53
+   },
+   {
+    "dir": "downRight",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     3,
+     16,
+     7,
+     7,
+     15,
+     15
+    ],
+    "poses": 56
+   },
+   {
+    "dir": "down",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     3,
+     16,
+     7,
+     7,
+     15,
+     15
+    ],
+    "poses": 56
+   },
+   {
+    "dir": "upRight",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     3,
+     16,
+     7,
+     7,
+     15,
+     15
+    ],
+    "poses": 56
+   },
+   {
+    "dir": "up",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     3,
+     16,
+     7,
+     7,
+     15,
+     15
+    ],
+    "poses": 56
+   }
+  ]
+ },
+ {
+  "type": "enemy_meteor_ooze_king",
+  "results": [
+   {
+    "dir": "right",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     3,
+     16,
+     8,
+     8,
+     13,
+     14
+    ],
+    "poses": 53
+   },
+   {
+    "dir": "downRight",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     3,
+     16,
+     7,
+     7,
+     15,
+     15
+    ],
+    "poses": 56
+   },
+   {
+    "dir": "down",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     3,
+     16,
+     7,
+     7,
+     15,
+     15
+    ],
+    "poses": 56
+   },
+   {
+    "dir": "upRight",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     3,
+     16,
+     7,
+     7,
+     15,
+     15
+    ],
+    "poses": 56
+   },
+   {
+    "dir": "up",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     3,
+     16,
+     7,
+     7,
+     15,
+     15
+    ],
+    "poses": 56
+   }
+  ]
+ },
+ {
+  "type": "enemy_mindbound_thrall",
+  "results": [
+   {
+    "dir": "right",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     1,
+     7,
+     1,
+     1,
+     15,
+     15
+    ],
+    "poses": 29
+   },
+   {
+    "dir": "downRight",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     1,
+     7,
+     1,
+     1,
+     15,
+     15
+    ],
+    "poses": 29
+   },
+   {
+    "dir": "down",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     1,
+     7,
+     1,
+     1,
+     15,
+     15
+    ],
+    "poses": 29
+   },
+   {
+    "dir": "upRight",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     1,
+     7,
+     1,
+     1,
+     15,
+     15
+    ],
+    "poses": 29
+   },
+   {
+    "dir": "up",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     1,
+     7,
+     1,
+     1,
+     15,
+     15
+    ],
+    "poses": 29
+   }
+  ]
+ },
+ {
+  "type": "enemy_mirror_adept",
+  "results": [
+   {
+    "dir": "right",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     3,
+     16,
+     7,
+     7,
+     13,
+     13,
+     13,
+     15
+    ],
+    "poses": 51
+   },
+   {
+    "dir": "downRight",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     3,
+     16,
+     7,
+     7,
+     13,
+     13,
+     13,
+     15
+    ],
+    "poses": 51
+   },
+   {
+    "dir": "down",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     3,
+     16,
+     7,
+     7,
+     13,
+     13,
+     13,
+     15
+    ],
+    "poses": 51
+   },
+   {
+    "dir": "upRight",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     3,
+     16,
+     7,
+     7,
+     13,
+     13,
+     13,
+     15
+    ],
+    "poses": 51
+   },
+   {
+    "dir": "up",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     3,
+     16,
+     7,
+     7,
+     13,
+     13,
+     13,
+     15
+    ],
+    "poses": 51
+   }
+  ]
+ },
+ {
+  "type": "enemy_mirror_golem",
+  "results": [
+   {
+    "dir": "right",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     1,
+     7,
+     1,
+     1,
+     15,
+     15
+    ],
+    "poses": 29
+   },
+   {
+    "dir": "downRight",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     1,
+     7,
+     1,
+     1,
+     15,
+     15
+    ],
+    "poses": 29
+   },
+   {
+    "dir": "down",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     1,
+     7,
+     1,
+     1,
+     15,
+     15
+    ],
+    "poses": 29
+   },
+   {
+    "dir": "upRight",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     1,
+     7,
+     1,
+     1,
+     15,
+     15
+    ],
+    "poses": 29
+   },
+   {
+    "dir": "up",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     1,
+     7,
+     1,
+     1,
+     15,
+     15
+    ],
+    "poses": 29
+   }
+  ]
+ },
+ {
+  "type": "enemy_mirrorfin_shoal",
+  "results": [
+   {
+    "dir": "right",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     3,
+     7,
+     7,
+     7,
+     15,
+     15
+    ],
+    "poses": 29
+   },
+   {
+    "dir": "downRight",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     3,
+     7,
+     7,
+     7,
+     15,
+     15
+    ],
+    "poses": 29
+   },
+   {
+    "dir": "down",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     3,
+     7,
+     7,
+     7,
+     15,
+     15
+    ],
+    "poses": 29
+   },
+   {
+    "dir": "upRight",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     3,
+     7,
+     7,
+     7,
+     15,
+     15
+    ],
+    "poses": 29
+   },
+   {
+    "dir": "up",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     3,
+     7,
+     7,
+     7,
+     15,
+     15
+    ],
+    "poses": 29
+   }
+  ]
+ },
+ {
+  "type": "enemy_mossling",
+  "results": [
+   {
+    "dir": "right",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     16,
+     16,
+     16,
+     16,
+     16,
+     16
+    ],
+    "poses": 58
+   },
+   {
+    "dir": "downRight",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     16,
+     16,
+     16,
+     16,
+     16,
+     16
+    ],
+    "poses": 58
+   },
+   {
+    "dir": "down",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     16,
+     16,
+     16,
+     16,
+     16,
+     16
+    ],
+    "poses": 58
+   },
+   {
+    "dir": "upRight",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     16,
+     16,
+     16,
+     16,
+     16,
+     16
+    ],
+    "poses": 58
+   },
+   {
+    "dir": "up",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     16,
+     16,
+     16,
+     16,
+     16,
+     16
+    ],
+    "poses": 58
+   }
+  ]
+ },
+ {
+  "type": "enemy_mushroom_puffball",
+  "results": [
+   {
+    "dir": "right",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     3,
+     16,
+     8,
+     8,
+     13,
+     14
+    ],
+    "poses": 53
+   },
+   {
+    "dir": "downRight",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     16,
+     16,
+     16,
+     16,
+     16,
+     16
+    ],
+    "poses": 78
+   },
+   {
+    "dir": "down",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     16,
+     16,
+     16,
+     16,
+     16,
+     16
+    ],
+    "poses": 76
+   },
+   {
+    "dir": "upRight",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     16,
+     16,
+     16,
+     16,
+     16,
+     16
+    ],
+    "poses": 78
+   },
+   {
+    "dir": "up",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     16,
+     16,
+     16,
+     16,
+     16,
+     16
+    ],
+    "poses": 78
+   }
+  ]
+ },
+ {
+  "type": "enemy_mycelial_warden",
+  "results": [
+   {
+    "dir": "right",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     16,
+     16,
+     16,
+     16,
+     16,
+     16
+    ],
+    "poses": 58
+   },
+   {
+    "dir": "downRight",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     16,
+     16,
+     16,
+     16,
+     16,
+     16
+    ],
+    "poses": 58
+   },
+   {
+    "dir": "down",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     16,
+     16,
+     16,
+     16,
+     16,
+     16
+    ],
+    "poses": 58
+   },
+   {
+    "dir": "upRight",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     16,
+     16,
+     16,
+     16,
+     16,
+     16
+    ],
+    "poses": 58
+   },
+   {
+    "dir": "up",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     16,
+     16,
+     16,
+     16,
+     16,
+     16
+    ],
+    "poses": 58
+   }
+  ]
+ },
+ {
+  "type": "enemy_mycobulwark",
+  "results": [
+   {
+    "dir": "right",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     16,
+     16,
+     16,
+     16,
+     16,
+     16
+    ],
+    "poses": 58
+   },
+   {
+    "dir": "downRight",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     16,
+     16,
+     16,
+     16,
+     16,
+     16
+    ],
+    "poses": 58
+   },
+   {
+    "dir": "down",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     16,
+     16,
+     16,
+     16,
+     16,
+     16
+    ],
+    "poses": 58
+   },
+   {
+    "dir": "upRight",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     16,
+     16,
+     16,
+     16,
+     16,
+     16
+    ],
+    "poses": 58
+   },
+   {
+    "dir": "up",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     16,
+     16,
+     16,
+     16,
+     16,
+     16
+    ],
+    "poses": 58
+   }
+  ]
+ },
+ {
+  "type": "enemy_night_haunt",
+  "results": [
+   {
+    "dir": "right",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     3,
+     16,
+     7,
+     7,
+     13,
+     13
+    ],
+    "poses": 37
+   },
+   {
+    "dir": "downRight",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     3,
+     16,
+     7,
+     7,
+     13,
+     13
+    ],
+    "poses": 37
+   },
+   {
+    "dir": "down",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     3,
+     16,
+     7,
+     7,
+     13,
+     13
+    ],
+    "poses": 37
+   },
+   {
+    "dir": "upRight",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     3,
+     16,
+     7,
+     7,
+     13,
+     13
+    ],
+    "poses": 37
+   },
+   {
+    "dir": "up",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     3,
+     16,
+     7,
+     7,
+     13,
+     13
+    ],
+    "poses": 37
+   }
+  ]
+ },
+ {
+  "type": "enemy_ninrorin_echo_shade",
+  "results": [
+   {
+    "dir": "right",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     3,
+     16,
+     7,
+     7,
+     13,
+     13,
+     15
+    ],
+    "poses": 51
+   },
+   {
+    "dir": "downRight",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     3,
+     16,
+     7,
+     7,
+     13,
+     13,
+     15
+    ],
+    "poses": 51
+   },
+   {
+    "dir": "down",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     3,
+     16,
+     7,
+     7,
+     13,
+     13,
+     15
+    ],
+    "poses": 51
+   },
+   {
+    "dir": "upRight",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     3,
+     16,
+     7,
+     7,
+     13,
+     13,
+     15
+    ],
+    "poses": 51
+   },
+   {
+    "dir": "up",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     3,
+     16,
+     7,
+     7,
+     13,
+     13,
+     15
+    ],
+    "poses": 51
+   }
+  ]
+ },
+ {
+  "type": "enemy_ninrorin_echo_warrior",
+  "results": [
+   {
+    "dir": "right",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     1,
+     7,
+     1,
+     1,
+     15,
+     15
+    ],
+    "poses": 29
+   },
+   {
+    "dir": "downRight",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     1,
+     7,
+     1,
+     1,
+     15,
+     15
+    ],
+    "poses": 29
+   },
+   {
+    "dir": "down",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     1,
+     7,
+     1,
+     1,
+     15,
+     15
+    ],
+    "poses": 29
+   },
+   {
+    "dir": "upRight",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     1,
+     7,
+     1,
+     1,
+     15,
+     15
+    ],
+    "poses": 29
+   },
+   {
+    "dir": "up",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     1,
+     7,
+     1,
+     1,
+     15,
+     15
+    ],
+    "poses": 29
+   }
+  ]
+ },
+ {
+  "type": "enemy_ninrorin_phantom",
+  "results": [
+   {
+    "dir": "right",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     3,
+     16,
+     7,
+     7,
+     13,
+     13
+    ],
+    "poses": 37
+   },
+   {
+    "dir": "downRight",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     3,
+     16,
+     7,
+     7,
+     13,
+     13
+    ],
+    "poses": 37
+   },
+   {
+    "dir": "down",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     3,
+     16,
+     7,
+     7,
+     13,
+     13
+    ],
+    "poses": 37
+   },
+   {
+    "dir": "upRight",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     3,
+     16,
+     7,
+     7,
+     13,
+     13
+    ],
+    "poses": 37
+   },
+   {
+    "dir": "up",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     3,
+     16,
+     7,
+     7,
+     13,
+     13
+    ],
+    "poses": 37
+   }
+  ]
+ },
+ {
+  "type": "enemy_ninrorin_phasewalker",
+  "results": [
+   {
+    "dir": "right",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     3,
+     16,
+     7,
+     7,
+     13,
+     13,
+     13,
+     13
+    ],
+    "poses": 37
+   },
+   {
+    "dir": "downRight",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     3,
+     16,
+     7,
+     7,
+     13,
+     13,
+     13,
+     13
+    ],
+    "poses": 37
+   },
+   {
+    "dir": "down",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     3,
+     16,
+     7,
+     7,
+     13,
+     13,
+     13,
+     13
+    ],
+    "poses": 37
+   },
+   {
+    "dir": "upRight",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     3,
+     16,
+     7,
+     7,
+     13,
+     13,
+     13,
+     13
+    ],
+    "poses": 37
+   },
+   {
+    "dir": "up",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     3,
+     16,
+     7,
+     7,
+     13,
+     13,
+     13,
+     13
+    ],
+    "poses": 37
+   }
+  ]
+ },
+ {
+  "type": "enemy_ninrorin_void_acolyte",
+  "results": [
+   {
+    "dir": "right",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     3,
+     16,
+     7,
+     7,
+     13,
+     13,
+     15,
+     15
+    ],
+    "poses": 51
+   },
+   {
+    "dir": "downRight",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     3,
+     16,
+     7,
+     7,
+     13,
+     13,
+     15,
+     15
+    ],
+    "poses": 51
+   },
+   {
+    "dir": "down",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     3,
+     16,
+     7,
+     7,
+     13,
+     13,
+     15,
+     15
+    ],
+    "poses": 51
+   },
+   {
+    "dir": "upRight",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     3,
+     16,
+     7,
+     7,
+     13,
+     13,
+     15,
+     15
+    ],
+    "poses": 51
+   },
+   {
+    "dir": "up",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     3,
+     16,
+     7,
+     7,
+     13,
+     13,
+     15,
+     15
+    ],
+    "poses": 51
+   }
+  ]
+ },
+ {
+  "type": "enemy_ninrorin_void_knight",
+  "results": [
+   {
+    "dir": "right",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     1,
+     7,
+     1,
+     1,
+     15,
+     15
+    ],
+    "poses": 29
+   },
+   {
+    "dir": "downRight",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     1,
+     7,
+     1,
+     1,
+     15,
+     15
+    ],
+    "poses": 29
+   },
+   {
+    "dir": "down",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     1,
+     7,
+     1,
+     1,
+     15,
+     15
+    ],
+    "poses": 29
+   },
+   {
+    "dir": "upRight",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     1,
+     7,
+     1,
+     1,
+     15,
+     15
+    ],
+    "poses": 29
+   },
+   {
+    "dir": "up",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     1,
+     7,
+     1,
+     1,
+     15,
+     15
+    ],
+    "poses": 29
+   }
+  ]
+ },
+ {
+  "type": "enemy_ninrorin_void_sentinel",
+  "results": [
+   {
+    "dir": "right",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     1,
+     7,
+     1,
+     1,
+     15,
+     15
+    ],
+    "poses": 29
+   },
+   {
+    "dir": "downRight",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     1,
+     7,
+     1,
+     1,
+     15,
+     15
+    ],
+    "poses": 29
+   },
+   {
+    "dir": "down",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     1,
+     7,
+     1,
+     1,
+     15,
+     15
+    ],
+    "poses": 29
+   },
+   {
+    "dir": "upRight",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     1,
+     7,
+     1,
+     1,
+     15,
+     15
+    ],
+    "poses": 29
+   },
+   {
+    "dir": "up",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     1,
+     7,
+     1,
+     1,
+     15,
+     15
+    ],
+    "poses": 29
+   }
+  ]
+ },
+ {
+  "type": "enemy_nyx_moth",
+  "results": [
+   {
+    "dir": "right",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     8,
+     8,
+     10,
+     10,
+     16,
+     16
+    ],
+    "poses": 53
+   },
+   {
+    "dir": "downRight",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     7,
+     16,
+     8,
+     8,
+     16,
+     16
+    ],
+    "poses": 63
+   },
+   {
+    "dir": "down",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     7,
+     16,
+     8,
+     8,
+     16,
+     16
+    ],
+    "poses": 63
+   },
+   {
+    "dir": "upRight",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     7,
+     16,
+     10,
+     10,
+     16,
+     16
+    ],
+    "poses": 65
+   },
+   {
+    "dir": "up",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     7,
+     16,
+     8,
+     8,
+     16,
+     16
+    ],
+    "poses": 63
+   }
+  ]
+ },
+ {
+  "type": "enemy_nyx_shade_elemental",
+  "results": [
+   {
+    "dir": "right",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     16,
+     16,
+     16,
+     16,
+     16,
+     16
+    ],
+    "poses": 58
+   },
+   {
+    "dir": "downRight",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     16,
+     16,
+     16,
+     16,
+     16,
+     16
+    ],
+    "poses": 58
+   },
+   {
+    "dir": "down",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     16,
+     16,
+     16,
+     16,
+     16,
+     16
+    ],
+    "poses": 58
+   },
+   {
+    "dir": "upRight",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     16,
+     16,
+     16,
+     16,
+     16,
+     16
+    ],
+    "poses": 58
+   },
+   {
+    "dir": "up",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     16,
+     16,
+     16,
+     16,
+     16,
+     16
+    ],
+    "poses": 58
+   }
+  ]
+ },
+ {
+  "type": "enemy_oathless_shade",
+  "results": [
+   {
+    "dir": "right",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     1,
+     7,
+     1,
+     1,
+     15,
+     15
+    ],
+    "poses": 29
+   },
+   {
+    "dir": "downRight",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     1,
+     7,
+     1,
+     1,
+     15,
+     15
+    ],
+    "poses": 29
+   },
+   {
+    "dir": "down",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     1,
+     7,
+     1,
+     1,
+     15,
+     15
+    ],
+    "poses": 29
+   },
+   {
+    "dir": "upRight",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     1,
+     7,
+     1,
+     1,
+     15,
+     15
+    ],
+    "poses": 29
+   },
+   {
+    "dir": "up",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     1,
+     7,
+     1,
+     1,
+     15,
+     15
+    ],
+    "poses": 29
+   }
+  ]
+ },
+ {
+  "type": "enemy_orc_berserker",
+  "results": [
+   {
+    "dir": "right",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     1,
+     7,
+     1,
+     1,
+     15,
+     15
+    ],
+    "poses": 29
+   },
+   {
+    "dir": "downRight",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     1,
+     7,
+     1,
+     1,
+     15,
+     15
+    ],
+    "poses": 29
+   },
+   {
+    "dir": "down",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     1,
+     7,
+     1,
+     1,
+     15,
+     15
+    ],
+    "poses": 29
+   },
+   {
+    "dir": "upRight",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     1,
+     7,
+     1,
+     1,
+     15,
+     15
+    ],
+    "poses": 29
+   },
+   {
+    "dir": "up",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     1,
+     7,
+     1,
+     1,
+     15,
+     15
+    ],
+    "poses": 29
+   }
+  ]
+ },
+ {
+  "type": "enemy_orc_drummer",
+  "results": [
+   {
+    "dir": "right",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     1,
+     7,
+     1,
+     1,
+     15,
+     15
+    ],
+    "poses": 29
+   },
+   {
+    "dir": "downRight",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     1,
+     7,
+     1,
+     1,
+     15,
+     15
+    ],
+    "poses": 29
+   },
+   {
+    "dir": "down",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     1,
+     7,
+     1,
+     1,
+     15,
+     15
+    ],
+    "poses": 29
+   },
+   {
+    "dir": "upRight",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     1,
+     7,
+     1,
+     1,
+     15,
+     15
+    ],
+    "poses": 29
+   },
+   {
+    "dir": "up",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     1,
+     7,
+     1,
+     1,
+     15,
+     15
+    ],
+    "poses": 29
+   }
+  ]
+ },
+ {
+  "type": "enemy_orc_grunt",
+  "results": [
+   {
+    "dir": "right",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     1,
+     7,
+     1,
+     1,
+     15,
+     15
+    ],
+    "poses": 29
+   },
+   {
+    "dir": "downRight",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     1,
+     7,
+     1,
+     1,
+     15,
+     15
+    ],
+    "poses": 29
+   },
+   {
+    "dir": "down",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     1,
+     7,
+     1,
+     1,
+     15,
+     15
+    ],
+    "poses": 29
+   },
+   {
+    "dir": "upRight",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     1,
+     7,
+     1,
+     1,
+     15,
+     15
+    ],
+    "poses": 29
+   },
+   {
+    "dir": "up",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     1,
+     7,
+     1,
+     1,
+     15,
+     15
+    ],
+    "poses": 29
+   }
+  ]
+ },
+ {
+  "type": "enemy_orc_kaand_ashcaller",
+  "results": [
+   {
+    "dir": "right",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     1,
+     7,
+     1,
+     1,
+     15,
+     15
+    ],
+    "poses": 29
+   },
+   {
+    "dir": "downRight",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     1,
+     7,
+     1,
+     1,
+     15,
+     15
+    ],
+    "poses": 29
+   },
+   {
+    "dir": "down",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     1,
+     7,
+     1,
+     1,
+     15,
+     15
+    ],
+    "poses": 29
+   },
+   {
+    "dir": "upRight",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     1,
+     7,
+     1,
+     1,
+     15,
+     15
+    ],
+    "poses": 29
+   },
+   {
+    "dir": "up",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     1,
+     7,
+     1,
+     1,
+     15,
+     15
+    ],
+    "poses": 29
+   }
+  ]
+ },
+ {
+  "type": "enemy_orc_kaand_berserker",
+  "results": [
+   {
+    "dir": "right",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     1,
+     7,
+     1,
+     1,
+     15,
+     15
+    ],
+    "poses": 29
+   },
+   {
+    "dir": "downRight",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     1,
+     7,
+     1,
+     1,
+     15,
+     15
+    ],
+    "poses": 29
+   },
+   {
+    "dir": "down",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     1,
+     7,
+     1,
+     1,
+     15,
+     15
+    ],
+    "poses": 29
+   },
+   {
+    "dir": "upRight",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     1,
+     7,
+     1,
+     1,
+     15,
+     15
+    ],
+    "poses": 29
+   },
+   {
+    "dir": "up",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     1,
+     7,
+     1,
+     1,
+     15,
+     15
+    ],
+    "poses": 29
+   }
+  ]
+ },
+ {
+  "type": "enemy_orc_nyx_stalker",
+  "results": [
+   {
+    "dir": "right",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     1,
+     7,
+     1,
+     1,
+     15,
+     15
+    ],
+    "poses": 29
+   },
+   {
+    "dir": "downRight",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     1,
+     7,
+     1,
+     1,
+     15,
+     15
+    ],
+    "poses": 29
+   },
+   {
+    "dir": "down",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     1,
+     7,
+     1,
+     1,
+     15,
+     15
+    ],
+    "poses": 29
+   },
+   {
+    "dir": "upRight",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     1,
+     7,
+     1,
+     1,
+     15,
+     15
+    ],
+    "poses": 29
+   },
+   {
+    "dir": "up",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     1,
+     7,
+     1,
+     1,
+     15,
+     15
+    ],
+    "poses": 29
+   }
+  ]
+ },
+ {
+  "type": "enemy_orc_warlord",
+  "results": [
+   {
+    "dir": "right",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     1,
+     7,
+     1,
+     1,
+     15,
+     15
+    ],
+    "poses": 29
+   },
+   {
+    "dir": "downRight",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     1,
+     7,
+     1,
+     1,
+     15,
+     15
+    ],
+    "poses": 29
+   },
+   {
+    "dir": "down",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     1,
+     7,
+     1,
+     1,
+     15,
+     15
+    ],
+    "poses": 29
+   },
+   {
+    "dir": "upRight",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     1,
+     7,
+     1,
+     1,
+     15,
+     15
+    ],
+    "poses": 29
+   },
+   {
+    "dir": "up",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     1,
+     7,
+     1,
+     1,
+     15,
+     15
+    ],
+    "poses": 29
+   }
+  ]
+ },
+ {
+  "type": "enemy_packlord_ruvash",
+  "results": [
+   {
+    "dir": "right",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     1,
+     7,
+     1,
+     1,
+     15,
+     15
+    ],
+    "poses": 29
+   },
+   {
+    "dir": "downRight",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     1,
+     7,
+     1,
+     1,
+     15,
+     15
+    ],
+    "poses": 29
+   },
+   {
+    "dir": "down",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     1,
+     7,
+     1,
+     1,
+     15,
+     15
+    ],
+    "poses": 29
+   },
+   {
+    "dir": "upRight",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     1,
+     7,
+     1,
+     1,
+     15,
+     15
+    ],
+    "poses": 29
+   },
+   {
+    "dir": "up",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     1,
+     7,
+     1,
+     1,
+     15,
+     15
+    ],
+    "poses": 29
+   }
+  ]
+ },
+ {
+  "type": "enemy_pale_grub",
+  "results": [
+   {
+    "dir": "right",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     3,
+     16,
+     8,
+     8,
+     13,
+     14
+    ],
+    "poses": 53
+   },
+   {
+    "dir": "downRight",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     3,
+     16,
+     7,
+     7,
+     15,
+     15
+    ],
+    "poses": 56
+   },
+   {
+    "dir": "down",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     3,
+     16,
+     7,
+     7,
+     15,
+     15
+    ],
+    "poses": 56
+   },
+   {
+    "dir": "upRight",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     3,
+     16,
+     7,
+     7,
+     15,
+     15
+    ],
+    "poses": 56
+   },
+   {
+    "dir": "up",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     3,
+     16,
+     7,
+     7,
+     15,
+     15
+    ],
+    "poses": 56
+   }
+  ]
+ },
+ {
+  "type": "enemy_puzzle_golem",
+  "results": [
+   {
+    "dir": "right",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     1,
+     7,
+     1,
+     1,
+     15,
+     15
+    ],
+    "poses": 29
+   },
+   {
+    "dir": "downRight",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     1,
+     7,
+     1,
+     1,
+     15,
+     15
+    ],
+    "poses": 29
+   },
+   {
+    "dir": "down",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     1,
+     7,
+     1,
+     1,
+     15,
+     15
+    ],
+    "poses": 29
+   },
+   {
+    "dir": "upRight",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     1,
+     7,
+     1,
+     1,
+     15,
+     15
+    ],
+    "poses": 29
+   },
+   {
+    "dir": "up",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     1,
+     7,
+     1,
+     1,
+     15,
+     15
+    ],
+    "poses": 29
+   }
+  ]
+ },
+ {
+  "type": "enemy_reality_render",
+  "results": [
+   {
+    "dir": "right",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     16,
+     16,
+     16,
+     16,
+     16,
+     16
+    ],
+    "poses": 58
+   },
+   {
+    "dir": "downRight",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     16,
+     16,
+     16,
+     16,
+     16,
+     16
+    ],
+    "poses": 58
+   },
+   {
+    "dir": "down",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     16,
+     16,
+     16,
+     16,
+     16,
+     16
+    ],
+    "poses": 58
+   },
+   {
+    "dir": "upRight",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     16,
+     16,
+     16,
+     16,
+     16,
+     16
+    ],
+    "poses": 58
+   },
+   {
+    "dir": "up",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     16,
+     16,
+     16,
+     16,
+     16,
+     16
+    ],
+    "poses": 58
+   }
+  ]
+ },
+ {
+  "type": "enemy_rime_stalker",
+  "results": [
+   {
+    "dir": "right",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     3,
+     16,
+     10,
+     10,
+     15,
+     16
+    ],
+    "poses": 59
+   },
+   {
+    "dir": "downRight",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     3,
+     16,
+     7,
+     7,
+     15,
+     15
+    ],
+    "poses": 56
+   },
+   {
+    "dir": "down",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     3,
+     16,
+     7,
+     7,
+     15,
+     15
+    ],
+    "poses": 56
+   },
+   {
+    "dir": "upRight",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     7,
+     16,
+     10,
+     10,
+     16,
+     16
+    ],
+    "poses": 65
+   },
+   {
+    "dir": "up",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     7,
+     16,
+     8,
+     8,
+     16,
+     16
+    ],
+    "poses": 63
+   }
+  ]
+ },
+ {
+  "type": "enemy_rimelock_colossus",
+  "results": [
+   {
+    "dir": "right",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     1,
+     7,
+     1,
+     1,
+     15,
+     15
+    ],
+    "poses": 29
+   },
+   {
+    "dir": "downRight",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     1,
+     7,
+     1,
+     1,
+     15,
+     15
+    ],
+    "poses": 29
+   },
+   {
+    "dir": "down",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     1,
+     7,
+     1,
+     1,
+     15,
+     15
+    ],
+    "poses": 29
+   },
+   {
+    "dir": "upRight",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     1,
+     7,
+     1,
+     1,
+     15,
+     15
+    ],
+    "poses": 29
+   },
+   {
+    "dir": "up",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     1,
+     7,
+     1,
+     1,
+     15,
+     15
+    ],
+    "poses": 29
+   }
+  ]
+ },
+ {
+  "type": "enemy_roost_cave_bat",
+  "results": [
+   {
+    "dir": "right",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     8,
+     8,
+     10,
+     10,
+     16,
+     16
+    ],
+    "poses": 53
+   },
+   {
+    "dir": "downRight",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     7,
+     16,
+     8,
+     8,
+     16,
+     16
+    ],
+    "poses": 63
+   },
+   {
+    "dir": "down",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     7,
+     16,
+     8,
+     8,
+     16,
+     16
+    ],
+    "poses": 63
+   },
+   {
+    "dir": "upRight",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     7,
+     16,
+     10,
+     10,
+     16,
+     16
+    ],
+    "poses": 65
+   },
+   {
+    "dir": "up",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     7,
+     16,
+     8,
+     8,
+     16,
+     16
+    ],
+    "poses": 63
+   }
+  ]
+ },
+ {
+  "type": "enemy_rootsnare",
+  "results": [
+   {
+    "dir": "right",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     16,
+     16,
+     16,
+     16,
+     16,
+     16
+    ],
+    "poses": 58
+   },
+   {
+    "dir": "downRight",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     16,
+     16,
+     16,
+     16,
+     16,
+     16
+    ],
+    "poses": 58
+   },
+   {
+    "dir": "down",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     16,
+     16,
+     16,
+     16,
+     16,
+     16
+    ],
+    "poses": 58
+   },
+   {
+    "dir": "upRight",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     16,
+     16,
+     16,
+     16,
+     16,
+     16
+    ],
+    "poses": 58
+   },
+   {
+    "dir": "up",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     16,
+     16,
+     16,
+     16,
+     16,
+     16
+    ],
+    "poses": 58
+   }
+  ]
+ },
+ {
+  "type": "enemy_rot_beetle",
+  "results": [
+   {
+    "dir": "right",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     3,
+     7,
+     8,
+     8,
+     13,
+     14
+    ],
+    "poses": 43
+   },
+   {
+    "dir": "downRight",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     16,
+     16,
+     16,
+     16,
+     16,
+     16
+    ],
+    "poses": 78
+   },
+   {
+    "dir": "down",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     16,
+     16,
+     16,
+     16,
+     16,
+     16
+    ],
+    "poses": 76
+   },
+   {
+    "dir": "upRight",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     16,
+     16,
+     16,
+     16,
+     16,
+     16
+    ],
+    "poses": 78
+   },
+   {
+    "dir": "up",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     16,
+     16,
+     16,
+     16,
+     16,
+     16
+    ],
+    "poses": 78
+   }
+  ]
+ },
+ {
+  "type": "enemy_rotcap_cluster",
+  "results": [
+   {
+    "dir": "right",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     16,
+     16,
+     16,
+     16,
+     16,
+     16
+    ],
+    "poses": 58
+   },
+   {
+    "dir": "downRight",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     16,
+     16,
+     16,
+     16,
+     16,
+     16
+    ],
+    "poses": 58
+   },
+   {
+    "dir": "down",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     16,
+     16,
+     16,
+     16,
+     16,
+     16
+    ],
+    "poses": 58
+   },
+   {
+    "dir": "upRight",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     16,
+     16,
+     16,
+     16,
+     16,
+     16
+    ],
+    "poses": 58
+   },
+   {
+    "dir": "up",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     16,
+     16,
+     16,
+     16,
+     16,
+     16
+    ],
+    "poses": 58
+   }
+  ]
+ },
+ {
+  "type": "enemy_ruin_warden",
+  "results": [
+   {
+    "dir": "right",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     1,
+     7,
+     1,
+     1,
+     15,
+     15
+    ],
+    "poses": 29
+   },
+   {
+    "dir": "downRight",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     1,
+     7,
+     1,
+     1,
+     15,
+     15
+    ],
+    "poses": 29
+   },
+   {
+    "dir": "down",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     1,
+     7,
+     1,
+     1,
+     15,
+     15
+    ],
+    "poses": 29
+   },
+   {
+    "dir": "upRight",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     1,
+     7,
+     1,
+     1,
+     15,
+     15
+    ],
+    "poses": 29
+   },
+   {
+    "dir": "up",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     1,
+     7,
+     1,
+     1,
+     15,
+     15
+    ],
+    "poses": 29
+   }
+  ]
+ },
+ {
+  "type": "enemy_rune_sentry_mk2",
+  "results": [
+   {
+    "dir": "right",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     1,
+     7,
+     1,
+     1,
+     15,
+     15
+    ],
+    "poses": 29
+   },
+   {
+    "dir": "downRight",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     1,
+     7,
+     1,
+     1,
+     15,
+     15
+    ],
+    "poses": 29
+   },
+   {
+    "dir": "down",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     1,
+     7,
+     1,
+     1,
+     15,
+     15
+    ],
+    "poses": 29
+   },
+   {
+    "dir": "upRight",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     1,
+     7,
+     1,
+     1,
+     15,
+     15
+    ],
+    "poses": 29
+   },
+   {
+    "dir": "up",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     1,
+     7,
+     1,
+     1,
+     15,
+     15
+    ],
+    "poses": 29
+   }
+  ]
+ },
+ {
+  "type": "enemy_rune_shard",
+  "results": [
+   {
+    "dir": "right",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     10,
+     13,
+     13,
+     13,
+     16,
+     16
+    ],
+    "poses": 55
+   },
+   {
+    "dir": "downRight",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     10,
+     13,
+     13,
+     13,
+     16,
+     16
+    ],
+    "poses": 55
+   },
+   {
+    "dir": "down",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     10,
+     13,
+     13,
+     13,
+     16,
+     16
+    ],
+    "poses": 55
+   },
+   {
+    "dir": "upRight",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     10,
+     13,
+     13,
+     13,
+     16,
+     16
+    ],
+    "poses": 55
+   },
+   {
+    "dir": "up",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     10,
+     13,
+     13,
+     13,
+     16,
+     16
+    ],
+    "poses": 55
+   }
+  ]
+ },
+ {
+  "type": "enemy_runic_warbeast",
+  "results": [
+   {
+    "dir": "right",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     3,
+     16,
+     10,
+     10,
+     15,
+     16
+    ],
+    "poses": 59
+   },
+   {
+    "dir": "downRight",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     3,
+     16,
+     7,
+     7,
+     15,
+     15
+    ],
+    "poses": 56
+   },
+   {
+    "dir": "down",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     3,
+     16,
+     7,
+     7,
+     15,
+     15
+    ],
+    "poses": 56
+   },
+   {
+    "dir": "upRight",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     7,
+     16,
+     10,
+     10,
+     16,
+     16
+    ],
+    "poses": 65
+   },
+   {
+    "dir": "up",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     7,
+     16,
+     8,
+     8,
+     16,
+     16
+    ],
+    "poses": 63
+   }
+  ]
+ },
+ {
+  "type": "enemy_scorched_cultist",
+  "results": [
+   {
+    "dir": "right",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     1,
+     7,
+     1,
+     1,
+     15,
+     15,
+     15
+    ],
+    "poses": 29
+   },
+   {
+    "dir": "downRight",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     1,
+     7,
+     1,
+     1,
+     15,
+     15,
+     15
+    ],
+    "poses": 29
+   },
+   {
+    "dir": "down",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     1,
+     7,
+     1,
+     1,
+     15,
+     15,
+     15
+    ],
+    "poses": 29
+   },
+   {
+    "dir": "upRight",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     1,
+     7,
+     1,
+     1,
+     15,
+     15,
+     15
+    ],
+    "poses": 29
+   },
+   {
+    "dir": "up",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     1,
+     7,
+     1,
+     1,
+     15,
+     15,
+     15
+    ],
+    "poses": 29
+   }
+  ]
+ },
+ {
+  "type": "enemy_scrounger_king",
+  "results": [
+   {
+    "dir": "right",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     1,
+     7,
+     1,
+     1,
+     15,
+     15
+    ],
+    "poses": 29
+   },
+   {
+    "dir": "downRight",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     1,
+     7,
+     1,
+     1,
+     15,
+     15
+    ],
+    "poses": 29
+   },
+   {
+    "dir": "down",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     1,
+     7,
+     1,
+     1,
+     15,
+     15
+    ],
+    "poses": 29
+   },
+   {
+    "dir": "upRight",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     1,
+     7,
+     1,
+     1,
+     15,
+     15
+    ],
+    "poses": 29
+   },
+   {
+    "dir": "up",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     1,
+     7,
+     1,
+     1,
+     15,
+     15
+    ],
+    "poses": 29
+   }
+  ]
+ },
+ {
+  "type": "enemy_sealed_knight",
+  "results": [
+   {
+    "dir": "right",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     1,
+     7,
+     1,
+     1,
+     15,
+     15
+    ],
+    "poses": 29
+   },
+   {
+    "dir": "downRight",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     1,
+     7,
+     1,
+     1,
+     15,
+     15
+    ],
+    "poses": 29
+   },
+   {
+    "dir": "down",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     1,
+     7,
+     1,
+     1,
+     15,
+     15
+    ],
+    "poses": 29
+   },
+   {
+    "dir": "upRight",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     1,
+     7,
+     1,
+     1,
+     15,
+     15
+    ],
+    "poses": 29
+   },
+   {
+    "dir": "up",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     1,
+     7,
+     1,
+     1,
+     15,
+     15
+    ],
+    "poses": 29
+   }
+  ]
+ },
+ {
+  "type": "enemy_sealed_observer",
+  "results": [
+   {
+    "dir": "right",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     10,
+     13,
+     13,
+     13,
+     16,
+     16
+    ],
+    "poses": 48
+   },
+   {
+    "dir": "downRight",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     10,
+     13,
+     13,
+     13,
+     16,
+     16
+    ],
+    "poses": 48
+   },
+   {
+    "dir": "down",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     10,
+     13,
+     13,
+     13,
+     16,
+     16
+    ],
+    "poses": 48
+   },
+   {
+    "dir": "upRight",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     10,
+     13,
+     13,
+     13,
+     16,
+     16
+    ],
+    "poses": 48
+   },
+   {
+    "dir": "up",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     10,
+     13,
+     13,
+     13,
+     16,
+     16
+    ],
+    "poses": 48
+   }
+  ]
+ },
+ {
+  "type": "enemy_shadow_sentinel",
+  "results": [
+   {
+    "dir": "right",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     1,
+     7,
+     1,
+     1,
+     15,
+     15
+    ],
+    "poses": 29
+   },
+   {
+    "dir": "downRight",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     1,
+     7,
+     1,
+     1,
+     15,
+     15
+    ],
+    "poses": 29
+   },
+   {
+    "dir": "down",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     1,
+     7,
+     1,
+     1,
+     15,
+     15
+    ],
+    "poses": 29
+   },
+   {
+    "dir": "upRight",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     1,
+     7,
+     1,
+     1,
+     15,
+     15
+    ],
+    "poses": 29
+   },
+   {
+    "dir": "up",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     1,
+     7,
+     1,
+     1,
+     15,
+     15
+    ],
+    "poses": 29
+   }
+  ]
+ },
+ {
+  "type": "enemy_silence_warden",
+  "results": [
+   {
+    "dir": "right",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     1,
+     7,
+     1,
+     1,
+     15,
+     15
+    ],
+    "poses": 29
+   },
+   {
+    "dir": "downRight",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     1,
+     7,
+     1,
+     1,
+     15,
+     15
+    ],
+    "poses": 29
+   },
+   {
+    "dir": "down",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     1,
+     7,
+     1,
+     1,
+     15,
+     15
+    ],
+    "poses": 29
+   },
+   {
+    "dir": "upRight",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     1,
+     7,
+     1,
+     1,
+     15,
+     15
+    ],
+    "poses": 29
+   },
+   {
+    "dir": "up",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     1,
+     7,
+     1,
+     1,
+     15,
+     15
+    ],
+    "poses": 29
+   }
+  ]
+ },
+ {
+  "type": "enemy_spore_amalgam",
+  "results": [
+   {
+    "dir": "right",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     16,
+     16,
+     16,
+     16,
+     16,
+     16
+    ],
+    "poses": 58
+   },
+   {
+    "dir": "downRight",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     16,
+     16,
+     16,
+     16,
+     16,
+     16
+    ],
+    "poses": 58
+   },
+   {
+    "dir": "down",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     16,
+     16,
+     16,
+     16,
+     16,
+     16
+    ],
+    "poses": 58
+   },
+   {
+    "dir": "upRight",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     16,
+     16,
+     16,
+     16,
+     16,
+     16
+    ],
+    "poses": 58
+   },
+   {
+    "dir": "up",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     16,
+     16,
+     16,
+     16,
+     16,
+     16
+    ],
+    "poses": 58
+   }
+  ]
+ },
+ {
+  "type": "enemy_spore_crawler",
+  "results": [
+   {
+    "dir": "right",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     3,
+     16,
+     8,
+     8,
+     13,
+     14
+    ],
+    "poses": 53
+   },
+   {
+    "dir": "downRight",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     16,
+     16,
+     16,
+     16,
+     16,
+     16
+    ],
+    "poses": 78
+   },
+   {
+    "dir": "down",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     16,
+     16,
+     16,
+     16,
+     16,
+     16
+    ],
+    "poses": 76
+   },
+   {
+    "dir": "upRight",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     16,
+     16,
+     16,
+     16,
+     16,
+     16
+    ],
+    "poses": 78
+   },
+   {
+    "dir": "up",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     16,
+     16,
+     16,
+     16,
+     16,
+     16
+    ],
+    "poses": 78
+   }
+  ]
+ },
+ {
+  "type": "enemy_spore_imp",
+  "results": [
+   {
+    "dir": "right",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     15,
+     15,
+     16,
+     16,
+     16,
+     16
+    ],
+    "poses": 56
+   },
+   {
+    "dir": "downRight",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     15,
+     15,
+     16,
+     16,
+     16,
+     16
+    ],
+    "poses": 56
+   },
+   {
+    "dir": "down",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     15,
+     15,
+     16,
+     16,
+     16,
+     16
+    ],
+    "poses": 56
+   },
+   {
+    "dir": "upRight",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     15,
+     15,
+     16,
+     16,
+     16,
+     16
+    ],
+    "poses": 56
+   },
+   {
+    "dir": "up",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     15,
+     15,
+     16,
+     16,
+     16,
+     16
+    ],
+    "poses": 56
+   }
+  ]
+ },
+ {
+  "type": "enemy_starfall_remnant",
+  "results": [
+   {
+    "dir": "right",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     10,
+     13,
+     13,
+     13,
+     16,
+     16,
+     16
+    ],
+    "poses": 55
+   },
+   {
+    "dir": "downRight",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     10,
+     13,
+     13,
+     13,
+     16,
+     16,
+     16
+    ],
+    "poses": 55
+   },
+   {
+    "dir": "down",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     10,
+     13,
+     13,
+     13,
+     16,
+     16,
+     16
+    ],
+    "poses": 55
+   },
+   {
+    "dir": "upRight",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     10,
+     13,
+     13,
+     13,
+     16,
+     16,
+     16
+    ],
+    "poses": 55
+   },
+   {
+    "dir": "up",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     10,
+     13,
+     13,
+     13,
+     16,
+     16,
+     16
+    ],
+    "poses": 55
+   }
+  ]
+ },
+ {
+  "type": "enemy_steam_golem_proto",
+  "results": [
+   {
+    "dir": "right",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     1,
+     7,
+     1,
+     1,
+     15,
+     15
+    ],
+    "poses": 29
+   },
+   {
+    "dir": "downRight",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     1,
+     7,
+     1,
+     1,
+     15,
+     15
+    ],
+    "poses": 29
+   },
+   {
+    "dir": "down",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     1,
+     7,
+     1,
+     1,
+     15,
+     15
+    ],
+    "poses": 29
+   },
+   {
+    "dir": "upRight",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     1,
+     7,
+     1,
+     1,
+     15,
+     15
+    ],
+    "poses": 29
+   },
+   {
+    "dir": "up",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     1,
+     7,
+     1,
+     1,
+     15,
+     15
+    ],
+    "poses": 29
+   }
+  ]
+ },
+ {
+  "type": "enemy_stone_burrower",
+  "results": [
+   {
+    "dir": "right",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     3,
+     16,
+     10,
+     10,
+     15,
+     16
+    ],
+    "poses": 59
+   },
+   {
+    "dir": "downRight",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     3,
+     16,
+     7,
+     7,
+     15,
+     15
+    ],
+    "poses": 56
+   },
+   {
+    "dir": "down",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     3,
+     16,
+     7,
+     7,
+     15,
+     15
+    ],
+    "poses": 56
+   },
+   {
+    "dir": "upRight",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     7,
+     16,
+     10,
+     10,
+     16,
+     16
+    ],
+    "poses": 65
+   },
+   {
+    "dir": "up",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     7,
+     16,
+     8,
+     8,
+     16,
+     16
+    ],
+    "poses": 63
+   }
+  ]
+ },
+ {
+  "type": "enemy_stone_rat",
+  "results": [
+   {
+    "dir": "right",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     3,
+     16,
+     9,
+     9,
+     14,
+     15
+    ],
+    "poses": 56
+   },
+   {
+    "dir": "downRight",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     3,
+     16,
+     7,
+     7,
+     15,
+     15
+    ],
+    "poses": 56
+   },
+   {
+    "dir": "down",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     3,
+     16,
+     7,
+     7,
+     15,
+     15
+    ],
+    "poses": 56
+   },
+   {
+    "dir": "upRight",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     7,
+     16,
+     10,
+     10,
+     16,
+     16
+    ],
+    "poses": 65
+   },
+   {
+    "dir": "up",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     7,
+     16,
+     8,
+     8,
+     16,
+     16
+    ],
+    "poses": 63
+   }
+  ]
+ },
+ {
+  "type": "enemy_sulfur_wyrmling",
+  "results": [
+   {
+    "dir": "right",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     7,
+     16,
+     10,
+     10,
+     16,
+     16,
+     16
+    ],
+    "poses": 64
+   },
+   {
+    "dir": "downRight",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     7,
+     16,
+     8,
+     8,
+     16,
+     16,
+     16
+    ],
+    "poses": 63
+   },
+   {
+    "dir": "down",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     7,
+     16,
+     8,
+     8,
+     16,
+     16,
+     16
+    ],
+    "poses": 63
+   },
+   {
+    "dir": "upRight",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     7,
+     16,
+     10,
+     10,
+     16,
+     16,
+     16
+    ],
+    "poses": 65
+   },
+   {
+    "dir": "up",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     7,
+     16,
+     8,
+     8,
+     16,
+     16,
+     16
+    ],
+    "poses": 63
+   }
+  ]
+ },
+ {
+  "type": "enemy_thorn_archer",
+  "results": [
+   {
+    "dir": "right",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     1,
+     7,
+     1,
+     1,
+     15,
+     15
+    ],
+    "poses": 29
+   },
+   {
+    "dir": "downRight",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     1,
+     7,
+     1,
+     1,
+     15,
+     15
+    ],
+    "poses": 29
+   },
+   {
+    "dir": "down",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     1,
+     7,
+     1,
+     1,
+     15,
+     15
+    ],
+    "poses": 29
+   },
+   {
+    "dir": "upRight",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     1,
+     7,
+     1,
+     1,
+     15,
+     15
+    ],
+    "poses": 29
+   },
+   {
+    "dir": "up",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     1,
+     7,
+     1,
+     1,
+     15,
+     15
+    ],
+    "poses": 29
+   }
+  ]
+ },
+ {
+  "type": "enemy_undead_lich_acolyte",
+  "results": [
+   {
+    "dir": "right",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     3,
+     16,
+     7,
+     7,
+     13,
+     15,
+     13
+    ],
+    "poses": 51
+   },
+   {
+    "dir": "downRight",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     3,
+     16,
+     7,
+     7,
+     13,
+     15,
+     13
+    ],
+    "poses": 51
+   },
+   {
+    "dir": "down",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     3,
+     16,
+     7,
+     7,
+     13,
+     15,
+     13
+    ],
+    "poses": 51
+   },
+   {
+    "dir": "upRight",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     3,
+     16,
+     7,
+     7,
+     13,
+     15,
+     13
+    ],
+    "poses": 51
+   },
+   {
+    "dir": "up",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     3,
+     16,
+     7,
+     7,
+     13,
+     15,
+     13
+    ],
+    "poses": 51
+   }
+  ]
+ },
+ {
+  "type": "enemy_undead_shambler",
+  "results": [
+   {
+    "dir": "right",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     1,
+     7,
+     1,
+     1,
+     15,
+     15
+    ],
+    "poses": 29
+   },
+   {
+    "dir": "downRight",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     1,
+     7,
+     1,
+     1,
+     15,
+     15
+    ],
+    "poses": 29
+   },
+   {
+    "dir": "down",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     1,
+     7,
+     1,
+     1,
+     15,
+     15
+    ],
+    "poses": 29
+   },
+   {
+    "dir": "upRight",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     1,
+     7,
+     1,
+     1,
+     15,
+     15
+    ],
+    "poses": 29
+   },
+   {
+    "dir": "up",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     1,
+     7,
+     1,
+     1,
+     15,
+     15
+    ],
+    "poses": 29
+   }
+  ]
+ },
+ {
+  "type": "enemy_veilkin_blademaster",
+  "results": [
+   {
+    "dir": "right",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     1,
+     7,
+     1,
+     1,
+     15,
+     15,
+     15,
+     15
+    ],
+    "poses": 29
+   },
+   {
+    "dir": "downRight",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     1,
+     7,
+     1,
+     1,
+     15,
+     15,
+     15,
+     15
+    ],
+    "poses": 29
+   },
+   {
+    "dir": "down",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     1,
+     7,
+     1,
+     1,
+     15,
+     15,
+     15,
+     15
+    ],
+    "poses": 29
+   },
+   {
+    "dir": "upRight",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     1,
+     7,
+     1,
+     1,
+     15,
+     15,
+     15,
+     15
+    ],
+    "poses": 29
+   },
+   {
+    "dir": "up",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     1,
+     7,
+     1,
+     1,
+     15,
+     15,
+     15,
+     15
+    ],
+    "poses": 29
+   }
+  ]
+ },
+ {
+  "type": "enemy_veilkin_iceblade",
+  "results": [
+   {
+    "dir": "right",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     1,
+     7,
+     1,
+     1,
+     15,
+     15
+    ],
+    "poses": 29
+   },
+   {
+    "dir": "downRight",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     1,
+     7,
+     1,
+     1,
+     15,
+     15
+    ],
+    "poses": 29
+   },
+   {
+    "dir": "down",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     1,
+     7,
+     1,
+     1,
+     15,
+     15
+    ],
+    "poses": 29
+   },
+   {
+    "dir": "upRight",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     1,
+     7,
+     1,
+     1,
+     15,
+     15
+    ],
+    "poses": 29
+   },
+   {
+    "dir": "up",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     1,
+     7,
+     1,
+     1,
+     15,
+     15
+    ],
+    "poses": 29
+   }
+  ]
+ },
+ {
+  "type": "enemy_veilkin_pyrecaller",
+  "results": [
+   {
+    "dir": "right",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     1,
+     7,
+     1,
+     1,
+     15,
+     15,
+     15
+    ],
+    "poses": 29
+   },
+   {
+    "dir": "downRight",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     1,
+     7,
+     1,
+     1,
+     15,
+     15,
+     15
+    ],
+    "poses": 29
+   },
+   {
+    "dir": "down",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     1,
+     7,
+     1,
+     1,
+     15,
+     15,
+     15
+    ],
+    "poses": 29
+   },
+   {
+    "dir": "upRight",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     1,
+     7,
+     1,
+     1,
+     15,
+     15,
+     15
+    ],
+    "poses": 29
+   },
+   {
+    "dir": "up",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     1,
+     7,
+     1,
+     1,
+     15,
+     15,
+     15
+    ],
+    "poses": 29
+   }
+  ]
+ },
+ {
+  "type": "enemy_veilkin_pyromancer",
+  "results": [
+   {
+    "dir": "right",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     3,
+     16,
+     7,
+     7,
+     13,
+     15,
+     13
+    ],
+    "poses": 51
+   },
+   {
+    "dir": "downRight",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     3,
+     16,
+     7,
+     7,
+     13,
+     15,
+     13
+    ],
+    "poses": 51
+   },
+   {
+    "dir": "down",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     3,
+     16,
+     7,
+     7,
+     13,
+     15,
+     13
+    ],
+    "poses": 51
+   },
+   {
+    "dir": "upRight",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     3,
+     16,
+     7,
+     7,
+     13,
+     15,
+     13
+    ],
+    "poses": 51
+   },
+   {
+    "dir": "up",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     3,
+     16,
+     7,
+     7,
+     13,
+     15,
+     13
+    ],
+    "poses": 51
+   }
+  ]
+ },
+ {
+  "type": "enemy_veilkin_skirmisher",
+  "results": [
+   {
+    "dir": "right",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     1,
+     7,
+     1,
+     1,
+     15,
+     15
+    ],
+    "poses": 29
+   },
+   {
+    "dir": "downRight",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     1,
+     7,
+     1,
+     1,
+     15,
+     15
+    ],
+    "poses": 29
+   },
+   {
+    "dir": "down",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     1,
+     7,
+     1,
+     1,
+     15,
+     15
+    ],
+    "poses": 29
+   },
+   {
+    "dir": "upRight",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     1,
+     7,
+     1,
+     1,
+     15,
+     15
+    ],
+    "poses": 29
+   },
+   {
+    "dir": "up",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     1,
+     7,
+     1,
+     1,
+     15,
+     15
+    ],
+    "poses": 29
+   }
+  ]
+ },
+ {
+  "type": "enemy_veilkin_voidassassin",
+  "results": [
+   {
+    "dir": "right",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     1,
+     7,
+     1,
+     1,
+     15,
+     15
+    ],
+    "poses": 29
+   },
+   {
+    "dir": "downRight",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     1,
+     7,
+     1,
+     1,
+     15,
+     15
+    ],
+    "poses": 29
+   },
+   {
+    "dir": "down",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     1,
+     7,
+     1,
+     1,
+     15,
+     15
+    ],
+    "poses": 29
+   },
+   {
+    "dir": "upRight",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     1,
+     7,
+     1,
+     1,
+     15,
+     15
+    ],
+    "poses": 29
+   },
+   {
+    "dir": "up",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     1,
+     7,
+     1,
+     1,
+     15,
+     15
+    ],
+    "poses": 29
+   }
+  ]
+ },
+ {
+  "type": "enemy_veilkin_voidknight",
+  "results": [
+   {
+    "dir": "right",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     1,
+     7,
+     1,
+     1,
+     15,
+     15
+    ],
+    "poses": 29
+   },
+   {
+    "dir": "downRight",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     1,
+     7,
+     1,
+     1,
+     15,
+     15
+    ],
+    "poses": 29
+   },
+   {
+    "dir": "down",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     1,
+     7,
+     1,
+     1,
+     15,
+     15
+    ],
+    "poses": 29
+   },
+   {
+    "dir": "upRight",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     1,
+     7,
+     1,
+     1,
+     15,
+     15
+    ],
+    "poses": 29
+   },
+   {
+    "dir": "up",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     1,
+     7,
+     1,
+     1,
+     15,
+     15
+    ],
+    "poses": 29
+   }
+  ]
+ },
+ {
+  "type": "enemy_veilkin_witch",
+  "results": [
+   {
+    "dir": "right",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     3,
+     16,
+     7,
+     7,
+     13,
+     15,
+     13
+    ],
+    "poses": 51
+   },
+   {
+    "dir": "downRight",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     3,
+     16,
+     7,
+     7,
+     13,
+     15,
+     13
+    ],
+    "poses": 51
+   },
+   {
+    "dir": "down",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     3,
+     16,
+     7,
+     7,
+     13,
+     15,
+     13
+    ],
+    "poses": 51
+   },
+   {
+    "dir": "upRight",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     3,
+     16,
+     7,
+     7,
+     13,
+     15,
+     13
+    ],
+    "poses": 51
+   },
+   {
+    "dir": "up",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     3,
+     16,
+     7,
+     7,
+     13,
+     15,
+     13
+    ],
+    "poses": 51
+   }
+  ]
+ },
+ {
+  "type": "enemy_verdant_mite",
+  "results": [
+   {
+    "dir": "right",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     3,
+     7,
+     8,
+     8,
+     13,
+     14
+    ],
+    "poses": 43
+   },
+   {
+    "dir": "downRight",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     16,
+     16,
+     16,
+     16,
+     16,
+     16
+    ],
+    "poses": 78
+   },
+   {
+    "dir": "down",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     16,
+     16,
+     16,
+     16,
+     16,
+     16
+    ],
+    "poses": 76
+   },
+   {
+    "dir": "upRight",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     16,
+     16,
+     16,
+     16,
+     16,
+     16
+    ],
+    "poses": 78
+   },
+   {
+    "dir": "up",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     16,
+     16,
+     16,
+     16,
+     16,
+     16
+    ],
+    "poses": 78
+   }
+  ]
+ },
+ {
+  "type": "enemy_void_brood_larva",
+  "results": [
+   {
+    "dir": "right",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     3,
+     16,
+     8,
+     8,
+     13,
+     14
+    ],
+    "poses": 53
+   },
+   {
+    "dir": "downRight",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     3,
+     16,
+     7,
+     7,
+     15,
+     15
+    ],
+    "poses": 56
+   },
+   {
+    "dir": "down",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     3,
+     16,
+     7,
+     7,
+     15,
+     15
+    ],
+    "poses": 56
+   },
+   {
+    "dir": "upRight",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     3,
+     16,
+     7,
+     7,
+     15,
+     15
+    ],
+    "poses": 56
+   },
+   {
+    "dir": "up",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     3,
+     16,
+     7,
+     7,
+     15,
+     15
+    ],
+    "poses": 56
+   }
+  ]
+ },
+ {
+  "type": "enemy_void_herald",
+  "results": [
+   {
+    "dir": "right",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     1,
+     7,
+     1,
+     1,
+     15,
+     15,
+     15,
+     15
+    ],
+    "poses": 29
+   },
+   {
+    "dir": "downRight",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     1,
+     7,
+     1,
+     1,
+     15,
+     15,
+     15,
+     15
+    ],
+    "poses": 29
+   },
+   {
+    "dir": "down",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     1,
+     7,
+     1,
+     1,
+     15,
+     15,
+     15,
+     15
+    ],
+    "poses": 29
+   },
+   {
+    "dir": "upRight",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     1,
+     7,
+     1,
+     1,
+     15,
+     15,
+     15,
+     15
+    ],
+    "poses": 29
+   },
+   {
+    "dir": "up",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     1,
+     7,
+     1,
+     1,
+     15,
+     15,
+     15,
+     15
+    ],
+    "poses": 29
+   }
+  ]
+ },
+ {
+  "type": "enemy_void_husk",
+  "results": [
+   {
+    "dir": "right",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     1,
+     7,
+     1,
+     1,
+     15,
+     15
+    ],
+    "poses": 29
+   },
+   {
+    "dir": "downRight",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     1,
+     7,
+     1,
+     1,
+     15,
+     15
+    ],
+    "poses": 29
+   },
+   {
+    "dir": "down",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     1,
+     7,
+     1,
+     1,
+     15,
+     15
+    ],
+    "poses": 29
+   },
+   {
+    "dir": "upRight",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     1,
+     7,
+     1,
+     1,
+     15,
+     15
+    ],
+    "poses": 29
+   },
+   {
+    "dir": "up",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     1,
+     7,
+     1,
+     1,
+     15,
+     15
+    ],
+    "poses": 29
+   }
+  ]
+ },
+ {
+  "type": "enemy_void_spitter",
+  "results": [
+   {
+    "dir": "right",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     16,
+     16,
+     16,
+     16,
+     16,
+     16,
+     16,
+     16
+    ],
+    "poses": 58
+   },
+   {
+    "dir": "downRight",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     16,
+     16,
+     16,
+     16,
+     16,
+     16,
+     16,
+     16
+    ],
+    "poses": 58
+   },
+   {
+    "dir": "down",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     16,
+     16,
+     16,
+     16,
+     16,
+     16,
+     16,
+     16
+    ],
+    "poses": 58
+   },
+   {
+    "dir": "upRight",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     16,
+     16,
+     16,
+     16,
+     16,
+     16,
+     16,
+     16
+    ],
+    "poses": 58
+   },
+   {
+    "dir": "up",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     16,
+     16,
+     16,
+     16,
+     16,
+     16,
+     16,
+     16
+    ],
+    "poses": 58
+   }
+  ]
+ },
+ {
+  "type": "enemy_void_tendril_watcher",
+  "results": [
+   {
+    "dir": "right",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     16,
+     16,
+     16,
+     16,
+     16,
+     16
+    ],
+    "poses": 58
+   },
+   {
+    "dir": "downRight",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     16,
+     16,
+     16,
+     16,
+     16,
+     16
+    ],
+    "poses": 58
+   },
+   {
+    "dir": "down",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     16,
+     16,
+     16,
+     16,
+     16,
+     16
+    ],
+    "poses": 58
+   },
+   {
+    "dir": "upRight",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     16,
+     16,
+     16,
+     16,
+     16,
+     16
+    ],
+    "poses": 58
+   },
+   {
+    "dir": "up",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     16,
+     16,
+     16,
+     16,
+     16,
+     16
+    ],
+    "poses": 58
+   }
+  ]
+ },
+ {
+  "type": "enemy_void_tick",
+  "results": [
+   {
+    "dir": "right",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     3,
+     7,
+     8,
+     8,
+     13,
+     14
+    ],
+    "poses": 43
+   },
+   {
+    "dir": "downRight",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     16,
+     16,
+     16,
+     16,
+     16,
+     16
+    ],
+    "poses": 78
+   },
+   {
+    "dir": "down",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     16,
+     16,
+     16,
+     16,
+     16,
+     16
+    ],
+    "poses": 76
+   },
+   {
+    "dir": "upRight",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     16,
+     16,
+     16,
+     16,
+     16,
+     16
+    ],
+    "poses": 78
+   },
+   {
+    "dir": "up",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     16,
+     16,
+     16,
+     16,
+     16,
+     16
+    ],
+    "poses": 78
+   }
+  ]
+ },
+ {
+  "type": "enemy_whisper_of_veyraath",
+  "results": [
+   {
+    "dir": "right",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     3,
+     16,
+     7,
+     7,
+     13,
+     15,
+     13
+    ],
+    "poses": 51
+   },
+   {
+    "dir": "downRight",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     3,
+     16,
+     7,
+     7,
+     13,
+     15,
+     13
+    ],
+    "poses": 51
+   },
+   {
+    "dir": "down",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     3,
+     16,
+     7,
+     7,
+     13,
+     15,
+     13
+    ],
+    "poses": 51
+   },
+   {
+    "dir": "upRight",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     3,
+     16,
+     7,
+     7,
+     13,
+     15,
+     13
+    ],
+    "poses": 51
+   },
+   {
+    "dir": "up",
+    "empty": 0,
+    "border": 0,
+    "unique": [
+     3,
+     16,
+     7,
+     7,
+     13,
+     15,
+     13
+    ],
+    "poses": 51
+   }
+  ]
+ }
+]

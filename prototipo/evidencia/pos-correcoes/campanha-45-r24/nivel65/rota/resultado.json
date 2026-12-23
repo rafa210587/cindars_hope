@@ -1,0 +1,322 @@
+{
+  "activeSeconds": 24.395606800000003,
+  "totalSeconds": 25.929353199999998,
+  "attacks": 66,
+  "casts": 2,
+  "potionsUsed": 1,
+  "from": {
+    "clock": 70033.74210005086,
+    "scene": "cave",
+    "floor": 75,
+    "run": 140,
+    "level": 64,
+    "xp": 27516,
+    "hp": 125,
+    "mp": 0,
+    "energy": 81.97259999990455,
+    "gold": 33673,
+    "potions": 4,
+    "kills": 7287,
+    "dead": false,
+    "cleanse": "status_burn",
+    "weapon": "weapon_staff_meteoric",
+    "attrs": {
+      "strength": 12,
+      "constitution": 10,
+      "dexterity": 10,
+      "breath": 8,
+      "intelligence": 13,
+      "willpower": 10
+    },
+    "available": 0,
+    "skillPoints": 0,
+    "limits": {
+      "hp": 150,
+      "energy": 116,
+      "mana": 180
+    },
+    "near": [
+      {
+        "id": "140-75-boss-mite--1",
+        "type": "enemy_cave_mite",
+        "hp": 7,
+        "d": 17.655788518951287,
+        "seen": true
+      },
+      {
+        "id": "140-75-e52",
+        "type": "enemy_shadow_sentinel",
+        "hp": 60,
+        "d": 32.942585694536454,
+        "seen": true
+      },
+      {
+        "id": "140-75-e7",
+        "type": "enemy_void_spitter",
+        "hp": 2,
+        "d": 43.544103843009445,
+        "seen": true
+      },
+      {
+        "id": "140-75-e5",
+        "type": "enemy_void_spitter",
+        "hp": 13,
+        "d": 79.42288443850279,
+        "seen": true
+      }
+    ],
+    "last": "Fagulha Ígnea · Meteor Ooze King derrotado · +282 XP · Fragmento da Vida · Saque aguardando retirada no inventário."
+  },
+  "to": {
+    "clock": 70057.94800005079,
+    "scene": "cave",
+    "floor": 75,
+    "run": 140,
+    "level": 65,
+    "xp": 139,
+    "hp": 110,
+    "mp": 12,
+    "energy": 0.3843999996184403,
+    "gold": 33673,
+    "potions": 3,
+    "kills": 7295,
+    "dead": false,
+    "cleanse": "status_burn",
+    "weapon": "weapon_staff_meteoric",
+    "attrs": {
+      "strength": 12,
+      "constitution": 10,
+      "dexterity": 10,
+      "breath": 8,
+      "intelligence": 13,
+      "willpower": 10
+    },
+    "available": 1,
+    "skillPoints": 0,
+    "limits": {
+      "hp": 150,
+      "energy": 116,
+      "mana": 180
+    },
+    "near": [
+      {
+        "id": "140-75-e1",
+        "type": "enemy_ninrorin_phasewalker",
+        "hp": 99,
+        "d": 296.8655188743225,
+        "seen": false
+      },
+      {
+        "id": "140-75-e2",
+        "type": "enemy_ninrorin_phasewalker",
+        "hp": 99,
+        "d": 314.94956919358805,
+        "seen": false
+      },
+      {
+        "id": "140-75-e0",
+        "type": "enemy_ninrorin_phasewalker",
+        "hp": 99,
+        "d": 349.34152637790027,
+        "seen": false
+      },
+      {
+        "id": "140-75-e50",
+        "type": "enemy_abyssal_lurker",
+        "hp": 110,
+        "d": 559.6433318908233,
+        "seen": false
+      }
+    ],
+    "last": "Nyx Shade derrotado · +147 XP"
+  },
+  "before": {
+    "clock": 70057.94800005079,
+    "scene": "cave",
+    "floor": 75,
+    "run": 140,
+    "level": 65,
+    "xp": 139,
+    "hp": 110,
+    "mp": 12,
+    "energy": 0.3843999996184403,
+    "gold": 33673,
+    "potions": 3,
+    "kills": 7295,
+    "dead": false,
+    "cleanse": "status_burn",
+    "weapon": "weapon_staff_meteoric",
+    "attrs": {
+      "strength": 12,
+      "constitution": 10,
+      "dexterity": 10,
+      "breath": 8,
+      "intelligence": 13,
+      "willpower": 10
+    },
+    "available": 1,
+    "skillPoints": 0,
+    "limits": {
+      "hp": 150,
+      "energy": 116,
+      "mana": 180
+    },
+    "near": [
+      {
+        "id": "140-75-e1",
+        "type": "enemy_ninrorin_phasewalker",
+        "hp": 99,
+        "d": 296.8655188743225,
+        "seen": false
+      },
+      {
+        "id": "140-75-e2",
+        "type": "enemy_ninrorin_phasewalker",
+        "hp": 99,
+        "d": 314.94956919358805,
+        "seen": false
+      },
+      {
+        "id": "140-75-e0",
+        "type": "enemy_ninrorin_phasewalker",
+        "hp": 99,
+        "d": 349.34152637790027,
+        "seen": false
+      },
+      {
+        "id": "140-75-e50",
+        "type": "enemy_abyssal_lurker",
+        "hp": 110,
+        "d": 559.6433318908233,
+        "seen": false
+      }
+    ],
+    "last": "Nyx Shade derrotado · +147 XP"
+  },
+  "after": {
+    "clock": 70057.94800005079,
+    "scene": "cave",
+    "floor": 75,
+    "run": 140,
+    "level": 65,
+    "xp": 139,
+    "hp": 110,
+    "mp": 12,
+    "energy": 0.3843999996184403,
+    "gold": 33673,
+    "potions": 3,
+    "kills": 7295,
+    "dead": false,
+    "cleanse": "status_burn",
+    "weapon": "weapon_staff_meteoric",
+    "attrs": {
+      "strength": 12,
+      "constitution": 10,
+      "dexterity": 10,
+      "breath": 8,
+      "intelligence": 13,
+      "willpower": 11
+    },
+    "available": 0,
+    "skillPoints": 0,
+    "limits": {
+      "hp": 150,
+      "energy": 116,
+      "mana": 184
+    },
+    "near": [
+      {
+        "id": "140-75-e1",
+        "type": "enemy_ninrorin_phasewalker",
+        "hp": 99,
+        "d": 296.8655188743225,
+        "seen": false
+      },
+      {
+        "id": "140-75-e2",
+        "type": "enemy_ninrorin_phasewalker",
+        "hp": 99,
+        "d": 314.94956919358805,
+        "seen": false
+      },
+      {
+        "id": "140-75-e0",
+        "type": "enemy_ninrorin_phasewalker",
+        "hp": 99,
+        "d": 349.34152637790027,
+        "seen": false
+      },
+      {
+        "id": "140-75-e50",
+        "type": "enemy_abyssal_lurker",
+        "hp": 110,
+        "d": 559.6433318908233,
+        "seen": false
+      }
+    ],
+    "last": "Vontade +1"
+  },
+  "restored": {
+    "clock": 70058.02940005064,
+    "scene": "cave",
+    "floor": 75,
+    "run": 140,
+    "level": 65,
+    "xp": 139,
+    "hp": 110,
+    "mp": 14,
+    "energy": 0.547199999332338,
+    "gold": 33673,
+    "potions": 3,
+    "kills": 7295,
+    "dead": false,
+    "cleanse": "status_burn",
+    "weapon": "weapon_staff_meteoric",
+    "attrs": {
+      "strength": 12,
+      "constitution": 10,
+      "dexterity": 10,
+      "breath": 8,
+      "intelligence": 13,
+      "willpower": 11
+    },
+    "available": 0,
+    "skillPoints": 0,
+    "limits": {
+      "hp": 150,
+      "energy": 116,
+      "mana": 184
+    },
+    "near": [
+      {
+        "id": "140-75-e1",
+        "type": "enemy_ninrorin_phasewalker",
+        "hp": 99,
+        "d": 296.8655188743225,
+        "seen": false
+      },
+      {
+        "id": "140-75-e2",
+        "type": "enemy_ninrorin_phasewalker",
+        "hp": 99,
+        "d": 314.94956919358805,
+        "seen": false
+      },
+      {
+        "id": "140-75-e0",
+        "type": "enemy_ninrorin_phasewalker",
+        "hp": 99,
+        "d": 349.34152637790027,
+        "seen": false
+      },
+      {
+        "id": "140-75-e50",
+        "type": "enemy_abyssal_lurker",
+        "hp": 110,
+        "d": 559.6433318908233,
+        "seen": false
+      }
+    ],
+    "last": "Vontade +1"
+  }
+}

@@ -1,0 +1,49 @@
+{
+  "depth": 50,
+  "weapon": "Martelo",
+  "seed": 713,
+  "level": 33,
+  "attacks": 6,
+  "signals": [
+    [
+      0,
+      "enemy_cindershard_wyrm",
+      "wyrmRoar"
+    ],
+    [
+      22,
+      "enemy_cindershard_wyrm",
+      "action_cindershard_wyrm_special"
+    ],
+    [
+      62,
+      "enemy_cindershard_wyrm",
+      "action_draconic_void_wyrm_tail_swipe"
+    ]
+  ],
+  "heroStart": 140,
+  "opponents": [
+    [
+      "enemy_cindershard_wyrm",
+      396
+    ]
+  ],
+  "defenses": [
+    [
+      13,
+      "av:block"
+    ],
+    [
+      37,
+      "av:block"
+    ],
+    [
+      71,
+      "av:block"
+    ]
+  ],
+  "frames": 128,
+  "heroEnd": 122,
+  "enemyEnd": 74,
+  "remaining": 1
+}

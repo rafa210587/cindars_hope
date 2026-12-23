@@ -1,0 +1,10 @@
+{
+  "source": "../escorpiao/origem.json",
+  "sourceSha": "e1096f6c381a9e57be1407c49102a3965680631a302ff7adbd95f5e0a76a70c0",
+  "commonSha": "cf54f87b16c0569b8756507d91f079d72e565dca8cac59b063846d479c6bed59",
+  "cargo": {
+    "name": "Cinza de sombra",
+    "n": 1
+  },
+  "shield": 1
+}

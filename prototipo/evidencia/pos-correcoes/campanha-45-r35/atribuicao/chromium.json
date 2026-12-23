@@ -1,0 +1,102 @@
+{
+  "descent": "Andar 79 · Abismo Sombrio",
+  "world": 1492271417,
+  "run": 188,
+  "visit": 3,
+  "pair": [
+    "enemy_mindbound_thrall",
+    "enemy_drow_arcane_adept"
+  ],
+  "cases": [
+    {
+      "id": "188-79-e5",
+      "species": "enemy_drow_arcane_adept",
+      "rival": "enemy_mindbound_thrall",
+      "expectedAttacker": "188-79-e38",
+      "attribution": "188-79-e38",
+      "report": "Disputa entre Mindbound Thrall e Drow Arcane Adept.",
+      "hp": 0,
+      "dead": true,
+      "killDelta": 0,
+      "xpDelta": 0,
+      "goldDelta": 0,
+      "bagEqual": true,
+      "deliveriesEqual": true,
+      "chestDrop": null,
+      "campaignWindow": [
+        {
+          "time": "2026-12-12T10:42:33.794Z",
+          "activeMs": 2442569,
+          "kills": 9025,
+          "xp": 14969,
+          "gold": 224628,
+          "action": "Esquiva"
+        },
+        {
+          "time": "2026-12-12T10:42:35.485Z",
+          "activeMs": 2444180,
+          "kills": 9025,
+          "xp": 14969,
+          "gold": 224628,
+          "action": "Esquiva"
+        }
+      ]
+    },
+    {
+      "id": "188-79-e53",
+      "species": "enemy_mindbound_thrall",
+      "rival": "enemy_drow_arcane_adept",
+      "expectedAttacker": "188-79-e5",
+      "attribution": "188-79-e5",
+      "report": "Disputa entre Mindbound Thrall e Drow Arcane Adept.",
+      "hp": 0,
+      "dead": true,
+      "killDelta": 0,
+      "xpDelta": 0,
+      "goldDelta": 0,
+      "bagEqual": true,
+      "deliveriesEqual": true,
+      "chestDrop": null,
+      "campaignWindow": [
+        {
+          "time": "2026-12-12T10:42:50.408Z",
+          "activeMs": 2452782,
+          "kills": 9025,
+          "xp": 14969,
+          "gold": 224628,
+          "action": "Travessia e combate R34"
+        },
+        {
+          "time": "2026-12-12T10:42:52.015Z",
+          "activeMs": 2454383,
+          "kills": 9025,
+          "xp": 14969,
+          "gold": 224628,
+          "action": "Esquiva"
+        }
+      ]
+    }
+  ],
+  "playerControl": {
+    "message": "Drow Arcane Adept derrotado · +402 XP · Saque aguardando retirada no inventário.",
+    "xp": 402,
+    "levelBefore": 74,
+    "levelAfter": 75,
+    "credited": 1,
+    "bag": {},
+    "deliveries": {
+      "item_material_leather": 1,
+      "item_material_fiber": 2
+    },
+    "rival": null
+  },
+  "observed": 279,
+  "player": 277,
+  "eligible": {
+    "samples": 107,
+    "singleSampleKills": 0,
+    "medianGameMs": 9162,
+    "p90GameMs": 21762,
+    "medianWallMs": 9306
+  }
+}

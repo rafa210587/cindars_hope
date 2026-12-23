@@ -1,0 +1,54 @@
+{
+  "viewport": [
+    412,
+    850
+  ],
+  "mode": "Chromium, cópia preparada antes da escolha, botões da Fonte e inventário",
+  "before": {
+    "hp": 11,
+    "maxHp": 100,
+    "mana": 5,
+    "hunger": 19.88,
+    "fatigue": 63.333333333333336,
+    "water": 0,
+    "day": 1,
+    "branch": true,
+    "ending": "protect"
+  },
+  "grant": {
+    "hp": 11,
+    "maxHp": 100,
+    "mana": 100,
+    "hunger": 19.88,
+    "fatigue": 63.333333333333336,
+    "water": 1,
+    "day": 1,
+    "benefit": 1,
+    "branch": true,
+    "ending": "protect"
+  },
+  "after": {
+    "hp": 100,
+    "maxHp": 100,
+    "mana": 100,
+    "hunger": 39.879999999999995,
+    "fatigue": 23.333333333333336,
+    "water": 0,
+    "day": 1,
+    "benefit": 1,
+    "branch": true,
+    "ending": "protect"
+  },
+  "restored": {
+    "hp": 100,
+    "maxHp": 100,
+    "mana": 100,
+    "hunger": 39.879999999999995,
+    "fatigue": 23.333333333333336,
+    "water": 0,
+    "day": 1,
+    "benefit": 1,
+    "branch": true,
+    "ending": "protect"
+  }
+}

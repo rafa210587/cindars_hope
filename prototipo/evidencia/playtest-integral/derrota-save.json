@@ -1,0 +1,30 @@
+{
+  "ko": {
+    "panel": "corpse",
+    "hud": "0",
+    "saved": {
+      "hp": 5,
+      "dead": false,
+      "floor": 5
+    }
+  },
+  "later": {
+    "panel": "corpse",
+    "hud": "0",
+    "saved": {
+      "hp": 5,
+      "dead": false,
+      "floor": 5
+    }
+  },
+  "reload": {
+    "panel": "corpse",
+    "hud": "0",
+    "saved": {
+      "hp": 0,
+      "dead": true,
+      "floor": 5
+    }
+  },
+  "errors": []
+}

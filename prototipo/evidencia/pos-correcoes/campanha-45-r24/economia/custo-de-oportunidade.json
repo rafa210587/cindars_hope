@@ -1,0 +1,23 @@
+{
+  "item_crop_crystal_berry": {
+    "remaining": 0,
+    "added": 48,
+    "total": 64,
+    "limited": 0,
+    "token": "1247~1~0~1~16~64~earned.1.0.0"
+  },
+  "item_material_glowcap": {
+    "remaining": 0,
+    "added": 42,
+    "total": 58,
+    "limited": 0,
+    "token": "1247~3~0~3~16~58~earned.3.0.0"
+  },
+  "item_material_sinew": {
+    "remaining": 0,
+    "added": 20,
+    "total": 36,
+    "limited": 0,
+    "token": "1247~1~0~1~16~36~earned.1.0.0"
+  }
+}

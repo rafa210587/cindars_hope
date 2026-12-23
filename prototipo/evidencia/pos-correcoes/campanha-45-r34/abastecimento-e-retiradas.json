@@ -1,0 +1,213 @@
+{
+  "scope": "Visitas delimitadas por quadros de cidade, com compras conciliadas aos movimentos de ouro. Uma compra de flechas pode conter várias unidades.",
+  "phases": [
+    {
+      "build": "espada",
+      "retreats": 23,
+      "arrived": 23,
+      "KO": 0,
+      "open": 0,
+      "reasons": {
+        "dois inimigos próximos e menos de 32 de vigor": 17,
+        "dois inimigos próximos e PV abaixo de 73%": 6
+      },
+      "townVisits": 7,
+      "visitsWithPurchases": 2,
+      "potionTransactions": 13,
+      "buyTransactions": 15,
+      "totalCost": 560
+    },
+    {
+      "build": "arco",
+      "retreats": 17,
+      "arrived": 17,
+      "KO": 0,
+      "open": 0,
+      "reasons": {
+        "dois inimigos próximos e menos de 32 de vigor": 14,
+        "dois inimigos próximos e PV abaixo de 55% com reservas": 1,
+        "dois inimigos próximos e PV abaixo de 73%": 2
+      },
+      "townVisits": 19,
+      "visitsWithPurchases": 13,
+      "potionTransactions": 27,
+      "buyTransactions": 48,
+      "totalCost": 1500
+    },
+    {
+      "build": "magia",
+      "retreats": 8,
+      "arrived": 8,
+      "KO": 0,
+      "open": 0,
+      "reasons": {
+        "dois inimigos próximos e menos de 32 de vigor": 1,
+        "dois inimigos próximos e PV abaixo de 73%": 2,
+        "dois inimigos próximos e PV abaixo de 55% com reservas": 5
+      },
+      "townVisits": 6,
+      "visitsWithPurchases": 4,
+      "potionTransactions": 60,
+      "buyTransactions": 67,
+      "totalCost": 2540
+    }
+  ],
+  "visitsWithPurchases": [
+    {
+      "phase": 0,
+      "startMs": 526905,
+      "purchases": 13,
+      "potions": 12,
+      "cost": 500
+    },
+    {
+      "phase": 0,
+      "startMs": 620092,
+      "purchases": 2,
+      "potions": 1,
+      "cost": 60
+    },
+    {
+      "phase": 1,
+      "startMs": 963659,
+      "purchases": 7,
+      "potions": 5,
+      "cost": 240
+    },
+    {
+      "phase": 1,
+      "startMs": 1012884,
+      "purchases": 2,
+      "potions": 0,
+      "cost": 40
+    },
+    {
+      "phase": 1,
+      "startMs": 1047390,
+      "purchases": 3,
+      "potions": 1,
+      "cost": 80
+    },
+    {
+      "phase": 1,
+      "startMs": 1102605,
+      "purchases": 4,
+      "potions": 2,
+      "cost": 120
+    },
+    {
+      "phase": 1,
+      "startMs": 1140376,
+      "purchases": 3,
+      "potions": 2,
+      "cost": 100
+    },
+    {
+      "phase": 1,
+      "startMs": 1179590,
+      "purchases": 4,
+      "potions": 3,
+      "cost": 140
+    },
+    {
+      "phase": 1,
+      "startMs": 1214073,
+      "purchases": 3,
+      "potions": 1,
+      "cost": 80
+    },
+    {
+      "phase": 1,
+      "startMs": 1250381,
+      "purchases": 2,
+      "potions": 1,
+      "cost": 60
+    },
+    {
+      "phase": 1,
+      "startMs": 1287182,
+      "purchases": 1,
+      "potions": 0,
+      "cost": 20
+    },
+    {
+      "phase": 1,
+      "startMs": 1339076,
+      "purchases": 3,
+      "potions": 1,
+      "cost": 80
+    },
+    {
+      "phase": 1,
+      "startMs": 1406585,
+      "purchases": 2,
+      "potions": 0,
+      "cost": 40
+    },
+    {
+      "phase": 1,
+      "startMs": 1536112,
+      "purchases": 8,
+      "potions": 6,
+      "cost": 280
+    },
+    {
+      "phase": 1,
+      "startMs": 1764754,
+      "purchases": 6,
+      "potions": 5,
+      "cost": 220
+    },
+    {
+      "phase": 2,
+      "startMs": 1808253,
+      "purchases": 14,
+      "potions": 12,
+      "cost": 520
+    },
+    {
+      "phase": 2,
+      "startMs": 2046893,
+      "purchases": 19,
+      "potions": 17,
+      "cost": 720
+    },
+    {
+      "phase": 2,
+      "startMs": 2193546,
+      "purchases": 15,
+      "potions": 14,
+      "cost": 580
+    },
+    {
+      "phase": 2,
+      "startMs": 2377547,
+      "purchases": 19,
+      "potions": 17,
+      "cost": 720
+    }
+  ],
+  "movement": [
+    {
+      "build": "espada",
+      "steps": 46,
+      "gainedWithoutHPDrop": 38,
+      "hpDropped": 8,
+      "noGain": 0
+    },
+    {
+      "build": "arco",
+      "steps": 57,
+      "gainedWithoutHPDrop": 51,
+      "hpDropped": 6,
+      "noGain": 0
+    },
+    {
+      "build": "magia",
+      "steps": 5,
+      "gainedWithoutHPDrop": 5,
+      "hpDropped": 0,
+      "noGain": 0
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+[
+  {
+    "startActiveMs": 367144,
+    "endActiveMs": 415474.0024000001,
+    "reason": "O controlador procurou a ação antiga de fabricar. Foram excluídas as viagens repetidas enquanto se localizava o cartão da receita no livro da forja."
+  },
+  {
+    "startActiveMs": 1038221,
+    "endActiveMs": 1878167,
+    "reason": "Desconto conservador do intervalo em que a troca para duas mãos falhava com o escudo equipado e a mochila cheia, incluindo preparativos intercalados."
+  }
+]

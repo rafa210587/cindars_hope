@@ -1,0 +1,39 @@
+[
+  {
+    "interval": 0,
+    "wallMs": 2270,
+    "first": {
+      "t": 73061.30180005512,
+      "hp": 70,
+      "stock": 12
+    },
+    "secondAllowed": true,
+    "paused": {
+      "t": 73061.30180005512,
+      "hp": 150,
+      "stock": 10
+    },
+    "resumed": null
+  },
+  {
+    "interval": 2,
+    "wallMs": 2263,
+    "first": {
+      "t": 73060.40250005513,
+      "hp": 84,
+      "stock": 12
+    },
+    "secondAllowed": false,
+    "paused": {
+      "t": 73060.40250005513,
+      "hp": 137,
+      "stock": 11
+    },
+    "resumed": {
+      "t": 73062.50450005515,
+      "before": 103,
+      "after": 150,
+      "stock": 10
+    }
+  }
+]

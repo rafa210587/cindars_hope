@@ -1,0 +1,1 @@
+Ativar o feixe validado do Draconic Void Wyrm mantendo o checkpoint atual

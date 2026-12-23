@@ -1,0 +1,1342 @@
+[
+  {
+    "seed": 1492271417,
+    "congested": false,
+    "moved": 0,
+    "count": 57,
+    "spawned": 2,
+    "free": true,
+    "called": true,
+    "nearest": 2
+  },
+  {
+    "seed": 1492271417,
+    "congested": true,
+    "moved": 24,
+    "count": 57,
+    "spawned": 2,
+    "free": true,
+    "called": true,
+    "nearest": 26
+  },
+  {
+    "seed": 713,
+    "congested": false,
+    "moved": 0,
+    "count": 57,
+    "spawned": 2,
+    "free": true,
+    "called": true,
+    "nearest": 2
+  },
+  {
+    "seed": 713,
+    "congested": true,
+    "moved": 24,
+    "count": 57,
+    "spawned": 2,
+    "free": true,
+    "called": true,
+    "nearest": 26
+  },
+  {
+    "seed": 2026,
+    "congested": false,
+    "moved": 0,
+    "count": 57,
+    "spawned": 2,
+    "free": true,
+    "called": true,
+    "nearest": 4
+  },
+  {
+    "seed": 2026,
+    "congested": true,
+    "moved": 24,
+    "count": 57,
+    "spawned": 2,
+    "free": true,
+    "called": true,
+    "nearest": 28
+  },
+  {
+    "seed": 4096,
+    "congested": false,
+    "moved": 0,
+    "count": 57,
+    "spawned": 2,
+    "free": true,
+    "called": true,
+    "nearest": 5
+  },
+  {
+    "seed": 4096,
+    "congested": true,
+    "moved": 24,
+    "count": 57,
+    "spawned": 2,
+    "free": true,
+    "called": true,
+    "nearest": 29
+  },
+  {
+    "seed": 4097,
+    "congested": false,
+    "moved": 0,
+    "count": 57,
+    "spawned": 2,
+    "free": true,
+    "called": true,
+    "nearest": 4
+  },
+  {
+    "seed": 4097,
+    "congested": true,
+    "moved": 24,
+    "count": 57,
+    "spawned": 2,
+    "free": true,
+    "called": true,
+    "nearest": 28
+  },
+  {
+    "seed": 4098,
+    "congested": false,
+    "moved": 0,
+    "count": 57,
+    "spawned": 2,
+    "free": true,
+    "called": true,
+    "nearest": 2
+  },
+  {
+    "seed": 4098,
+    "congested": true,
+    "moved": 24,
+    "count": 57,
+    "spawned": 2,
+    "free": true,
+    "called": true,
+    "nearest": 26
+  },
+  {
+    "seed": 4099,
+    "congested": false,
+    "moved": 0,
+    "count": 57,
+    "spawned": 2,
+    "free": true,
+    "called": true,
+    "nearest": 4
+  },
+  {
+    "seed": 4099,
+    "congested": true,
+    "moved": 24,
+    "count": 57,
+    "spawned": 2,
+    "free": true,
+    "called": true,
+    "nearest": 28
+  },
+  {
+    "seed": 4100,
+    "congested": false,
+    "moved": 0,
+    "count": 57,
+    "spawned": 2,
+    "free": true,
+    "called": true,
+    "nearest": 0
+  },
+  {
+    "seed": 4100,
+    "congested": true,
+    "moved": 24,
+    "count": 57,
+    "spawned": 2,
+    "free": true,
+    "called": true,
+    "nearest": 24
+  },
+  {
+    "seed": 4101,
+    "congested": false,
+    "moved": 0,
+    "count": 57,
+    "spawned": 2,
+    "free": true,
+    "called": true,
+    "nearest": 5
+  },
+  {
+    "seed": 4101,
+    "congested": true,
+    "moved": 24,
+    "count": 57,
+    "spawned": 2,
+    "free": true,
+    "called": true,
+    "nearest": 29
+  },
+  {
+    "seed": 4102,
+    "congested": false,
+    "moved": 0,
+    "count": 57,
+    "spawned": 2,
+    "free": true,
+    "called": true,
+    "nearest": 0
+  },
+  {
+    "seed": 4102,
+    "congested": true,
+    "moved": 24,
+    "count": 57,
+    "spawned": 2,
+    "free": true,
+    "called": true,
+    "nearest": 24
+  },
+  {
+    "seed": 4103,
+    "congested": false,
+    "moved": 0,
+    "count": 57,
+    "spawned": 2,
+    "free": true,
+    "called": true,
+    "nearest": 1
+  },
+  {
+    "seed": 4103,
+    "congested": true,
+    "moved": 24,
+    "count": 57,
+    "spawned": 2,
+    "free": true,
+    "called": true,
+    "nearest": 25
+  },
+  {
+    "seed": 4104,
+    "congested": false,
+    "moved": 0,
+    "count": 57,
+    "spawned": 2,
+    "free": true,
+    "called": true,
+    "nearest": 4
+  },
+  {
+    "seed": 4104,
+    "congested": true,
+    "moved": 24,
+    "count": 57,
+    "spawned": 2,
+    "free": true,
+    "called": true,
+    "nearest": 28
+  },
+  {
+    "seed": 4105,
+    "congested": false,
+    "moved": 0,
+    "count": 57,
+    "spawned": 2,
+    "free": true,
+    "called": true,
+    "nearest": 2
+  },
+  {
+    "seed": 4105,
+    "congested": true,
+    "moved": 24,
+    "count": 57,
+    "spawned": 2,
+    "free": true,
+    "called": true,
+    "nearest": 26
+  },
+  {
+    "seed": 4106,
+    "congested": false,
+    "moved": 0,
+    "count": 57,
+    "spawned": 2,
+    "free": true,
+    "called": true,
+    "nearest": 0
+  },
+  {
+    "seed": 4106,
+    "congested": true,
+    "moved": 24,
+    "count": 57,
+    "spawned": 2,
+    "free": true,
+    "called": true,
+    "nearest": 24
+  },
+  {
+    "seed": 4107,
+    "congested": false,
+    "moved": 0,
+    "count": 57,
+    "spawned": 2,
+    "free": true,
+    "called": true,
+    "nearest": 3
+  },
+  {
+    "seed": 4107,
+    "congested": true,
+    "moved": 24,
+    "count": 57,
+    "spawned": 2,
+    "free": true,
+    "called": true,
+    "nearest": 27
+  },
+  {
+    "seed": 4108,
+    "congested": false,
+    "moved": 0,
+    "count": 57,
+    "spawned": 2,
+    "free": true,
+    "called": true,
+    "nearest": 6
+  },
+  {
+    "seed": 4108,
+    "congested": true,
+    "moved": 24,
+    "count": 57,
+    "spawned": 2,
+    "free": true,
+    "called": true,
+    "nearest": 30
+  },
+  {
+    "seed": 4109,
+    "congested": false,
+    "moved": 0,
+    "count": 57,
+    "spawned": 2,
+    "free": true,
+    "called": true,
+    "nearest": 1
+  },
+  {
+    "seed": 4109,
+    "congested": true,
+    "moved": 24,
+    "count": 57,
+    "spawned": 2,
+    "free": true,
+    "called": true,
+    "nearest": 25
+  },
+  {
+    "seed": 4110,
+    "congested": false,
+    "moved": 0,
+    "count": 57,
+    "spawned": 2,
+    "free": true,
+    "called": true,
+    "nearest": 1
+  },
+  {
+    "seed": 4110,
+    "congested": true,
+    "moved": 24,
+    "count": 57,
+    "spawned": 2,
+    "free": true,
+    "called": true,
+    "nearest": 25
+  },
+  {
+    "seed": 4111,
+    "congested": false,
+    "moved": 0,
+    "count": 57,
+    "spawned": 2,
+    "free": true,
+    "called": true,
+    "nearest": 4
+  },
+  {
+    "seed": 4111,
+    "congested": true,
+    "moved": 24,
+    "count": 57,
+    "spawned": 2,
+    "free": true,
+    "called": true,
+    "nearest": 28
+  },
+  {
+    "seed": 4112,
+    "congested": false,
+    "moved": 0,
+    "count": 57,
+    "spawned": 2,
+    "free": true,
+    "called": true,
+    "nearest": 1
+  },
+  {
+    "seed": 4112,
+    "congested": true,
+    "moved": 24,
+    "count": 57,
+    "spawned": 2,
+    "free": true,
+    "called": true,
+    "nearest": 25
+  },
+  {
+    "seed": 4113,
+    "congested": false,
+    "moved": 0,
+    "count": 57,
+    "spawned": 2,
+    "free": true,
+    "called": true,
+    "nearest": 3
+  },
+  {
+    "seed": 4113,
+    "congested": true,
+    "moved": 24,
+    "count": 57,
+    "spawned": 2,
+    "free": true,
+    "called": true,
+    "nearest": 27
+  },
+  {
+    "seed": 4114,
+    "congested": false,
+    "moved": 0,
+    "count": 57,
+    "spawned": 2,
+    "free": true,
+    "called": true,
+    "nearest": 5
+  },
+  {
+    "seed": 4114,
+    "congested": true,
+    "moved": 24,
+    "count": 57,
+    "spawned": 2,
+    "free": true,
+    "called": true,
+    "nearest": 29
+  },
+  {
+    "seed": 4115,
+    "congested": false,
+    "moved": 0,
+    "count": 57,
+    "spawned": 2,
+    "free": true,
+    "called": true,
+    "nearest": 0
+  },
+  {
+    "seed": 4115,
+    "congested": true,
+    "moved": 24,
+    "count": 57,
+    "spawned": 2,
+    "free": true,
+    "called": true,
+    "nearest": 24
+  },
+  {
+    "seed": 4116,
+    "congested": false,
+    "moved": 0,
+    "count": 57,
+    "spawned": 2,
+    "free": true,
+    "called": true,
+    "nearest": 1
+  },
+  {
+    "seed": 4116,
+    "congested": true,
+    "moved": 24,
+    "count": 57,
+    "spawned": 2,
+    "free": true,
+    "called": true,
+    "nearest": 25
+  },
+  {
+    "seed": 4117,
+    "congested": false,
+    "moved": 0,
+    "count": 57,
+    "spawned": 2,
+    "free": true,
+    "called": true,
+    "nearest": 3
+  },
+  {
+    "seed": 4117,
+    "congested": true,
+    "moved": 24,
+    "count": 57,
+    "spawned": 2,
+    "free": true,
+    "called": true,
+    "nearest": 27
+  },
+  {
+    "seed": 4118,
+    "congested": false,
+    "moved": 0,
+    "count": 57,
+    "spawned": 2,
+    "free": true,
+    "called": true,
+    "nearest": 2
+  },
+  {
+    "seed": 4118,
+    "congested": true,
+    "moved": 24,
+    "count": 57,
+    "spawned": 2,
+    "free": true,
+    "called": true,
+    "nearest": 26
+  },
+  {
+    "seed": 4119,
+    "congested": false,
+    "moved": 0,
+    "count": 57,
+    "spawned": 2,
+    "free": true,
+    "called": true,
+    "nearest": 3
+  },
+  {
+    "seed": 4119,
+    "congested": true,
+    "moved": 24,
+    "count": 57,
+    "spawned": 2,
+    "free": true,
+    "called": true,
+    "nearest": 27
+  },
+  {
+    "seed": 4120,
+    "congested": false,
+    "moved": 0,
+    "count": 57,
+    "spawned": 2,
+    "free": true,
+    "called": true,
+    "nearest": 1
+  },
+  {
+    "seed": 4120,
+    "congested": true,
+    "moved": 24,
+    "count": 57,
+    "spawned": 2,
+    "free": true,
+    "called": true,
+    "nearest": 25
+  },
+  {
+    "seed": 4121,
+    "congested": false,
+    "moved": 0,
+    "count": 57,
+    "spawned": 2,
+    "free": true,
+    "called": true,
+    "nearest": 4
+  },
+  {
+    "seed": 4121,
+    "congested": true,
+    "moved": 24,
+    "count": 57,
+    "spawned": 2,
+    "free": true,
+    "called": true,
+    "nearest": 28
+  },
+  {
+    "seed": 4122,
+    "congested": false,
+    "moved": 0,
+    "count": 57,
+    "spawned": 2,
+    "free": true,
+    "called": true,
+    "nearest": 3
+  },
+  {
+    "seed": 4122,
+    "congested": true,
+    "moved": 24,
+    "count": 57,
+    "spawned": 2,
+    "free": true,
+    "called": true,
+    "nearest": 27
+  },
+  {
+    "seed": 4123,
+    "congested": false,
+    "moved": 0,
+    "count": 57,
+    "spawned": 2,
+    "free": true,
+    "called": true,
+    "nearest": 2
+  },
+  {
+    "seed": 4123,
+    "congested": true,
+    "moved": 24,
+    "count": 57,
+    "spawned": 2,
+    "free": true,
+    "called": true,
+    "nearest": 26
+  },
+  {
+    "seed": 4124,
+    "congested": false,
+    "moved": 0,
+    "count": 57,
+    "spawned": 2,
+    "free": true,
+    "called": true,
+    "nearest": 5
+  },
+  {
+    "seed": 4124,
+    "congested": true,
+    "moved": 24,
+    "count": 57,
+    "spawned": 2,
+    "free": true,
+    "called": true,
+    "nearest": 29
+  },
+  {
+    "seed": 4125,
+    "congested": false,
+    "moved": 0,
+    "count": 57,
+    "spawned": 2,
+    "free": true,
+    "called": true,
+    "nearest": 1
+  },
+  {
+    "seed": 4125,
+    "congested": true,
+    "moved": 24,
+    "count": 57,
+    "spawned": 2,
+    "free": true,
+    "called": true,
+    "nearest": 25
+  },
+  {
+    "seed": 4126,
+    "congested": false,
+    "moved": 0,
+    "count": 57,
+    "spawned": 2,
+    "free": true,
+    "called": true,
+    "nearest": 0
+  },
+  {
+    "seed": 4126,
+    "congested": true,
+    "moved": 24,
+    "count": 57,
+    "spawned": 2,
+    "free": true,
+    "called": true,
+    "nearest": 24
+  },
+  {
+    "seed": 4127,
+    "congested": false,
+    "moved": 0,
+    "count": 57,
+    "spawned": 2,
+    "free": true,
+    "called": true,
+    "nearest": 3
+  },
+  {
+    "seed": 4127,
+    "congested": true,
+    "moved": 24,
+    "count": 57,
+    "spawned": 2,
+    "free": true,
+    "called": true,
+    "nearest": 27
+  },
+  {
+    "seed": 4128,
+    "congested": false,
+    "moved": 0,
+    "count": 57,
+    "spawned": 2,
+    "free": true,
+    "called": true,
+    "nearest": 3
+  },
+  {
+    "seed": 4128,
+    "congested": true,
+    "moved": 24,
+    "count": 57,
+    "spawned": 2,
+    "free": true,
+    "called": true,
+    "nearest": 27
+  },
+  {
+    "seed": 4129,
+    "congested": false,
+    "moved": 0,
+    "count": 57,
+    "spawned": 2,
+    "free": true,
+    "called": true,
+    "nearest": 2
+  },
+  {
+    "seed": 4129,
+    "congested": true,
+    "moved": 24,
+    "count": 57,
+    "spawned": 2,
+    "free": true,
+    "called": true,
+    "nearest": 26
+  },
+  {
+    "seed": 4130,
+    "congested": false,
+    "moved": 0,
+    "count": 57,
+    "spawned": 2,
+    "free": true,
+    "called": true,
+    "nearest": 1
+  },
+  {
+    "seed": 4130,
+    "congested": true,
+    "moved": 24,
+    "count": 57,
+    "spawned": 2,
+    "free": true,
+    "called": true,
+    "nearest": 25
+  },
+  {
+    "seed": 4131,
+    "congested": false,
+    "moved": 0,
+    "count": 57,
+    "spawned": 2,
+    "free": true,
+    "called": true,
+    "nearest": 2
+  },
+  {
+    "seed": 4131,
+    "congested": true,
+    "moved": 24,
+    "count": 57,
+    "spawned": 2,
+    "free": true,
+    "called": true,
+    "nearest": 26
+  },
+  {
+    "seed": 4132,
+    "congested": false,
+    "moved": 0,
+    "count": 57,
+    "spawned": 2,
+    "free": true,
+    "called": true,
+    "nearest": 1
+  },
+  {
+    "seed": 4132,
+    "congested": true,
+    "moved": 24,
+    "count": 57,
+    "spawned": 2,
+    "free": true,
+    "called": true,
+    "nearest": 25
+  },
+  {
+    "seed": 4133,
+    "congested": false,
+    "moved": 0,
+    "count": 57,
+    "spawned": 2,
+    "free": true,
+    "called": true,
+    "nearest": 6
+  },
+  {
+    "seed": 4133,
+    "congested": true,
+    "moved": 24,
+    "count": 57,
+    "spawned": 2,
+    "free": true,
+    "called": true,
+    "nearest": 30
+  },
+  {
+    "seed": 4134,
+    "congested": false,
+    "moved": 0,
+    "count": 57,
+    "spawned": 2,
+    "free": true,
+    "called": true,
+    "nearest": 1
+  },
+  {
+    "seed": 4134,
+    "congested": true,
+    "moved": 24,
+    "count": 57,
+    "spawned": 2,
+    "free": true,
+    "called": true,
+    "nearest": 25
+  },
+  {
+    "seed": 4135,
+    "congested": false,
+    "moved": 0,
+    "count": 57,
+    "spawned": 2,
+    "free": true,
+    "called": true,
+    "nearest": 0
+  },
+  {
+    "seed": 4135,
+    "congested": true,
+    "moved": 24,
+    "count": 57,
+    "spawned": 2,
+    "free": true,
+    "called": true,
+    "nearest": 24
+  },
+  {
+    "seed": 4136,
+    "congested": false,
+    "moved": 0,
+    "count": 57,
+    "spawned": 2,
+    "free": true,
+    "called": true,
+    "nearest": 2
+  },
+  {
+    "seed": 4136,
+    "congested": true,
+    "moved": 24,
+    "count": 57,
+    "spawned": 2,
+    "free": true,
+    "called": true,
+    "nearest": 26
+  },
+  {
+    "seed": 4137,
+    "congested": false,
+    "moved": 0,
+    "count": 57,
+    "spawned": 2,
+    "free": true,
+    "called": true,
+    "nearest": 2
+  },
+  {
+    "seed": 4137,
+    "congested": true,
+    "moved": 24,
+    "count": 57,
+    "spawned": 2,
+    "free": true,
+    "called": true,
+    "nearest": 26
+  },
+  {
+    "seed": 4138,
+    "congested": false,
+    "moved": 0,
+    "count": 57,
+    "spawned": 2,
+    "free": true,
+    "called": true,
+    "nearest": 1
+  },
+  {
+    "seed": 4138,
+    "congested": true,
+    "moved": 24,
+    "count": 57,
+    "spawned": 2,
+    "free": true,
+    "called": true,
+    "nearest": 25
+  },
+  {
+    "seed": 4139,
+    "congested": false,
+    "moved": 0,
+    "count": 57,
+    "spawned": 2,
+    "free": true,
+    "called": true,
+    "nearest": 1
+  },
+  {
+    "seed": 4139,
+    "congested": true,
+    "moved": 24,
+    "count": 57,
+    "spawned": 2,
+    "free": true,
+    "called": true,
+    "nearest": 25
+  },
+  {
+    "seed": 4140,
+    "congested": false,
+    "moved": 0,
+    "count": 57,
+    "spawned": 2,
+    "free": true,
+    "called": true,
+    "nearest": 1
+  },
+  {
+    "seed": 4140,
+    "congested": true,
+    "moved": 24,
+    "count": 57,
+    "spawned": 2,
+    "free": true,
+    "called": true,
+    "nearest": 25
+  },
+  {
+    "seed": 4141,
+    "congested": false,
+    "moved": 0,
+    "count": 57,
+    "spawned": 2,
+    "free": true,
+    "called": true,
+    "nearest": 1
+  },
+  {
+    "seed": 4141,
+    "congested": true,
+    "moved": 24,
+    "count": 57,
+    "spawned": 2,
+    "free": true,
+    "called": true,
+    "nearest": 25
+  },
+  {
+    "seed": 4142,
+    "congested": false,
+    "moved": 0,
+    "count": 57,
+    "spawned": 2,
+    "free": true,
+    "called": true,
+    "nearest": 2
+  },
+  {
+    "seed": 4142,
+    "congested": true,
+    "moved": 24,
+    "count": 57,
+    "spawned": 2,
+    "free": true,
+    "called": true,
+    "nearest": 26
+  },
+  {
+    "seed": 4143,
+    "congested": false,
+    "moved": 0,
+    "count": 57,
+    "spawned": 2,
+    "free": true,
+    "called": true,
+    "nearest": 2
+  },
+  {
+    "seed": 4143,
+    "congested": true,
+    "moved": 24,
+    "count": 57,
+    "spawned": 2,
+    "free": true,
+    "called": true,
+    "nearest": 26
+  },
+  {
+    "seed": 4144,
+    "congested": false,
+    "moved": 0,
+    "count": 57,
+    "spawned": 2,
+    "free": true,
+    "called": true,
+    "nearest": 1
+  },
+  {
+    "seed": 4144,
+    "congested": true,
+    "moved": 24,
+    "count": 57,
+    "spawned": 2,
+    "free": true,
+    "called": true,
+    "nearest": 25
+  },
+  {
+    "seed": 4145,
+    "congested": false,
+    "moved": 0,
+    "count": 57,
+    "spawned": 2,
+    "free": true,
+    "called": true,
+    "nearest": 3
+  },
+  {
+    "seed": 4145,
+    "congested": true,
+    "moved": 24,
+    "count": 57,
+    "spawned": 2,
+    "free": true,
+    "called": true,
+    "nearest": 27
+  },
+  {
+    "seed": 4146,
+    "congested": false,
+    "moved": 0,
+    "count": 57,
+    "spawned": 2,
+    "free": true,
+    "called": true,
+    "nearest": 1
+  },
+  {
+    "seed": 4146,
+    "congested": true,
+    "moved": 24,
+    "count": 57,
+    "spawned": 2,
+    "free": true,
+    "called": true,
+    "nearest": 25
+  },
+  {
+    "seed": 4147,
+    "congested": false,
+    "moved": 0,
+    "count": 57,
+    "spawned": 2,
+    "free": true,
+    "called": true,
+    "nearest": 1
+  },
+  {
+    "seed": 4147,
+    "congested": true,
+    "moved": 24,
+    "count": 57,
+    "spawned": 2,
+    "free": true,
+    "called": true,
+    "nearest": 25
+  },
+  {
+    "seed": 4148,
+    "congested": false,
+    "moved": 0,
+    "count": 57,
+    "spawned": 2,
+    "free": true,
+    "called": true,
+    "nearest": 2
+  },
+  {
+    "seed": 4148,
+    "congested": true,
+    "moved": 24,
+    "count": 57,
+    "spawned": 2,
+    "free": true,
+    "called": true,
+    "nearest": 26
+  },
+  {
+    "seed": 4149,
+    "congested": false,
+    "moved": 0,
+    "count": 57,
+    "spawned": 2,
+    "free": true,
+    "called": true,
+    "nearest": 2
+  },
+  {
+    "seed": 4149,
+    "congested": true,
+    "moved": 24,
+    "count": 57,
+    "spawned": 2,
+    "free": true,
+    "called": true,
+    "nearest": 26
+  },
+  {
+    "seed": 4150,
+    "congested": false,
+    "moved": 0,
+    "count": 57,
+    "spawned": 2,
+    "free": true,
+    "called": true,
+    "nearest": 5
+  },
+  {
+    "seed": 4150,
+    "congested": true,
+    "moved": 24,
+    "count": 57,
+    "spawned": 2,
+    "free": true,
+    "called": true,
+    "nearest": 29
+  },
+  {
+    "seed": 4151,
+    "congested": false,
+    "moved": 0,
+    "count": 57,
+    "spawned": 2,
+    "free": true,
+    "called": true,
+    "nearest": 3
+  },
+  {
+    "seed": 4151,
+    "congested": true,
+    "moved": 24,
+    "count": 57,
+    "spawned": 2,
+    "free": true,
+    "called": true,
+    "nearest": 27
+  },
+  {
+    "seed": 4152,
+    "congested": false,
+    "moved": 0,
+    "count": 57,
+    "spawned": 2,
+    "free": true,
+    "called": true,
+    "nearest": 2
+  },
+  {
+    "seed": 4152,
+    "congested": true,
+    "moved": 24,
+    "count": 57,
+    "spawned": 2,
+    "free": true,
+    "called": true,
+    "nearest": 26
+  },
+  {
+    "seed": 4153,
+    "congested": false,
+    "moved": 0,
+    "count": 57,
+    "spawned": 2,
+    "free": true,
+    "called": true,
+    "nearest": 1
+  },
+  {
+    "seed": 4153,
+    "congested": true,
+    "moved": 24,
+    "count": 57,
+    "spawned": 2,
+    "free": true,
+    "called": true,
+    "nearest": 25
+  },
+  {
+    "seed": 4154,
+    "congested": false,
+    "moved": 0,
+    "count": 57,
+    "spawned": 2,
+    "free": true,
+    "called": true,
+    "nearest": 1
+  },
+  {
+    "seed": 4154,
+    "congested": true,
+    "moved": 24,
+    "count": 57,
+    "spawned": 2,
+    "free": true,
+    "called": true,
+    "nearest": 25
+  },
+  {
+    "seed": 4155,
+    "congested": false,
+    "moved": 0,
+    "count": 57,
+    "spawned": 2,
+    "free": true,
+    "called": true,
+    "nearest": 1
+  },
+  {
+    "seed": 4155,
+    "congested": true,
+    "moved": 24,
+    "count": 57,
+    "spawned": 2,
+    "free": true,
+    "called": true,
+    "nearest": 25
+  },
+  {
+    "seed": 4156,
+    "congested": false,
+    "moved": 0,
+    "count": 57,
+    "spawned": 2,
+    "free": true,
+    "called": true,
+    "nearest": 3
+  },
+  {
+    "seed": 4156,
+    "congested": true,
+    "moved": 24,
+    "count": 57,
+    "spawned": 2,
+    "free": true,
+    "called": true,
+    "nearest": 27
+  },
+  {
+    "seed": 4157,
+    "congested": false,
+    "moved": 0,
+    "count": 57,
+    "spawned": 2,
+    "free": true,
+    "called": true,
+    "nearest": 2
+  },
+  {
+    "seed": 4157,
+    "congested": true,
+    "moved": 24,
+    "count": 57,
+    "spawned": 2,
+    "free": true,
+    "called": true,
+    "nearest": 26
+  },
+  {
+    "seed": 4158,
+    "congested": false,
+    "moved": 0,
+    "count": 57,
+    "spawned": 2,
+    "free": true,
+    "called": true,
+    "nearest": 5
+  },
+  {
+    "seed": 4158,
+    "congested": true,
+    "moved": 24,
+    "count": 57,
+    "spawned": 2,
+    "free": true,
+    "called": true,
+    "nearest": 29
+  },
+  {
+    "seed": 4159,
+    "congested": false,
+    "moved": 0,
+    "count": 57,
+    "spawned": 2,
+    "free": true,
+    "called": true,
+    "nearest": 1
+  },
+  {
+    "seed": 4159,
+    "congested": true,
+    "moved": 24,
+    "count": 57,
+    "spawned": 2,
+    "free": true,
+    "called": true,
+    "nearest": 25
+  }
+]

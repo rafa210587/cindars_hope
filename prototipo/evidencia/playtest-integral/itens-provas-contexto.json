@@ -1,0 +1,115 @@
+{
+  "mercador": [
+    "Lista concluída · desconto de 10% no mercador.",
+    "Lista concluída · desconto de 10% no mercador.",
+    "Lista concluída · desconto de 10% no mercador.",
+    {
+      "item_consumable_potion_hp_large": 1,
+      "item_material_frost_core": 1,
+      "item_accessory_wyrmling_charm": 1
+    },
+    false,
+    []
+  ],
+  "guardiao": {
+    "retorno": "O Guardião aceitou a oferenda.",
+    "mochila": {
+      "item_consumable_potion_hp_large": 1,
+      "item_material_frost_core": 1,
+      "item_accessory_wyrmling_charm": 1,
+      "item_quest_nymirian_engraving": 1
+    },
+    "comObjetoRecebido": {
+      "id": "v:residents:deliver:sq_thalindra_3",
+      "label": "Concluir pedido 3/3",
+      "detail": "Entregue · 1 × nymirian engraving · 0/1",
+      "disabled": "Objetivo pendente."
+    },
+    "comObjetoDoCatalogo": {
+      "id": "v:residents:deliver:sq_thalindra_3",
+      "label": "Concluir pedido 3/3",
+      "detail": "Entregue · 1 × nymirian engraving · 1/1",
+      "disabled": ""
+    }
+  },
+  "comprasInertes": {
+    "crafting_pack_order": {
+      "res": "Mochila Ordenada · patente 1",
+      "gasto": 1,
+      "encaixes": 0
+    },
+    "ranged_projectile_tuning": {
+      "res": "Afinação de Projétil · patente 1",
+      "gasto": 1,
+      "encaixes": 0
+    },
+    "survival_emergency_roll": {
+      "res": "Rolamento de Emergência · patente 1",
+      "gasto": 1,
+      "encaixes": 0
+    },
+    "crafting.mecanismo_campo": {
+      "res": "Mecanismo de Campo · patente 1",
+      "gasto": 1,
+      "encaixes": 0
+    }
+  },
+  "racoes": {
+    "r0": {
+      "fome": 59.28,
+      "fadiga": 2,
+      "bonusNoturno": 0
+    },
+    "r3": {
+      "fome": 59.28,
+      "fadiga": 1.7,
+      "bonusNoturno": 0.15000000000000002
+    }
+  },
+  "retirada": {
+    "before": [
+      100,
+      6
+    ],
+    "result": "Sinal de Retirada · efeito aplicado",
+    "after": [
+      130,
+      6
+    ]
+  },
+  "arrancada": {
+    "before": [
+      0.2819010416666667,
+      0.798828125,
+      100
+    ],
+    "result": "Arrancada de Combate · sem contato",
+    "after": [
+      0.2819010416666667,
+      0.798828125,
+      80
+    ]
+  },
+  "irrigacao": {
+    "selecionado": 7,
+    "resultado": "Irrigador Portátil · efeito aplicado",
+    "regados": [
+      0,
+      1,
+      2
+    ]
+  },
+  "kit": {
+    "before": [
+      25,
+      50,
+      30
+    ],
+    "result": "Kit de Emergência · efeito aplicado",
+    "after": [
+      43,
+      50,
+      30
+    ]
+  }
+}

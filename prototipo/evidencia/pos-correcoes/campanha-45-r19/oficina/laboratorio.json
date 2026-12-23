@@ -1,0 +1,209 @@
+{
+  "source": "prototipo/evidencia/pos-correcoes/campanha-45-r19/oficina/apos-coleta.json",
+  "hash": "463f350b67e55a76896dd6c2b665d76d0bf742610faf9977ebcf384ac788bcc9",
+  "mode": "laboratorio",
+  "steps": [
+    {
+      "action": "Checkpoint de origem",
+      "state": {
+        "scene": "cave",
+        "house": null,
+        "door": null,
+        "panel": "",
+        "floor": 41,
+        "run": 19,
+        "x": 0.5275289760385584,
+        "y": 0.31981764705327353,
+        "hp": 65,
+        "mana": 100,
+        "energy": 93.4253800000906,
+        "day": 667,
+        "clock": 40033.80410001157,
+        "dead": false,
+        "gold": 5670,
+        "level": 62,
+        "xp": 18696,
+        "weapon": "weapon_sword_steel",
+        "integrity": 99,
+        "station": 2,
+        "fang": 215,
+        "fiber": 334,
+        "oil": 0,
+        "free": 2,
+        "arrows": 3,
+        "kills": {
+          "hound": 46,
+          "shambler": 114
+        },
+        "target": null,
+        "enemies": [
+          {
+            "id": "19-41-e31",
+            "hp": 64,
+            "max": 64,
+            "type": "enemy_ember_hound",
+            "distance": 151.77290250244164,
+            "sight": false,
+            "inReach": false
+          },
+          {
+            "id": "19-41-e32",
+            "hp": 64,
+            "max": 64,
+            "type": "enemy_ember_hound",
+            "distance": 35.77470144647865,
+            "sight": true,
+            "inReach": true
+          },
+          {
+            "id": "19-41-e33",
+            "hp": 0,
+            "max": 64,
+            "type": "enemy_ember_hound",
+            "distance": 111.75881497871454,
+            "sight": true,
+            "inReach": false
+          },
+          {
+            "id": "19-41-e34",
+            "hp": 64,
+            "max": 64,
+            "type": "enemy_ember_hound",
+            "distance": 64.7843447004407,
+            "sight": true,
+            "inReach": true
+          },
+          {
+            "id": "19-41-e35",
+            "hp": 64,
+            "max": 64,
+            "type": "enemy_ember_hound",
+            "distance": 250.9206308387188,
+            "sight": true,
+            "inReach": false
+          },
+          {
+            "id": "19-41-e41",
+            "hp": 0,
+            "max": 64,
+            "type": "enemy_ember_hound",
+            "distance": 1193.992008438945,
+            "sight": false,
+            "inReach": false
+          }
+        ]
+      }
+    },
+    {
+      "action": "Entrada no laboratório de Ozzra",
+      "state": {
+        "scene": "interior",
+        "house": "House_AlchemyLab",
+        "door": null,
+        "panel": "",
+        "floor": 41,
+        "run": 19,
+        "x": 0.5,
+        "y": 0.832,
+        "hp": 53,
+        "mana": 100,
+        "energy": 100,
+        "day": 667,
+        "clock": 40056.02280001166,
+        "dead": false,
+        "gold": 5670,
+        "level": 62,
+        "xp": 18696,
+        "weapon": "weapon_sword_steel",
+        "integrity": 99,
+        "station": 2,
+        "fang": 215,
+        "fiber": 334,
+        "oil": 0,
+        "free": 2,
+        "arrows": 3,
+        "kills": {
+          "hound": 46,
+          "shambler": 114
+        },
+        "target": null
+      }
+    },
+    {
+      "action": "Consumiu os insumos na estação",
+      "state": {
+        "scene": "interior",
+        "house": "House_AlchemyLab",
+        "door": null,
+        "panel": "workshop",
+        "floor": 41,
+        "run": 19,
+        "x": 0.4722222222222222,
+        "y": 0.6541979166666666,
+        "hp": 53,
+        "mana": 100,
+        "energy": 100,
+        "day": 667,
+        "clock": 40057.522500011706,
+        "dead": false,
+        "gold": 5670,
+        "level": 62,
+        "xp": 18696,
+        "weapon": "weapon_sword_steel",
+        "integrity": 99,
+        "station": 4,
+        "fang": 214,
+        "fiber": 333,
+        "oil": 0,
+        "free": 2,
+        "arrows": 3,
+        "kills": {
+          "hound": 46,
+          "shambler": 114
+        },
+        "target": null
+      }
+    },
+    {
+      "action": "Recolheu o óleo",
+      "state": {
+        "scene": "interior",
+        "house": "House_AlchemyLab",
+        "door": null,
+        "panel": "workshop",
+        "floor": 41,
+        "run": 19,
+        "x": 0.4722222222222222,
+        "y": 0.6541979166666666,
+        "hp": 53,
+        "mana": 100,
+        "energy": 100,
+        "day": 667,
+        "clock": 40057.522500011706,
+        "dead": false,
+        "gold": 5670,
+        "level": 62,
+        "xp": 18696,
+        "weapon": "weapon_sword_steel",
+        "integrity": 99,
+        "station": 4,
+        "fang": 214,
+        "fiber": 333,
+        "oil": 1,
+        "free": 1,
+        "arrows": 3,
+        "kills": {
+          "hound": 46,
+          "shambler": 114
+        },
+        "target": null
+      }
+    }
+  ],
+  "errors": [],
+  "choices": [
+    "Cindar’s Hope",
+    "Interior",
+    "Ozzra Fumacazul"
+  ]
+}

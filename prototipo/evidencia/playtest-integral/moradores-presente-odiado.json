@@ -1,0 +1,19 @@
+{
+  "npc": "npc_ozzra",
+  "dia": 1,
+  "presente": "item_material_wood",
+  "steps": [
+    "Ozzra Fumacazul correspondeu aos seus sentimentos.",
+    "NÃO respire fundo ainda! ...Pronto. Agora pode. Bem-vindo!",
+    "NÃO respire fundo ainda! ...Pronto. Agora pode. Bem-vindo!",
+    "NÃO respire fundo ainda! ...Pronto. Agora pode. Bem-vindo!",
+    "Ozzra Fumacazul · amizade -6."
+  ],
+  "relacao": {
+    "stage": 2,
+    "gift": 0,
+    "talk": 0,
+    "day": 1
+  },
+  "amizade": 145
+}

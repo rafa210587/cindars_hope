@@ -1,0 +1,344 @@
+[
+  {
+    "dt": 0.025,
+    "defense": false,
+    "hp": 14,
+    "events": [
+      {
+        "kind": "windup",
+        "id": "159-95-e3",
+        "art": "voidGreatsword",
+        "t": 0.025,
+        "guarded": false,
+        "planned": 0.875,
+        "follow": false
+      },
+      {
+        "kind": "windup",
+        "id": "159-95-e20-add3-0",
+        "art": "action_undead_shambler_special",
+        "t": 0.675,
+        "guarded": false,
+        "planned": 1.275,
+        "follow": false
+      },
+      {
+        "kind": "release",
+        "id": "159-95-e3",
+        "art": "voidGreatsword",
+        "t": 0.9,
+        "guarded": false,
+        "planned": 1.35,
+        "follow": true
+      },
+      {
+        "kind": "impact",
+        "id": "159-95-e3",
+        "art": "voidGreatsword",
+        "t": 0.9,
+        "amount": 41,
+        "guarded": false,
+        "planned": 1.35,
+        "follow": true
+      },
+      {
+        "kind": "release",
+        "id": "159-95-e20-add3-0",
+        "art": "action_undead_shambler_special",
+        "t": 1.3,
+        "guarded": false,
+        "planned": null,
+        "follow": false
+      },
+      {
+        "kind": "impact",
+        "id": "159-95-e20-add3-0",
+        "art": "action_undead_shambler_special",
+        "t": 1.3,
+        "amount": 9,
+        "guarded": false,
+        "planned": null,
+        "follow": false
+      },
+      {
+        "kind": "release",
+        "id": "159-95-e3",
+        "art": "voidGreatsword",
+        "t": 1.375,
+        "guarded": false,
+        "planned": null,
+        "follow": false
+      },
+      {
+        "kind": "impact",
+        "id": "159-95-e3",
+        "art": "voidGreatsword",
+        "t": 1.375,
+        "amount": 18,
+        "guarded": false,
+        "planned": null,
+        "follow": false
+      }
+    ],
+    "inputs": []
+  },
+  {
+    "dt": 0.025,
+    "defense": true,
+    "hp": 14,
+    "events": [
+      {
+        "kind": "windup",
+        "id": "159-95-e3",
+        "art": "voidGreatsword",
+        "t": 0.025,
+        "guarded": false,
+        "planned": 0.875,
+        "follow": false
+      },
+      {
+        "kind": "windup",
+        "id": "159-95-e20-add3-0",
+        "art": "action_undead_shambler_special",
+        "t": 0.675,
+        "guarded": false,
+        "planned": 1.275,
+        "follow": false
+      },
+      {
+        "kind": "release",
+        "id": "159-95-e3",
+        "art": "voidGreatsword",
+        "t": 0.9,
+        "guarded": false,
+        "planned": 1.35,
+        "follow": true
+      },
+      {
+        "kind": "impact",
+        "id": "159-95-e3",
+        "art": "voidGreatsword",
+        "t": 0.9,
+        "amount": 41,
+        "guarded": false,
+        "planned": 1.35,
+        "follow": true
+      },
+      {
+        "kind": "release",
+        "id": "159-95-e20-add3-0",
+        "art": "action_undead_shambler_special",
+        "t": 1.3,
+        "guarded": false,
+        "planned": null,
+        "follow": false
+      },
+      {
+        "kind": "impact",
+        "id": "159-95-e20-add3-0",
+        "art": "action_undead_shambler_special",
+        "t": 1.3,
+        "amount": 9,
+        "guarded": false,
+        "planned": null,
+        "follow": false
+      },
+      {
+        "kind": "release",
+        "id": "159-95-e3",
+        "art": "voidGreatsword",
+        "t": 1.375,
+        "guarded": false,
+        "planned": null,
+        "follow": false
+      },
+      {
+        "kind": "impact",
+        "id": "159-95-e3",
+        "art": "voidGreatsword",
+        "t": 1.375,
+        "amount": 18,
+        "guarded": false,
+        "planned": null,
+        "follow": false
+      }
+    ],
+    "inputs": [
+      {
+        "t": 0.024999999994179234,
+        "face": "Guarda erguida."
+      }
+    ]
+  },
+  {
+    "dt": 0.15,
+    "defense": false,
+    "hp": 14,
+    "events": [
+      {
+        "kind": "windup",
+        "id": "159-95-e3",
+        "art": "voidGreatsword",
+        "t": 0.15,
+        "guarded": false,
+        "planned": 1,
+        "follow": false
+      },
+      {
+        "kind": "windup",
+        "id": "159-95-e20-add3-0",
+        "art": "action_undead_shambler_special",
+        "t": 0.9,
+        "guarded": false,
+        "planned": 1.5,
+        "follow": false
+      },
+      {
+        "kind": "release",
+        "id": "159-95-e3",
+        "art": "voidGreatsword",
+        "t": 1.05,
+        "guarded": false,
+        "planned": 1.5,
+        "follow": true
+      },
+      {
+        "kind": "impact",
+        "id": "159-95-e3",
+        "art": "voidGreatsword",
+        "t": 1.05,
+        "amount": 41,
+        "guarded": false,
+        "planned": 1.5,
+        "follow": true
+      },
+      {
+        "kind": "release",
+        "id": "159-95-e20-add3-0",
+        "art": "action_undead_shambler_special",
+        "t": 1.65,
+        "guarded": false,
+        "planned": null,
+        "follow": false
+      },
+      {
+        "kind": "impact",
+        "id": "159-95-e20-add3-0",
+        "art": "action_undead_shambler_special",
+        "t": 1.65,
+        "amount": 9,
+        "guarded": false,
+        "planned": null,
+        "follow": false
+      },
+      {
+        "kind": "release",
+        "id": "159-95-e3",
+        "art": "voidGreatsword",
+        "t": 1.65,
+        "guarded": false,
+        "planned": null,
+        "follow": false
+      },
+      {
+        "kind": "impact",
+        "id": "159-95-e3",
+        "art": "voidGreatsword",
+        "t": 1.65,
+        "amount": 18,
+        "guarded": false,
+        "planned": null,
+        "follow": false
+      }
+    ],
+    "inputs": []
+  },
+  {
+    "dt": 0.15,
+    "defense": true,
+    "hp": 14,
+    "events": [
+      {
+        "kind": "windup",
+        "id": "159-95-e3",
+        "art": "voidGreatsword",
+        "t": 0.15,
+        "guarded": false,
+        "planned": 1,
+        "follow": false
+      },
+      {
+        "kind": "windup",
+        "id": "159-95-e20-add3-0",
+        "art": "action_undead_shambler_special",
+        "t": 0.9,
+        "guarded": false,
+        "planned": 1.5,
+        "follow": false
+      },
+      {
+        "kind": "release",
+        "id": "159-95-e3",
+        "art": "voidGreatsword",
+        "t": 1.05,
+        "guarded": false,
+        "planned": 1.5,
+        "follow": true
+      },
+      {
+        "kind": "impact",
+        "id": "159-95-e3",
+        "art": "voidGreatsword",
+        "t": 1.05,
+        "amount": 41,
+        "guarded": false,
+        "planned": 1.5,
+        "follow": true
+      },
+      {
+        "kind": "release",
+        "id": "159-95-e20-add3-0",
+        "art": "action_undead_shambler_special",
+        "t": 1.65,
+        "guarded": false,
+        "planned": null,
+        "follow": false
+      },
+      {
+        "kind": "impact",
+        "id": "159-95-e20-add3-0",
+        "art": "action_undead_shambler_special",
+        "t": 1.65,
+        "amount": 9,
+        "guarded": false,
+        "planned": null,
+        "follow": false
+      },
+      {
+        "kind": "release",
+        "id": "159-95-e3",
+        "art": "voidGreatsword",
+        "t": 1.65,
+        "guarded": false,
+        "planned": null,
+        "follow": false
+      },
+      {
+        "kind": "impact",
+        "id": "159-95-e3",
+        "art": "voidGreatsword",
+        "t": 1.65,
+        "amount": 18,
+        "guarded": false,
+        "planned": null,
+        "follow": false
+      }
+    ],
+    "inputs": [
+      {
+        "t": 0.14999999999417923,
+        "face": "Guarda erguida."
+      }
+    ]
+  }
+]

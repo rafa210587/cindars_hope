@@ -1,0 +1,190 @@
+{
+  "sha": "cf54f87b16c0569b8756507d91f079d72e565dca8cac59b063846d479c6bed59",
+  "kind": "espada",
+  "repeat": 1,
+  "initial": {
+    "clock": 58662.280400032774,
+    "level": 64,
+    "world": 1492271417,
+    "run": 115,
+    "floor": 46,
+    "scene": "cave",
+    "day": 1094,
+    "gold": 37148,
+    "xp": 2495,
+    "hp": 100,
+    "energy": 100,
+    "mana": 140,
+    "x": 0.22764813026610972,
+    "y": 0.7574289524118679,
+    "weapon": "weapon_sword_steel",
+    "armor": {
+      "armor": "item_armor_medium_bromecian",
+      "ring": "item_acc_ring_alihana",
+      "amulet": "item_acc_amulet_senya"
+    },
+    "integrity": 76,
+    "arrows": 25,
+    "potions": 12,
+    "spell": "spell_ice_nova",
+    "skills": [
+      "skill_ranged_marked_prey",
+      "skill_ranged_charged_shot",
+      "skill_ranged_bleeding_arrow",
+      "skill_magic_fire_spark"
+    ],
+    "selected": null,
+    "dead": false,
+    "target": "115-46-e46",
+    "foe": "enemy_furnace_warden",
+    "foeHP": 114,
+    "max": 114,
+    "foeX": 0.265625,
+    "foeY": 0.6796875,
+    "distance": 197.382786454594,
+    "sight": true,
+    "ready": true,
+    "spark": true,
+    "nova": true
+  },
+  "end": {
+    "clock": 58663.93180003287,
+    "level": 64,
+    "world": 1492271417,
+    "run": 115,
+    "floor": 46,
+    "scene": "cave",
+    "day": 1094,
+    "gold": 37148,
+    "xp": 2537,
+    "hp": 100,
+    "energy": 84.85499999999999,
+    "mana": 140,
+    "x": 0.24742510953164482,
+    "y": 0.7121956690358658,
+    "weapon": "weapon_sword_steel",
+    "armor": {
+      "armor": "item_armor_medium_bromecian",
+      "ring": "item_acc_ring_alihana",
+      "amulet": "item_acc_amulet_senya"
+    },
+    "integrity": 74,
+    "arrows": 25,
+    "potions": 12,
+    "spell": "spell_ice_nova",
+    "skills": [
+      "skill_ranged_marked_prey",
+      "skill_ranged_charged_shot",
+      "skill_ranged_bleeding_arrow",
+      "skill_magic_fire_spark"
+    ],
+    "selected": null,
+    "dead": false,
+    "target": "115-46-e46",
+    "foe": "enemy_furnace_warden",
+    "foeHP": 0,
+    "max": 114,
+    "foeX": 0.2550355104842148,
+    "foeY": 0.6981220338538838,
+    "distance": 37.11251561155483,
+    "sight": true,
+    "ready": false,
+    "spark": true,
+    "nova": true
+  },
+  "actions": [
+    {
+      "id": "av:target:115-46-e46",
+      "t": 0.14990000009856885,
+      "result": "Alvo · Furnace Warden",
+      "mana": 0,
+      "vigor": 0,
+      "arrows": 0,
+      "integrity": 0,
+      "target": "115-46-e46"
+    },
+    {
+      "id": "av:light",
+      "t": 1.2014000000999658,
+      "result": "Furnace Warden · −67 PV",
+      "mana": 0,
+      "vigor": 8,
+      "arrows": 0,
+      "integrity": 1,
+      "target": "115-46-e46"
+    },
+    {
+      "id": "av:light",
+      "t": 1.6514000000970555,
+      "result": "Furnace Warden derrotado · +42 XP",
+      "mana": 0,
+      "vigor": 8,
+      "arrows": 0,
+      "integrity": 1,
+      "target": null
+    }
+  ],
+  "events": [
+    {
+      "t": 0.4506000001420034,
+      "kind": "windup",
+      "art": "action_veilkin_pyrecaller_special",
+      "actor": "115-46-e6",
+      "target": "player"
+    },
+    {
+      "t": 0.9004000001004897,
+      "kind": "windup",
+      "art": "action_veilkin_pyrecaller_special",
+      "actor": "115-46-e4",
+      "target": "player"
+    },
+    {
+      "t": 1.2014000000999658,
+      "kind": "light",
+      "art": "weapon_sword_steel",
+      "actor": "player",
+      "target": "115-46-e46"
+    },
+    {
+      "t": 1.2014000000999658,
+      "kind": "impact",
+      "art": "weapon_sword_steel",
+      "actor": "player",
+      "target": "115-46-e46",
+      "amount": 67,
+      "critical": false
+    },
+    {
+      "t": 1.3511000001453795,
+      "kind": "deflect",
+      "art": "action_veilkin_pyrecaller_special",
+      "actor": "115-46-e6",
+      "target": "player",
+      "amount": 0
+    },
+    {
+      "t": 1.3511000001453795,
+      "kind": "windup",
+      "art": "action_forge_tyrant_vask_melee",
+      "actor": "115-46-e46",
+      "target": "player"
+    },
+    {
+      "t": 1.6514000000970555,
+      "kind": "light",
+      "art": "weapon_sword_steel",
+      "actor": "player",
+      "target": "115-46-e46"
+    },
+    {
+      "t": 1.6514000000970555,
+      "kind": "impact",
+      "art": "weapon_sword_steel",
+      "actor": "player",
+      "target": "115-46-e46",
+      "amount": 47,
+      "critical": false
+    }
+  ]
+}

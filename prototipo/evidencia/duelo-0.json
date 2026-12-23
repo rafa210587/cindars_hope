@@ -1,0 +1,68 @@
+[
+  {
+    "id": "sword_steel",
+    "mode": "Leve",
+    "dist": 42.2,
+    "damage": 19,
+    "start": 4,
+    "delay": 138,
+    "gap": 0,
+    "nearest": 120,
+    "contact": 160
+  },
+  {
+    "id": "sword_steel",
+    "mode": "Pesado",
+    "dist": 42.2,
+    "damage": 37,
+    "start": 22,
+    "delay": 480,
+    "gap": 0,
+    "nearest": 480,
+    "contact": 480
+  },
+  {
+    "id": "sword_blackstone",
+    "mode": "Leve",
+    "dist": 55,
+    "damage": 30,
+    "start": 4,
+    "delay": 206,
+    "gap": 0,
+    "nearest": 200,
+    "contact": 240
+  },
+  {
+    "id": "sword_blackstone",
+    "mode": "Pesado",
+    "dist": 55,
+    "damage": 59,
+    "start": 22,
+    "delay": 691,
+    "gap": 0,
+    "nearest": 720,
+    "contact": 720
+  },
+  {
+    "id": "dagger_steel",
+    "mode": "Leve",
+    "dist": 31,
+    "damage": 12,
+    "start": 4,
+    "delay": 88,
+    "gap": 0,
+    "nearest": 80,
+    "contact": 120
+  },
+  {
+    "id": "dagger_steel",
+    "mode": "Pesado",
+    "dist": 31,
+    "damage": 24,
+    "start": 22,
+    "delay": 329,
+    "gap": 0,
+    "nearest": 120,
+    "contact": 360
+  }
+]

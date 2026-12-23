@@ -1,0 +1,109 @@
+{
+  "parado": {
+    "hits": [
+      51,
+      28
+    ],
+    "releases": [
+      {
+        "t": 12.875000000000012,
+        "art": "voidGreatsword"
+      },
+      {
+        "t": 13.325000000000019,
+        "art": "voidGreatsword"
+      }
+    ],
+    "windup": 0.85,
+    "corruption": 1,
+    "hp": 21
+  },
+  "fora": {
+    "hits": [],
+    "releases": [
+      {
+        "t": 12.875000000000012,
+        "art": "voidGreatsword"
+      },
+      {
+        "t": 13.325000000000019,
+        "art": "voidGreatsword"
+      }
+    ],
+    "windup": 0.85,
+    "corruption": 0,
+    "hp": 100
+  },
+  "costasDoAlvo": {
+    "hits": [],
+    "releases": [
+      {
+        "t": 12.875000000000012,
+        "art": "voidGreatsword"
+      },
+      {
+        "t": 13.325000000000019,
+        "art": "voidGreatsword"
+      }
+    ],
+    "windup": 0.85,
+    "corruption": 0,
+    "hp": 100
+  },
+  "apósPrimeiro": {
+    "hits": [
+      51
+    ],
+    "releases": [
+      {
+        "t": 12.875000000000012,
+        "art": "voidGreatsword"
+      },
+      {
+        "t": 13.325000000000019,
+        "art": "voidGreatsword"
+      }
+    ],
+    "windup": 0.85,
+    "corruption": 0,
+    "hp": 49
+  },
+  "guardar": {
+    "hits": [
+      26,
+      14
+    ],
+    "releases": [
+      {
+        "t": 12.875000000000012,
+        "art": "voidGreatsword"
+      },
+      {
+        "t": 13.325000000000019,
+        "art": "voidGreatsword"
+      }
+    ],
+    "windup": 0.85,
+    "corruption": 1,
+    "hp": 60
+  },
+  "guardarDeCostas": {
+    "hits": [
+      51,
+      28
+    ],
+    "releases": [
+      {
+        "t": 12.875000000000012,
+        "art": "voidGreatsword"
+      },
+      {
+        "t": 13.325000000000019,
+        "art": "voidGreatsword"
+      }
+    ],
+    "windup": 0.85,
+    "corruption": 1,
+    "hp": 21
+  }
+}

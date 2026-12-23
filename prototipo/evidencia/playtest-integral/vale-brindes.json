@@ -1,0 +1,90 @@
+[
+  {
+    "id": "festival_plantio",
+    "prato": "item_dish_planting_pie",
+    "presente": "item_gift_seed_pouch",
+    "presenteCatalogado": false,
+    "pratoCatalogado": false,
+    "usavel": false,
+    "antes": 1,
+    "depois": 1,
+    "msg": "Nenhum consumível aplicável na mochila."
+  },
+  {
+    "id": "festival_caravana",
+    "prato": "item_dish_caravan_stew",
+    "presente": "item_gift_trinket",
+    "presenteCatalogado": false,
+    "pratoCatalogado": false,
+    "usavel": false,
+    "antes": 1,
+    "depois": 1,
+    "msg": "Nenhum consumível aplicável na mochila."
+  },
+  {
+    "id": "festival_luas",
+    "prato": "item_dish_moon_cake",
+    "presente": "item_gift_moon_charm",
+    "presenteCatalogado": false,
+    "pratoCatalogado": false,
+    "usavel": false,
+    "antes": 1,
+    "depois": 1,
+    "msg": "Nenhum consumível aplicável na mochila."
+  },
+  {
+    "id": "festival_torneio",
+    "prato": "item_dish_champion_roast",
+    "presente": "item_gift_wooden_medal",
+    "presenteCatalogado": false,
+    "pratoCatalogado": false,
+    "usavel": false,
+    "antes": 1,
+    "depois": 1,
+    "msg": "Nenhum consumível aplicável na mochila."
+  },
+  {
+    "id": "festival_colheita",
+    "prato": "item_dish_harvest_feast",
+    "presente": "item_gift_corn_doll",
+    "presenteCatalogado": false,
+    "pratoCatalogado": false,
+    "usavel": false,
+    "antes": 1,
+    "depois": 1,
+    "msg": "Nenhum consumível aplicável na mochila."
+  },
+  {
+    "id": "festival_veus",
+    "prato": "item_dish_veil_bread",
+    "presente": "item_gift_veil_mask",
+    "presenteCatalogado": false,
+    "pratoCatalogado": false,
+    "usavel": false,
+    "antes": 1,
+    "depois": 1,
+    "msg": "Nenhum consumível aplicável na mochila."
+  },
+  {
+    "id": "festival_vigilia",
+    "prato": "item_dish_vigil_soup",
+    "presente": "item_gift_candle",
+    "presenteCatalogado": false,
+    "pratoCatalogado": false,
+    "usavel": false,
+    "antes": 1,
+    "depois": 1,
+    "msg": "Nenhum consumível aplicável na mochila."
+  },
+  {
+    "id": "festival_ano_novo",
+    "prato": "item_dish_newyear_cake",
+    "presente": "item_gift_lucky_coin",
+    "presenteCatalogado": false,
+    "pratoCatalogado": false,
+    "usavel": false,
+    "antes": 1,
+    "depois": 1,
+    "msg": "Nenhum consumível aplicável na mochila."
+  }
+]

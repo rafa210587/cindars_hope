@@ -1,0 +1,35 @@
+{
+  "source": "antes-da-escolha.json",
+  "method": "Comparação controlada em memória do mesmo personagem com os dois arcos a 40/80. Cotações de remessa de uma unidade própria e de reparo. Nenhuma venda ou reparo executado.",
+  "level": 60,
+  "ingredients": {
+    "item_material_star_iron": 5
+  },
+  "fullValueOfOre": 600,
+  "oreUnitQuote": "120 ouro amanhã",
+  "craftedBowQuote": "1280 ouro amanhã",
+  "bows": {
+    "weapon_bow_basic": {
+      "stats": {
+        "lightDamage": 63,
+        "heavyDamage": 110,
+        "attackEnergy": 7,
+        "attackCooldown": 0.42,
+        "reach": 645.12
+      },
+      "repairQuoteAt40": "5 moedas",
+      "catalogValue": 35
+    },
+    "weapon_bow_meteoric": {
+      "stats": {
+        "lightDamage": 65,
+        "heavyDamage": 114,
+        "attackEnergy": 7,
+        "attackCooldown": 0.42,
+        "reach": 645.12
+      },
+      "repairQuoteAt40": "160 moedas",
+      "catalogValue": 1280
+    }
+  }
+}

@@ -1,0 +1,126 @@
+{
+  "result": [
+    {
+      "type": "enemy_cave_leaper",
+      "input": "aguardar",
+      "events": [
+        {
+          "clock": 0.177,
+          "hp": 100,
+          "energy": 100,
+          "player": [
+            0.6280000000000003,
+            0.28
+          ],
+          "id": "enemy_cave_leaper",
+          "pending": null,
+          "uses": 0,
+          "heading": "right",
+          "foeHp": 42,
+          "weapon": "weapon_sword_iron"
+        },
+        {
+          "clock": 0.9490000000000002,
+          "hp": 100,
+          "energy": 100,
+          "player": [
+            0.6280000000000003,
+            0.28
+          ],
+          "id": "enemy_cave_leaper",
+          "pending": "action_cave_leaper_special",
+          "uses": 0,
+          "heading": "right",
+          "circle": 24,
+          "foeHp": 42,
+          "weapon": "weapon_sword_iron"
+        },
+        {
+          "clock": 1.6977999999523163,
+          "hp": 75,
+          "energy": 100,
+          "player": [
+            0.6280000000000003,
+            0.28
+          ],
+          "id": "enemy_cave_leaper",
+          "pending": null,
+          "uses": 1,
+          "heading": "right",
+          "foeHp": 42,
+          "weapon": "weapon_sword_iron"
+        }
+      ]
+    },
+    {
+      "type": "enemy_cave_leaper",
+      "input": "W 290 ms, S 80 ms, X",
+      "events": [
+        {
+          "clock": 0.15079999995231627,
+          "hp": 100,
+          "energy": 100,
+          "player": [
+            0.6280000000000003,
+            0.28
+          ],
+          "id": "enemy_cave_leaper",
+          "pending": null,
+          "uses": 0,
+          "heading": "right",
+          "foeHp": 42,
+          "weapon": "weapon_sword_iron"
+        },
+        {
+          "clock": 0.9855,
+          "hp": 100,
+          "energy": 100,
+          "player": [
+            0.6280000000000003,
+            0.28
+          ],
+          "id": "enemy_cave_leaper",
+          "pending": "action_cave_leaper_special",
+          "uses": 0,
+          "heading": "right",
+          "circle": 24,
+          "foeHp": 42,
+          "weapon": "weapon_sword_iron"
+        },
+        {
+          "clock": 1.7292999999523162,
+          "hp": 100,
+          "energy": 100,
+          "player": [
+            0.6280000000000003,
+            0.26326206054687484
+          ],
+          "id": "enemy_cave_leaper",
+          "pending": null,
+          "uses": 1,
+          "heading": "up",
+          "foeHp": 42,
+          "missUntil": 3.229299999952316,
+          "weapon": "weapon_sword_iron"
+        },
+        {
+          "clock": 2.054799999952316,
+          "hp": 100,
+          "energy": 92.34959999990463,
+          "player": [
+            0.6280000000000003,
+            0.2701569335937499
+          ],
+          "id": "enemy_cave_leaper",
+          "pending": null,
+          "uses": 1,
+          "heading": "down",
+          "foeHp": 16,
+          "missUntil": 3.229299999952316,
+          "weapon": "weapon_sword_iron"
+        }
+      ]
+    }
+  ],
+  "errors": []
+}

@@ -1,0 +1,655 @@
+{
+  "rows": [
+    {
+      "build": "antes",
+      "seed": 1492271417,
+      "policy": "reagir",
+      "resultado": "derrota",
+      "tempo": 6.145,
+      "pvHeroi": 0,
+      "pvGuardiao": 131,
+      "filhotes": 0,
+      "chamado": "anunciado",
+      "phases": [
+        {
+          "fase": 1,
+          "segundo": 0,
+          "pv": 570
+        },
+        {
+          "fase": 2,
+          "segundo": 3.595,
+          "pv": 360
+        },
+        {
+          "fase": 3,
+          "segundo": 5.095,
+          "pv": 131
+        }
+      ],
+      "actions": [
+        {
+          "segundo": 0,
+          "momento": "windup",
+          "acao": "guardianThrust"
+        },
+        {
+          "segundo": 1.052,
+          "momento": "release",
+          "acao": "guardianThrust"
+        },
+        {
+          "segundo": 3.895,
+          "momento": "windup",
+          "acao": "action_draconic_guardian_special"
+        },
+        {
+          "segundo": 4.496,
+          "momento": "release",
+          "acao": "action_draconic_guardian_special"
+        },
+        {
+          "segundo": 5.095,
+          "momento": "windup",
+          "acao": "guardianBrood"
+        }
+      ]
+    },
+    {
+      "build": "depois",
+      "seed": 1492271417,
+      "policy": "reagir",
+      "resultado": "derrota",
+      "tempo": 5.707,
+      "pvHeroi": 0,
+      "pvGuardiao": 68,
+      "filhotes": 0,
+      "chamado": "ausente",
+      "phases": [
+        {
+          "fase": 1,
+          "segundo": 0,
+          "pv": 570
+        },
+        {
+          "fase": 2,
+          "segundo": 2.107,
+          "pv": 360
+        },
+        {
+          "fase": 3,
+          "segundo": 4.058,
+          "pv": 148
+        }
+      ],
+      "actions": [
+        {
+          "segundo": 0,
+          "momento": "windup",
+          "acao": "guardianThrust"
+        },
+        {
+          "segundo": 1.057,
+          "momento": "release",
+          "acao": "guardianThrust"
+        },
+        {
+          "segundo": 2.547,
+          "momento": "windup",
+          "acao": "action_draconic_guardian_special"
+        },
+        {
+          "segundo": 3.161,
+          "momento": "release",
+          "acao": "action_draconic_guardian_special"
+        },
+        {
+          "segundo": 3.749,
+          "momento": "windup",
+          "acao": "guardianThrust"
+        },
+        {
+          "segundo": 4.801,
+          "momento": "release",
+          "acao": "guardianThrust"
+        }
+      ]
+    },
+    {
+      "build": "antes",
+      "seed": 1492271417,
+      "policy": "contato",
+      "resultado": "vitória",
+      "tempo": 4.051,
+      "pvHeroi": 23,
+      "pvGuardiao": 0,
+      "filhotes": 0,
+      "chamado": "ausente",
+      "phases": [
+        {
+          "fase": 1,
+          "segundo": 0,
+          "pv": 570
+        },
+        {
+          "fase": 2,
+          "segundo": 1.81,
+          "pv": 325
+        },
+        {
+          "fase": 3,
+          "segundo": 2.711,
+          "pv": 185
+        }
+      ],
+      "actions": [
+        {
+          "segundo": 0,
+          "momento": "windup",
+          "acao": "guardianThrust"
+        },
+        {
+          "segundo": 1.052,
+          "momento": "release",
+          "acao": "guardianThrust"
+        },
+        {
+          "segundo": 2.551,
+          "momento": "windup",
+          "acao": "action_draconic_guardian_special"
+        },
+        {
+          "segundo": 3.161,
+          "momento": "release",
+          "acao": "action_draconic_guardian_special"
+        }
+      ]
+    },
+    {
+      "build": "depois",
+      "seed": 1492271417,
+      "policy": "contato",
+      "resultado": "vitória",
+      "tempo": 4.2,
+      "pvHeroi": 23,
+      "pvGuardiao": 0,
+      "filhotes": 0,
+      "chamado": "anunciado",
+      "phases": [
+        {
+          "fase": 1,
+          "segundo": 0,
+          "pv": 570
+        },
+        {
+          "fase": 2,
+          "segundo": 1.95,
+          "pv": 325
+        },
+        {
+          "fase": 3,
+          "segundo": 2.852,
+          "pv": 185
+        }
+      ],
+      "actions": [
+        {
+          "segundo": 0,
+          "momento": "windup",
+          "acao": "guardianThrust"
+        },
+        {
+          "segundo": 1.202,
+          "momento": "release",
+          "acao": "guardianThrust"
+        },
+        {
+          "segundo": 2.692,
+          "momento": "windup",
+          "acao": "action_draconic_guardian_special"
+        },
+        {
+          "segundo": 3.442,
+          "momento": "release",
+          "acao": "action_draconic_guardian_special"
+        },
+        {
+          "segundo": 4.05,
+          "momento": "windup",
+          "acao": "guardianBrood"
+        }
+      ]
+    },
+    {
+      "build": "antes",
+      "seed": 713,
+      "policy": "reagir",
+      "resultado": "vitória",
+      "tempo": 5.366,
+      "pvHeroi": 88,
+      "pvGuardiao": 0,
+      "filhotes": 2,
+      "chamado": "concluído",
+      "phases": [
+        {
+          "fase": 1,
+          "segundo": 0,
+          "pv": 570
+        },
+        {
+          "fase": 2,
+          "segundo": 1.762,
+          "pv": 360
+        },
+        {
+          "fase": 3,
+          "segundo": 2.663,
+          "pv": 150
+        }
+      ],
+      "actions": [
+        {
+          "segundo": 0,
+          "momento": "windup",
+          "acao": "guardianThrust"
+        },
+        {
+          "segundo": 1.179,
+          "momento": "release",
+          "acao": "guardianThrust"
+        },
+        {
+          "segundo": 2.663,
+          "momento": "windup",
+          "acao": "guardianBrood"
+        },
+        {
+          "segundo": 3.713,
+          "momento": "release",
+          "acao": "guardianBrood"
+        }
+      ]
+    },
+    {
+      "build": "depois",
+      "seed": 713,
+      "policy": "reagir",
+      "resultado": "vitória",
+      "tempo": 4.047,
+      "pvHeroi": 97,
+      "pvGuardiao": 0,
+      "filhotes": 2,
+      "chamado": "concluído",
+      "phases": [
+        {
+          "fase": 1,
+          "segundo": 0,
+          "pv": 570
+        },
+        {
+          "fase": 2,
+          "segundo": 1.797,
+          "pv": 325
+        },
+        {
+          "fase": 3,
+          "segundo": 2.7,
+          "pv": 115
+        }
+      ],
+      "actions": [
+        {
+          "segundo": 0,
+          "momento": "windup",
+          "acao": "guardianThrust"
+        },
+        {
+          "segundo": 1.197,
+          "momento": "release",
+          "acao": "guardianThrust"
+        },
+        {
+          "segundo": 2.7,
+          "momento": "windup",
+          "acao": "guardianBrood"
+        },
+        {
+          "segundo": 3.747,
+          "momento": "release",
+          "acao": "guardianBrood"
+        }
+      ]
+    },
+    {
+      "build": "antes",
+      "seed": 713,
+      "policy": "contato",
+      "resultado": "vitória",
+      "tempo": 3.762,
+      "pvHeroi": 11,
+      "pvGuardiao": 0,
+      "filhotes": 0,
+      "chamado": "ausente",
+      "phases": [
+        {
+          "fase": 1,
+          "segundo": 0,
+          "pv": 570
+        },
+        {
+          "fase": 2,
+          "segundo": 1.962,
+          "pv": 325
+        },
+        {
+          "fase": 3,
+          "segundo": 2.862,
+          "pv": 185
+        }
+      ],
+      "actions": [
+        {
+          "segundo": 0,
+          "momento": "windup",
+          "acao": "guardianThrust"
+        },
+        {
+          "segundo": 1.062,
+          "momento": "release",
+          "acao": "guardianThrust"
+        },
+        {
+          "segundo": 2.549,
+          "momento": "windup",
+          "acao": "action_draconic_guardian_special"
+        },
+        {
+          "segundo": 3.156,
+          "momento": "release",
+          "acao": "action_draconic_guardian_special"
+        }
+      ]
+    },
+    {
+      "build": "depois",
+      "seed": 713,
+      "policy": "contato",
+      "resultado": "duplo KO",
+      "tempo": 3.75,
+      "pvHeroi": 0,
+      "pvGuardiao": 0,
+      "filhotes": 0,
+      "chamado": "ausente",
+      "phases": [
+        {
+          "fase": 1,
+          "segundo": 0,
+          "pv": 570
+        },
+        {
+          "fase": 2,
+          "segundo": 1.943,
+          "pv": 325
+        },
+        {
+          "fase": 3,
+          "segundo": 2.849,
+          "pv": 185
+        }
+      ],
+      "actions": [
+        {
+          "segundo": 0,
+          "momento": "windup",
+          "acao": "guardianThrust"
+        },
+        {
+          "segundo": 1.2,
+          "momento": "release",
+          "acao": "guardianThrust"
+        },
+        {
+          "segundo": 2.695,
+          "momento": "windup",
+          "acao": "action_draconic_guardian_special"
+        },
+        {
+          "segundo": 3.3,
+          "momento": "release",
+          "acao": "action_draconic_guardian_special"
+        }
+      ]
+    },
+    {
+      "build": "antes",
+      "seed": 2026,
+      "policy": "reagir",
+      "resultado": "vitória",
+      "tempo": 5.109,
+      "pvHeroi": 45,
+      "pvGuardiao": 0,
+      "filhotes": 2,
+      "chamado": "concluído",
+      "phases": [
+        {
+          "fase": 1,
+          "segundo": 0,
+          "pv": 570
+        },
+        {
+          "fase": 2,
+          "segundo": 2.258,
+          "pv": 307
+        },
+        {
+          "fase": 3,
+          "segundo": 3.447,
+          "pv": 175
+        }
+      ],
+      "actions": [
+        {
+          "segundo": 0,
+          "momento": "windup",
+          "acao": "guardianThrust"
+        },
+        {
+          "segundo": 1.057,
+          "momento": "release",
+          "acao": "guardianThrust"
+        },
+        {
+          "segundo": 2.547,
+          "momento": "windup",
+          "acao": "action_draconic_guardian_special"
+        },
+        {
+          "segundo": 3.158,
+          "momento": "release",
+          "acao": "action_draconic_guardian_special"
+        },
+        {
+          "segundo": 3.774,
+          "momento": "windup",
+          "acao": "guardianBrood"
+        },
+        {
+          "segundo": 4.797,
+          "momento": "release",
+          "acao": "guardianBrood"
+        }
+      ]
+    },
+    {
+      "build": "depois",
+      "seed": 2026,
+      "policy": "reagir",
+      "resultado": "derrota",
+      "tempo": 6.144,
+      "pvHeroi": 0,
+      "pvGuardiao": 50,
+      "filhotes": 0,
+      "chamado": "ausente",
+      "phases": [
+        {
+          "fase": 1,
+          "segundo": 0,
+          "pv": 570
+        },
+        {
+          "fase": 2,
+          "segundo": 3.293,
+          "pv": 342
+        },
+        {
+          "fase": 3,
+          "segundo": 5.243,
+          "pv": 130
+        }
+      ],
+      "actions": [
+        {
+          "segundo": 0,
+          "momento": "windup",
+          "acao": "guardianThrust"
+        },
+        {
+          "segundo": 1.193,
+          "momento": "release",
+          "acao": "guardianThrust"
+        },
+        {
+          "segundo": 3.594,
+          "momento": "windup",
+          "acao": "action_draconic_guardian_special"
+        },
+        {
+          "segundo": 4.344,
+          "momento": "release",
+          "acao": "action_draconic_guardian_special"
+        },
+        {
+          "segundo": 4.945,
+          "momento": "windup",
+          "acao": "guardianThrust"
+        },
+        {
+          "segundo": 6.144,
+          "momento": "release",
+          "acao": "guardianThrust"
+        }
+      ]
+    },
+    {
+      "build": "antes",
+      "seed": 2026,
+      "policy": "contato",
+      "resultado": "duplo KO",
+      "tempo": 3.767,
+      "pvHeroi": 0,
+      "pvGuardiao": 0,
+      "filhotes": 2,
+      "chamado": "concluído",
+      "phases": [
+        {
+          "fase": 1,
+          "segundo": 0,
+          "pv": 570
+        },
+        {
+          "fase": 2,
+          "segundo": 1.95,
+          "pv": 272
+        },
+        {
+          "fase": 3,
+          "segundo": 2.413,
+          "pv": 167
+        }
+      ],
+      "actions": [
+        {
+          "segundo": 0,
+          "momento": "windup",
+          "acao": "guardianThrust"
+        },
+        {
+          "segundo": 1.053,
+          "momento": "release",
+          "acao": "guardianThrust"
+        },
+        {
+          "segundo": 2.55,
+          "momento": "windup",
+          "acao": "guardianBrood"
+        },
+        {
+          "segundo": 3.605,
+          "momento": "release",
+          "acao": "guardianBrood"
+        }
+      ]
+    },
+    {
+      "build": "depois",
+      "seed": 2026,
+      "policy": "contato",
+      "resultado": "vitória",
+      "tempo": 3.609,
+      "pvHeroi": 6,
+      "pvGuardiao": 0,
+      "filhotes": 0,
+      "chamado": "anunciado",
+      "phases": [
+        {
+          "fase": 1,
+          "segundo": 0,
+          "pv": 570
+        },
+        {
+          "fase": 2,
+          "segundo": 1.802,
+          "pv": 272
+        },
+        {
+          "fase": 3,
+          "segundo": 2.258,
+          "pv": 167
+        }
+      ],
+      "actions": [
+        {
+          "segundo": 0,
+          "momento": "windup",
+          "acao": "guardianThrust"
+        },
+        {
+          "segundo": 1.062,
+          "momento": "release",
+          "acao": "guardianThrust"
+        },
+        {
+          "segundo": 2.55,
+          "momento": "windup",
+          "acao": "guardianBrood"
+        }
+      ]
+    }
+  ],
+  "geometry": [
+    {
+      "ocupacao": "original",
+      "salas": 67,
+      "proximosMin": 0,
+      "proximosMax": 6,
+      "comDoisSemSobrepor": 67
+    },
+    {
+      "ocupacao": "concentrada em bancada",
+      "salas": 67,
+      "proximosMin": 24,
+      "proximosMax": 30,
+      "comDoisSemSobrepor": 67
+    }
+  ]
+}

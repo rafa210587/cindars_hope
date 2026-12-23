@@ -1,0 +1,538 @@
+[
+  {
+    "seed": 1492271417,
+    "count": 57,
+    "spawned": 2,
+    "free": true,
+    "called": true,
+    "nearest": 2
+  },
+  {
+    "seed": 713,
+    "count": 57,
+    "spawned": 2,
+    "free": true,
+    "called": true,
+    "nearest": 2
+  },
+  {
+    "seed": 2026,
+    "count": 57,
+    "spawned": 2,
+    "free": true,
+    "called": true,
+    "nearest": 4
+  },
+  {
+    "seed": 4096,
+    "count": 57,
+    "spawned": 2,
+    "free": true,
+    "called": true,
+    "nearest": 5
+  },
+  {
+    "seed": 4097,
+    "count": 57,
+    "spawned": 2,
+    "free": true,
+    "called": true,
+    "nearest": 4
+  },
+  {
+    "seed": 4098,
+    "count": 57,
+    "spawned": 2,
+    "free": true,
+    "called": true,
+    "nearest": 2
+  },
+  {
+    "seed": 4099,
+    "count": 57,
+    "spawned": 2,
+    "free": true,
+    "called": true,
+    "nearest": 4
+  },
+  {
+    "seed": 4100,
+    "count": 57,
+    "spawned": 2,
+    "free": true,
+    "called": true,
+    "nearest": 0
+  },
+  {
+    "seed": 4101,
+    "count": 57,
+    "spawned": 2,
+    "free": true,
+    "called": true,
+    "nearest": 5
+  },
+  {
+    "seed": 4102,
+    "count": 57,
+    "spawned": 2,
+    "free": true,
+    "called": true,
+    "nearest": 0
+  },
+  {
+    "seed": 4103,
+    "count": 57,
+    "spawned": 2,
+    "free": true,
+    "called": true,
+    "nearest": 1
+  },
+  {
+    "seed": 4104,
+    "count": 57,
+    "spawned": 2,
+    "free": true,
+    "called": true,
+    "nearest": 4
+  },
+  {
+    "seed": 4105,
+    "count": 57,
+    "spawned": 2,
+    "free": true,
+    "called": true,
+    "nearest": 2
+  },
+  {
+    "seed": 4106,
+    "count": 57,
+    "spawned": 2,
+    "free": true,
+    "called": true,
+    "nearest": 0
+  },
+  {
+    "seed": 4107,
+    "count": 57,
+    "spawned": 2,
+    "free": true,
+    "called": true,
+    "nearest": 3
+  },
+  {
+    "seed": 4108,
+    "count": 57,
+    "spawned": 2,
+    "free": true,
+    "called": true,
+    "nearest": 6
+  },
+  {
+    "seed": 4109,
+    "count": 57,
+    "spawned": 2,
+    "free": true,
+    "called": true,
+    "nearest": 1
+  },
+  {
+    "seed": 4110,
+    "count": 57,
+    "spawned": 2,
+    "free": true,
+    "called": true,
+    "nearest": 1
+  },
+  {
+    "seed": 4111,
+    "count": 57,
+    "spawned": 2,
+    "free": true,
+    "called": true,
+    "nearest": 4
+  },
+  {
+    "seed": 4112,
+    "count": 57,
+    "spawned": 2,
+    "free": true,
+    "called": true,
+    "nearest": 1
+  },
+  {
+    "seed": 4113,
+    "count": 57,
+    "spawned": 2,
+    "free": true,
+    "called": true,
+    "nearest": 3
+  },
+  {
+    "seed": 4114,
+    "count": 57,
+    "spawned": 2,
+    "free": true,
+    "called": true,
+    "nearest": 5
+  },
+  {
+    "seed": 4115,
+    "count": 57,
+    "spawned": 2,
+    "free": true,
+    "called": true,
+    "nearest": 0
+  },
+  {
+    "seed": 4116,
+    "count": 57,
+    "spawned": 2,
+    "free": true,
+    "called": true,
+    "nearest": 1
+  },
+  {
+    "seed": 4117,
+    "count": 57,
+    "spawned": 2,
+    "free": true,
+    "called": true,
+    "nearest": 3
+  },
+  {
+    "seed": 4118,
+    "count": 57,
+    "spawned": 2,
+    "free": true,
+    "called": true,
+    "nearest": 2
+  },
+  {
+    "seed": 4119,
+    "count": 57,
+    "spawned": 2,
+    "free": true,
+    "called": true,
+    "nearest": 3
+  },
+  {
+    "seed": 4120,
+    "count": 57,
+    "spawned": 2,
+    "free": true,
+    "called": true,
+    "nearest": 1
+  },
+  {
+    "seed": 4121,
+    "count": 57,
+    "spawned": 2,
+    "free": true,
+    "called": true,
+    "nearest": 4
+  },
+  {
+    "seed": 4122,
+    "count": 57,
+    "spawned": 2,
+    "free": true,
+    "called": true,
+    "nearest": 3
+  },
+  {
+    "seed": 4123,
+    "count": 57,
+    "spawned": 2,
+    "free": true,
+    "called": true,
+    "nearest": 2
+  },
+  {
+    "seed": 4124,
+    "count": 57,
+    "spawned": 2,
+    "free": true,
+    "called": true,
+    "nearest": 5
+  },
+  {
+    "seed": 4125,
+    "count": 57,
+    "spawned": 2,
+    "free": true,
+    "called": true,
+    "nearest": 1
+  },
+  {
+    "seed": 4126,
+    "count": 57,
+    "spawned": 2,
+    "free": true,
+    "called": true,
+    "nearest": 0
+  },
+  {
+    "seed": 4127,
+    "count": 57,
+    "spawned": 2,
+    "free": true,
+    "called": true,
+    "nearest": 3
+  },
+  {
+    "seed": 4128,
+    "count": 57,
+    "spawned": 2,
+    "free": true,
+    "called": true,
+    "nearest": 3
+  },
+  {
+    "seed": 4129,
+    "count": 57,
+    "spawned": 2,
+    "free": true,
+    "called": true,
+    "nearest": 2
+  },
+  {
+    "seed": 4130,
+    "count": 57,
+    "spawned": 2,
+    "free": true,
+    "called": true,
+    "nearest": 1
+  },
+  {
+    "seed": 4131,
+    "count": 57,
+    "spawned": 2,
+    "free": true,
+    "called": true,
+    "nearest": 2
+  },
+  {
+    "seed": 4132,
+    "count": 57,
+    "spawned": 2,
+    "free": true,
+    "called": true,
+    "nearest": 1
+  },
+  {
+    "seed": 4133,
+    "count": 57,
+    "spawned": 2,
+    "free": true,
+    "called": true,
+    "nearest": 6
+  },
+  {
+    "seed": 4134,
+    "count": 57,
+    "spawned": 2,
+    "free": true,
+    "called": true,
+    "nearest": 1
+  },
+  {
+    "seed": 4135,
+    "count": 57,
+    "spawned": 2,
+    "free": true,
+    "called": true,
+    "nearest": 0
+  },
+  {
+    "seed": 4136,
+    "count": 57,
+    "spawned": 2,
+    "free": true,
+    "called": true,
+    "nearest": 2
+  },
+  {
+    "seed": 4137,
+    "count": 57,
+    "spawned": 2,
+    "free": true,
+    "called": true,
+    "nearest": 2
+  },
+  {
+    "seed": 4138,
+    "count": 57,
+    "spawned": 2,
+    "free": true,
+    "called": true,
+    "nearest": 1
+  },
+  {
+    "seed": 4139,
+    "count": 57,
+    "spawned": 2,
+    "free": true,
+    "called": true,
+    "nearest": 1
+  },
+  {
+    "seed": 4140,
+    "count": 57,
+    "spawned": 2,
+    "free": true,
+    "called": true,
+    "nearest": 1
+  },
+  {
+    "seed": 4141,
+    "count": 57,
+    "spawned": 2,
+    "free": true,
+    "called": true,
+    "nearest": 1
+  },
+  {
+    "seed": 4142,
+    "count": 57,
+    "spawned": 2,
+    "free": true,
+    "called": true,
+    "nearest": 2
+  },
+  {
+    "seed": 4143,
+    "count": 57,
+    "spawned": 2,
+    "free": true,
+    "called": true,
+    "nearest": 2
+  },
+  {
+    "seed": 4144,
+    "count": 57,
+    "spawned": 2,
+    "free": true,
+    "called": true,
+    "nearest": 1
+  },
+  {
+    "seed": 4145,
+    "count": 57,
+    "spawned": 2,
+    "free": true,
+    "called": true,
+    "nearest": 3
+  },
+  {
+    "seed": 4146,
+    "count": 57,
+    "spawned": 2,
+    "free": true,
+    "called": true,
+    "nearest": 1
+  },
+  {
+    "seed": 4147,
+    "count": 57,
+    "spawned": 2,
+    "free": true,
+    "called": true,
+    "nearest": 1
+  },
+  {
+    "seed": 4148,
+    "count": 57,
+    "spawned": 2,
+    "free": true,
+    "called": true,
+    "nearest": 2
+  },
+  {
+    "seed": 4149,
+    "count": 57,
+    "spawned": 2,
+    "free": true,
+    "called": true,
+    "nearest": 2
+  },
+  {
+    "seed": 4150,
+    "count": 57,
+    "spawned": 2,
+    "free": true,
+    "called": true,
+    "nearest": 5
+  },
+  {
+    "seed": 4151,
+    "count": 57,
+    "spawned": 2,
+    "free": true,
+    "called": true,
+    "nearest": 3
+  },
+  {
+    "seed": 4152,
+    "count": 57,
+    "spawned": 2,
+    "free": true,
+    "called": true,
+    "nearest": 2
+  },
+  {
+    "seed": 4153,
+    "count": 57,
+    "spawned": 2,
+    "free": true,
+    "called": true,
+    "nearest": 1
+  },
+  {
+    "seed": 4154,
+    "count": 57,
+    "spawned": 2,
+    "free": true,
+    "called": true,
+    "nearest": 1
+  },
+  {
+    "seed": 4155,
+    "count": 57,
+    "spawned": 2,
+    "free": true,
+    "called": true,
+    "nearest": 1
+  },
+  {
+    "seed": 4156,
+    "count": 57,
+    "spawned": 2,
+    "free": true,
+    "called": true,
+    "nearest": 3
+  },
+  {
+    "seed": 4157,
+    "count": 57,
+    "spawned": 2,
+    "free": true,
+    "called": true,
+    "nearest": 2
+  },
+  {
+    "seed": 4158,
+    "count": 57,
+    "spawned": 2,
+    "free": true,
+    "called": true,
+    "nearest": 5
+  },
+  {
+    "seed": 4159,
+    "count": 57,
+    "spawned": 2,
+    "free": true,
+    "called": true,
+    "nearest": 1
+  }
+]

@@ -1,0 +1,342 @@
+{
+  "originalHash": "ecf9221aec34ff3301594ffde2f76497b297beab4c1eee0da76ad2f82cf8fd2c",
+  "purchases": [
+    {
+      "tree": "melee",
+      "node": "melee_iron_grip",
+      "rank": 1,
+      "remaining": 36
+    },
+    {
+      "tree": "melee",
+      "node": "melee_guarded_stance",
+      "rank": 1,
+      "remaining": 35
+    },
+    {
+      "tree": "melee",
+      "node": "melee_dual_wield_flow",
+      "rank": 1,
+      "remaining": 34
+    },
+    {
+      "tree": "melee",
+      "node": "melee_iron_grip",
+      "rank": 2,
+      "remaining": 33
+    },
+    {
+      "tree": "melee",
+      "node": "melee_guarded_stance",
+      "rank": 2,
+      "remaining": 32
+    },
+    {
+      "tree": "melee",
+      "node": "melee.avanco_aco",
+      "rank": 1,
+      "remaining": 31
+    },
+    {
+      "tree": "melee",
+      "node": "melee_whirl_cut",
+      "rank": 1,
+      "remaining": 30
+    },
+    {
+      "tree": "melee",
+      "node": "melee_two_handed_momentum",
+      "rank": 1,
+      "remaining": 29
+    },
+    {
+      "tree": "melee",
+      "node": "melee_iron_grip",
+      "rank": 3,
+      "remaining": 28
+    },
+    {
+      "tree": "melee",
+      "node": "melee.avanco_aco",
+      "rank": 2,
+      "remaining": 27
+    },
+    {
+      "tree": "melee",
+      "node": "melee_whirl_cut",
+      "rank": 2,
+      "remaining": 26
+    },
+    {
+      "tree": "melee",
+      "node": "melee.grito_desafio",
+      "rank": 1,
+      "remaining": 25
+    },
+    {
+      "tree": "melee",
+      "node": "melee_battle_dash",
+      "rank": 1,
+      "remaining": 24
+    },
+    {
+      "tree": "melee",
+      "node": "melee_iron_grip",
+      "rank": 4,
+      "remaining": 23
+    },
+    {
+      "tree": "melee",
+      "node": "melee.avanco_aco",
+      "rank": 3,
+      "remaining": 22
+    },
+    {
+      "tree": "melee",
+      "node": "melee_whirl_cut",
+      "rank": 3,
+      "remaining": 21
+    },
+    {
+      "tree": "melee",
+      "node": "melee.grito_desafio",
+      "rank": 2,
+      "remaining": 20
+    },
+    {
+      "tree": "melee",
+      "node": "melee.grito_desafio",
+      "rank": 3,
+      "remaining": 19
+    },
+    {
+      "tree": "melee",
+      "node": "melee.investida_quebra_guarda",
+      "rank": 1,
+      "remaining": 18
+    },
+    {
+      "tree": "magic",
+      "node": "magic_mana_well",
+      "rank": 1,
+      "remaining": 17
+    },
+    {
+      "tree": "magic",
+      "node": "magic_arcane_edge",
+      "rank": 1,
+      "remaining": 16
+    },
+    {
+      "tree": "magic",
+      "node": "magic_fire_spark",
+      "rank": 1,
+      "remaining": 15
+    },
+    {
+      "tree": "magic",
+      "node": "magic_quick_channel",
+      "rank": 1,
+      "remaining": 14
+    },
+    {
+      "tree": "magic",
+      "node": "magic_mana_well",
+      "rank": 2,
+      "remaining": 13
+    },
+    {
+      "tree": "magic",
+      "node": "magic_arcane_edge",
+      "rank": 2,
+      "remaining": 12
+    },
+    {
+      "tree": "magic",
+      "node": "magic_fire_spark",
+      "rank": 2,
+      "remaining": 11
+    },
+    {
+      "tree": "magic",
+      "node": "magic_quick_channel",
+      "rank": 2,
+      "remaining": 10
+    },
+    {
+      "tree": "magic",
+      "node": "magic_mana_well",
+      "rank": 3,
+      "remaining": 9
+    },
+    {
+      "tree": "magic",
+      "node": "magic_arcane_edge",
+      "rank": 3,
+      "remaining": 8
+    },
+    {
+      "tree": "magic",
+      "node": "magic_fire_spark",
+      "rank": 3,
+      "remaining": 7
+    },
+    {
+      "tree": "magic",
+      "node": "magic_mana_well",
+      "rank": 4,
+      "remaining": 6
+    },
+    {
+      "tree": "magic",
+      "node": "magic_arcane_edge",
+      "rank": 4,
+      "remaining": 5
+    },
+    {
+      "tree": "magic",
+      "node": "magic_fire_spark",
+      "rank": 4,
+      "remaining": 4
+    },
+    {
+      "tree": "ranged",
+      "node": "ranged_steady_hand",
+      "rank": 1,
+      "remaining": 3
+    },
+    {
+      "tree": "ranged",
+      "node": "ranged_marked_prey",
+      "rank": 1,
+      "remaining": 2
+    },
+    {
+      "tree": "ranged",
+      "node": "ranged_long_sight",
+      "rank": 1,
+      "remaining": 1
+    },
+    {
+      "tree": "ranged",
+      "node": "ranged_steady_hand",
+      "rank": 2,
+      "remaining": 0
+    }
+  ],
+  "before": {
+    "scene": "town",
+    "gold": 23129,
+    "points": 0,
+    "respecs": 4,
+    "ranks": {
+      "ranged_steady_hand": 5,
+      "ranged_marked_prey": 3,
+      "ranged_long_sight": 1,
+      "ranged_charged_shot": 3,
+      "ranged_quick_nock": 3,
+      "ranged_line_piercer": 1,
+      "ranged_bleeding_arrow": 3,
+      "melee_iron_grip": 2,
+      "magic_mana_well": 4,
+      "magic_arcane_edge": 4,
+      "magic_fire_spark": 4,
+      "magic_quick_channel": 2,
+      "melee_guarded_stance": 2
+    },
+    "slots": [
+      "skill_ranged_marked_prey",
+      "skill_ranged_charged_shot",
+      "skill_ranged_bleeding_arrow",
+      "skill_magic_fire_spark"
+    ],
+    "spell": "spell_ice_spike",
+    "grimoire": [
+      "arcane_projectile",
+      "spell_minor_heal",
+      "anya_echo",
+      "senya_rupture",
+      "spell_arcane_barrier",
+      "spell_fireball",
+      "spell_ice_spike",
+      "spell_ice_nova",
+      "spell_flame_cone",
+      "spell_heal"
+    ],
+    "level": 64,
+    "run": 128
+  },
+  "refund": {
+    "scene": "town",
+    "gold": 22879,
+    "points": 37,
+    "respecs": 5,
+    "ranks": {},
+    "slots": [
+      null,
+      null,
+      null,
+      null
+    ],
+    "spell": "spell_ice_spike",
+    "grimoire": [
+      "arcane_projectile",
+      "spell_minor_heal",
+      "anya_echo",
+      "senya_rupture",
+      "spell_arcane_barrier",
+      "spell_fireball",
+      "spell_ice_spike",
+      "spell_ice_nova",
+      "spell_flame_cone",
+      "spell_heal"
+    ],
+    "level": 64,
+    "run": 128
+  },
+  "trained": {
+    "scene": "town",
+    "gold": 22879,
+    "points": 0,
+    "respecs": 5,
+    "ranks": {
+      "melee_iron_grip": 4,
+      "melee_guarded_stance": 2,
+      "melee_dual_wield_flow": 1,
+      "melee.avanco_aco": 3,
+      "melee_whirl_cut": 3,
+      "melee_two_handed_momentum": 1,
+      "melee.grito_desafio": 3,
+      "melee_battle_dash": 1,
+      "melee.investida_quebra_guarda": 1,
+      "magic_mana_well": 4,
+      "magic_arcane_edge": 4,
+      "magic_fire_spark": 4,
+      "magic_quick_channel": 2,
+      "ranged_steady_hand": 2,
+      "ranged_marked_prey": 1,
+      "ranged_long_sight": 1
+    },
+    "slots": [
+      "skill_melee_avanco_aco",
+      "skill_melee_investida_quebra_guarda",
+      "skill_melee_whirl_cut",
+      "skill_melee_grito_desafio"
+    ],
+    "spell": "spell_ice_spike",
+    "grimoire": [
+      "arcane_projectile",
+      "spell_minor_heal",
+      "anya_echo",
+      "senya_rupture",
+      "spell_arcane_barrier",
+      "spell_fireball",
+      "spell_ice_spike",
+      "spell_ice_nova",
+      "spell_flame_cone",
+      "spell_heal"
+    ],
+    "level": 64,
+    "run": 128
+  }
+}

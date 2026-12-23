@@ -1,0 +1,27 @@
+[
+  {
+    "route": "Troca para cajado, Wyrm no 50 e caminhada ao marco",
+    "startMs": 1800000,
+    "endMs": 2105035,
+    "kills": 33,
+    "potions": 10,
+    "purchaseCost": 720,
+    "ko": [],
+    "retreatDecisions": 1
+  },
+  {
+    "route": "Marco 75 e reabastecimentos",
+    "startMs": 2105035,
+    "endMs": 2700102.200899997,
+    "kills": 39,
+    "potions": 70,
+    "purchaseCost": 2920,
+    "ko": [
+      {
+        "floor": 75,
+        "lost": 26694
+      }
+    ],
+    "retreatDecisions": 8
+  }
+]

@@ -1,0 +1,40 @@
+{
+  "id": "Fazenda",
+  "interactions": [
+    {
+      "route": "bed",
+      "panel": "bed",
+      "title": "Descanso"
+    },
+    {
+      "route": "farmLetter",
+      "panel": "farmLetter",
+      "title": "Carta da fazenda"
+    },
+    {
+      "route": "chest",
+      "panel": "chest",
+      "title": "Baú da casa"
+    },
+    {
+      "route": "kitchen",
+      "panel": "workshop",
+      "title": "Oficina"
+    },
+    {
+      "route": "pantry",
+      "panel": "chest",
+      "title": "Baú da casa"
+    },
+    {
+      "route": "domestic",
+      "panel": "domestic",
+      "title": "Atividades da casa"
+    }
+  ],
+  "failures": [],
+  "entered": true,
+  "walkPx": 24,
+  "returnPx": 4,
+  "exited": true
+}

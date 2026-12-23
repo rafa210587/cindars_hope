@@ -1,0 +1,1 @@
+Incluir no observador o delta do contador por espécie e quantos alvos da espécie morreram na mesma amostra, antes de avançar a campanha.

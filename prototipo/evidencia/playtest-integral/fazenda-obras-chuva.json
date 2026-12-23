@@ -1,0 +1,20 @@
+[
+  {
+    "id": "greenhouse",
+    "custo": 100,
+    "lotes": 14,
+    "esperaDias": 16,
+    "clima": "Tempestade",
+    "loteExternoMolhado": true,
+    "loteAdicionadoMolhado": true
+  },
+  {
+    "id": "expansion",
+    "custo": 60,
+    "lotes": 14,
+    "esperaDias": 16,
+    "clima": "Tempestade",
+    "loteExternoMolhado": true,
+    "loteAdicionadoMolhado": true
+  }
+]

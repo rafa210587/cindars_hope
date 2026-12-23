@@ -1,0 +1,17 @@
+✔ o mecanismo exige aproximação; desarme, recompensa e estado persistem uma vez (45.8642ms)
+✔ passar ao lado preserva o perigo, atravessar o mecanismo aciona mesmo entre quadros (27.066ms)
+✔ andar antigo mantém investigação legada e dispensa mecanismo espacial (20.57ms)
+✔ um nível libera exatamente um ponto, inclusive depois de recuperar um save anterior ao sistema (6.633ms)
+✔ a ficha aplica o peso específico da arma, força e o intervalo autorado de cada arco (2.4445ms)
+✔ o catálogo de cada arma preserva os pesos serializados no respectivo asset e todo arco tem velocidade 1 (8.2404ms)
+✔ esquiva cruza o gatilho entre as duas extremidades, conserva a evasão e dispara uma vez (5.0277ms)
+✔ esquiva paralela ao mecanismo conserva a armadilha e a recarga (0.694ms)
+✔ Retirada cobra o custo exibido no início mesmo ao passar ao lado do alvo (1.4069ms)
+ℹ tests 9
+ℹ suites 0
+ℹ pass 9
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 228.8989

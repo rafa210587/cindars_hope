@@ -1,0 +1,17 @@
+clique 214 513
+tela 412 780
+e
+clique 231 164;clique 212 305;esperar 1250;e
+clique 189 78
+clique 366 688;esperar 900;clique 72 155
+clique 365 686;esperar 1100;clique 111 151;clique 364 684;esperar 900;clique 253 80;tela 1280 800
+m
+clique 578 380
+PageDown
+clique 1100 660
+clique 433 484;esperar 8500
+clique 330 492;esperar 1500
+reabrir;esperar 1400;clique 221 510;esperar 1250;j
+clique 196 468;esperar 1600;j
+clique 572 620
+clique 866 385;esperar 2000

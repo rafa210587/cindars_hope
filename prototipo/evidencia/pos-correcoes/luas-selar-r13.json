@@ -1,0 +1,188 @@
+{
+  "source": "campanha-45-r13/base-festival-das-luas.json",
+  "rows": [
+    {
+      "action": "Campanha após o desfecho",
+      "day": 586,
+      "hour": 9.83333333333333,
+      "scene": "cave",
+      "gold": 225,
+      "xp": 13684,
+      "level": 60,
+      "points": 0,
+      "ending": "seal",
+      "branchDone": true,
+      "dish": 0,
+      "gift": 0,
+      "liora": 0,
+      "giftGiven": false,
+      "echoes": []
+    },
+    {
+      "action": "Inscrição e brindes",
+      "day": 602,
+      "hour": 8.166666666666666,
+      "scene": "town",
+      "gold": 225,
+      "xp": 13684,
+      "level": 60,
+      "points": 0,
+      "ending": "seal",
+      "branchDone": true,
+      "dish": 1,
+      "gift": 1,
+      "mission": {
+        "kills": 4767,
+        "done": false
+      },
+      "liora": 0,
+      "giftGiven": false,
+      "echoes": []
+    },
+    {
+      "action": "Ainda de dia na Fonte",
+      "day": 602,
+      "hour": 8.333333333333332,
+      "scene": "town",
+      "gold": 225,
+      "xp": 13684,
+      "level": 60,
+      "points": 0,
+      "ending": "seal",
+      "branchDone": true,
+      "dish": 1,
+      "gift": 1,
+      "mission": {
+        "kills": 4767,
+        "done": false
+      },
+      "liora": 0,
+      "giftGiven": false,
+      "echoes": []
+    },
+    {
+      "action": "Dois ecos persistiram",
+      "day": 602,
+      "hour": 18.333333333333332,
+      "scene": "town",
+      "gold": 225,
+      "xp": 13684,
+      "level": 60,
+      "points": 0,
+      "ending": "seal",
+      "branchDone": true,
+      "dish": 1,
+      "gift": 1,
+      "mission": {
+        "kills": 4767,
+        "done": false
+      },
+      "liora": 0,
+      "giftGiven": false,
+      "echoes": [
+        "echo/Alihana",
+        "echo/Senya"
+      ]
+    },
+    {
+      "action": "Três ecos na barraca",
+      "day": 602,
+      "hour": 18.333333333333332,
+      "scene": "town",
+      "gold": 225,
+      "xp": 13684,
+      "level": 60,
+      "points": 0,
+      "ending": "seal",
+      "branchDone": true,
+      "dish": 1,
+      "gift": 1,
+      "mission": {
+        "kills": 4767,
+        "done": false
+      },
+      "liora": 0,
+      "giftGiven": false,
+      "echoes": [
+        "echo/Alihana",
+        "echo/Senya",
+        "echo/Nyx"
+      ]
+    },
+    {
+      "action": "Recompensa após recarga",
+      "day": 602,
+      "hour": 18.5,
+      "scene": "town",
+      "gold": 275,
+      "xp": 13774,
+      "level": 60,
+      "points": 0,
+      "ending": "seal",
+      "branchDone": true,
+      "dish": 1,
+      "gift": 1,
+      "mission": {
+        "kills": 4767,
+        "done": true
+      },
+      "liora": 0,
+      "giftGiven": false,
+      "echoes": [
+        "echo/Alihana",
+        "echo/Senya",
+        "echo/Nyx"
+      ]
+    },
+    {
+      "action": "Liora na praça após o concerto",
+      "day": 602,
+      "hour": 18.833333333333336,
+      "scene": "town",
+      "gold": 275,
+      "xp": 13774,
+      "level": 60,
+      "points": 0,
+      "ending": "seal",
+      "branchDone": true,
+      "dish": 1,
+      "gift": 1,
+      "mission": {
+        "kills": 4767,
+        "done": true
+      },
+      "liora": 1,
+      "giftGiven": false,
+      "echoes": [
+        "echo/Alihana",
+        "echo/Senya",
+        "echo/Nyx"
+      ]
+    },
+    {
+      "action": "Amizade com Liora e presente persistiram",
+      "day": 602,
+      "hour": 18.833333333333336,
+      "scene": "town",
+      "gold": 275,
+      "xp": 13774,
+      "level": 60,
+      "points": 0,
+      "ending": "seal",
+      "branchDone": true,
+      "dish": 1,
+      "gift": 0,
+      "mission": {
+        "kills": 4767,
+        "done": true
+      },
+      "liora": 3,
+      "giftGiven": true,
+      "echoes": [
+        "echo/Alihana",
+        "echo/Senya",
+        "echo/Nyx"
+      ]
+    }
+  ]
+}

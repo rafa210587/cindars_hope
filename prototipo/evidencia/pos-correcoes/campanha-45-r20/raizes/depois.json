@@ -1,0 +1,47 @@
+[
+  {
+    "mode": "normal",
+    "source": "enemy_blackroot_sprout",
+    "floor": 1,
+    "attack": 2,
+    "hp": 99,
+    "tell": 0.6,
+    "damage": 1,
+    "speed": 0,
+    "rootLeft": 1.5,
+    "defense": "Guarda erguida.",
+    "dodge": "Raízes prendem seus pés",
+    "cost": 0,
+    "distance": 0
+  },
+  {
+    "mode": "anel",
+    "source": "enemy_blackroot_sprout",
+    "floor": 1,
+    "attack": 2,
+    "hp": 99,
+    "tell": 0.6,
+    "damage": 1,
+    "speed": 1,
+    "rootLeft": 0,
+    "defense": "Guarda erguida.",
+    "dodge": "Esquiva.",
+    "cost": 6,
+    "distance": 0
+  },
+  {
+    "mode": "esquiva",
+    "source": "enemy_blackroot_sprout",
+    "floor": 1,
+    "attack": 2,
+    "hp": 100,
+    "tell": 0.6,
+    "damage": 0,
+    "speed": 1,
+    "rootLeft": 0,
+    "defense": "Guarda erguida.",
+    "dodge": "Recarga · 1.1 s",
+    "cost": 0,
+    "distance": 0
+  }
+]

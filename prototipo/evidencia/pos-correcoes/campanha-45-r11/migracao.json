@@ -1,0 +1,32 @@
+{
+  "from": 1,
+  "to": 2,
+  "activeMsBefore": 540164.7061000003,
+  "activeMsOnResume": 540165,
+  "unchangedFields": [
+    "world",
+    "run",
+    "scene",
+    "floor",
+    "day",
+    "gold",
+    "level",
+    "xp",
+    "points",
+    "ranks",
+    "weapon",
+    "offhand",
+    "armor",
+    "kills",
+    "fragments",
+    "checkpoints"
+  ],
+  "verifiedDecodedFields": [
+    "bag",
+    "pack",
+    "durability",
+    "visited"
+  ],
+  "snapshots": 25,
+  "preSha": "8dce476fd41e8292cbedca408b3eef5ffd43f52222ffa04e27ec16deb587f848"
+}

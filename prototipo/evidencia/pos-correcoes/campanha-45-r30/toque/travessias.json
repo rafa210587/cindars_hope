@@ -1,0 +1,585 @@
+{
+  "sourceHash": "86940e2702b89eec56461c01d3d7274dbcb014f99c9e260c2c15a4342bd71dd5",
+  "rows": [
+    {
+      "width": 844,
+      "height": 390,
+      "input": "teclado",
+      "formation": "fechada",
+      "initial": {
+        "source": [
+          0.24938747531249958,
+          0.6666666666666666
+        ],
+        "run": 161,
+        "floor": 100,
+        "hp": 49,
+        "stamina": 11.6081355,
+        "dodge": "disponível",
+        "roster": [
+          [
+            "161-100-e62",
+            "enemy_ninrorin_void_knight",
+            154,
+            0.24580674614583292,
+            0.6603190104166666
+          ],
+          [
+            "161-100-e64",
+            "enemy_ninrorin_void_knight",
+            123,
+            0.25296820447916624,
+            0.6603190104166666
+          ],
+          [
+            "161-100-e60",
+            "enemy_corrupted_bone_knight",
+            123,
+            0.2571999753124996,
+            0.6666666666666666
+          ]
+        ],
+        "terrain": "gate"
+      },
+      "north": 143.31056832000058,
+      "actions": [
+        {
+          "result": "Esquiva.",
+          "axis": "up",
+          "nominal": 51.3,
+          "origin": {
+            "x": 0.24938747531249958,
+            "y": 0.6666666666666666
+          },
+          "landing": {
+            "x": 0.24938747531249958,
+            "y": 0.6416178385416674
+          },
+          "north": 51.29999999999836,
+          "side": 0,
+          "cost": 6,
+          "blocked": [],
+          "landingClear": true
+        }
+      ],
+      "pointers": [],
+      "hp": 48,
+      "x": 0.24938747531249958,
+      "y": 0.5966908032291663
+    },
+    {
+      "width": 844,
+      "height": 390,
+      "input": "toque",
+      "formation": "fechada",
+      "initial": {
+        "source": [
+          0.24938747531249958,
+          0.6666666666666666
+        ],
+        "run": 161,
+        "floor": 100,
+        "hp": 49,
+        "stamina": 11.6081355,
+        "dodge": "disponível",
+        "roster": [
+          [
+            "161-100-e62",
+            "enemy_ninrorin_void_knight",
+            154,
+            0.24580674614583292,
+            0.6603190104166666
+          ],
+          [
+            "161-100-e64",
+            "enemy_ninrorin_void_knight",
+            123,
+            0.25296820447916624,
+            0.6603190104166666
+          ],
+          [
+            "161-100-e60",
+            "enemy_corrupted_bone_knight",
+            123,
+            0.2571999753124996,
+            0.6666666666666666
+          ]
+        ],
+        "terrain": "gate"
+      },
+      "north": 148.95559584000102,
+      "actions": [
+        {
+          "result": "Esquiva.",
+          "axis": "up",
+          "nominal": 51.3,
+          "origin": {
+            "x": 0.24938747531249958,
+            "y": 0.6648290926041666
+          },
+          "landing": {
+            "x": 0.24938747531249958,
+            "y": 0.6397802644791674
+          },
+          "north": 51.29999999999836,
+          "side": 0,
+          "cost": 6,
+          "blocked": [],
+          "landingClear": true
+        }
+      ],
+      "pointers": [
+        {
+          "id": 2,
+          "type": "touch",
+          "control": "<div id=\"moveStick\" role=\"group\" aria-label=\"Direcional. Arraste para caminhar e solte para parar.\"><span></span></div>"
+        },
+        {
+          "id": 3,
+          "type": "touch",
+          "control": "<button data-touch-action=\"dodge\" aria-label=\"Dash direcional\">Dash</button>"
+        }
+      ],
+      "hp": 48,
+      "x": 0.24938747531249958,
+      "y": 0.5939344421354161
+    },
+    {
+      "width": 844,
+      "height": 390,
+      "input": "teclado",
+      "formation": "destino-ocupado",
+      "initial": {
+        "source": [
+          0.24938747531249958,
+          0.6666666666666666
+        ],
+        "run": 161,
+        "floor": 100,
+        "hp": 49,
+        "stamina": 11.6081355,
+        "dodge": "disponível",
+        "roster": [
+          [
+            "161-100-e62",
+            "enemy_ninrorin_void_knight",
+            154,
+            0.24580674614583292,
+            0.6603190104166666
+          ],
+          [
+            "161-100-e64",
+            "enemy_ninrorin_void_knight",
+            123,
+            0.25296820447916624,
+            0.6603190104166666
+          ],
+          [
+            "161-100-e60",
+            "enemy_corrupted_bone_knight",
+            123,
+            0.24938747531249958,
+            0.6417643229166666
+          ]
+        ],
+        "terrain": "gate"
+      },
+      "north": 45.18669954461416,
+      "actions": [
+        {
+          "result": "Esquiva.",
+          "axis": "up",
+          "nominal": 51.3,
+          "origin": {
+            "x": 0.24938747531249958,
+            "y": 0.6666666666666666
+          },
+          "landing": {
+            "x": 0.24938747531249958,
+            "y": 0.646434920873398
+          },
+          "north": 41.43461538461406,
+          "side": 0,
+          "cost": 6,
+          "blocked": [
+            "161-100-e60"
+          ],
+          "landingClear": true
+        }
+      ],
+      "pointers": [],
+      "hp": 48,
+      "x": 0.24938747531249958,
+      "y": 0.644602848529648
+    },
+    {
+      "width": 844,
+      "height": 390,
+      "input": "toque",
+      "formation": "destino-ocupado",
+      "initial": {
+        "source": [
+          0.24938747531249958,
+          0.6666666666666666
+        ],
+        "run": 161,
+        "floor": 100,
+        "hp": 49,
+        "stamina": 11.6081355,
+        "dodge": "disponível",
+        "roster": [
+          [
+            "161-100-e62",
+            "enemy_ninrorin_void_knight",
+            154,
+            0.24580674614583292,
+            0.6603190104166666
+          ],
+          [
+            "161-100-e64",
+            "enemy_ninrorin_void_knight",
+            123,
+            0.25296820447916624,
+            0.6603190104166666
+          ],
+          [
+            "161-100-e60",
+            "enemy_corrupted_bone_knight",
+            123,
+            0.24938747531249958,
+            0.6417643229166666
+          ]
+        ],
+        "terrain": "gate"
+      },
+      "north": 48.755981538460674,
+      "actions": [
+        {
+          "result": "Esquiva.",
+          "axis": "up",
+          "nominal": 51.3,
+          "origin": {
+            "x": 0.24938747531249958,
+            "y": 0.6648290926041666
+          },
+          "landing": {
+            "x": 0.24938747531249958,
+            "y": 0.6465241797435902
+          },
+          "north": 37.48846153846034,
+          "side": 0,
+          "cost": 6,
+          "blocked": [
+            "161-100-e60"
+          ],
+          "landingClear": true
+        }
+      ],
+      "pointers": [
+        {
+          "id": 2,
+          "type": "touch",
+          "control": "<div id=\"moveStick\" role=\"group\" aria-label=\"Direcional. Arraste para caminhar e solte para parar.\"><span></span></div>"
+        },
+        {
+          "id": 3,
+          "type": "touch",
+          "control": "<button data-touch-action=\"dodge\" aria-label=\"Dash direcional\">Dash</button>"
+        }
+      ],
+      "hp": 48,
+      "x": 0.24938747531249958,
+      "y": 0.6428600350560901
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "input": "teclado",
+      "formation": "fechada",
+      "initial": {
+        "source": [
+          0.24938747531249958,
+          0.6666666666666666
+        ],
+        "run": 161,
+        "floor": 100,
+        "hp": 49,
+        "stamina": 11.6081355,
+        "dodge": "disponível",
+        "roster": [
+          [
+            "161-100-e62",
+            "enemy_ninrorin_void_knight",
+            154,
+            0.24580674614583292,
+            0.6603190104166666
+          ],
+          [
+            "161-100-e64",
+            "enemy_ninrorin_void_knight",
+            123,
+            0.25296820447916624,
+            0.6603190104166666
+          ],
+          [
+            "161-100-e60",
+            "enemy_corrupted_bone_knight",
+            123,
+            0.2571999753124996,
+            0.6666666666666666
+          ]
+        ],
+        "terrain": "gate"
+      },
+      "north": 143.31056832000036,
+      "actions": [
+        {
+          "result": "Esquiva.",
+          "axis": "up",
+          "nominal": 51.3,
+          "origin": {
+            "x": 0.24938747531249958,
+            "y": 0.6657533813541666
+          },
+          "landing": {
+            "x": 0.24938747531249958,
+            "y": 0.6407045532291674
+          },
+          "north": 51.29999999999836,
+          "side": 0,
+          "cost": 6,
+          "blocked": [],
+          "landingClear": true
+        }
+      ],
+      "pointers": [],
+      "hp": 48,
+      "x": 0.24938747531249958,
+      "y": 0.5966908032291665
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "input": "toque",
+      "formation": "fechada",
+      "initial": {
+        "source": [
+          0.24938747531249958,
+          0.6666666666666666
+        ],
+        "run": 161,
+        "floor": 100,
+        "hp": 49,
+        "stamina": 11.6081355,
+        "dodge": "disponível",
+        "roster": [
+          [
+            "161-100-e62",
+            "enemy_ninrorin_void_knight",
+            154,
+            0.24580674614583292,
+            0.6603190104166666
+          ],
+          [
+            "161-100-e64",
+            "enemy_ninrorin_void_knight",
+            123,
+            0.25296820447916624,
+            0.6603190104166666
+          ],
+          [
+            "161-100-e60",
+            "enemy_corrupted_bone_knight",
+            123,
+            0.2571999753124996,
+            0.6666666666666666
+          ]
+        ],
+        "terrain": "gate"
+      },
+      "north": 148.94432832000098,
+      "actions": [
+        {
+          "result": "Esquiva.",
+          "axis": "up",
+          "nominal": 51.3,
+          "origin": {
+            "x": 0.24938747531249958,
+            "y": 0.6648345943229166
+          },
+          "landing": {
+            "x": 0.24938747531249958,
+            "y": 0.6397857661979174
+          },
+          "north": 51.29999999999836,
+          "side": 0,
+          "cost": 6,
+          "blocked": [],
+          "landingClear": true
+        }
+      ],
+      "pointers": [
+        {
+          "id": 2,
+          "type": "touch",
+          "control": "<div id=\"moveStick\" role=\"group\" aria-label=\"Direcional. Arraste para caminhar e solte para parar.\"><span></span></div>"
+        },
+        {
+          "id": 3,
+          "type": "touch",
+          "control": "<button data-touch-action=\"dodge\" aria-label=\"Dash direcional\">Dash</button>"
+        }
+      ],
+      "hp": 48,
+      "x": 0.24938747531249958,
+      "y": 0.5939399438541662
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "input": "teclado",
+      "formation": "destino-ocupado",
+      "initial": {
+        "source": [
+          0.24938747531249958,
+          0.6666666666666666
+        ],
+        "run": 161,
+        "floor": 100,
+        "hp": 49,
+        "stamina": 11.6081355,
+        "dodge": "disponível",
+        "roster": [
+          [
+            "161-100-e62",
+            "enemy_ninrorin_void_knight",
+            154,
+            0.24580674614583292,
+            0.6603190104166666
+          ],
+          [
+            "161-100-e64",
+            "enemy_ninrorin_void_knight",
+            123,
+            0.25296820447916624,
+            0.6603190104166666
+          ],
+          [
+            "161-100-e60",
+            "enemy_corrupted_bone_knight",
+            123,
+            0.24938747531249958,
+            0.6417643229166666
+          ]
+        ],
+        "terrain": "gate"
+      },
+      "north": 45.18669954461416,
+      "actions": [
+        {
+          "result": "Esquiva.",
+          "axis": "up",
+          "nominal": 51.3,
+          "origin": {
+            "x": 0.24938747531249958,
+            "y": 0.6666666666666666
+          },
+          "landing": {
+            "x": 0.24938747531249958,
+            "y": 0.646434920873398
+          },
+          "north": 41.43461538461406,
+          "side": 0,
+          "cost": 6,
+          "blocked": [
+            "161-100-e60"
+          ],
+          "landingClear": true
+        }
+      ],
+      "pointers": [],
+      "hp": 48,
+      "x": 0.24938747531249958,
+      "y": 0.644602848529648
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "input": "toque",
+      "formation": "destino-ocupado",
+      "initial": {
+        "source": [
+          0.24938747531249958,
+          0.6666666666666666
+        ],
+        "run": 161,
+        "floor": 100,
+        "hp": 49,
+        "stamina": 11.6081355,
+        "dodge": "disponível",
+        "roster": [
+          [
+            "161-100-e62",
+            "enemy_ninrorin_void_knight",
+            154,
+            0.24580674614583292,
+            0.6603190104166666
+          ],
+          [
+            "161-100-e64",
+            "enemy_ninrorin_void_knight",
+            123,
+            0.25296820447916624,
+            0.6603190104166666
+          ],
+          [
+            "161-100-e60",
+            "enemy_corrupted_bone_knight",
+            123,
+            0.24938747531249958,
+            0.6417643229166666
+          ]
+        ],
+        "terrain": "gate"
+      },
+      "north": 48.755981538460446,
+      "actions": [
+        {
+          "result": "Esquiva.",
+          "axis": "up",
+          "nominal": 51.3,
+          "origin": {
+            "x": 0.24938747531249958,
+            "y": 0.6648290926041667
+          },
+          "landing": {
+            "x": 0.24938747531249958,
+            "y": 0.6465241797435903
+          },
+          "north": 37.48846153846034,
+          "side": 0,
+          "cost": 6,
+          "blocked": [
+            "161-100-e60"
+          ],
+          "landingClear": true
+        }
+      ],
+      "pointers": [
+        {
+          "id": 2,
+          "type": "touch",
+          "control": "<div id=\"moveStick\" role=\"group\" aria-label=\"Direcional. Arraste para caminhar e solte para parar.\"><span></span></div>"
+        },
+        {
+          "id": 3,
+          "type": "touch",
+          "control": "<button data-touch-action=\"dodge\" aria-label=\"Dash direcional\">Dash</button>"
+        }
+      ],
+      "hp": 48,
+      "x": 0.24938747531249958,
+      "y": 0.6428600350560902
+    }
+  ]
+}

@@ -1,0 +1,43 @@
+{
+  "credited": 174,
+  "observed": 176,
+  "method": "Mudança de PV até zero comparada ao contador de mortes e XP do personagem antes e depois. Autoria da morte não consta do recibo. As duas criaturas começaram feridas e já estão excluídas da amostra de duelos de vida cheia.",
+  "rows": [
+    {
+      "id": "159-98/159-98-e15",
+      "floor": 98,
+      "run": 159,
+      "startHp": 85,
+      "maxHp": 122,
+      "time": "2026-12-08T05:34:36.981Z",
+      "prior": {
+        "time": "2026-12-08T05:34:27.510Z",
+        "kills": 7787,
+        "xp": 10423
+      },
+      "next": {
+        "time": "2026-12-08T05:34:43.034Z",
+        "kills": 7787,
+        "xp": 10423
+      }
+    },
+    {
+      "id": "159-98/159-98-e16",
+      "floor": 98,
+      "run": 159,
+      "startHp": 31,
+      "maxHp": 153,
+      "time": "2026-12-08T05:37:19.472Z",
+      "prior": {
+        "time": "2026-12-08T05:37:17.888Z",
+        "kills": 7787,
+        "xp": 10423
+      },
+      "next": {
+        "time": "2026-12-08T05:37:23.624Z",
+        "kills": 7787,
+        "xp": 10423
+      }
+    }
+  ]
+}

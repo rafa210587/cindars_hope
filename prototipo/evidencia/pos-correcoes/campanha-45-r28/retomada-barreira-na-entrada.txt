@@ -1,0 +1,1 @@
+Mago testa Barreira Arcana ao entrar num andar profundo antes da rotação ofensiva, mantendo estoque e cadência de cura

@@ -1,0 +1,481 @@
+npc,rumo,sequencia,pv_inimigo,pv_heroi,inimigo
+npc_alaric,L,skill light light heavy light skill light heavy skill light heavy,0,81,enemy_kobold_scout
+npc_alaric,NE,skill light light heavy light skill light heavy skill light heavy,0,81,enemy_kobold_scout
+npc_alaric,N,skill light light heavy light skill light heavy skill light heavy,0,81,enemy_kobold_scout
+npc_alaric,NO,skill light light heavy light skill light heavy skill light heavy,0,81,enemy_kobold_scout
+npc_alaric,O,skill light light heavy light skill light heavy skill light heavy,0,81,enemy_kobold_scout
+npc_alaric,SO,skill light light heavy light skill light heavy skill light heavy,0,81,enemy_kobold_scout
+npc_alaric,S,skill light light heavy light skill light heavy skill light heavy,0,81,enemy_kobold_scout
+npc_alaric,SE,skill light light heavy light skill light heavy skill light heavy,0,81,enemy_kobold_scout
+npc_brumdar,L,skill light light heavy light skill light heavy skill light light,0,79,enemy_kobold_scout
+npc_brumdar,NE,skill light light heavy light skill light heavy skill light light,0,79,enemy_kobold_scout
+npc_brumdar,N,skill light light heavy light skill light heavy skill light light,0,79,enemy_kobold_scout
+npc_brumdar,NO,skill light light heavy light skill light heavy skill light light,0,79,enemy_kobold_scout
+npc_brumdar,O,skill light light heavy light skill light heavy skill light light,0,79,enemy_kobold_scout
+npc_brumdar,SO,skill light light heavy light skill light heavy skill light light,0,79,enemy_kobold_scout
+npc_brumdar,S,skill light light heavy light skill light heavy skill light light,0,79,enemy_kobold_scout
+npc_brumdar,SE,skill light light heavy light skill light heavy skill light light,0,79,enemy_kobold_scout
+npc_corvus,L,skill light light skill light heavy skill light heavy skill,62,76,enemy_kobold_scout
+npc_corvus,NE,skill light light skill light heavy skill light heavy skill,62,76,enemy_kobold_scout
+npc_corvus,N,skill light light skill light heavy skill light heavy skill,62,76,enemy_kobold_scout
+npc_corvus,NO,skill light light skill light heavy skill light heavy skill,62,76,enemy_kobold_scout
+npc_corvus,O,skill light light skill light heavy skill light heavy skill,62,76,enemy_kobold_scout
+npc_corvus,SO,skill light light skill light heavy skill light heavy skill,62,76,enemy_kobold_scout
+npc_corvus,S,skill light light skill light heavy skill light heavy skill,62,76,enemy_kobold_scout
+npc_corvus,SE,skill light light skill light heavy skill light heavy skill,62,76,enemy_kobold_scout
+npc_dagna,L,skill light light heavy light skill light heavy skill light heavy,0,79,enemy_kobold_scout
+npc_dagna,NE,skill light light heavy light skill light heavy skill light heavy,0,79,enemy_kobold_scout
+npc_dagna,N,skill light light heavy light skill light heavy skill light heavy,0,79,enemy_kobold_scout
+npc_dagna,NO,skill light light heavy light skill light heavy skill light heavy,0,79,enemy_kobold_scout
+npc_dagna,O,skill light light heavy light skill light heavy skill light heavy,0,79,enemy_kobold_scout
+npc_dagna,SO,skill light light heavy light skill light heavy skill light heavy,0,79,enemy_kobold_scout
+npc_dagna,S,skill light light heavy light skill light heavy skill light heavy,0,79,enemy_kobold_scout
+npc_dagna,SE,skill light light heavy light skill light heavy skill light heavy,0,79,enemy_kobold_scout
+npc_eiran,L,skill light light skill light heavy skill light heavy skill,28,79,enemy_kobold_scout
+npc_eiran,NE,skill light light skill light heavy skill light heavy skill,28,79,enemy_kobold_scout
+npc_eiran,N,skill light light skill light heavy skill light heavy skill,28,79,enemy_kobold_scout
+npc_eiran,NO,skill light light skill light heavy skill light heavy skill,28,79,enemy_kobold_scout
+npc_eiran,O,skill light light skill light heavy skill light heavy skill,28,79,enemy_kobold_scout
+npc_eiran,SO,skill light light skill light heavy skill light heavy skill,28,79,enemy_kobold_scout
+npc_eiran,S,skill light light skill light heavy skill light heavy skill,28,79,enemy_kobold_scout
+npc_eiran,SE,skill light light skill light heavy skill light heavy skill,28,79,enemy_kobold_scout
+npc_gruta,L,skill light light skill light heavy skill light heavy skill,51,90,enemy_kobold_scout
+npc_gruta,NE,skill light light skill light heavy skill light heavy skill,51,90,enemy_kobold_scout
+npc_gruta,N,skill light light skill light heavy skill light heavy skill,51,90,enemy_kobold_scout
+npc_gruta,NO,skill light light skill light heavy skill light heavy skill,51,90,enemy_kobold_scout
+npc_gruta,O,skill light light skill light heavy skill light heavy skill,51,90,enemy_kobold_scout
+npc_gruta,SO,skill light light skill light heavy skill light heavy skill,51,90,enemy_kobold_scout
+npc_gruta,S,skill light light skill light heavy skill light heavy skill,51,90,enemy_kobold_scout
+npc_gruta,SE,skill light light skill light heavy skill light heavy skill,51,90,enemy_kobold_scout
+npc_gurd,L,skill light light heavy light skill light heavy skill light heavy,0,100,enemy_kobold_scout
+npc_gurd,NE,skill light light heavy light skill light heavy skill light heavy,0,100,enemy_kobold_scout
+npc_gurd,N,skill light light heavy light skill light heavy skill light heavy,0,100,enemy_kobold_scout
+npc_gurd,NO,skill light light heavy light skill light heavy skill light heavy,0,100,enemy_kobold_scout
+npc_gurd,O,skill light light heavy light skill light heavy skill light heavy,0,100,enemy_kobold_scout
+npc_gurd,SO,skill light light heavy light skill light heavy skill light heavy,0,100,enemy_kobold_scout
+npc_gurd,S,skill light light heavy light skill light heavy skill light heavy,0,100,enemy_kobold_scout
+npc_gurd,SE,skill light light heavy light skill light heavy skill light heavy,0,100,enemy_kobold_scout
+npc_hess,L,skill light light heavy light skill light heavy skill light heavy,0,83,enemy_kobold_scout
+npc_hess,NE,skill light light heavy light skill light heavy skill light heavy,0,83,enemy_kobold_scout
+npc_hess,N,skill light light heavy light skill light heavy skill light heavy,0,83,enemy_kobold_scout
+npc_hess,NO,skill light light heavy light skill light heavy skill light heavy,0,83,enemy_kobold_scout
+npc_hess,O,skill light light heavy light skill light heavy skill light heavy,0,83,enemy_kobold_scout
+npc_hess,SO,skill light light heavy light skill light heavy skill light heavy,0,83,enemy_kobold_scout
+npc_hess,S,skill light light heavy light skill light heavy skill light heavy,0,83,enemy_kobold_scout
+npc_hess,SE,skill light light heavy light skill light heavy skill light heavy,0,83,enemy_kobold_scout
+npc_hund,L,skill light light heavy light skill light heavy skill light,0,81,enemy_kobold_scout
+npc_hund,NE,skill light light heavy light skill light heavy skill light,0,81,enemy_kobold_scout
+npc_hund,N,skill light light heavy light skill light heavy skill light,0,81,enemy_kobold_scout
+npc_hund,NO,skill light light heavy light skill light heavy skill light,0,81,enemy_kobold_scout
+npc_hund,O,skill light light heavy light skill light heavy skill light,0,81,enemy_kobold_scout
+npc_hund,SO,skill light light heavy light skill light heavy skill light,0,81,enemy_kobold_scout
+npc_hund,S,skill light light heavy light skill light heavy skill light,0,81,enemy_kobold_scout
+npc_hund,SE,skill light light heavy light skill light heavy skill light,0,81,enemy_kobold_scout
+npc_liora,L,skill light light skill light heavy skill light heavy skill,67,76,enemy_kobold_scout
+npc_liora,NE,skill light light skill light heavy skill light heavy skill,67,76,enemy_kobold_scout
+npc_liora,N,skill light light skill light heavy skill light heavy skill,67,76,enemy_kobold_scout
+npc_liora,NO,skill light light skill light heavy skill light heavy skill,67,76,enemy_kobold_scout
+npc_liora,O,skill light light skill light heavy skill light heavy skill,67,76,enemy_kobold_scout
+npc_liora,SO,skill light light skill light heavy skill light heavy skill,67,76,enemy_kobold_scout
+npc_liora,S,skill light light skill light heavy skill light heavy skill,67,76,enemy_kobold_scout
+npc_liora,SE,skill light light skill light heavy skill light heavy skill,67,76,enemy_kobold_scout
+npc_maelor,L,skill light light skill light light skill light light skill,45,79,enemy_kobold_scout
+npc_maelor,NE,skill light light skill light light skill light light skill,45,79,enemy_kobold_scout
+npc_maelor,N,skill light light skill light light skill light light skill,45,79,enemy_kobold_scout
+npc_maelor,NO,skill light light skill light light skill light light skill,45,79,enemy_kobold_scout
+npc_maelor,O,skill light light skill light light skill light light skill,45,79,enemy_kobold_scout
+npc_maelor,SO,skill light light skill light light skill light light skill,45,79,enemy_kobold_scout
+npc_maelor,S,skill light light skill light light skill light light skill,45,79,enemy_kobold_scout
+npc_maelor,SE,skill light light skill light light skill light light skill,45,79,enemy_kobold_scout
+npc_mara,L,skill light light skill light heavy skill light heavy skill,21,76,enemy_kobold_scout
+npc_mara,NE,skill light light skill light heavy skill light heavy skill,21,76,enemy_kobold_scout
+npc_mara,N,skill light light skill light heavy skill light heavy skill,21,76,enemy_kobold_scout
+npc_mara,NO,skill light light skill light heavy skill light heavy skill,21,76,enemy_kobold_scout
+npc_mara,O,skill light light skill light heavy skill light heavy skill,21,76,enemy_kobold_scout
+npc_mara,SO,skill light light skill light heavy skill light heavy skill,21,76,enemy_kobold_scout
+npc_mara,S,skill light light skill light heavy skill light heavy skill,21,76,enemy_kobold_scout
+npc_mara,SE,skill light light skill light heavy skill light heavy skill,21,76,enemy_kobold_scout
+npc_mella,L,skill light light skill light heavy skill light heavy skill,40,76,enemy_kobold_scout
+npc_mella,NE,skill light light skill light heavy skill light heavy skill,40,76,enemy_kobold_scout
+npc_mella,N,skill light light skill light heavy skill light heavy skill,40,76,enemy_kobold_scout
+npc_mella,NO,skill light light skill light heavy skill light heavy skill,40,76,enemy_kobold_scout
+npc_mella,O,skill light light skill light heavy skill light heavy skill,40,76,enemy_kobold_scout
+npc_mella,SO,skill light light skill light heavy skill light heavy skill,40,76,enemy_kobold_scout
+npc_mella,S,skill light light skill light heavy skill light heavy skill,40,76,enemy_kobold_scout
+npc_mella,SE,skill light light skill light heavy skill light heavy skill,40,76,enemy_kobold_scout
+npc_mirela,L,skill light light skill light heavy skill light heavy skill,51,100,enemy_kobold_scout
+npc_mirela,NE,skill light light skill light heavy skill light heavy skill,51,100,enemy_kobold_scout
+npc_mirela,N,skill light light skill light heavy skill light heavy skill,51,100,enemy_kobold_scout
+npc_mirela,NO,skill light light skill light heavy skill light heavy skill,51,100,enemy_kobold_scout
+npc_mirela,O,skill light light skill light heavy skill light heavy skill,51,100,enemy_kobold_scout
+npc_mirela,SO,skill light light skill light heavy skill light heavy skill,51,100,enemy_kobold_scout
+npc_mirela,S,skill light light skill light heavy skill light heavy skill,51,100,enemy_kobold_scout
+npc_mirela,SE,skill light light skill light heavy skill light heavy skill,51,100,enemy_kobold_scout
+npc_nimble,L,skill light light heavy light skill light heavy skill light heavy skill,15,100,enemy_kobold_scout
+npc_nimble,NE,skill light light heavy light skill light heavy skill light heavy skill,15,100,enemy_kobold_scout
+npc_nimble,N,skill light light heavy light skill light heavy skill light heavy skill,15,100,enemy_kobold_scout
+npc_nimble,NO,skill light light heavy light skill light heavy skill light heavy skill,15,100,enemy_kobold_scout
+npc_nimble,O,skill light light heavy light skill light heavy skill light heavy skill,15,100,enemy_kobold_scout
+npc_nimble,SO,skill light light heavy light skill light heavy skill light heavy skill,15,100,enemy_kobold_scout
+npc_nimble,S,skill light light heavy light skill light heavy skill light heavy skill,15,100,enemy_kobold_scout
+npc_nimble,SE,skill light light heavy light skill light heavy skill light heavy skill,15,100,enemy_kobold_scout
+npc_orlan,L,skill light light skill light heavy skill light heavy skill,56,76,enemy_kobold_scout
+npc_orlan,NE,skill light light skill light heavy skill light heavy skill,56,76,enemy_kobold_scout
+npc_orlan,N,skill light light skill light heavy skill light heavy skill,56,76,enemy_kobold_scout
+npc_orlan,NO,skill light light skill light heavy skill light heavy skill,56,76,enemy_kobold_scout
+npc_orlan,O,skill light light skill light heavy skill light heavy skill,56,76,enemy_kobold_scout
+npc_orlan,SO,skill light light skill light heavy skill light heavy skill,56,76,enemy_kobold_scout
+npc_orlan,S,skill light light skill light heavy skill light heavy skill,56,76,enemy_kobold_scout
+npc_orlan,SE,skill light light skill light heavy skill light heavy skill,56,76,enemy_kobold_scout
+npc_ozzra,L,skill light light skill light heavy skill light heavy skill,32,76,enemy_kobold_scout
+npc_ozzra,NE,skill light light skill light heavy skill light heavy skill,32,76,enemy_kobold_scout
+npc_ozzra,N,skill light light skill light heavy skill light heavy skill,32,76,enemy_kobold_scout
+npc_ozzra,NO,skill light light skill light heavy skill light heavy skill,32,76,enemy_kobold_scout
+npc_ozzra,O,skill light light skill light heavy skill light heavy skill,32,76,enemy_kobold_scout
+npc_ozzra,SO,skill light light skill light heavy skill light heavy skill,32,76,enemy_kobold_scout
+npc_ozzra,S,skill light light skill light heavy skill light heavy skill,32,76,enemy_kobold_scout
+npc_ozzra,SE,skill light light skill light heavy skill light heavy skill,32,76,enemy_kobold_scout
+npc_pip,L,skill light light skill light heavy skill light heavy skill,13,76,enemy_kobold_scout
+npc_pip,NE,skill light light skill light heavy skill light heavy skill,13,76,enemy_kobold_scout
+npc_pip,N,skill light light skill light heavy skill light heavy skill,13,76,enemy_kobold_scout
+npc_pip,NO,skill light light skill light heavy skill light heavy skill,13,76,enemy_kobold_scout
+npc_pip,O,skill light light skill light heavy skill light heavy skill,13,76,enemy_kobold_scout
+npc_pip,SO,skill light light skill light heavy skill light heavy skill,13,76,enemy_kobold_scout
+npc_pip,S,skill light light skill light heavy skill light heavy skill,13,76,enemy_kobold_scout
+npc_pip,SE,skill light light skill light heavy skill light heavy skill,13,76,enemy_kobold_scout
+npc_renko,L,skill light light skill light heavy skill light heavy skill,27,76,enemy_kobold_scout
+npc_renko,NE,skill light light skill light heavy skill light heavy skill,27,76,enemy_kobold_scout
+npc_renko,N,skill light light skill light heavy skill light heavy skill,27,76,enemy_kobold_scout
+npc_renko,NO,skill light light skill light heavy skill light heavy skill,27,76,enemy_kobold_scout
+npc_renko,O,skill light light skill light heavy skill light heavy skill,27,76,enemy_kobold_scout
+npc_renko,SO,skill light light skill light heavy skill light heavy skill,27,76,enemy_kobold_scout
+npc_renko,S,skill light light skill light heavy skill light heavy skill,27,76,enemy_kobold_scout
+npc_renko,SE,skill light light skill light heavy skill light heavy skill,27,76,enemy_kobold_scout
+npc_sael,L,skill light light skill light heavy skill light heavy skill,49,70,enemy_kobold_scout
+npc_sael,NE,skill light light skill light heavy skill light heavy skill,49,70,enemy_kobold_scout
+npc_sael,N,skill light light skill light heavy skill light heavy skill,49,70,enemy_kobold_scout
+npc_sael,NO,skill light light skill light heavy skill light heavy skill,49,70,enemy_kobold_scout
+npc_sael,O,skill light light skill light heavy skill light heavy skill,49,70,enemy_kobold_scout
+npc_sael,SO,skill light light skill light heavy skill light heavy skill,49,70,enemy_kobold_scout
+npc_sael,S,skill light light skill light heavy skill light heavy skill,49,70,enemy_kobold_scout
+npc_sael,SE,skill light light skill light heavy skill light heavy skill,49,70,enemy_kobold_scout
+npc_savra,L,skill light light heavy light skill light heavy skill light heavy,0,81,enemy_kobold_scout
+npc_savra,NE,skill light light heavy light skill light heavy skill light heavy,0,81,enemy_kobold_scout
+npc_savra,N,skill light light heavy light skill light heavy skill light heavy,0,81,enemy_kobold_scout
+npc_savra,NO,skill light light heavy light skill light heavy skill light heavy,0,81,enemy_kobold_scout
+npc_savra,O,skill light light heavy light skill light heavy skill light heavy,0,81,enemy_kobold_scout
+npc_savra,SO,skill light light heavy light skill light heavy skill light heavy,0,81,enemy_kobold_scout
+npc_savra,S,skill light light heavy light skill light heavy skill light heavy,0,81,enemy_kobold_scout
+npc_savra,SE,skill light light heavy light skill light heavy skill light heavy,0,81,enemy_kobold_scout
+npc_sylveth,L,skill light light skill light heavy skill light heavy,0,79,enemy_kobold_scout
+npc_sylveth,NE,skill light light skill light heavy skill light heavy,0,79,enemy_kobold_scout
+npc_sylveth,N,skill light light skill light heavy skill light heavy,0,79,enemy_kobold_scout
+npc_sylveth,NO,skill light light skill light heavy skill light heavy,0,79,enemy_kobold_scout
+npc_sylveth,O,skill light light skill light heavy skill light heavy,0,79,enemy_kobold_scout
+npc_sylveth,SO,skill light light skill light heavy skill light heavy,0,79,enemy_kobold_scout
+npc_sylveth,S,skill light light skill light heavy skill light heavy,0,79,enemy_kobold_scout
+npc_sylveth,SE,skill light light skill light heavy skill light heavy,0,79,enemy_kobold_scout
+npc_thalindra,L,skill light light skill light heavy skill light heavy skill,59,76,enemy_kobold_scout
+npc_thalindra,NE,skill light light skill light heavy skill light heavy skill,59,76,enemy_kobold_scout
+npc_thalindra,N,skill light light skill light heavy skill light heavy skill,59,76,enemy_kobold_scout
+npc_thalindra,NO,skill light light skill light heavy skill light heavy skill,59,76,enemy_kobold_scout
+npc_thalindra,O,skill light light skill light heavy skill light heavy skill,59,76,enemy_kobold_scout
+npc_thalindra,SO,skill light light skill light heavy skill light heavy skill,59,76,enemy_kobold_scout
+npc_thalindra,S,skill light light skill light heavy skill light heavy skill,59,76,enemy_kobold_scout
+npc_thalindra,SE,skill light light skill light heavy skill light heavy skill,59,76,enemy_kobold_scout
+npc_tibbet,L,skill light light skill light heavy skill light heavy skill,39,76,enemy_kobold_scout
+npc_tibbet,NE,skill light light skill light heavy skill light heavy skill,39,76,enemy_kobold_scout
+npc_tibbet,N,skill light light skill light heavy skill light heavy skill,39,76,enemy_kobold_scout
+npc_tibbet,NO,skill light light skill light heavy skill light heavy skill,39,76,enemy_kobold_scout
+npc_tibbet,O,skill light light skill light heavy skill light heavy skill,39,76,enemy_kobold_scout
+npc_tibbet,SO,skill light light skill light heavy skill light heavy skill,39,76,enemy_kobold_scout
+npc_tibbet,S,skill light light skill light heavy skill light heavy skill,39,76,enemy_kobold_scout
+npc_tibbet,SE,skill light light skill light heavy skill light heavy skill,39,76,enemy_kobold_scout
+npc_tovin,L,skill light light heavy light skill light heavy skill light heavy light,0,100,enemy_kobold_scout
+npc_tovin,NE,skill light light heavy light skill light heavy skill light heavy light,0,100,enemy_kobold_scout
+npc_tovin,N,skill light light heavy light skill light heavy skill light heavy light,0,100,enemy_kobold_scout
+npc_tovin,NO,skill light light heavy light skill light heavy skill light heavy light,0,100,enemy_kobold_scout
+npc_tovin,O,skill light light heavy light skill light heavy skill light heavy light,0,100,enemy_kobold_scout
+npc_tovin,SO,skill light light heavy light skill light heavy skill light heavy light,0,100,enemy_kobold_scout
+npc_tovin,S,skill light light heavy light skill light heavy skill light heavy light,0,100,enemy_kobold_scout
+npc_tovin,SE,skill light light heavy light skill light heavy skill light heavy light,0,100,enemy_kobold_scout
+npc_vaalara_wanderer_01,L,skill light light skill light heavy skill light heavy skill,29,76,enemy_kobold_scout
+npc_vaalara_wanderer_01,NE,skill light light skill light heavy skill light heavy skill,29,76,enemy_kobold_scout
+npc_vaalara_wanderer_01,N,skill light light skill light heavy skill light heavy skill,29,76,enemy_kobold_scout
+npc_vaalara_wanderer_01,NO,skill light light skill light heavy skill light heavy skill,29,76,enemy_kobold_scout
+npc_vaalara_wanderer_01,O,skill light light skill light heavy skill light heavy skill,29,76,enemy_kobold_scout
+npc_vaalara_wanderer_01,SO,skill light light skill light heavy skill light heavy skill,29,76,enemy_kobold_scout
+npc_vaalara_wanderer_01,S,skill light light skill light heavy skill light heavy skill,29,76,enemy_kobold_scout
+npc_vaalara_wanderer_01,SE,skill light light skill light heavy skill light heavy skill,29,76,enemy_kobold_scout
+npc_nymiriano,L,skill light light skill light heavy skill light heavy skill,70,76,enemy_kobold_scout
+npc_nymiriano,NE,skill light light skill light heavy skill light heavy skill,70,76,enemy_kobold_scout
+npc_nymiriano,N,skill light light skill light heavy skill light heavy skill,70,76,enemy_kobold_scout
+npc_nymiriano,NO,skill light light skill light heavy skill light heavy skill,70,76,enemy_kobold_scout
+npc_nymiriano,O,skill light light skill light heavy skill light heavy skill,70,76,enemy_kobold_scout
+npc_nymiriano,SO,skill light light skill light heavy skill light heavy skill,70,76,enemy_kobold_scout
+npc_nymiriano,S,skill light light skill light heavy skill light heavy skill,70,76,enemy_kobold_scout
+npc_nymiriano,SE,skill light light skill light heavy skill light heavy skill,70,76,enemy_kobold_scout
+npc_velorin,L,skill light light skill light heavy skill light heavy skill,21,76,enemy_kobold_scout
+npc_velorin,NE,skill light light skill light heavy skill light heavy skill,21,76,enemy_kobold_scout
+npc_velorin,N,skill light light skill light heavy skill light heavy skill,21,76,enemy_kobold_scout
+npc_velorin,NO,skill light light skill light heavy skill light heavy skill,21,76,enemy_kobold_scout
+npc_velorin,O,skill light light skill light heavy skill light heavy skill,21,76,enemy_kobold_scout
+npc_velorin,SO,skill light light skill light heavy skill light heavy skill,21,76,enemy_kobold_scout
+npc_velorin,S,skill light light skill light heavy skill light heavy skill,21,76,enemy_kobold_scout
+npc_velorin,SE,skill light light skill light heavy skill light heavy skill,21,76,enemy_kobold_scout
+npc_yael,L,skill light light skill light heavy skill light heavy,0,79,enemy_kobold_scout
+npc_yael,NE,skill light light skill light heavy skill light heavy,0,79,enemy_kobold_scout
+npc_yael,N,skill light light skill light heavy skill light heavy,0,79,enemy_kobold_scout
+npc_yael,NO,skill light light skill light heavy skill light heavy,0,79,enemy_kobold_scout
+npc_yael,O,skill light light skill light heavy skill light heavy,0,79,enemy_kobold_scout
+npc_yael,SO,skill light light skill light heavy skill light heavy,0,79,enemy_kobold_scout
+npc_yael,S,skill light light skill light heavy skill light heavy,0,79,enemy_kobold_scout
+npc_yael,SE,skill light light skill light heavy skill light heavy,0,79,enemy_kobold_scout
+npc_zrix,L,skill light light skill light heavy skill light heavy skill,9,76,enemy_kobold_scout
+npc_zrix,NE,skill light light skill light heavy skill light heavy skill,9,76,enemy_kobold_scout
+npc_zrix,N,skill light light skill light heavy skill light heavy skill,9,76,enemy_kobold_scout
+npc_zrix,NO,skill light light skill light heavy skill light heavy skill,9,76,enemy_kobold_scout
+npc_zrix,O,skill light light skill light heavy skill light heavy skill,9,76,enemy_kobold_scout
+npc_zrix,SO,skill light light skill light heavy skill light heavy skill,9,76,enemy_kobold_scout
+npc_zrix,S,skill light light skill light heavy skill light heavy skill,9,76,enemy_kobold_scout
+npc_zrix,SE,skill light light skill light heavy skill light heavy skill,9,76,enemy_kobold_scout
+npc_alaric,L,skill light light heavy skill skill light skill skill skill light light,138,76,enemy_goblin_grashnaar_scavenger
+npc_alaric,NE,skill light light heavy skill skill light skill skill skill light light,138,76,enemy_goblin_grashnaar_scavenger
+npc_alaric,N,skill light light heavy skill skill light skill skill skill light light,138,76,enemy_goblin_grashnaar_scavenger
+npc_alaric,NO,skill light light heavy skill skill light skill skill skill light light,138,76,enemy_goblin_grashnaar_scavenger
+npc_alaric,O,skill light light heavy skill skill light skill skill skill light light,138,76,enemy_goblin_grashnaar_scavenger
+npc_alaric,SO,skill light light heavy skill skill light skill skill skill light light,138,76,enemy_goblin_grashnaar_scavenger
+npc_alaric,S,skill light light heavy skill skill light skill skill skill light light,138,76,enemy_goblin_grashnaar_scavenger
+npc_alaric,SE,skill light light heavy skill skill light skill skill skill light light,138,76,enemy_goblin_grashnaar_scavenger
+npc_brumdar,L,skill light light heavy light skill light skill light light light skill,137,73,enemy_goblin_grashnaar_scavenger
+npc_brumdar,NE,skill light light heavy light skill light skill light light light skill,137,73,enemy_goblin_grashnaar_scavenger
+npc_brumdar,N,skill light light heavy light skill light skill light light light skill,137,73,enemy_goblin_grashnaar_scavenger
+npc_brumdar,NO,skill light light heavy light skill light skill light light light skill,137,73,enemy_goblin_grashnaar_scavenger
+npc_brumdar,O,skill light light heavy light skill light skill light light light skill,137,73,enemy_goblin_grashnaar_scavenger
+npc_brumdar,SO,skill light light heavy light skill light skill light light light skill,137,73,enemy_goblin_grashnaar_scavenger
+npc_brumdar,S,skill light light heavy light skill light skill light light light skill,137,73,enemy_goblin_grashnaar_scavenger
+npc_brumdar,SE,skill light light heavy light skill light skill light light light skill,137,73,enemy_goblin_grashnaar_scavenger
+npc_corvus,L,skill light light skill light heavy skill light heavy skill,65,73,enemy_goblin_grashnaar_scavenger
+npc_corvus,NE,skill light light skill light heavy skill light heavy skill,65,73,enemy_goblin_grashnaar_scavenger
+npc_corvus,N,skill light light skill light heavy skill light heavy skill,65,73,enemy_goblin_grashnaar_scavenger
+npc_corvus,NO,skill light light skill light heavy skill light heavy skill,65,73,enemy_goblin_grashnaar_scavenger
+npc_corvus,O,skill light light skill light heavy skill light heavy skill,65,73,enemy_goblin_grashnaar_scavenger
+npc_corvus,SO,skill light light skill light heavy skill light heavy skill,65,73,enemy_goblin_grashnaar_scavenger
+npc_corvus,S,skill light light skill light heavy skill light heavy skill,65,73,enemy_goblin_grashnaar_scavenger
+npc_corvus,SE,skill light light skill light heavy skill light heavy skill,65,73,enemy_goblin_grashnaar_scavenger
+npc_dagna,L,skill light light heavy light skill light skill light light light skill,154,73,enemy_goblin_grashnaar_scavenger
+npc_dagna,NE,skill light light heavy light skill light skill light light light skill,154,73,enemy_goblin_grashnaar_scavenger
+npc_dagna,N,skill light light heavy light skill light skill light light light skill,154,73,enemy_goblin_grashnaar_scavenger
+npc_dagna,NO,skill light light heavy light skill light skill light light light skill,154,73,enemy_goblin_grashnaar_scavenger
+npc_dagna,O,skill light light heavy light skill light skill light light light skill,154,73,enemy_goblin_grashnaar_scavenger
+npc_dagna,SO,skill light light heavy light skill light skill light light light skill,154,73,enemy_goblin_grashnaar_scavenger
+npc_dagna,S,skill light light heavy light skill light skill light light light skill,154,73,enemy_goblin_grashnaar_scavenger
+npc_dagna,SE,skill light light heavy light skill light skill light light light skill,154,73,enemy_goblin_grashnaar_scavenger
+npc_eiran,L,skill light light skill light heavy skill light heavy skill,29,93,enemy_goblin_grashnaar_scavenger
+npc_eiran,NE,skill light light skill light heavy skill light heavy skill,29,93,enemy_goblin_grashnaar_scavenger
+npc_eiran,N,skill light light skill light heavy skill light heavy skill,29,93,enemy_goblin_grashnaar_scavenger
+npc_eiran,NO,skill light light skill light heavy skill light heavy skill,29,93,enemy_goblin_grashnaar_scavenger
+npc_eiran,O,skill light light skill light heavy skill light heavy skill,29,93,enemy_goblin_grashnaar_scavenger
+npc_eiran,SO,skill light light skill light heavy skill light heavy skill,29,93,enemy_goblin_grashnaar_scavenger
+npc_eiran,S,skill light light skill light heavy skill light heavy skill,29,93,enemy_goblin_grashnaar_scavenger
+npc_eiran,SE,skill light light skill light heavy skill light heavy skill,29,93,enemy_goblin_grashnaar_scavenger
+npc_gruta,L,skill light light skill light heavy skill light heavy skill,54,93,enemy_goblin_grashnaar_scavenger
+npc_gruta,NE,skill light light skill light heavy skill light heavy skill,54,93,enemy_goblin_grashnaar_scavenger
+npc_gruta,N,skill light light skill light heavy skill light heavy skill,54,93,enemy_goblin_grashnaar_scavenger
+npc_gruta,NO,skill light light skill light heavy skill light heavy skill,54,93,enemy_goblin_grashnaar_scavenger
+npc_gruta,O,skill light light skill light heavy skill light heavy skill,54,93,enemy_goblin_grashnaar_scavenger
+npc_gruta,SO,skill light light skill light heavy skill light heavy skill,54,93,enemy_goblin_grashnaar_scavenger
+npc_gruta,S,skill light light skill light heavy skill light heavy skill,54,93,enemy_goblin_grashnaar_scavenger
+npc_gruta,SE,skill light light skill light heavy skill light heavy skill,54,93,enemy_goblin_grashnaar_scavenger
+npc_gurd,L,skill light light heavy light skill light skill light light heavy light,133,100,enemy_goblin_grashnaar_scavenger
+npc_gurd,NE,skill light light heavy light skill light skill light light heavy skill,133,100,enemy_goblin_grashnaar_scavenger
+npc_gurd,N,skill light light heavy light skill light skill light light heavy light,133,100,enemy_goblin_grashnaar_scavenger
+npc_gurd,NO,skill light light heavy light skill light skill light light heavy skill,133,100,enemy_goblin_grashnaar_scavenger
+npc_gurd,O,skill light light heavy light skill light skill light light heavy light,133,100,enemy_goblin_grashnaar_scavenger
+npc_gurd,SO,skill light light heavy light skill light skill light light heavy skill,133,100,enemy_goblin_grashnaar_scavenger
+npc_gurd,S,skill light light heavy light skill light skill light light heavy light,133,100,enemy_goblin_grashnaar_scavenger
+npc_gurd,SE,skill light light heavy light skill light skill light light heavy skill,133,100,enemy_goblin_grashnaar_scavenger
+npc_hess,L,skill light light heavy skill skill light skill skill skill light light,155,96,enemy_goblin_grashnaar_scavenger
+npc_hess,NE,skill light light heavy skill skill light skill skill skill light light,155,96,enemy_goblin_grashnaar_scavenger
+npc_hess,N,skill light light heavy skill skill light skill skill skill light light,155,96,enemy_goblin_grashnaar_scavenger
+npc_hess,NO,skill light light heavy skill skill light skill skill skill light light,155,96,enemy_goblin_grashnaar_scavenger
+npc_hess,O,skill light light heavy skill skill light skill skill skill light light,155,96,enemy_goblin_grashnaar_scavenger
+npc_hess,SO,skill light light heavy skill skill light skill skill skill light light,155,96,enemy_goblin_grashnaar_scavenger
+npc_hess,S,skill light light heavy skill skill light skill skill skill light light,155,96,enemy_goblin_grashnaar_scavenger
+npc_hess,SE,skill light light heavy skill skill light skill skill skill light light,155,96,enemy_goblin_grashnaar_scavenger
+npc_hund,L,skill light light heavy skill skill light skill skill skill light light,123,76,enemy_goblin_grashnaar_scavenger
+npc_hund,NE,skill light light heavy skill skill light skill skill skill light light,123,76,enemy_goblin_grashnaar_scavenger
+npc_hund,N,skill light light heavy skill skill light skill skill skill light light,123,76,enemy_goblin_grashnaar_scavenger
+npc_hund,NO,skill light light heavy skill skill light skill skill skill light light,123,76,enemy_goblin_grashnaar_scavenger
+npc_hund,O,skill light light heavy skill skill light skill skill skill light light,123,76,enemy_goblin_grashnaar_scavenger
+npc_hund,SO,skill light light heavy skill skill light skill skill skill light light,123,76,enemy_goblin_grashnaar_scavenger
+npc_hund,S,skill light light heavy skill skill light skill skill skill light light,123,76,enemy_goblin_grashnaar_scavenger
+npc_hund,SE,skill light light heavy skill skill light skill skill skill light light,123,76,enemy_goblin_grashnaar_scavenger
+npc_liora,L,skill light light skill light heavy skill light heavy skill,67,73,enemy_goblin_grashnaar_scavenger
+npc_liora,NE,skill light light skill light heavy skill light heavy skill,67,73,enemy_goblin_grashnaar_scavenger
+npc_liora,N,skill light light skill light heavy skill light heavy skill,67,73,enemy_goblin_grashnaar_scavenger
+npc_liora,NO,skill light light skill light heavy skill light heavy skill,67,73,enemy_goblin_grashnaar_scavenger
+npc_liora,O,skill light light skill light heavy skill light heavy skill,67,73,enemy_goblin_grashnaar_scavenger
+npc_liora,SO,skill light light skill light heavy skill light heavy skill,67,73,enemy_goblin_grashnaar_scavenger
+npc_liora,S,skill light light skill light heavy skill light heavy skill,67,73,enemy_goblin_grashnaar_scavenger
+npc_liora,SE,skill light light skill light heavy skill light heavy skill,67,73,enemy_goblin_grashnaar_scavenger
+npc_maelor,L,skill light light skill light light skill light heavy skill,90,93,enemy_goblin_grashnaar_scavenger
+npc_maelor,NE,skill light light skill light light skill light heavy skill,90,93,enemy_goblin_grashnaar_scavenger
+npc_maelor,N,skill light light skill light light skill light heavy skill,90,93,enemy_goblin_grashnaar_scavenger
+npc_maelor,NO,skill light light skill light light skill light heavy skill,90,93,enemy_goblin_grashnaar_scavenger
+npc_maelor,O,skill light light skill light light skill light heavy skill,90,93,enemy_goblin_grashnaar_scavenger
+npc_maelor,SO,skill light light skill light light skill light heavy skill,90,93,enemy_goblin_grashnaar_scavenger
+npc_maelor,S,skill light light skill light light skill light heavy skill,90,93,enemy_goblin_grashnaar_scavenger
+npc_maelor,SE,skill light light skill light light skill light heavy skill,90,93,enemy_goblin_grashnaar_scavenger
+npc_mara,L,skill light light skill light heavy skill light heavy skill,43,93,enemy_goblin_grashnaar_scavenger
+npc_mara,NE,skill light light skill light heavy skill light heavy skill,43,93,enemy_goblin_grashnaar_scavenger
+npc_mara,N,skill light light skill light light skill light heavy skill,57,93,enemy_goblin_grashnaar_scavenger
+npc_mara,NO,skill light light skill light heavy skill light heavy skill,43,93,enemy_goblin_grashnaar_scavenger
+npc_mara,O,skill light light skill light heavy skill light heavy skill,43,93,enemy_goblin_grashnaar_scavenger
+npc_mara,SO,skill light light skill light heavy skill light heavy skill,43,93,enemy_goblin_grashnaar_scavenger
+npc_mara,S,skill light light skill light light skill light heavy skill,57,93,enemy_goblin_grashnaar_scavenger
+npc_mara,SE,skill light light skill light heavy skill light heavy skill,43,93,enemy_goblin_grashnaar_scavenger
+npc_mella,L,skill light light skill light heavy skill light heavy skill,42,73,enemy_goblin_grashnaar_scavenger
+npc_mella,NE,skill light light skill light heavy skill light heavy skill,42,73,enemy_goblin_grashnaar_scavenger
+npc_mella,N,skill light light skill light heavy skill light heavy skill,42,73,enemy_goblin_grashnaar_scavenger
+npc_mella,NO,skill light light skill light heavy skill light heavy skill,42,73,enemy_goblin_grashnaar_scavenger
+npc_mella,O,skill light light skill light heavy skill light heavy skill,42,73,enemy_goblin_grashnaar_scavenger
+npc_mella,SO,skill light light skill light heavy skill light heavy skill,42,73,enemy_goblin_grashnaar_scavenger
+npc_mella,S,skill light light skill light heavy skill light heavy skill,42,73,enemy_goblin_grashnaar_scavenger
+npc_mella,SE,skill light light skill light heavy skill light heavy skill,42,73,enemy_goblin_grashnaar_scavenger
+npc_mirela,L,skill light light skill light heavy skill light heavy skill,53,97,enemy_goblin_grashnaar_scavenger
+npc_mirela,NE,skill light light skill light heavy skill light heavy skill,53,97,enemy_goblin_grashnaar_scavenger
+npc_mirela,N,skill light light skill light heavy skill light heavy skill,53,97,enemy_goblin_grashnaar_scavenger
+npc_mirela,NO,skill light light skill light heavy skill light heavy skill,53,97,enemy_goblin_grashnaar_scavenger
+npc_mirela,O,skill light light skill light heavy skill light heavy skill,53,97,enemy_goblin_grashnaar_scavenger
+npc_mirela,SO,skill light light skill light heavy skill light heavy skill,53,97,enemy_goblin_grashnaar_scavenger
+npc_mirela,S,skill light light skill light heavy skill light heavy skill,53,97,enemy_goblin_grashnaar_scavenger
+npc_mirela,SE,skill light light skill light heavy skill light heavy skill,53,97,enemy_goblin_grashnaar_scavenger
+npc_nimble,L,skill light light heavy light skill light skill light light light skill,159,100,enemy_goblin_grashnaar_scavenger
+npc_nimble,NE,skill light light heavy light skill light skill light light light skill,159,100,enemy_goblin_grashnaar_scavenger
+npc_nimble,N,skill light light heavy light skill light skill light light light skill,159,100,enemy_goblin_grashnaar_scavenger
+npc_nimble,NO,skill light light heavy light skill light skill light light light skill,159,100,enemy_goblin_grashnaar_scavenger
+npc_nimble,O,skill light light heavy light skill light skill light light light skill,159,100,enemy_goblin_grashnaar_scavenger
+npc_nimble,SO,skill light light heavy light skill light skill light light light skill,159,100,enemy_goblin_grashnaar_scavenger
+npc_nimble,S,skill light light heavy light skill light skill light light light skill,159,100,enemy_goblin_grashnaar_scavenger
+npc_nimble,SE,skill light light heavy light skill light skill light light light skill,159,100,enemy_goblin_grashnaar_scavenger
+npc_orlan,L,skill light light skill light heavy skill light heavy skill,56,93,enemy_goblin_grashnaar_scavenger
+npc_orlan,NE,skill light light skill light heavy skill light heavy skill,63,93,enemy_goblin_grashnaar_scavenger
+npc_orlan,N,skill light light skill light heavy skill light heavy skill,63,93,enemy_goblin_grashnaar_scavenger
+npc_orlan,NO,skill light light skill light heavy skill light heavy skill,63,93,enemy_goblin_grashnaar_scavenger
+npc_orlan,O,skill light light skill light heavy skill light heavy skill,56,93,enemy_goblin_grashnaar_scavenger
+npc_orlan,SO,skill light light skill light heavy skill light heavy skill,56,93,enemy_goblin_grashnaar_scavenger
+npc_orlan,S,skill light light skill light heavy skill light heavy skill,63,93,enemy_goblin_grashnaar_scavenger
+npc_orlan,SE,skill light light skill light heavy skill light heavy skill,56,93,enemy_goblin_grashnaar_scavenger
+npc_ozzra,L,skill light light skill light heavy skill light heavy skill,44,73,enemy_goblin_grashnaar_scavenger
+npc_ozzra,NE,skill light light skill light heavy skill light heavy skill,44,73,enemy_goblin_grashnaar_scavenger
+npc_ozzra,N,skill light light skill light heavy skill light heavy skill,44,73,enemy_goblin_grashnaar_scavenger
+npc_ozzra,NO,skill light light skill light heavy skill light heavy skill,44,73,enemy_goblin_grashnaar_scavenger
+npc_ozzra,O,skill light light skill light heavy skill light heavy skill,44,73,enemy_goblin_grashnaar_scavenger
+npc_ozzra,SO,skill light light skill light heavy skill light heavy skill,44,73,enemy_goblin_grashnaar_scavenger
+npc_ozzra,S,skill light light skill light heavy skill light heavy skill,44,73,enemy_goblin_grashnaar_scavenger
+npc_ozzra,SE,skill light light skill light heavy skill light heavy skill,44,73,enemy_goblin_grashnaar_scavenger
+npc_pip,L,skill light light skill light heavy skill light heavy light,3,73,enemy_goblin_grashnaar_scavenger
+npc_pip,NE,skill light light skill light heavy skill light heavy light,3,73,enemy_goblin_grashnaar_scavenger
+npc_pip,N,skill light light skill light heavy skill light heavy light,3,73,enemy_goblin_grashnaar_scavenger
+npc_pip,NO,skill light light skill light heavy skill light heavy light,3,73,enemy_goblin_grashnaar_scavenger
+npc_pip,O,skill light light skill light heavy skill light heavy light,3,73,enemy_goblin_grashnaar_scavenger
+npc_pip,SO,skill light light skill light heavy skill light heavy light,3,73,enemy_goblin_grashnaar_scavenger
+npc_pip,S,skill light light skill light heavy skill light heavy light,3,73,enemy_goblin_grashnaar_scavenger
+npc_pip,SE,skill light light skill light heavy skill light heavy light,3,73,enemy_goblin_grashnaar_scavenger
+npc_renko,L,skill light light skill light heavy skill light heavy skill,27,77,enemy_goblin_grashnaar_scavenger
+npc_renko,NE,skill light light skill light heavy skill light heavy skill,27,77,enemy_goblin_grashnaar_scavenger
+npc_renko,N,skill light light skill light light skill light heavy skill,45,73,enemy_goblin_grashnaar_scavenger
+npc_renko,NO,skill light light skill light heavy skill light heavy skill,27,77,enemy_goblin_grashnaar_scavenger
+npc_renko,O,skill light light skill light heavy skill light heavy skill,27,77,enemy_goblin_grashnaar_scavenger
+npc_renko,SO,skill light light skill light heavy skill light heavy skill,27,77,enemy_goblin_grashnaar_scavenger
+npc_renko,S,skill light light skill light light skill light heavy skill,45,73,enemy_goblin_grashnaar_scavenger
+npc_renko,SE,skill light light skill light heavy skill light heavy skill,27,77,enemy_goblin_grashnaar_scavenger
+npc_sael,L,skill light light skill light heavy skill light heavy skill,45,70,enemy_goblin_grashnaar_scavenger
+npc_sael,NE,skill light light skill light heavy skill light heavy skill,45,70,enemy_goblin_grashnaar_scavenger
+npc_sael,N,skill light light skill light heavy skill light heavy skill,45,73,enemy_goblin_grashnaar_scavenger
+npc_sael,NO,skill light light skill light heavy skill light heavy skill,45,70,enemy_goblin_grashnaar_scavenger
+npc_sael,O,skill light light skill light heavy skill light heavy skill,45,70,enemy_goblin_grashnaar_scavenger
+npc_sael,SO,skill light light skill light heavy skill light heavy skill,45,70,enemy_goblin_grashnaar_scavenger
+npc_sael,S,skill light light skill light heavy skill light heavy skill,45,73,enemy_goblin_grashnaar_scavenger
+npc_sael,SE,skill light light skill light heavy skill light heavy skill,45,70,enemy_goblin_grashnaar_scavenger
+npc_savra,L,skill light light heavy skill skill light skill skill skill light light,141,76,enemy_goblin_grashnaar_scavenger
+npc_savra,NE,skill light light heavy skill skill light skill skill skill light light,141,76,enemy_goblin_grashnaar_scavenger
+npc_savra,N,skill light light heavy skill skill light skill skill skill light light,141,76,enemy_goblin_grashnaar_scavenger
+npc_savra,NO,skill light light heavy skill skill light skill skill skill light light,141,76,enemy_goblin_grashnaar_scavenger
+npc_savra,O,skill light light heavy skill skill light skill skill skill light light,141,76,enemy_goblin_grashnaar_scavenger
+npc_savra,SO,skill light light heavy skill skill light skill skill skill light light,141,76,enemy_goblin_grashnaar_scavenger
+npc_savra,S,skill light light heavy skill skill light skill skill skill light light,141,76,enemy_goblin_grashnaar_scavenger
+npc_savra,SE,skill light light heavy skill skill light skill skill skill light light,141,76,enemy_goblin_grashnaar_scavenger
+npc_sylveth,L,skill light light skill light heavy skill light heavy skill,11,73,enemy_goblin_grashnaar_scavenger
+npc_sylveth,NE,skill light light skill light heavy skill light heavy skill,23,73,enemy_goblin_grashnaar_scavenger
+npc_sylveth,N,skill light light skill light light skill light heavy skill,37,73,enemy_goblin_grashnaar_scavenger
+npc_sylveth,NO,skill light light skill light heavy skill light heavy skill,11,73,enemy_goblin_grashnaar_scavenger
+npc_sylveth,O,skill light light skill light heavy skill light heavy skill,16,73,enemy_goblin_grashnaar_scavenger
+npc_sylveth,SO,skill light light skill light heavy skill light heavy skill,16,73,enemy_goblin_grashnaar_scavenger
+npc_sylveth,S,skill light light skill light light skill light heavy skill,26,73,enemy_goblin_grashnaar_scavenger
+npc_sylveth,SE,skill light light skill light heavy skill light heavy skill,11,73,enemy_goblin_grashnaar_scavenger
+npc_thalindra,L,skill light light skill light heavy skill light heavy skill,58,93,enemy_goblin_grashnaar_scavenger
+npc_thalindra,NE,skill light light skill light heavy skill light heavy skill,58,93,enemy_goblin_grashnaar_scavenger
+npc_thalindra,N,skill light light skill light heavy skill light heavy skill,58,93,enemy_goblin_grashnaar_scavenger
+npc_thalindra,NO,skill light light skill light heavy skill light heavy skill,58,93,enemy_goblin_grashnaar_scavenger
+npc_thalindra,O,skill light light skill light heavy skill light heavy skill,58,93,enemy_goblin_grashnaar_scavenger
+npc_thalindra,SO,skill light light skill light heavy skill light heavy skill,58,93,enemy_goblin_grashnaar_scavenger
+npc_thalindra,S,skill light light skill light heavy skill light heavy skill,58,93,enemy_goblin_grashnaar_scavenger
+npc_thalindra,SE,skill light light skill light heavy skill light heavy skill,58,93,enemy_goblin_grashnaar_scavenger
+npc_tibbet,L,skill light light skill light heavy skill light heavy skill,39,73,enemy_goblin_grashnaar_scavenger
+npc_tibbet,NE,skill light light skill light heavy skill light heavy skill,39,73,enemy_goblin_grashnaar_scavenger
+npc_tibbet,N,skill light light skill light heavy skill light heavy skill,39,73,enemy_goblin_grashnaar_scavenger
+npc_tibbet,NO,skill light light skill light heavy skill light heavy skill,39,73,enemy_goblin_grashnaar_scavenger
+npc_tibbet,O,skill light light skill light heavy skill light heavy skill,39,73,enemy_goblin_grashnaar_scavenger
+npc_tibbet,SO,skill light light skill light heavy skill light heavy skill,39,73,enemy_goblin_grashnaar_scavenger
+npc_tibbet,S,skill light light skill light heavy skill light heavy skill,39,73,enemy_goblin_grashnaar_scavenger
+npc_tibbet,SE,skill light light skill light heavy skill light heavy skill,39,73,enemy_goblin_grashnaar_scavenger
+npc_tovin,L,skill light light heavy light skill light skill light light light skill,137,100,enemy_goblin_grashnaar_scavenger
+npc_tovin,NE,skill light light heavy light skill light skill light light light skill,137,100,enemy_goblin_grashnaar_scavenger
+npc_tovin,N,skill light light heavy light skill light skill light light light skill,137,100,enemy_goblin_grashnaar_scavenger
+npc_tovin,NO,skill light light heavy light skill light skill light light light skill,137,100,enemy_goblin_grashnaar_scavenger
+npc_tovin,O,skill light light heavy light skill light skill light light light skill,137,100,enemy_goblin_grashnaar_scavenger
+npc_tovin,SO,skill light light heavy light skill light skill light light light skill,137,100,enemy_goblin_grashnaar_scavenger
+npc_tovin,S,skill light light heavy light skill light skill light light light skill,137,100,enemy_goblin_grashnaar_scavenger
+npc_tovin,SE,skill light light heavy light skill light skill light light light skill,137,100,enemy_goblin_grashnaar_scavenger
+npc_vaalara_wanderer_01,L,skill light light skill light heavy skill light heavy skill,31,93,enemy_goblin_grashnaar_scavenger
+npc_vaalara_wanderer_01,NE,skill light light skill light heavy skill light heavy skill,31,93,enemy_goblin_grashnaar_scavenger
+npc_vaalara_wanderer_01,N,skill light light skill light heavy skill light heavy skill,31,93,enemy_goblin_grashnaar_scavenger
+npc_vaalara_wanderer_01,NO,skill light light skill light heavy skill light heavy skill,31,93,enemy_goblin_grashnaar_scavenger
+npc_vaalara_wanderer_01,O,skill light light skill light heavy skill light heavy skill,31,93,enemy_goblin_grashnaar_scavenger
+npc_vaalara_wanderer_01,SO,skill light light skill light heavy skill light heavy skill,31,93,enemy_goblin_grashnaar_scavenger
+npc_vaalara_wanderer_01,S,skill light light skill light heavy skill light heavy skill,31,93,enemy_goblin_grashnaar_scavenger
+npc_vaalara_wanderer_01,SE,skill light light skill light heavy skill light heavy skill,31,93,enemy_goblin_grashnaar_scavenger
+npc_nymiriano,L,skill light light skill light heavy skill light heavy skill,67,90,enemy_goblin_grashnaar_scavenger
+npc_nymiriano,NE,skill light light skill light heavy skill light heavy skill,67,90,enemy_goblin_grashnaar_scavenger
+npc_nymiriano,N,skill light light skill light light skill light heavy skill,63,93,enemy_goblin_grashnaar_scavenger
+npc_nymiriano,NO,skill light light skill light heavy skill light heavy skill,67,90,enemy_goblin_grashnaar_scavenger
+npc_nymiriano,O,skill light light skill light heavy skill light heavy skill,67,90,enemy_goblin_grashnaar_scavenger
+npc_nymiriano,SO,skill light light skill light heavy skill light heavy skill,67,90,enemy_goblin_grashnaar_scavenger
+npc_nymiriano,S,skill light light skill light light skill light heavy skill,63,93,enemy_goblin_grashnaar_scavenger
+npc_nymiriano,SE,skill light light skill light heavy skill light heavy skill,67,90,enemy_goblin_grashnaar_scavenger
+npc_velorin,L,skill light light skill light heavy skill light heavy skill,72,93,enemy_goblin_grashnaar_scavenger
+npc_velorin,NE,skill light light skill light heavy skill light heavy skill,72,93,enemy_goblin_grashnaar_scavenger
+npc_velorin,N,skill light light skill light light skill light heavy skill,72,93,enemy_goblin_grashnaar_scavenger
+npc_velorin,NO,skill light light skill light heavy skill light heavy skill,72,93,enemy_goblin_grashnaar_scavenger
+npc_velorin,O,skill light light skill light heavy skill light heavy skill,72,93,enemy_goblin_grashnaar_scavenger
+npc_velorin,SO,skill light light skill light heavy skill light heavy skill,72,93,enemy_goblin_grashnaar_scavenger
+npc_velorin,S,skill light light skill light light skill light heavy skill,72,93,enemy_goblin_grashnaar_scavenger
+npc_velorin,SE,skill light light skill light heavy skill light heavy skill,72,93,enemy_goblin_grashnaar_scavenger
+npc_yael,L,skill light light skill light heavy skill light heavy skill,11,77,enemy_goblin_grashnaar_scavenger
+npc_yael,NE,skill light light skill light heavy skill light heavy skill,11,77,enemy_goblin_grashnaar_scavenger
+npc_yael,N,skill light light skill light light skill light heavy skill,18,73,enemy_goblin_grashnaar_scavenger
+npc_yael,NO,skill light light skill light heavy skill light heavy skill,11,77,enemy_goblin_grashnaar_scavenger
+npc_yael,O,skill light light skill light heavy skill light heavy skill,11,77,enemy_goblin_grashnaar_scavenger
+npc_yael,SO,skill light light skill light heavy skill light heavy skill,11,77,enemy_goblin_grashnaar_scavenger
+npc_yael,S,skill light light skill light light skill light heavy skill,18,73,enemy_goblin_grashnaar_scavenger
+npc_yael,SE,skill light light skill light heavy skill light heavy skill,11,77,enemy_goblin_grashnaar_scavenger
+npc_zrix,L,skill light light skill light heavy skill light heavy skill,19,73,enemy_goblin_grashnaar_scavenger
+npc_zrix,NE,skill light light skill light heavy skill light heavy skill,30,73,enemy_goblin_grashnaar_scavenger
+npc_zrix,N,skill light light skill light light skill light heavy skill,72,73,enemy_goblin_grashnaar_scavenger
+npc_zrix,NO,skill light light skill light heavy skill light heavy skill,24,73,enemy_goblin_grashnaar_scavenger
+npc_zrix,O,skill light light skill light heavy skill light heavy skill,23,73,enemy_goblin_grashnaar_scavenger
+npc_zrix,SO,skill light light skill light heavy skill light heavy skill,23,73,enemy_goblin_grashnaar_scavenger
+npc_zrix,S,skill light light skill light light skill light heavy skill,76,73,enemy_goblin_grashnaar_scavenger
+npc_zrix,SE,skill light light skill light heavy skill light heavy skill,26,73,enemy_goblin_grashnaar_scavenger

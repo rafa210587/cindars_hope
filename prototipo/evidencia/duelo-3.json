@@ -1,0 +1,62 @@
+[
+  {
+    "id": "wand_fire",
+    "mode": "Leve",
+    "dist": 103,
+    "damage": 12,
+    "start": 4,
+    "delay": 160,
+    "gap": null,
+    "contact": 400
+  },
+  {
+    "id": "wand_fire",
+    "mode": "Pesado",
+    "dist": 103,
+    "damage": 24,
+    "start": 35,
+    "delay": 558,
+    "gap": null,
+    "contact": 800
+  },
+  {
+    "id": "bow_steel",
+    "mode": "Leve",
+    "dist": 191,
+    "damage": 18,
+    "start": 4,
+    "delay": 392,
+    "gap": null,
+    "contact": 680
+  },
+  {
+    "id": "bow_steel",
+    "mode": "Pesado",
+    "dist": 191,
+    "damage": 34,
+    "start": 35,
+    "delay": 919,
+    "gap": null,
+    "contact": 1200
+  },
+  {
+    "id": "crossbow_steel",
+    "mode": "Leve",
+    "dist": 223,
+    "damage": 27,
+    "start": 4,
+    "delay": 339,
+    "gap": null,
+    "contact": 600
+  },
+  {
+    "id": "crossbow_steel",
+    "mode": "Pesado",
+    "dist": 223,
+    "damage": 51,
+    "start": 35,
+    "delay": 795,
+    "gap": null,
+    "contact": 1040
+  }
+]

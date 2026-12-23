@@ -1,0 +1,911 @@
+{
+  "sha": "cf54f87b16c0569b8756507d91f079d72e565dca8cac59b063846d479c6bed59",
+  "kind": "magia",
+  "repeat": 2,
+  "initial": {
+    "clock": 58662.27510003258,
+    "level": 64,
+    "world": 1492271417,
+    "run": 115,
+    "floor": 46,
+    "scene": "cave",
+    "day": 1094,
+    "gold": 37148,
+    "xp": 2495,
+    "hp": 100,
+    "energy": 100,
+    "mana": 140,
+    "x": 0.22764813026610972,
+    "y": 0.7574289524118679,
+    "weapon": "weapon_staff_meteoric",
+    "armor": {
+      "armor": "item_armor_medium_bromecian",
+      "ring": "item_acc_ring_alihana",
+      "amulet": "item_acc_amulet_senya"
+    },
+    "integrity": 70,
+    "arrows": 25,
+    "potions": 12,
+    "spell": "spell_ice_nova",
+    "skills": [
+      "skill_ranged_marked_prey",
+      "skill_ranged_charged_shot",
+      "skill_ranged_bleeding_arrow",
+      "skill_magic_fire_spark"
+    ],
+    "selected": null,
+    "dead": false,
+    "target": "115-46-e46",
+    "foe": "enemy_furnace_warden",
+    "foeHP": 114,
+    "max": 114,
+    "foeX": 0.265625,
+    "foeY": 0.6796875,
+    "distance": 197.382786454594,
+    "sight": true,
+    "grace": 2,
+    "ready": true,
+    "spark": true,
+    "nova": true,
+    "spellReady": true
+  },
+  "firstCommand": {
+    "clock": 58664.36060003259,
+    "level": 64,
+    "world": 1492271417,
+    "run": 115,
+    "floor": 46,
+    "scene": "cave",
+    "day": 1094,
+    "gold": 37148,
+    "xp": 2495,
+    "hp": 100,
+    "energy": 100,
+    "mana": 140,
+    "x": 0.22764813026610972,
+    "y": 0.7574289524118679,
+    "weapon": "weapon_staff_meteoric",
+    "armor": {
+      "armor": "item_armor_medium_bromecian",
+      "ring": "item_acc_ring_alihana",
+      "amulet": "item_acc_amulet_senya"
+    },
+    "integrity": 70,
+    "arrows": 25,
+    "potions": 12,
+    "spell": "spell_ice_nova",
+    "skills": [
+      "skill_ranged_marked_prey",
+      "skill_ranged_charged_shot",
+      "skill_ranged_bleeding_arrow",
+      "skill_magic_fire_spark"
+    ],
+    "selected": null,
+    "dead": false,
+    "target": "115-46-e46",
+    "foe": "enemy_furnace_warden",
+    "foeHP": 114,
+    "max": 114,
+    "foeX": 0.265625,
+    "foeY": 0.6796875,
+    "distance": 197.382786454594,
+    "sight": true,
+    "grace": 0,
+    "ready": true,
+    "spark": true,
+    "nova": true,
+    "spellReady": true
+  },
+  "end": {
+    "clock": 58676.677600032606,
+    "level": 64,
+    "world": 1492271417,
+    "run": 115,
+    "floor": 46,
+    "scene": "cave",
+    "day": 1094,
+    "gold": 37148,
+    "xp": 2537,
+    "hp": 54,
+    "energy": 100,
+    "mana": 113,
+    "x": 0.24003463881590917,
+    "y": 0.7686799071347938,
+    "weapon": "weapon_staff_meteoric",
+    "armor": {
+      "armor": "item_armor_medium_bromecian",
+      "ring": "item_acc_ring_alihana",
+      "amulet": "item_acc_amulet_senya"
+    },
+    "integrity": 70,
+    "arrows": 25,
+    "potions": 12,
+    "spell": "spell_ice_nova",
+    "skills": [
+      "skill_ranged_marked_prey",
+      "skill_ranged_charged_shot",
+      "skill_ranged_bleeding_arrow",
+      "skill_magic_fire_spark"
+    ],
+    "selected": null,
+    "dead": false,
+    "target": "115-46-e46",
+    "foe": "enemy_furnace_warden",
+    "foeHP": 0,
+    "max": 114,
+    "foeX": 0.265625,
+    "foeY": 0.6796875,
+    "distance": 198.4880599966015,
+    "sight": true,
+    "grace": 0,
+    "ready": true,
+    "spark": false,
+    "nova": true,
+    "spellReady": true
+  },
+  "actions": [
+    {
+      "id": "av:target:115-46-e46",
+      "t": 2.0855000000083237,
+      "result": "Alvo · Furnace Warden",
+      "mana": 0,
+      "vigor": 0,
+      "arrows": 0,
+      "integrity": 0,
+      "target": "115-46-e46"
+    },
+    {
+      "id": "av:slot:3",
+      "t": 2.0855000000083237,
+      "result": "Fagulha Ígnea · Furnace Warden · −24 PV",
+      "mana": 11,
+      "vigor": 0,
+      "arrows": 0,
+      "integrity": 0,
+      "target": "115-46-e46"
+    },
+    {
+      "id": "av:slot:3",
+      "t": 5.094200000057754,
+      "result": "Fagulha Ígnea · Furnace Warden · −24 PV",
+      "mana": 11,
+      "vigor": 0,
+      "arrows": 0,
+      "integrity": 0,
+      "target": "115-46-e46"
+    },
+    {
+      "id": "av:slot:3",
+      "t": 8.244000000020606,
+      "result": "Fagulha Ígnea · Furnace Warden · −24 PV",
+      "mana": 11,
+      "vigor": 0,
+      "arrows": 0,
+      "integrity": 0,
+      "target": "115-46-e46"
+    },
+    {
+      "id": "av:slot:3",
+      "t": 11.387000000016997,
+      "result": "Fagulha Ígnea · Furnace Warden · −24 PV",
+      "mana": 11,
+      "vigor": 0,
+      "arrows": 0,
+      "integrity": 0,
+      "target": "115-46-e46"
+    },
+    {
+      "id": "av:slot:3",
+      "t": 14.402500000025611,
+      "result": "Fagulha Ígnea · Furnace Warden derrotado · +42 XP",
+      "mana": 11,
+      "vigor": 0,
+      "arrows": 0,
+      "integrity": 0,
+      "target": null
+    }
+  ],
+  "events": [
+    {
+      "t": 0.449700000048324,
+      "kind": "windup",
+      "art": "action_veilkin_pyrecaller_special",
+      "actor": "115-46-e6",
+      "target": "player"
+    },
+    {
+      "t": 0.8853000001981854,
+      "kind": "windup",
+      "art": "action_veilkin_pyrecaller_special",
+      "actor": "115-46-e4",
+      "target": "player"
+    },
+    {
+      "t": 1.4860000000116997,
+      "kind": "deflect",
+      "art": "action_veilkin_pyrecaller_special",
+      "actor": "115-46-e6",
+      "target": "player",
+      "amount": 0
+    },
+    {
+      "t": 1.6417000000583357,
+      "kind": "windup",
+      "art": "action_orc_berserker_special",
+      "actor": "115-46-e15",
+      "target": "player"
+    },
+    {
+      "t": 1.8038000001979526,
+      "kind": "deflect",
+      "art": "action_veilkin_pyrecaller_special",
+      "actor": "115-46-e4",
+      "target": "player",
+      "amount": 0
+    },
+    {
+      "t": 2.0855000000083237,
+      "kind": "windup",
+      "art": "action_orc_berserker_special",
+      "actor": "115-46-e16",
+      "target": "player"
+    },
+    {
+      "t": 2.0855000000083237,
+      "kind": "magic",
+      "art": "skill_magic_fire_spark",
+      "actor": "player",
+      "target": "115-46-e46"
+    },
+    {
+      "t": 2.0855000000083237,
+      "kind": "impact",
+      "art": "skill_magic_fire_spark",
+      "actor": "player",
+      "target": "115-46-e46",
+      "amount": 24,
+      "critical": false
+    },
+    {
+      "t": 2.2534000001032837,
+      "kind": "impact",
+      "art": "action_orc_berserker_special",
+      "actor": "115-46-e15",
+      "target": "player",
+      "amount": 1
+    },
+    {
+      "t": 2.2534000001032837,
+      "kind": "hit",
+      "art": "action_orc_berserker_special",
+      "actor": "115-46-e15",
+      "target": "player"
+    },
+    {
+      "t": 2.538300000196614,
+      "kind": "windup",
+      "art": "action_orc_berserker_special",
+      "actor": "115-46-e14",
+      "target": "player"
+    },
+    {
+      "t": 2.6856000001498614,
+      "kind": "impact",
+      "art": "action_orc_berserker_special",
+      "actor": "115-46-e15",
+      "target": "player",
+      "amount": 1
+    },
+    {
+      "t": 2.6856000001498614,
+      "kind": "hit",
+      "art": "action_orc_berserker_special",
+      "actor": "115-46-e15",
+      "target": "player"
+    },
+    {
+      "t": 2.6856000001498614,
+      "kind": "impact",
+      "art": "action_orc_berserker_special",
+      "actor": "115-46-e16",
+      "target": "player",
+      "amount": 1
+    },
+    {
+      "t": 2.6856000001498614,
+      "kind": "hit",
+      "art": "action_orc_berserker_special",
+      "actor": "115-46-e16",
+      "target": "player"
+    },
+    {
+      "t": 3.1353000001981854,
+      "kind": "impact",
+      "art": "action_orc_berserker_special",
+      "actor": "115-46-e15",
+      "target": "player",
+      "amount": 1
+    },
+    {
+      "t": 3.1353000001981854,
+      "kind": "hit",
+      "art": "action_orc_berserker_special",
+      "actor": "115-46-e15",
+      "target": "player"
+    },
+    {
+      "t": 3.1353000001981854,
+      "kind": "impact",
+      "art": "action_orc_berserker_special",
+      "actor": "115-46-e16",
+      "target": "player",
+      "amount": 1
+    },
+    {
+      "t": 3.1353000001981854,
+      "kind": "hit",
+      "art": "action_orc_berserker_special",
+      "actor": "115-46-e16",
+      "target": "player"
+    },
+    {
+      "t": 3.2862000000532134,
+      "kind": "impact",
+      "art": "action_orc_berserker_special",
+      "actor": "115-46-e14",
+      "target": "player",
+      "amount": 1
+    },
+    {
+      "t": 3.2862000000532134,
+      "kind": "hit",
+      "art": "action_orc_berserker_special",
+      "actor": "115-46-e14",
+      "target": "player"
+    },
+    {
+      "t": 3.5866000001551583,
+      "kind": "impact",
+      "art": "action_orc_berserker_special",
+      "actor": "115-46-e16",
+      "target": "player",
+      "amount": 1
+    },
+    {
+      "t": 3.5866000001551583,
+      "kind": "hit",
+      "art": "action_orc_berserker_special",
+      "actor": "115-46-e16",
+      "target": "player"
+    },
+    {
+      "t": 3.735500000009779,
+      "kind": "impact",
+      "art": "action_orc_berserker_special",
+      "actor": "115-46-e14",
+      "target": "player",
+      "amount": 1
+    },
+    {
+      "t": 3.735500000009779,
+      "kind": "hit",
+      "art": "action_orc_berserker_special",
+      "actor": "115-46-e14",
+      "target": "player"
+    },
+    {
+      "t": 4.1863000002049375,
+      "kind": "impact",
+      "art": "action_orc_berserker_special",
+      "actor": "115-46-e14",
+      "target": "player",
+      "amount": 1
+    },
+    {
+      "t": 4.1863000002049375,
+      "kind": "hit",
+      "art": "action_orc_berserker_special",
+      "actor": "115-46-e14",
+      "target": "player"
+    },
+    {
+      "t": 4.7857000000585685,
+      "kind": "windup",
+      "art": "action_veilkin_pyrecaller_melee",
+      "actor": "115-46-e6",
+      "target": "player"
+    },
+    {
+      "t": 5.094200000057754,
+      "kind": "magic",
+      "art": "skill_magic_fire_spark",
+      "actor": "player",
+      "target": "115-46-e46"
+    },
+    {
+      "t": 5.094200000057754,
+      "kind": "impact",
+      "art": "skill_magic_fire_spark",
+      "actor": "player",
+      "target": "115-46-e46",
+      "amount": 24,
+      "critical": false
+    },
+    {
+      "t": 5.252300000203832,
+      "kind": "impact",
+      "art": "action_veilkin_pyrecaller_melee",
+      "actor": "115-46-e6",
+      "target": "player",
+      "amount": 1
+    },
+    {
+      "t": 5.252300000203832,
+      "kind": "hit",
+      "art": "action_veilkin_pyrecaller_melee",
+      "actor": "115-46-e6",
+      "target": "player"
+    },
+    {
+      "t": 5.252300000203832,
+      "kind": "windup",
+      "art": "action_veilkin_pyrecaller_melee",
+      "actor": "115-46-e4",
+      "target": "player"
+    },
+    {
+      "t": 5.252300000203832,
+      "kind": "windup",
+      "art": "action_orc_berserker_melee",
+      "actor": "115-46-e15",
+      "target": "player"
+    },
+    {
+      "t": 5.685400000111258,
+      "kind": "impact",
+      "art": "action_veilkin_pyrecaller_melee",
+      "actor": "115-46-e4",
+      "target": "player",
+      "amount": 1
+    },
+    {
+      "t": 5.685400000111258,
+      "kind": "hit",
+      "art": "action_veilkin_pyrecaller_melee",
+      "actor": "115-46-e4",
+      "target": "player"
+    },
+    {
+      "t": 5.8355000000156,
+      "kind": "windup",
+      "art": "action_orc_berserker_melee",
+      "actor": "115-46-e16",
+      "target": "player"
+    },
+    {
+      "t": 6.135000000016589,
+      "kind": "impact",
+      "art": "action_orc_berserker_melee",
+      "actor": "115-46-e15",
+      "target": "player",
+      "amount": 1
+    },
+    {
+      "t": 6.135000000016589,
+      "kind": "hit",
+      "art": "action_orc_berserker_melee",
+      "actor": "115-46-e15",
+      "target": "player"
+    },
+    {
+      "t": 6.287000000018452,
+      "kind": "windup",
+      "art": "action_orc_berserker_melee",
+      "actor": "115-46-e14",
+      "target": "player"
+    },
+    {
+      "t": 6.736900000119931,
+      "kind": "impact",
+      "art": "action_orc_berserker_melee",
+      "actor": "115-46-e16",
+      "target": "player",
+      "amount": 1
+    },
+    {
+      "t": 6.736900000119931,
+      "kind": "hit",
+      "art": "action_orc_berserker_melee",
+      "actor": "115-46-e16",
+      "target": "player"
+    },
+    {
+      "t": 6.736900000119931,
+      "kind": "windup",
+      "art": "action_veilkin_pyrecaller_ranged",
+      "actor": "115-46-e6",
+      "target": "player"
+    },
+    {
+      "t": 7.1874000001189415,
+      "kind": "impact",
+      "art": "action_orc_berserker_melee",
+      "actor": "115-46-e14",
+      "target": "player",
+      "amount": 1
+    },
+    {
+      "t": 7.1874000001189415,
+      "kind": "hit",
+      "art": "action_orc_berserker_melee",
+      "actor": "115-46-e14",
+      "target": "player"
+    },
+    {
+      "t": 7.1874000001189415,
+      "kind": "windup",
+      "art": "action_veilkin_pyrecaller_ranged",
+      "actor": "115-46-e4",
+      "target": "player"
+    },
+    {
+      "t": 7.951300000211631,
+      "kind": "impact",
+      "art": "action_veilkin_pyrecaller_ranged",
+      "actor": "115-46-e6",
+      "target": "player",
+      "amount": 1
+    },
+    {
+      "t": 8.08740000011312,
+      "kind": "windup",
+      "art": "action_orc_berserker_special",
+      "actor": "115-46-e15",
+      "target": "player"
+    },
+    {
+      "t": 8.244000000020606,
+      "kind": "magic",
+      "art": "skill_magic_fire_spark",
+      "actor": "player",
+      "target": "115-46-e46"
+    },
+    {
+      "t": 8.244000000020606,
+      "kind": "impact",
+      "art": "skill_magic_fire_spark",
+      "actor": "player",
+      "target": "115-46-e46",
+      "amount": 24,
+      "critical": false
+    },
+    {
+      "t": 8.401300000208721,
+      "kind": "impact",
+      "art": "action_veilkin_pyrecaller_ranged",
+      "actor": "115-46-e4",
+      "target": "player",
+      "amount": 1
+    },
+    {
+      "t": 8.538000000015018,
+      "kind": "windup",
+      "art": "action_orc_berserker_special",
+      "actor": "115-46-e16",
+      "target": "player"
+    },
+    {
+      "t": 8.689100000156031,
+      "kind": "impact",
+      "art": "action_orc_berserker_special",
+      "actor": "115-46-e15",
+      "target": "player",
+      "amount": 1
+    },
+    {
+      "t": 8.689100000156031,
+      "kind": "hit",
+      "art": "action_orc_berserker_special",
+      "actor": "115-46-e15",
+      "target": "player"
+    },
+    {
+      "t": 8.986100000154693,
+      "kind": "windup",
+      "art": "action_orc_berserker_special",
+      "actor": "115-46-e14",
+      "target": "player"
+    },
+    {
+      "t": 9.15250000001106,
+      "kind": "impact",
+      "art": "action_orc_berserker_special",
+      "actor": "115-46-e15",
+      "target": "player",
+      "amount": 1
+    },
+    {
+      "t": 9.15250000001106,
+      "kind": "hit",
+      "art": "action_orc_berserker_special",
+      "actor": "115-46-e15",
+      "target": "player"
+    },
+    {
+      "t": 9.15250000001106,
+      "kind": "impact",
+      "art": "action_orc_berserker_special",
+      "actor": "115-46-e16",
+      "target": "player",
+      "amount": 1
+    },
+    {
+      "t": 9.15250000001106,
+      "kind": "hit",
+      "art": "action_orc_berserker_special",
+      "actor": "115-46-e16",
+      "target": "player"
+    },
+    {
+      "t": 9.60010000015609,
+      "kind": "impact",
+      "art": "action_orc_berserker_special",
+      "actor": "115-46-e14",
+      "target": "player",
+      "amount": 1
+    },
+    {
+      "t": 9.60010000015609,
+      "kind": "hit",
+      "art": "action_orc_berserker_special",
+      "actor": "115-46-e14",
+      "target": "player"
+    },
+    {
+      "t": 9.60010000015609,
+      "kind": "impact",
+      "art": "action_orc_berserker_special",
+      "actor": "115-46-e15",
+      "target": "player",
+      "amount": 1
+    },
+    {
+      "t": 9.60010000015609,
+      "kind": "hit",
+      "art": "action_orc_berserker_special",
+      "actor": "115-46-e15",
+      "target": "player"
+    },
+    {
+      "t": 9.60010000015609,
+      "kind": "impact",
+      "art": "action_orc_berserker_special",
+      "actor": "115-46-e16",
+      "target": "player",
+      "amount": 1
+    },
+    {
+      "t": 9.60010000015609,
+      "kind": "hit",
+      "art": "action_orc_berserker_special",
+      "actor": "115-46-e16",
+      "target": "player"
+    },
+    {
+      "t": 9.60010000015609,
+      "kind": "windup",
+      "art": "action_veilkin_pyrecaller_special",
+      "actor": "115-46-e6",
+      "target": "player"
+    },
+    {
+      "t": 10.051600000158942,
+      "kind": "impact",
+      "art": "action_orc_berserker_special",
+      "actor": "115-46-e14",
+      "target": "player",
+      "amount": 1
+    },
+    {
+      "t": 10.051600000158942,
+      "kind": "hit",
+      "art": "action_orc_berserker_special",
+      "actor": "115-46-e14",
+      "target": "player"
+    },
+    {
+      "t": 10.051600000158942,
+      "kind": "impact",
+      "art": "action_orc_berserker_special",
+      "actor": "115-46-e16",
+      "target": "player",
+      "amount": 1
+    },
+    {
+      "t": 10.051600000158942,
+      "kind": "hit",
+      "art": "action_orc_berserker_special",
+      "actor": "115-46-e16",
+      "target": "player"
+    },
+    {
+      "t": 10.051600000158942,
+      "kind": "windup",
+      "art": "action_veilkin_pyrecaller_special",
+      "actor": "115-46-e4",
+      "target": "player"
+    },
+    {
+      "t": 10.485400000114169,
+      "kind": "impact",
+      "art": "action_orc_berserker_special",
+      "actor": "115-46-e14",
+      "target": "player",
+      "amount": 1
+    },
+    {
+      "t": 10.485400000114169,
+      "kind": "hit",
+      "art": "action_orc_berserker_special",
+      "actor": "115-46-e14",
+      "target": "player"
+    },
+    {
+      "t": 10.635400000115624,
+      "kind": "impact",
+      "art": "action_veilkin_pyrecaller_special",
+      "actor": "115-46-e6",
+      "target": "player",
+      "amount": 1
+    },
+    {
+      "t": 10.635400000115624,
+      "kind": "hit",
+      "art": "action_veilkin_pyrecaller_special",
+      "actor": "115-46-e6",
+      "target": "player"
+    },
+    {
+      "t": 11.0855000000156,
+      "kind": "impact",
+      "art": "action_veilkin_pyrecaller_special",
+      "actor": "115-46-e4",
+      "target": "player",
+      "amount": 1
+    },
+    {
+      "t": 11.0855000000156,
+      "kind": "hit",
+      "art": "action_veilkin_pyrecaller_special",
+      "actor": "115-46-e4",
+      "target": "player"
+    },
+    {
+      "t": 11.387000000016997,
+      "kind": "magic",
+      "art": "skill_magic_fire_spark",
+      "actor": "player",
+      "target": "115-46-e46"
+    },
+    {
+      "t": 11.387000000016997,
+      "kind": "impact",
+      "art": "skill_magic_fire_spark",
+      "actor": "player",
+      "target": "115-46-e46",
+      "amount": 24,
+      "critical": false
+    },
+    {
+      "t": 11.988200000065262,
+      "kind": "windup",
+      "art": "action_orc_berserker_melee",
+      "actor": "115-46-e15",
+      "target": "player"
+    },
+    {
+      "t": 12.439600000165228,
+      "kind": "windup",
+      "art": "action_orc_berserker_melee",
+      "actor": "115-46-e16",
+      "target": "player"
+    },
+    {
+      "t": 12.89110000016808,
+      "kind": "impact",
+      "art": "action_orc_berserker_melee",
+      "actor": "115-46-e15",
+      "target": "player",
+      "amount": 1
+    },
+    {
+      "t": 12.89110000016808,
+      "kind": "hit",
+      "art": "action_orc_berserker_melee",
+      "actor": "115-46-e15",
+      "target": "player"
+    },
+    {
+      "t": 12.89110000016808,
+      "kind": "windup",
+      "art": "action_orc_berserker_melee",
+      "actor": "115-46-e14",
+      "target": "player"
+    },
+    {
+      "t": 13.351400000123249,
+      "kind": "impact",
+      "art": "action_orc_berserker_melee",
+      "actor": "115-46-e16",
+      "target": "player",
+      "amount": 1
+    },
+    {
+      "t": 13.351400000123249,
+      "kind": "hit",
+      "art": "action_orc_berserker_melee",
+      "actor": "115-46-e16",
+      "target": "player"
+    },
+    {
+      "t": 13.791000000026543,
+      "kind": "impact",
+      "art": "action_orc_berserker_melee",
+      "actor": "115-46-e14",
+      "target": "player",
+      "amount": 1
+    },
+    {
+      "t": 13.791000000026543,
+      "kind": "hit",
+      "art": "action_orc_berserker_melee",
+      "actor": "115-46-e14",
+      "target": "player"
+    },
+    {
+      "t": 13.791000000026543,
+      "kind": "windup",
+      "art": "action_veilkin_pyrecaller_melee",
+      "actor": "115-46-e6",
+      "target": "player"
+    },
+    {
+      "t": 14.241800000214425,
+      "kind": "impact",
+      "art": "action_veilkin_pyrecaller_melee",
+      "actor": "115-46-e6",
+      "target": "player",
+      "amount": 1
+    },
+    {
+      "t": 14.241800000214425,
+      "kind": "hit",
+      "art": "action_veilkin_pyrecaller_melee",
+      "actor": "115-46-e6",
+      "target": "player"
+    },
+    {
+      "t": 14.241800000214425,
+      "kind": "windup",
+      "art": "action_veilkin_pyrecaller_melee",
+      "actor": "115-46-e4",
+      "target": "player"
+    },
+    {
+      "t": 14.402500000025611,
+      "kind": "magic",
+      "art": "skill_magic_fire_spark",
+      "actor": "player",
+      "target": "115-46-e46"
+    },
+    {
+      "t": 14.402500000025611,
+      "kind": "impact",
+      "art": "skill_magic_fire_spark",
+      "actor": "player",
+      "target": "115-46-e46",
+      "amount": 18,
+      "critical": false
+    }
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "depth": 100,
+  "weapon": "Espada grande",
+  "seed": 713,
+  "level": 45,
+  "attacks": 9,
+  "signals": [
+    [
+      0,
+      "enemy_draconic_elder",
+      "action_draconic_elder_kin_elder_breath"
+    ],
+    [
+      73,
+      "enemy_draconic_elder",
+      "pounce"
+    ],
+    [
+      124,
+      "enemy_draconic_elder",
+      "action_draconic_elder_special"
+    ]
+  ],
+  "heroStart": 155,
+  "opponents": [
+    [
+      "enemy_draconic_elder",
+      830
+    ]
+  ],
+  "frames": 128,
+  "heroEnd": 44,
+  "enemyEnd": 133,
+  "remaining": 1
+}

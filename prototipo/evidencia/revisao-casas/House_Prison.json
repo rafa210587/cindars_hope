@@ -1,0 +1,15 @@
+{
+  "id": "House_Prison",
+  "interactions": [
+    {
+      "route": "interior",
+      "panel": "interior",
+      "title": "Interior"
+    }
+  ],
+  "failures": [],
+  "entered": true,
+  "walkPx": 45,
+  "returnPx": 0,
+  "exited": true
+}

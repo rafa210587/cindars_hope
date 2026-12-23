@@ -1,0 +1,56 @@
+✖ agarrar de sombra escurece por dois segundos ao tocar; o alvo pode sair do arco (4.0296ms)
+✖ bote do rift fixa o destino e sangra em contato; esquiva e pouso ocupado são seguros (1.0233ms)
+ℹ tests 2
+ℹ suites 0
+ℹ pass 0
+ℹ fail 2
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 115.5634
+
+✖ failing tests:
+
+test at prototipo\testes\sombra-fenda-r34.test.cjs:15:1
+✖ agarrar de sombra escurece por dois segundos ao tocar; o alvo pode sair do arco (4.0296ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + 'action_nyx_shade_elemental_special'
+  - 'shadeGrasp'
+  
+      at TestContext.<anonymous> (C:\projetos\codex-6-projetos-leve-20261019\restaurados\Cindars-Hope\prototipo\testes\sombra-fenda-r34.test.cjs:17:57)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.start (node:internal/test_runner/test:1262:17)
+      at startSubtestAfterBootstrap (node:internal/test_runner/harness:387:17) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'action_nyx_shade_elemental_special',
+    expected: 'shadeGrasp',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at prototipo\testes\sombra-fenda-r34.test.cjs:23:1
+✖ bote do rift fixa o destino e sangra em contato; esquiva e pouso ocupado são seguros (1.0233ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + undefined
+  - 'riftPounce'
+  
+      at TestContext.<anonymous> (C:\projetos\codex-6-projetos-leve-20261019\restaurados\Cindars-Hope\prototipo\testes\sombra-fenda-r34.test.cjs:26:12)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: 'riftPounce',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

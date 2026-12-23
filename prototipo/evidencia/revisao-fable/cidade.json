@@ -1,0 +1,37 @@
+{
+  "model": "claude-fable-5-2",
+  "usageModels": [
+    "claude-fable-5-2"
+  ],
+  "session": "27d4aa8c-c620-4e6d-a06d-4da04ee3bd29",
+  "sources": [
+    {
+      "f": ".specs/a_implementar/town_interiors_hybrid_v1/README.md",
+      "sha256": "3673b92767bf0460148862b62938d0d5043f958cfef966172cfc2de88f7ec91d"
+    },
+    {
+      "f": ".specs/a_implementar/town_interiors_hybrid_v1/spec_town_interior_materialization_v1.md",
+      "sha256": "d7d599e3eac11e7a231e6ee96e94d1cb4a8ff692d4b0be92e6220f85466338e4"
+    },
+    {
+      "f": "prototipo/mundo.js",
+      "sha256": "25439afae6c1e2fabcca91f07833be33a718fd3b7f7eb3e315f70ed9078f0e82"
+    },
+    {
+      "f": "prototipo/testes/mundo.test.cjs",
+      "sha256": "b896cfaccab1b0c0f029cd57d8481baf8227d7f5fa3856f82c305a7a6588c0d4"
+    },
+    {
+      "f": "prototipo/evidencia/town-1280.webp",
+      "sha256": "d3ff926bce0daf385039cd7e04f27e8e69b54c7b5e83977d4047d2558812b887"
+    },
+    {
+      "f": "prototipo/evidencia/interior-1280.webp",
+      "sha256": "e4255185212f58cdf7ba7b4bc5aa54c3c88d49cfc28e459142c442e54771c079"
+    },
+    {
+      "f": "prototipo/evidencia/interior-412.webp",
+      "sha256": "7eec0fb759b97d97fb68d4535c7e727e95e05f42ed0e65acdc326c2cacfcfd32"
+    }
+  ]
+}

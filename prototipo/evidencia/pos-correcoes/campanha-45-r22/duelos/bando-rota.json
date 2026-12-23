@@ -1,0 +1,161 @@
+[
+  {
+    "floor": 64,
+    "type": "enemy_runic_warbeast",
+    "uses": 0,
+    "mode": "bando-rota",
+    "id": "121-64-e43",
+    "key": "s",
+    "events": [
+      {
+        "kind": "windup",
+        "art": "action_runic_warbeast_melee",
+        "time": 61598.964100037425,
+        "target": "player",
+        "actor": "121-64-e44"
+      },
+      {
+        "kind": "windup",
+        "art": "action_runic_warbeast_special",
+        "time": 61599.489700037564,
+        "target": "player",
+        "actor": "121-64-e43"
+      },
+      {
+        "kind": "dodge",
+        "time": 61599.77980003747,
+        "target": "player",
+        "actor": "player"
+      },
+      {
+        "kind": "windup",
+        "art": "action_runic_warbeast_special",
+        "time": 61599.93930003747,
+        "target": "player",
+        "actor": "121-64-e45"
+      },
+      {
+        "kind": "release",
+        "art": "action_runic_warbeast_melee",
+        "time": 61600.08890003761,
+        "target": "action_runic_warbeast_melee",
+        "actor": "121-64-e44"
+      },
+      {
+        "kind": "windup",
+        "art": "action_runic_warbeast_special",
+        "time": 61600.38760003742,
+        "target": "player",
+        "actor": "121-64-e46"
+      },
+      {
+        "kind": "release",
+        "art": "action_runic_warbeast_special",
+        "time": 61600.539200037565,
+        "target": "action_runic_warbeast_special",
+        "actor": "121-64-e43"
+      },
+      {
+        "kind": "release",
+        "art": "action_runic_warbeast_special",
+        "time": 61600.98960003743,
+        "target": "action_runic_warbeast_special",
+        "actor": "121-64-e45"
+      },
+      {
+        "kind": "windup",
+        "art": "action_runic_warbeast_special",
+        "time": 61600.98960003743,
+        "target": "player",
+        "actor": "121-64-e42"
+      },
+      {
+        "kind": "dodge",
+        "time": 61601.28830003747,
+        "target": "player",
+        "actor": "player"
+      },
+      {
+        "kind": "release",
+        "art": "action_runic_warbeast_special",
+        "time": 61601.28830003747,
+        "target": "action_runic_warbeast_special",
+        "actor": "121-64-e46"
+      },
+      {
+        "kind": "release",
+        "art": "action_runic_warbeast_special",
+        "time": 61601.889700037565,
+        "target": "action_runic_warbeast_special",
+        "actor": "121-64-e42"
+      },
+      {
+        "kind": "windup",
+        "art": "action_runic_warbeast_special",
+        "time": 61602.33720003757,
+        "target": "player",
+        "actor": "121-64-e44"
+      },
+      {
+        "kind": "dodge",
+        "time": 61603.07550003752,
+        "target": "player",
+        "actor": "player"
+      }
+    ],
+    "initial": {
+      "hp": 90,
+      "energy": 40.482200000286,
+      "mana": 37,
+      "foe": 96,
+      "time": 61598.822100037425,
+      "pos": [
+        0.6602029926886227,
+        0.72265625
+      ],
+      "mob": [
+        0.671875,
+        0.7265625
+      ],
+      "adds": 0
+    },
+    "escape": "a",
+    "soon": 0.16170000004785834,
+    "tell": {
+      "id": "action_runic_warbeast_melee",
+      "form": 0,
+      "element": "arcane",
+      "at": 61599.964100037425,
+      "duration": 1,
+      "x": 0.6602029926886227,
+      "y": 0.72265625,
+      "hp": 90,
+      "pos": [
+        0.6602029926886227,
+        0.72265625
+      ],
+      "mob": [
+        0.6510416666666666,
+        0.7265625
+      ],
+      "time": 61598.964100037425
+    },
+    "last": {
+      "hp": 90,
+      "energy": 30.98900000047672,
+      "mana": 49,
+      "foe": 96,
+      "time": 61603.07550003752,
+      "pos": [
+        0.49769739373028327,
+        0.7789906668526791
+      ],
+      "mob": [
+        0.5634038416521917,
+        0.7675842996896847
+      ],
+      "adds": 0
+    },
+    "done": true
+  }
+]

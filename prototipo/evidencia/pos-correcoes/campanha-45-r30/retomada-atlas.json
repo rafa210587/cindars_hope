@@ -1,0 +1,11 @@
+{
+  "motivo": "SecurityError de leitura do canvas do atlas da cidade em file://",
+  "ultimaAcaoAnteriorMs": 55016,
+  "checkpointPreservadoMs": 50886,
+  "atividadeAnteriorDescartadaMs": 4130,
+  "retomadaUTC": "2026-12-12T05:24:41.946Z",
+  "origemAposRetomada": "http://127.0.0.1:8785/",
+  "transacoesDescartadas": 0,
+  "abatesDescartados": 0,
+  "derrotasDescartadas": 0
+}

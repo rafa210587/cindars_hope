@@ -1,0 +1,141 @@
+[
+  {
+    "response": "parado",
+    "config": {
+      "id": "183-80-e25",
+      "key": "s",
+      "floor": 80,
+      "run": 183,
+      "hp": 150,
+      "corruption": 1678
+    },
+    "events": [
+      {
+        "kind": "windup",
+        "art": "voidLeech",
+        "time": 91474.95870007559,
+        "displacement": 0,
+        "rootTime": 0,
+        "confusion": 0,
+        "dot": "status_poison",
+        "vigorChange": 0.29963000000566353,
+        "wearChange": 0
+      },
+      {
+        "kind": "release",
+        "art": "voidLeech",
+        "time": 91475.7078000756,
+        "displacement": 0,
+        "rootTime": 0,
+        "confusion": 0,
+        "dot": "status_poison",
+        "vigorChange": -9.71518999998868,
+        "wearChange": -2,
+        "returnSwing": false
+      },
+      {
+        "kind": "impact",
+        "art": "voidLeech",
+        "amount": 1,
+        "time": 91475.7078000756,
+        "displacement": 0,
+        "rootTime": 0,
+        "confusion": 0,
+        "dot": "status_poison",
+        "vigorChange": -9.71518999998868,
+        "wearChange": -2,
+        "returnSwing": false
+      },
+      {
+        "kind": "hit",
+        "art": "voidLeech",
+        "time": 91475.7078000756,
+        "displacement": 0,
+        "rootTime": 0,
+        "confusion": 0,
+        "dot": "status_poison",
+        "vigorChange": -9.71518999998868,
+        "wearChange": -2,
+        "returnSwing": false
+      }
+    ],
+    "last": {
+      "hp": 149,
+      "x": 0.7422252599029897,
+      "y": 0.40795628695706854,
+      "clock": 91476.30100007557,
+      "pending": null,
+      "dot": "status_poison",
+      "corruption": 1678,
+      "weakness": 0,
+      "silenced": false
+    },
+    "target": {
+      "id": "voidLeech",
+      "form": 0,
+      "element": "arcane",
+      "at": 91475.67870007559,
+      "duration": 0.72,
+      "x": 0.7422252599029897,
+      "y": 0.40795628695706854,
+      "sweepPx": 36.8
+    }
+  },
+  {
+    "response": "lateral",
+    "config": {
+      "id": "183-80-e25",
+      "key": "s",
+      "floor": 80,
+      "run": 183,
+      "hp": 150,
+      "corruption": 1678
+    },
+    "events": [
+      {
+        "kind": "windup",
+        "art": "voidLeech",
+        "time": 91474.9609000756,
+        "displacement": 0,
+        "rootTime": 0,
+        "confusion": 0,
+        "dot": "status_poison",
+        "vigorChange": 0.2716999999999956,
+        "wearChange": 0
+      },
+      {
+        "kind": "release",
+        "art": "voidLeech",
+        "time": 91475.7067000756,
+        "displacement": 0,
+        "rootTime": 0,
+        "confusion": 0,
+        "dot": "status_poison",
+        "vigorChange": 0.26789999999999736,
+        "wearChange": 0,
+        "returnSwing": false
+      }
+    ],
+    "last": {
+      "hp": 150,
+      "x": 0.7422252599029897,
+      "y": 0.42875505258206864,
+      "clock": 91476.3075000756,
+      "pending": null,
+      "dot": "status_poison",
+      "corruption": 1678,
+      "weakness": 0,
+      "silenced": false
+    },
+    "target": {
+      "id": "voidLeech",
+      "form": 0,
+      "element": "arcane",
+      "at": 91475.6809000756,
+      "duration": 0.72,
+      "x": 0.7422252599029897,
+      "y": 0.40795628695706854,
+      "sweepPx": 36.8
+    }
+  }
+]

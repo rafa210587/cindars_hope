@@ -1,0 +1,42 @@
+{
+  "id": "House_AlchemyLab",
+  "interactions": [
+    {
+      "route": "interior",
+      "panel": "interior",
+      "title": "Interior"
+    },
+    {
+      "route": "furniture:counter_npc_ozzra",
+      "panel": "market",
+      "title": "Mercado",
+      "use": {
+        "name": "counter_npc_ozzra",
+        "px": 6
+      }
+    },
+    {
+      "route": "furniture:Station_Alchemy",
+      "panel": "workshop",
+      "title": "Oficina",
+      "use": {
+        "name": "Station_Alchemy",
+        "px": 6
+      }
+    },
+    {
+      "route": "furniture:service_ozzra_relic_identification",
+      "panel": "services",
+      "title": "Serviços da cidade",
+      "use": {
+        "name": "service_ozzra_relic_identification",
+        "px": 8
+      }
+    }
+  ],
+  "failures": [],
+  "entered": true,
+  "walkPx": 52,
+  "returnPx": 0,
+  "exited": true
+}

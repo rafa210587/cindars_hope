@@ -1,0 +1,501 @@
+{
+  "profile": "90-antes-atalho-evitar",
+  "source": "90-vitoria.json",
+  "sha256": "3604d3407c2eafa756dddad3f114795b1fa3efffdac761d24d32e4bb4726d033",
+  "inputs": [
+    {
+      "key": "i",
+      "t": 54949.618700028914
+    },
+    {
+      "key": "m",
+      "t": 54949.74490002896
+    },
+    {
+      "go": true,
+      "t": 54949.618700028914
+    },
+    {
+      "pot": 18,
+      "t": 54949.878200028914
+    },
+    {
+      "pot": 17,
+      "t": 54950.48910002901
+    },
+    {
+      "pot": 16,
+      "t": 54950.77890002896
+    },
+    {
+      "pot": 15,
+      "t": 54953.48030002906
+    },
+    {
+      "pot": 14,
+      "t": 54956.33960002902
+    }
+  ],
+  "errors": [],
+  "start": {
+    "scene": "cave",
+    "clock": 54949.618700028914,
+    "floor": 90,
+    "run": 94,
+    "hp": 70,
+    "energy": 42.58960000038143,
+    "mana": 106,
+    "gold": 35947,
+    "level": 64,
+    "weapon": "weapon_staff_meteoric",
+    "ammo": 58,
+    "potions": 19,
+    "boss": 0,
+    "max": 743,
+    "bossType": "enemy_void_herald",
+    "bossDist": 36.96957834613404,
+    "bossUses": 1,
+    "crowd32": 2,
+    "crowd80": 10,
+    "nearest": 23.62394556956326,
+    "stair": 1195.4936444281022,
+    "x": 0.4946190831233221,
+    "y": 0.505817513573872,
+    "dead": false,
+    "kills": 6474,
+    "panel": ""
+  },
+  "path": {
+    "steps": 39,
+    "length": 1304.7818363135518,
+    "landing": {
+      "x": 0.84,
+      "y": 0.2368359375
+    },
+    "staticReachable": true
+  },
+  "landing": {
+    "scene": "cave",
+    "clock": 54961.42930002908,
+    "floor": 90,
+    "run": 94,
+    "hp": 66,
+    "energy": 66.21080000066752,
+    "mana": 134,
+    "gold": 35947,
+    "level": 64,
+    "weapon": "weapon_staff_meteoric",
+    "ammo": 58,
+    "potions": 14,
+    "boss": 0,
+    "max": 743,
+    "bossType": "enemy_void_herald",
+    "bossDist": 1196.6611219180118,
+    "bossUses": 1,
+    "crowd32": 0,
+    "crowd80": 1,
+    "nearest": 53.16846549320056,
+    "stair": 0,
+    "x": 0.84,
+    "y": 0.2368359375,
+    "dead": false,
+    "kills": 6474,
+    "panel": "descent"
+  },
+  "end": {
+    "scene": "cave",
+    "clock": 54961.42930002908,
+    "floor": 91,
+    "run": 94,
+    "hp": 66,
+    "energy": 66.21080000066752,
+    "mana": 134,
+    "gold": 35947,
+    "level": 64,
+    "weapon": "weapon_staff_meteoric",
+    "ammo": 58,
+    "potions": 14,
+    "bossDist": null,
+    "bossUses": 0,
+    "crowd32": 0,
+    "crowd80": 0,
+    "nearest": 388.4427082595322,
+    "stair": 2366.2377875437624,
+    "x": 0.17,
+    "y": 0.8068359375,
+    "dead": false,
+    "kills": 6474,
+    "panel": ""
+  },
+  "hits": [
+    {
+      "t": 54949.618700028914,
+      "source": "enemy_veilkin_blademaster",
+      "actor": "94-90-e20",
+      "art": "action_veilkin_blademaster_special",
+      "amount": 3,
+      "kind": "impact",
+      "distance": 36.7
+    },
+    {
+      "t": 54949.74490002896,
+      "source": "enemy_dread_chorister",
+      "actor": "94-90-e7",
+      "art": "action_dread_chorister_special",
+      "amount": 14,
+      "kind": "impact",
+      "distance": 37.8
+    },
+    {
+      "t": 54950.0410000291,
+      "source": "enemy_veilkin_blademaster",
+      "actor": "94-90-e20",
+      "art": "action_veilkin_blademaster_special",
+      "amount": 3,
+      "kind": "impact",
+      "distance": 33.1
+    },
+    {
+      "t": 54950.32860002901,
+      "source": "enemy_veilkin_blademaster",
+      "actor": "94-90-e21",
+      "art": "action_veilkin_blademaster_melee",
+      "amount": 14,
+      "kind": "impact",
+      "distance": 22.4,
+      "meleeRange": 38.4
+    },
+    {
+      "t": 54950.32860002901,
+      "kind": "residual",
+      "source": "exposição à Fonte",
+      "amount": 1
+    },
+    {
+      "t": 54950.48910002901,
+      "source": "enemy_ninrorin_void_acolyte",
+      "actor": "94-90-e24",
+      "art": "action_nyx_shade_elemental_special",
+      "amount": 13,
+      "kind": "impact",
+      "distance": 88.6
+    },
+    {
+      "t": 54950.48910002901,
+      "source": "enemy_dread_chorister",
+      "actor": "94-90-e5",
+      "art": "action_dread_chorister_special",
+      "amount": 14,
+      "kind": "impact",
+      "distance": 89.8
+    },
+    {
+      "t": 54950.77890002896,
+      "source": "enemy_veilkin_blademaster",
+      "actor": "94-90-e19",
+      "art": "action_veilkin_blademaster_melee",
+      "amount": 14,
+      "kind": "impact",
+      "distance": 79.2,
+      "meleeRange": 38.4
+    },
+    {
+      "t": 54950.77890002896,
+      "source": "enemy_ninrorin_void_acolyte",
+      "actor": "94-90-e26",
+      "art": "action_nyx_shade_elemental_melee",
+      "amount": 11,
+      "kind": "impact",
+      "distance": 81.5,
+      "meleeRange": 32
+    },
+    {
+      "t": 54951.39270002892,
+      "kind": "residual",
+      "source": "exposição à Fonte",
+      "amount": 1
+    },
+    {
+      "t": 54952.27900002911,
+      "kind": "residual",
+      "source": "exposição à Fonte",
+      "amount": 1
+    },
+    {
+      "t": 54952.58970002892,
+      "source": "enemy_veilkin_blademaster",
+      "actor": "94-90-e22",
+      "art": "action_veilkin_blademaster_melee",
+      "amount": 14,
+      "kind": "impact",
+      "distance": 72.1,
+      "meleeRange": 38.4
+    },
+    {
+      "t": 54953.32830002906,
+      "kind": "residual",
+      "source": "exposição à Fonte",
+      "amount": 1
+    },
+    {
+      "t": 54953.48030002906,
+      "source": "enemy_ninrorin_void_acolyte",
+      "actor": "94-90-e24",
+      "art": "action_nyx_shade_elemental_melee",
+      "amount": 11,
+      "kind": "impact",
+      "distance": 78.9,
+      "meleeRange": 32
+    },
+    {
+      "t": 54953.79070002892,
+      "source": "enemy_dread_chorister",
+      "actor": "94-90-e7",
+      "art": "action_dread_chorister_melee",
+      "amount": 8,
+      "kind": "impact",
+      "distance": 81.6,
+      "meleeRange": 32
+    },
+    {
+      "t": 54954.387400028965,
+      "kind": "residual",
+      "source": "exposição à Fonte",
+      "amount": 1
+    },
+    {
+      "t": 54955.27750002911,
+      "kind": "residual",
+      "source": "exposição à Fonte",
+      "amount": 1
+    },
+    {
+      "t": 54956.03960002902,
+      "source": "enemy_starfall_remnant",
+      "actor": "94-90-e18",
+      "art": "action_starfall_remnant_melee",
+      "amount": 14,
+      "kind": "impact",
+      "distance": 37,
+      "meleeRange": 32
+    },
+    {
+      "t": 54956.33960002902,
+      "source": "enemy_starfall_remnant",
+      "actor": "94-90-e15",
+      "art": "action_starfall_remnant_melee",
+      "amount": 14,
+      "kind": "impact",
+      "distance": 67.8,
+      "meleeRange": 32
+    },
+    {
+      "t": 54956.33960002902,
+      "kind": "residual",
+      "source": "exposição à Fonte",
+      "amount": 1
+    },
+    {
+      "t": 54956.48890002898,
+      "source": "enemy_starfall_remnant",
+      "actor": "94-90-e14",
+      "art": "action_starfall_remnant_melee",
+      "amount": 14,
+      "kind": "impact",
+      "distance": 55.1,
+      "meleeRange": 32
+    },
+    {
+      "t": 54956.78850002912,
+      "source": "enemy_starfall_remnant",
+      "actor": "94-90-e16",
+      "art": "action_starfall_remnant_melee",
+      "amount": 14,
+      "kind": "impact",
+      "distance": 54.5,
+      "meleeRange": 32
+    }
+  ],
+  "steps": [
+    {
+      "t": 54949.618700028914,
+      "hp": 70,
+      "x": 0.4946190831233221,
+      "y": 0.505817513573872,
+      "stair": 1195.4936444281022,
+      "boss": 0,
+      "potions": 19
+    },
+    {
+      "t": 54950.17810002901,
+      "hp": 88,
+      "x": 0.5029877783203125,
+      "y": 0.5,
+      "stair": 1167.1877186979766,
+      "boss": 0,
+      "potions": 18
+    },
+    {
+      "t": 54950.77890002896,
+      "hp": 56,
+      "x": 0.5189435152633102,
+      "y": 0.5,
+      "stair": 1123.9381703427534,
+      "boss": 0,
+      "potions": 17
+    },
+    {
+      "t": 54951.39270002892,
+      "hp": 90,
+      "x": 0.5350334450954861,
+      "y": 0.5,
+      "stair": 1080.8234827986448,
+      "boss": 0,
+      "potions": 16
+    },
+    {
+      "t": 54951.99010002902,
+      "hp": 90,
+      "x": 0.5509891820384838,
+      "y": 0.5,
+      "stair": 1038.6240591380329,
+      "boss": 0,
+      "potions": 16
+    },
+    {
+      "t": 54952.58970002892,
+      "hp": 75,
+      "x": 0.5663228362655792,
+      "y": 0.4977379678238531,
+      "stair": 996.1642247260386,
+      "boss": 0,
+      "potions": 16
+    },
+    {
+      "t": 54953.189600029014,
+      "hp": 75,
+      "x": 0.5773942557555891,
+      "y": 0.4811308385888382,
+      "stair": 949.2739514635269,
+      "boss": 0,
+      "potions": 16
+    },
+    {
+      "t": 54953.79070002892,
+      "hp": 90,
+      "x": 0.5899242602188478,
+      "y": 0.4623358318939505,
+      "stair": 896.3607791901246,
+      "boss": 0,
+      "potions": 15
+    },
+    {
+      "t": 54954.387400028965,
+      "hp": 89,
+      "x": 0.6074193740239425,
+      "y": 0.4360931611863086,
+      "stair": 822.8128288732522,
+      "boss": 0,
+      "potions": 15
+    },
+    {
+      "t": 54954.993300029055,
+      "hp": 89,
+      "x": 0.6250104363727231,
+      "y": 0.4097065676631377,
+      "stair": 749.3564773005766,
+      "boss": 0,
+      "potions": 15
+    },
+    {
+      "t": 54955.59040002897,
+      "hp": 88,
+      "x": 0.6426014987215036,
+      "y": 0.3833199741399669,
+      "stair": 676.5578203758835,
+      "boss": 0,
+      "potions": 15
+    },
+    {
+      "t": 54956.19180002907,
+      "hp": 74,
+      "x": 0.6646311704282409,
+      "y": 0.375,
+      "stair": 608.5225178876941,
+      "boss": 0,
+      "potions": 15
+    },
+    {
+      "t": 54956.78850002912,
+      "hp": 66,
+      "x": 0.688466207320602,
+      "y": 0.375,
+      "stair": 544.7638092641123,
+      "boss": 0,
+      "potions": 14
+    },
+    {
+      "t": 54957.389500029116,
+      "hp": 66,
+      "x": 0.7074190986899812,
+      "y": 0.35553801863169476,
+      "stair": 474.32316103735917,
+      "boss": 0,
+      "potions": 14
+    },
+    {
+      "t": 54957.990000029116,
+      "hp": 66,
+      "x": 0.7250073758850989,
+      "y": 0.3291556028390183,
+      "stair": 400.6725211042231,
+      "boss": 0,
+      "potions": 14
+    },
+    {
+      "t": 54958.59050002912,
+      "hp": 66,
+      "x": 0.7449184712350558,
+      "y": 0.3131778487029719,
+      "stair": 331.302890147209,
+      "boss": 0,
+      "potions": 14
+    },
+    {
+      "t": 54959.188500029115,
+      "hp": 66,
+      "x": 0.7671329246238425,
+      "y": 0.3055555555555556,
+      "stair": 264.41424884363903,
+      "boss": 0,
+      "potions": 14
+    },
+    {
+      "t": 54959.78860002902,
+      "hp": 66,
+      "x": 0.7876948169849538,
+      "y": 0.2916666666666667,
+      "stair": 196.03148801853612,
+      "boss": 0,
+      "potions": 14
+    },
+    {
+      "t": 54960.37910002902,
+      "hp": 66,
+      "x": 0.8075210177951389,
+      "y": 0.2777777777777778,
+      "stair": 130.329479645841,
+      "boss": 0,
+      "potions": 14
+    },
+    {
+      "t": 54960.981000029125,
+      "hp": 66,
+      "x": 0.8268592277369508,
+      "y": 0.25971115839457387,
+      "stair": 61.84164810276225,
+      "boss": 0,
+      "potions": 14
+    }
+  ]
+}

@@ -1,0 +1,494 @@
+{
+  "method": "Tempo do primeiro dano observado até a morte. O relógio de jogo desconta pausas. A distribuição requer vida cheia na primeira redução observada e nenhum retorno de um outro andar ou cena. Uma leitura por tick pode agrupar efeitos simultâneos.",
+  "captured": 95,
+  "observedDeaths": 95,
+  "illusions": 0,
+  "duplicates": 0,
+  "interrupted": 0,
+  "alreadyDamaged": 4,
+  "eligible": {
+    "samples": 91,
+    "singleSampleKills": 2,
+    "medianGameMs": 3902,
+    "p90GameMs": 20698,
+    "medianWallMs": 4193
+  },
+  "perRole": {
+    "ordinary": {
+      "samples": 70,
+      "singleSampleKills": 2,
+      "medianGameMs": 3450,
+      "p90GameMs": 16652,
+      "medianWallMs": 3747
+    },
+    "elite": {
+      "samples": 14,
+      "singleSampleKills": 0,
+      "medianGameMs": 4351,
+      "p90GameMs": 22201,
+      "medianWallMs": 4500
+    },
+    "miniboss": {
+      "samples": 0,
+      "singleSampleKills": 0,
+      "medianGameMs": null,
+      "p90GameMs": null,
+      "medianWallMs": null
+    },
+    "guardian": {
+      "samples": 7,
+      "singleSampleKills": 0,
+      "medianGameMs": 17541,
+      "p90GameMs": 80196,
+      "medianWallMs": 24751
+    }
+  },
+  "eliteOrigins": {
+    "species": {
+      "samples": 11,
+      "singleSampleKills": 0,
+      "medianGameMs": 4351,
+      "p90GameMs": 22201,
+      "medianWallMs": 4500
+    },
+    "affixed": {
+      "samples": 4,
+      "singleSampleKills": 0,
+      "medianGameMs": 4349,
+      "p90GameMs": 14853,
+      "medianWallMs": 4499
+    },
+    "both": {
+      "samples": 1,
+      "singleSampleKills": 0,
+      "medianGameMs": 4349,
+      "p90GameMs": 4349,
+      "medianWallMs": 4499
+    },
+    "observationsWithAffixField": 79
+  },
+  "multipleHits": {
+    "samples": 89,
+    "singleSampleKills": 0,
+    "medianGameMs": 4047,
+    "p90GameMs": 20944,
+    "medianWallMs": 4342
+  },
+  "perSpecies": {
+    "enemy_abyssal_gatekeeper": {
+      "samples": 4,
+      "singleSampleKills": 0,
+      "medianGameMs": 5854,
+      "p90GameMs": 80196,
+      "medianWallMs": 5854
+    },
+    "enemy_abyssal_lurker": {
+      "samples": 11,
+      "singleSampleKills": 0,
+      "medianGameMs": 3902,
+      "p90GameMs": 17241,
+      "medianWallMs": 4060
+    },
+    "enemy_abyssal_riftstalker": {
+      "samples": 2,
+      "singleSampleKills": 1,
+      "medianGameMs": 0,
+      "p90GameMs": 2858,
+      "medianWallMs": 0
+    },
+    "enemy_abyssal_void_reaver": {
+      "samples": 7,
+      "singleSampleKills": 0,
+      "medianGameMs": 3590,
+      "p90GameMs": 48976,
+      "medianWallMs": 3901
+    },
+    "enemy_blackstone_thrall": {
+      "samples": 8,
+      "singleSampleKills": 0,
+      "medianGameMs": 6593,
+      "p90GameMs": 47996,
+      "medianWallMs": 7049
+    },
+    "enemy_corrupt_pseudowyrm": {
+      "samples": 1,
+      "singleSampleKills": 0,
+      "medianGameMs": 751,
+      "p90GameMs": 751,
+      "medianWallMs": 751
+    },
+    "enemy_corrupted_draconic_spawn": {
+      "samples": 2,
+      "singleSampleKills": 0,
+      "medianGameMs": 449,
+      "p90GameMs": 3592,
+      "medianWallMs": 449
+    },
+    "enemy_corrupted_lich_shard": {
+      "samples": 3,
+      "singleSampleKills": 0,
+      "medianGameMs": 3308,
+      "p90GameMs": 6910,
+      "medianWallMs": 3609
+    },
+    "enemy_deep_angler": {
+      "samples": 2,
+      "singleSampleKills": 0,
+      "medianGameMs": 906,
+      "p90GameMs": 4194,
+      "medianWallMs": 906
+    },
+    "enemy_dread_chorister": {
+      "samples": 1,
+      "singleSampleKills": 0,
+      "medianGameMs": 14688,
+      "p90GameMs": 14688,
+      "medianWallMs": 16951
+    },
+    "enemy_drow_arcane_adept": {
+      "samples": 4,
+      "singleSampleKills": 0,
+      "medianGameMs": 2845,
+      "p90GameMs": 5545,
+      "medianWallMs": 2845
+    },
+    "enemy_drow_shadow_warden": {
+      "samples": 3,
+      "singleSampleKills": 0,
+      "medianGameMs": 22201,
+      "p90GameMs": 44264,
+      "medianWallMs": 22348
+    },
+    "enemy_drow_shadowblade": {
+      "samples": 7,
+      "singleSampleKills": 0,
+      "medianGameMs": 3430,
+      "p90GameMs": 4373,
+      "medianWallMs": 3734
+    },
+    "enemy_ninrorin_echo_shade": {
+      "samples": 11,
+      "singleSampleKills": 0,
+      "medianGameMs": 896,
+      "p90GameMs": 7494,
+      "medianWallMs": 1057
+    },
+    "enemy_ninrorin_void_knight": {
+      "samples": 1,
+      "singleSampleKills": 0,
+      "medianGameMs": 4047,
+      "p90GameMs": 4047,
+      "medianWallMs": 4047
+    },
+    "enemy_shadow_sentinel": {
+      "samples": 1,
+      "singleSampleKills": 0,
+      "medianGameMs": 452,
+      "p90GameMs": 452,
+      "medianWallMs": 453
+    },
+    "enemy_veilkin_skirmisher": {
+      "samples": 4,
+      "singleSampleKills": 1,
+      "medianGameMs": 1195,
+      "p90GameMs": 6770,
+      "medianWallMs": 1510
+    },
+    "enemy_veilkin_voidassassin": {
+      "samples": 8,
+      "singleSampleKills": 0,
+      "medianGameMs": 4349,
+      "p90GameMs": 8690,
+      "medianWallMs": 4499
+    },
+    "enemy_void_herald": {
+      "samples": 3,
+      "singleSampleKills": 0,
+      "medianGameMs": 20698,
+      "p90GameMs": 20944,
+      "medianWallMs": 27150
+    },
+    "enemy_void_spitter": {
+      "samples": 2,
+      "singleSampleKills": 0,
+      "medianGameMs": 1506,
+      "p90GameMs": 17086,
+      "medianWallMs": 2251
+    },
+    "enemy_void_tick": {
+      "samples": 1,
+      "singleSampleKills": 0,
+      "medianGameMs": 4499,
+      "p90GameMs": 4499,
+      "medianWallMs": 4645
+    },
+    "enemy_whisper_of_veyraath": {
+      "samples": 5,
+      "singleSampleKills": 0,
+      "medianGameMs": 14853,
+      "p90GameMs": 21754,
+      "medianWallMs": 16049
+    }
+  },
+  "perFloor": {
+    "80": {
+      "samples": 48,
+      "singleSampleKills": 1,
+      "medianGameMs": 4191,
+      "p90GameMs": 17241,
+      "medianWallMs": 4500,
+      "multipleHits": {
+        "samples": 47,
+        "singleSampleKills": 0,
+        "medianGameMs": 4200,
+        "p90GameMs": 17241,
+        "medianWallMs": 4501
+      }
+    },
+    "81": {
+      "samples": 10,
+      "singleSampleKills": 1,
+      "medianGameMs": 3622,
+      "p90GameMs": 22201,
+      "medianWallMs": 3901,
+      "multipleHits": {
+        "samples": 9,
+        "singleSampleKills": 0,
+        "medianGameMs": 3902,
+        "p90GameMs": 44264,
+        "medianWallMs": 4050
+      }
+    },
+    "82": {
+      "samples": 4,
+      "singleSampleKills": 0,
+      "medianGameMs": 736,
+      "p90GameMs": 4194,
+      "medianWallMs": 736,
+      "multipleHits": {
+        "samples": 4,
+        "singleSampleKills": 0,
+        "medianGameMs": 736,
+        "p90GameMs": 4194,
+        "medianWallMs": 736
+      }
+    },
+    "85": {
+      "samples": 19,
+      "singleSampleKills": 0,
+      "medianGameMs": 3450,
+      "p90GameMs": 39101,
+      "medianWallMs": 3750,
+      "multipleHits": {
+        "samples": 19,
+        "singleSampleKills": 0,
+        "medianGameMs": 3450,
+        "p90GameMs": 39101,
+        "medianWallMs": 3750
+      }
+    },
+    "86": {
+      "samples": 6,
+      "singleSampleKills": 0,
+      "medianGameMs": 3308,
+      "p90GameMs": 6910,
+      "medianWallMs": 3609,
+      "multipleHits": {
+        "samples": 6,
+        "singleSampleKills": 0,
+        "medianGameMs": 3308,
+        "p90GameMs": 6910,
+        "medianWallMs": 3609
+      }
+    },
+    "90": {
+      "samples": 4,
+      "singleSampleKills": 0,
+      "medianGameMs": 17541,
+      "p90GameMs": 20944,
+      "medianWallMs": 24751,
+      "multipleHits": {
+        "samples": 4,
+        "singleSampleKills": 0,
+        "medianGameMs": 17541,
+        "p90GameMs": 20944,
+        "medianWallMs": 24751
+      }
+    }
+  },
+  "bosses": [
+    {
+      "id": "77-80/77-80-boss",
+      "species": "enemy_abyssal_gatekeeper",
+      "illusion": false,
+      "boss": true,
+      "run": 77,
+      "floor": 80,
+      "maxHp": 656,
+      "startHp": 400,
+      "first": 16789.900000095367,
+      "firstClock": 53171.8046000268,
+      "interrupted": false,
+      "hits": 7,
+      "wallMs": 19049,
+      "gameMs": 17387,
+      "weapon": "weapon_sword_steel",
+      "spell": "spell_ice_nova",
+      "feedback": "Abyssal Gatekeeper derrotado · +1800 XP · Saque aguardando retirada no inventário.",
+      "time": "2026-12-07T20:17:03.838Z",
+      "activeMs": 18223
+    },
+    {
+      "id": "78-80/78-80-boss",
+      "species": "enemy_abyssal_gatekeeper",
+      "illusion": false,
+      "boss": true,
+      "run": 78,
+      "floor": 80,
+      "maxHp": 656,
+      "startHp": 656,
+      "first": 164384.90000009537,
+      "firstClock": 53242.22880002679,
+      "interrupted": false,
+      "hits": 11,
+      "wallMs": 6898,
+      "gameMs": 6592,
+      "weapon": "weapon_sword_steel",
+      "spell": "spell_ice_nova",
+      "feedback": "Abyssal Gatekeeper derrotado · +1800 XP · Saque aguardando retirada no inventário.",
+      "time": "2026-12-07T20:19:19.348Z",
+      "activeMs": 137520
+    },
+    {
+      "id": "79-80/79-80-boss",
+      "species": "enemy_abyssal_gatekeeper",
+      "illusion": false,
+      "boss": true,
+      "run": 79,
+      "floor": 80,
+      "maxHp": 656,
+      "startHp": 656,
+      "first": 347979.2000000477,
+      "firstClock": 53351.65900002678,
+      "interrupted": false,
+      "hits": 11,
+      "wallMs": 5854,
+      "gameMs": 5854,
+      "weapon": "weapon_sword_steel",
+      "spell": "spell_ice_nova",
+      "feedback": "Abyssal Gatekeeper derrotado · +1800 XP · Saque aguardando retirada no inventário.",
+      "time": "2026-12-07T20:22:21.859Z",
+      "activeMs": 287666
+    },
+    {
+      "id": "83-80/83-80-boss",
+      "species": "enemy_abyssal_gatekeeper",
+      "illusion": false,
+      "boss": true,
+      "eliteAffix": null,
+      "run": 83,
+      "floor": 80,
+      "maxHp": 656,
+      "startHp": 656,
+      "first": 356590.59999990463,
+      "firstClock": 53843.231300026564,
+      "interrupted": false,
+      "hits": 10,
+      "wallMs": 92243,
+      "gameMs": 80196,
+      "weapon": "weapon_bow_meteoric",
+      "spell": "spell_arcane_barrier",
+      "feedback": "Abyssal Gatekeeper derrotado · +1800 XP · Saque aguardando retirada no inventário.",
+      "time": "2026-12-07T20:44:28.557Z",
+      "activeMs": 1360087
+    },
+    {
+      "id": "84-80/84-80-boss",
+      "species": "enemy_abyssal_gatekeeper",
+      "illusion": false,
+      "boss": true,
+      "eliteAffix": null,
+      "run": 84,
+      "floor": 80,
+      "maxHp": 656,
+      "startHp": 656,
+      "first": 617282,
+      "firstClock": 53967.88880002701,
+      "interrupted": false,
+      "hits": 9,
+      "wallMs": 5701,
+      "gameMs": 5701,
+      "weapon": "weapon_bow_meteoric",
+      "spell": "spell_arcane_barrier",
+      "feedback": "Abyssal Gatekeeper derrotado · +1800 XP · Saque aguardando retirada no inventário.",
+      "time": "2026-12-07T20:47:22.645Z",
+      "activeMs": 1511678
+    },
+    {
+      "id": "90-90/90-90-boss",
+      "species": "enemy_void_herald",
+      "illusion": false,
+      "boss": true,
+      "eliteAffix": null,
+      "run": 90,
+      "floor": 90,
+      "maxHp": 743,
+      "startHp": 743,
+      "first": 118409.09999990463,
+      "firstClock": 54760.23370002927,
+      "interrupted": false,
+      "hits": 17,
+      "wallMs": 32561,
+      "gameMs": 20944,
+      "weapon": "weapon_staff_meteoric",
+      "spell": "spell_ice_nova",
+      "feedback": "Esquiva.",
+      "time": "2026-12-07T21:12:12.675Z",
+      "activeMs": 2581563
+    },
+    {
+      "id": "91-90/91-90-boss",
+      "species": "enemy_void_herald",
+      "illusion": false,
+      "boss": true,
+      "eliteAffix": null,
+      "run": 91,
+      "floor": 90,
+      "maxHp": 743,
+      "startHp": 743,
+      "first": 263763.19999980927,
+      "firstClock": 54822.057800028895,
+      "interrupted": false,
+      "hits": 17,
+      "wallMs": 24751,
+      "gameMs": 20698,
+      "weapon": "weapon_staff_meteoric",
+      "spell": "spell_ice_nova",
+      "feedback": "Recarga · 0.4 s",
+      "time": "2026-12-07T21:14:30.351Z",
+      "activeMs": 2701785
+    },
+    {
+      "id": "93-90/93-90-boss",
+      "species": "enemy_void_herald",
+      "illusion": false,
+      "boss": true,
+      "eliteAffix": null,
+      "run": 93,
+      "floor": 90,
+      "maxHp": 743,
+      "startHp": 743,
+      "first": 431457.89999985695,
+      "firstClock": 54905.57860002895,
+      "interrupted": false,
+      "hits": 16,
+      "wallMs": 27150,
+      "gameMs": 17541,
+      "weapon": "weapon_staff_meteoric",
+      "spell": "spell_ice_nova",
+      "feedback": "Void Herald derrotado · +3000 XP · Saque aguardando retirada no inventário.",
+      "time": "2026-12-07T21:17:20.345Z",
+      "activeMs": 2851388
+    }
+  ]
+}

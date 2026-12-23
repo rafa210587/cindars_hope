@@ -1,0 +1,65 @@
+{
+  "id": "18-100-e66",
+  "type": "enemy_ninrorin_void_knight",
+  "nearest": "18-100-e8",
+  "distance": 286.148823922286,
+  "nearestDistance": 32.02070096898676,
+  "range": 645.12,
+  "hpBefore": 123,
+  "hpAfter": 62,
+  "energyBefore": 16.5256800005436,
+  "energyAfter": 9.525680000543598,
+  "arrowsBefore": 92,
+  "arrowsAfter": 91,
+  "priorTarget": null,
+  "target": "18-100-e66",
+  "actions": [
+    {
+      "id": "av:target:18-100-e66",
+      "out": "Alvo · Ninrorin Void Knight",
+      "target": "18-100-e66",
+      "shot": null
+    },
+    {
+      "id": "av:light",
+      "out": "Ninrorin Void Knight · −61 PV",
+      "target": "18-100-e66",
+      "shot": {
+        "target": "18-100-e66",
+        "dx": -65.77777777777777,
+        "dy": -278.48596622222226
+      }
+    }
+  ],
+  "health": 61,
+  "afterKeyboard": [
+    {
+      "id": "av:target:18-100-e66",
+      "out": "Alvo · Ninrorin Void Knight",
+      "target": "18-100-e66",
+      "shot": null
+    },
+    {
+      "id": "av:light",
+      "out": "Ninrorin Void Knight · −61 PV",
+      "target": "18-100-e66",
+      "shot": {
+        "target": "18-100-e66",
+        "dx": -65.77777777777777,
+        "dy": -278.48596622222226
+      }
+    },
+    {
+      "id": "av:light",
+      "out": "Recarga · 0.4 s",
+      "target": "18-100-e66",
+      "shot": {
+        "target": "18-100-e66",
+        "dx": -65.77777777777777,
+        "dy": -278.48596622222226
+      }
+    }
+  ],
+  "pageErrors": [],
+  "sourceSHA256": "da1e4cc8ae94236d419412c4d167802bbb60ecce134cf96452d80dee678be925"
+}

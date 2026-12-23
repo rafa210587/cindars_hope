@@ -1,0 +1,12 @@
+[
+  {
+    "startActiveMs": 230371.0865000004,
+    "endActiveMs": 305700.3585000007,
+    "reason": "Relógio da loja avançou nove dias por leitura estática de uma cópia após recarregar. Não houve compras nem progressão no intervalo."
+  },
+  {
+    "startActiveMs": 1535333,
+    "endActiveMs": 1586138.256500003,
+    "reason": "Piloto repetia a rota e esquivas a 20 pixels da escada do 52 sem avançar. Descontada toda a permanência travada até o checkpoint."
+  }
+]

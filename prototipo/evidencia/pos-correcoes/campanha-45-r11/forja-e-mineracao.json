@@ -1,0 +1,118 @@
+{
+  "events": [
+    {
+      "timestamp": "2026-12-07T10:39:29.768Z",
+      "activeMs": 4247,
+      "action": "Receitas na forja física",
+      "stage": "pedra negra com material",
+      "run": 18,
+      "floor": 92,
+      "day": 497,
+      "pick": 5,
+      "mithril": 0,
+      "recipes": [
+        {
+          "title": "Fabricar · Machado de pedra negra",
+          "detail": "5 × Pedra negra estabilizada → ×1 · 6 s",
+          "enabled": true
+        },
+        {
+          "title": "Fabricar · Armadura pesada de pedra negra",
+          "detail": "5 × Pedra negra estabilizada → ×1 · 6 s",
+          "enabled": true
+        },
+        {
+          "title": "Fabricar · Espada de pedra negra",
+          "detail": "5 × Pedra negra estabilizada → ×1 · 6 s",
+          "enabled": true
+        }
+      ]
+    },
+    {
+      "timestamp": "2026-12-07T10:41:39.059Z",
+      "activeMs": 107246,
+      "action": "Espada de mithril equipada",
+      "run": 18,
+      "floor": 92,
+      "right": "weapon_sword_mithril",
+      "left": null,
+      "integrity": 100
+    }
+  ],
+  "guardianTransitions": [],
+  "physicalAttacks": [
+    {
+      "timestamp": "2026-12-07T10:41:40.138Z",
+      "activeMs": 108416,
+      "floor": 92,
+      "run": 18,
+      "weapon": "weapon_sword_mithril",
+      "durability": 99,
+      "feedback": "Draconic Elder Kin · −62 PV"
+    },
+    {
+      "timestamp": "2026-12-07T10:41:40.512Z",
+      "activeMs": 108783,
+      "floor": 92,
+      "run": 18,
+      "weapon": "weapon_sword_mithril",
+      "durability": 98,
+      "feedback": "Draconic Elder Kin derrotado · +347 XP"
+    },
+    {
+      "timestamp": "2026-12-07T10:41:41.252Z",
+      "activeMs": 109151,
+      "floor": 92,
+      "run": 18,
+      "weapon": "weapon_sword_mithril",
+      "durability": 97,
+      "feedback": "Draconic Elder Kin · −62 PV"
+    },
+    {
+      "timestamp": "2026-12-07T10:41:41.981Z",
+      "activeMs": 109878,
+      "floor": 92,
+      "run": 18,
+      "weapon": "weapon_sword_mithril",
+      "durability": 96,
+      "feedback": "Draconic Elder Kin derrotado · +347 XP"
+    },
+    {
+      "timestamp": "2026-12-07T10:41:42.347Z",
+      "activeMs": 110243,
+      "floor": 92,
+      "run": 18,
+      "weapon": "weapon_sword_mithril",
+      "durability": 95,
+      "feedback": "Draconic Elder Kin · −62 PV"
+    },
+    {
+      "timestamp": "2026-12-07T10:41:42.718Z",
+      "activeMs": 110611,
+      "floor": 92,
+      "run": 18,
+      "weapon": "weapon_sword_mithril",
+      "durability": 94,
+      "feedback": "Draconic Elder Kin derrotado · +347 XP"
+    },
+    {
+      "timestamp": "2026-12-07T10:41:43.453Z",
+      "activeMs": 111344,
+      "floor": 92,
+      "run": 18,
+      "weapon": "weapon_sword_mithril",
+      "durability": 93,
+      "feedback": "Draconic Elder Kin · −62 PV"
+    },
+    {
+      "timestamp": "2026-12-07T10:41:43.821Z",
+      "activeMs": 111711,
+      "floor": 92,
+      "run": 18,
+      "weapon": "weapon_sword_mithril",
+      "durability": 92,
+      "feedback": "Void Husk derrotado · +260 XP"
+    }
+  ],
+  "forgeUnlockedInFinalSave": true
+}

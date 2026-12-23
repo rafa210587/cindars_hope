@@ -1,0 +1,114 @@
+[
+  {
+    "response": "parado",
+    "config": {
+      "id": "183-90-e39",
+      "key": "s",
+      "floor": 90,
+      "run": 183,
+      "hp": 150,
+      "corruption": 1688
+    },
+    "events": [
+      {
+        "kind": "windup",
+        "art": "acolyteVoidBolt",
+        "time": 92034.39130007605,
+        "displacement": 0,
+        "rootTime": 0,
+        "confusion": 0,
+        "dot": "status_bleed"
+      },
+      {
+        "kind": "release",
+        "art": "acolyteVoidBolt",
+        "time": 92034.99040007604,
+        "displacement": 0,
+        "rootTime": 0,
+        "confusion": 0,
+        "dot": "status_bleed"
+      },
+      {
+        "kind": "impact",
+        "art": "acolyteVoidBolt",
+        "amount": 11,
+        "time": 92035.29070007606,
+        "displacement": 0,
+        "rootTime": 0,
+        "confusion": 0,
+        "dot": "status_bleed"
+      }
+    ],
+    "last": {
+      "hp": 139,
+      "x": 0.5534041455471892,
+      "y": 0.22790828166346003,
+      "clock": 92035.59040007605,
+      "pending": null,
+      "dot": "status_bleed",
+      "corruption": 1688,
+      "weakness": 0,
+      "silenced": false
+    },
+    "target": {
+      "id": "acolyteVoidBolt",
+      "form": 1,
+      "element": "arcane",
+      "at": 92034.89130007605,
+      "duration": 0.5,
+      "x": 0.5534041455471892,
+      "y": 0.22790828166346003
+    }
+  },
+  {
+    "response": "lateral",
+    "config": {
+      "id": "183-90-e39",
+      "key": "s",
+      "floor": 90,
+      "run": 183,
+      "hp": 150,
+      "corruption": 1688
+    },
+    "events": [
+      {
+        "kind": "windup",
+        "art": "acolyteVoidBolt",
+        "time": 92034.40550007604,
+        "displacement": 0,
+        "rootTime": 0,
+        "confusion": 0,
+        "dot": "status_bleed"
+      },
+      {
+        "kind": "release",
+        "art": "acolyteVoidBolt",
+        "time": 92035.00500007604,
+        "displacement": 0,
+        "rootTime": 0,
+        "confusion": 0,
+        "dot": "status_bleed"
+      }
+    ],
+    "last": {
+      "hp": 150,
+      "x": 0.5534041455471892,
+      "y": 0.24957366252283514,
+      "clock": 92035.60500007603,
+      "pending": null,
+      "dot": "status_bleed",
+      "corruption": 1688,
+      "weakness": 0,
+      "silenced": false
+    },
+    "target": {
+      "id": "acolyteVoidBolt",
+      "form": 1,
+      "element": "arcane",
+      "at": 92034.90550007604,
+      "duration": 0.5,
+      "x": 0.5534041455471892,
+      "y": 0.22790828166346003
+    }
+  }
+]

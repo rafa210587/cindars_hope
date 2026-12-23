@@ -1,0 +1,110 @@
+[
+  {
+    "mode": "parado",
+    "level": 32,
+    "armor": "item_shop_armor_leather",
+    "tell": 0.68,
+    "damage": 15,
+    "hp": 85,
+    "guarded": false,
+    "contact": "impact",
+    "remainingEnergy": 100,
+    "opened": true,
+    "counter": 0,
+    "walked": 0,
+    "locked": {
+      "x": 0.7451171875,
+      "y": 0.5234375
+    }
+  },
+  {
+    "mode": "guarda",
+    "level": 32,
+    "armor": "item_shop_armor_leather",
+    "tell": 0.68,
+    "damage": 8,
+    "hp": 92,
+    "guarded": true,
+    "contact": "impact",
+    "remainingEnergy": 78.7,
+    "opened": true,
+    "counter": 0,
+    "walked": 0,
+    "locked": {
+      "x": 0.7451171875,
+      "y": 0.5234375
+    }
+  },
+  {
+    "mode": "perfeita",
+    "level": 32,
+    "armor": "item_shop_armor_leather",
+    "tell": 0.68,
+    "damage": 0,
+    "hp": 100,
+    "guarded": true,
+    "contact": "deflect",
+    "remainingEnergy": 96.75,
+    "opened": true,
+    "counter": 0,
+    "walked": 0,
+    "locked": {
+      "x": 0.7451171875,
+      "y": 0.5234375
+    }
+  },
+  {
+    "mode": "costas",
+    "level": 32,
+    "armor": "item_shop_armor_leather",
+    "tell": 0.68,
+    "damage": 15,
+    "hp": 85,
+    "guarded": false,
+    "contact": "impact",
+    "remainingEnergy": 96.75,
+    "opened": true,
+    "counter": 0,
+    "walked": 0,
+    "locked": {
+      "x": 0.7451171875,
+      "y": 0.5234375
+    }
+  },
+  {
+    "mode": "esquiva",
+    "level": 32,
+    "armor": "item_shop_armor_leather",
+    "tell": 0.68,
+    "damage": 0,
+    "hp": 100,
+    "guarded": false,
+    "contact": null,
+    "remainingEnergy": 94.25,
+    "opened": true,
+    "counter": 0,
+    "walked": 0,
+    "locked": {
+      "x": 0.7451171875,
+      "y": 0.5234375
+    }
+  },
+  {
+    "mode": "recuar",
+    "level": 32,
+    "armor": "item_shop_armor_leather",
+    "tell": 0.68,
+    "damage": 0,
+    "hp": 100,
+    "guarded": false,
+    "contact": null,
+    "remainingEnergy": 89,
+    "opened": true,
+    "counter": 95,
+    "walked": 77,
+    "locked": {
+      "x": 0.7451171875,
+      "y": 0.5234375
+    }
+  }
+]

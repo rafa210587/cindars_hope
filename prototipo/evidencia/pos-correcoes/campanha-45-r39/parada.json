@@ -1,0 +1,17 @@
+{
+  "status": "interrompida a pedido do jogador",
+  "activeMs": 1011956.3710999946,
+  "startingRound": 38,
+  "scene": "farm",
+  "floor": 67,
+  "run": 190,
+  "level": 81,
+  "hp": 9,
+  "xp": 35195,
+  "kills": 160,
+  "gold": 310400,
+  "phasesCompleted": [
+    "espada"
+  ],
+  "finalSave": "partida-parcial.json"
+}

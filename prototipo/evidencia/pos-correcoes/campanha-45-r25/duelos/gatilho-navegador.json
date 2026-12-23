@@ -1,0 +1,39 @@
+{
+  "config": {
+    "p": {
+      "x": 0.5989583333333334,
+      "y": 0.2578125
+    },
+    "start": {
+      "x": 0.5901692708333334,
+      "y": 0.2578125
+    },
+    "heading": "right",
+    "key": "d",
+    "run": 128
+  },
+  "before": {
+    "x": 0.5901692708333334,
+    "y": 0.2578125,
+    "armed": true,
+    "hp": 100,
+    "vigor": 100,
+    "history": "Destreza +1"
+  },
+  "after": {
+    "x": 0.6090629557291674,
+    "y": 0.2578125,
+    "armed": false,
+    "hp": 100,
+    "vigor": 94,
+    "history": "Esquiva. O mecanismo disparou."
+  },
+  "restored": {
+    "x": 0.6097207356770841,
+    "y": 0.2578125,
+    "armed": false,
+    "hp": 100,
+    "vigor": 94.29159999990463,
+    "history": "Esquiva. O mecanismo disparou."
+  }
+}

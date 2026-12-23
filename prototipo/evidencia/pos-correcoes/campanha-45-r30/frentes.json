@@ -1,0 +1,98 @@
+[
+  {
+    "build": "espada",
+    "activeMs": 900000,
+    "floors": [
+      90,
+      91,
+      92,
+      93
+    ],
+    "combatFloors": [
+      90,
+      91,
+      92,
+      93
+    ],
+    "weapons": [
+      "weapon_sword_steel"
+    ],
+    "kills": 74,
+    "falls": 0,
+    "fallWeapons": [],
+    "observedXpGained": 35328,
+    "observedXpLost": 0,
+    "potionsUsed": 30,
+    "purchases": 30,
+    "purchaseCost": 1160,
+    "end": {
+      "level": 72,
+      "xp": 28623,
+      "gold": 244055
+    }
+  },
+  {
+    "build": "arco",
+    "activeMs": 900000,
+    "floors": [
+      95,
+      96
+    ],
+    "combatFloors": [
+      95,
+      96
+    ],
+    "weapons": [
+      "weapon_bow_meteoric"
+    ],
+    "kills": 7,
+    "falls": 0,
+    "fallWeapons": [],
+    "observedXpGained": 1000,
+    "observedXpLost": 0,
+    "potionsUsed": 61,
+    "purchases": 70,
+    "purchaseCost": 2660,
+    "end": {
+      "level": 72,
+      "xp": 29623,
+      "gold": 242861
+    }
+  },
+  {
+    "build": "magia",
+    "activeMs": 900080.7407999989,
+    "floors": [
+      85,
+      95,
+      96
+    ],
+    "combatFloors": [
+      85,
+      95,
+      96
+    ],
+    "weapons": [
+      "weapon_staff_meteoric"
+    ],
+    "kills": 41,
+    "falls": 1,
+    "fallWeapons": [
+      {
+        "run": 182,
+        "floor": 85,
+        "weapon": "weapon_staff_meteoric"
+      }
+    ],
+    "observedXpGained": 21744,
+    "observedXpLost": 31003,
+    "potionsUsed": 76,
+    "purchases": 82,
+    "purchaseCost": 3160,
+    "end": {
+      "level": 72,
+      "xp": 20364,
+      "gold": 239583
+    }
+  }
+]

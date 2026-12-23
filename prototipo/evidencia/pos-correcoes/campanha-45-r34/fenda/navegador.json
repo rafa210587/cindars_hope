@@ -1,0 +1,151 @@
+[
+  {
+    "response": "parado",
+    "config": {
+      "id": "188-75-e39",
+      "key": "s",
+      "weaponReady": 99450.1410667452,
+      "enemyHP": 98,
+      "floor": 75,
+      "run": 188,
+      "hp": 145,
+      "corruption": 1905
+    },
+    "events": [
+      {
+        "kind": "windup",
+        "art": "riftPounce",
+        "time": 99555.52620007868,
+        "displacement": 0,
+        "rootTime": 0,
+        "confusion": 0,
+        "dot": "status_burn",
+        "vigorChange": 0.3015999999940391,
+        "wearChange": 0
+      },
+      {
+        "kind": "release",
+        "art": "riftPounce",
+        "radius": 32,
+        "time": 99556.42290007867,
+        "displacement": 0,
+        "rootTime": 0,
+        "confusion": 0,
+        "dot": "status_bleed",
+        "vigorChange": 0.29580000001192275,
+        "wearChange": 0
+      },
+      {
+        "kind": "impact",
+        "art": "riftPounce",
+        "amount": 28,
+        "radius": 32,
+        "time": 99556.42290007867,
+        "displacement": 0,
+        "rootTime": 0,
+        "confusion": 0,
+        "dot": "status_bleed",
+        "vigorChange": 0.29580000001192275,
+        "wearChange": 0
+      },
+      {
+        "kind": "hit",
+        "art": "riftPounce",
+        "radius": 32,
+        "time": 99556.42290007867,
+        "displacement": 0,
+        "rootTime": 0,
+        "confusion": 0,
+        "dot": "status_bleed",
+        "vigorChange": 0.29580000001192275,
+        "wearChange": 0
+      }
+    ],
+    "last": {
+      "enemyHP": 98,
+      "hp": 116,
+      "x": 0.30021273845610125,
+      "y": 0.7679316128791326,
+      "clock": 99557.17260007866,
+      "pending": null,
+      "dot": "status_bleed",
+      "corruption": 1905,
+      "shadowBlind": 0,
+      "weakness": 0,
+      "silenced": false
+    },
+    "target": {
+      "id": "riftPounce",
+      "form": 7,
+      "element": "arcane",
+      "at": 99556.38620007868,
+      "duration": 0.86,
+      "x": 0.29240023845610125,
+      "y": 0.7726191128791325,
+      "flank": true,
+      "radiusPx": 32
+    }
+  },
+  {
+    "response": "lateral",
+    "config": {
+      "id": "188-75-e39",
+      "key": "s",
+      "weaponReady": 99450.1410667452,
+      "enemyHP": 98,
+      "floor": 75,
+      "run": 188,
+      "hp": 145,
+      "corruption": 1905
+    },
+    "events": [
+      {
+        "kind": "windup",
+        "art": "riftPounce",
+        "time": 99555.67640007866,
+        "displacement": 0,
+        "rootTime": 0,
+        "confusion": 0,
+        "dot": "status_burn",
+        "vigorChange": 0.3176000000238446,
+        "wearChange": 0
+      },
+      {
+        "kind": "release",
+        "art": "riftPounce",
+        "radius": 32,
+        "time": 99556.56560007867,
+        "displacement": 0,
+        "rootTime": 0,
+        "confusion": 0,
+        "dot": "status_burn",
+        "vigorChange": 0.28259999999404073,
+        "wearChange": 0
+      }
+    ],
+    "last": {
+      "enemyHP": 98,
+      "hp": 144,
+      "x": 0.30021273845610125,
+      "y": 0.7895969937385077,
+      "clock": 99557.17450007866,
+      "pending": null,
+      "dot": "status_burn",
+      "corruption": 1905,
+      "shadowBlind": 0,
+      "weakness": 0,
+      "silenced": false
+    },
+    "target": {
+      "id": "riftPounce",
+      "form": 7,
+      "element": "arcane",
+      "at": 99556.53640007866,
+      "duration": 0.86,
+      "x": 0.29240023845610125,
+      "y": 0.7726191128791325,
+      "flank": true,
+      "radiusPx": 32
+    }
+  }
+]

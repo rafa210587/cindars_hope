@@ -1,0 +1,26 @@
+{
+  "thresholds": {
+    "log": [
+      2,
+      2,
+      3,
+      3
+    ],
+    "phase2At": 24774.95119999953,
+    "hadSecondWindow": true,
+    "mites": 2,
+    "direct": 3
+  },
+  "boss80": {
+    "opening": "action_abyssal_gatekeeper_special",
+    "adds": [
+      "enemy_abyssal_lurker",
+      "enemy_abyssal_lurker"
+    ],
+    "cooldownRemaining": 5.625,
+    "nominalXp": 1800,
+    "ichor": 1,
+    "hp": 204,
+    "entered81AndRevisited": true
+  }
+}

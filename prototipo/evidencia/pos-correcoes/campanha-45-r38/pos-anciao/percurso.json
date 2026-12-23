@@ -1,0 +1,344 @@
+[
+  {
+    "action": "Ancião derrotado no checkpoint",
+    "scene": "cave",
+    "floor": 100,
+    "run": 189,
+    "day": 1993,
+    "hp": 108,
+    "dead": false,
+    "gold": 262100,
+    "xp": 20749,
+    "points": 1,
+    "ending": "use",
+    "branchDone": true,
+    "gate": true,
+    "fragments": [
+      "water",
+      "memory",
+      "life",
+      "hope"
+    ],
+    "alloy": 2,
+    "scales": 404,
+    "epilogueDay": 1466,
+    "corruption": 2080,
+    "guardians": [
+      {
+        "type": "enemy_draconic_elder",
+        "hp": 0,
+        "sealed": false
+      }
+    ],
+    "kills": {
+      "enemy_draconic_elder": 5,
+      "boss_vel_karaum": 1,
+      "boss_cindrathel": 1,
+      "boss_archivist_of_silence": 1,
+      "boss_ithryndor": 1
+    }
+  },
+  {
+    "action": "Primeira passagem ao 101",
+    "scene": "cave",
+    "floor": 101,
+    "run": 189,
+    "day": 1993,
+    "hp": 84,
+    "dead": false,
+    "gold": 262100,
+    "xp": 20749,
+    "points": 1,
+    "ending": "use",
+    "branchDone": true,
+    "gate": true,
+    "fragments": [
+      "water",
+      "memory",
+      "life",
+      "hope"
+    ],
+    "alloy": 2,
+    "scales": 404,
+    "epilogueDay": 1466,
+    "corruption": 2080,
+    "guardians": [],
+    "kills": {
+      "enemy_draconic_elder": 5,
+      "boss_vel_karaum": 1,
+      "boss_cindrathel": 1,
+      "boss_archivist_of_silence": 1,
+      "boss_ithryndor": 1
+    }
+  },
+  {
+    "action": "Retorno ao 100",
+    "scene": "cave",
+    "floor": 100,
+    "run": 189,
+    "day": 1993,
+    "hp": 84,
+    "dead": false,
+    "gold": 262100,
+    "xp": 20749,
+    "points": 1,
+    "ending": "use",
+    "branchDone": true,
+    "gate": true,
+    "fragments": [
+      "water",
+      "memory",
+      "life",
+      "hope"
+    ],
+    "alloy": 2,
+    "scales": 404,
+    "epilogueDay": 1466,
+    "corruption": 2080,
+    "guardians": [
+      {
+        "type": "enemy_draconic_elder",
+        "hp": 0,
+        "sealed": false
+      }
+    ],
+    "kills": {
+      "enemy_draconic_elder": 5,
+      "boss_vel_karaum": 1,
+      "boss_cindrathel": 1,
+      "boss_archivist_of_silence": 1,
+      "boss_ithryndor": 1
+    }
+  },
+  {
+    "action": "Revisita do 101 após recarga",
+    "scene": "cave",
+    "floor": 101,
+    "run": 189,
+    "day": 1993,
+    "hp": 84,
+    "dead": false,
+    "gold": 262100,
+    "xp": 20749,
+    "points": 1,
+    "ending": "use",
+    "branchDone": true,
+    "gate": true,
+    "fragments": [
+      "water",
+      "memory",
+      "life",
+      "hope"
+    ],
+    "alloy": 2,
+    "scales": 404,
+    "epilogueDay": 1466,
+    "corruption": 2080,
+    "guardians": [],
+    "kills": {
+      "enemy_draconic_elder": 5,
+      "boss_vel_karaum": 1,
+      "boss_cindrathel": 1,
+      "boss_archivist_of_silence": 1,
+      "boss_ithryndor": 1
+    }
+  },
+  {
+    "action": "Saída para a superfície",
+    "scene": "farm",
+    "floor": 101,
+    "run": 189,
+    "day": 1993,
+    "hp": 84,
+    "dead": false,
+    "gold": 262100,
+    "xp": 20749,
+    "points": 1,
+    "ending": "use",
+    "branchDone": true,
+    "gate": true,
+    "fragments": [
+      "water",
+      "memory",
+      "life",
+      "hope"
+    ],
+    "alloy": 2,
+    "scales": 404,
+    "epilogueDay": 1466,
+    "corruption": 2080,
+    "guardians": [],
+    "kills": {
+      "enemy_draconic_elder": 5,
+      "boss_vel_karaum": 1,
+      "boss_cindrathel": 1,
+      "boss_archivist_of_silence": 1,
+      "boss_ithryndor": 1
+    }
+  },
+  {
+    "action": "Fonte antes da extração",
+    "scene": "town",
+    "floor": 101,
+    "run": 189,
+    "day": 1993,
+    "hp": 84,
+    "dead": false,
+    "gold": 262100,
+    "xp": 20749,
+    "points": 1,
+    "ending": "use",
+    "branchDone": true,
+    "gate": true,
+    "fragments": [
+      "water",
+      "memory",
+      "life",
+      "hope"
+    ],
+    "alloy": 2,
+    "scales": 404,
+    "epilogueDay": 1466,
+    "corruption": 2080,
+    "guardians": [],
+    "kills": {
+      "enemy_draconic_elder": 5,
+      "boss_vel_karaum": 1,
+      "boss_cindrathel": 1,
+      "boss_archivist_of_silence": 1,
+      "boss_ithryndor": 1
+    }
+  },
+  {
+    "action": "Fonte antes da extração",
+    "scene": "town",
+    "floor": 101,
+    "run": 189,
+    "day": 1993,
+    "hp": 84,
+    "dead": false,
+    "gold": 262100,
+    "xp": 20749,
+    "points": 1,
+    "ending": "use",
+    "branchDone": true,
+    "gate": true,
+    "fragments": [
+      "water",
+      "memory",
+      "life",
+      "hope"
+    ],
+    "alloy": 2,
+    "scales": 404,
+    "epilogueDay": 1466,
+    "corruption": 2080,
+    "guardians": [],
+    "kills": {
+      "enemy_draconic_elder": 5,
+      "boss_vel_karaum": 1,
+      "boss_cindrathel": 1,
+      "boss_archivist_of_silence": 1,
+      "boss_ithryndor": 1
+    }
+  },
+  {
+    "action": "Mochila cheia preservou a extração e a corrupção",
+    "scene": "town",
+    "floor": 101,
+    "run": 189,
+    "day": 1993,
+    "hp": 84,
+    "dead": false,
+    "gold": 262100,
+    "xp": 20749,
+    "points": 1,
+    "ending": "use",
+    "branchDone": true,
+    "gate": true,
+    "fragments": [
+      "water",
+      "memory",
+      "life",
+      "hope"
+    ],
+    "alloy": 2,
+    "scales": 404,
+    "epilogueDay": 1466,
+    "corruption": 2080,
+    "guardians": [],
+    "kills": {
+      "enemy_draconic_elder": 5,
+      "boss_vel_karaum": 1,
+      "boss_cindrathel": 1,
+      "boss_archivist_of_silence": 1,
+      "boss_ithryndor": 1
+    }
+  },
+  {
+    "action": "Filão extraído",
+    "scene": "town",
+    "floor": 101,
+    "run": 189,
+    "day": 1993,
+    "hp": 84,
+    "dead": false,
+    "gold": 262100,
+    "xp": 20749,
+    "points": 1,
+    "ending": "use",
+    "branchDone": true,
+    "gate": true,
+    "fragments": [
+      "water",
+      "memory",
+      "life",
+      "hope"
+    ],
+    "alloy": 3,
+    "scales": 404,
+    "epilogueDay": 1993,
+    "corruption": 2081,
+    "guardians": [],
+    "kills": {
+      "enemy_draconic_elder": 5,
+      "boss_vel_karaum": 1,
+      "boss_cindrathel": 1,
+      "boss_archivist_of_silence": 1,
+      "boss_ithryndor": 1
+    }
+  },
+  {
+    "action": "Repetição recusada após recarga",
+    "scene": "town",
+    "floor": 101,
+    "run": 189,
+    "day": 1993,
+    "hp": 84,
+    "dead": false,
+    "gold": 262100,
+    "xp": 20749,
+    "points": 1,
+    "ending": "use",
+    "branchDone": true,
+    "gate": true,
+    "fragments": [
+      "water",
+      "memory",
+      "life",
+      "hope"
+    ],
+    "alloy": 3,
+    "scales": 404,
+    "epilogueDay": 1993,
+    "corruption": 2081,
+    "guardians": [],
+    "kills": {
+      "enemy_draconic_elder": 5,
+      "boss_vel_karaum": 1,
+      "boss_cindrathel": 1,
+      "boss_archivist_of_silence": 1,
+      "boss_ithryndor": 1
+    }
+  }
+]

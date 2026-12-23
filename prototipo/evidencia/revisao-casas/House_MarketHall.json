@@ -1,0 +1,24 @@
+{
+  "id": "House_MarketHall",
+  "interactions": [
+    {
+      "route": "interior",
+      "panel": "interior",
+      "title": "Interior"
+    },
+    {
+      "route": "furniture:Station_Workbench",
+      "panel": "workshop",
+      "title": "Oficina",
+      "use": {
+        "name": "Station_Workbench",
+        "px": 1
+      }
+    }
+  ],
+  "failures": [],
+  "entered": true,
+  "walkPx": 45,
+  "returnPx": 0,
+  "exited": true
+}

@@ -1,0 +1,22 @@
+{
+  "sourceSha256": "4aefac6950b27d8b09487c0cbf439988d719dd045536d95e76e3012f47d12624",
+  "mode": "depois",
+  "input": "Toque sobre o Broto 94-1-e3 e ataque leve",
+  "floor": 1,
+  "level": 64,
+  "meal": 0,
+  "xpBefore": 7,
+  "xpAfter": 9,
+  "gain": 2,
+  "manaBefore": 140,
+  "manaAfter": 140,
+  "kills": [
+    {
+      "id": "94-1-e3",
+      "type": "enemy_blackroot_sprout",
+      "level": 1,
+      "hp": 22
+    }
+  ],
+  "errors": []
+}

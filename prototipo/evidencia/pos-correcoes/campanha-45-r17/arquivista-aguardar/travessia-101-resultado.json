@@ -1,0 +1,143 @@
+{
+  "source": "prototipo/evidencia/pos-correcoes/campanha-45-r17/travessia/travessia-101-checkpoint.json",
+  "sourceSha": "13e7273ce464f72e3ff3657b52d39ca865a9ba467c8a3470c91f4ceaca18ea92",
+  "sourcePreserved": true,
+  "seconds": 20.84,
+  "endReason": "KO",
+  "initial": {
+    "scene": "cave",
+    "floor": 101,
+    "run": 18,
+    "clock": 34189.75,
+    "hp": 98,
+    "mana": 20.2,
+    "energy": 10.3,
+    "weapon": "weapon_bow_basic",
+    "integrity": 0,
+    "spell": "spell_ice_nova",
+    "clockSpell": 34181.53560000479,
+    "guard": 34187.73780000482,
+    "barrier": 0,
+    "potions": 1,
+    "kills": 4651,
+    "dead": false,
+    "level": 59,
+    "x": 0.4773,
+    "y": 0.4244,
+    "panel": "",
+    "foes": 10,
+    "near": 113,
+    "threat": null,
+    "visibleBoss": "boss_archivist_of_silence",
+    "bosses": [
+      {
+        "id": "boss_vel_karaum",
+        "hp": 0,
+        "max": 301,
+        "phase": 4,
+        "sealed": false
+      },
+      {
+        "id": "boss_cindrathel",
+        "hp": 0,
+        "max": 1150,
+        "phase": 2,
+        "sealed": false
+      },
+      {
+        "id": "boss_archivist_of_silence",
+        "hp": 815,
+        "max": 815,
+        "phase": 1,
+        "sealed": false
+      }
+    ],
+    "message": "Cindrathel, the Broken Remembrance derrotado · +6000 XP"
+  },
+  "final": {
+    "scene": "cave",
+    "floor": 101,
+    "run": 18,
+    "clock": 34209.05,
+    "hp": 0,
+    "mana": 29.3,
+    "energy": 64.9,
+    "weapon": null,
+    "spell": "spell_minor_heal",
+    "clockSpell": 34207.733000004875,
+    "guard": 34187.73780000482,
+    "barrier": 0,
+    "potions": 0,
+    "kills": 4651,
+    "dead": true,
+    "level": 59,
+    "x": 0.5013,
+    "y": 0.4484,
+    "panel": "corpse",
+    "foes": 10,
+    "near": 178,
+    "threat": null,
+    "visibleBoss": "boss_archivist_of_silence",
+    "bosses": [
+      {
+        "id": "boss_vel_karaum",
+        "hp": 0,
+        "max": 301,
+        "phase": 4,
+        "sealed": false
+      },
+      {
+        "id": "boss_cindrathel",
+        "hp": 0,
+        "max": 1150,
+        "phase": 2,
+        "sealed": false
+      },
+      {
+        "id": "boss_archivist_of_silence",
+        "hp": 675,
+        "max": 815,
+        "phase": 1,
+        "sealed": false
+      }
+    ],
+    "message": "Cura Menor preparada."
+  },
+  "counts": {
+    "attacks": 6,
+    "casts": 3,
+    "guards": 0,
+    "sleeps": 0,
+    "potions": 1
+  },
+  "resourceDebits": {
+    "av:magic spell_ice_nova": {
+      "inputs": 1,
+      "withManaDebit": 1,
+      "withEnergyDebit": 0,
+      "manaSpent": 22,
+      "energySpent": 0,
+      "insufficient": 0,
+      "onCooldown": 0
+    },
+    "av:light": {
+      "inputs": 5,
+      "withManaDebit": 0,
+      "withEnergyDebit": 2,
+      "manaSpent": 0,
+      "energySpent": 14,
+      "insufficient": 0,
+      "onCooldown": 3
+    },
+    "av:magic spell_minor_heal": {
+      "inputs": 2,
+      "withManaDebit": 2,
+      "withEnergyDebit": 0,
+      "manaSpent": 36,
+      "energySpent": 0,
+      "insufficient": 0,
+      "onCooldown": 0
+    }
+  },
+  "pageErrors": []
+}

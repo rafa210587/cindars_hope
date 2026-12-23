@@ -1,0 +1,237 @@
+[
+  {
+    "action": "Campanha nova",
+    "seconds": 0,
+    "day": 1,
+    "hour": 8,
+    "scene": "farm",
+    "friend": 0,
+    "gold": 100,
+    "shipment": {},
+    "chain": {},
+    "bagReward": 0,
+    "unlocked": false
+  },
+  {
+    "action": "Aceite da encomenda",
+    "seconds": 15,
+    "day": 1,
+    "hour": 8.499999999999998,
+    "scene": "town",
+    "friend": 7,
+    "gold": 100,
+    "wood": 11,
+    "shipment": {},
+    "chain": {
+      "sq_pip_1": {
+        "n": 0,
+        "kills": {},
+        "done": false
+      }
+    },
+    "bagReward": 0,
+    "unlocked": false,
+    "history": "Pedido pessoal aceito · Busque a encomenda de sementes nos Serviços da cidade e entregue a Pip."
+  },
+  {
+    "action": "Primeira entrega",
+    "seconds": 37,
+    "day": 1,
+    "hour": 9.499999999999995,
+    "scene": "town",
+    "friend": 15,
+    "gold": 133,
+    "wood": 11,
+    "shipment": {},
+    "chain": {
+      "sq_pip_1": {
+        "n": 0,
+        "kills": {},
+        "done": true
+      }
+    },
+    "bagReward": 0,
+    "unlocked": false,
+    "history": "Pedido entregue · +33 ouro e +8 amizade."
+  },
+  {
+    "action": "Conversa e presente",
+    "seconds": 55,
+    "day": 2,
+    "hour": 8.333333333333332,
+    "scene": "town",
+    "friend": 22,
+    "gold": 133,
+    "wood": 10,
+    "shipment": {},
+    "chain": {
+      "sq_pip_1": {
+        "n": 0,
+        "kills": {},
+        "done": true
+      }
+    },
+    "bagReward": 0,
+    "unlocked": false,
+    "history": "Pip Semente-Solta · amizade +6."
+  },
+  {
+    "action": "Conversa e presente",
+    "seconds": 73,
+    "day": 3,
+    "hour": 8.333333333333332,
+    "scene": "town",
+    "friend": 35,
+    "gold": 133,
+    "wood": 9,
+    "shipment": {},
+    "chain": {
+      "sq_pip_1": {
+        "n": 0,
+        "kills": {},
+        "done": true
+      }
+    },
+    "bagReward": 0,
+    "unlocked": false,
+    "history": "Pip Semente-Solta · aniversário · amizade +12."
+  },
+  {
+    "action": "Carteiro liberado",
+    "seconds": 94,
+    "day": 3,
+    "hour": 9.333333333333329,
+    "scene": "town",
+    "friend": 51,
+    "gold": 519,
+    "wood": 9,
+    "shipment": {},
+    "chain": {
+      "sq_pip_1": {
+        "n": 0,
+        "kills": {},
+        "done": true
+      },
+      "sq_pip_2": {
+        "n": 1,
+        "kills": {},
+        "done": true,
+        "contacts": {
+          "npc_pip-3": true
+        }
+      },
+      "sq_pip_3": {
+        "n": 0,
+        "kills": {},
+        "done": true
+      }
+    },
+    "bagReward": 1,
+    "unlocked": true,
+    "history": "Pedido entregue · +270 ouro e +8 amizade."
+  },
+  {
+    "action": "Remessa preparada",
+    "seconds": 111,
+    "day": 3,
+    "hour": 9.999999999999993,
+    "scene": "town",
+    "friend": 51,
+    "gold": 519,
+    "wood": 6,
+    "shipment": {
+      "item_material_wood": 3
+    },
+    "chain": {
+      "sq_pip_1": {
+        "n": 0,
+        "kills": {},
+        "done": true
+      },
+      "sq_pip_2": {
+        "n": 1,
+        "kills": {},
+        "done": true,
+        "contacts": {
+          "npc_pip-3": true
+        }
+      },
+      "sq_pip_3": {
+        "n": 0,
+        "kills": {},
+        "done": true
+      }
+    },
+    "bagReward": 1,
+    "unlocked": true,
+    "history": "OI! Você é o da fazenda, né? NÉ?!"
+  },
+  {
+    "action": "Remessa paga",
+    "seconds": 111,
+    "day": 3,
+    "hour": 9.999999999999993,
+    "scene": "town",
+    "friend": 51,
+    "gold": 523,
+    "wood": 6,
+    "shipment": {},
+    "chain": {
+      "sq_pip_1": {
+        "n": 0,
+        "kills": {},
+        "done": true
+      },
+      "sq_pip_2": {
+        "n": 1,
+        "kills": {},
+        "done": true,
+        "contacts": {
+          "npc_pip-3": true
+        }
+      },
+      "sq_pip_3": {
+        "n": 0,
+        "kills": {},
+        "done": true
+      }
+    },
+    "bagReward": 1,
+    "unlocked": true,
+    "history": "Remessa expressa entregue · 4 ouro líquidos."
+  },
+  {
+    "action": "Após reabrir",
+    "seconds": 111,
+    "day": 3,
+    "hour": 9.999999999999993,
+    "scene": "town",
+    "friend": 51,
+    "gold": 523,
+    "wood": 6,
+    "shipment": {},
+    "chain": {
+      "sq_pip_1": {
+        "n": 0,
+        "kills": {},
+        "done": true
+      },
+      "sq_pip_2": {
+        "n": 1,
+        "kills": {},
+        "done": true,
+        "contacts": {
+          "npc_pip-3": true
+        }
+      },
+      "sq_pip_3": {
+        "n": 0,
+        "kills": {},
+        "done": true
+      }
+    },
+    "bagReward": 1,
+    "unlocked": true,
+    "history": "Remessa expressa entregue · 4 ouro líquidos."
+  }
+]

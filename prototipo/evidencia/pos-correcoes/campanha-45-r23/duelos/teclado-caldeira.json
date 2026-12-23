@@ -1,0 +1,27 @@
+{
+  "mode": "caldeira",
+  "initial": {
+    "t": 0,
+    "foe": 483,
+    "ward": false,
+    "hot": false,
+    "exposed": 0,
+    "kills": 1
+  },
+  "overheated": {
+    "t": 25.009700000096927,
+    "foe": 483,
+    "ward": false,
+    "hot": true,
+    "exposed": 4,
+    "kills": 1
+  },
+  "recovered": {
+    "t": 29.061200000076497,
+    "foe": 483,
+    "ward": false,
+    "hot": false,
+    "exposed": 0,
+    "kills": 1
+  }
+}

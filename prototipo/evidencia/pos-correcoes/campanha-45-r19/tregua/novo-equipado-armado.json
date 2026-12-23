@@ -1,0 +1,486 @@
+{
+  "mode": "novo-equipado-armado",
+  "source": "prototipo/evidencia/pos-correcoes/campanha-45-r18/partida-final.json",
+  "steps": [
+    {
+      "action": "Origem",
+      "state": {
+        "scene": "cave",
+        "floor": 80,
+        "run": 77,
+        "hp": 79,
+        "dead": false,
+        "clock": 53155.905900026475,
+        "mana": 17,
+        "energy": 23.41800999882223,
+        "guard": false,
+        "imminent": true,
+        "weapon": "weapon_staff_meteoric",
+        "condition": 36,
+        "potions": 11,
+        "target": null,
+        "crest": 0,
+        "duel": null,
+        "done": false,
+        "members": [],
+        "others": [
+          {
+            "id": "77-80-boss-add22-1",
+            "type": "enemy_abyssal_lurker",
+            "hp": 114,
+            "pack": "",
+            "distance": 61,
+            "sight": true,
+            "uses": 0
+          },
+          {
+            "id": "77-80-boss",
+            "type": "enemy_abyssal_gatekeeper",
+            "hp": 400,
+            "pack": "",
+            "distance": 169,
+            "sight": false,
+            "uses": 23
+          },
+          {
+            "id": "77-80-boss-add20-1",
+            "type": "enemy_abyssal_lurker",
+            "hp": 114,
+            "pack": "",
+            "distance": 174,
+            "sight": false,
+            "uses": 7
+          },
+          {
+            "id": "77-80-boss-add22-0",
+            "type": "enemy_abyssal_lurker",
+            "hp": 114,
+            "pack": "",
+            "distance": 266,
+            "sight": false,
+            "uses": 3
+          },
+          {
+            "id": "77-80-e18",
+            "type": "enemy_whisper_of_veyraath",
+            "hp": 91,
+            "pack": "77-80-b16",
+            "distance": 269,
+            "sight": true,
+            "uses": 0
+          }
+        ],
+        "options": []
+      }
+    },
+    {
+      "action": "Encontro encontrado",
+      "state": {
+        "scene": "cave",
+        "floor": 85,
+        "run": 77,
+        "hp": 79,
+        "dead": false,
+        "clock": 53167.52100002614,
+        "mana": 43,
+        "energy": 45.486699998188044,
+        "guard": false,
+        "imminent": false,
+        "weapon": "weapon_bow_meteoric",
+        "condition": 80,
+        "potions": 11,
+        "target": null,
+        "reach": false,
+        "crest": 0,
+        "duel": null,
+        "done": false,
+        "chief": {
+          "id": "77-85-enemy_goblin_warchief0",
+          "type": "enemy_goblin_warchief",
+          "hp": 656,
+          "pack": "77-85-guarda-goblin",
+          "distance": 677,
+          "sight": false,
+          "uses": 0
+        },
+        "members": [
+          {
+            "id": "77-85-enemy_goblin_warchief0-guarda-0",
+            "type": "enemy_goblin_shredder",
+            "hp": 98,
+            "pack": "77-85-guarda-goblin",
+            "distance": 623,
+            "sight": true,
+            "uses": 0
+          },
+          {
+            "id": "77-85-enemy_goblin_warchief0-guarda-1",
+            "type": "enemy_goblin_grashnaar_scavenger",
+            "hp": 96,
+            "pack": "77-85-guarda-goblin",
+            "distance": 703,
+            "sight": true,
+            "uses": 0
+          },
+          {
+            "id": "77-85-enemy_goblin_warchief0-guarda-2",
+            "type": "enemy_goblin_urudakh_trapper",
+            "hp": 98,
+            "pack": "77-85-guarda-goblin",
+            "distance": 554,
+            "sight": true,
+            "uses": 0
+          },
+          {
+            "id": "77-85-enemy_goblin_warchief0-guarda-3",
+            "type": "enemy_goblin_shredder",
+            "hp": 98,
+            "pack": "77-85-guarda-goblin",
+            "distance": 579,
+            "sight": true,
+            "uses": 0
+          },
+          {
+            "id": "77-85-enemy_goblin_warchief0-guarda-4",
+            "type": "enemy_goblin_grashnaar_scavenger",
+            "hp": 96,
+            "pack": "77-85-guarda-goblin",
+            "distance": 510,
+            "sight": true,
+            "uses": 0
+          },
+          {
+            "id": "77-85-enemy_goblin_warchief0-guarda-5",
+            "type": "enemy_goblin_shaman",
+            "hp": 98,
+            "pack": "77-85-guarda-goblin",
+            "distance": 420,
+            "sight": true,
+            "uses": 0
+          }
+        ],
+        "others": [
+          {
+            "id": "77-85-e58",
+            "type": "enemy_ninrorin_echo_shade",
+            "hp": 107,
+            "pack": "77-85-b57",
+            "distance": 329,
+            "sight": true,
+            "uses": 0
+          },
+          {
+            "id": "77-85-e50",
+            "type": "enemy_ninrorin_echo_shade",
+            "hp": 107,
+            "pack": "77-85-b46",
+            "distance": 333,
+            "sight": true,
+            "uses": 0
+          },
+          {
+            "id": "77-85-e27",
+            "type": "enemy_abyssal_riftstalker",
+            "hp": 107,
+            "pack": "77-85-b25",
+            "distance": 338,
+            "sight": true,
+            "uses": 0
+          },
+          {
+            "id": "77-85-e48",
+            "type": "enemy_ninrorin_echo_shade",
+            "hp": 107,
+            "pack": "77-85-b46",
+            "distance": 368,
+            "sight": false,
+            "uses": 0
+          },
+          {
+            "id": "77-85-e60",
+            "type": "enemy_ninrorin_echo_shade",
+            "hp": 107,
+            "pack": "77-85-b57",
+            "distance": 369,
+            "sight": false,
+            "uses": 0
+          }
+        ],
+        "options": []
+      }
+    },
+    {
+      "action": "Chefe ao alcance",
+      "state": {
+        "scene": "cave",
+        "floor": 85,
+        "run": 77,
+        "hp": 46,
+        "dead": false,
+        "clock": 53205.67120002608,
+        "mana": 105,
+        "energy": 48.84685999877456,
+        "guard": false,
+        "imminent": false,
+        "weapon": "weapon_bow_meteoric",
+        "condition": 80,
+        "potions": 0,
+        "target": null,
+        "reach": false,
+        "crest": 0,
+        "duel": null,
+        "done": false,
+        "chief": {
+          "id": "77-85-enemy_goblin_warchief0",
+          "type": "enemy_goblin_warchief",
+          "hp": 656,
+          "pack": "77-85-guarda-goblin",
+          "distance": 135,
+          "sight": false,
+          "uses": 0
+        },
+        "members": [
+          {
+            "id": "77-85-enemy_goblin_warchief0-guarda-0",
+            "type": "enemy_goblin_shredder",
+            "hp": 98,
+            "pack": "77-85-guarda-goblin",
+            "distance": 56,
+            "sight": false,
+            "uses": 2
+          },
+          {
+            "id": "77-85-enemy_goblin_warchief0-guarda-1",
+            "type": "enemy_goblin_grashnaar_scavenger",
+            "hp": 96,
+            "pack": "77-85-guarda-goblin",
+            "distance": 37,
+            "sight": true,
+            "uses": 12
+          },
+          {
+            "id": "77-85-enemy_goblin_warchief0-guarda-2",
+            "type": "enemy_goblin_urudakh_trapper",
+            "hp": 98,
+            "pack": "77-85-guarda-goblin",
+            "distance": 51,
+            "sight": true,
+            "uses": 2
+          },
+          {
+            "id": "77-85-enemy_goblin_warchief0-guarda-3",
+            "type": "enemy_goblin_shredder",
+            "hp": 98,
+            "pack": "77-85-guarda-goblin",
+            "distance": 100,
+            "sight": false,
+            "uses": 1
+          },
+          {
+            "id": "77-85-enemy_goblin_warchief0-guarda-4",
+            "type": "enemy_goblin_grashnaar_scavenger",
+            "hp": 96,
+            "pack": "77-85-guarda-goblin",
+            "distance": 41,
+            "sight": true,
+            "uses": 12
+          },
+          {
+            "id": "77-85-enemy_goblin_warchief0-guarda-5",
+            "type": "enemy_goblin_shaman",
+            "hp": 98,
+            "pack": "77-85-guarda-goblin",
+            "distance": 68,
+            "sight": true,
+            "uses": 3
+          }
+        ],
+        "others": [
+          {
+            "id": "77-85-e28",
+            "type": "enemy_abyssal_riftstalker",
+            "hp": 107,
+            "pack": "77-85-b25",
+            "distance": 48,
+            "sight": true,
+            "uses": 15
+          },
+          {
+            "id": "77-85-e26",
+            "type": "enemy_abyssal_riftstalker",
+            "hp": 107,
+            "pack": "77-85-b25",
+            "distance": 54,
+            "sight": true,
+            "uses": 4
+          },
+          {
+            "id": "77-85-e48",
+            "type": "enemy_ninrorin_echo_shade",
+            "hp": 107,
+            "pack": "77-85-b46",
+            "distance": 58,
+            "sight": false,
+            "uses": 2
+          },
+          {
+            "id": "77-85-e27",
+            "type": "enemy_abyssal_riftstalker",
+            "hp": 107,
+            "pack": "77-85-b25",
+            "distance": 64,
+            "sight": true,
+            "uses": 5
+          },
+          {
+            "id": "77-85-e25",
+            "type": "enemy_abyssal_riftstalker",
+            "hp": 134,
+            "pack": "77-85-b25",
+            "distance": 95,
+            "sight": true,
+            "uses": 4
+          }
+        ],
+        "options": []
+      }
+    },
+    {
+      "action": "Interrupção",
+      "state": {
+        "scene": "cave",
+        "floor": 85,
+        "run": 77,
+        "hp": 0,
+        "dead": true,
+        "clock": 53217.2197000261,
+        "mana": 130,
+        "energy": 70.78900999877456,
+        "guard": false,
+        "imminent": true,
+        "weapon": null,
+        "potions": 0,
+        "target": null,
+        "reach": false,
+        "crest": 0,
+        "duel": null,
+        "done": false,
+        "chief": {
+          "id": "77-85-enemy_goblin_warchief0",
+          "type": "enemy_goblin_warchief",
+          "hp": 656,
+          "pack": "77-85-guarda-goblin",
+          "distance": 135,
+          "sight": false,
+          "uses": 0
+        },
+        "members": [
+          {
+            "id": "77-85-enemy_goblin_warchief0-guarda-0",
+            "type": "enemy_goblin_shredder",
+            "hp": 98,
+            "pack": "77-85-guarda-goblin",
+            "distance": 56,
+            "sight": false,
+            "uses": 2
+          },
+          {
+            "id": "77-85-enemy_goblin_warchief0-guarda-1",
+            "type": "enemy_goblin_grashnaar_scavenger",
+            "hp": 96,
+            "pack": "77-85-guarda-goblin",
+            "distance": 37,
+            "sight": true,
+            "uses": 17
+          },
+          {
+            "id": "77-85-enemy_goblin_warchief0-guarda-2",
+            "type": "enemy_goblin_urudakh_trapper",
+            "hp": 98,
+            "pack": "77-85-guarda-goblin",
+            "distance": 51,
+            "sight": true,
+            "uses": 2
+          },
+          {
+            "id": "77-85-enemy_goblin_warchief0-guarda-3",
+            "type": "enemy_goblin_shredder",
+            "hp": 98,
+            "pack": "77-85-guarda-goblin",
+            "distance": 100,
+            "sight": false,
+            "uses": 1
+          },
+          {
+            "id": "77-85-enemy_goblin_warchief0-guarda-4",
+            "type": "enemy_goblin_grashnaar_scavenger",
+            "hp": 96,
+            "pack": "77-85-guarda-goblin",
+            "distance": 41,
+            "sight": true,
+            "uses": 17
+          },
+          {
+            "id": "77-85-enemy_goblin_warchief0-guarda-5",
+            "type": "enemy_goblin_shaman",
+            "hp": 98,
+            "pack": "77-85-guarda-goblin",
+            "distance": 68,
+            "sight": true,
+            "uses": 3
+          }
+        ],
+        "others": [
+          {
+            "id": "77-85-e28",
+            "type": "enemy_abyssal_riftstalker",
+            "hp": 107,
+            "pack": "77-85-b25",
+            "distance": 48,
+            "sight": true,
+            "uses": 21
+          },
+          {
+            "id": "77-85-e26",
+            "type": "enemy_abyssal_riftstalker",
+            "hp": 107,
+            "pack": "77-85-b25",
+            "distance": 54,
+            "sight": true,
+            "uses": 4
+          },
+          {
+            "id": "77-85-e48",
+            "type": "enemy_ninrorin_echo_shade",
+            "hp": 107,
+            "pack": "77-85-b46",
+            "distance": 58,
+            "sight": false,
+            "uses": 2
+          },
+          {
+            "id": "77-85-e27",
+            "type": "enemy_abyssal_riftstalker",
+            "hp": 107,
+            "pack": "77-85-b25",
+            "distance": 64,
+            "sight": true,
+            "uses": 5
+          },
+          {
+            "id": "77-85-e25",
+            "type": "enemy_abyssal_riftstalker",
+            "hp": 134,
+            "pack": "77-85-b25",
+            "distance": 95,
+            "sight": true,
+            "uses": 4
+          }
+        ],
+        "options": []
+      }
+    }
+  ],
+  "errors": [],
+  "failure": "Condição ausente · [...document.querySelectorAll('#panelBody button:not(.blocked):not(:disabled)')].some(b=>b.firstChild?.textContent.trim()===\"Desafiar o chefe goblin\") ·  bolsa · 783 × Couro, 198 × Corrupted Blackstone Shard, 415 × Fibra e mais 29 tipos de item\n\nVolte ao andar 85 para recolher os pertences ou peça a Anya na Fonte por 30 moedas. O ouro do corpo pode cobrir a taxa.\n\nUma nova derrota substitui estes pertences pelos da próxima queda.\n\nUsar Lágrima da Deusa\nSem lágrima no corpo\nDespertar na Fonte\nNova incursão; os marcos permanecem\nAnotar esta situação · "
+}

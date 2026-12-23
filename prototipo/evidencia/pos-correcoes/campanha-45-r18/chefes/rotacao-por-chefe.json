@@ -1,0 +1,3240 @@
+[
+  {
+    "boss": "enemy_draconic_elder",
+    "family": "staff",
+    "seed": 1492271417,
+    "defend": "rotacao-por-chefe",
+    "guards": 18,
+    "dodges": 18,
+    "potions": 2,
+    "level": 63,
+    "initialLevel": 63,
+    "maxHp": 830,
+    "limits": {
+      "hp": 100,
+      "energy": 100,
+      "mana": 110
+    },
+    "firstDamage": 0.05,
+    "elapsed": 76.45,
+    "ttk": null,
+    "remainingHp": 179,
+    "dead": true,
+    "damageTaken": 100,
+    "casts": 38,
+    "castCounts": {
+      "skill_magic_toxic_cloud": 2,
+      "skill_magic_fire_spark": 6,
+      "arcane_projectile": 16,
+      "skill_magic_ice_bind": 6,
+      "spell_ice_spike": 6,
+      "skill_magic_lightning_chain": 2
+    },
+    "vision": {
+      "lost": 0,
+      "recovered": 0,
+      "routeSteps": 0
+    },
+    "blows": 0,
+    "charged": 0,
+    "breaths": 15,
+    "phases": [
+      1,
+      2,
+      3
+    ],
+    "actions": [
+      {
+        "release": "action_draconic_elder_melee",
+        "phase": 1,
+        "t": 0.55
+      },
+      {
+        "release": "action_draconic_elder_kin_elder_breath",
+        "phase": 1,
+        "t": 3.15
+      },
+      {
+        "release": "action_draconic_elder_kin_elder_breath",
+        "phase": 1,
+        "t": 8.95
+      },
+      {
+        "release": "pounce",
+        "phase": 2,
+        "t": 16.05
+      },
+      {
+        "release": "pounce",
+        "phase": 2,
+        "t": 19.5
+      },
+      {
+        "release": "pounce",
+        "phase": 2,
+        "t": 22.95
+      },
+      {
+        "release": "pounce",
+        "phase": 2,
+        "t": 26.4
+      },
+      {
+        "release": "pounce",
+        "phase": 2,
+        "t": 29.85
+      },
+      {
+        "release": "pounce",
+        "phase": 2,
+        "t": 33.3
+      },
+      {
+        "release": "pounce",
+        "phase": 2,
+        "t": 36.75
+      },
+      {
+        "release": "pounce",
+        "phase": 2,
+        "t": 40.2
+      },
+      {
+        "release": "pounce",
+        "phase": 2,
+        "t": 43.65
+      },
+      {
+        "release": "pounce",
+        "phase": 2,
+        "t": 47.1
+      },
+      {
+        "release": "pounce",
+        "phase": 2,
+        "t": 50.55
+      },
+      {
+        "release": "pounce",
+        "phase": 2,
+        "t": 54
+      },
+      {
+        "release": "pounce",
+        "phase": 2,
+        "t": 57.45
+      },
+      {
+        "release": "action_draconic_elder_special",
+        "phase": 3,
+        "t": 59.3
+      },
+      {
+        "release": "action_draconic_elder_special",
+        "phase": 3,
+        "t": 66.1
+      },
+      {
+        "release": "action_draconic_elder_special",
+        "phase": 3,
+        "t": 72.9
+      }
+    ],
+    "interrupted": 1,
+    "initialIntegrity": 100,
+    "samples": [
+      {
+        "t": 30,
+        "boss": 430,
+        "phase": 2,
+        "uses": 8,
+        "player": 100,
+        "mana": 13,
+        "distance": 28,
+        "visible": true,
+        "otherLiving": 0
+      },
+      {
+        "t": 60,
+        "boss": 270,
+        "phase": 3,
+        "uses": 17,
+        "player": 70,
+        "mana": 7,
+        "distance": 23,
+        "visible": true,
+        "otherLiving": 2
+      }
+    ]
+  },
+  {
+    "boss": "boss_vel_karaum",
+    "family": "staff",
+    "seed": 1492271417,
+    "defend": "rotacao-por-chefe",
+    "guards": 47,
+    "dodges": 47,
+    "potions": 2,
+    "level": 63,
+    "initialLevel": 63,
+    "maxHp": 1100,
+    "limits": {
+      "hp": 100,
+      "energy": 100,
+      "mana": 110
+    },
+    "firstDamage": 0.05,
+    "elapsed": 166.8,
+    "ttk": 166.75,
+    "remainingHp": 0,
+    "dead": false,
+    "damageTaken": 0,
+    "casts": 75,
+    "castCounts": {
+      "skill_magic_lightning_chain": 11,
+      "skill_magic_fire_spark": 29,
+      "arcane_projectile": 35
+    },
+    "vision": {
+      "lost": 0,
+      "recovered": 0,
+      "routeSteps": 0
+    },
+    "blows": 0,
+    "charged": 0,
+    "breaths": 31,
+    "phases": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "actions": [
+      {
+        "release": "beam",
+        "phase": 1,
+        "t": 1.15
+      },
+      {
+        "release": "beam",
+        "phase": 1,
+        "t": 4.75
+      },
+      {
+        "release": "beam",
+        "phase": 1,
+        "t": 8.35
+      },
+      {
+        "release": "beam",
+        "phase": 1,
+        "t": 11.95
+      },
+      {
+        "release": "beam",
+        "phase": 2,
+        "t": 15.55
+      },
+      {
+        "release": "beam",
+        "phase": 2,
+        "t": 19.15
+      },
+      {
+        "release": "beam",
+        "phase": 2,
+        "t": 22.75
+      },
+      {
+        "release": "beam",
+        "phase": 2,
+        "t": 26.35
+      },
+      {
+        "release": "beam",
+        "phase": 2,
+        "t": 29.95
+      },
+      {
+        "release": "beam",
+        "phase": 2,
+        "t": 33.55
+      },
+      {
+        "release": "beam",
+        "phase": 2,
+        "t": 37.15
+      },
+      {
+        "release": "beam",
+        "phase": 2,
+        "t": 40.75
+      },
+      {
+        "release": "beam",
+        "phase": 2,
+        "t": 44.35
+      },
+      {
+        "release": "beam",
+        "phase": 2,
+        "t": 47.95
+      },
+      {
+        "release": "beam",
+        "phase": 2,
+        "t": 51.55
+      },
+      {
+        "release": "beam",
+        "phase": 2,
+        "t": 55.15
+      },
+      {
+        "release": "beam",
+        "phase": 3,
+        "t": 58.75
+      },
+      {
+        "release": "beam",
+        "phase": 3,
+        "t": 62.35
+      },
+      {
+        "release": "beam",
+        "phase": 3,
+        "t": 65.95
+      },
+      {
+        "release": "beam",
+        "phase": 3,
+        "t": 69.55
+      },
+      {
+        "release": "beam",
+        "phase": 3,
+        "t": 73.15
+      },
+      {
+        "release": "beam",
+        "phase": 3,
+        "t": 76.75
+      },
+      {
+        "release": "beam",
+        "phase": 3,
+        "t": 80.35
+      },
+      {
+        "release": "beam",
+        "phase": 3,
+        "t": 83.95
+      },
+      {
+        "release": "beam",
+        "phase": 3,
+        "t": 87.55
+      },
+      {
+        "release": "beam",
+        "phase": 3,
+        "t": 91.15
+      },
+      {
+        "release": "beam",
+        "phase": 3,
+        "t": 94.75
+      },
+      {
+        "release": "beam",
+        "phase": 3,
+        "t": 98.35
+      },
+      {
+        "release": "beam",
+        "phase": 3,
+        "t": 101.95
+      },
+      {
+        "release": "beam",
+        "phase": 3,
+        "t": 105.55
+      },
+      {
+        "release": "beam",
+        "phase": 3,
+        "t": 109.15
+      },
+      {
+        "release": "beam",
+        "phase": 3,
+        "t": 112.75
+      },
+      {
+        "release": "beam",
+        "phase": 4,
+        "t": 116.35
+      },
+      {
+        "release": "beam",
+        "phase": 4,
+        "t": 119.95
+      },
+      {
+        "release": "beam",
+        "phase": 4,
+        "t": 123.55
+      },
+      {
+        "release": "beam",
+        "phase": 4,
+        "t": 127.15
+      },
+      {
+        "release": "beam",
+        "phase": 4,
+        "t": 130.75
+      },
+      {
+        "release": "beam",
+        "phase": 4,
+        "t": 134.35
+      },
+      {
+        "release": "beam",
+        "phase": 4,
+        "t": 137.95
+      },
+      {
+        "release": "beam",
+        "phase": 4,
+        "t": 141.55
+      },
+      {
+        "release": "beam",
+        "phase": 4,
+        "t": 145.15
+      },
+      {
+        "release": "beam",
+        "phase": 4,
+        "t": 148.75
+      },
+      {
+        "release": "beam",
+        "phase": 4,
+        "t": 152.35
+      },
+      {
+        "release": "beam",
+        "phase": 4,
+        "t": 155.95
+      },
+      {
+        "release": "beam",
+        "phase": 4,
+        "t": 159.55
+      },
+      {
+        "release": "beam",
+        "phase": 4,
+        "t": 163.15
+      },
+      {
+        "release": "beam",
+        "phase": 4,
+        "t": 166.75
+      }
+    ],
+    "interrupted": 0,
+    "initialIntegrity": 100,
+    "finalIntegrity": 100,
+    "samples": [
+      {
+        "t": 30,
+        "boss": 701,
+        "phase": 2,
+        "uses": 9,
+        "player": 100,
+        "mana": 17,
+        "distance": 189,
+        "visible": true,
+        "otherLiving": 0
+      },
+      {
+        "t": 60,
+        "boss": 541,
+        "phase": 3,
+        "uses": 17,
+        "player": 100,
+        "mana": 7,
+        "distance": 145,
+        "visible": true,
+        "otherLiving": 0
+      },
+      {
+        "t": 90,
+        "boss": 390,
+        "phase": 3,
+        "uses": 25,
+        "player": 100,
+        "mana": 6,
+        "distance": 145,
+        "visible": true,
+        "otherLiving": 0
+      },
+      {
+        "t": 120,
+        "boss": 265,
+        "phase": 4,
+        "uses": 34,
+        "player": 100,
+        "mana": 16,
+        "distance": 172,
+        "visible": true,
+        "otherLiving": 0
+      },
+      {
+        "t": 150,
+        "boss": 96,
+        "phase": 4,
+        "uses": 42,
+        "player": 100,
+        "mana": 5,
+        "distance": 165,
+        "visible": true,
+        "otherLiving": 0
+      }
+    ]
+  },
+  {
+    "boss": "boss_cindrathel",
+    "family": "staff",
+    "seed": 1492271417,
+    "defend": "rotacao-por-chefe",
+    "guards": 52,
+    "dodges": 52,
+    "potions": 2,
+    "level": 63,
+    "initialLevel": 63,
+    "maxHp": 1150,
+    "limits": {
+      "hp": 100,
+      "energy": 100,
+      "mana": 110
+    },
+    "firstDamage": 0.05,
+    "elapsed": 151.05,
+    "ttk": 151,
+    "remainingHp": 0,
+    "dead": false,
+    "damageTaken": 6,
+    "casts": 82,
+    "castCounts": {
+      "skill_magic_toxic_cloud": 3,
+      "skill_magic_fire_spark": 22,
+      "arcane_projectile": 57
+    },
+    "vision": {
+      "lost": 0,
+      "recovered": 0,
+      "routeSteps": 0
+    },
+    "mirror": {
+      "tree": "magic",
+      "weapon": "weapon_staff_meteoric",
+      "skills": [
+        "skill_magic_toxic_cloud",
+        "skill_magic_lightning_chain",
+        "skill_magic_ice_bind",
+        "skill_magic_fire_spark"
+      ],
+      "phases": 4,
+      "move": "echoSpell",
+      "power": 8
+    },
+    "blows": 0,
+    "charged": 0,
+    "breaths": 27,
+    "phases": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "actions": [
+      {
+        "release": "echoSpell",
+        "phase": 1,
+        "t": 2.9
+      },
+      {
+        "release": "echoSpell",
+        "phase": 1,
+        "t": 5.8
+      },
+      {
+        "release": "echoSpell",
+        "phase": 1,
+        "t": 8.7
+      },
+      {
+        "release": "echoSpell",
+        "phase": 1,
+        "t": 11.6
+      },
+      {
+        "release": "echoSpell",
+        "phase": 2,
+        "t": 14.5
+      },
+      {
+        "release": "echoSpell",
+        "phase": 2,
+        "t": 17.4
+      },
+      {
+        "release": "echoSpell",
+        "phase": 2,
+        "t": 20.3
+      },
+      {
+        "release": "echoSpell",
+        "phase": 2,
+        "t": 23.2
+      },
+      {
+        "release": "echoSpell",
+        "phase": 2,
+        "t": 26.1
+      },
+      {
+        "release": "echoSpell",
+        "phase": 2,
+        "t": 29
+      },
+      {
+        "release": "echoSpell",
+        "phase": 2,
+        "t": 31.9
+      },
+      {
+        "release": "echoSpell",
+        "phase": 2,
+        "t": 34.8
+      },
+      {
+        "release": "echoSpell",
+        "phase": 2,
+        "t": 37.7
+      },
+      {
+        "release": "echoSpell",
+        "phase": 2,
+        "t": 40.6
+      },
+      {
+        "release": "echoSpell",
+        "phase": 2,
+        "t": 43.5
+      },
+      {
+        "release": "echoSpell",
+        "phase": 2,
+        "t": 46.4
+      },
+      {
+        "release": "echoSpell",
+        "phase": 3,
+        "t": 49.3
+      },
+      {
+        "release": "echoSpell",
+        "phase": 3,
+        "t": 52.2
+      },
+      {
+        "release": "echoSpell",
+        "phase": 3,
+        "t": 55.1
+      },
+      {
+        "release": "echoSpell",
+        "phase": 3,
+        "t": 58
+      },
+      {
+        "release": "echoSpell",
+        "phase": 3,
+        "t": 60.9
+      },
+      {
+        "release": "echoSpell",
+        "phase": 3,
+        "t": 63.8
+      },
+      {
+        "release": "echoSpell",
+        "phase": 3,
+        "t": 66.7
+      },
+      {
+        "release": "echoSpell",
+        "phase": 3,
+        "t": 69.6
+      },
+      {
+        "release": "echoSpell",
+        "phase": 3,
+        "t": 72.5
+      },
+      {
+        "release": "echoSpell",
+        "phase": 3,
+        "t": 75.4
+      },
+      {
+        "release": "echoSpell",
+        "phase": 3,
+        "t": 78.3
+      },
+      {
+        "release": "echoSpell",
+        "phase": 3,
+        "t": 81.2
+      },
+      {
+        "release": "echoSpell",
+        "phase": 3,
+        "t": 84.1
+      },
+      {
+        "release": "echoSpell",
+        "phase": 3,
+        "t": 87
+      },
+      {
+        "release": "echoSpell",
+        "phase": 3,
+        "t": 89.9
+      },
+      {
+        "release": "echoSpell",
+        "phase": 3,
+        "t": 92.8
+      },
+      {
+        "release": "echoSpell",
+        "phase": 3,
+        "t": 95.7
+      },
+      {
+        "release": "echoSpell",
+        "phase": 3,
+        "t": 98.6
+      },
+      {
+        "release": "echoSpell",
+        "phase": 4,
+        "t": 101.5
+      },
+      {
+        "release": "echoSpell",
+        "phase": 4,
+        "t": 104.4
+      },
+      {
+        "release": "echoSpell",
+        "phase": 4,
+        "t": 107.3
+      },
+      {
+        "release": "echoSpell",
+        "phase": 4,
+        "t": 110.2
+      },
+      {
+        "release": "echoSpell",
+        "phase": 4,
+        "t": 113.1
+      },
+      {
+        "release": "echoSpell",
+        "phase": 4,
+        "t": 116
+      },
+      {
+        "release": "echoSpell",
+        "phase": 4,
+        "t": 118.9
+      },
+      {
+        "release": "echoSpell",
+        "phase": 4,
+        "t": 121.8
+      },
+      {
+        "release": "echoSpell",
+        "phase": 4,
+        "t": 124.7
+      },
+      {
+        "release": "echoSpell",
+        "phase": 4,
+        "t": 127.6
+      },
+      {
+        "release": "echoSpell",
+        "phase": 4,
+        "t": 130.5
+      },
+      {
+        "release": "echoSpell",
+        "phase": 4,
+        "t": 133.4
+      },
+      {
+        "release": "echoSpell",
+        "phase": 4,
+        "t": 136.3
+      },
+      {
+        "release": "echoSpell",
+        "phase": 4,
+        "t": 139.2
+      },
+      {
+        "release": "echoSpell",
+        "phase": 4,
+        "t": 142.1
+      },
+      {
+        "release": "echoSpell",
+        "phase": 4,
+        "t": 145
+      },
+      {
+        "release": "echoSpell",
+        "phase": 4,
+        "t": 147.9
+      },
+      {
+        "release": "echoSpell",
+        "phase": 4,
+        "t": 150.8
+      }
+    ],
+    "interrupted": 0,
+    "initialIntegrity": 100,
+    "finalIntegrity": 100,
+    "samples": [
+      {
+        "t": 30,
+        "boss": 669,
+        "phase": 2,
+        "uses": 10,
+        "player": 94,
+        "mana": 3,
+        "distance": 145,
+        "visible": true,
+        "otherLiving": 0
+      },
+      {
+        "t": 60,
+        "boss": 510,
+        "phase": 3,
+        "uses": 20,
+        "player": 94,
+        "mana": 5,
+        "distance": 145,
+        "visible": true,
+        "otherLiving": 0
+      },
+      {
+        "t": 90,
+        "boss": 351,
+        "phase": 3,
+        "uses": 31,
+        "player": 94,
+        "mana": 8,
+        "distance": 145,
+        "visible": true,
+        "otherLiving": 0
+      },
+      {
+        "t": 120,
+        "boss": 178,
+        "phase": 4,
+        "uses": 41,
+        "player": 94,
+        "mana": 2,
+        "distance": 145,
+        "visible": true,
+        "otherLiving": 0
+      },
+      {
+        "t": 150,
+        "boss": 9,
+        "phase": 4,
+        "uses": 51,
+        "player": 94,
+        "mana": 5,
+        "distance": 145,
+        "visible": true,
+        "otherLiving": 0
+      }
+    ]
+  },
+  {
+    "boss": "boss_archivist_of_silence",
+    "family": "staff",
+    "seed": 1492271417,
+    "defend": "rotacao-por-chefe",
+    "guards": 23,
+    "dodges": 23,
+    "potions": 2,
+    "level": 63,
+    "initialLevel": 63,
+    "maxHp": 1040,
+    "limits": {
+      "hp": 100,
+      "energy": 100,
+      "mana": 110
+    },
+    "firstDamage": 0.05,
+    "elapsed": 121.2,
+    "ttk": 121.15,
+    "remainingHp": 0,
+    "dead": false,
+    "damageTaken": 8,
+    "casts": 65,
+    "castCounts": {
+      "skill_magic_toxic_cloud": 8,
+      "skill_magic_fire_spark": 20,
+      "arcane_projectile": 37
+    },
+    "vision": {
+      "lost": 0,
+      "recovered": 0,
+      "routeSteps": 0
+    },
+    "blows": 0,
+    "charged": 0,
+    "breaths": 24,
+    "phases": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "actions": [
+      {
+        "release": "litany",
+        "phase": 1,
+        "t": 3.45
+      },
+      {
+        "release": "litany",
+        "phase": 1,
+        "t": 8.7
+      },
+      {
+        "release": "litany",
+        "phase": 1,
+        "t": 13.95
+      },
+      {
+        "release": "litany",
+        "phase": 1,
+        "t": 19.2
+      },
+      {
+        "release": "litany",
+        "phase": 2,
+        "t": 24.45
+      },
+      {
+        "release": "litany",
+        "phase": 2,
+        "t": 29.7
+      },
+      {
+        "release": "litany",
+        "phase": 2,
+        "t": 34.95
+      },
+      {
+        "release": "litany",
+        "phase": 3,
+        "t": 40.2
+      },
+      {
+        "release": "litany",
+        "phase": 3,
+        "t": 45.45
+      },
+      {
+        "release": "litany",
+        "phase": 3,
+        "t": 50.7
+      },
+      {
+        "release": "litany",
+        "phase": 3,
+        "t": 55.95
+      },
+      {
+        "release": "litany",
+        "phase": 3,
+        "t": 61.2
+      },
+      {
+        "release": "litany",
+        "phase": 3,
+        "t": 66.45
+      },
+      {
+        "release": "litany",
+        "phase": 3,
+        "t": 71.7
+      },
+      {
+        "release": "litany",
+        "phase": 3,
+        "t": 76.95
+      },
+      {
+        "release": "litany",
+        "phase": 4,
+        "t": 82.2
+      },
+      {
+        "release": "litany",
+        "phase": 4,
+        "t": 87.45
+      },
+      {
+        "release": "litany",
+        "phase": 4,
+        "t": 92.7
+      },
+      {
+        "release": "litany",
+        "phase": 4,
+        "t": 97.95
+      },
+      {
+        "release": "litany",
+        "phase": 4,
+        "t": 103.2
+      },
+      {
+        "release": "litany",
+        "phase": 4,
+        "t": 108.45
+      },
+      {
+        "release": "litany",
+        "phase": 4,
+        "t": 113.7
+      },
+      {
+        "release": "litany",
+        "phase": 4,
+        "t": 118.95
+      }
+    ],
+    "interrupted": 0,
+    "initialIntegrity": 100,
+    "finalIntegrity": 100,
+    "samples": [
+      {
+        "t": 30,
+        "boss": 619,
+        "phase": 2,
+        "uses": 6,
+        "player": 92,
+        "mana": 29,
+        "distance": 145,
+        "visible": true,
+        "otherLiving": 0
+      },
+      {
+        "t": 60,
+        "boss": 373,
+        "phase": 3,
+        "uses": 11,
+        "player": 92,
+        "mana": 8,
+        "distance": 145,
+        "visible": true,
+        "otherLiving": 0
+      },
+      {
+        "t": 90,
+        "boss": 186,
+        "phase": 4,
+        "uses": 17,
+        "player": 92,
+        "mana": 3,
+        "distance": 145,
+        "visible": true,
+        "otherLiving": 0
+      },
+      {
+        "t": 120,
+        "boss": 6,
+        "phase": 4,
+        "uses": 23,
+        "player": 92,
+        "mana": 5,
+        "distance": 145,
+        "visible": true,
+        "otherLiving": 0
+      }
+    ]
+  },
+  {
+    "boss": "enemy_draconic_elder",
+    "family": "staff",
+    "seed": 1377371928,
+    "defend": "rotacao-por-chefe",
+    "guards": 17,
+    "dodges": 17,
+    "potions": 2,
+    "level": 63,
+    "initialLevel": 63,
+    "maxHp": 830,
+    "limits": {
+      "hp": 100,
+      "energy": 100,
+      "mana": 110
+    },
+    "firstDamage": 0.05,
+    "elapsed": 69.65,
+    "ttk": null,
+    "remainingHp": 202,
+    "dead": true,
+    "damageTaken": 100,
+    "casts": 37,
+    "castCounts": {
+      "skill_magic_toxic_cloud": 2,
+      "skill_magic_fire_spark": 6,
+      "arcane_projectile": 16,
+      "skill_magic_ice_bind": 6,
+      "spell_ice_spike": 6,
+      "skill_magic_lightning_chain": 1
+    },
+    "vision": {
+      "lost": 2,
+      "recovered": 2,
+      "routeSteps": 3
+    },
+    "blows": 0,
+    "charged": 0,
+    "breaths": 14,
+    "phases": [
+      1,
+      2,
+      3
+    ],
+    "actions": [
+      {
+        "release": "action_draconic_elder_melee",
+        "phase": 1,
+        "t": 0.55
+      },
+      {
+        "release": "action_draconic_elder_kin_elder_breath",
+        "phase": 1,
+        "t": 3.15
+      },
+      {
+        "release": "action_draconic_elder_kin_elder_breath",
+        "phase": 1,
+        "t": 8.95
+      },
+      {
+        "release": "pounce",
+        "phase": 2,
+        "t": 16.05
+      },
+      {
+        "release": "pounce",
+        "phase": 2,
+        "t": 19.5
+      },
+      {
+        "release": "pounce",
+        "phase": 2,
+        "t": 22.95
+      },
+      {
+        "release": "pounce",
+        "phase": 2,
+        "t": 26.4
+      },
+      {
+        "release": "pounce",
+        "phase": 2,
+        "t": 29.85
+      },
+      {
+        "release": "pounce",
+        "phase": 2,
+        "t": 33.3
+      },
+      {
+        "release": "pounce",
+        "phase": 2,
+        "t": 36.75
+      },
+      {
+        "release": "pounce",
+        "phase": 2,
+        "t": 40.2
+      },
+      {
+        "release": "pounce",
+        "phase": 2,
+        "t": 43.65
+      },
+      {
+        "release": "pounce",
+        "phase": 2,
+        "t": 47.1
+      },
+      {
+        "release": "pounce",
+        "phase": 2,
+        "t": 50.55
+      },
+      {
+        "release": "pounce",
+        "phase": 2,
+        "t": 54
+      },
+      {
+        "release": "pounce",
+        "phase": 2,
+        "t": 57.45
+      },
+      {
+        "release": "action_draconic_elder_special",
+        "phase": 3,
+        "t": 59.3
+      },
+      {
+        "release": "action_draconic_elder_special",
+        "phase": 3,
+        "t": 66.1
+      }
+    ],
+    "interrupted": 1,
+    "initialIntegrity": 100,
+    "samples": [
+      {
+        "t": 30,
+        "boss": 415,
+        "phase": 2,
+        "uses": 8,
+        "player": 96,
+        "mana": 13,
+        "distance": 62,
+        "visible": true,
+        "otherLiving": 0
+      },
+      {
+        "t": 60,
+        "boss": 268,
+        "phase": 3,
+        "uses": 17,
+        "player": 66,
+        "mana": 7,
+        "distance": 18,
+        "visible": true,
+        "otherLiving": 2
+      }
+    ]
+  },
+  {
+    "boss": "boss_vel_karaum",
+    "family": "staff",
+    "seed": 1377371928,
+    "defend": "rotacao-por-chefe",
+    "guards": 47,
+    "dodges": 47,
+    "potions": 2,
+    "level": 63,
+    "initialLevel": 63,
+    "maxHp": 1100,
+    "limits": {
+      "hp": 100,
+      "energy": 100,
+      "mana": 110
+    },
+    "firstDamage": 0.05,
+    "elapsed": 166.8,
+    "ttk": 166.75,
+    "remainingHp": 0,
+    "dead": false,
+    "damageTaken": 0,
+    "casts": 75,
+    "castCounts": {
+      "skill_magic_lightning_chain": 11,
+      "skill_magic_fire_spark": 29,
+      "arcane_projectile": 35
+    },
+    "vision": {
+      "lost": 0,
+      "recovered": 0,
+      "routeSteps": 0
+    },
+    "blows": 0,
+    "charged": 0,
+    "breaths": 31,
+    "phases": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "actions": [
+      {
+        "release": "beam",
+        "phase": 1,
+        "t": 1.15
+      },
+      {
+        "release": "beam",
+        "phase": 1,
+        "t": 4.75
+      },
+      {
+        "release": "beam",
+        "phase": 1,
+        "t": 8.35
+      },
+      {
+        "release": "beam",
+        "phase": 1,
+        "t": 11.95
+      },
+      {
+        "release": "beam",
+        "phase": 2,
+        "t": 15.55
+      },
+      {
+        "release": "beam",
+        "phase": 2,
+        "t": 19.15
+      },
+      {
+        "release": "beam",
+        "phase": 2,
+        "t": 22.75
+      },
+      {
+        "release": "beam",
+        "phase": 2,
+        "t": 26.35
+      },
+      {
+        "release": "beam",
+        "phase": 2,
+        "t": 29.95
+      },
+      {
+        "release": "beam",
+        "phase": 2,
+        "t": 33.55
+      },
+      {
+        "release": "beam",
+        "phase": 2,
+        "t": 37.15
+      },
+      {
+        "release": "beam",
+        "phase": 2,
+        "t": 40.75
+      },
+      {
+        "release": "beam",
+        "phase": 2,
+        "t": 44.35
+      },
+      {
+        "release": "beam",
+        "phase": 2,
+        "t": 47.95
+      },
+      {
+        "release": "beam",
+        "phase": 2,
+        "t": 51.55
+      },
+      {
+        "release": "beam",
+        "phase": 2,
+        "t": 55.15
+      },
+      {
+        "release": "beam",
+        "phase": 3,
+        "t": 58.75
+      },
+      {
+        "release": "beam",
+        "phase": 3,
+        "t": 62.35
+      },
+      {
+        "release": "beam",
+        "phase": 3,
+        "t": 65.95
+      },
+      {
+        "release": "beam",
+        "phase": 3,
+        "t": 69.55
+      },
+      {
+        "release": "beam",
+        "phase": 3,
+        "t": 73.15
+      },
+      {
+        "release": "beam",
+        "phase": 3,
+        "t": 76.75
+      },
+      {
+        "release": "beam",
+        "phase": 3,
+        "t": 80.35
+      },
+      {
+        "release": "beam",
+        "phase": 3,
+        "t": 83.95
+      },
+      {
+        "release": "beam",
+        "phase": 3,
+        "t": 87.55
+      },
+      {
+        "release": "beam",
+        "phase": 3,
+        "t": 91.15
+      },
+      {
+        "release": "beam",
+        "phase": 3,
+        "t": 94.75
+      },
+      {
+        "release": "beam",
+        "phase": 3,
+        "t": 98.35
+      },
+      {
+        "release": "beam",
+        "phase": 3,
+        "t": 101.95
+      },
+      {
+        "release": "beam",
+        "phase": 3,
+        "t": 105.55
+      },
+      {
+        "release": "beam",
+        "phase": 3,
+        "t": 109.15
+      },
+      {
+        "release": "beam",
+        "phase": 4,
+        "t": 112.75
+      },
+      {
+        "release": "beam",
+        "phase": 4,
+        "t": 116.35
+      },
+      {
+        "release": "beam",
+        "phase": 4,
+        "t": 119.95
+      },
+      {
+        "release": "beam",
+        "phase": 4,
+        "t": 123.55
+      },
+      {
+        "release": "beam",
+        "phase": 4,
+        "t": 127.15
+      },
+      {
+        "release": "beam",
+        "phase": 4,
+        "t": 130.75
+      },
+      {
+        "release": "beam",
+        "phase": 4,
+        "t": 134.35
+      },
+      {
+        "release": "beam",
+        "phase": 4,
+        "t": 137.95
+      },
+      {
+        "release": "beam",
+        "phase": 4,
+        "t": 141.55
+      },
+      {
+        "release": "beam",
+        "phase": 4,
+        "t": 145.15
+      },
+      {
+        "release": "beam",
+        "phase": 4,
+        "t": 148.75
+      },
+      {
+        "release": "beam",
+        "phase": 4,
+        "t": 152.35
+      },
+      {
+        "release": "beam",
+        "phase": 4,
+        "t": 155.95
+      },
+      {
+        "release": "beam",
+        "phase": 4,
+        "t": 159.55
+      },
+      {
+        "release": "beam",
+        "phase": 4,
+        "t": 163.15
+      },
+      {
+        "release": "beam",
+        "phase": 4,
+        "t": 166.75
+      }
+    ],
+    "interrupted": 0,
+    "initialIntegrity": 100,
+    "finalIntegrity": 100,
+    "samples": [
+      {
+        "t": 30,
+        "boss": 701,
+        "phase": 2,
+        "uses": 9,
+        "player": 100,
+        "mana": 17,
+        "distance": 170,
+        "visible": true,
+        "otherLiving": 0
+      },
+      {
+        "t": 60,
+        "boss": 541,
+        "phase": 3,
+        "uses": 17,
+        "player": 100,
+        "mana": 7,
+        "distance": 145,
+        "visible": true,
+        "otherLiving": 0
+      },
+      {
+        "t": 90,
+        "boss": 384,
+        "phase": 3,
+        "uses": 25,
+        "player": 100,
+        "mana": 6,
+        "distance": 145,
+        "visible": true,
+        "otherLiving": 0
+      },
+      {
+        "t": 120,
+        "boss": 259,
+        "phase": 4,
+        "uses": 34,
+        "player": 100,
+        "mana": 16,
+        "distance": 171,
+        "visible": true,
+        "otherLiving": 0
+      },
+      {
+        "t": 150,
+        "boss": 90,
+        "phase": 4,
+        "uses": 42,
+        "player": 100,
+        "mana": 5,
+        "distance": 145,
+        "visible": true,
+        "otherLiving": 0
+      }
+    ]
+  },
+  {
+    "boss": "boss_cindrathel",
+    "family": "staff",
+    "seed": 1377371928,
+    "defend": "rotacao-por-chefe",
+    "guards": 51,
+    "dodges": 51,
+    "potions": 2,
+    "level": 63,
+    "initialLevel": 63,
+    "maxHp": 1150,
+    "limits": {
+      "hp": 100,
+      "energy": 100,
+      "mana": 110
+    },
+    "firstDamage": 0.05,
+    "elapsed": 148.2,
+    "ttk": 148.15,
+    "remainingHp": 0,
+    "dead": false,
+    "damageTaken": 6,
+    "casts": 81,
+    "castCounts": {
+      "skill_magic_toxic_cloud": 3,
+      "skill_magic_fire_spark": 21,
+      "arcane_projectile": 57
+    },
+    "vision": {
+      "lost": 0,
+      "recovered": 0,
+      "routeSteps": 0
+    },
+    "mirror": {
+      "tree": "magic",
+      "weapon": "weapon_staff_meteoric",
+      "skills": [
+        "skill_magic_toxic_cloud",
+        "skill_magic_lightning_chain",
+        "skill_magic_ice_bind",
+        "skill_magic_fire_spark"
+      ],
+      "phases": 4,
+      "move": "echoSpell",
+      "power": 8
+    },
+    "blows": 0,
+    "charged": 0,
+    "breaths": 26,
+    "phases": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "actions": [
+      {
+        "release": "echoSpell",
+        "phase": 1,
+        "t": 2.9
+      },
+      {
+        "release": "echoSpell",
+        "phase": 1,
+        "t": 5.8
+      },
+      {
+        "release": "echoSpell",
+        "phase": 1,
+        "t": 8.7
+      },
+      {
+        "release": "echoSpell",
+        "phase": 1,
+        "t": 11.6
+      },
+      {
+        "release": "echoSpell",
+        "phase": 2,
+        "t": 14.5
+      },
+      {
+        "release": "echoSpell",
+        "phase": 2,
+        "t": 17.4
+      },
+      {
+        "release": "echoSpell",
+        "phase": 2,
+        "t": 20.3
+      },
+      {
+        "release": "echoSpell",
+        "phase": 2,
+        "t": 23.2
+      },
+      {
+        "release": "echoSpell",
+        "phase": 2,
+        "t": 26.1
+      },
+      {
+        "release": "echoSpell",
+        "phase": 2,
+        "t": 29
+      },
+      {
+        "release": "echoSpell",
+        "phase": 2,
+        "t": 31.9
+      },
+      {
+        "release": "echoSpell",
+        "phase": 2,
+        "t": 34.8
+      },
+      {
+        "release": "echoSpell",
+        "phase": 2,
+        "t": 37.7
+      },
+      {
+        "release": "echoSpell",
+        "phase": 2,
+        "t": 40.6
+      },
+      {
+        "release": "echoSpell",
+        "phase": 2,
+        "t": 43.5
+      },
+      {
+        "release": "echoSpell",
+        "phase": 2,
+        "t": 46.4
+      },
+      {
+        "release": "echoSpell",
+        "phase": 3,
+        "t": 49.3
+      },
+      {
+        "release": "echoSpell",
+        "phase": 3,
+        "t": 52.2
+      },
+      {
+        "release": "echoSpell",
+        "phase": 3,
+        "t": 55.1
+      },
+      {
+        "release": "echoSpell",
+        "phase": 3,
+        "t": 58
+      },
+      {
+        "release": "echoSpell",
+        "phase": 3,
+        "t": 60.9
+      },
+      {
+        "release": "echoSpell",
+        "phase": 3,
+        "t": 63.8
+      },
+      {
+        "release": "echoSpell",
+        "phase": 3,
+        "t": 66.7
+      },
+      {
+        "release": "echoSpell",
+        "phase": 3,
+        "t": 69.6
+      },
+      {
+        "release": "echoSpell",
+        "phase": 3,
+        "t": 72.5
+      },
+      {
+        "release": "echoSpell",
+        "phase": 3,
+        "t": 75.4
+      },
+      {
+        "release": "echoSpell",
+        "phase": 3,
+        "t": 78.3
+      },
+      {
+        "release": "echoSpell",
+        "phase": 3,
+        "t": 81.2
+      },
+      {
+        "release": "echoSpell",
+        "phase": 3,
+        "t": 84.1
+      },
+      {
+        "release": "echoSpell",
+        "phase": 3,
+        "t": 87
+      },
+      {
+        "release": "echoSpell",
+        "phase": 3,
+        "t": 89.9
+      },
+      {
+        "release": "echoSpell",
+        "phase": 3,
+        "t": 92.8
+      },
+      {
+        "release": "echoSpell",
+        "phase": 3,
+        "t": 95.7
+      },
+      {
+        "release": "echoSpell",
+        "phase": 3,
+        "t": 98.6
+      },
+      {
+        "release": "echoSpell",
+        "phase": 4,
+        "t": 101.5
+      },
+      {
+        "release": "echoSpell",
+        "phase": 4,
+        "t": 104.4
+      },
+      {
+        "release": "echoSpell",
+        "phase": 4,
+        "t": 107.3
+      },
+      {
+        "release": "echoSpell",
+        "phase": 4,
+        "t": 110.2
+      },
+      {
+        "release": "echoSpell",
+        "phase": 4,
+        "t": 113.1
+      },
+      {
+        "release": "echoSpell",
+        "phase": 4,
+        "t": 116
+      },
+      {
+        "release": "echoSpell",
+        "phase": 4,
+        "t": 118.9
+      },
+      {
+        "release": "echoSpell",
+        "phase": 4,
+        "t": 121.8
+      },
+      {
+        "release": "echoSpell",
+        "phase": 4,
+        "t": 124.7
+      },
+      {
+        "release": "echoSpell",
+        "phase": 4,
+        "t": 127.6
+      },
+      {
+        "release": "echoSpell",
+        "phase": 4,
+        "t": 130.5
+      },
+      {
+        "release": "echoSpell",
+        "phase": 4,
+        "t": 133.4
+      },
+      {
+        "release": "echoSpell",
+        "phase": 4,
+        "t": 136.3
+      },
+      {
+        "release": "echoSpell",
+        "phase": 4,
+        "t": 139.2
+      },
+      {
+        "release": "echoSpell",
+        "phase": 4,
+        "t": 142.1
+      },
+      {
+        "release": "echoSpell",
+        "phase": 4,
+        "t": 145
+      },
+      {
+        "release": "echoSpell",
+        "phase": 4,
+        "t": 147.9
+      }
+    ],
+    "interrupted": 0,
+    "initialIntegrity": 100,
+    "finalIntegrity": 100,
+    "samples": [
+      {
+        "t": 30,
+        "boss": 669,
+        "phase": 2,
+        "uses": 10,
+        "player": 94,
+        "mana": 3,
+        "distance": 145,
+        "visible": true,
+        "otherLiving": 0
+      },
+      {
+        "t": 60,
+        "boss": 503,
+        "phase": 3,
+        "uses": 20,
+        "player": 94,
+        "mana": 5,
+        "distance": 145,
+        "visible": true,
+        "otherLiving": 0
+      },
+      {
+        "t": 90,
+        "boss": 344,
+        "phase": 3,
+        "uses": 31,
+        "player": 94,
+        "mana": 8,
+        "distance": 165,
+        "visible": true,
+        "otherLiving": 0
+      },
+      {
+        "t": 120,
+        "boss": 157,
+        "phase": 4,
+        "uses": 41,
+        "player": 94,
+        "mana": 2,
+        "distance": 145,
+        "visible": true,
+        "otherLiving": 0
+      }
+    ]
+  },
+  {
+    "boss": "boss_archivist_of_silence",
+    "family": "staff",
+    "seed": 1377371928,
+    "defend": "rotacao-por-chefe",
+    "guards": 23,
+    "dodges": 23,
+    "potions": 2,
+    "level": 63,
+    "initialLevel": 63,
+    "maxHp": 1040,
+    "limits": {
+      "hp": 100,
+      "energy": 100,
+      "mana": 110
+    },
+    "firstDamage": 0.05,
+    "elapsed": 121.2,
+    "ttk": 121.15,
+    "remainingHp": 0,
+    "dead": false,
+    "damageTaken": 8,
+    "casts": 65,
+    "castCounts": {
+      "skill_magic_toxic_cloud": 8,
+      "skill_magic_fire_spark": 20,
+      "arcane_projectile": 37
+    },
+    "vision": {
+      "lost": 0,
+      "recovered": 0,
+      "routeSteps": 0
+    },
+    "blows": 0,
+    "charged": 0,
+    "breaths": 24,
+    "phases": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "actions": [
+      {
+        "release": "litany",
+        "phase": 1,
+        "t": 3.45
+      },
+      {
+        "release": "litany",
+        "phase": 1,
+        "t": 8.7
+      },
+      {
+        "release": "litany",
+        "phase": 1,
+        "t": 13.95
+      },
+      {
+        "release": "litany",
+        "phase": 1,
+        "t": 19.2
+      },
+      {
+        "release": "litany",
+        "phase": 2,
+        "t": 24.45
+      },
+      {
+        "release": "litany",
+        "phase": 2,
+        "t": 29.7
+      },
+      {
+        "release": "litany",
+        "phase": 2,
+        "t": 34.95
+      },
+      {
+        "release": "litany",
+        "phase": 3,
+        "t": 40.2
+      },
+      {
+        "release": "litany",
+        "phase": 3,
+        "t": 45.45
+      },
+      {
+        "release": "litany",
+        "phase": 3,
+        "t": 50.7
+      },
+      {
+        "release": "litany",
+        "phase": 3,
+        "t": 55.95
+      },
+      {
+        "release": "litany",
+        "phase": 3,
+        "t": 61.2
+      },
+      {
+        "release": "litany",
+        "phase": 3,
+        "t": 66.45
+      },
+      {
+        "release": "litany",
+        "phase": 3,
+        "t": 71.7
+      },
+      {
+        "release": "litany",
+        "phase": 3,
+        "t": 76.95
+      },
+      {
+        "release": "litany",
+        "phase": 4,
+        "t": 82.2
+      },
+      {
+        "release": "litany",
+        "phase": 4,
+        "t": 87.45
+      },
+      {
+        "release": "litany",
+        "phase": 4,
+        "t": 92.7
+      },
+      {
+        "release": "litany",
+        "phase": 4,
+        "t": 97.95
+      },
+      {
+        "release": "litany",
+        "phase": 4,
+        "t": 103.2
+      },
+      {
+        "release": "litany",
+        "phase": 4,
+        "t": 108.45
+      },
+      {
+        "release": "litany",
+        "phase": 4,
+        "t": 113.7
+      },
+      {
+        "release": "litany",
+        "phase": 4,
+        "t": 118.95
+      }
+    ],
+    "interrupted": 0,
+    "initialIntegrity": 100,
+    "finalIntegrity": 100,
+    "samples": [
+      {
+        "t": 30,
+        "boss": 630,
+        "phase": 2,
+        "uses": 6,
+        "player": 92,
+        "mana": 29,
+        "distance": 145,
+        "visible": true,
+        "otherLiving": 0
+      },
+      {
+        "t": 60,
+        "boss": 376,
+        "phase": 3,
+        "uses": 11,
+        "player": 92,
+        "mana": 8,
+        "distance": 145,
+        "visible": true,
+        "otherLiving": 0
+      },
+      {
+        "t": 90,
+        "boss": 189,
+        "phase": 4,
+        "uses": 17,
+        "player": 92,
+        "mana": 3,
+        "distance": 145,
+        "visible": true,
+        "otherLiving": 0
+      },
+      {
+        "t": 120,
+        "boss": 9,
+        "phase": 4,
+        "uses": 23,
+        "player": 92,
+        "mana": 5,
+        "distance": 145,
+        "visible": true,
+        "otherLiving": 0
+      }
+    ]
+  },
+  {
+    "boss": "enemy_draconic_elder",
+    "family": "staff",
+    "seed": 1933287346,
+    "defend": "rotacao-por-chefe",
+    "guards": 18,
+    "dodges": 18,
+    "potions": 2,
+    "level": 63,
+    "initialLevel": 63,
+    "maxHp": 830,
+    "limits": {
+      "hp": 100,
+      "energy": 100,
+      "mana": 110
+    },
+    "firstDamage": 0.05,
+    "elapsed": 75.45,
+    "ttk": null,
+    "remainingHp": 174,
+    "dead": true,
+    "damageTaken": 100,
+    "casts": 40,
+    "castCounts": {
+      "skill_magic_toxic_cloud": 2,
+      "skill_magic_fire_spark": 6,
+      "arcane_projectile": 18,
+      "skill_magic_ice_bind": 6,
+      "spell_ice_spike": 6,
+      "skill_magic_lightning_chain": 2
+    },
+    "vision": {
+      "lost": 0,
+      "recovered": 0,
+      "routeSteps": 0
+    },
+    "blows": 0,
+    "charged": 0,
+    "breaths": 15,
+    "phases": [
+      1,
+      2,
+      3
+    ],
+    "actions": [
+      {
+        "release": "action_draconic_elder_melee",
+        "phase": 1,
+        "t": 0.55
+      },
+      {
+        "release": "action_draconic_elder_kin_elder_breath",
+        "phase": 1,
+        "t": 3.15
+      },
+      {
+        "release": "action_draconic_elder_kin_elder_breath",
+        "phase": 1,
+        "t": 8.95
+      },
+      {
+        "release": "pounce",
+        "phase": 2,
+        "t": 15.05
+      },
+      {
+        "release": "pounce",
+        "phase": 2,
+        "t": 18.5
+      },
+      {
+        "release": "pounce",
+        "phase": 2,
+        "t": 21.95
+      },
+      {
+        "release": "pounce",
+        "phase": 2,
+        "t": 25.4
+      },
+      {
+        "release": "pounce",
+        "phase": 2,
+        "t": 28.85
+      },
+      {
+        "release": "pounce",
+        "phase": 2,
+        "t": 32.3
+      },
+      {
+        "release": "pounce",
+        "phase": 2,
+        "t": 35.75
+      },
+      {
+        "release": "pounce",
+        "phase": 2,
+        "t": 39.2
+      },
+      {
+        "release": "pounce",
+        "phase": 2,
+        "t": 42.65
+      },
+      {
+        "release": "pounce",
+        "phase": 2,
+        "t": 46.1
+      },
+      {
+        "release": "pounce",
+        "phase": 2,
+        "t": 49.55
+      },
+      {
+        "release": "pounce",
+        "phase": 2,
+        "t": 53
+      },
+      {
+        "release": "pounce",
+        "phase": 2,
+        "t": 56.45
+      },
+      {
+        "release": "action_draconic_elder_special",
+        "phase": 3,
+        "t": 58.3
+      },
+      {
+        "release": "action_draconic_elder_special",
+        "phase": 3,
+        "t": 65.1
+      },
+      {
+        "release": "action_draconic_elder_special",
+        "phase": 3,
+        "t": 71.9
+      }
+    ],
+    "interrupted": 0,
+    "initialIntegrity": 100,
+    "samples": [
+      {
+        "t": 30,
+        "boss": 417,
+        "phase": 2,
+        "uses": 8,
+        "player": 100,
+        "mana": 7,
+        "distance": 33,
+        "visible": true,
+        "otherLiving": 0
+      },
+      {
+        "t": 60,
+        "boss": 257,
+        "phase": 3,
+        "uses": 17,
+        "player": 70,
+        "mana": 7,
+        "distance": 22,
+        "visible": true,
+        "otherLiving": 2
+      }
+    ]
+  },
+  {
+    "boss": "boss_vel_karaum",
+    "family": "staff",
+    "seed": 1933287346,
+    "defend": "rotacao-por-chefe",
+    "guards": 46,
+    "dodges": 46,
+    "potions": 2,
+    "level": 63,
+    "initialLevel": 63,
+    "maxHp": 1100,
+    "limits": {
+      "hp": 100,
+      "energy": 100,
+      "mana": 110
+    },
+    "firstDamage": 0.05,
+    "elapsed": 163.3,
+    "ttk": 163.25,
+    "remainingHp": 0,
+    "dead": false,
+    "damageTaken": 0,
+    "casts": 74,
+    "castCounts": {
+      "skill_magic_lightning_chain": 11,
+      "skill_magic_fire_spark": 28,
+      "arcane_projectile": 35
+    },
+    "vision": {
+      "lost": 0,
+      "recovered": 0,
+      "routeSteps": 0
+    },
+    "blows": 0,
+    "charged": 0,
+    "breaths": 31,
+    "phases": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "actions": [
+      {
+        "release": "beam",
+        "phase": 1,
+        "t": 1.15
+      },
+      {
+        "release": "beam",
+        "phase": 1,
+        "t": 4.75
+      },
+      {
+        "release": "beam",
+        "phase": 1,
+        "t": 8.35
+      },
+      {
+        "release": "beam",
+        "phase": 1,
+        "t": 11.95
+      },
+      {
+        "release": "beam",
+        "phase": 2,
+        "t": 15.55
+      },
+      {
+        "release": "beam",
+        "phase": 2,
+        "t": 19.15
+      },
+      {
+        "release": "beam",
+        "phase": 2,
+        "t": 22.75
+      },
+      {
+        "release": "beam",
+        "phase": 2,
+        "t": 26.35
+      },
+      {
+        "release": "beam",
+        "phase": 2,
+        "t": 29.95
+      },
+      {
+        "release": "beam",
+        "phase": 2,
+        "t": 33.55
+      },
+      {
+        "release": "beam",
+        "phase": 2,
+        "t": 37.15
+      },
+      {
+        "release": "beam",
+        "phase": 2,
+        "t": 40.75
+      },
+      {
+        "release": "beam",
+        "phase": 2,
+        "t": 44.35
+      },
+      {
+        "release": "beam",
+        "phase": 2,
+        "t": 47.95
+      },
+      {
+        "release": "beam",
+        "phase": 2,
+        "t": 51.55
+      },
+      {
+        "release": "beam",
+        "phase": 2,
+        "t": 55.15
+      },
+      {
+        "release": "beam",
+        "phase": 3,
+        "t": 58.75
+      },
+      {
+        "release": "beam",
+        "phase": 3,
+        "t": 62.35
+      },
+      {
+        "release": "beam",
+        "phase": 3,
+        "t": 65.95
+      },
+      {
+        "release": "beam",
+        "phase": 3,
+        "t": 69.55
+      },
+      {
+        "release": "beam",
+        "phase": 3,
+        "t": 73.15
+      },
+      {
+        "release": "beam",
+        "phase": 3,
+        "t": 76.75
+      },
+      {
+        "release": "beam",
+        "phase": 3,
+        "t": 80.35
+      },
+      {
+        "release": "beam",
+        "phase": 3,
+        "t": 83.95
+      },
+      {
+        "release": "beam",
+        "phase": 3,
+        "t": 87.55
+      },
+      {
+        "release": "beam",
+        "phase": 3,
+        "t": 91.15
+      },
+      {
+        "release": "beam",
+        "phase": 3,
+        "t": 94.75
+      },
+      {
+        "release": "beam",
+        "phase": 3,
+        "t": 98.35
+      },
+      {
+        "release": "beam",
+        "phase": 3,
+        "t": 101.95
+      },
+      {
+        "release": "beam",
+        "phase": 3,
+        "t": 105.55
+      },
+      {
+        "release": "beam",
+        "phase": 3,
+        "t": 109.15
+      },
+      {
+        "release": "beam",
+        "phase": 4,
+        "t": 112.75
+      },
+      {
+        "release": "beam",
+        "phase": 4,
+        "t": 116.35
+      },
+      {
+        "release": "beam",
+        "phase": 4,
+        "t": 119.95
+      },
+      {
+        "release": "beam",
+        "phase": 4,
+        "t": 123.55
+      },
+      {
+        "release": "beam",
+        "phase": 4,
+        "t": 127.15
+      },
+      {
+        "release": "beam",
+        "phase": 4,
+        "t": 130.75
+      },
+      {
+        "release": "beam",
+        "phase": 4,
+        "t": 134.35
+      },
+      {
+        "release": "beam",
+        "phase": 4,
+        "t": 137.95
+      },
+      {
+        "release": "beam",
+        "phase": 4,
+        "t": 141.55
+      },
+      {
+        "release": "beam",
+        "phase": 4,
+        "t": 145.15
+      },
+      {
+        "release": "beam",
+        "phase": 4,
+        "t": 148.75
+      },
+      {
+        "release": "beam",
+        "phase": 4,
+        "t": 152.35
+      },
+      {
+        "release": "beam",
+        "phase": 4,
+        "t": 155.95
+      },
+      {
+        "release": "beam",
+        "phase": 4,
+        "t": 159.55
+      },
+      {
+        "release": "beam",
+        "phase": 4,
+        "t": 163.15
+      }
+    ],
+    "interrupted": 0,
+    "initialIntegrity": 100,
+    "finalIntegrity": 100,
+    "samples": [
+      {
+        "t": 30,
+        "boss": 686,
+        "phase": 2,
+        "uses": 9,
+        "player": 100,
+        "mana": 17,
+        "distance": 170,
+        "visible": true,
+        "otherLiving": 0
+      },
+      {
+        "t": 60,
+        "boss": 526,
+        "phase": 3,
+        "uses": 17,
+        "player": 100,
+        "mana": 7,
+        "distance": 145,
+        "visible": true,
+        "otherLiving": 0
+      },
+      {
+        "t": 90,
+        "boss": 375,
+        "phase": 3,
+        "uses": 25,
+        "player": 100,
+        "mana": 6,
+        "distance": 145,
+        "visible": true,
+        "otherLiving": 0
+      },
+      {
+        "t": 120,
+        "boss": 242,
+        "phase": 4,
+        "uses": 34,
+        "player": 100,
+        "mana": 16,
+        "distance": 171,
+        "visible": true,
+        "otherLiving": 0
+      },
+      {
+        "t": 150,
+        "boss": 73,
+        "phase": 4,
+        "uses": 42,
+        "player": 100,
+        "mana": 5,
+        "distance": 145,
+        "visible": true,
+        "otherLiving": 0
+      }
+    ]
+  },
+  {
+    "boss": "boss_cindrathel",
+    "family": "staff",
+    "seed": 1933287346,
+    "defend": "rotacao-por-chefe",
+    "guards": 50,
+    "dodges": 50,
+    "potions": 2,
+    "level": 63,
+    "initialLevel": 63,
+    "maxHp": 1150,
+    "limits": {
+      "hp": 100,
+      "energy": 100,
+      "mana": 110
+    },
+    "firstDamage": 0.05,
+    "elapsed": 145.2,
+    "ttk": 145.15,
+    "remainingHp": 0,
+    "dead": false,
+    "damageTaken": 6,
+    "casts": 80,
+    "castCounts": {
+      "skill_magic_toxic_cloud": 3,
+      "skill_magic_fire_spark": 21,
+      "arcane_projectile": 56
+    },
+    "vision": {
+      "lost": 0,
+      "recovered": 0,
+      "routeSteps": 0
+    },
+    "mirror": {
+      "tree": "magic",
+      "weapon": "weapon_staff_meteoric",
+      "skills": [
+        "skill_magic_toxic_cloud",
+        "skill_magic_lightning_chain",
+        "skill_magic_ice_bind",
+        "skill_magic_fire_spark"
+      ],
+      "phases": 4,
+      "move": "echoSpell",
+      "power": 8
+    },
+    "blows": 0,
+    "charged": 0,
+    "breaths": 26,
+    "phases": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "actions": [
+      {
+        "release": "echoSpell",
+        "phase": 1,
+        "t": 2.9
+      },
+      {
+        "release": "echoSpell",
+        "phase": 1,
+        "t": 5.8
+      },
+      {
+        "release": "echoSpell",
+        "phase": 1,
+        "t": 8.7
+      },
+      {
+        "release": "echoSpell",
+        "phase": 1,
+        "t": 11.6
+      },
+      {
+        "release": "echoSpell",
+        "phase": 2,
+        "t": 14.5
+      },
+      {
+        "release": "echoSpell",
+        "phase": 2,
+        "t": 17.4
+      },
+      {
+        "release": "echoSpell",
+        "phase": 2,
+        "t": 20.3
+      },
+      {
+        "release": "echoSpell",
+        "phase": 2,
+        "t": 23.2
+      },
+      {
+        "release": "echoSpell",
+        "phase": 2,
+        "t": 26.1
+      },
+      {
+        "release": "echoSpell",
+        "phase": 2,
+        "t": 29
+      },
+      {
+        "release": "echoSpell",
+        "phase": 2,
+        "t": 31.9
+      },
+      {
+        "release": "echoSpell",
+        "phase": 2,
+        "t": 34.8
+      },
+      {
+        "release": "echoSpell",
+        "phase": 2,
+        "t": 37.7
+      },
+      {
+        "release": "echoSpell",
+        "phase": 2,
+        "t": 40.6
+      },
+      {
+        "release": "echoSpell",
+        "phase": 2,
+        "t": 43.5
+      },
+      {
+        "release": "echoSpell",
+        "phase": 2,
+        "t": 46.4
+      },
+      {
+        "release": "echoSpell",
+        "phase": 3,
+        "t": 49.3
+      },
+      {
+        "release": "echoSpell",
+        "phase": 3,
+        "t": 52.2
+      },
+      {
+        "release": "echoSpell",
+        "phase": 3,
+        "t": 55.1
+      },
+      {
+        "release": "echoSpell",
+        "phase": 3,
+        "t": 58
+      },
+      {
+        "release": "echoSpell",
+        "phase": 3,
+        "t": 60.9
+      },
+      {
+        "release": "echoSpell",
+        "phase": 3,
+        "t": 63.8
+      },
+      {
+        "release": "echoSpell",
+        "phase": 3,
+        "t": 66.7
+      },
+      {
+        "release": "echoSpell",
+        "phase": 3,
+        "t": 69.6
+      },
+      {
+        "release": "echoSpell",
+        "phase": 3,
+        "t": 72.5
+      },
+      {
+        "release": "echoSpell",
+        "phase": 3,
+        "t": 75.4
+      },
+      {
+        "release": "echoSpell",
+        "phase": 3,
+        "t": 78.3
+      },
+      {
+        "release": "echoSpell",
+        "phase": 3,
+        "t": 81.2
+      },
+      {
+        "release": "echoSpell",
+        "phase": 3,
+        "t": 84.1
+      },
+      {
+        "release": "echoSpell",
+        "phase": 3,
+        "t": 87
+      },
+      {
+        "release": "echoSpell",
+        "phase": 3,
+        "t": 89.9
+      },
+      {
+        "release": "echoSpell",
+        "phase": 3,
+        "t": 92.8
+      },
+      {
+        "release": "echoSpell",
+        "phase": 4,
+        "t": 95.7
+      },
+      {
+        "release": "echoSpell",
+        "phase": 4,
+        "t": 98.6
+      },
+      {
+        "release": "echoSpell",
+        "phase": 4,
+        "t": 101.5
+      },
+      {
+        "release": "echoSpell",
+        "phase": 4,
+        "t": 104.4
+      },
+      {
+        "release": "echoSpell",
+        "phase": 4,
+        "t": 107.3
+      },
+      {
+        "release": "echoSpell",
+        "phase": 4,
+        "t": 110.2
+      },
+      {
+        "release": "echoSpell",
+        "phase": 4,
+        "t": 113.1
+      },
+      {
+        "release": "echoSpell",
+        "phase": 4,
+        "t": 116
+      },
+      {
+        "release": "echoSpell",
+        "phase": 4,
+        "t": 118.9
+      },
+      {
+        "release": "echoSpell",
+        "phase": 4,
+        "t": 121.8
+      },
+      {
+        "release": "echoSpell",
+        "phase": 4,
+        "t": 124.7
+      },
+      {
+        "release": "echoSpell",
+        "phase": 4,
+        "t": 127.6
+      },
+      {
+        "release": "echoSpell",
+        "phase": 4,
+        "t": 130.5
+      },
+      {
+        "release": "echoSpell",
+        "phase": 4,
+        "t": 133.4
+      },
+      {
+        "release": "echoSpell",
+        "phase": 4,
+        "t": 136.3
+      },
+      {
+        "release": "echoSpell",
+        "phase": 4,
+        "t": 139.2
+      },
+      {
+        "release": "echoSpell",
+        "phase": 4,
+        "t": 142.1
+      },
+      {
+        "release": "echoSpell",
+        "phase": 4,
+        "t": 145
+      }
+    ],
+    "interrupted": 0,
+    "initialIntegrity": 100,
+    "finalIntegrity": 100,
+    "samples": [
+      {
+        "t": 30,
+        "boss": 654,
+        "phase": 2,
+        "uses": 10,
+        "player": 94,
+        "mana": 3,
+        "distance": 145,
+        "visible": true,
+        "otherLiving": 0
+      },
+      {
+        "t": 60,
+        "boss": 488,
+        "phase": 3,
+        "uses": 20,
+        "player": 94,
+        "mana": 5,
+        "distance": 145,
+        "visible": true,
+        "otherLiving": 0
+      },
+      {
+        "t": 90,
+        "boss": 329,
+        "phase": 3,
+        "uses": 31,
+        "player": 94,
+        "mana": 8,
+        "distance": 162,
+        "visible": true,
+        "otherLiving": 0
+      },
+      {
+        "t": 120,
+        "boss": 149,
+        "phase": 4,
+        "uses": 41,
+        "player": 94,
+        "mana": 2,
+        "distance": 145,
+        "visible": true,
+        "otherLiving": 0
+      }
+    ]
+  },
+  {
+    "boss": "boss_archivist_of_silence",
+    "family": "staff",
+    "seed": 1933287346,
+    "defend": "rotacao-por-chefe",
+    "guards": 23,
+    "dodges": 23,
+    "potions": 2,
+    "level": 63,
+    "initialLevel": 63,
+    "maxHp": 1040,
+    "limits": {
+      "hp": 100,
+      "energy": 100,
+      "mana": 110
+    },
+    "firstDamage": 0.05,
+    "elapsed": 121.2,
+    "ttk": 121.15,
+    "remainingHp": 0,
+    "dead": false,
+    "damageTaken": 8,
+    "casts": 65,
+    "castCounts": {
+      "skill_magic_toxic_cloud": 8,
+      "skill_magic_fire_spark": 20,
+      "arcane_projectile": 37
+    },
+    "vision": {
+      "lost": 0,
+      "recovered": 0,
+      "routeSteps": 0
+    },
+    "blows": 0,
+    "charged": 0,
+    "breaths": 24,
+    "phases": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "actions": [
+      {
+        "release": "litany",
+        "phase": 1,
+        "t": 3.45
+      },
+      {
+        "release": "litany",
+        "phase": 1,
+        "t": 8.7
+      },
+      {
+        "release": "litany",
+        "phase": 1,
+        "t": 13.95
+      },
+      {
+        "release": "litany",
+        "phase": 1,
+        "t": 19.2
+      },
+      {
+        "release": "litany",
+        "phase": 2,
+        "t": 24.45
+      },
+      {
+        "release": "litany",
+        "phase": 2,
+        "t": 29.7
+      },
+      {
+        "release": "litany",
+        "phase": 2,
+        "t": 34.95
+      },
+      {
+        "release": "litany",
+        "phase": 3,
+        "t": 40.2
+      },
+      {
+        "release": "litany",
+        "phase": 3,
+        "t": 45.45
+      },
+      {
+        "release": "litany",
+        "phase": 3,
+        "t": 50.7
+      },
+      {
+        "release": "litany",
+        "phase": 3,
+        "t": 55.95
+      },
+      {
+        "release": "litany",
+        "phase": 3,
+        "t": 61.2
+      },
+      {
+        "release": "litany",
+        "phase": 3,
+        "t": 66.45
+      },
+      {
+        "release": "litany",
+        "phase": 3,
+        "t": 71.7
+      },
+      {
+        "release": "litany",
+        "phase": 3,
+        "t": 76.95
+      },
+      {
+        "release": "litany",
+        "phase": 4,
+        "t": 82.2
+      },
+      {
+        "release": "litany",
+        "phase": 4,
+        "t": 87.45
+      },
+      {
+        "release": "litany",
+        "phase": 4,
+        "t": 92.7
+      },
+      {
+        "release": "litany",
+        "phase": 4,
+        "t": 97.95
+      },
+      {
+        "release": "litany",
+        "phase": 4,
+        "t": 103.2
+      },
+      {
+        "release": "litany",
+        "phase": 4,
+        "t": 108.45
+      },
+      {
+        "release": "litany",
+        "phase": 4,
+        "t": 113.7
+      },
+      {
+        "release": "litany",
+        "phase": 4,
+        "t": 118.95
+      }
+    ],
+    "interrupted": 0,
+    "initialIntegrity": 100,
+    "finalIntegrity": 100,
+    "samples": [
+      {
+        "t": 30,
+        "boss": 622,
+        "phase": 2,
+        "uses": 6,
+        "player": 92,
+        "mana": 29,
+        "distance": 145,
+        "visible": true,
+        "otherLiving": 0
+      },
+      {
+        "t": 60,
+        "boss": 376,
+        "phase": 3,
+        "uses": 11,
+        "player": 92,
+        "mana": 8,
+        "distance": 145,
+        "visible": true,
+        "otherLiving": 0
+      },
+      {
+        "t": 90,
+        "boss": 181,
+        "phase": 4,
+        "uses": 17,
+        "player": 92,
+        "mana": 3,
+        "distance": 145,
+        "visible": true,
+        "otherLiving": 0
+      },
+      {
+        "t": 120,
+        "boss": 1,
+        "phase": 4,
+        "uses": 23,
+        "player": 92,
+        "mana": 5,
+        "distance": 145,
+        "visible": true,
+        "otherLiving": 0
+      }
+    ]
+  }
+]
