@@ -34,12 +34,23 @@
     return tr('Andar '+floor+' · dia '+due(s,i)+' · '+n+(n===1?' dia restante':' dias restantes'),
       'Floor '+floor+' · day '+due(s,i)+' · '+n+(n===1?' day left':' days left'));
   }
+  function suggestion(s,i){
+    const v=s.village;
+    if(i===0&&s.adv.pick<3)return tr('Prepare a picareta na oficina. Guarde cobre e ferro para as melhorias.','Upgrade your pick at the workshop. Save copper and iron for the upgrades.');
+    if(i===0)return tr('A picareta está pronta. Veja os pedidos dos moradores ou prepare a próxima safra.','Your pick is ready. Check local requests or prepare your next crop.');
+    if(i===1)return tr('Volte ao mercado ou visite a taverna. Confira os convites no calendário.','Visit the market or tavern. Check your calendar for invitations.');
+    if(i===2)return tr('Revise os registros no Arquivo ou prepare poções para a descida.','Review records at the Archive or prepare potions for the descent.');
+    const help=globalThis.VidaMoradores?.progress(s);
+    return help?help.split('\n').slice(0,2).join(' · '):tr('Confira os pedidos na cidade e repare seu equipamento.','Check requests in town and repair your gear.');
+  }
   function block(s,destination){
     const v=s.village;
     if(!v?.quests||destination<=s.adv.floor||destination<=v.legacyDepth)return '';
     const need=id=>{
       if(completed(s,id))return '';
-      const name=globalThis.AldeiaDados.story.find(q=>q.id===id).name;
+      const story=globalThis.AldeiaDados.story;
+      const gate=story.findIndex(q=>q.id===id);
+      const name=story.slice(0,gate+1).find(q=>!completed(s,q.id)).name;
       return tr('Conclua “'+name+'”','Complete “'+(globalThis.Idioma?.texto(name)||name)+'”');
     };
     if(destination>60&&!completed(s,'mq_act3_04_warden_of_silence'))return need('mq_act3_04_warden_of_silence');
@@ -49,7 +60,8 @@
       const last=floor===75?80:floor;
       if(s.adv.floor>last)continue;
       if(completed(s,end))continue;
-      const reason=[need(prior),wait(s,i)].filter(Boolean).join(' · ');
+      const missing=need(prior),time=wait(s,i);
+      const reason=[missing,time,!missing&&time&&suggestion(s,i)].filter(Boolean).join(' · ');
       if(reason)return reason;
       // Permitir o retorno ao setor mesmo antes de integrar a Vida.
       if(destination>last)return need(end);
@@ -63,7 +75,7 @@
     const prefix=['I','II','III','III'][i]+' · '+tr(pt,en)+' · ';
     return prefix+(wait(s,i)||tr('Andar '+floor+' · estação cumprida','Floor '+floor+' · season complete'));
   }
-  const api={stages,due,phase,migrate,wait,block,status};
+  const api={stages,due,phase,migrate,wait,block,status,suggestion};
   globalThis.RitmoCampanha=api;
   if(typeof module!=='undefined')module.exports=api;
 })();

@@ -6,6 +6,10 @@ O [painel de maturidade](../evidencia/MATURIDADE.md) registra as entradas e os r
 
 ## Rotina de validação
 
+### N6–N12 · recortes de vida social
+
+Comece por `node prototipo/testes/lab/vida-social.cjs` para as respostas do elenco, sigilo, presença, decisões de Yael e Zrix, casamento de Sylveth e descoberta dos registros. Para festas e convites, rode `node prototipo/testes/lab/calendario-anual.cjs`. Para vínculos após o livro e os finais, rode `node prototipo/testes/lab/parceiros-desfecho.cjs`. Depois confira a interface com `node prototipo/testes/navegador.cjs --calendario-vinculos`. Consulte [entradas, resultados e limites da rodada 14](../../.specs/a_implementar/spec_n6_n12_vida_social_web.md). São cenários preparados, sem campanha contínua.
+
 Para [reproduzir a revisão dos 2.233 testes](../evidencia/simulacoes/revisao-suite.md), use os cenários de colisão, escolhas, memória e gestos. A suíte consolidada mantém a execução desses casos de colisão e gestos através dos mesmos simuladores.
 
 Siga a [regra do projeto](../../AGENTS.md#regra-obrigatória-de-testes-por-simulador) sempre que testar comportamento. Comece pelo cenário mais curto que possa falhar se a regra estiver errada.
@@ -19,7 +23,7 @@ Siga a [regra do projeto](../../AGENTS.md#regra-obrigatória-de-testes-por-simul
 
 Registre o comando, a versão, as entradas, o resultado esperado, o observado e o caminho da evidência. Se o cenário faltar, amplie o simulador. Se houver bloqueio técnico, documente a tentativa e mantenha a validação pendente. Preserve as referências originais. Use testes focados para riscos específicos e playtest humano para avaliar clareza, ritmo e diversão.
 
-A etapa 1 do Game Lab terminou. As campanhas completas e o aprendizado adaptativo continuam pausados. Use a academia e os cenários curtos na rotina. Consulte os [limites medidos](../evidencia/game-lab/unity/academia/mundos.txt) antes de interpretar uma vitória isolada como progresso na campanha.
+A etapa 1 do Game Lab terminou. A retomada autorizada cobre as campanhas do protótipo web da rodada 15. A Unity e o aprendizado adaptativo seguem com as campanhas pausadas. Use a academia e os cenários curtos na rotina. Consulte os [limites medidos](../evidencia/game-lab/unity/academia/mundos.txt) antes de interpretar uma vitória isolada como progresso na campanha.
 
 ## Lembranças entre moradores
 
@@ -111,7 +115,7 @@ A busca usa um plano JSON com até 64 campanhas, um controle de 100% em cada eix
 
 ### Academia e reprodução na Unity
 
-Campanhas completas pausadas. No workflow `vaalara-game-lab.yml`, a opção manual `academia` executa apenas os replays curtos em Windows com Unity 6000.5.7f1 e Direct3D 11. A opção `unity` executa remessas. A comparação de campanhas do protótipo fica condicionada à variável de repositório `VAALARA_CAMPANHAS` com valor `1`.
+A retomada local do protótipo não ativa campanhas automáticas. No workflow `vaalara-game-lab.yml`, a opção manual `academia` executa apenas os replays curtos em Windows com Unity 6000.5.7f1 e Direct3D 11. A opção `unity` executa remessas. A comparação de campanhas do protótipo fica condicionada à variável de repositório `VAALARA_CAMPANHAS` com valor `1`.
 
 Execute na raiz do projeto com o editor fechado. Importe a [partida de referência](../evidencia/game-lab/unity/academia/) uma vez por sessão. Cada rodada inicia um processo independente e usa uma cópia temporária do save.
 
@@ -393,7 +397,252 @@ node prototipo/testes/lab/index.cjs --autonomo --sementes 441 --final seal
 node prototipo/testes/lab/index.cjs --autonomo --sementes 713 --final use
 ```
 
-O agente financia a expedição com cultivos, consulta os horários dos moradores, conversa com Dagna e acompanha as missões do diário. Escolhe prisão no julgamento. Usa espada, defesa, esquiva, habilidades e poções. Reavalia quando deve minerar, melhorar a picareta, lutar por experiência, poupar servos, voltar a um marco ou se recuperar. Contra o Ancião, tenta recuperar vigor na superfície e usar Cura Menor para preservar o dano da fase.
+#### Rodada 25 · Mobilidade e economia
+
+Usar pasta inédita para cada execução. O comparativo histórico mantém três controles de 192 anteriores ao ajuste em `base`, seis partidas com prioridade de movimento em `mista`, seis com reação contextual em `reativa` e duas repetições do mago 192. A pasta `retorno` guarda a leitura muito abrangente dos nomes e `confirmacao` guarda a busca restrita aos materiais. Os controles usaram o jogo anterior aos ajustes da etapa 2B. A execução de pós-jogo da base ocorreu após os ajustes. Não sobrescrever. A sequência abaixo reproduz a política atual com as campanhas autorizadas.
+
+```powershell
+node prototipo/testes/lab/arena-defesa.cjs
+node prototipo/testes/lab/jogabilidade.cjs Library/etapa25 virada
+node prototipo/testes/navegador.cjs --vida --rotina
+$env:PROTO_MOBILIDADE='1'
+try { node prototipo/testes/navegador.cjs } finally { Remove-Item Env:PROTO_MOBILIDADE }
+$env:PROTO_INTEGRAL='1'
+$env:PROTO_SOCIAL=''
+$env:PROTO_AUDITORIA='1'
+$env:PROTO_PARTIDA_MISTA='1'
+$env:PROTO_MOVIMENTO='reativa'
+try {
+  foreach ($n in 192,441) {
+    foreach ($classe in 'guerreiro','arqueiro','mago') {
+      $pasta="Library/repeticao25/$classe-$n"
+      if (Test-Path $pasta) { throw $pasta }
+      node prototipo/testes/lab/campanha.cjs $n livre $pasta '' $classe equilibrado
+      if ($LASTEXITCODE) { throw $pasta }
+      node prototipo/testes/lab/pos-campanha.cjs $pasta --livre
+      if ($LASTEXITCODE) { throw $pasta }
+    }
+  }
+} finally {
+  Remove-Item Env:PROTO_INTEGRAL,Env:PROTO_SOCIAL,Env:PROTO_AUDITORIA,Env:PROTO_PARTIDA_MISTA,Env:PROTO_MOVIMENTO -ErrorAction SilentlyContinue
+}
+```
+
+Usar PowerShell 7 com suporte a argumentos vazios ou passar a lista de argumentos diretamente no Node. O argumento vazio ocupa a posição do save de retomada. Para o comparativo de prioridade, repetir em outra pasta com `PROTO_MOVIMENTO=livre`. Para reprocessar a coleção original local, executar `node prototipo/testes/lab/relatorio-jogabilidade-25.cjs Library/etapa25 Library/etapa25/revisao.json` com nome de saída inédito.
+
+Critérios da rodada — conferir primeiro combate antes de Brasa, ausência de blocos de financiamento, uso das técnicas, 101 andares, 21 entregas e pós-jogo livre. As partidas mistas usam equipamento de entrada, compram a arma planejada a partir de 650 moedas e trabalham ao voltar com menos de 900. O tempo de deslocamento é abreviado. O pós-jogo usa o simulador existente com a classe da campanha. [Resultados e limites](../evidencia/MATURIDADE.md#rodada-25--mobilidade-e-economia).
+
+#### Rodada 24 · Auditoria de jogabilidade
+
+Protótipo web, base local af0462c3d com alterações de trabalho, Node 24. Usar uma pasta inédita no lugar de Library/auditoria24 em todos os comandos. A execução original distribuiu as campanhas por semente em dois processos. Para repetir campanhas completas, conferir a autorização vigente.
+
+```powershell
+node prototipo/testes/simular.cjs --perfis fazendeiro,comerciante,caotico --sementes 192,441 --dias 112 --saida Library/auditoria24/rural.json
+foreach ($modo in 'inicio','integrado','prata') {
+  node prototipo/testes/lab/jogabilidade.cjs Library/auditoria24 $modo
+  if ($LASTEXITCODE) { throw $modo }
+}
+$env:PROTO_INTEGRAL='1'
+$env:PROTO_SOCIAL=''
+$env:PROTO_AUDITORIA='1'
+try {
+  foreach ($n in 192,441) {
+    $pasta="Library/auditoria24/livre/$n"
+    if (Test-Path $pasta) { throw "Pasta existente $pasta" }
+    node prototipo/testes/lab/campanha.cjs $n livre $pasta
+    if ($LASTEXITCODE) { throw $pasta }
+    node prototipo/testes/lab/pos-campanha.cjs $pasta --livre
+    if ($LASTEXITCODE) { throw $pasta }
+  }
+} finally {
+  Remove-Item Env:PROTO_INTEGRAL,Env:PROTO_SOCIAL,Env:PROTO_AUDITORIA -ErrorAction SilentlyContinue
+}
+node prototipo/testes/lab/relatorio-descoberta.cjs Library/auditoria24/livre Library/auditoria24/descoberta.json 192 441
+node prototipo/testes/lab/jogabilidade.cjs Library/auditoria24 resumo
+```
+
+Esperado e observado em [jogabilidade](../evidencia/MATURIDADE.md#rodada-24--auditoria-de-jogabilidade-e-diversão). O controle inicial de 42 dias não responde às cenas. A variante integrada usa o executor de história com a primeira opção e preserva as regras de avanço, as rotinas e a recarga diária. A extensão da prata verifica os primeiros 42 dias antes de considerar o dia 48. O resumo roda também a rotação de cultura por ações disponíveis e confere o caixa.
+
+Na campanha livre, o observador grava trilha.json separadamente. O resumo reconcilia contagem e motivos de recuo com o piloto, compara final e dia com a referência 23C e exige pós-jogo. Tempo significa esgotar o limite de iterações do piloto. Os perfis de 42 dias, a temporada rural de 112 dias e a campanha longa são amostras separadas. Deslocamentos abreviados e decisões automatizadas não medem o esforço manual.
+
+#### Rodada 23 · Desgaste e revelações
+
+Rodar o protocolo livre da rodada 21 com 192 e 441 em diretórios novos. Preservar piloto, configuração e sementes. Para repetir 23C, substituir `Library/cega21-b` por `Library/cega23-c` em todas as linhas. Gerar o contraste de 22B apenas a partir dos arquivos locais preservados. Os relatórios são posteriores às partidas e não orientam o piloto.
+
+```powershell
+node prototipo/testes/lab/continuidade.cjs
+node prototipo/testes/lab/vida-social.cjs
+node prototipo/testes/navegador.cjs --vida
+node prototipo/testes/lab/relatorio-descoberta.cjs Library/cega22-b Library/cega23-b/controle22.json 192 441
+node prototipo/testes/lab/relatorio-descoberta.cjs Library/cega23 prototipo/evidencia/game-lab/descoberta-23a.json 192 441
+node prototipo/testes/lab/relatorio-descoberta.cjs Library/cega23-b prototipo/evidencia/game-lab/descoberta-23b.json 192 441
+node prototipo/testes/lab/relatorio-descoberta.cjs Library/cega23-c prototipo/evidencia/game-lab/descoberta-23c.json 192 441
+```
+
+- Medir recuos por andar, vigor restante e totais nas faixas 72–74, 88–90 e 70–90. Vigor baixo ao sair não identifica sozinho a causa do recuo. O piloto também sai por vida e equipamento.
+- Comparar textos exibidos por morador e descontar a primeira ocorrência de cada frase em cada campanha. Conferir a persistência do informe de Savra e a orientação no diário após recarga.
+- Exigir entrega do livro e guarda imediata, retorno das famílias coerente com o veredito, leitura dos reflexos antes da Litania e recuperação das cenas caso o jogador pule andares.
+- 23A parou nas duas sementes por adiar a guarda exigida por A página retirada. Preservar as duas tentativas sem simular pós-jogo. Em 23B a recuperação extra com vigor baixo atingia até 5 pontos/s nos andares 73 e 89 e metade nos vizinhos 72, 74 e 88. Em 23C os vizinhos ficam com a regra anterior à rodada. A revisão de risco no navegador passou em 23B. Os cenários de continuidade e vida social cobrem o julgamento, a recarga, os dois vereditos, a tela de conversa e a permanência das pistas. [Comparação das campanhas](../evidencia/MATURIDADE.md#rodada-23--desgaste-e-revelações).
+
+#### Rodada 22 · Orientação, resgate e ritmo
+
+Repetir o comando integral da rodada 21 em pasta nova, substituindo `Library/cega21-b` por `Library/cega22-b` em todas as linhas. Manter 192 e 441, modo `livre`, sem perfil social e sem reutilizar saves. A execução distribuiu as sementes em dois processos. O relatório é gerado após as escolhas. Usar caminhos inéditos em repetições.
+
+```powershell
+node prototipo/testes/lab/continuidade.cjs
+node prototipo/testes/lab/vida-social.cjs
+node prototipo/testes/navegador.cjs --vida
+node prototipo/testes/lab/relatorio-descoberta.cjs Library/cega22 prototipo/evidencia/game-lab/descoberta-22a.json 192 441
+node prototipo/testes/lab/relatorio-descoberta.cjs Library/cega22-b prototipo/evidencia/game-lab/descoberta-22b.json 192 441
+```
+
+Esperado em relação à 21B — avisos apontam a pendência atual, o jogador encontra as duas ajudas, consegue rever o plano e continua até o pós-jogo. Comparar repetições por interlocutor e maior diferença em dias consecutivos da lista de cenas e entregas entre a curva e o Arauto. Contar os resgates à parte.
+
+22A parou no 95 nas duas sementes, sem save final. Após esclarecer a função da válvula, 22B completou os dois pós-jogos com Pip vivo. O cenário de continuidade compara os dois textos da válvula e testa as barreiras no 19 e no 49, os quatro novos momentos, as recargas e o salto das cenas. No navegador, o cenário troca o preparo em memória e alterna o acompanhamento para redesenhar a ficha. Verifica a pista de Sael, o plano de isolamento, a volta e a confirmação com Pip e Liora em risco. Os três cenários passaram. [Métricas e limites](../evidencia/MATURIDADE.md#rodada-22--orientação-resgate-e-ritmo).
+
+#### Rodada 21 · Descoberta sem roteiro
+
+Use uma pasta nova para campanhas autorizadas. O argumento `livre` ativa o seletor de texto sem perfil social pré-escolhido. O relatório é posterior às partidas. A leitura das evidências e o contraste de Sael ficam fora das decisões da campanha.
+
+```powershell
+$env:PROTO_INTEGRAL='1'
+$env:PROTO_SOCIAL=''
+try {
+  foreach ($n in 192,441) {
+    $pasta="Library/cega21-b/$n"
+    if (Test-Path $pasta) { throw "Preserve a amostra anterior em $pasta" }
+    node prototipo/testes/lab/campanha.cjs $n livre $pasta
+    if ($LASTEXITCODE -eq 0) { node prototipo/testes/lab/pos-campanha.cjs $pasta --livre }
+  }
+  node prototipo/testes/lab/relatorio-descoberta.cjs Library/cega21-b Library/cega21-b/resumo.json 192 441
+} finally {
+  Remove-Item Env:PROTO_INTEGRAL,Env:PROTO_SOCIAL -ErrorAction SilentlyContinue
+}
+```
+
+A execução original distribuiu as duas sementes em processos separados. Preserve o diretório de cada partida e use outro nome em todo o comando ao repetir. O script de pós-jogo livre carrega o final gravado e segue só esse ramo. Para o controle, copiamos somente `decisao.json` do misto 441 da rodada 20B para uma pasta nova e rodamos `pos-campanha.cjs` sem a opção livre. O JSON das três ramificações coincidiu com a referência.
+
+**Protocolo** · Guerreiro equilibrado. O seletor em `leitura.cjs` pontua palavras em comum, verbos de investigação e desempata com a semente da partida. As alternativas não recebem nota por consequência futura. O adaptador em `descoberta.cjs` lê o diário, procura nomes no mapa e nas ofertas, consulta o calendário, experimenta assuntos e passa a opção escolhida ao jogo. Abertura em modo simulado, ações e recarga reais. A rotina técnica usa a agenda para posicionar o piloto, escolhe automaticamente o equipamento, recolhe recursos, paga reparos, integra fragmentos e confirma conclusões disponíveis. Não usar o resultado como prova de que as pessoas deduzem as respostas.
+
+**Referências** · [A](../evidencia/game-lab/descoberta-21a.json) preserva as duas execuções interrompidas da versão inicial, sem pesquisa de lojas e retorno por número do diário, com reserva mineral de quatro. [B](../evidencia/game-lab/descoberta-21b.json) usa essas capacidades, reserva de oito e novas partidas desde o prólogo. Verifique 21 entregas e 101 andares por save, registros copiados, visitas, repetições, dia do final e epílogo persistido. O contraste posterior prepara o pedido de descarga e a roda pronta em cada data observada, conserva as opções de Sael e troca uma expressão na entrada do leitor. O objetivo é verificar a relação entre o vocabulário e a escolha da maré, sem ensinar o caminho à campanha. [Síntese e limites](../evidencia/MATURIDADE.md).
+
+#### Rodada 20 · N13 a N20
+
+Os [critérios e decisões](../../.specs/a_implementar/spec_n13_n20_narrativa_web.md) e a [revisão das 21 etapas](../evidencia/N13-N20.md) distinguem o piloto guiado por texto dos perfis completos. Use o Game Lab primeiro.
+
+```powershell
+node prototipo/testes/lab/continuidade.cjs
+node prototipo/testes/lab/vida-social.cjs
+node prototipo/testes/lab/calendario-anual.cjs
+node prototipo/testes/lab/parceiros-desfecho.cjs
+node prototipo/testes/lab/continuidade.cjs --n5
+node prototipo/testes/navegador.cjs --ritmo-fonte
+```
+
+- N13, N14, N16 e N19. Em 40 percursos, confira páginas em ordens opostas, escadas, pistas nos andares 65 e 70 ou passagem direta, revelação no 75, pausa com recarga no diário, escolha pública ou reservada, anotações e os três finais. A leitura por palavras não consulta IDs para decidir. Deslocamento, datas, requisitos e vitórias são preparados.
+- N15, N17 e N18. Confira o sentido dos vínculos, conversas após o resgate ou a perda, as 162 alternativas dos 80 pedidos, persistência e as três escolhas de luto. O cenário reproduziu o registro incorreto de que Gruta contou a Pip após sua morte. A mesma entrada agora registra a leitura da carta. Os recortes de calendário, casais e pós-jogo complementam a cobertura.
+- N20. Preserve a rodada 19B e use um destino novo. Os comandos abaixo equivalem à execução distribuída por seis processos. O relatório exige as entregas e os valores em ordem, as cenas nas fases esperadas, o diário completo nos 18 saves finais e os marcos preservados até o 75.
+
+```powershell
+$env:PROTO_ROTAS='1'
+try {
+  node prototipo/testes/lab/integral.cjs Library/rotas20b 192 441
+  $env:PROTO_REFERENCIA='Library/rotas19b'
+  $env:PROTO_N20='1'
+  node prototipo/testes/lab/relatorio-social.cjs Library/rotas20b Library/rotas20b/resumo.json 192 441
+} finally {
+  Remove-Item Env:PROTO_ROTAS,Env:PROTO_REFERENCIA,Env:PROTO_N20 -ErrorAction SilentlyContinue
+}
+```
+
+[Resultados da rodada 20](../evidencia/game-lab/campanhas-20.json). O Chrome usa saves de teste. Para medir descoberta sem ajuda ou envolvimento emocional, observar jogadores sem indicar a rota.
+
+#### Rodada 19 · Vigor e finais
+
+Para reproduzir a diferença de dificuldade antes do ajuste, use a versão da rodada 18. Em uma pasta vazia de ensaio, copie somente `decisao.json` de `Library/rotas18/441/misto` e execute `node prototipo/testes/lab/pos-campanha.cjs Library/ensaio19`. Repita com a semente 192. O simulador sobrescreve os resultados dessa pasta. Preserve os originais. A rota Usar exigiu 11 e 2 entradas respectivamente. Com o ajuste e os mesmos saves, exigiu duas nas duas sementes.
+
+Use `node prototipo/testes/lab/continuidade.cjs` para conferir o aviso antes do 100 e a sequência narrativa. Em seguida rode `node prototipo/testes/navegador.cjs --ritmo-fonte` para conferir a escada do 99 em 390 px e a sequência da Fonte. Para campanhas completas autorizadas, estes comandos reproduzem em sequência as seis rotas da execução paralela. Use pasta de destino nova.
+
+```powershell
+$env:PROTO_ROTAS='1'
+try {
+  node prototipo/testes/lab/integral.cjs Library/rotas19b 192 441
+  $env:PROTO_REFERENCIA='Library/rotas18'
+  node prototipo/testes/lab/relatorio-social.cjs Library/rotas19b Library/rotas19b/resumo.json 192 441
+} finally {
+  Remove-Item Env:PROTO_ROTAS,Env:PROTO_REFERENCIA -ErrorAction SilentlyContinue
+}
+```
+
+Confira os marcos até o 75, os recuos do diário contra o total do simulador, o saldo de PV nas reentradas e o encerramento dos três ramos. A aliança dispensa combate. O duelo cerimonial e o desafio completo devem terminar com o dragão a zero PV. A coluna de vigor zerado é uma observação no instante da retirada. Os dias de cultivo contam somente as etapas de financiamento anotadas no diário. As poções da campanha incluem a jornada até a decisão. As do dragão ficam separadas por tentativa. O [ensaio 19A](../evidencia/game-lab/campanhas-19a.json) usou resistência de escamas 2,8 e multiplicador de dano dos comuns 0,70 no 100. [Dados da rodada 19](../evidencia/game-lab/campanhas-19.json).
+
+#### Rodada 18 · Inscrição e reta final
+
+Primeiro rode `node prototipo/testes/lab/continuidade.cjs`. Confira o texto da tranca, as duas respostas e a recarga entre os dois blocos do 101. Depois use `node prototipo/testes/navegador.cjs --ritmo-fonte` para conferir a cópia e o diário em tela estreita e larga com estados preparados.
+
+Para reproduzir as seis campanhas autorizadas em pasta nova, preserve os diários e resultados da rodada 17. A execução registrada distribuiu as mesmas rotas entre seis processos. Cada partida se divide em três no momento da escolha.
+
+```powershell
+$env:PROTO_ROTAS='1'
+try {
+  node prototipo/testes/lab/integral.cjs Library/rotas18 192 441
+  $env:PROTO_REFERENCIA='Library/rotas17'
+  node prototipo/testes/lab/relatorio-social.cjs Library/rotas18 Library/rotas18/resumo.json 192 441
+} finally {
+  Remove-Item Env:PROTO_ROTAS,Env:PROTO_REFERENCIA -ErrorAction SilentlyContinue
+}
+```
+
+Com a referência, o relatório exige marcos idênticos até o 75 e a inscrição no 100. Confira a ordem das cenas e vitórias, os registros na decisão e as releituras tardias em cópias dos finais. Compare recuos por faixa, segundos de combate e dias até a Fonte. O piloto escolhe copiar nas rotas altruísta e mista e seguir na oportunista. A frequência dessas respostas é definida pelo cenário. [Dados da rodada 18](../evidencia/game-lab/campanhas-18.json).
+
+#### Rodada 17 · Reencontros e barraca
+
+Primeiro executar `node prototipo/testes/lab/calendario-anual.cjs` e `node prototipo/testes/lab/vida-social.cjs`. Depois conferir `node prototipo/testes/navegador.cjs --calendario-vinculos`. A entrega da barraca precisa persistir após recarga, bloquear a outra forma de retirada e respeitar a capacidade do baú. A recusa e a remarcação devem conservar a próxima resposta e a lembrança do encontro.
+
+Para repetir as campanhas autorizadas, use os comandos da rodada 16 abaixo trocando `Library/rotas16` por uma pasta nova como `Library/rotas17` em todas as ocorrências. Preserve a referência anterior. O simulador escolhe enviar os dois itens ao baú sempre que possível. Confira o número de respostas distintas dentro de cada partida, as quantidades acumuladas no baú e a recuperação de registros em cópias de cada pós-jogo. Os [resultados da rodada 17](../evidencia/game-lab/campanhas-17.json) foram medidos com seis processos de campanha e o mesmo par de sementes.
+
+#### Rodada 16 · Última missão e perfis sociais
+
+Reproduzir primeiro no Game Lab e depois no navegador. Os cenários usam uma partida de teste.
+
+```powershell
+node prototipo/testes/lab/continuidade.cjs
+node prototipo/testes/navegador.cjs --ritmo-fonte
+```
+
+Conferir as duas ordens da integração da Esperança, a recarga antes do chamado, a entrega pelo atalho na Fonte e a escolha persistida. Para repetir o caso antigo com o piloto preservado da rodada 15, use `node prototipo/testes/lab/campanha.cjs 192 protect Library/recuperacao-16 Library/n12-r15/base/marco.json` em pasta nova. O diário deve fechar no dia 443 sem nova decisão.
+
+Para as campanhas autorizadas, escolha uma pasta nova. O comando sequencial executa os mesmos cenários da rodada distribuída entre processos. O relatório confere os saves mesmo depois de encerrar o simulador.
+
+```powershell
+$env:PROTO_ROTAS='1'
+try {
+  node prototipo/testes/lab/integral.cjs Library/rotas16 192 441
+} finally {
+  Remove-Item Env:PROTO_ROTAS
+}
+node prototipo/testes/lab/relatorio-social.cjs Library/rotas16 Library/rotas16/resumo.json 192 441
+```
+
+Todos usam guerreiro equilibrado. O altruísta aceita convites e preserva o sigilo. O oportunista recusa convites, prioriza frete e tenta a descarga imediata. O misto alterna convites, tenta dividir a água e, sem recursos, prefere o templo. O agente procura registros disponíveis e usa a agenda e o horário dos moradores. O calendário inclui aniversário, ocasiões e barraca. O agente tenta concluir Véus e Vigília e entrega outras tarefas apenas quando o objetivo já está satisfeito. Uma inscrição pode ficar aberta.
+
+O diário registra entradas e falas. O resumo separa as respostas distintas ao comparecer, os momentos registrados, as inscrições e as missões concluídas. A contagem de respostas é por texto do encontro, sem incluir conversas posteriores. Os dados de cada final derivam de uma cópia da decisão do perfil. Conferir o [painel](../evidencia/MATURIDADE.md) antes de interpretar os números.
+
+#### Rodada 15 · do prólogo ao pós-jogo no protótipo
+
+Com autorização para a rodada longa, use uma pasta nova. O comando abaixo encadeia as mesmas chamadas que foram distribuídas entre processos na medição. O tempo de máquina varia com a concorrência.
+
+```powershell
+node prototipo/testes/lab/integral.cjs Library/campanhas-web-15 192 441
+```
+
+Cada semente percorre padrão, iniciante, explorador, colecionador e improvisador com guerreiro equilibrado. O modo `PROTO_INTEGRAL=1` clica em Continuar na abertura sem renderização, lê a carta, visita a cidade antes de financiar a expedição e resolve o chamado antes da decisão. A partida de controle confirma Proteger. Cada execução de `pos-campanha.cjs` recarrega a mesma decisão para os três finais, inclusive Proteger. Não conte o controle duas vezes. Para repetir só os finais, use `node prototipo/testes/lab/pos-campanha.cjs Library/campanhas-web-15/192/padrao`. Isso substitui somente os registros dos três ramos e pos.json nessa pasta.
+
+Conferir diario.txt, resultado.json, decisao.json, os três diários e pos.json. Exigir diário completo após recarga, conselho, Dário, benefício diário sem repetição, resolução de Ithryndor e nova recarga. O agente posiciona o personagem, conhece destinos, ignora convites e usa a primeira opção na trama principal. A visita à Fonte no retorno pode ficar sem resposta. A interface normalmente abre cenas automaticamente. Avaliar descoberta, ordem e legibilidade no navegador. [Resultados da rodada](../evidencia/MATURIDADE.md).
+
+#### Estratégia comum
+
+O agente financia a expedição com cultivos, consulta os horários dos moradores, conversa com Dagna e acompanha as missões do diário. Na versão da rodada 15, segue a primeira resposta e abre o livro no julgamento. Usa espada, defesa, esquiva, habilidades e poções. Reavalia quando deve minerar, melhorar a picareta, lutar por experiência, poupar servos, voltar a um marco ou se recuperar. Contra o Ancião, tenta recuperar vigor na superfície e usar Cura Menor para preservar o dano da fase.
 
 A vitória exige recarregar o save e confirmar as 21 missões, quatro fragmentos, três guardiões do andar 101, amizades e decisão da Fonte. Falhas deixam a causa no relatório e encerram a execução com erro. Consulte `jornada-<semente>/diario.txt` para as decisões e `resultado.json` para os marcos. Os arquivos de save ficam na pasta de saída do laboratório. Para investigar só o trecho final, passe um marco gerado pelo próprio laboratório como quarto argumento, por exemplo
 

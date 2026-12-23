@@ -11,7 +11,7 @@ for(const group of [...new Set(entries.map(d=>d.school)),'Magias preparadas','TÃ
  cds.push('## '+(G.schools.find(t=>t.id===group)?.name||group),'','| Habilidade | Base (s) | Com Selen (s) |','|---|---:|---:|');
  for(const [id,d] of Object.entries(catalog)){
    assert.ok(d.cd>0,id);
-   const values=id==='M16'?[7,5,4]:[d.cd];
+   const values=id==='M16'?[d.cd,5,4]:[d.cd];
    cds.push('| '+d.name+' | '+values.map(num).join(' / ')+' | '+values.map(n=>num(n*.8)).join(' / ')+' |');
  }
  cds.push('');

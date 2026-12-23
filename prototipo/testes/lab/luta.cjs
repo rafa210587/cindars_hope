@@ -47,6 +47,20 @@ module.exports=function lutar(s,e,log,build,rel){
  const servo=e.type.endsWith('_thrall')&&V.actions(s,'battle').some(x=>x.id==='v:battle:mercy');
  const skills=build.slots.filter(id=>G.rank(a,id)).slice(0,4).map(id=>G.catalog[id]);
  if(mago&&a.spell!=='arcane_projectile')act('spell:arcane_projectile');
+ function usarTecnica(j,d){
+   if(build.criterio&&d.id===build.mobilidade&&longe){
+     // Recuar só quando a presa fecha a distância e existe uma rota de fuga.
+     const gap=dist(s,e);
+     if(gap>65||gap<1||mago&&s.mana<24)return false;
+     const k=(mago?90:46)/gap;
+     const destino={x:s.x+(s.x-e.x)*k,y:s.y+(s.y-e.y)*k};
+     if(!P.clear(destino.x,destino.y,piso.nodes)||!A.sight(s,s,destino))return false;
+   }
+   if(d.id!==build.mobilidade||d.id!=='M16')return act('slot:'+j)===d.name;
+   const heading=a.heading;
+   a.heading=dirs[(dirs.indexOf(heading)+4)%8];
+   try{return act('slot:'+j)===d.name;}finally{a.heading=heading;}
+ }
  const contar=id=>{
   if(id==='D03'&&(e.postureStun>a.clock||e.recoverUntil>a.clock))m.d03ComAbertura++;
   return rel.habilidades[id]=(rel.habilidades[id]||0)+1;
@@ -105,7 +119,7 @@ module.exports=function lutar(s,e,log,build,rel){
   else if(s.energy>=14){
    const used=!servo&&s.energy>28&&!(a.grimReady>a.clock)&&skills.some((d,j)=>
     a.slots[j]===d.action&&!(a.cooldowns[d.action]>a.clock)&&(!mago||d.id!=='M06'||a.barrier<5)&&
-    (!arco||d.id!=='D01'||!(e.markedUntil>a.clock))&&act('slot:'+j)===d.name&&contar(d.id));
+    (!arco||d.id!=='D01'||!(e.markedUntil>a.clock))&&usarTecnica(j,d)&&contar(d.id));
    if(!used&&mago&&!servo&&s.mana>=10&&!(a.cooldowns[a.spell]>a.clock)){
      act('magic');if(a.pendingSpell)contar(a.spell);
    }

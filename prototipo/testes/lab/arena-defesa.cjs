@@ -81,3 +81,42 @@ for(const modo of ['light','heavy','release','erro','esquiva']){
  assert.equal(p.shots||0,Number(consumiu),modo);
  assert.equal(e.hp<vida,!['esquiva','erro'].includes(modo),modo);
 }
+
+// As três técnicas precisam deslocar o herói sem atravessar uma imobilização.
+for(const [id,sentido,recarga] of [['C01',1,2.5],['D11',-1,4.5],['M16',1,6]]){
+ const {s,p,e,d}=arena(id,1);
+ const x=s.x,energia=s.energy,mana=s.mana;
+ A.act(s,'av:target:'+e.id);
+ p.rootUntil=p.clock+1;
+ A.act(s,'av:slot:0');
+ assert.deepEqual([s.x,s.energy,s.mana],[x,energia,mana],id+' preso');
+ p.rootUntil=0;
+ assert.equal(A.act(s,'av:slot:0'),d.name);
+ const dx=(s.x-x)*P.width;
+ assert.equal(Math.sign(dx),sentido,id);
+ assert.ok(Math.abs(p.cooldowns[d.action]-p.clock-recarga)<1e-6,id);
+ const destino=s.x;
+ A.act(s,'av:slot:0');
+ assert.equal(s.x,destino);
+ console.log(id,'deslocamento',Math.round(dx),'recarga',recarga);
+}
+
+// Uma investida telegrafada distingue proteção simples da janela de resposta.
+for(const lead of [.10,.25]){
+ const {s,p,e}=arena('C01',1);
+ e.stun=0;e.next=0;e.phase=1;
+ for(let i=0;i<50&&!e.pending;i++)A.tick(s,.1);
+ assert.ok(e.pending);
+ const tempo=e.pending.at-p.clock-lead;
+ assert.ok(tempo>=0);
+ A.tick(s,tempo/2);A.tick(s,tempo/2);
+ A.act(s,'av:dodge');A.tick(s,lead+.001);
+ assert.equal(A.reactionReady(s),lead===.10);
+ if(lead===.10){
+   assert.ok(p.rollVigorReady<=p.clock);
+   for(let i=0;i<9;i++)A.tick(s,.1);
+   assert.ok(A.reactionReady(s));
+   A.act(s,'av:light');
+   assert.ok(!A.reactionReady(s));
+ }
+}

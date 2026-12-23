@@ -1,0 +1,1647 @@
+{
+  "node": "v24.21.0",
+  "rotas": [
+    {
+      "mundo": 192,
+      "terminou": true,
+      "dia": 365,
+      "final": "Usar a Fonte",
+      "missoes": [
+        {
+          "dia": 1,
+          "andar": 1,
+          "tipo": "missão",
+          "texto": "Cartas de Cindar’s Hope"
+        },
+        {
+          "dia": 1,
+          "andar": 1,
+          "tipo": "missão",
+          "texto": "A Fonte Adormecida"
+        },
+        {
+          "dia": 1,
+          "andar": 1,
+          "tipo": "missão",
+          "texto": "Registros Perdidos"
+        },
+        {
+          "dia": 71,
+          "andar": 5,
+          "tipo": "missão",
+          "texto": "O Eco da Água"
+        },
+        {
+          "dia": 75,
+          "andar": 10,
+          "tipo": "missão",
+          "texto": "O Guardião da Água"
+        },
+        {
+          "dia": 89,
+          "andar": 20,
+          "tipo": "missão",
+          "texto": "O Fragmento da Água"
+        },
+        {
+          "dia": 111,
+          "andar": 30,
+          "tipo": "missão",
+          "texto": "Registros de Prata"
+        },
+        {
+          "dia": 112,
+          "andar": 30,
+          "tipo": "missão",
+          "texto": "O Visitante Velado"
+        },
+        {
+          "dia": 121,
+          "andar": 35,
+          "tipo": "missão",
+          "texto": "A Canção das Fendas"
+        },
+        {
+          "dia": 121,
+          "andar": 35,
+          "tipo": "missão",
+          "texto": "O Portão de Gelo"
+        },
+        {
+          "dia": 162,
+          "andar": 50,
+          "tipo": "missão",
+          "texto": "O Fragmento da Memória"
+        },
+        {
+          "dia": 162,
+          "andar": 50,
+          "tipo": "missão",
+          "texto": "O livro da Pedra Negra"
+        },
+        {
+          "dia": 187,
+          "andar": 60,
+          "tipo": "missão",
+          "texto": "A vigia das bacias"
+        },
+        {
+          "dia": 260,
+          "andar": 75,
+          "tipo": "missão",
+          "texto": "A Enfermaria Afogada"
+        },
+        {
+          "dia": 260,
+          "andar": 75,
+          "tipo": "missão",
+          "texto": "A página retirada"
+        },
+        {
+          "dia": 260,
+          "andar": 75,
+          "tipo": "missão",
+          "texto": "A Vida"
+        },
+        {
+          "dia": 288,
+          "andar": 80,
+          "tipo": "missão",
+          "texto": "A Litania completa"
+        },
+        {
+          "dia": 326,
+          "andar": 90,
+          "tipo": "missão",
+          "texto": "O Arauto do Vazio"
+        },
+        {
+          "dia": 343,
+          "andar": 95,
+          "tipo": "missão",
+          "texto": "A descarga"
+        },
+        {
+          "dia": 365,
+          "andar": 101,
+          "tipo": "missão",
+          "texto": "Lembrança quebrada"
+        },
+        {
+          "dia": 365,
+          "andar": 101,
+          "tipo": "missão",
+          "texto": "A última pergunta da Fonte"
+        }
+      ],
+      "cenas": [
+        {
+          "id": "deed",
+          "dia": 1,
+          "andar": 1
+        },
+        {
+          "id": "margin",
+          "dia": 71,
+          "andar": 5
+        },
+        {
+          "id": "echo",
+          "dia": 71,
+          "andar": 5
+        },
+        {
+          "id": "fila",
+          "dia": 72,
+          "andar": 9
+        },
+        {
+          "id": "gate",
+          "dia": 75,
+          "andar": 10
+        },
+        {
+          "id": "verse",
+          "dia": 75,
+          "andar": 10
+        },
+        {
+          "id": "translation",
+          "dia": 112,
+          "andar": 30
+        },
+        {
+          "id": "lina",
+          "dia": 112,
+          "andar": 30
+        },
+        {
+          "id": "beans",
+          "dia": 142,
+          "andar": 45
+        },
+        {
+          "id": "door",
+          "dia": 162,
+          "andar": 50
+        },
+        {
+          "id": "counter",
+          "dia": 162,
+          "andar": 50
+        },
+        {
+          "id": "rite",
+          "dia": 162,
+          "andar": 50
+        },
+        {
+          "id": "receipt",
+          "dia": 162,
+          "andar": 50
+        },
+        {
+          "id": "proof",
+          "dia": 162,
+          "andar": 50
+        },
+        {
+          "id": "knot",
+          "dia": 187,
+          "andar": 60
+        },
+        {
+          "id": "response",
+          "dia": 187,
+          "andar": 60
+        },
+        {
+          "id": "rescue",
+          "dia": 187,
+          "andar": 60
+        },
+        {
+          "id": "tape",
+          "dia": 198,
+          "andar": 65
+        },
+        {
+          "id": "wheel",
+          "dia": 215,
+          "andar": 70
+        },
+        {
+          "id": "stretcher",
+          "dia": 250,
+          "andar": 75
+        },
+        {
+          "id": "mother",
+          "dia": 250,
+          "andar": 75
+        },
+        {
+          "id": "charge",
+          "dia": 260,
+          "andar": 75
+        },
+        {
+          "id": "bargain",
+          "dia": 260,
+          "andar": 75
+        },
+        {
+          "id": "book",
+          "dia": 260,
+          "andar": 75
+        },
+        {
+          "id": "custody",
+          "dia": 260,
+          "andar": 75
+        },
+        {
+          "id": "record",
+          "dia": 260,
+          "andar": 75
+        },
+        {
+          "id": "litany",
+          "dia": 288,
+          "andar": 80
+        },
+        {
+          "id": "verse95",
+          "dia": 343,
+          "andar": 95
+        },
+        {
+          "id": "roll",
+          "dia": 343,
+          "andar": 95
+        },
+        {
+          "id": "escort",
+          "dia": 343,
+          "andar": 95
+        },
+        {
+          "id": "lock",
+          "dia": 359,
+          "andar": 100
+        },
+        {
+          "id": "inscription",
+          "dia": 359,
+          "andar": 100
+        },
+        {
+          "id": "pardon",
+          "dia": 364,
+          "andar": 101
+        },
+        {
+          "id": "order",
+          "dia": 364,
+          "andar": 101
+        },
+        {
+          "id": "release",
+          "dia": 364,
+          "andar": 101
+        },
+        {
+          "id": "deposition",
+          "dia": 364,
+          "andar": 101
+        },
+        {
+          "id": "bells",
+          "dia": 365,
+          "andar": 101
+        },
+        {
+          "id": "tide",
+          "dia": 365,
+          "andar": 101
+        },
+        {
+          "id": "rest",
+          "dia": 365,
+          "andar": 101
+        },
+        {
+          "id": "voices",
+          "dia": 365,
+          "andar": 101
+        },
+        {
+          "id": "hope",
+          "dia": 365,
+          "andar": 101
+        }
+      ],
+      "decisoes": [
+        {
+          "dia": 71,
+          "andar": 5,
+          "tipo": "cena",
+          "texto": "A manga molhada",
+          "opcoes": [
+            "Vou bater três vezes.",
+            "Vou abrir a mão."
+          ],
+          "escolha": "Vou bater três vezes."
+        },
+        {
+          "dia": 75,
+          "andar": 10,
+          "tipo": "cena",
+          "texto": "A Comporta Viva",
+          "opcoes": [
+            "Encaixar a caneca",
+            "Esperar a maré baixar"
+          ],
+          "escolha": "Esperar a maré baixar"
+        },
+        {
+          "dia": 162,
+          "andar": 50,
+          "tipo": "cena",
+          "texto": "Sethra · a voz de Oren",
+          "opcoes": [
+            "Avisar cada família em casa",
+            "Entregar os recibos a Mara"
+          ],
+          "escolha": "Entregar os recibos a Mara"
+        },
+        {
+          "dia": 187,
+          "andar": 60,
+          "tipo": "cena",
+          "texto": "A vigia de Vel-Karaum",
+          "opcoes": [
+            "Hoje faltou um feijão. Onde faço o nó?",
+            "Ouvir a cantiga mais uma vez"
+          ],
+          "escolha": "Ouvir a cantiga mais uma vez"
+        },
+        {
+          "dia": 260,
+          "andar": 75,
+          "tipo": "cena",
+          "texto": "O livro de Corvus",
+          "opcoes": [
+            "Esperar pela cópia",
+            "Recolher o livro agora"
+          ],
+          "escolha": "Esperar pela cópia"
+        },
+        {
+          "dia": 260,
+          "andar": 75,
+          "tipo": "cena",
+          "texto": "A Câmara",
+          "opcoes": [
+            "Publicar o livro inteiro",
+            "Separar as provas com Tovin"
+          ],
+          "escolha": "Separar as provas com Tovin"
+        },
+        {
+          "dia": 343,
+          "andar": 95,
+          "tipo": "cena",
+          "texto": "A descida",
+          "opcoes": [
+            "Levar Corvus sob guarda",
+            "Confiar o sino à cidade"
+          ],
+          "escolha": "Confiar o sino à cidade"
+        },
+        {
+          "dia": 359,
+          "andar": 100,
+          "tipo": "cena",
+          "texto": "A inscrição de Cindar",
+          "opcoes": [
+            "Copiar para o Arquivo",
+            "Seguir sem copiar"
+          ],
+          "escolha": "Seguir sem copiar"
+        },
+        {
+          "dia": 364,
+          "andar": 101,
+          "tipo": "cena",
+          "texto": "Fora do Arco",
+          "opcoes": [
+            "Ouvir Vaelrion",
+            "Deixar o depoimento com Mara"
+          ],
+          "escolha": "Ouvir Vaelrion"
+        },
+        {
+          "dia": 365,
+          "andar": 101,
+          "tipo": "cena",
+          "texto": "Nyx · a mulher na margem",
+          "opcoes": [
+            "Aceitar a pausa",
+            "Chamar a cidade agora"
+          ],
+          "escolha": "Chamar a cidade agora"
+        }
+      ],
+      "intervalos": [
+        {
+          "inicio": 1,
+          "fim": 71,
+          "dias": 70
+        },
+        {
+          "inicio": 288,
+          "fim": 326,
+          "dias": 38
+        },
+        {
+          "inicio": 215,
+          "fim": 250,
+          "dias": 35
+        },
+        {
+          "inicio": 260,
+          "fim": 288,
+          "dias": 28
+        },
+        {
+          "inicio": 162,
+          "fim": 187,
+          "dias": 25
+        },
+        {
+          "inicio": 89,
+          "fim": 111,
+          "dias": 22
+        },
+        {
+          "inicio": 121,
+          "fim": 142,
+          "dias": 21
+        },
+        {
+          "inicio": 142,
+          "fim": 162,
+          "dias": 20
+        },
+        {
+          "inicio": 198,
+          "fim": 215,
+          "dias": 17
+        },
+        {
+          "inicio": 326,
+          "fim": 343,
+          "dias": 17
+        },
+        {
+          "inicio": 343,
+          "fim": 359,
+          "dias": 16
+        },
+        {
+          "inicio": 75,
+          "fim": 89,
+          "dias": 14
+        },
+        {
+          "inicio": 187,
+          "fim": 198,
+          "dias": 11
+        },
+        {
+          "inicio": 250,
+          "fim": 260,
+          "dias": 10
+        },
+        {
+          "inicio": 112,
+          "fim": 121,
+          "dias": 9
+        },
+        {
+          "inicio": 359,
+          "fim": 364,
+          "dias": 5
+        },
+        {
+          "inicio": 72,
+          "fim": 75,
+          "dias": 3
+        },
+        {
+          "inicio": 71,
+          "fim": 72,
+          "dias": 1
+        },
+        {
+          "inicio": 111,
+          "fim": 112,
+          "dias": 1
+        },
+        {
+          "inicio": 364,
+          "fim": 365,
+          "dias": 1
+        }
+      ],
+      "diasCultivo": 60,
+      "totalPorTipo": {
+        "diário": 34,
+        "missão": 21,
+        "cena": 41,
+        "assunto": 84,
+        "registro": 10,
+        "compra": 5,
+        "convite": 84,
+        "livre": 86,
+        "calendário": 146,
+        "encontro": 82,
+        "agendado": 83,
+        "visita": 83,
+        "retorno": 1,
+        "retomar": 1,
+        "exploração": 7,
+        "festa": 4,
+        "investigação": 3,
+        "decisão": 2,
+        "final": 1
+      },
+      "moradores": 27,
+      "livres": 19,
+      "anfitrioes": 23,
+      "conversas": 349,
+      "repeticoes": 73,
+      "repetidas": [
+        [
+          "Sael Maré-Quieta · Pip quer saber a hora de puxar a rede. Primeiro vou ensinar a esperar.",
+          5
+        ],
+        [
+          "Peregrino de Vaalara · Dizem que Vaalara nasceu de caminhos antigos, e que alguns deles ainda acordam quando ninguém esta olhando.",
+          5
+        ],
+        [
+          "Sael Maré-Quieta · Repara na espuma presa à madeira. Dá pra saber até onde o rio subiu.",
+          4
+        ],
+        [
+          "Liora Canta-Rio · Gruta, me dá a entrada? É só o começo que eu perdi. Ah… achei que fosse ela.",
+          4
+        ],
+        [
+          "Eiran Valeclaro · Quer fazer amizade com uma cabra? Finge que tem coisa melhor pra fazer.",
+          3
+        ]
+      ],
+      "assuntos": 84,
+      "registros": [
+        {
+          "dia": 1,
+          "andar": 1,
+          "tipo": "registro",
+          "texto": "Mapa de Dornécia"
+        },
+        {
+          "dia": 77,
+          "andar": 13,
+          "tipo": "registro",
+          "texto": "Nyx"
+        },
+        {
+          "dia": 82,
+          "andar": 16,
+          "tipo": "registro",
+          "texto": "Marcas na segunda bacia"
+        },
+        {
+          "dia": 91,
+          "andar": 21,
+          "tipo": "registro",
+          "texto": "Alihana"
+        },
+        {
+          "dia": 98,
+          "andar": 25,
+          "tipo": "registro",
+          "texto": "Senya"
+        },
+        {
+          "dia": 162,
+          "andar": 50,
+          "tipo": "registro",
+          "texto": "Decalque do Portão"
+        },
+        {
+          "dia": 239,
+          "andar": 73,
+          "tipo": "registro",
+          "texto": "Duas amostras de pedra"
+        },
+        {
+          "dia": 260,
+          "andar": 75,
+          "tipo": "registro",
+          "texto": "Margem da Litania"
+        },
+        {
+          "dia": 268,
+          "andar": 76,
+          "tipo": "registro",
+          "texto": "Notas do barbante"
+        },
+        {
+          "dia": 273,
+          "andar": 77,
+          "tipo": "registro",
+          "texto": "Ata da vistoria"
+        }
+      ],
+      "investigacao": [
+        {
+          "dia": 162,
+          "andar": 50,
+          "tipo": "investigação",
+          "texto": "Arquivo de Thalindra"
+        },
+        {
+          "dia": 162,
+          "andar": 50,
+          "tipo": "investigação",
+          "texto": "Mercado coberto"
+        },
+        {
+          "dia": 162,
+          "andar": 50,
+          "tipo": "investigação",
+          "texto": "Cartório"
+        }
+      ],
+      "retomadas": [
+        {
+          "dia": 112,
+          "andar": 30,
+          "tipo": "retomar",
+          "texto": "O Visitante Velado",
+          "destino": "25"
+        }
+      ],
+      "compras": [
+        {
+          "dia": 1,
+          "andar": 1,
+          "tipo": "compra",
+          "texto": "Pedra",
+          "local": "Arquivo de Thalindra"
+        },
+        {
+          "dia": 1,
+          "andar": 1,
+          "tipo": "compra",
+          "texto": "Pedra",
+          "local": "Arquivo de Thalindra"
+        },
+        {
+          "dia": 1,
+          "andar": 1,
+          "tipo": "compra",
+          "texto": "Pedra",
+          "local": "Arquivo de Thalindra"
+        },
+        {
+          "dia": 1,
+          "andar": 1,
+          "tipo": "compra",
+          "texto": "Pedra",
+          "local": "Arquivo de Thalindra"
+        },
+        {
+          "dia": 1,
+          "andar": 1,
+          "tipo": "compra",
+          "texto": "Pedra",
+          "local": "Arquivo de Thalindra"
+        }
+      ],
+      "avisos": {},
+      "respostasIguais": 64,
+      "contraste": {
+        "dia": 326,
+        "abordagens": 9,
+        "opcoes": [
+          "Conferir os carimbos de Nela",
+          "Quem é você?",
+          "Como vão as coisas na cidade?",
+          "Em que você trabalha?",
+          "Algum conselho?",
+          "Ouviu algo interessante?",
+          "Adeus."
+        ],
+        "original": null,
+        "alternativa": "Conferir os carimbos de Nela",
+        "mare": true
+      },
+      "conversasLivres": {
+        "Gruta Panela-Funda": 7,
+        "Padre Corvus": 4,
+        "Gurd Carvalho-Torto": 5,
+        "Renko Três-Sorrisos": 4,
+        "Hund Carvalho-Torto": 2,
+        "Sael Maré-Quieta": 6,
+        "Savra Escama-Verde": 3,
+        "Pip Semente-Solta": 4,
+        "Ancião Velorin": 8,
+        "Dagna Rocha-Morna": 3,
+        "Ser Alaric Veyr": 7,
+        "Zrix das Estradas": 2,
+        "Tibbet Vela-Torta": 2,
+        "Orlan Pouso-Curto": 7,
+        "Tovin Mãos-de-Selo": 5,
+        "Sylveth": 1,
+        "Liora Canta-Rio": 6,
+        "Eiran Valeclaro": 5,
+        "Peregrino de Vaalara": 5
+      },
+      "avisosDescarga": [
+        "343 · 95 · quests:vida:rush · Savra · Se abrir agora, não consigo salvar Pip. Ainda podemos voltar. A decisão é definitiva."
+      ],
+      "pip": false,
+      "livro": "sealed",
+      "socorros": 67,
+      "lidos": [
+        "read_map",
+        "read_nyx",
+        "read_basin",
+        "read_alihana",
+        "read_senya",
+        "read_gate",
+        "read_stone",
+        "read_names",
+        "read_test",
+        "read_minutes"
+      ],
+      "pos": {
+        "dia": 369,
+        "tentativas": 3,
+        "escolhas": [
+          {
+            "titulo": "O envelope",
+            "resposta": "Continuar"
+          },
+          {
+            "titulo": "O livro das autorizações",
+            "resposta": "Continuar"
+          },
+          {
+            "titulo": "Primeira encomenda",
+            "resposta": "Devolver o pedido"
+          },
+          {
+            "titulo": "Uma chave sobre a mesa",
+            "resposta": "Deixar o quarto com Orlan"
+          },
+          {
+            "titulo": "O quarto de Orlan",
+            "resposta": "Continuar"
+          }
+        ]
+      }
+    },
+    {
+      "mundo": 441,
+      "terminou": true,
+      "dia": 358,
+      "final": "Usar a Fonte",
+      "missoes": [
+        {
+          "dia": 1,
+          "andar": 1,
+          "tipo": "missão",
+          "texto": "Cartas de Cindar’s Hope"
+        },
+        {
+          "dia": 1,
+          "andar": 1,
+          "tipo": "missão",
+          "texto": "A Fonte Adormecida"
+        },
+        {
+          "dia": 1,
+          "andar": 1,
+          "tipo": "missão",
+          "texto": "Registros Perdidos"
+        },
+        {
+          "dia": 71,
+          "andar": 5,
+          "tipo": "missão",
+          "texto": "O Eco da Água"
+        },
+        {
+          "dia": 73,
+          "andar": 10,
+          "tipo": "missão",
+          "texto": "O Guardião da Água"
+        },
+        {
+          "dia": 89,
+          "andar": 20,
+          "tipo": "missão",
+          "texto": "O Fragmento da Água"
+        },
+        {
+          "dia": 109,
+          "andar": 30,
+          "tipo": "missão",
+          "texto": "Registros de Prata"
+        },
+        {
+          "dia": 110,
+          "andar": 30,
+          "tipo": "missão",
+          "texto": "O Visitante Velado"
+        },
+        {
+          "dia": 117,
+          "andar": 35,
+          "tipo": "missão",
+          "texto": "A Canção das Fendas"
+        },
+        {
+          "dia": 117,
+          "andar": 35,
+          "tipo": "missão",
+          "texto": "O Portão de Gelo"
+        },
+        {
+          "dia": 156,
+          "andar": 50,
+          "tipo": "missão",
+          "texto": "O Fragmento da Memória"
+        },
+        {
+          "dia": 156,
+          "andar": 50,
+          "tipo": "missão",
+          "texto": "O livro da Pedra Negra"
+        },
+        {
+          "dia": 184,
+          "andar": 60,
+          "tipo": "missão",
+          "texto": "A vigia das bacias"
+        },
+        {
+          "dia": 249,
+          "andar": 75,
+          "tipo": "missão",
+          "texto": "A Enfermaria Afogada"
+        },
+        {
+          "dia": 249,
+          "andar": 75,
+          "tipo": "missão",
+          "texto": "A página retirada"
+        },
+        {
+          "dia": 249,
+          "andar": 75,
+          "tipo": "missão",
+          "texto": "A Vida"
+        },
+        {
+          "dia": 274,
+          "andar": 80,
+          "tipo": "missão",
+          "texto": "A Litania completa"
+        },
+        {
+          "dia": 320,
+          "andar": 90,
+          "tipo": "missão",
+          "texto": "O Arauto do Vazio"
+        },
+        {
+          "dia": 334,
+          "andar": 95,
+          "tipo": "missão",
+          "texto": "A descarga"
+        },
+        {
+          "dia": 358,
+          "andar": 101,
+          "tipo": "missão",
+          "texto": "Lembrança quebrada"
+        },
+        {
+          "dia": 358,
+          "andar": 101,
+          "tipo": "missão",
+          "texto": "A última pergunta da Fonte"
+        }
+      ],
+      "cenas": [
+        {
+          "id": "deed",
+          "dia": 1,
+          "andar": 1
+        },
+        {
+          "id": "margin",
+          "dia": 70,
+          "andar": 5
+        },
+        {
+          "id": "echo",
+          "dia": 70,
+          "andar": 5
+        },
+        {
+          "id": "fila",
+          "dia": 71,
+          "andar": 5
+        },
+        {
+          "id": "gate",
+          "dia": 73,
+          "andar": 10
+        },
+        {
+          "id": "verse",
+          "dia": 73,
+          "andar": 10
+        },
+        {
+          "id": "translation",
+          "dia": 110,
+          "andar": 30
+        },
+        {
+          "id": "lina",
+          "dia": 110,
+          "andar": 30
+        },
+        {
+          "id": "beans",
+          "dia": 140,
+          "andar": 45
+        },
+        {
+          "id": "door",
+          "dia": 156,
+          "andar": 50
+        },
+        {
+          "id": "counter",
+          "dia": 156,
+          "andar": 50
+        },
+        {
+          "id": "rite",
+          "dia": 156,
+          "andar": 50
+        },
+        {
+          "id": "receipt",
+          "dia": 156,
+          "andar": 50
+        },
+        {
+          "id": "proof",
+          "dia": 156,
+          "andar": 50
+        },
+        {
+          "id": "knot",
+          "dia": 184,
+          "andar": 60
+        },
+        {
+          "id": "response",
+          "dia": 184,
+          "andar": 60
+        },
+        {
+          "id": "rescue",
+          "dia": 184,
+          "andar": 60
+        },
+        {
+          "id": "tape",
+          "dia": 195,
+          "andar": 65
+        },
+        {
+          "id": "wheel",
+          "dia": 215,
+          "andar": 70
+        },
+        {
+          "id": "stretcher",
+          "dia": 241,
+          "andar": 75
+        },
+        {
+          "id": "mother",
+          "dia": 241,
+          "andar": 75
+        },
+        {
+          "id": "charge",
+          "dia": 249,
+          "andar": 75
+        },
+        {
+          "id": "bargain",
+          "dia": 249,
+          "andar": 75
+        },
+        {
+          "id": "book",
+          "dia": 249,
+          "andar": 75
+        },
+        {
+          "id": "custody",
+          "dia": 249,
+          "andar": 75
+        },
+        {
+          "id": "record",
+          "dia": 249,
+          "andar": 75
+        },
+        {
+          "id": "litany",
+          "dia": 274,
+          "andar": 80
+        },
+        {
+          "id": "verse95",
+          "dia": 334,
+          "andar": 95
+        },
+        {
+          "id": "roll",
+          "dia": 334,
+          "andar": 95
+        },
+        {
+          "id": "escort",
+          "dia": 334,
+          "andar": 95
+        },
+        {
+          "id": "lock",
+          "dia": 352,
+          "andar": 100
+        },
+        {
+          "id": "inscription",
+          "dia": 352,
+          "andar": 100
+        },
+        {
+          "id": "pardon",
+          "dia": 356,
+          "andar": 101
+        },
+        {
+          "id": "order",
+          "dia": 356,
+          "andar": 101
+        },
+        {
+          "id": "release",
+          "dia": 356,
+          "andar": 101
+        },
+        {
+          "id": "deposition",
+          "dia": 356,
+          "andar": 101
+        },
+        {
+          "id": "bells",
+          "dia": 357,
+          "andar": 101
+        },
+        {
+          "id": "tide",
+          "dia": 357,
+          "andar": 101
+        },
+        {
+          "id": "rest",
+          "dia": 357,
+          "andar": 101
+        },
+        {
+          "id": "repeat",
+          "dia": 357,
+          "andar": 101
+        },
+        {
+          "id": "voices",
+          "dia": 357,
+          "andar": 101
+        },
+        {
+          "id": "hope",
+          "dia": 357,
+          "andar": 101
+        }
+      ],
+      "decisoes": [
+        {
+          "dia": 70,
+          "andar": 5,
+          "tipo": "cena",
+          "texto": "A manga molhada",
+          "opcoes": [
+            "Vou bater três vezes.",
+            "Vou abrir a mão."
+          ],
+          "escolha": "Vou bater três vezes."
+        },
+        {
+          "dia": 73,
+          "andar": 10,
+          "tipo": "cena",
+          "texto": "A Comporta Viva",
+          "opcoes": [
+            "Encaixar a caneca",
+            "Esperar a maré baixar"
+          ],
+          "escolha": "Esperar a maré baixar"
+        },
+        {
+          "dia": 156,
+          "andar": 50,
+          "tipo": "cena",
+          "texto": "Sethra · a voz de Oren",
+          "opcoes": [
+            "Avisar cada família em casa",
+            "Entregar os recibos a Mara"
+          ],
+          "escolha": "Entregar os recibos a Mara"
+        },
+        {
+          "dia": 184,
+          "andar": 60,
+          "tipo": "cena",
+          "texto": "A vigia de Vel-Karaum",
+          "opcoes": [
+            "Hoje faltou um feijão. Onde faço o nó?",
+            "Ouvir a cantiga mais uma vez"
+          ],
+          "escolha": "Ouvir a cantiga mais uma vez"
+        },
+        {
+          "dia": 249,
+          "andar": 75,
+          "tipo": "cena",
+          "texto": "O livro de Corvus",
+          "opcoes": [
+            "Esperar pela cópia",
+            "Recolher o livro agora"
+          ],
+          "escolha": "Esperar pela cópia"
+        },
+        {
+          "dia": 249,
+          "andar": 75,
+          "tipo": "cena",
+          "texto": "A Câmara",
+          "opcoes": [
+            "Publicar o livro inteiro",
+            "Separar as provas com Tovin"
+          ],
+          "escolha": "Separar as provas com Tovin"
+        },
+        {
+          "dia": 334,
+          "andar": 95,
+          "tipo": "cena",
+          "texto": "A descida",
+          "opcoes": [
+            "Levar Corvus sob guarda",
+            "Confiar o sino à cidade"
+          ],
+          "escolha": "Confiar o sino à cidade"
+        },
+        {
+          "dia": 352,
+          "andar": 100,
+          "tipo": "cena",
+          "texto": "A inscrição de Cindar",
+          "opcoes": [
+            "Copiar para o Arquivo",
+            "Seguir sem copiar"
+          ],
+          "escolha": "Seguir sem copiar"
+        },
+        {
+          "dia": 356,
+          "andar": 101,
+          "tipo": "cena",
+          "texto": "Fora do Arco",
+          "opcoes": [
+            "Ouvir Vaelrion",
+            "Deixar o depoimento com Mara"
+          ],
+          "escolha": "Ouvir Vaelrion"
+        },
+        {
+          "dia": 357,
+          "andar": 101,
+          "tipo": "cena",
+          "texto": "Nyx · a mulher na margem",
+          "opcoes": [
+            "Aceitar a pausa",
+            "Chamar a cidade agora"
+          ],
+          "escolha": "Aceitar a pausa"
+        }
+      ],
+      "intervalos": [
+        {
+          "inicio": 1,
+          "fim": 70,
+          "dias": 69
+        },
+        {
+          "inicio": 274,
+          "fim": 320,
+          "dias": 46
+        },
+        {
+          "inicio": 156,
+          "fim": 184,
+          "dias": 28
+        },
+        {
+          "inicio": 215,
+          "fim": 241,
+          "dias": 26
+        },
+        {
+          "inicio": 249,
+          "fim": 274,
+          "dias": 25
+        },
+        {
+          "inicio": 117,
+          "fim": 140,
+          "dias": 23
+        },
+        {
+          "inicio": 89,
+          "fim": 109,
+          "dias": 20
+        },
+        {
+          "inicio": 195,
+          "fim": 215,
+          "dias": 20
+        },
+        {
+          "inicio": 334,
+          "fim": 352,
+          "dias": 18
+        },
+        {
+          "inicio": 73,
+          "fim": 89,
+          "dias": 16
+        },
+        {
+          "inicio": 140,
+          "fim": 156,
+          "dias": 16
+        },
+        {
+          "inicio": 320,
+          "fim": 334,
+          "dias": 14
+        },
+        {
+          "inicio": 184,
+          "fim": 195,
+          "dias": 11
+        },
+        {
+          "inicio": 241,
+          "fim": 249,
+          "dias": 8
+        },
+        {
+          "inicio": 110,
+          "fim": 117,
+          "dias": 7
+        },
+        {
+          "inicio": 352,
+          "fim": 356,
+          "dias": 4
+        },
+        {
+          "inicio": 71,
+          "fim": 73,
+          "dias": 2
+        },
+        {
+          "inicio": 70,
+          "fim": 71,
+          "dias": 1
+        },
+        {
+          "inicio": 109,
+          "fim": 110,
+          "dias": 1
+        },
+        {
+          "inicio": 356,
+          "fim": 357,
+          "dias": 1
+        },
+        {
+          "inicio": 357,
+          "fim": 358,
+          "dias": 1
+        }
+      ],
+      "diasCultivo": 60,
+      "totalPorTipo": {
+        "diário": 34,
+        "missão": 21,
+        "cena": 42,
+        "assunto": 82,
+        "registro": 10,
+        "compra": 5,
+        "convite": 84,
+        "calendário": 140,
+        "encontro": 77,
+        "agendado": 83,
+        "visita": 83,
+        "livre": 81,
+        "retorno": 1,
+        "retomar": 1,
+        "exploração": 7,
+        "investigação": 3,
+        "decisão": 2,
+        "festa": 2,
+        "final": 1
+      },
+      "moradores": 26,
+      "livres": 19,
+      "anfitrioes": 21,
+      "conversas": 338,
+      "repeticoes": 74,
+      "repetidas": [
+        [
+          "Sael Maré-Quieta · Gosto quando você fica depois que acaba o assunto.",
+          5
+        ],
+        [
+          "Savra Escama-Verde · A febre do Pip baixa e volta. Hund conhece os canos. Sael sabe a hora da maré. Preciso dos dois.",
+          5
+        ],
+        [
+          "Peregrino de Vaalara · Dizem que Vaalara nasceu de caminhos antigos, e que alguns deles ainda acordam quando ninguém esta olhando.",
+          4
+        ],
+        [
+          "Sael Maré-Quieta · Gosto de peixe com limão. Bastante, até arder o canto da boca.",
+          4
+        ],
+        [
+          "Sael Maré-Quieta · Pip quer saber a hora de puxar a rede. Primeiro vou ensinar a esperar.",
+          3
+        ]
+      ],
+      "assuntos": 82,
+      "registros": [
+        {
+          "dia": 1,
+          "andar": 1,
+          "tipo": "registro",
+          "texto": "Mapa de Dornécia"
+        },
+        {
+          "dia": 76,
+          "andar": 13,
+          "tipo": "registro",
+          "texto": "Marcas na segunda bacia"
+        },
+        {
+          "dia": 84,
+          "andar": 18,
+          "tipo": "registro",
+          "texto": "Alihana"
+        },
+        {
+          "dia": 105,
+          "andar": 29,
+          "tipo": "registro",
+          "texto": "Nyx"
+        },
+        {
+          "dia": 126,
+          "andar": 38,
+          "tipo": "registro",
+          "texto": "Senya"
+        },
+        {
+          "dia": 156,
+          "andar": 50,
+          "tipo": "registro",
+          "texto": "Decalque do Portão"
+        },
+        {
+          "dia": 207,
+          "andar": 68,
+          "tipo": "registro",
+          "texto": "Duas amostras de pedra"
+        },
+        {
+          "dia": 249,
+          "andar": 75,
+          "tipo": "registro",
+          "texto": "Margem da Litania"
+        },
+        {
+          "dia": 302,
+          "andar": 88,
+          "tipo": "registro",
+          "texto": "Notas do barbante"
+        },
+        {
+          "dia": 322,
+          "andar": 92,
+          "tipo": "registro",
+          "texto": "Ata da vistoria"
+        }
+      ],
+      "investigacao": [
+        {
+          "dia": 156,
+          "andar": 50,
+          "tipo": "investigação",
+          "texto": "Arquivo de Thalindra"
+        },
+        {
+          "dia": 156,
+          "andar": 50,
+          "tipo": "investigação",
+          "texto": "Mercado coberto"
+        },
+        {
+          "dia": 156,
+          "andar": 50,
+          "tipo": "investigação",
+          "texto": "Cartório"
+        }
+      ],
+      "retomadas": [
+        {
+          "dia": 110,
+          "andar": 30,
+          "tipo": "retomar",
+          "texto": "O Visitante Velado",
+          "destino": "25"
+        }
+      ],
+      "compras": [
+        {
+          "dia": 1,
+          "andar": 1,
+          "tipo": "compra",
+          "texto": "Pedra",
+          "local": "Arquivo de Thalindra"
+        },
+        {
+          "dia": 1,
+          "andar": 1,
+          "tipo": "compra",
+          "texto": "Pedra",
+          "local": "Arquivo de Thalindra"
+        },
+        {
+          "dia": 1,
+          "andar": 1,
+          "tipo": "compra",
+          "texto": "Pedra",
+          "local": "Arquivo de Thalindra"
+        },
+        {
+          "dia": 1,
+          "andar": 1,
+          "tipo": "compra",
+          "texto": "Pedra",
+          "local": "Arquivo de Thalindra"
+        },
+        {
+          "dia": 1,
+          "andar": 1,
+          "tipo": "compra",
+          "texto": "Pedra",
+          "local": "Arquivo de Thalindra"
+        }
+      ],
+      "avisos": {},
+      "respostasIguais": 45,
+      "contraste": {
+        "dia": 320,
+        "abordagens": 9,
+        "opcoes": [
+          "Conferir os carimbos de Nela",
+          "Quem é você?",
+          "Como vão as coisas na cidade?",
+          "Em que você trabalha?",
+          "Algum conselho?",
+          "Ouviu algo interessante?",
+          "Adeus."
+        ],
+        "original": null,
+        "alternativa": "Conferir os carimbos de Nela",
+        "mare": true
+      },
+      "conversasLivres": {
+        "Zrix das Estradas": 7,
+        "Liora Canta-Rio": 6,
+        "Ancião Velorin": 5,
+        "Hund Carvalho-Torto": 6,
+        "Savra Escama-Verde": 6,
+        "Sael Maré-Quieta": 6,
+        "Tovin Mãos-de-Selo": 7,
+        "Eiran Valeclaro": 3,
+        "Padre Corvus": 2,
+        "Peregrino de Vaalara": 4,
+        "Orlan Pouso-Curto": 2,
+        "Renko Três-Sorrisos": 6,
+        "Ser Alaric Veyr": 5,
+        "Gurd Carvalho-Torto": 1,
+        "Dagna Rocha-Morna": 4,
+        "Tibbet Vela-Torta": 5,
+        "Sylveth": 1,
+        "Pip Semente-Solta": 2,
+        "Gruta Panela-Funda": 3
+      },
+      "avisosDescarga": [
+        "334 · 95 · quests:vida:rush · Savra · Se abrir agora, não consigo salvar Pip. Ainda podemos voltar. A decisão é definitiva."
+      ],
+      "pip": false,
+      "livro": "sealed",
+      "socorros": 48,
+      "lidos": [
+        "read_map",
+        "read_basin",
+        "read_alihana",
+        "read_nyx",
+        "read_senya",
+        "read_gate",
+        "read_stone",
+        "read_names",
+        "read_test",
+        "read_minutes"
+      ],
+      "pos": {
+        "dia": 362,
+        "tentativas": 3,
+        "escolhas": [
+          {
+            "titulo": "O envelope",
+            "resposta": "Continuar"
+          },
+          {
+            "titulo": "O livro das autorizações",
+            "resposta": "Continuar"
+          },
+          {
+            "titulo": "Primeira encomenda",
+            "resposta": "Oferecer só a liga"
+          },
+          {
+            "titulo": "Uma chave sobre a mesa",
+            "resposta": "Deixar o quarto com Orlan"
+          },
+          {
+            "titulo": "O quarto de Orlan",
+            "resposta": "Continuar"
+          }
+        ]
+      }
+    }
+  ]
+}

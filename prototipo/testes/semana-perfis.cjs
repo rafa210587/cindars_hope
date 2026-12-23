@@ -6,7 +6,7 @@ const E=Estado,V=Aldeia,D=AldeiaDados,A=Aventura,F=require('../fazenda-visual'),
 const P=require('../piso-caverna'),fight=require('./lab/luta.cjs'),build=require('./lab/classes.cjs').estrategia('guerreiro','equilibrado');
 const stall=require('../barraca-festival').spot;
 const profiles=['altruista','oportunista','explorador'];
-function week(seed,profile,mode='normal',duration=7){
+function week(seed,profile,mode='normal',duration=7,comCenas=false){
   const mixed=profile==='misto',transition=duration>28;
   const mining=mode.startsWith('minerar'),rescue=mode.endsWith('resgate');
   const choice=mode==='devolver'||((profile==='altruista'||mixed)&&mode!=='ler')?'devolver':'ler';
@@ -53,7 +53,11 @@ function week(seed,profile,mode='normal',duration=7){
     act('residents:say:arrival',0,true);
     return true;
   }
+  function cenas(){
+    if(comCenas)require('./lab/historia.cjs').cenas(s,msg=>log('cena',msg));
+  }
   function story(){
+    cenas();
     const q=D.story.find(q=>!s.village.quests[q.id]?.done);
     if(!q||q.talk==='npc_maelor'&&s.hour<20||q.talk==='npc_vaelrion')return;
     if(q.talk&&!visit(q.talk.slice(4)))return;
@@ -126,6 +130,7 @@ function week(seed,profile,mode='normal',duration=7){
     const a=s.adv;peak=Math.max(peak,a.floor);log('entrar',a.floor);spend(30);
     let fought=0;
     for(let i=0;i<count&&s.hour<18&&!a.dead;i++){
+      cenas();
       if(transition&&(a.carried.includes('water')||a.floor>=25&&(!mining||s.village.quests.mq_act2_01_records_of_silver?.done)))break;
       const f=a.visited[a.run+'-'+a.floor];
       if(mining&&!fought&&!s.village.quests.mq_act2_01_records_of_silver?.done)mine(f);
@@ -143,6 +148,7 @@ function week(seed,profile,mode='normal',duration=7){
       log('luta',enemy.type+' '+hp+'→'+s.hp+' PV '+(won?'vitória':'recuo'),s.gold-gold);spend(30);
       if(won)kills++;else{retreats++;break;}
     }
+    if(!a.dead)cenas();
     if(a.dead){ko++;log('retorno',A.act(s,'av:respawn'));}
     if(rescue&&a.corpse&&!a.dead){
       go('town');spend(20);

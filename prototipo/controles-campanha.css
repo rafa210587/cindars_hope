@@ -125,3 +125,5 @@ body.usando-pad :focus{outline:3px solid #ffcf77!important;outline-offset:-3px}
  #game:has(.in-cave) .rural{display:none}
  .pad-hint{display:none}
 }
+
+#touchDeck.in-cave #touchActions>[data-touch-action=light].resposta{background:#ffda87;color:#351f23;border-color:#fff0b7;box-shadow:0 0 8px #efbe70}

@@ -1,0 +1,1063 @@
+{
+  "node": "v24.21.0",
+  "rotas": [
+    {
+      "mundo": 192,
+      "nome": "altruista",
+      "inicio": "2026-12-22T23:22:22.380Z",
+      "termino": "2026-12-22T23:25:38.927Z",
+      "dia": 388,
+      "ouro": 3321,
+      "missoes": 21,
+      "cultivo": [
+        60,
+        16,
+        19
+      ],
+      "combates": 720,
+      "recuos": 112,
+      "derrotas": 0,
+      "finalPrincipal": "protect",
+      "escolhas": {
+        "margin": "hand",
+        "gate": "palm",
+        "receipt": "private",
+        "knot": "ask",
+        "bargain": "index",
+        "book": "sealed",
+        "escort": "town",
+        "deposition": "hear",
+        "rest": "call"
+      },
+      "retorno": [
+        {
+          "dia": 70,
+          "hora": 18,
+          "id": "retorno:npc_savra"
+        }
+      ],
+      "agua": {
+        "start": 90,
+        "answer": "local",
+        "day": 111
+      },
+      "resgate": {
+        "wheel": true,
+        "tide": true,
+        "plan": "ready",
+        "resolved": 361,
+        "pip": true
+      },
+      "registros": [
+        {
+          "dia": 9,
+          "origem": "interior",
+          "id": "map"
+        },
+        {
+          "dia": 72,
+          "origem": "interior",
+          "id": "basin"
+        },
+        {
+          "dia": 77,
+          "origem": "shrine",
+          "id": "nyx"
+        },
+        {
+          "dia": 84,
+          "origem": "shrine",
+          "id": "alihana"
+        },
+        {
+          "dia": 98,
+          "origem": "shrine",
+          "id": "senya"
+        },
+        {
+          "dia": 111,
+          "origem": "interior",
+          "id": "gate"
+        },
+        {
+          "dia": 165,
+          "origem": "interior",
+          "id": "stone"
+        },
+        {
+          "dia": 185,
+          "origem": "interior",
+          "id": "test"
+        },
+        {
+          "dia": 253,
+          "origem": "interior",
+          "id": "minutes"
+        },
+        {
+          "dia": 254,
+          "origem": "interior",
+          "id": "names"
+        }
+      ],
+      "aceitos": 82,
+      "recusados": 0,
+      "envios": 26,
+      "tiposNoBau": 16,
+      "premios": {
+        "item_dish_planting_pie": 4,
+        "item_gift_seed_pouch": 4,
+        "item_dish_caravan_stew": 4,
+        "item_gift_trinket": 4,
+        "item_dish_moon_cake": 4,
+        "item_gift_moon_charm": 4,
+        "item_dish_champion_roast": 2,
+        "item_gift_wooden_medal": 2,
+        "item_dish_harvest_feast": 3,
+        "item_gift_corn_doll": 3,
+        "item_dish_veil_bread": 3,
+        "item_gift_veil_mask": 3,
+        "item_dish_vigil_soup": 3,
+        "item_gift_candle": 3,
+        "item_dish_newyear_cake": 3,
+        "item_gift_lucky_coin": 3
+      },
+      "visitas": 81,
+      "respostasDistintas": 81,
+      "anfitrioes": [
+        "npc_pip",
+        "npc_maelor",
+        "npc_thalindra",
+        "npc_dagna",
+        "npc_sylveth",
+        "npc_corvus",
+        "npc_sael",
+        "npc_yael",
+        "npc_liora",
+        "npc_eiran",
+        "npc_zrix",
+        "npc_renko",
+        "npc_mella",
+        "npc_gruta",
+        "npc_alaric",
+        "npc_nimble",
+        "npc_mara",
+        "npc_tibbet",
+        "npc_orlan",
+        "npc_savra",
+        "npc_velorin",
+        "npc_mirela",
+        "npc_brumdar",
+        "npc_gurd",
+        "npc_ozzra",
+        "npc_hess",
+        "npc_hund",
+        "npc_tovin"
+      ],
+      "momentos": 183,
+      "momentosDistintos": 50,
+      "aniversarios": 92,
+      "festivais": 23,
+      "inscricoes": 26,
+      "tarefas": [
+        "fq_veus_y1",
+        "fq_vigilia_y1",
+        "fq_veus_y2",
+        "fq_vigilia_y2",
+        "fq_veus_y3",
+        "fq_vigilia_y3"
+      ],
+      "concluidos": 6,
+      "afinidade": 28,
+      "finais": [
+        {
+          "fim": "protect",
+          "dia": 390,
+          "tentativas": 0,
+          "arcoTardio": 391
+        },
+        {
+          "fim": "seal",
+          "dia": 390,
+          "tentativas": 1,
+          "arcoTardio": 391
+        },
+        {
+          "fim": "use",
+          "dia": 391,
+          "tentativas": 2,
+          "arcoTardio": 392
+        }
+      ]
+    },
+    {
+      "mundo": 192,
+      "nome": "oportunista",
+      "inicio": "2026-12-22T23:22:22.380Z",
+      "termino": "2026-12-22T23:25:22.202Z",
+      "dia": 382,
+      "ouro": 4296,
+      "missoes": 21,
+      "cultivo": [
+        60,
+        16,
+        19
+      ],
+      "combates": 711,
+      "recuos": 106,
+      "derrotas": 0,
+      "finalPrincipal": "use",
+      "escolhas": {
+        "margin": "knock",
+        "gate": "palm",
+        "receipt": "mara",
+        "knot": "listen",
+        "bargain": "refuse",
+        "book": "open",
+        "escort": "guard",
+        "deposition": "mara",
+        "rest": "pause"
+      },
+      "retorno": [
+        {
+          "dia": 70,
+          "hora": 11,
+          "id": "retorno:npc_savra"
+        }
+      ],
+      "agua": {
+        "start": 90,
+        "answer": "trade",
+        "day": 110
+      },
+      "resgate": {
+        "plan": "rush",
+        "resolved": 358,
+        "pip": false
+      },
+      "registros": [
+        {
+          "dia": 5,
+          "origem": "interior",
+          "id": "map"
+        },
+        {
+          "dia": 77,
+          "origem": "shrine",
+          "id": "nyx"
+        },
+        {
+          "dia": 80,
+          "origem": "interior",
+          "id": "basin"
+        },
+        {
+          "dia": 98,
+          "origem": "shrine",
+          "id": "senya"
+        },
+        {
+          "dia": 115,
+          "origem": "interior",
+          "id": "gate"
+        },
+        {
+          "dia": 165,
+          "origem": "interior",
+          "id": "stone"
+        },
+        {
+          "dia": 185,
+          "origem": "interior",
+          "id": "test"
+        },
+        {
+          "dia": 195,
+          "origem": "interior",
+          "id": "alihana"
+        },
+        {
+          "dia": 255,
+          "origem": "interior",
+          "id": "minutes"
+        },
+        {
+          "dia": 260,
+          "origem": "interior",
+          "id": "names"
+        }
+      ],
+      "aceitos": 0,
+      "recusados": 56,
+      "envios": 26,
+      "tiposNoBau": 16,
+      "premios": {
+        "item_dish_planting_pie": 4,
+        "item_gift_seed_pouch": 4,
+        "item_dish_caravan_stew": 4,
+        "item_gift_trinket": 4,
+        "item_dish_moon_cake": 4,
+        "item_gift_moon_charm": 4,
+        "item_dish_champion_roast": 2,
+        "item_gift_wooden_medal": 2,
+        "item_dish_harvest_feast": 3,
+        "item_gift_corn_doll": 3,
+        "item_dish_veil_bread": 3,
+        "item_gift_veil_mask": 3,
+        "item_dish_vigil_soup": 3,
+        "item_gift_candle": 3,
+        "item_dish_newyear_cake": 3,
+        "item_gift_lucky_coin": 3
+      },
+      "visitas": 0,
+      "respostasDistintas": 0,
+      "anfitrioes": [],
+      "momentos": 23,
+      "momentosDistintos": 7,
+      "aniversarios": 0,
+      "festivais": 23,
+      "inscricoes": 26,
+      "tarefas": [
+        "fq_veus_y1",
+        "fq_vigilia_y1",
+        "fq_veus_y2",
+        "fq_vigilia_y2",
+        "fq_veus_y3",
+        "fq_vigilia_y3"
+      ],
+      "concluidos": 6,
+      "afinidade": 13,
+      "finais": [
+        {
+          "fim": "protect",
+          "dia": 384,
+          "tentativas": 0,
+          "arcoTardio": 385
+        },
+        {
+          "fim": "seal",
+          "dia": 384,
+          "tentativas": 1,
+          "arcoTardio": 385
+        },
+        {
+          "fim": "use",
+          "dia": 385,
+          "tentativas": 2,
+          "arcoTardio": 386
+        }
+      ]
+    },
+    {
+      "mundo": 192,
+      "nome": "misto",
+      "inicio": "2026-12-22T23:22:22.381Z",
+      "termino": "2026-12-22T23:25:36.908Z",
+      "dia": 388,
+      "ouro": 3321,
+      "missoes": 21,
+      "cultivo": [
+        60,
+        16,
+        19
+      ],
+      "combates": 720,
+      "recuos": 112,
+      "derrotas": 0,
+      "finalPrincipal": "seal",
+      "escolhas": {
+        "margin": "knock",
+        "gate": "wait",
+        "receipt": "private",
+        "knot": "listen",
+        "bargain": "index",
+        "book": "open",
+        "escort": "town",
+        "deposition": "hear",
+        "rest": "call"
+      },
+      "retorno": [
+        {
+          "dia": 70,
+          "hora": 18,
+          "id": "retorno:npc_savra"
+        }
+      ],
+      "agua": {
+        "start": 90,
+        "answer": "local",
+        "day": 111
+      },
+      "resgate": {
+        "wheel": true,
+        "tide": true,
+        "plan": "ready",
+        "resolved": 361,
+        "pip": true
+      },
+      "registros": [
+        {
+          "dia": 9,
+          "origem": "interior",
+          "id": "map"
+        },
+        {
+          "dia": 72,
+          "origem": "interior",
+          "id": "basin"
+        },
+        {
+          "dia": 77,
+          "origem": "shrine",
+          "id": "nyx"
+        },
+        {
+          "dia": 84,
+          "origem": "shrine",
+          "id": "alihana"
+        },
+        {
+          "dia": 98,
+          "origem": "shrine",
+          "id": "senya"
+        },
+        {
+          "dia": 111,
+          "origem": "interior",
+          "id": "gate"
+        },
+        {
+          "dia": 167,
+          "origem": "interior",
+          "id": "stone"
+        },
+        {
+          "dia": 185,
+          "origem": "interior",
+          "id": "test"
+        },
+        {
+          "dia": 253,
+          "origem": "interior",
+          "id": "minutes"
+        },
+        {
+          "dia": 254,
+          "origem": "interior",
+          "id": "names"
+        }
+      ],
+      "aceitos": 41,
+      "recusados": 41,
+      "envios": 26,
+      "tiposNoBau": 16,
+      "premios": {
+        "item_dish_planting_pie": 4,
+        "item_gift_seed_pouch": 4,
+        "item_dish_caravan_stew": 4,
+        "item_gift_trinket": 4,
+        "item_dish_moon_cake": 4,
+        "item_gift_moon_charm": 4,
+        "item_dish_champion_roast": 2,
+        "item_gift_wooden_medal": 2,
+        "item_dish_harvest_feast": 3,
+        "item_gift_corn_doll": 3,
+        "item_dish_veil_bread": 3,
+        "item_gift_veil_mask": 3,
+        "item_dish_vigil_soup": 3,
+        "item_gift_candle": 3,
+        "item_dish_newyear_cake": 3,
+        "item_gift_lucky_coin": 3
+      },
+      "visitas": 41,
+      "respostasDistintas": 41,
+      "anfitrioes": [
+        "npc_pip",
+        "npc_maelor",
+        "npc_thalindra",
+        "npc_sylveth",
+        "npc_dagna",
+        "npc_yael",
+        "npc_corvus",
+        "npc_eiran",
+        "npc_sael",
+        "npc_mella",
+        "npc_liora",
+        "npc_mara",
+        "npc_tibbet",
+        "npc_zrix",
+        "npc_velorin",
+        "npc_renko",
+        "npc_brumdar",
+        "npc_alaric",
+        "npc_nimble",
+        "npc_ozzra",
+        "npc_hund",
+        "npc_mirela",
+        "npc_gruta"
+      ],
+      "momentos": 183,
+      "momentosDistintos": 50,
+      "aniversarios": 92,
+      "festivais": 23,
+      "inscricoes": 26,
+      "tarefas": [
+        "fq_veus_y1",
+        "fq_vigilia_y1",
+        "fq_veus_y2",
+        "fq_vigilia_y2",
+        "fq_veus_y3",
+        "fq_vigilia_y3"
+      ],
+      "concluidos": 6,
+      "afinidade": 28,
+      "finais": [
+        {
+          "fim": "protect",
+          "dia": 390,
+          "tentativas": 0,
+          "arcoTardio": 391
+        },
+        {
+          "fim": "seal",
+          "dia": 390,
+          "tentativas": 1,
+          "arcoTardio": 391
+        },
+        {
+          "fim": "use",
+          "dia": 391,
+          "tentativas": 2,
+          "arcoTardio": 392
+        }
+      ]
+    },
+    {
+      "mundo": 441,
+      "nome": "altruista",
+      "inicio": "2026-12-22T23:22:22.395Z",
+      "termino": "2026-12-22T23:25:10.935Z",
+      "dia": 356,
+      "ouro": 3847,
+      "missoes": 21,
+      "cultivo": [
+        60
+      ],
+      "combates": 733,
+      "recuos": 119,
+      "derrotas": 0,
+      "finalPrincipal": "protect",
+      "escolhas": {
+        "margin": "hand",
+        "gate": "palm",
+        "receipt": "private",
+        "knot": "ask",
+        "bargain": "index",
+        "book": "sealed",
+        "escort": "town",
+        "deposition": "hear",
+        "rest": "call"
+      },
+      "retorno": [
+        {
+          "dia": 70,
+          "hora": 18,
+          "id": "retorno:npc_savra"
+        }
+      ],
+      "agua": {
+        "start": 89,
+        "answer": "local",
+        "day": 103
+      },
+      "resgate": {
+        "wheel": true,
+        "tide": true,
+        "plan": "ready",
+        "resolved": 320,
+        "pip": true
+      },
+      "registros": [
+        {
+          "dia": 9,
+          "origem": "interior",
+          "id": "map"
+        },
+        {
+          "dia": 72,
+          "origem": "interior",
+          "id": "basin"
+        },
+        {
+          "dia": 77,
+          "origem": "shrine",
+          "id": "nyx"
+        },
+        {
+          "dia": 84,
+          "origem": "shrine",
+          "id": "alihana"
+        },
+        {
+          "dia": 98,
+          "origem": "shrine",
+          "id": "senya"
+        },
+        {
+          "dia": 111,
+          "origem": "interior",
+          "id": "gate"
+        },
+        {
+          "dia": 153,
+          "origem": "interior",
+          "id": "stone"
+        },
+        {
+          "dia": 183,
+          "origem": "interior",
+          "id": "test"
+        },
+        {
+          "dia": 230,
+          "origem": "interior",
+          "id": "names"
+        },
+        {
+          "dia": 233,
+          "origem": "interior",
+          "id": "minutes"
+        },
+        {
+          "dia": 345,
+          "origem": "interior",
+          "id": "arc"
+        }
+      ],
+      "aceitos": 74,
+      "recusados": 0,
+      "envios": 25,
+      "tiposNoBau": 16,
+      "premios": {
+        "item_dish_planting_pie": 4,
+        "item_gift_seed_pouch": 4,
+        "item_dish_caravan_stew": 3,
+        "item_gift_trinket": 3,
+        "item_dish_moon_cake": 3,
+        "item_gift_moon_charm": 3,
+        "item_dish_champion_roast": 3,
+        "item_gift_wooden_medal": 3,
+        "item_dish_harvest_feast": 3,
+        "item_gift_corn_doll": 3,
+        "item_dish_veil_bread": 3,
+        "item_gift_veil_mask": 3,
+        "item_dish_vigil_soup": 3,
+        "item_gift_candle": 3,
+        "item_dish_newyear_cake": 3,
+        "item_gift_lucky_coin": 3
+      },
+      "visitas": 74,
+      "respostasDistintas": 74,
+      "anfitrioes": [
+        "npc_pip",
+        "npc_maelor",
+        "npc_thalindra",
+        "npc_dagna",
+        "npc_sylveth",
+        "npc_corvus",
+        "npc_sael",
+        "npc_liora",
+        "npc_yael",
+        "npc_eiran",
+        "npc_zrix",
+        "npc_renko",
+        "npc_mella",
+        "npc_gruta",
+        "npc_alaric",
+        "npc_nimble",
+        "npc_mara",
+        "npc_tibbet",
+        "npc_orlan",
+        "npc_savra",
+        "npc_velorin",
+        "npc_mirela",
+        "npc_brumdar",
+        "npc_gurd",
+        "npc_ozzra",
+        "npc_hess",
+        "npc_hund",
+        "npc_tovin"
+      ],
+      "momentos": 169,
+      "momentosDistintos": 50,
+      "aniversarios": 85,
+      "festivais": 22,
+      "inscricoes": 25,
+      "tarefas": [
+        "fq_veus_y1",
+        "fq_vigilia_y1",
+        "fq_veus_y2",
+        "fq_vigilia_y2",
+        "fq_veus_y3",
+        "fq_vigilia_y3"
+      ],
+      "concluidos": 6,
+      "afinidade": 28,
+      "finais": [
+        {
+          "fim": "protect",
+          "dia": 358,
+          "tentativas": 0
+        },
+        {
+          "fim": "seal",
+          "dia": 358,
+          "tentativas": 1
+        },
+        {
+          "fim": "use",
+          "dia": 365,
+          "tentativas": 8
+        }
+      ]
+    },
+    {
+      "mundo": 441,
+      "nome": "oportunista",
+      "inicio": "2026-12-22T23:22:22.405Z",
+      "termino": "2026-12-22T23:24:58.366Z",
+      "dia": 343,
+      "ouro": 6356,
+      "missoes": 21,
+      "cultivo": [
+        60
+      ],
+      "combates": 732,
+      "recuos": 121,
+      "derrotas": 0,
+      "finalPrincipal": "use",
+      "escolhas": {
+        "margin": "knock",
+        "gate": "palm",
+        "receipt": "mara",
+        "knot": "listen",
+        "bargain": "refuse",
+        "book": "open",
+        "escort": "guard",
+        "deposition": "mara",
+        "rest": "pause"
+      },
+      "retorno": [
+        {
+          "dia": 70,
+          "hora": 11,
+          "id": "retorno:npc_savra"
+        }
+      ],
+      "agua": {
+        "start": 88,
+        "answer": "trade",
+        "day": 102
+      },
+      "resgate": {
+        "plan": "rush",
+        "resolved": 314,
+        "pip": false
+      },
+      "registros": [
+        {
+          "dia": 5,
+          "origem": "interior",
+          "id": "map"
+        },
+        {
+          "dia": 77,
+          "origem": "shrine",
+          "id": "nyx"
+        },
+        {
+          "dia": 80,
+          "origem": "interior",
+          "id": "basin"
+        },
+        {
+          "dia": 98,
+          "origem": "shrine",
+          "id": "senya"
+        },
+        {
+          "dia": 115,
+          "origem": "interior",
+          "id": "gate"
+        },
+        {
+          "dia": 155,
+          "origem": "interior",
+          "id": "stone"
+        },
+        {
+          "dia": 165,
+          "origem": "interior",
+          "id": "alihana"
+        },
+        {
+          "dia": 185,
+          "origem": "interior",
+          "id": "test"
+        },
+        {
+          "dia": 230,
+          "origem": "interior",
+          "id": "names"
+        },
+        {
+          "dia": 235,
+          "origem": "interior",
+          "id": "minutes"
+        }
+      ],
+      "aceitos": 0,
+      "recusados": 49,
+      "envios": 24,
+      "tiposNoBau": 16,
+      "premios": {
+        "item_dish_planting_pie": 4,
+        "item_gift_seed_pouch": 4,
+        "item_dish_caravan_stew": 3,
+        "item_gift_trinket": 3,
+        "item_dish_moon_cake": 3,
+        "item_gift_moon_charm": 3,
+        "item_dish_champion_roast": 3,
+        "item_gift_wooden_medal": 3,
+        "item_dish_harvest_feast": 3,
+        "item_gift_corn_doll": 3,
+        "item_dish_veil_bread": 3,
+        "item_gift_veil_mask": 3,
+        "item_dish_vigil_soup": 3,
+        "item_gift_candle": 3,
+        "item_dish_newyear_cake": 2,
+        "item_gift_lucky_coin": 2
+      },
+      "visitas": 0,
+      "respostasDistintas": 0,
+      "anfitrioes": [],
+      "momentos": 21,
+      "momentosDistintos": 7,
+      "aniversarios": 0,
+      "festivais": 21,
+      "inscricoes": 24,
+      "tarefas": [
+        "fq_veus_y1",
+        "fq_vigilia_y1",
+        "fq_veus_y2",
+        "fq_vigilia_y2",
+        "fq_veus_y3",
+        "fq_vigilia_y3"
+      ],
+      "concluidos": 6,
+      "afinidade": 13,
+      "finais": [
+        {
+          "fim": "protect",
+          "dia": 345,
+          "tentativas": 0,
+          "arcoTardio": 346
+        },
+        {
+          "fim": "seal",
+          "dia": 345,
+          "tentativas": 1,
+          "arcoTardio": 346
+        },
+        {
+          "fim": "use",
+          "dia": 355,
+          "tentativas": 11,
+          "arcoTardio": 356
+        }
+      ]
+    },
+    {
+      "mundo": 441,
+      "nome": "misto",
+      "inicio": "2026-12-22T23:22:22.409Z",
+      "termino": "2026-12-22T23:25:07.564Z",
+      "dia": 356,
+      "ouro": 3847,
+      "missoes": 21,
+      "cultivo": [
+        60
+      ],
+      "combates": 733,
+      "recuos": 119,
+      "derrotas": 0,
+      "finalPrincipal": "seal",
+      "escolhas": {
+        "margin": "knock",
+        "gate": "wait",
+        "receipt": "private",
+        "knot": "listen",
+        "bargain": "index",
+        "book": "open",
+        "escort": "town",
+        "deposition": "hear",
+        "rest": "call"
+      },
+      "retorno": [
+        {
+          "dia": 70,
+          "hora": 18,
+          "id": "retorno:npc_savra"
+        }
+      ],
+      "agua": {
+        "start": 89,
+        "answer": "local",
+        "day": 103
+      },
+      "resgate": {
+        "wheel": true,
+        "tide": true,
+        "plan": "ready",
+        "resolved": 320,
+        "pip": true
+      },
+      "registros": [
+        {
+          "dia": 9,
+          "origem": "interior",
+          "id": "map"
+        },
+        {
+          "dia": 72,
+          "origem": "interior",
+          "id": "basin"
+        },
+        {
+          "dia": 77,
+          "origem": "shrine",
+          "id": "nyx"
+        },
+        {
+          "dia": 84,
+          "origem": "shrine",
+          "id": "alihana"
+        },
+        {
+          "dia": 98,
+          "origem": "shrine",
+          "id": "senya"
+        },
+        {
+          "dia": 111,
+          "origem": "interior",
+          "id": "gate"
+        },
+        {
+          "dia": 153,
+          "origem": "interior",
+          "id": "stone"
+        },
+        {
+          "dia": 181,
+          "origem": "interior",
+          "id": "test"
+        },
+        {
+          "dia": 230,
+          "origem": "interior",
+          "id": "names"
+        },
+        {
+          "dia": 233,
+          "origem": "interior",
+          "id": "minutes"
+        },
+        {
+          "dia": 345,
+          "origem": "interior",
+          "id": "arc"
+        }
+      ],
+      "aceitos": 37,
+      "recusados": 37,
+      "envios": 25,
+      "tiposNoBau": 16,
+      "premios": {
+        "item_dish_planting_pie": 4,
+        "item_gift_seed_pouch": 4,
+        "item_dish_caravan_stew": 3,
+        "item_gift_trinket": 3,
+        "item_dish_moon_cake": 3,
+        "item_gift_moon_charm": 3,
+        "item_dish_champion_roast": 3,
+        "item_gift_wooden_medal": 3,
+        "item_dish_harvest_feast": 3,
+        "item_gift_corn_doll": 3,
+        "item_dish_veil_bread": 3,
+        "item_gift_veil_mask": 3,
+        "item_dish_vigil_soup": 3,
+        "item_gift_candle": 3,
+        "item_dish_newyear_cake": 3,
+        "item_gift_lucky_coin": 3
+      },
+      "visitas": 37,
+      "respostasDistintas": 37,
+      "anfitrioes": [
+        "npc_pip",
+        "npc_maelor",
+        "npc_thalindra",
+        "npc_sylveth",
+        "npc_dagna",
+        "npc_yael",
+        "npc_corvus",
+        "npc_eiran",
+        "npc_sael",
+        "npc_mella",
+        "npc_liora",
+        "npc_mara",
+        "npc_tibbet",
+        "npc_zrix",
+        "npc_velorin",
+        "npc_renko",
+        "npc_brumdar",
+        "npc_alaric",
+        "npc_nimble",
+        "npc_ozzra",
+        "npc_hund"
+      ],
+      "momentos": 169,
+      "momentosDistintos": 50,
+      "aniversarios": 85,
+      "festivais": 22,
+      "inscricoes": 25,
+      "tarefas": [
+        "fq_veus_y1",
+        "fq_vigilia_y1",
+        "fq_veus_y2",
+        "fq_vigilia_y2",
+        "fq_veus_y3",
+        "fq_vigilia_y3"
+      ],
+      "concluidos": 6,
+      "afinidade": 28,
+      "finais": [
+        {
+          "fim": "protect",
+          "dia": 358,
+          "tentativas": 0
+        },
+        {
+          "fim": "seal",
+          "dia": 358,
+          "tentativas": 1
+        },
+        {
+          "fim": "use",
+          "dia": 365,
+          "tentativas": 8
+        }
+      ]
+    }
+  ]
+}

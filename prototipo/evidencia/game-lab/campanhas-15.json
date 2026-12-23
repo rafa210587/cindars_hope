@@ -1,0 +1,2770 @@
+{
+  "base": "af0462c3d + alterações locais do protótipo",
+  "node": "v24.21.0",
+  "classe": "guerreiro",
+  "estrategia": "equilibrado",
+  "piloto": {
+    "mundo": 192,
+    "perfil": "padrao",
+    "dia": 447,
+    "missoes": 19,
+    "resultado": "Último andar · mq_act4_04_broken_remembrance"
+  },
+  "campanhas": [
+    {
+      "mundo": 192,
+      "perfil": "colecionador",
+      "inicio": "2026-12-22T17:10:35.698Z",
+      "termino": "2026-12-22T17:15:11.234Z",
+      "dia": 396,
+      "missoes": 21,
+      "resultado": "Fonte · protect",
+      "nivel": 76,
+      "ouroAntes": 4008,
+      "arma": "weapon_sword_steel",
+      "marcos": {
+        "20": 89,
+        "50": 154,
+        "75": 233,
+        "95": 350,
+        "100": 391
+      },
+      "cultivo": [
+        60,
+        22,
+        20
+      ],
+      "combates": 725,
+      "segundos": 5205.1,
+      "derrotas": 0,
+      "recuos": 118,
+      "desde75": 91,
+      "semVigor": 84,
+      "amizades": 9,
+      "convites": [
+        "missed",
+        "missed",
+        "missed",
+        "missed"
+      ],
+      "eventos": [],
+      "encontrosRegistrados": 48,
+      "abertura": 5,
+      "cenas": [
+        "deed",
+        "margin",
+        "echo",
+        "fila",
+        "gate",
+        "verse",
+        "translation",
+        "lina",
+        "beans",
+        "door",
+        "counter",
+        "rite",
+        "receipt",
+        "proof",
+        "knot",
+        "response",
+        "rescue",
+        "stretcher",
+        "mother",
+        "charge",
+        "bargain",
+        "book",
+        "custody",
+        "record",
+        "litany",
+        "verse95",
+        "roll",
+        "escort",
+        "lock",
+        "inscription",
+        "pardon",
+        "order",
+        "release",
+        "deposition",
+        "bells",
+        "tide",
+        "rest",
+        "repeat",
+        "voices",
+        "hope"
+      ],
+      "persistencia": {
+        "andares": 101,
+        "guardioes": [
+          "boss_vel_karaum",
+          "boss_cindrathel",
+          "boss_archivist_of_silence"
+        ],
+        "servos": 3,
+        "veredito": "open",
+        "entregas": [
+          {
+            "nome": "Cartas de Cindar’s Hope",
+            "dia": 1
+          },
+          {
+            "nome": "A Fonte Adormecida",
+            "dia": 1
+          },
+          {
+            "nome": "Registros Perdidos",
+            "dia": 1
+          },
+          {
+            "nome": "O Eco da Água",
+            "dia": 70
+          },
+          {
+            "nome": "O Guardião da Água",
+            "dia": 75
+          },
+          {
+            "nome": "O Fragmento da Água",
+            "dia": 89
+          },
+          {
+            "nome": "Registros de Prata",
+            "dia": 108
+          },
+          {
+            "nome": "O Visitante Velado",
+            "dia": 108
+          },
+          {
+            "nome": "A Canção Embaixo",
+            "dia": 129
+          },
+          {
+            "nome": "O Portao de Gelo",
+            "dia": 129
+          },
+          {
+            "nome": "O Fragmento da Memória",
+            "dia": 154
+          },
+          {
+            "nome": "O livro da Pedra Negra",
+            "dia": 154
+          },
+          {
+            "nome": "A vigia das bacias",
+            "dia": 179
+          },
+          {
+            "nome": "A Enfermaria Afogada",
+            "dia": 233
+          },
+          {
+            "nome": "A página retirada",
+            "dia": 233
+          },
+          {
+            "nome": "A Vida",
+            "dia": 233
+          },
+          {
+            "nome": "A Litania completa",
+            "dia": 248
+          },
+          {
+            "nome": "O Arauto do Vazio",
+            "dia": 323
+          },
+          {
+            "nome": "A descarga",
+            "dia": 350
+          },
+          {
+            "nome": "Lembrança quebrada",
+            "dia": 396
+          },
+          {
+            "nome": "A última pergunta da Fonte",
+            "dia": 396
+          }
+        ]
+      },
+      "finais": [
+        {
+          "fim": "protect",
+          "cenas": [
+            "letter",
+            "council",
+            "dario",
+            "house",
+            "dragon"
+          ],
+          "pv": [],
+          "ok": true,
+          "decisao": 396,
+          "diario": true,
+          "beneficio": true,
+          "dia": 398,
+          "ouro": 4762,
+          "epilogo": {
+            "day": 396,
+            "letter": "next",
+            "council": "next",
+            "dario": "farm",
+            "house": "next",
+            "seeds": 397,
+            "dragon": "next"
+          }
+        },
+        {
+          "fim": "seal",
+          "cenas": [
+            "letter",
+            "council",
+            "dario",
+            "house",
+            "watch",
+            "report",
+            "dragon"
+          ],
+          "pv": [
+            0
+          ],
+          "ok": true,
+          "decisao": 396,
+          "diario": true,
+          "beneficio": true,
+          "dia": 398,
+          "ouro": 4762,
+          "epilogo": {
+            "day": 396,
+            "letter": "next",
+            "council": "next",
+            "dario": "farm",
+            "house": "next",
+            "warned": 397,
+            "raid": "tracks",
+            "report": "next",
+            "dragon": "next"
+          }
+        },
+        {
+          "fim": "use",
+          "cenas": [
+            "letter",
+            "council",
+            "sale",
+            "dario",
+            "house",
+            "dragon"
+          ],
+          "pv": [
+            1000,
+            0
+          ],
+          "ok": true,
+          "decisao": 396,
+          "diario": true,
+          "beneficio": true,
+          "dia": 399,
+          "ouro": 4450,
+          "epilogo": {
+            "day": 396,
+            "letter": "next",
+            "council": "next",
+            "sale": "sold",
+            "dario": "farm",
+            "house": "next",
+            "dragon": "next"
+          }
+        }
+      ],
+      "decisoes": {
+        "desvio": 78,
+        "extracaoExtra": 77
+      },
+      "tempoRealSegundos": 276,
+      "primeiraCompra": "1 · 1 · market:buy:item_material_stone · Compra concluída · Pedra."
+    },
+    {
+      "mundo": 192,
+      "perfil": "explorador",
+      "inicio": "2026-12-22T17:10:35.729Z",
+      "termino": "2026-12-22T17:14:45.370Z",
+      "dia": 355,
+      "missoes": 21,
+      "resultado": "Fonte · protect",
+      "nivel": 76,
+      "ouroAntes": 4074,
+      "arma": "weapon_sword_steel",
+      "marcos": {
+        "20": 89,
+        "50": 152,
+        "75": 230,
+        "95": 330,
+        "100": 350
+      },
+      "cultivo": [
+        60,
+        19
+      ],
+      "combates": 708,
+      "segundos": 5207.1,
+      "derrotas": 0,
+      "recuos": 102,
+      "desde75": 77,
+      "semVigor": 77,
+      "amizades": 9,
+      "convites": [
+        "missed",
+        "pending",
+        "missed",
+        "missed"
+      ],
+      "eventos": [],
+      "encontrosRegistrados": 48,
+      "abertura": 5,
+      "cenas": [
+        "deed",
+        "margin",
+        "echo",
+        "fila",
+        "gate",
+        "verse",
+        "translation",
+        "lina",
+        "beans",
+        "door",
+        "counter",
+        "rite",
+        "receipt",
+        "proof",
+        "knot",
+        "response",
+        "rescue",
+        "stretcher",
+        "mother",
+        "charge",
+        "bargain",
+        "book",
+        "custody",
+        "record",
+        "litany",
+        "verse95",
+        "roll",
+        "escort",
+        "lock",
+        "inscription",
+        "pardon",
+        "order",
+        "release",
+        "deposition",
+        "bells",
+        "tide",
+        "rest",
+        "repeat",
+        "voices",
+        "hope"
+      ],
+      "persistencia": {
+        "andares": 101,
+        "guardioes": [
+          "boss_vel_karaum",
+          "boss_cindrathel",
+          "boss_archivist_of_silence"
+        ],
+        "servos": 3,
+        "veredito": "open",
+        "entregas": [
+          {
+            "nome": "Cartas de Cindar’s Hope",
+            "dia": 1
+          },
+          {
+            "nome": "A Fonte Adormecida",
+            "dia": 1
+          },
+          {
+            "nome": "Registros Perdidos",
+            "dia": 1
+          },
+          {
+            "nome": "O Eco da Água",
+            "dia": 70
+          },
+          {
+            "nome": "O Guardião da Água",
+            "dia": 75
+          },
+          {
+            "nome": "O Fragmento da Água",
+            "dia": 89
+          },
+          {
+            "nome": "Registros de Prata",
+            "dia": 107
+          },
+          {
+            "nome": "O Visitante Velado",
+            "dia": 107
+          },
+          {
+            "nome": "A Canção Embaixo",
+            "dia": 127
+          },
+          {
+            "nome": "O Portao de Gelo",
+            "dia": 127
+          },
+          {
+            "nome": "O Fragmento da Memória",
+            "dia": 152
+          },
+          {
+            "nome": "O livro da Pedra Negra",
+            "dia": 152
+          },
+          {
+            "nome": "A vigia das bacias",
+            "dia": 176
+          },
+          {
+            "nome": "A Enfermaria Afogada",
+            "dia": 230
+          },
+          {
+            "nome": "A página retirada",
+            "dia": 230
+          },
+          {
+            "nome": "A Vida",
+            "dia": 230
+          },
+          {
+            "nome": "A Litania completa",
+            "dia": 243
+          },
+          {
+            "nome": "O Arauto do Vazio",
+            "dia": 308
+          },
+          {
+            "nome": "A descarga",
+            "dia": 330
+          },
+          {
+            "nome": "Lembrança quebrada",
+            "dia": 355
+          },
+          {
+            "nome": "A última pergunta da Fonte",
+            "dia": 355
+          }
+        ]
+      },
+      "finais": [
+        {
+          "fim": "protect",
+          "cenas": [
+            "letter",
+            "council",
+            "dario",
+            "house",
+            "dragon"
+          ],
+          "pv": [],
+          "ok": true,
+          "decisao": 355,
+          "diario": true,
+          "beneficio": true,
+          "dia": 357,
+          "ouro": 4924,
+          "epilogo": {
+            "day": 355,
+            "letter": "next",
+            "council": "next",
+            "dario": "farm",
+            "house": "next",
+            "seeds": 356,
+            "dragon": "next"
+          }
+        },
+        {
+          "fim": "seal",
+          "cenas": [
+            "letter",
+            "council",
+            "dario",
+            "house",
+            "watch",
+            "report",
+            "dragon"
+          ],
+          "pv": [
+            0
+          ],
+          "ok": true,
+          "decisao": 355,
+          "diario": true,
+          "beneficio": true,
+          "dia": 357,
+          "ouro": 4924,
+          "epilogo": {
+            "day": 355,
+            "letter": "next",
+            "council": "next",
+            "dario": "farm",
+            "house": "next",
+            "warned": 356,
+            "raid": "trampled",
+            "report": "next",
+            "dragon": "next"
+          }
+        },
+        {
+          "fim": "use",
+          "cenas": [
+            "letter",
+            "council",
+            "sale",
+            "dario",
+            "house",
+            "dragon"
+          ],
+          "pv": [
+            1240,
+            163,
+            0
+          ],
+          "ok": true,
+          "decisao": 355,
+          "diario": true,
+          "beneficio": true,
+          "dia": 359,
+          "ouro": 4351,
+          "epilogo": {
+            "day": 355,
+            "letter": "next",
+            "council": "next",
+            "sale": "sold",
+            "dario": "farm",
+            "house": "next",
+            "dragon": "next"
+          }
+        }
+      ],
+      "decisoes": {
+        "desvio": 78,
+        "descoberta": 60
+      },
+      "tempoRealSegundos": 250,
+      "primeiraCompra": "1 · 1 · market:buy:item_material_stone · Compra concluída · Pedra."
+    },
+    {
+      "mundo": 192,
+      "perfil": "improvisador",
+      "inicio": "2026-12-22T17:10:35.744Z",
+      "termino": "2026-12-22T17:15:02.509Z",
+      "dia": 387,
+      "missoes": 21,
+      "resultado": "Fonte · protect",
+      "nivel": 76,
+      "ouroAntes": 3500,
+      "arma": "weapon_sword_steel",
+      "marcos": {
+        "20": 89,
+        "50": 158,
+        "75": 260,
+        "95": 364,
+        "100": 382
+      },
+      "cultivo": [
+        60,
+        16,
+        21
+      ],
+      "combates": 710,
+      "segundos": 5353.1,
+      "derrotas": 0,
+      "recuos": 106,
+      "desde75": 73,
+      "semVigor": 79,
+      "amizades": 9,
+      "convites": [
+        "missed",
+        "missed",
+        "missed",
+        "missed"
+      ],
+      "eventos": [],
+      "encontrosRegistrados": 48,
+      "abertura": 5,
+      "cenas": [
+        "deed",
+        "margin",
+        "echo",
+        "fila",
+        "gate",
+        "verse",
+        "translation",
+        "lina",
+        "beans",
+        "door",
+        "counter",
+        "rite",
+        "receipt",
+        "proof",
+        "knot",
+        "response",
+        "rescue",
+        "stretcher",
+        "mother",
+        "charge",
+        "bargain",
+        "book",
+        "custody",
+        "record",
+        "litany",
+        "verse95",
+        "roll",
+        "escort",
+        "lock",
+        "inscription",
+        "pardon",
+        "order",
+        "release",
+        "deposition",
+        "bells",
+        "tide",
+        "rest",
+        "repeat",
+        "voices",
+        "hope"
+      ],
+      "persistencia": {
+        "andares": 101,
+        "guardioes": [
+          "boss_vel_karaum",
+          "boss_cindrathel",
+          "boss_archivist_of_silence"
+        ],
+        "servos": 3,
+        "veredito": "open",
+        "entregas": [
+          {
+            "nome": "Cartas de Cindar’s Hope",
+            "dia": 1
+          },
+          {
+            "nome": "A Fonte Adormecida",
+            "dia": 1
+          },
+          {
+            "nome": "Registros Perdidos",
+            "dia": 1
+          },
+          {
+            "nome": "O Eco da Água",
+            "dia": 70
+          },
+          {
+            "nome": "O Guardião da Água",
+            "dia": 75
+          },
+          {
+            "nome": "O Fragmento da Água",
+            "dia": 89
+          },
+          {
+            "nome": "Registros de Prata",
+            "dia": 107
+          },
+          {
+            "nome": "O Visitante Velado",
+            "dia": 107
+          },
+          {
+            "nome": "A Canção Embaixo",
+            "dia": 115
+          },
+          {
+            "nome": "O Portao de Gelo",
+            "dia": 115
+          },
+          {
+            "nome": "O Fragmento da Memória",
+            "dia": 158
+          },
+          {
+            "nome": "O livro da Pedra Negra",
+            "dia": 158
+          },
+          {
+            "nome": "A vigia das bacias",
+            "dia": 185
+          },
+          {
+            "nome": "A Enfermaria Afogada",
+            "dia": 260
+          },
+          {
+            "nome": "A página retirada",
+            "dia": 260
+          },
+          {
+            "nome": "A Vida",
+            "dia": 260
+          },
+          {
+            "nome": "A Litania completa",
+            "dia": 295
+          },
+          {
+            "nome": "O Arauto do Vazio",
+            "dia": 342
+          },
+          {
+            "nome": "A descarga",
+            "dia": 364
+          },
+          {
+            "nome": "Lembrança quebrada",
+            "dia": 387
+          },
+          {
+            "nome": "A última pergunta da Fonte",
+            "dia": 387
+          }
+        ]
+      },
+      "finais": [
+        {
+          "fim": "protect",
+          "cenas": [
+            "letter",
+            "council",
+            "dario",
+            "house",
+            "dragon"
+          ],
+          "pv": [],
+          "ok": true,
+          "decisao": 387,
+          "diario": true,
+          "beneficio": true,
+          "dia": 389,
+          "ouro": 4254,
+          "epilogo": {
+            "day": 387,
+            "letter": "next",
+            "council": "next",
+            "dario": "farm",
+            "house": "next",
+            "seeds": 388,
+            "dragon": "next"
+          }
+        },
+        {
+          "fim": "seal",
+          "cenas": [
+            "letter",
+            "council",
+            "dario",
+            "house",
+            "watch",
+            "report",
+            "dragon"
+          ],
+          "pv": [
+            0
+          ],
+          "ok": true,
+          "decisao": 387,
+          "diario": true,
+          "beneficio": true,
+          "dia": 389,
+          "ouro": 4254,
+          "epilogo": {
+            "day": 387,
+            "letter": "next",
+            "council": "next",
+            "dario": "farm",
+            "house": "next",
+            "warned": 388,
+            "raid": "tracks",
+            "report": "next",
+            "dragon": "next"
+          }
+        },
+        {
+          "fim": "use",
+          "cenas": [
+            "letter",
+            "council",
+            "sale",
+            "dario",
+            "house",
+            "dragon"
+          ],
+          "pv": [
+            1042,
+            0
+          ],
+          "ok": true,
+          "decisao": 387,
+          "diario": true,
+          "beneficio": true,
+          "dia": 390,
+          "ouro": 4119,
+          "epilogo": {
+            "day": 387,
+            "letter": "next",
+            "council": "next",
+            "sale": "sold",
+            "dario": "farm",
+            "house": "next",
+            "dragon": "next"
+          }
+        }
+      ],
+      "decisoes": {
+        "comprarMenos": 320,
+        "comprarMais": 314
+      },
+      "tempoRealSegundos": 267,
+      "primeiraCompra": "1 · 1 · market:buy:item_material_stone · Compra concluída · Pedra."
+    },
+    {
+      "mundo": 192,
+      "perfil": "iniciante",
+      "inicio": "2026-12-22T17:10:35.735Z",
+      "termino": "2026-12-22T17:15:02.937Z",
+      "dia": 418,
+      "missoes": 21,
+      "resultado": "Fonte · protect",
+      "nivel": 76,
+      "ouroAntes": 4674,
+      "arma": "weapon_sword_steel",
+      "marcos": {
+        "20": 86,
+        "50": 153,
+        "75": 230,
+        "95": 395,
+        "100": 412
+      },
+      "cultivo": [
+        60,
+        32,
+        53
+      ],
+      "combates": 716,
+      "segundos": 4834,
+      "derrotas": 0,
+      "recuos": 105,
+      "desde75": 75,
+      "semVigor": 54,
+      "amizades": 9,
+      "convites": [
+        "missed",
+        "missed",
+        "missed",
+        "missed"
+      ],
+      "eventos": [],
+      "encontrosRegistrados": 48,
+      "abertura": 5,
+      "cenas": [
+        "deed",
+        "margin",
+        "echo",
+        "fila",
+        "gate",
+        "verse",
+        "translation",
+        "lina",
+        "beans",
+        "door",
+        "counter",
+        "rite",
+        "receipt",
+        "proof",
+        "knot",
+        "response",
+        "rescue",
+        "stretcher",
+        "mother",
+        "charge",
+        "bargain",
+        "book",
+        "custody",
+        "record",
+        "litany",
+        "verse95",
+        "roll",
+        "escort",
+        "lock",
+        "inscription",
+        "pardon",
+        "order",
+        "release",
+        "deposition",
+        "bells",
+        "tide",
+        "rest",
+        "repeat",
+        "voices",
+        "hope"
+      ],
+      "persistencia": {
+        "andares": 101,
+        "guardioes": [
+          "boss_vel_karaum",
+          "boss_cindrathel",
+          "boss_archivist_of_silence"
+        ],
+        "servos": 3,
+        "veredito": "open",
+        "entregas": [
+          {
+            "nome": "Cartas de Cindar’s Hope",
+            "dia": 1
+          },
+          {
+            "nome": "A Fonte Adormecida",
+            "dia": 1
+          },
+          {
+            "nome": "Registros Perdidos",
+            "dia": 1
+          },
+          {
+            "nome": "O Eco da Água",
+            "dia": 70
+          },
+          {
+            "nome": "O Guardião da Água",
+            "dia": 74
+          },
+          {
+            "nome": "O Fragmento da Água",
+            "dia": 86
+          },
+          {
+            "nome": "Registros de Prata",
+            "dia": 105
+          },
+          {
+            "nome": "O Visitante Velado",
+            "dia": 105
+          },
+          {
+            "nome": "A Canção Embaixo",
+            "dia": 113
+          },
+          {
+            "nome": "O Portao de Gelo",
+            "dia": 113
+          },
+          {
+            "nome": "O Fragmento da Memória",
+            "dia": 153
+          },
+          {
+            "nome": "O livro da Pedra Negra",
+            "dia": 153
+          },
+          {
+            "nome": "A vigia das bacias",
+            "dia": 176
+          },
+          {
+            "nome": "A Enfermaria Afogada",
+            "dia": 230
+          },
+          {
+            "nome": "A página retirada",
+            "dia": 230
+          },
+          {
+            "nome": "A Vida",
+            "dia": 230
+          },
+          {
+            "nome": "A Litania completa",
+            "dia": 243
+          },
+          {
+            "nome": "O Arauto do Vazio",
+            "dia": 373
+          },
+          {
+            "nome": "A descarga",
+            "dia": 395
+          },
+          {
+            "nome": "Lembrança quebrada",
+            "dia": 418
+          },
+          {
+            "nome": "A última pergunta da Fonte",
+            "dia": 418
+          }
+        ]
+      },
+      "finais": [
+        {
+          "fim": "protect",
+          "cenas": [
+            "letter",
+            "council",
+            "dario",
+            "house",
+            "dragon"
+          ],
+          "pv": [],
+          "ok": true,
+          "decisao": 418,
+          "diario": true,
+          "beneficio": true,
+          "dia": 420,
+          "ouro": 5428,
+          "epilogo": {
+            "day": 418,
+            "letter": "next",
+            "council": "next",
+            "dario": "farm",
+            "house": "next",
+            "seeds": 419,
+            "dragon": "next"
+          }
+        },
+        {
+          "fim": "seal",
+          "cenas": [
+            "letter",
+            "council",
+            "dario",
+            "house",
+            "watch",
+            "report",
+            "dragon"
+          ],
+          "pv": [
+            0
+          ],
+          "ok": true,
+          "decisao": 418,
+          "diario": true,
+          "beneficio": true,
+          "dia": 420,
+          "ouro": 5428,
+          "epilogo": {
+            "day": 418,
+            "letter": "next",
+            "council": "next",
+            "dario": "farm",
+            "house": "next",
+            "warned": 419,
+            "raid": "tracks",
+            "report": "next",
+            "dragon": "next"
+          }
+        },
+        {
+          "fim": "use",
+          "cenas": [
+            "letter",
+            "council",
+            "sale",
+            "dario",
+            "house",
+            "dragon"
+          ],
+          "pv": [
+            1282,
+            0
+          ],
+          "ok": true,
+          "decisao": 418,
+          "diario": true,
+          "beneficio": true,
+          "dia": 421,
+          "ouro": 5143,
+          "epilogo": {
+            "day": 418,
+            "letter": "next",
+            "council": "next",
+            "sale": "sold",
+            "dario": "farm",
+            "house": "next",
+            "dragon": "next"
+          }
+        }
+      ],
+      "decisoes": {
+        "defesaAtrasada": 1166
+      },
+      "tempoRealSegundos": 267,
+      "primeiraCompra": "1 · 1 · market:buy:item_material_stone · Compra concluída · Pedra."
+    },
+    {
+      "mundo": 192,
+      "perfil": "padrao",
+      "inicio": "2026-12-22T17:10:35.486Z",
+      "termino": "2026-12-22T17:15:01.216Z",
+      "dia": 399,
+      "missoes": 21,
+      "resultado": "Fonte · protect",
+      "nivel": 76,
+      "ouroAntes": 3152,
+      "arma": "weapon_sword_steel",
+      "marcos": {
+        "20": 89,
+        "50": 156,
+        "75": 236,
+        "95": 374,
+        "100": 394
+      },
+      "cultivo": [
+        60,
+        48
+      ],
+      "combates": 726,
+      "segundos": 5357,
+      "derrotas": 0,
+      "recuos": 119,
+      "desde75": 87,
+      "semVigor": 79,
+      "amizades": 9,
+      "convites": [
+        "missed",
+        "missed",
+        "missed",
+        "missed"
+      ],
+      "eventos": [],
+      "encontrosRegistrados": 48,
+      "abertura": 5,
+      "cenas": [
+        "deed",
+        "margin",
+        "echo",
+        "fila",
+        "gate",
+        "verse",
+        "translation",
+        "lina",
+        "beans",
+        "door",
+        "counter",
+        "rite",
+        "receipt",
+        "proof",
+        "knot",
+        "response",
+        "rescue",
+        "stretcher",
+        "mother",
+        "charge",
+        "bargain",
+        "book",
+        "custody",
+        "record",
+        "litany",
+        "verse95",
+        "roll",
+        "escort",
+        "lock",
+        "inscription",
+        "pardon",
+        "order",
+        "release",
+        "deposition",
+        "bells",
+        "tide",
+        "rest",
+        "repeat",
+        "voices",
+        "hope"
+      ],
+      "persistencia": {
+        "andares": 101,
+        "guardioes": [
+          "boss_vel_karaum",
+          "boss_cindrathel",
+          "boss_archivist_of_silence"
+        ],
+        "servos": 3,
+        "veredito": "open",
+        "entregas": [
+          {
+            "nome": "Cartas de Cindar’s Hope",
+            "dia": 1
+          },
+          {
+            "nome": "A Fonte Adormecida",
+            "dia": 1
+          },
+          {
+            "nome": "Registros Perdidos",
+            "dia": 1
+          },
+          {
+            "nome": "O Eco da Água",
+            "dia": 70
+          },
+          {
+            "nome": "O Guardião da Água",
+            "dia": 75
+          },
+          {
+            "nome": "O Fragmento da Água",
+            "dia": 89
+          },
+          {
+            "nome": "Registros de Prata",
+            "dia": 109
+          },
+          {
+            "nome": "O Visitante Velado",
+            "dia": 109
+          },
+          {
+            "nome": "A Canção Embaixo",
+            "dia": 118
+          },
+          {
+            "nome": "O Portao de Gelo",
+            "dia": 118
+          },
+          {
+            "nome": "O Fragmento da Memória",
+            "dia": 156
+          },
+          {
+            "nome": "O livro da Pedra Negra",
+            "dia": 156
+          },
+          {
+            "nome": "A vigia das bacias",
+            "dia": 181
+          },
+          {
+            "nome": "A Enfermaria Afogada",
+            "dia": 236
+          },
+          {
+            "nome": "A página retirada",
+            "dia": 236
+          },
+          {
+            "nome": "A Vida",
+            "dia": 236
+          },
+          {
+            "nome": "A Litania completa",
+            "dia": 250
+          },
+          {
+            "nome": "O Arauto do Vazio",
+            "dia": 301
+          },
+          {
+            "nome": "A descarga",
+            "dia": 374
+          },
+          {
+            "nome": "Lembrança quebrada",
+            "dia": 399
+          },
+          {
+            "nome": "A última pergunta da Fonte",
+            "dia": 399
+          }
+        ]
+      },
+      "finais": [
+        {
+          "fim": "protect",
+          "cenas": [
+            "letter",
+            "council",
+            "dario",
+            "house",
+            "dragon"
+          ],
+          "pv": [],
+          "ok": true,
+          "decisao": 399,
+          "diario": true,
+          "beneficio": true,
+          "dia": 401,
+          "ouro": 3906,
+          "epilogo": {
+            "day": 399,
+            "letter": "next",
+            "council": "next",
+            "dario": "farm",
+            "house": "next",
+            "seeds": 400,
+            "dragon": "next"
+          }
+        },
+        {
+          "fim": "seal",
+          "cenas": [
+            "letter",
+            "council",
+            "dario",
+            "house",
+            "watch",
+            "report",
+            "dragon"
+          ],
+          "pv": [
+            0
+          ],
+          "ok": true,
+          "decisao": 399,
+          "diario": true,
+          "beneficio": true,
+          "dia": 401,
+          "ouro": 3906,
+          "epilogo": {
+            "day": 399,
+            "letter": "next",
+            "council": "next",
+            "dario": "farm",
+            "house": "next",
+            "warned": 400,
+            "raid": "tracks",
+            "report": "next",
+            "dragon": "next"
+          }
+        },
+        {
+          "fim": "use",
+          "cenas": [
+            "letter",
+            "council",
+            "sale",
+            "dario",
+            "house",
+            "dragon"
+          ],
+          "pv": [
+            1209,
+            0
+          ],
+          "ok": true,
+          "decisao": 399,
+          "diario": true,
+          "beneficio": true,
+          "dia": 402,
+          "ouro": 3661,
+          "epilogo": {
+            "day": 399,
+            "letter": "next",
+            "council": "next",
+            "sale": "sold",
+            "dario": "farm",
+            "house": "next",
+            "dragon": "next"
+          }
+        }
+      ],
+      "decisoes": {},
+      "tempoRealSegundos": 266,
+      "primeiraCompra": "1 · 1 · market:buy:item_material_stone · Compra concluída · Pedra."
+    },
+    {
+      "mundo": 441,
+      "perfil": "colecionador",
+      "inicio": "2026-12-22T17:11:40.489Z",
+      "termino": "2026-12-22T17:15:43.985Z",
+      "dia": 353,
+      "missoes": 21,
+      "resultado": "Fonte · protect",
+      "nivel": 76,
+      "ouroAntes": 5499,
+      "arma": "weapon_sword_steel",
+      "marcos": {
+        "20": 88,
+        "50": 155,
+        "75": 235,
+        "95": 327,
+        "100": 348
+      },
+      "cultivo": [
+        60
+      ],
+      "combates": 729,
+      "segundos": 5247.2,
+      "derrotas": 0,
+      "recuos": 118,
+      "desde75": 98,
+      "semVigor": 83,
+      "amizades": 9,
+      "convites": [
+        "missed",
+        "missed",
+        "missed",
+        "missed"
+      ],
+      "eventos": [],
+      "encontrosRegistrados": 48,
+      "abertura": 5,
+      "cenas": [
+        "deed",
+        "margin",
+        "echo",
+        "fila",
+        "gate",
+        "verse",
+        "translation",
+        "lina",
+        "beans",
+        "door",
+        "counter",
+        "rite",
+        "receipt",
+        "proof",
+        "knot",
+        "response",
+        "rescue",
+        "stretcher",
+        "mother",
+        "charge",
+        "bargain",
+        "book",
+        "custody",
+        "record",
+        "litany",
+        "verse95",
+        "roll",
+        "escort",
+        "lock",
+        "inscription",
+        "pardon",
+        "order",
+        "release",
+        "deposition",
+        "bells",
+        "tide",
+        "rest",
+        "repeat",
+        "voices",
+        "hope"
+      ],
+      "persistencia": {
+        "andares": 101,
+        "guardioes": [
+          "boss_vel_karaum",
+          "boss_cindrathel",
+          "boss_archivist_of_silence"
+        ],
+        "servos": 3,
+        "veredito": "open",
+        "entregas": [
+          {
+            "nome": "Cartas de Cindar’s Hope",
+            "dia": 1
+          },
+          {
+            "nome": "A Fonte Adormecida",
+            "dia": 1
+          },
+          {
+            "nome": "Registros Perdidos",
+            "dia": 1
+          },
+          {
+            "nome": "O Eco da Água",
+            "dia": 70
+          },
+          {
+            "nome": "O Guardião da Água",
+            "dia": 74
+          },
+          {
+            "nome": "O Fragmento da Água",
+            "dia": 88
+          },
+          {
+            "nome": "Registros de Prata",
+            "dia": 109
+          },
+          {
+            "nome": "O Visitante Velado",
+            "dia": 109
+          },
+          {
+            "nome": "A Canção Embaixo",
+            "dia": 109
+          },
+          {
+            "nome": "O Portao de Gelo",
+            "dia": 109
+          },
+          {
+            "nome": "O Fragmento da Memória",
+            "dia": 155
+          },
+          {
+            "nome": "O livro da Pedra Negra",
+            "dia": 155
+          },
+          {
+            "nome": "A vigia das bacias",
+            "dia": 182
+          },
+          {
+            "nome": "A Enfermaria Afogada",
+            "dia": 235
+          },
+          {
+            "nome": "A página retirada",
+            "dia": 235
+          },
+          {
+            "nome": "A Vida",
+            "dia": 235
+          },
+          {
+            "nome": "A Litania completa",
+            "dia": 249
+          },
+          {
+            "nome": "O Arauto do Vazio",
+            "dia": 304
+          },
+          {
+            "nome": "A descarga",
+            "dia": 327
+          },
+          {
+            "nome": "Lembrança quebrada",
+            "dia": 353
+          },
+          {
+            "nome": "A última pergunta da Fonte",
+            "dia": 353
+          }
+        ]
+      },
+      "finais": [
+        {
+          "fim": "protect",
+          "cenas": [
+            "letter",
+            "council",
+            "dario",
+            "house",
+            "dragon"
+          ],
+          "pv": [],
+          "ok": true,
+          "decisao": 353,
+          "diario": true,
+          "beneficio": true,
+          "dia": 355,
+          "ouro": 6253,
+          "epilogo": {
+            "day": 353,
+            "letter": "next",
+            "council": "next",
+            "dario": "farm",
+            "house": "next",
+            "seeds": 354,
+            "dragon": "next"
+          }
+        },
+        {
+          "fim": "seal",
+          "cenas": [
+            "letter",
+            "council",
+            "dario",
+            "house",
+            "watch",
+            "report",
+            "dragon"
+          ],
+          "pv": [
+            0
+          ],
+          "ok": true,
+          "decisao": 353,
+          "diario": true,
+          "beneficio": true,
+          "dia": 355,
+          "ouro": 6253,
+          "epilogo": {
+            "day": 353,
+            "letter": "next",
+            "council": "next",
+            "dario": "farm",
+            "house": "next",
+            "warned": 354,
+            "raid": "tracks",
+            "report": "next",
+            "dragon": "next"
+          }
+        },
+        {
+          "fim": "use",
+          "cenas": [
+            "letter",
+            "council",
+            "sale",
+            "dario",
+            "house",
+            "dragon"
+          ],
+          "pv": [
+            2716,
+            2232,
+            1492,
+            932,
+            608,
+            0
+          ],
+          "ok": true,
+          "decisao": 353,
+          "diario": true,
+          "beneficio": true,
+          "dia": 360,
+          "ouro": 4599,
+          "epilogo": {
+            "day": 353,
+            "letter": "next",
+            "council": "next",
+            "sale": "sold",
+            "dario": "farm",
+            "house": "next",
+            "dragon": "next"
+          }
+        }
+      ],
+      "decisoes": {
+        "desvio": 71,
+        "extracaoExtra": 52
+      },
+      "tempoRealSegundos": 243,
+      "primeiraCompra": "1 · 1 · market:buy:item_material_stone · Compra concluída · Pedra."
+    },
+    {
+      "mundo": 441,
+      "perfil": "explorador",
+      "inicio": "2026-12-22T17:11:40.474Z",
+      "termino": "2026-12-22T17:15:42.849Z",
+      "dia": 341,
+      "missoes": 21,
+      "resultado": "Fonte · protect",
+      "nivel": 76,
+      "ouroAntes": 7765,
+      "arma": "weapon_sword_steel",
+      "marcos": {
+        "20": 88,
+        "50": 146,
+        "75": 221,
+        "95": 311,
+        "100": 335
+      },
+      "cultivo": [
+        60
+      ],
+      "combates": 725,
+      "segundos": 5296.2,
+      "derrotas": 0,
+      "recuos": 113,
+      "desde75": 90,
+      "semVigor": 84,
+      "amizades": 9,
+      "convites": [
+        "missed",
+        "missed",
+        "missed",
+        "missed"
+      ],
+      "eventos": [],
+      "encontrosRegistrados": 48,
+      "abertura": 5,
+      "cenas": [
+        "deed",
+        "margin",
+        "echo",
+        "fila",
+        "gate",
+        "verse",
+        "translation",
+        "lina",
+        "beans",
+        "door",
+        "counter",
+        "rite",
+        "receipt",
+        "proof",
+        "knot",
+        "response",
+        "rescue",
+        "stretcher",
+        "mother",
+        "charge",
+        "bargain",
+        "book",
+        "custody",
+        "record",
+        "litany",
+        "verse95",
+        "roll",
+        "escort",
+        "lock",
+        "inscription",
+        "pardon",
+        "order",
+        "release",
+        "deposition",
+        "bells",
+        "tide",
+        "rest",
+        "repeat",
+        "voices",
+        "hope"
+      ],
+      "persistencia": {
+        "andares": 101,
+        "guardioes": [
+          "boss_vel_karaum",
+          "boss_cindrathel",
+          "boss_archivist_of_silence"
+        ],
+        "servos": 3,
+        "veredito": "open",
+        "entregas": [
+          {
+            "nome": "Cartas de Cindar’s Hope",
+            "dia": 1
+          },
+          {
+            "nome": "A Fonte Adormecida",
+            "dia": 1
+          },
+          {
+            "nome": "Registros Perdidos",
+            "dia": 1
+          },
+          {
+            "nome": "O Eco da Água",
+            "dia": 70
+          },
+          {
+            "nome": "O Guardião da Água",
+            "dia": 73
+          },
+          {
+            "nome": "O Fragmento da Água",
+            "dia": 88
+          },
+          {
+            "nome": "Registros de Prata",
+            "dia": 107
+          },
+          {
+            "nome": "O Visitante Velado",
+            "dia": 107
+          },
+          {
+            "nome": "A Canção Embaixo",
+            "dia": 113
+          },
+          {
+            "nome": "O Portao de Gelo",
+            "dia": 113
+          },
+          {
+            "nome": "O Fragmento da Memória",
+            "dia": 146
+          },
+          {
+            "nome": "O livro da Pedra Negra",
+            "dia": 146
+          },
+          {
+            "nome": "A vigia das bacias",
+            "dia": 170
+          },
+          {
+            "nome": "A Enfermaria Afogada",
+            "dia": 221
+          },
+          {
+            "nome": "A página retirada",
+            "dia": 221
+          },
+          {
+            "nome": "A Vida",
+            "dia": 221
+          },
+          {
+            "nome": "A Litania completa",
+            "dia": 237
+          },
+          {
+            "nome": "O Arauto do Vazio",
+            "dia": 288
+          },
+          {
+            "nome": "A descarga",
+            "dia": 311
+          },
+          {
+            "nome": "Lembrança quebrada",
+            "dia": 341
+          },
+          {
+            "nome": "A última pergunta da Fonte",
+            "dia": 341
+          }
+        ]
+      },
+      "finais": [
+        {
+          "fim": "protect",
+          "cenas": [
+            "letter",
+            "council",
+            "dario",
+            "house",
+            "dragon"
+          ],
+          "pv": [],
+          "ok": true,
+          "decisao": 341,
+          "diario": true,
+          "beneficio": true,
+          "dia": 343,
+          "ouro": 8133,
+          "epilogo": {
+            "day": 341,
+            "letter": "next",
+            "council": "next",
+            "dario": "farm",
+            "house": "next",
+            "seeds": 342,
+            "dragon": "next"
+          }
+        },
+        {
+          "fim": "seal",
+          "cenas": [
+            "letter",
+            "council",
+            "dario",
+            "house",
+            "watch",
+            "report",
+            "dragon"
+          ],
+          "pv": [
+            0
+          ],
+          "ok": true,
+          "decisao": 341,
+          "diario": true,
+          "beneficio": true,
+          "dia": 343,
+          "ouro": 8133,
+          "epilogo": {
+            "day": 341,
+            "letter": "next",
+            "council": "next",
+            "dario": "farm",
+            "house": "next",
+            "warned": 342,
+            "raid": "tracks",
+            "report": "next",
+            "dragon": "next"
+          }
+        },
+        {
+          "fim": "use",
+          "cenas": [
+            "letter",
+            "council",
+            "sale",
+            "dario",
+            "house",
+            "dragon"
+          ],
+          "pv": [
+            2732,
+            2219,
+            1799,
+            1507,
+            1168,
+            609,
+            206,
+            0
+          ],
+          "ok": true,
+          "decisao": 341,
+          "diario": true,
+          "beneficio": true,
+          "dia": 350,
+          "ouro": 6188,
+          "epilogo": {
+            "day": 341,
+            "letter": "next",
+            "council": "next",
+            "sale": "sold",
+            "dario": "farm",
+            "house": "next",
+            "dragon": "next"
+          }
+        }
+      ],
+      "decisoes": {
+        "desvio": 71,
+        "descoberta": 51
+      },
+      "tempoRealSegundos": 242,
+      "primeiraCompra": "1 · 1 · market:buy:item_material_stone · Compra concluída · Pedra."
+    },
+    {
+      "mundo": 441,
+      "perfil": "improvisador",
+      "inicio": "2026-12-22T17:11:40.844Z",
+      "termino": "2026-12-22T17:16:33.526Z",
+      "dia": 428,
+      "missoes": 21,
+      "resultado": "Fonte · protect",
+      "nivel": 76,
+      "ouroAntes": 7558,
+      "arma": "weapon_sword_steel",
+      "marcos": {
+        "20": 87,
+        "50": 155,
+        "75": 317,
+        "95": 402,
+        "100": 422
+      },
+      "cultivo": [
+        60,
+        41,
+        18,
+        27
+      ],
+      "combates": 723,
+      "segundos": 5543.7,
+      "derrotas": 0,
+      "recuos": 116,
+      "desde75": 79,
+      "semVigor": 78,
+      "amizades": 9,
+      "convites": [
+        "missed",
+        "missed",
+        "missed",
+        "missed"
+      ],
+      "eventos": [],
+      "encontrosRegistrados": 48,
+      "abertura": 5,
+      "cenas": [
+        "deed",
+        "margin",
+        "echo",
+        "fila",
+        "gate",
+        "verse",
+        "translation",
+        "lina",
+        "beans",
+        "door",
+        "counter",
+        "rite",
+        "receipt",
+        "proof",
+        "knot",
+        "response",
+        "rescue",
+        "stretcher",
+        "mother",
+        "charge",
+        "bargain",
+        "book",
+        "custody",
+        "record",
+        "litany",
+        "verse95",
+        "roll",
+        "escort",
+        "lock",
+        "inscription",
+        "pardon",
+        "order",
+        "release",
+        "deposition",
+        "bells",
+        "tide",
+        "rest",
+        "repeat",
+        "voices",
+        "hope"
+      ],
+      "persistencia": {
+        "andares": 101,
+        "guardioes": [
+          "boss_vel_karaum",
+          "boss_cindrathel",
+          "boss_archivist_of_silence"
+        ],
+        "servos": 3,
+        "veredito": "open",
+        "entregas": [
+          {
+            "nome": "Cartas de Cindar’s Hope",
+            "dia": 1
+          },
+          {
+            "nome": "A Fonte Adormecida",
+            "dia": 1
+          },
+          {
+            "nome": "Registros Perdidos",
+            "dia": 1
+          },
+          {
+            "nome": "O Eco da Água",
+            "dia": 70
+          },
+          {
+            "nome": "O Guardião da Água",
+            "dia": 74
+          },
+          {
+            "nome": "O Fragmento da Água",
+            "dia": 87
+          },
+          {
+            "nome": "Registros de Prata",
+            "dia": 107
+          },
+          {
+            "nome": "O Visitante Velado",
+            "dia": 107
+          },
+          {
+            "nome": "A Canção Embaixo",
+            "dia": 113
+          },
+          {
+            "nome": "O Portao de Gelo",
+            "dia": 113
+          },
+          {
+            "nome": "O Fragmento da Memória",
+            "dia": 155
+          },
+          {
+            "nome": "O livro da Pedra Negra",
+            "dia": 155
+          },
+          {
+            "nome": "A vigia das bacias",
+            "dia": 181
+          },
+          {
+            "nome": "A Enfermaria Afogada",
+            "dia": 317
+          },
+          {
+            "nome": "A página retirada",
+            "dia": 317
+          },
+          {
+            "nome": "A Vida",
+            "dia": 317
+          },
+          {
+            "nome": "A Litania completa",
+            "dia": 331
+          },
+          {
+            "nome": "O Arauto do Vazio",
+            "dia": 383
+          },
+          {
+            "nome": "A descarga",
+            "dia": 402
+          },
+          {
+            "nome": "Lembrança quebrada",
+            "dia": 428
+          },
+          {
+            "nome": "A última pergunta da Fonte",
+            "dia": 428
+          }
+        ]
+      },
+      "finais": [
+        {
+          "fim": "protect",
+          "cenas": [
+            "letter",
+            "council",
+            "dario",
+            "house",
+            "dragon"
+          ],
+          "pv": [],
+          "ok": true,
+          "decisao": 428,
+          "diario": true,
+          "beneficio": true,
+          "dia": 430,
+          "ouro": 7904,
+          "epilogo": {
+            "day": 428,
+            "letter": "next",
+            "council": "next",
+            "dario": "farm",
+            "house": "next",
+            "seeds": 429,
+            "dragon": "next"
+          }
+        },
+        {
+          "fim": "seal",
+          "cenas": [
+            "letter",
+            "council",
+            "dario",
+            "house",
+            "watch",
+            "report",
+            "dragon"
+          ],
+          "pv": [
+            0
+          ],
+          "ok": true,
+          "decisao": 428,
+          "diario": true,
+          "beneficio": true,
+          "dia": 430,
+          "ouro": 7904,
+          "epilogo": {
+            "day": 428,
+            "letter": "next",
+            "council": "next",
+            "dario": "farm",
+            "house": "next",
+            "warned": 429,
+            "raid": "tracks",
+            "report": "next",
+            "dragon": "next"
+          }
+        },
+        {
+          "fim": "use",
+          "cenas": [
+            "letter",
+            "council",
+            "sale",
+            "dario",
+            "house",
+            "dragon"
+          ],
+          "pv": [
+            3032,
+            2741,
+            2186,
+            1976,
+            1657,
+            1247,
+            931,
+            587,
+            216,
+            0
+          ],
+          "ok": true,
+          "decisao": 428,
+          "diario": true,
+          "beneficio": true,
+          "dia": 439,
+          "ouro": 5655,
+          "epilogo": {
+            "day": 428,
+            "letter": "next",
+            "council": "next",
+            "sale": "sold",
+            "dario": "farm",
+            "house": "next",
+            "dragon": "next"
+          }
+        }
+      ],
+      "decisoes": {
+        "comprarMenos": 291,
+        "comprarMais": 327
+      },
+      "tempoRealSegundos": 293,
+      "primeiraCompra": "1 · 1 · market:buy:item_material_stone · Compra concluída · Pedra."
+    },
+    {
+      "mundo": 441,
+      "perfil": "iniciante",
+      "inicio": "2026-12-22T17:11:40.933Z",
+      "termino": "2026-12-22T17:15:25.866Z",
+      "dia": 327,
+      "missoes": 21,
+      "resultado": "Fonte · protect",
+      "nivel": 76,
+      "ouroAntes": 6820,
+      "arma": "weapon_sword_steel",
+      "marcos": {
+        "20": 87,
+        "50": 146,
+        "75": 218,
+        "95": 302,
+        "100": 320
+      },
+      "cultivo": [
+        60
+      ],
+      "combates": 706,
+      "segundos": 4664.6,
+      "derrotas": 0,
+      "recuos": 95,
+      "desde75": 76,
+      "semVigor": 43,
+      "amizades": 9,
+      "convites": [
+        "missed",
+        "missed",
+        "cancelled",
+        "missed"
+      ],
+      "eventos": [],
+      "encontrosRegistrados": 48,
+      "abertura": 5,
+      "cenas": [
+        "deed",
+        "margin",
+        "echo",
+        "fila",
+        "gate",
+        "verse",
+        "translation",
+        "lina",
+        "beans",
+        "door",
+        "counter",
+        "rite",
+        "receipt",
+        "proof",
+        "knot",
+        "response",
+        "rescue",
+        "stretcher",
+        "mother",
+        "charge",
+        "bargain",
+        "book",
+        "custody",
+        "record",
+        "litany",
+        "verse95",
+        "roll",
+        "escort",
+        "lock",
+        "inscription",
+        "pardon",
+        "order",
+        "release",
+        "deposition",
+        "bells",
+        "tide",
+        "rest",
+        "repeat",
+        "voices",
+        "hope"
+      ],
+      "persistencia": {
+        "andares": 101,
+        "guardioes": [
+          "boss_vel_karaum",
+          "boss_cindrathel",
+          "boss_archivist_of_silence"
+        ],
+        "servos": 3,
+        "veredito": "open",
+        "entregas": [
+          {
+            "nome": "Cartas de Cindar’s Hope",
+            "dia": 1
+          },
+          {
+            "nome": "A Fonte Adormecida",
+            "dia": 1
+          },
+          {
+            "nome": "Registros Perdidos",
+            "dia": 1
+          },
+          {
+            "nome": "O Eco da Água",
+            "dia": 69
+          },
+          {
+            "nome": "O Guardião da Água",
+            "dia": 73
+          },
+          {
+            "nome": "O Fragmento da Água",
+            "dia": 87
+          },
+          {
+            "nome": "Registros de Prata",
+            "dia": 105
+          },
+          {
+            "nome": "O Visitante Velado",
+            "dia": 105
+          },
+          {
+            "nome": "A Canção Embaixo",
+            "dia": 105
+          },
+          {
+            "nome": "O Portao de Gelo",
+            "dia": 105
+          },
+          {
+            "nome": "O Fragmento da Memória",
+            "dia": 146
+          },
+          {
+            "nome": "O livro da Pedra Negra",
+            "dia": 146
+          },
+          {
+            "nome": "A vigia das bacias",
+            "dia": 169
+          },
+          {
+            "nome": "A Enfermaria Afogada",
+            "dia": 218
+          },
+          {
+            "nome": "A página retirada",
+            "dia": 218
+          },
+          {
+            "nome": "A Vida",
+            "dia": 218
+          },
+          {
+            "nome": "A Litania completa",
+            "dia": 231
+          },
+          {
+            "nome": "O Arauto do Vazio",
+            "dia": 280
+          },
+          {
+            "nome": "A descarga",
+            "dia": 302
+          },
+          {
+            "nome": "Lembrança quebrada",
+            "dia": 327
+          },
+          {
+            "nome": "A última pergunta da Fonte",
+            "dia": 327
+          }
+        ]
+      },
+      "finais": [
+        {
+          "fim": "protect",
+          "cenas": [
+            "letter",
+            "council",
+            "dario",
+            "house",
+            "dragon"
+          ],
+          "pv": [],
+          "ok": true,
+          "decisao": 327,
+          "diario": true,
+          "beneficio": true,
+          "dia": 329,
+          "ouro": 7534,
+          "epilogo": {
+            "day": 327,
+            "letter": "next",
+            "council": "next",
+            "dario": "farm",
+            "house": "next",
+            "seeds": 328,
+            "dragon": "next"
+          }
+        },
+        {
+          "fim": "seal",
+          "cenas": [
+            "letter",
+            "council",
+            "dario",
+            "house",
+            "watch",
+            "report",
+            "dragon"
+          ],
+          "pv": [
+            0
+          ],
+          "ok": true,
+          "decisao": 327,
+          "diario": true,
+          "beneficio": true,
+          "dia": 329,
+          "ouro": 7534,
+          "epilogo": {
+            "day": 327,
+            "letter": "next",
+            "council": "next",
+            "dario": "farm",
+            "house": "next",
+            "warned": 328,
+            "raid": "tracks",
+            "report": "next",
+            "dragon": "next"
+          }
+        },
+        {
+          "fim": "use",
+          "cenas": [
+            "letter",
+            "council",
+            "sale",
+            "dario",
+            "house",
+            "dragon"
+          ],
+          "pv": [
+            2778,
+            1968,
+            1740,
+            1485,
+            1270,
+            929,
+            370,
+            0
+          ],
+          "ok": true,
+          "decisao": 327,
+          "diario": true,
+          "beneficio": true,
+          "dia": 336,
+          "ouro": 5495,
+          "epilogo": {
+            "day": 327,
+            "letter": "next",
+            "council": "next",
+            "sale": "sold",
+            "dario": "farm",
+            "house": "next",
+            "dragon": "next"
+          }
+        }
+      ],
+      "decisoes": {
+        "defesaAtrasada": 1052
+      },
+      "tempoRealSegundos": 225,
+      "primeiraCompra": "1 · 1 · market:buy:item_material_stone · Compra concluída · Pedra."
+    },
+    {
+      "mundo": 441,
+      "perfil": "padrao",
+      "inicio": "2026-12-22T17:11:40.307Z",
+      "termino": "2026-12-22T17:15:42.641Z",
+      "dia": 331,
+      "missoes": 21,
+      "resultado": "Fonte · protect",
+      "nivel": 76,
+      "ouroAntes": 6537,
+      "arma": "weapon_sword_steel",
+      "marcos": {
+        "20": 88,
+        "50": 149,
+        "75": 223,
+        "95": 307,
+        "100": 325
+      },
+      "cultivo": [
+        60
+      ],
+      "combates": 714,
+      "segundos": 5354.7,
+      "derrotas": 0,
+      "recuos": 102,
+      "desde75": 76,
+      "semVigor": 66,
+      "amizades": 9,
+      "convites": [
+        "missed",
+        "pending",
+        "missed",
+        "missed"
+      ],
+      "eventos": [],
+      "encontrosRegistrados": 48,
+      "abertura": 5,
+      "cenas": [
+        "deed",
+        "margin",
+        "echo",
+        "fila",
+        "gate",
+        "verse",
+        "translation",
+        "lina",
+        "beans",
+        "door",
+        "counter",
+        "rite",
+        "receipt",
+        "proof",
+        "knot",
+        "response",
+        "rescue",
+        "stretcher",
+        "mother",
+        "charge",
+        "bargain",
+        "book",
+        "custody",
+        "record",
+        "litany",
+        "verse95",
+        "roll",
+        "escort",
+        "lock",
+        "inscription",
+        "pardon",
+        "order",
+        "release",
+        "deposition",
+        "bells",
+        "tide",
+        "rest",
+        "repeat",
+        "voices",
+        "hope"
+      ],
+      "persistencia": {
+        "andares": 101,
+        "guardioes": [
+          "boss_vel_karaum",
+          "boss_cindrathel",
+          "boss_archivist_of_silence"
+        ],
+        "servos": 3,
+        "veredito": "open",
+        "entregas": [
+          {
+            "nome": "Cartas de Cindar’s Hope",
+            "dia": 1
+          },
+          {
+            "nome": "A Fonte Adormecida",
+            "dia": 1
+          },
+          {
+            "nome": "Registros Perdidos",
+            "dia": 1
+          },
+          {
+            "nome": "O Eco da Água",
+            "dia": 70
+          },
+          {
+            "nome": "O Guardião da Água",
+            "dia": 74
+          },
+          {
+            "nome": "O Fragmento da Água",
+            "dia": 88
+          },
+          {
+            "nome": "Registros de Prata",
+            "dia": 108
+          },
+          {
+            "nome": "O Visitante Velado",
+            "dia": 108
+          },
+          {
+            "nome": "A Canção Embaixo",
+            "dia": 125
+          },
+          {
+            "nome": "O Portao de Gelo",
+            "dia": 125
+          },
+          {
+            "nome": "O Fragmento da Memória",
+            "dia": 149
+          },
+          {
+            "nome": "O livro da Pedra Negra",
+            "dia": 149
+          },
+          {
+            "nome": "A vigia das bacias",
+            "dia": 175
+          },
+          {
+            "nome": "A Enfermaria Afogada",
+            "dia": 223
+          },
+          {
+            "nome": "A página retirada",
+            "dia": 223
+          },
+          {
+            "nome": "A Vida",
+            "dia": 223
+          },
+          {
+            "nome": "A Litania completa",
+            "dia": 235
+          },
+          {
+            "nome": "O Arauto do Vazio",
+            "dia": 288
+          },
+          {
+            "nome": "A descarga",
+            "dia": 307
+          },
+          {
+            "nome": "Lembrança quebrada",
+            "dia": 331
+          },
+          {
+            "nome": "A última pergunta da Fonte",
+            "dia": 331
+          }
+        ]
+      },
+      "finais": [
+        {
+          "fim": "protect",
+          "cenas": [
+            "letter",
+            "council",
+            "dario",
+            "house",
+            "dragon"
+          ],
+          "pv": [],
+          "ok": true,
+          "decisao": 331,
+          "diario": true,
+          "beneficio": true,
+          "dia": 333,
+          "ouro": 6961,
+          "epilogo": {
+            "day": 331,
+            "letter": "next",
+            "council": "next",
+            "dario": "farm",
+            "house": "next",
+            "seeds": 332,
+            "dragon": "next"
+          }
+        },
+        {
+          "fim": "seal",
+          "cenas": [
+            "letter",
+            "council",
+            "dario",
+            "house",
+            "watch",
+            "report",
+            "dragon"
+          ],
+          "pv": [
+            0
+          ],
+          "ok": true,
+          "decisao": 331,
+          "diario": true,
+          "beneficio": true,
+          "dia": 333,
+          "ouro": 6961,
+          "epilogo": {
+            "day": 331,
+            "letter": "next",
+            "council": "next",
+            "dario": "farm",
+            "house": "next",
+            "warned": 332,
+            "raid": "tracks",
+            "report": "next",
+            "dragon": "next"
+          }
+        },
+        {
+          "fim": "use",
+          "cenas": [
+            "letter",
+            "council",
+            "sale",
+            "dario",
+            "house",
+            "dragon"
+          ],
+          "pv": [
+            2706,
+            2289,
+            1674,
+            1446,
+            1126,
+            912,
+            696,
+            300,
+            0
+          ],
+          "ok": true,
+          "decisao": 331,
+          "diario": true,
+          "beneficio": true,
+          "dia": 341,
+          "ouro": 5400,
+          "epilogo": {
+            "day": 331,
+            "letter": "next",
+            "council": "next",
+            "sale": "sold",
+            "dario": "farm",
+            "house": "next",
+            "dragon": "next"
+          }
+        }
+      ],
+      "decisoes": {},
+      "tempoRealSegundos": 242,
+      "primeiraCompra": "1 · 1 · market:buy:item_material_stone · Compra concluída · Pedra."
+    }
+  ]
+}

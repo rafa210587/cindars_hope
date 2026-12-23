@@ -80,7 +80,20 @@
   }
   function atualizarCombo(){
     const faixa=$('comboHud'),combo=s.scene==='cave'&&!s.adv.dead&&Aventura.comboInfo(s);
-    faixa.hidden=!combo;
+    const resposta=s.scene==='cave'&&!s.adv.dead&&Aventura.reactionReady(s);
+    const light=$('touchDeck').querySelector('[data-touch-action="light"]');
+    light.classList.toggle('resposta',resposta);
+    faixa.hidden=!combo&&!resposta;
+    if(resposta){
+      const text=Idioma.escolher('Contra-ataque +25%','Counter +25%');
+      if(faixa.dataset.combo!==text){
+        faixa.dataset.combo=text;
+        faixa.title=text;
+        const tecla=node('kbd','X');tecla.classList.add('proximo');
+        faixa.replaceChildren(node('span',text),tecla);
+      }
+      return;
+    }
     if(!combo)return;
     const {name,keys,effect,step}=combo;
     if(faixa.dataset.combo!==name){
@@ -334,7 +347,7 @@
     const talking=/^v:(residents|visitors):(talk$|say:)/.test(id);
     const spoken=talking&&Aldeia.info(s,area)[1]===msg;
     s.tutorial=false;updateHud();persist();
-    if(!s.adv.dead&&!s.village.fountainVisit&&/^(v:ascent:audience:|v:interior:page|v:quests:finish:|v:residents:talk|av:integrate:)/.test(id)&&Continuidade.current(s)){
+    if(!s.adv.dead&&!s.village.fountainVisit&&/^(v:ascent:audience:|v:interior:page|v:quests:finish:|v:quests:council|v:residents:talk|av:integrate:)/.test(id)&&Continuidade.current(s)){
       $('toast').hidden=true;physicalStation=null;open('continuity');return;
     }
     if(id==='av:respawn'&&s.village.fountainVisit){
@@ -397,7 +410,7 @@
       if(characterDestination!=='preparation')preparedAction='';
     }
     if(id==='shipping')shippingItem='';
-    if(id==='quests'){journalSelection=s.village.trackedQuest||'';journalArchive=false;}
+    if(id==='quests'){journalSelection=origin==='council'?Continuidade.trial:s.village.trackedQuest||'';journalArchive=false;}
     if(id==='travel'){
       atlasQuest=origin==='quests'?journalSelection:'';
       const target=atlasQuest&&AtlasVaalara.tracked(s,world.mapSpots(),atlasQuest);
@@ -948,7 +961,9 @@
     const hero=node('header',null,'quest-hero'),heading=node('div');
     heading.append(node('small',questGroup(entry)+' · '+questStatus(entry)),node('h3',Idioma.texto(entry.name)));
     const etapa=RitmoCampanha.phase(s),marco=RitmoCampanha.stages[etapa];
-    if(entry.group==='story'&&entry.state==='active'&&marco?.[4]===entry.id&&RitmoCampanha.wait(s,etapa)){
+    const waiting=entry.group==='story'&&entry.state==='active'&&marco?.[4]===entry.id&&RitmoCampanha.wait(s,etapa);
+    if(waiting){
+      heading.append(node('p',RitmoCampanha.suggestion(s,etapa),'campaign-pace'));
       heading.append(node('p',tr('O caminho se abre no dia ','The path opens on day ')+RitmoCampanha.due(s,etapa)+'.','campaign-pace'));
     }
     const who=AldeiaDados.people[entry.npc]?.name;
@@ -967,6 +982,10 @@
     page.append(hero);
     if(entry.description&&!(entry.objectives.length===1&&entry.description===entry.objectives[0].name))page.append(node('p',Idioma.texto(entry.description),'quest-description'));
     const life=globalThis.VidaMoradores;
+    if(entry.id===Continuidade.trial&&entry.state==='active'){
+      const hearing=actions.find(a=>a.id==='v:quests:council');
+      if(hearing)page.append(button(hearing.label,()=>run(hearing.id),hearing.detail));
+    }
     let rescueControls;
     if(life?.active(s)&&entry.group==='story'&&(entry.id===life.crisis||entry.state==='active'&&entry.id.startsWith('mq_act4_'))){
       const status=life.progress(s);
@@ -1022,6 +1041,11 @@
     }else if(entry.group==='personal'&&entry.state==='active')controls.append(node('small',tr('Entregue a ','Turn in to ')+Idioma.texto(who)));
     else if(entry.group==='festival'&&entry.state==='active')controls.append(node('small',tr('Entregue na barraca do festival.','Turn in at the festival stall.')));
     else if(entry.id.startsWith('zrix_hunt_')&&entry.state==='active')controls.append(node('small',tr('Entregue nos serviços da cidade.','Turn in at town services.')));
+    if(waiting){
+      controls.append(button(tr('Calendário','Calendar'),()=>open('calendar','quests')));
+      const pedido=active.find(q=>q.group==='personal'&&q.state==='active');
+      if(pedido)controls.append(button(tr('Retomar pedido','Resume request'),()=>select(pedido.id,'[data-quest-id="'+pedido.id+'"]')));
+    }
     if(entry.state==='active')controls.append(button(tr('Ver mapa','View map'),()=>open('travel','quests')));
     page.append(controls);
   }
@@ -1054,7 +1078,14 @@
     const endings=acts.filter(a=>a.id.startsWith('av:ending:'));
     if(!endings.length)return acts;
     const selected=endings.find(a=>a.id==='av:'+s.adv.confirm);
-    if(endings.every(a=>a.disabled))return acts.filter(a=>!endings.includes(a));
+    if(endings.every(a=>a.disabled)){
+      if(s.adv.fragments.includes('hope')&&s.adv.gate){
+        body.prepend(button(bagText('Abrir diário · Lembrança quebrada','Open journal · Broken remembrance'),()=>{
+          Aldeia.trackQuest(s,'mq_act4_04_broken_remembrance');open('quests');
+        }));
+      }
+      return acts.filter(a=>!endings.includes(a));
+    }
     const section=node('section',null,'source-choice');
     section.append(node('h3',bagText('Destino da Fonte','Fate of the Fountain')));
     const confirm=acts.find(a=>a.id==='av:confirmEnding');
@@ -1272,7 +1303,7 @@
     }
     if(area==='plots'&&s.scene==='farm'){
       const v=s.village;
-      const dry=v.plots.map((p,i)=>({p,i})).filter(({p,i})=>p.seed&&!p.watered&&
+      const dry=v.plots.map((p,i)=>({p,i})).filter(({p,i})=>p.seed&&!p.watered&&!Aldeia.dormant(s,i)&&
         (p.zone==='greenhouse')===!!v.inGreenhouse&&
         (p.age<Aldeia.cropDays(p.seed)||p.giantId&&p.giant<2)&&FazendaVisual.location(i,s));
       if(dry.length){
@@ -3110,7 +3141,11 @@
       const actions=node('div',null,'action-list talk-options');
       for(const [key,label] of page.options)actions.append(button(label,()=>{
         if(!Continuidade.answer(s,page.id,key))return;
-        Mochila.sync(s);persist();refresh();
+        Mochila.sync(s);persist();
+        if(page.id==='bargain'){
+          open('quests','council');return;
+        }
+        refresh();
         if(area==='continuity')body.querySelector('button:not(:disabled)')?.focus();
       },'',key==='fence'&&!(s.bag.item_material_wood>=2)?'Faltam duas madeiras.':''));
       body.append(actions);return;
@@ -3309,8 +3344,10 @@
           'Dodge or guard to cancel the windup and combo. Started attacks keep their cost and cooldown. Arrows already fired stay in flight.'),
         bagText('Impulso, rolamento e recuo já estão disponíveis. Gastam vigor. Só a esquiva dá 0,40 s de proteção.',
           'Dash, roll and backstep are available from the start. They cost stamina. Only dodging gives 0.40 s of protection.'),
-        bagText('Esquive nos 0,22 s antes do impacto para recuperar metade do custo, até 8 de vigor. Use o ataque leve em até 0,8 s para causar 25% de dano extra.',
-          'Dodge within 0.22 s before impact to regain half the cost, up to 8 stamina. Use a light attack within 0.8 s for 25% extra damage.'),
+        bagText('Esquive nos 0,22 s antes do impacto para recuperar metade do custo, até 8 de vigor. Use o ataque leve em até 1,1 s para causar 25% de dano extra.',
+          'Dodge within 0.22 s before impact to regain half the cost, up to 8 stamina. Use a light attack within 1.1 s for 25% extra damage.'),
+        bagText('Para encurtar a distância, mire o Avanço de Aço. Com arco, o Tiro de Recuo abre espaço. Com magia, a Passagem de Cinza segue a mira.',
+          'Aim Steel Advance to close in. A retreating shot makes room for a bow. Ash Passage follows your aim.'),
         bagText('Na árvore Corpo a corpo, cada patente custa 1 ponto. Arrancada de Combate golpeia e ergue a guarda. Treino de Esquiva reduz o custo do rolamento em 10% por patente.',
           'Each melee rank costs 1 point. Battle Dash strikes and raises your guard. Dodge Training reduces dodge cost by 10% per rank.')
       ])body.append(node('p',tip,'info'));

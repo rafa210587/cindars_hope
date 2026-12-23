@@ -4,10 +4,10 @@
   const data = {
     baseManaRegen: 2,
     caveStaminaRate:4.5,
-    lowStamina:{threshold:.5,extraPerSecond:2.5},
-    mobilityStamina:{dash:8,roll:16,delay:.65,perfectRefund:8},
+    lowStamina:{threshold:.5,extraPerSecond:2.5,deepBonus:3,fromFloor:75,reliefFloors:[73,89],reliefRate:5},
+    mobilityStamina:{dash:8,roll:16,delay:.65,perfectRefund:8,followUp:1.1,meleeStep:.70,bowStep:.80,staffStep:.85},
     rollTiming:{perfect:.22,protection:.40},
-    elderBalance:{windup:1.20,interval:1.15,commonDamage:.85,specialPressure:.68,landing:1.65},
+    elderBalance:{scales:1.35,windup:1.20,interval:1.25,commonDamage:.60,specialPressure:.55,landing:1.65},
     sourceBalance:{hp:.80,pressure:.20,breather:2.5,recovery:1.05,restore:.20},
     commonPacks:{earlyHp:1.32,hp:1.60,power:1.15,earlyEnd:5},
     guardianBalance:{
@@ -48,6 +48,7 @@
       surfaceSpeed:1.20,finesse:.80,
       swordStrength:{full:5,extra:.35},
       bossHp:{first:110,elder:1080,finalFactor:1.25},
+      commonArmorCapFloor:75,
       focusPierce:.35,focusOpening:.75,
       leech:{base:.03,sword:.015},
       // Limite de alvos (inclui o principal), meio ângulo em graus e dano lateral máximo.
@@ -1089,7 +1090,7 @@
       "item_ammo_arrow_iron": {"name": "Iron Arrow", "equippable": 1, "value": 4, "source": 0, "reads": 3},
       "item_ammo_arrow_silver": {"name": "Silver Arrow", "equippable": 1, "value": 12, "source": 0, "reads": 3},
       "item_ammo_arrow_steel": {"name": "Steel Arrow", "equippable": 1, "value": 6, "source": 0, "reads": 3},
-      "item_ammo_arrow_wood": {"name": "Wooden Arrow", "equippable": 1, "value": 2, "source": 0, "reads": 3},
+      "item_ammo_arrow_wood": {"name": "Wooden Arrow", "equippable": 1, "value": 1, "source": 0, "reads": 3},
       "item_armor_heavy_blackstone": {"name": "Blackstone Heavy Armor", "equippable": 1, "value": 1400, "source": 0, "reads": 3},
       "item_armor_heavy_steel": {"name": "Heavy Steel Armor", "equippable": 1, "value": 520, "source": 0, "reads": 3},
       "item_armor_light_leather": {"name": "Leather Armor", "equippable": 1, "value": 100, "source": 0, "reads": 3},

@@ -847,6 +847,17 @@
     "path": ".specs/a_implementar/spec_mochila_bilingue_vaalara_v1.md"
   },
   {
+    "id": "spec_n13_n20_narrativa_web",
+    "bucket": "Fila",
+    "status": "",
+    "wave": "",
+    "priority": "",
+    "type": "",
+    "domain": "",
+    "title": "N13 a N20 · Fechamento narrativo do protótipo",
+    "path": ".specs/a_implementar/spec_n13_n20_narrativa_web.md"
+  },
+  {
     "id": "spec_n2_n3_n4_continuidade_web",
     "bucket": "Fila",
     "status": "",
@@ -867,6 +878,17 @@
     "domain": "",
     "title": "N5 · O dia seguinte",
     "path": ".specs/a_implementar/spec_n5_pos_jogo_web.md"
+  },
+  {
+    "id": "spec_n6_n12_vida_social_web",
+    "bucket": "Fila",
+    "status": "",
+    "wave": "",
+    "priority": "",
+    "type": "",
+    "domain": "",
+    "title": "N6 a N12 · Continuidade social de Cindar’s Hope",
+    "path": ".specs/a_implementar/spec_n6_n12_vida_social_web.md"
   },
   {
     "id": "spec_noite_familia",

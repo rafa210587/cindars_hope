@@ -103,12 +103,34 @@ const sente=(a,b)=>lacos.filter(l=>l[0]===a&&l[1]===b);
 const quemSentePor=b=>lacos.filter(l=>l[1]===b);
 // Ajustes extras de amizade causados por uma escolha. explicit: {npc:delta}; tags: temas da escolha.
 // conhece(npc) diz se o morador já conhece o jogador (amizade > 0).
-function propagar(explicit,tags=[],conhece=()=>true){
+// O laço base fica intacto. Só há mudança na direção em que alguém viveu o fato.
+function movimento(v,a,b){
+  const f=v?.flags||{};
+  switch(a+'>'+b){
+    case 'npc_tovin>npc_renko':return f.renko_cera_testemunho?1:0;
+    case 'npc_savra>npc_corvus':return v?.continuity?.custody&&f.relatorio_savra_mara?-1:0;
+    case 'npc_velorin>npc_corvus':return v?.continuity?.custody&&v.continuity.book==='open'?-1:0;
+    case 'npc_pip>npc_hund':return v?.rescue?.resolved&&v.rescue.pip&&v.rescue.wheel?1:0;
+    case 'npc_pip>npc_gruta':return f.gruta_contou_pip?1:f.pip_cobrou_gruta?-1:f.pip_conversa_gruta?1:0;
+    case 'npc_mella>npc_renko':return f.mella_sabe_renko?2:0;
+    case 'npc_liora>npc_thalindra':return f.thalindra_contou_liora?-1:0;
+    case 'npc_hund>npc_gurd':return f.gurd_briga?-1:f.gurd_treina_hund?1:0;
+    case 'npc_zrix>npc_alaric':return f.rota_revelada?-1:0;
+    case 'npc_sylveth>npc_tibbet':return f.sylveth_ajuda_tibbet?1:0;
+    case 'npc_tibbet>npc_velorin':return f.velorin_pedra_camara?-1:f.velorin_pedra_escolha?1:0;
+    case 'npc_mara>npc_corvus':return v?.continuity?.custody?-3:0;
+    case 'npc_yael>npc_tovin':return f.silencio_publico&&v?.continuity?.book==='sealed'?1:0;
+    default:return 0;
+  }
+}
+function propagar(explicit,tags=[],conhece=()=>true,v){
   const extra={};
   const soma=(npc,n)=>{if(!n||Object.hasOwn(explicit,npc))return;extra[npc]=(extra[npc]||0)+n;};
   for(const [alvo,delta] of Object.entries(explicit)){
     if(Math.abs(delta)<3)continue;
-    for(const [de,,camada,forca] of quemSentePor(alvo)){
+    for(const [de,,camada,base] of quemSentePor(alvo)){
+      if(camada==='segredo')continue;
+      const forca=limite(base+movimento(v,de,alvo));
       if(Math.abs(forca)<2)continue;
       // Família e amor sentem mesmo sem conhecer o jogador; os demais laços pedem que já o conheçam.
       if(camada!=='familia'&&camada!=='amor'&&!conhece(de))continue;
@@ -122,6 +144,6 @@ function propagar(explicit,tags=[],conhece=()=>true){
   for(const k of Object.keys(extra)){extra[k]=limite(extra[k]);if(!extra[k])delete extra[k];}
   return extra;
 }
-const api={camadas,lacos,valores,sente,quemSentePor,propagar};
+const api={camadas,lacos,valores,sente,quemSentePor,propagar,movimento};
 globalThis.RelacoesMoradores=api;if(typeof module!=='undefined')module.exports=api;
 })();

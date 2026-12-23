@@ -3,9 +3,9 @@
 > Gerado por `tools/generate_spec_index.ps1`. NAO editar a mao -- rode o script.
 > Indice compacto para descoberta barata de specs (status por pasta + cabecalho).
 
-Total: **610** specs
+Total: **612** specs
 - Fila-FABLE: 5
-- Fila: 183
+- Fila: 185
 - Closeout-MVP: 12
 - Build-Validated: 12
 - Implementado: 309
@@ -92,8 +92,10 @@ Total: **610** specs
 | spec_memoria_moradores | Fila | - | - | - | .specs/a_implementar/spec_memoria_moradores.md |
 | spec_mina_mira_e_rodas | Fila | - | - | - | .specs/a_implementar/spec_mina_mira_e_rodas.md |
 | spec_mochila_bilingue_vaalara_v1 | Fila | - | - | - | .specs/a_implementar/spec_mochila_bilingue_vaalara_v1.md |
+| spec_n13_n20_narrativa_web | Fila | - | - | - | .specs/a_implementar/spec_n13_n20_narrativa_web.md |
 | spec_n2_n3_n4_continuidade_web | Fila | - | - | - | .specs/a_implementar/spec_n2_n3_n4_continuidade_web.md |
 | spec_n5_pos_jogo_web | Fila | - | - | - | .specs/a_implementar/spec_n5_pos_jogo_web.md |
+| spec_n6_n12_vida_social_web | Fila | - | - | - | .specs/a_implementar/spec_n6_n12_vida_social_web.md |
 | spec_noite_familia | Fila | - | - | - | .specs/a_implementar/spec_noite_familia.md |
 | spec_objetos_moradores_vaalara | Fila | - | - | - | .specs/a_implementar/spec_objetos_moradores_vaalara.md |
 | spec_oficina_receitas_vaalara_v1 | Fila | - | - | - | .specs/a_implementar/spec_oficina_receitas_vaalara_v1.md |

@@ -2,7 +2,16 @@
 const {decidir}=require('./agente.cjs');
 const F=require('../../equipamento-jogo'), G=require('../../grimorio');
 
-function financiar(s,alvo,log) {
+function guardarPresentes(s,log){
+  for(const x of Aldeia.actions(s,'chest')){
+    if(x.disabled||!/^v:chest:put:item_(gift|dish)_/.test(x.id))continue;
+    const {available,token}=x.transfer;
+    log(x.id+' · '+Estado.dispatch(s,x.id+':'+available+':'+token));
+  }
+}
+
+
+function financiar(s,alvo,log,passeio,umDia=false) {
   const dia=s.day;
   s.scene='farm';s.house=null;
   // A última audiência pode ter deixado o balcão do templo selecionado.
@@ -11,15 +20,31 @@ function financiar(s,alvo,log) {
     log('Retorno ao armazém após '+s.village.shop);
     s.village.shop='shop_general_store';s.village.marketTab='buy';
   }
-  for(let i=0;s.gold<alvo&&s.day-dia<224&&i<15000;i++){
+  // Liberar espaço antes da colheita. Uma ação recusada por lotação
+  // restaura o estado inteiro e invalida as referências da expedição.
+  if(passeio&&Object.keys(s.bag).length>=25){
+    guardarPresentes(s,log);
+  }
+  let anterior,vezes=0;
+  for(let i=0;s.gold<alvo&&s.day-dia<(umDia?1:224)&&i<15000;i++){
+    passeio?.();
     const k=decidir(s,{alvo});
     if(k==='water:fill'){s.x=.663;s.y=.646;}
     s.scene=k.startsWith('market:')?'town':'farm';
-    Estado.dispatch(s,'v:'+k);
+    const msg=Estado.dispatch(s,'v:'+k);
     s.scene='farm';
+    if(!passeio)continue;
+    const estado=[s.day,s.hour,s.gold,s.village.index,s.energy,k,msg].join('|');
+    vezes=estado===anterior?vezes+1:0;
+    anterior=estado;
+    if(vezes>=2){
+      log('Ação repetida · '+estado);
+      throw Error(estado);
+    }
+    if(/Mochila cheia/i.test(msg))throw Error(k+' '+msg);
   }
   log('Cultivo e remessas · '+(s.day-dia)+' dias · saldo '+s.gold);
-  if(s.gold<alvo)throw Error('Financiamento bloqueado');
+  if(s.gold<alvo&&!umDia)throw Error('Financiamento bloqueado');
 }
 function preparar(s,log,build) {
   const {arma,ramo}=build;
@@ -95,4 +120,4 @@ function treinar(s,{atributos:lista,plano}){
     if(!G.check(a,G.catalog[id]))Aventura.act(s,'av:grim:'+id+':'+r);
   }
 }
-module.exports={financiar,preparar,treinar};
+module.exports={guardarPresentes,financiar,preparar,treinar};

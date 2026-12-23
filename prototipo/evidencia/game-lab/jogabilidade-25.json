@@ -1,0 +1,583 @@
+{
+  "node": "v24.21.0",
+  "interrupcoes": [
+    {
+      "modo": "reativa",
+      "classe": "mago",
+      "seed": 192,
+      "andar": 95,
+      "dia": 223,
+      "pendencia": {
+        "dia": 223,
+        "andar": 95,
+        "titulo": "A descarga",
+        "descricao": "Leve duas pedras negras estabilizadas a Nymirian na escada de saída do 95. Confira a roda e a maré antes de autorizar a descarga.",
+        "falta": "Pedra negra estabilizada",
+        "apoio": "Pip · válvula pronta para isolar o ramal"
+      }
+    }
+  ],
+  "rotas": [
+    {
+      "modo": "base",
+      "classe": "guerreiro",
+      "seed": 192,
+      "primeiroCombate": 62,
+      "maiorBloco": 60,
+      "diasComCultivo": 60,
+      "primeiraArmaNoMarco": "weapon_sword_steel",
+      "armaFinal": "weapon_sword_steel",
+      "habilidade": "C01",
+      "usos": 329,
+      "esquivas": 708,
+      "lutas": 760,
+      "recuos": 82,
+      "motivos": {
+        "vida": 77,
+        "tempo": 3,
+        "arma": 2
+      },
+      "trecho70a90": {
+        "lutas": 248,
+        "recuos": 47
+      },
+      "trecho84a86": {
+        "lutas": 34,
+        "recuos": 9
+      },
+      "derrotas": 0,
+      "missoes": 21,
+      "andar": 101,
+      "ouro": 4889,
+      "dia": 370,
+      "final": "use",
+      "pos": 372
+    },
+    {
+      "modo": "base",
+      "classe": "arqueiro",
+      "seed": 192,
+      "primeiroCombate": 62,
+      "maiorBloco": 60,
+      "diasComCultivo": 430,
+      "primeiraArmaNoMarco": "weapon_bow_steel",
+      "armaFinal": "weapon_bow_steel",
+      "habilidade": "D11",
+      "usos": 0,
+      "esquivas": 699,
+      "lutas": 630,
+      "recuos": 127,
+      "motivos": {
+        "tempo": 11,
+        "vida": 114,
+        "arma": 1,
+        "flechas": 1
+      },
+      "trecho70a90": {
+        "lutas": 199,
+        "recuos": 48
+      },
+      "trecho84a86": {
+        "lutas": 23,
+        "recuos": 5
+      },
+      "derrotas": 0,
+      "missoes": 21,
+      "andar": 101,
+      "ouro": 6944,
+      "dia": 677,
+      "final": "protect",
+      "pos": 679
+    },
+    {
+      "modo": "base",
+      "classe": "mago",
+      "seed": 192,
+      "primeiroCombate": 62,
+      "maiorBloco": 60,
+      "diasComCultivo": 60,
+      "primeiraArmaNoMarco": "weapon_staff_oak",
+      "armaFinal": "weapon_staff_oak",
+      "habilidade": "M16",
+      "usos": 0,
+      "esquivas": 581,
+      "lutas": 509,
+      "recuos": 69,
+      "motivos": {
+        "vida": 65,
+        "tempo": 4
+      },
+      "trecho70a90": {
+        "lutas": 166,
+        "recuos": 35
+      },
+      "trecho84a86": {
+        "lutas": 15,
+        "recuos": 2
+      },
+      "derrotas": 0,
+      "missoes": 21,
+      "andar": 101,
+      "ouro": 12383,
+      "dia": 237,
+      "final": "seal",
+      "pos": 239
+    },
+    {
+      "modo": "mista",
+      "classe": "guerreiro",
+      "seed": 192,
+      "primeiroCombate": 2,
+      "maiorBloco": 1,
+      "diasComCultivo": 129,
+      "primeiraArmaNoMarco": "weapon_sword_iron",
+      "armaFinal": "weapon_sword_steel",
+      "habilidade": "C01",
+      "usos": 501,
+      "esquivas": 705,
+      "lutas": 770,
+      "recuos": 94,
+      "motivos": {
+        "vida": 87,
+        "arma": 5,
+        "tempo": 2
+      },
+      "trecho70a90": {
+        "lutas": 246,
+        "recuos": 47
+      },
+      "trecho84a86": {
+        "lutas": 32,
+        "recuos": 6
+      },
+      "derrotas": 0,
+      "missoes": 21,
+      "andar": 101,
+      "ouro": 5225,
+      "dia": 303,
+      "final": "use",
+      "pos": 306
+    },
+    {
+      "modo": "mista",
+      "classe": "arqueiro",
+      "seed": 192,
+      "primeiroCombate": 2,
+      "maiorBloco": 1,
+      "diasComCultivo": 265,
+      "primeiraArmaNoMarco": "weapon_bow_basic",
+      "armaFinal": "weapon_bow_steel",
+      "habilidade": "D11",
+      "usos": 223,
+      "esquivas": 875,
+      "lutas": 691,
+      "recuos": 147,
+      "motivos": {
+        "tempo": 11,
+        "vida": 134,
+        "arma": 2
+      },
+      "trecho70a90": {
+        "lutas": 225,
+        "recuos": 53
+      },
+      "trecho84a86": {
+        "lutas": 25,
+        "recuos": 3
+      },
+      "derrotas": 0,
+      "missoes": 21,
+      "andar": 101,
+      "ouro": 6883,
+      "dia": 309,
+      "final": "use",
+      "pos": 312
+    },
+    {
+      "modo": "mista",
+      "classe": "mago",
+      "seed": 192,
+      "primeiroCombate": 2,
+      "maiorBloco": 1,
+      "diasComCultivo": 91,
+      "primeiraArmaNoMarco": "weapon_staff_apprentice",
+      "armaFinal": "weapon_staff_oak",
+      "habilidade": "M16",
+      "usos": 380,
+      "esquivas": 758,
+      "lutas": 542,
+      "recuos": 106,
+      "motivos": {
+        "vida": 94,
+        "tempo": 9,
+        "arma": 3
+      },
+      "trecho70a90": {
+        "lutas": 196,
+        "recuos": 60
+      },
+      "trecho84a86": {
+        "lutas": 18,
+        "recuos": 3
+      },
+      "derrotas": 0,
+      "missoes": 21,
+      "andar": 101,
+      "ouro": 9330,
+      "dia": 230,
+      "final": "protect",
+      "pos": 232
+    },
+    {
+      "modo": "mista",
+      "classe": "guerreiro",
+      "seed": 441,
+      "primeiroCombate": 2,
+      "maiorBloco": 1,
+      "diasComCultivo": 100,
+      "primeiraArmaNoMarco": "weapon_sword_iron",
+      "armaFinal": "weapon_sword_steel",
+      "habilidade": "C01",
+      "usos": 496,
+      "esquivas": 684,
+      "lutas": 738,
+      "recuos": 83,
+      "motivos": {
+        "vida": 74,
+        "tempo": 4,
+        "arma": 5
+      },
+      "trecho70a90": {
+        "lutas": 223,
+        "recuos": 38
+      },
+      "trecho84a86": {
+        "lutas": 34,
+        "recuos": 7
+      },
+      "derrotas": 0,
+      "missoes": 21,
+      "andar": 101,
+      "ouro": 10142,
+      "dia": 283,
+      "final": "use",
+      "pos": 286
+    },
+    {
+      "modo": "mista",
+      "classe": "arqueiro",
+      "seed": 441,
+      "primeiroCombate": 2,
+      "maiorBloco": 1,
+      "diasComCultivo": 253,
+      "primeiraArmaNoMarco": "weapon_bow_basic",
+      "armaFinal": "weapon_bow_steel",
+      "habilidade": "D11",
+      "usos": 239,
+      "esquivas": 795,
+      "lutas": 681,
+      "recuos": 156,
+      "motivos": {
+        "vida": 145,
+        "tempo": 8,
+        "arma": 2,
+        "flechas": 1
+      },
+      "trecho70a90": {
+        "lutas": 212,
+        "recuos": 58
+      },
+      "trecho84a86": {
+        "lutas": 28,
+        "recuos": 6
+      },
+      "derrotas": 0,
+      "missoes": 21,
+      "andar": 101,
+      "ouro": 8978,
+      "dia": 310,
+      "final": "protect",
+      "pos": 312
+    },
+    {
+      "modo": "mista",
+      "classe": "mago",
+      "seed": 441,
+      "primeiroCombate": 2,
+      "maiorBloco": 1,
+      "diasComCultivo": 78,
+      "primeiraArmaNoMarco": "weapon_staff_apprentice",
+      "armaFinal": "weapon_staff_oak",
+      "habilidade": "M16",
+      "usos": 365,
+      "esquivas": 706,
+      "lutas": 529,
+      "recuos": 102,
+      "motivos": {
+        "vida": 95,
+        "tempo": 5,
+        "arma": 2
+      },
+      "trecho70a90": {
+        "lutas": 174,
+        "recuos": 51
+      },
+      "trecho84a86": {
+        "lutas": 15,
+        "recuos": 7
+      },
+      "derrotas": 0,
+      "missoes": 21,
+      "andar": 101,
+      "ouro": 12474,
+      "dia": 221,
+      "final": "use",
+      "pos": 223
+    },
+    {
+      "modo": "reativa",
+      "classe": "guerreiro",
+      "seed": 192,
+      "primeiroCombate": 2,
+      "maiorBloco": 1,
+      "diasComCultivo": 115,
+      "primeiraArmaNoMarco": "weapon_sword_iron",
+      "armaFinal": "weapon_sword_steel",
+      "habilidade": "C01",
+      "usos": 372,
+      "esquivas": 695,
+      "lutas": 749,
+      "recuos": 73,
+      "motivos": {
+        "vida": 68,
+        "tempo": 2,
+        "arma": 3
+      },
+      "trecho70a90": {
+        "lutas": 237,
+        "recuos": 37
+      },
+      "trecho84a86": {
+        "lutas": 30,
+        "recuos": 4
+      },
+      "derrotas": 0,
+      "missoes": 21,
+      "andar": 101,
+      "ouro": 6586,
+      "dia": 300,
+      "final": "protect",
+      "pos": 302
+    },
+    {
+      "modo": "reativa",
+      "classe": "arqueiro",
+      "seed": 192,
+      "primeiroCombate": 2,
+      "maiorBloco": 1,
+      "diasComCultivo": 277,
+      "primeiraArmaNoMarco": "weapon_bow_basic",
+      "armaFinal": "weapon_bow_steel",
+      "habilidade": "D11",
+      "usos": 28,
+      "esquivas": 871,
+      "lutas": 669,
+      "recuos": 145,
+      "motivos": {
+        "tempo": 6,
+        "vida": 138,
+        "arma": 1
+      },
+      "trecho70a90": {
+        "lutas": 219,
+        "recuos": 56
+      },
+      "trecho84a86": {
+        "lutas": 25,
+        "recuos": 4
+      },
+      "derrotas": 0,
+      "missoes": 21,
+      "andar": 101,
+      "ouro": 4997,
+      "dia": 310,
+      "final": "use",
+      "pos": 313
+    },
+    {
+      "modo": "reativa",
+      "classe": "guerreiro",
+      "seed": 441,
+      "primeiroCombate": 2,
+      "maiorBloco": 1,
+      "diasComCultivo": 88,
+      "primeiraArmaNoMarco": "weapon_sword_iron",
+      "armaFinal": "weapon_sword_steel",
+      "habilidade": "C01",
+      "usos": 373,
+      "esquivas": 697,
+      "lutas": 730,
+      "recuos": 74,
+      "motivos": {
+        "vida": 71,
+        "arma": 3
+      },
+      "trecho70a90": {
+        "lutas": 216,
+        "recuos": 32
+      },
+      "trecho84a86": {
+        "lutas": 35,
+        "recuos": 8
+      },
+      "derrotas": 0,
+      "missoes": 21,
+      "andar": 101,
+      "ouro": 10448,
+      "dia": 290,
+      "final": "protect",
+      "pos": 292
+    },
+    {
+      "modo": "reativa",
+      "classe": "arqueiro",
+      "seed": 441,
+      "primeiroCombate": 2,
+      "maiorBloco": 1,
+      "diasComCultivo": 215,
+      "primeiraArmaNoMarco": "weapon_bow_basic",
+      "armaFinal": "weapon_bow_steel",
+      "habilidade": "D11",
+      "usos": 32,
+      "esquivas": 804,
+      "lutas": 671,
+      "recuos": 151,
+      "motivos": {
+        "vida": 138,
+        "tempo": 10,
+        "arma": 1,
+        "flechas": 2
+      },
+      "trecho70a90": {
+        "lutas": 201,
+        "recuos": 43
+      },
+      "trecho84a86": {
+        "lutas": 25,
+        "recuos": 4
+      },
+      "derrotas": 0,
+      "missoes": 21,
+      "andar": 101,
+      "ouro": 8007,
+      "dia": 278,
+      "final": "use",
+      "pos": 281
+    },
+    {
+      "modo": "reativa",
+      "classe": "mago",
+      "seed": 441,
+      "primeiroCombate": 2,
+      "maiorBloco": 1,
+      "diasComCultivo": 108,
+      "primeiraArmaNoMarco": "weapon_staff_apprentice",
+      "armaFinal": "weapon_staff_oak",
+      "habilidade": "M16",
+      "usos": 43,
+      "esquivas": 655,
+      "lutas": 512,
+      "recuos": 98,
+      "motivos": {
+        "vida": 92,
+        "tempo": 5,
+        "arma": 1
+      },
+      "trecho70a90": {
+        "lutas": 170,
+        "recuos": 50
+      },
+      "trecho84a86": {
+        "lutas": 18,
+        "recuos": 6
+      },
+      "derrotas": 0,
+      "missoes": 21,
+      "andar": 101,
+      "ouro": 12938,
+      "dia": 222,
+      "final": "protect",
+      "pos": 224
+    },
+    {
+      "modo": "retorno",
+      "classe": "mago",
+      "seed": 192,
+      "primeiroCombate": 2,
+      "maiorBloco": 1,
+      "diasComCultivo": 97,
+      "primeiraArmaNoMarco": "weapon_staff_apprentice",
+      "armaFinal": "weapon_staff_oak",
+      "habilidade": "M16",
+      "usos": 39,
+      "esquivas": 719,
+      "lutas": 582,
+      "recuos": 110,
+      "motivos": {
+        "vida": 97,
+        "tempo": 11,
+        "arma": 2
+      },
+      "trecho70a90": {
+        "lutas": 224,
+        "recuos": 60
+      },
+      "trecho84a86": {
+        "lutas": 47,
+        "recuos": 12
+      },
+      "derrotas": 0,
+      "missoes": 21,
+      "andar": 101,
+      "ouro": 15641,
+      "dia": 253,
+      "final": "use",
+      "pos": 258
+    },
+    {
+      "modo": "confirmacao",
+      "classe": "mago",
+      "seed": 192,
+      "primeiroCombate": 2,
+      "maiorBloco": 1,
+      "diasComCultivo": 97,
+      "primeiraArmaNoMarco": "weapon_staff_apprentice",
+      "armaFinal": "weapon_staff_oak",
+      "habilidade": "M16",
+      "usos": 40,
+      "esquivas": 659,
+      "lutas": 543,
+      "recuos": 91,
+      "motivos": {
+        "vida": 76,
+        "tempo": 13,
+        "arma": 2
+      },
+      "trecho70a90": {
+        "lutas": 190,
+        "recuos": 48
+      },
+      "trecho84a86": {
+        "lutas": 25,
+        "recuos": 7
+      },
+      "derrotas": 0,
+      "missoes": 21,
+      "andar": 101,
+      "ouro": 10715,
+      "dia": 231,
+      "final": "protect",
+      "pos": 233
+    }
+  ]
+}

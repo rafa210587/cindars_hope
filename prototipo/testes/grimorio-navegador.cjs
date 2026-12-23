@@ -57,7 +57,8 @@ module.exports=async function({c,load,viewport,evaluate,click,press,capture,unti
    capture=(name,...args)=>save('escolas-'+name,...args);
  }
  let checked=0;
- for(let school=0;school<5;school++)checked+=await evaluate(`(()=>{
+ const idsBySchool=await evaluate("Array.from({length:5},(_,k)=>Object.values(Grimorio.catalog).filter(a=>a.k===k).map(a=>a.id))");
+ for(const ids of idsBySchool)for(let start=0;start<ids.length;start+=4)checked+=await evaluate(`(()=>{
    const seen=new Set(),original=PoderesVisuais.drawEvent;
    PoderesVisuais.drawEvent=(ctx,ev,...rest)=>{
      if(ev.kind==='grimPulse')seen.add(ev.art+'-'+ev.rank);
@@ -65,7 +66,7 @@ module.exports=async function({c,load,viewport,evaluate,click,press,capture,unti
    };
    try{
      for(const d of Object.values(Grimorio.catalog)){
-       if(d.k!==${school})continue;
+       if(!${JSON.stringify(ids.slice(start,start+4))}.includes(d.id))continue;
        selectSkill(d.id);
        for(let r=1;r<=d.maxRank;r++){
          compare(r);playing=false;
@@ -78,6 +79,7 @@ module.exports=async function({c,load,viewport,evaluate,click,press,capture,unti
    }finally{PoderesVisuais.drawEvent=original;}
  })()`);
  assert.equal(checked,291);console.log('Efeitos compartilhados',checked);
+ if(process.env.PROTO_GRIMORIO==='efeitos'){assert.deepEqual(errors,[]);return;}
  await evaluate(`(()=>{
    selectSkill('M05');compare(3);
    if($('duos').children.length!==2||$('rank3').hidden||!$('practiceLabel').textContent.includes('100'))throw Error('M05');

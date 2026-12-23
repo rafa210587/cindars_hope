@@ -203,9 +203,11 @@
       change(v,id,'choice',hurt?-Math.max(6,hurt):delta,4*match(id),hurt,hurt?-5:0);
       if(privateChoice(c)||!delta)continue;
       for(const [peer,,layer,strength] of R.quemSentePor(id)){
-        if(!known(peer)||!v.friend[peer]||peer in direct||layer==='segredo'||!strength)continue;
-        const weight=Math.abs(strength)+(M.bond(s,peer,id)?1:0);
-        echoes.set(peer,(echoes.get(peer)||0)+Math.sign(strength*delta)*weight);
+        if(!known(peer)||absent(v,peer)||!v.friend[peer]||peer in direct||layer==='segredo'||!strength)continue;
+        const live=Math.max(-3,Math.min(3,strength+R.movimento(v,peer,id)));
+        if(!live)continue;
+        const weight=Math.abs(live)+(M.bond(s,peer,id)?1:0);
+        echoes.set(peer,(echoes.get(peer)||0)+Math.sign(live*delta)*weight);
       }
     }
     for(const [id,n] of echoes){

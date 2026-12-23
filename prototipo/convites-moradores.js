@@ -27,6 +27,7 @@
     return !!log&&typeof log==='object'&&!Array.isArray(log)&&Object.entries(log).every(([id,r])=>
       Object.hasOwn(cards,id)&&r&&Number.isSafeInteger(r.sent)&&r.sent>0&&r.sent<=day&&r.sent<Number.MAX_SAFE_INTEGER-224&&
       Number.isSafeInteger(r.day)&&typeof r.moved==='boolean'&&r.day===(r.moved?next(next(r.sent)):next(r.sent))&&
+      (r.turn===undefined||Number.isInteger(r.turn)&&r.turn>=0&&r.turn<=cards[id].returns.length)&&
       [0,1,2].includes(r.phase)&&['pending','accepted','declined','done','missed','cancelled'].includes(r.state)&&
       (!live(r)||++active===1&&r.day>=day)&&(!r.heard||r.state==='done'&&r.heard===true)&&
       (r.state!=='done'||r.day<=day));
@@ -67,7 +68,10 @@
     options.sort((a,b)=>a.last-b.last||b.score-a.score||rank(a.id)-rank(b.id));
     if(!options.length)return;
     const {id}=options[0];
-    (v.invitations??={})[id]={sent:s.day,day:next(s.day),phase,state:'pending',moved:false};
+    // Uma carta recusada, perdida ou remarcada não consome a próxima cena.
+    const prev=log[id];
+    const turn=((prev?.turn||0)+(prev?.state==='done'?1:0))%(cards[id].returns.length+1);
+    (v.invitations??={})[id]={turn,sent:s.day,day:next(s.day),phase,state:'pending',moved:false};
   }
   const births=(globalThis.AldeiaDados||require('./aldeia-dados.js')).birthdays;
   function responses(s,opt){
@@ -95,7 +99,7 @@
       if(r.state!=='accepted')return '';
       r.state='done';const v=s.village;
       v.friend[id]=(v.friend[id]||0)+2;social?.act(v,id,'invite');
-      return tr(...card.result)+tr(' · +2 amizade',' · +2 friendship');
+      return tr(...(card.returns[r.turn-1]||card).result)+tr(' · +2 amizade',' · +2 friendship');
     });
   }
   function recall(s,id,talking){
@@ -103,7 +107,7 @@
     if(!r||r.state!=='done'||r.day>=s.day||absent(v,id))return null;
     if(talking&&!r.heard){r.heard=true;v.daily.inviteRecall=id;}
     else if(talking)delete v.daily.inviteRecall;
-    if(v.daily.inviteRecall===id)return tr(...cards[id].later);
+    if(v.daily.inviteRecall===id)return tr(...(cards[id].returns[r.turn-1]||cards[id]).later);
   }
   const api={cards,hours,next,active,available,dawn,responses,offer,recall,valid};
   globalThis.ConvitesMoradores=api;

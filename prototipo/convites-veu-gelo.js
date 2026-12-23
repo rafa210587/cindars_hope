@@ -3,6 +3,12 @@
   'use strict';
   const convites = {
     npc_thalindra: {
+      returns:[
+        {"result":["Você ouve asas. Thalindra revela um livrinho aberto pelo meio. “Quase.”","You hear wings. Thalindra reveals a little book open in the middle. “Close.”"],"later":["Guardei o passarinho na estante de cima.","I shelved the little bird up high."]},
+        {"result":["“Passos na escada?” Thalindra mostra dois dedais e uma régua de madeira.","“Steps on the stairs?” Thalindra shows you two thimbles and a wooden ruler."],"later":["Os dedais fazem mais barulho na descida.","The thimbles are louder going down."]},
+        {"result":["Um estalo seco. Você acerta a pena quebrada. Thalindra examina a ponta, surpresa. “Era pra ser uma flecha.”","A snap. You guess a broken quill. Thalindra examines the tip in surprise. “It was meant to be an arrow.”"],"later":["Ainda escreve. Só ficou bem curta.","It still writes. It’s just very short."]},
+        {"result":["Você escuta o mar. Thalindra destampa um pote de areia e vira de novo, bem devagar.","You hear the sea. Thalindra opens a jar of sand and tips it again, very slowly."],"later":["O mar inteiro numa prateleira. Economizei espaço.","The whole sea on a shelf. Quite a space saver."]}
+      ],
       tie: 'npc_mara',
       title: ['De ouvido', 'By ear'],
       lines: [
@@ -15,6 +21,10 @@
       later: ['“Chuva de manga”. Posso usar esse nome no arquivo?', '“Sleeve rain.” May I use that in the archives?']
     },
     npc_mella: {
+      returns:[
+        {"result":["“Quanto vale?” Você oferece a primeira fatia. Mella pede a casquinha das duas pontas.","“What’s it worth?” You offer the first slice. Mella asks for both heels."],"later":["Negócio fechado. O miolo é todo seu.","Done. You can have the soft middle."]},
+        {"result":["Você paga com um abraço do tamanho da fornada. Mella estica seus braços. “Hoje fiz pão comprido.”","You pay with a hug as big as the batch. Mella stretches your arms. “Long loaves today.”"],"later":["Amanhã faço pãezinhos. Descansa esses braços.","Little rolls tomorrow. Rest those arms."]}
+      ],
       tie: 'npc_renko',
       title: ['Preço de padaria', 'Bakery prices'],
       lines: [
@@ -27,6 +37,10 @@
       later: ['Tentei cobrar aqueles cinco minutos de mim mesma. Dormi mais vinte.', 'I tried collecting those five minutes from myself. Slept another twenty.']
     },
     npc_nimble: {
+      returns:[
+        {"result":["Você encosta as camas. Nimble passa de lado entre a parede e uma cômoda que ainda nem existe.","You push the beds together. Nimble squeezes past a dresser that doesn’t even exist yet."],"later":["Bati a canela pensando no quarto seis.","I barked my shin thinking about room six."]},
+        {"result":["“Uma cama perto da janela, outra na porta.” Nimble salta por cima da segunda pra entrar.","“One bed by the window, one by the door.” Nimble vaults the second to get in."],"later":["E se a porta abrisse pra fora?","What if the door opened outwards?"]}
+      ],
       tie: 'npc_orlan',
       title: ['Quarto seis', 'Room six'],
       lines: [
@@ -39,6 +53,10 @@
       later: ['Fico com a cama de cima. Meu nariz agradece.', 'I’ll take the top bunk. My nose thanks you.']
     },
     npc_corvus: {
+      returns:[
+        {"result":["“Entre, por favor.” Você finge limpar as botas. Corvus olha pro chão. “Ah. Um capacho.”","“Come in, please.” You mime wiping your boots. Corvus looks down. “Ah. A mat.”"],"later":["A visita começa um passo antes da porta.","A visit starts one step before the door."]},
+        {"result":["Você bate de leve. Corvus puxa uma cadeira pra perto da sua. Espera que você fale primeiro.","You knock softly. Corvus pulls a chair close to yours. He waits for you to speak first."],"later":["Quase perguntei pelo tempo. Foi por pouco.","I nearly asked about the weather. Almost."]}
+      ],
       tie: 'npc_tibbet',
       title: ['Boas-vindas', 'A welcome'],
       lines: [
@@ -51,6 +69,10 @@
       later: ['Que bom que veio. Viu? Já consigo dizer tudo de uma vez.', 'Glad you came. See? I can say it all in one breath now.']
     },
     npc_mara: {
+      returns:[
+        {"result":["“Volto logo.” Você aponta pro relógio. Mara risca a segunda palavra e escreve “às seis”.","“Back soon.” You point at the clock. Mara crosses out the second word and writes “at six.”"],"later":["Duas palavras davam menos trabalho. Três dão menos dúvida.","Two words were easier. Three are clearer."]},
+        {"result":["Vocês reduzem uma página a “Eu vou”. Mara dobra a folha e a guarda no punho.","You trim a page to “I’ll go.” Mara folds the sheet and keeps it in her fist."],"later":["Dessa vez coube na palma da mão.","This time it fit in my palm."]}
+      ],
       tie: 'npc_tovin',
       title: ['Em poucas palavras', 'In a few words'],
       lines: [
@@ -63,6 +85,10 @@
       later: ['Tenho cumprido nossa promessa. A parte difícil é esperar a outra pessoa terminar.', 'I’ve kept our promise. The hard part is waiting for the other person to finish.']
     },
     npc_tibbet: {
+      returns:[
+        {"result":["Você dá o prêmio ao vaso. Tibbet vira a flor de costas pra poupar os sentimentos dela.","You award the prize to the pot. Tibbet turns the flower away to spare its feelings."],"later":["Expliquei que a raiz também conta.","I explained that roots count too."]},
+        {"result":["Tibbet se curva pra receber a faixa. Você a põe na flor. Ele bate palmas com dois dedos.","Tibbet bows for the ribbon. You put it on the flower. He applauds with two fingers."],"later":["Palma forte demais derruba as pétalas.","Loud applause knocks petals off."]}
+      ],
       tie: 'npc_sylveth',
       title: ['O júri das flores', 'The flower jury'],
       lines: [
@@ -75,6 +101,9 @@
       later: ['Esqueci a Amélia no discurso. Justo a que mais trabalha!', 'I left Amelia out of my speech. Hardest worker of the lot!']
     },
     npc_gurd: {
+      returns:[
+        {"result":["Gurd prende a respiração. Você faz a careta dele. O polegar cede na primeira gargalhada.","Gurd holds his breath. You copy his grimace. His thumb folds at the first guffaw."],"later":["Quero revanche de olhos fechados.","Rematch. Eyes closed."]}
+      ],
       tie: 'npc_hund',
       title: ['Braço de ferro', 'Arm wrestling'],
       lines: [
@@ -87,6 +116,9 @@
       later: ['Descobri o defeito da careta. Eu também acho graça.', 'Found the flaw in that face. Makes me laugh too.']
     },
     npc_ozzra: {
+      returns:[
+        {"result":["Ozzra bate o pé no ritmo do seu pulso. Você acelera de propósito. “Agora é dança?”","Ozzra taps a foot to your pulse. You speed up on purpose. “Are we dancing now?”"],"later":["Fiquei com seu compasso na cabeça.","Your rhythm stuck in my head."]}
+      ],
       tie: 'npc_sael',
       title: ['Relógio de pulso', 'A pulse clock'],
       lines: [
@@ -99,6 +131,9 @@
       later: ['Anotei um detalhe. Só de pensar na disputa meu pulso acelera.', 'I made a note. Just thinking about the race makes my pulse quicken.']
     },
     npc_hess: {
+      returns:[
+        {"result":["Hess dá uma volta curtinha e deita a cabeça no braço. “Cachorro.” Ele abre um olho. “Qual deles?”","Hess circles once and rests his head on his arm. “Dog.” He opens one eye. “Which one?”"],"later":["Faltou dar mais uma volta antes de deitar.","Should’ve gone around once more before lying down."]}
+      ],
       tie: 'npc_eiran',
       title: ['Passo de bicho', 'Animal tracks'],
       lines: [
@@ -111,6 +146,9 @@
       later: ['Você acertou a cabra. Agora preciso descobrir como é que ela desce ladeira daquele jeito.', 'You got the goat right. Now I need to figure out how she does that downhill.']
     },
     npc_hund: {
+      returns:[
+        {"result":["Você aponta pra esquerda. Hund abre a mão e deixa a moeda cair. “Até que enfim! Já tava marcando.”","You point left. Hund opens his hand and drops the coin. “Finally! It was leaving a mark.”"],"later":["Dá até pra ler o ano na minha palma.","You can even read the year on my palm."]}
+      ],
       tie: 'npc_gurd',
       title: ['Tem troco?', 'Got change?'],
       lines: [
@@ -123,6 +161,10 @@
       later: ['Aprendi a agradecer de cabeça erguida. A moeda fica no lugar.', 'I’ve learnt to take applause with my chin up. Keeps the coin in place.']
     },
     npc_gruta: {
+      returns:[
+        {"result":["“Uma sopa que nunca acaba.” Gruta pega sua colher imaginária. “Começa descascando a primeira batata.”","“A soup that never ends.” Gruta takes your imaginary spoon. “Start by peeling the first potato.”"],"later":["A segunda batata é por minha conta.","The second potato’s on me."]},
+        {"result":["Você propõe uma torta redonda. Gruta faz um buraco no meio. “Assim todo mundo ganha beirada.”","You suggest a round pie. Gruta cuts a hole in the middle. “Now everybody gets crust.”"],"later":["Guardei o meio pra nós dois.","Saved the middle for us."]}
+      ],
       tie: 'npc_orlan',
       title: ['Mais um à mesa', 'One more for supper'],
       lines: [
@@ -135,6 +177,10 @@
       later: ['E se dois começarem a enrolar pelas pontas? Quero ver quem chega no meio primeiro.', 'What if two people start twirling from opposite ends? I want to see who gets to the middle first.']
     },
     npc_alaric: {
+      returns:[
+        {"result":["“Se estiver livre…” Você espera. Alaric solta o ar. “Essa parte era pra ser fácil.”","“If you’re free…” You wait. Alaric exhales. “That was supposed to be the easy part.”"],"later":["Treinei o resto no caminho de volta.","Practiced the rest on the way back."]},
+        {"result":["Alaric consegue dizer “Quer dar uma volta?” sem bater os calcanhares. Você bate os seus.","Alaric manages “Fancy a walk?” without clicking his heels. You click yours."],"later":["Eu vi o que fez com as botas.","I saw what you did with your boots."]}
+      ],
       tie: 'npc_hund',
       title: ['À vontade', 'At ease'],
       lines: [
@@ -147,6 +193,10 @@
       later: ['Gostei de ouvir aquele sim. Você podia ter dito não.', 'It was good to hear that yes. You could have said no.']
     },
     npc_orlan: {
+      returns:[
+        {"result":["“Mapa, pão e uma cadeira.” Orlan senta na mala. “Pronto. Cabe mais uma coisa.”","“Map, bread and a chair.” Orlan sits on the suitcase. “There. Room for one more.”"],"later":["A cadeira era boa. Ainda sinto falta dela.","It was a good chair. I still miss it."]},
+        {"result":["Você escolhe três livros. Orlan abre o menor e esconde uma passagem entre as páginas.","You pick three books. Orlan opens the smallest and slips a ticket between the pages."],"later":["A passagem também serve de marcador.","The ticket doubles as a bookmark."]}
+      ],
       tie: 'npc_gruta',
       title: ['Bagagem leve', 'Travelling light'],
       lines: [
@@ -159,6 +209,9 @@
       later: ['Esqueci uma coisa na nossa mala. Quem ia carregar?', 'We forgot one thing when we packed. Who was going to carry it?']
     },
     npc_tovin: {
+      returns:[
+        {"result":["Você termina a assinatura com uma estrela. Tovin conta as pontas. “Agora tenta fazer igual.”","You finish with a star. Tovin counts the points. “Now try it again.”"],"later":["Na terceira tentativa saiu uma galinha.","On the third try I got a chicken."]}
+      ],
       tie: 'npc_mara',
       title: ['Assinatura de gala', 'A fancy signature'],
       lines: [
@@ -171,6 +224,12 @@
       later: ['O caracol agora tem bigode. Espero que ainda reconheça minha assinatura.', 'The snail has a moustache now. I hope you still recognise my signature.']
     },
     npc_maelor: {
+      returns:[
+        {"result":["Você leva dois dedos à testa. Maelor faz o mesmo. “Agora os dois estamos de vigia.”","You touch two fingers to your brow. Maelor follows. “Now we’re both on watch.”"],"later":["Pode baixar a mão. Assumo o turno.","Lower your hand. I’ve got the watch."]},
+        {"result":["Maelor desenha uma onda no ar. Você faz um barco por cima. Ele acalma a onda.","Maelor draws a wave in the air. You put a boat on it. He stills the wave."],"later":["Em mar assim até eu durmo.","Even I can sleep on a sea like that."]},
+        {"result":["Você cobre o coração com a mão. Maelor responde com a palma aberta. “Sem pressa. Entendi.”","You cover your heart. Maelor answers with an open palm. “Take your time. I understand.”"],"later":["Esse sinal dá pra ver até com neblina.","I could see that signal through fog."]},
+        {"result":["Maelor vira a mão como quem folheia um livro. “Essa é pra quando a história é comprida e eu quero ouvir o resto.”","Maelor turns his hand like a page. “That one’s for a long story when I want to hear the rest.”"],"later":["Ainda tô na mesma página. Pode continuar.","Still on the same page. Go on."]}
+      ],
       tie: 'npc_yael',
       title: ['Sinal de terra', 'A signal from shore'],
       lines: [

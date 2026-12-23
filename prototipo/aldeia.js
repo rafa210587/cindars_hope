@@ -19,7 +19,8 @@
   const provenance=globalThis.Procedencia||require('./procedencia.js');
   const chestPlan=globalThis.BauPilhas||require('./bau-pilhas.js');
   const caveMerchant=globalThis.MercadorCaverna||require('./mercador-caverna.js');
-  D.dialogues.npc_vaalara_wanderer_01=D.dialogues.npc_wanderer;
+  const wanderer=D.dialogues.npc_wanderer;
+  D.dialogues.npc_vaalara_wanderer_01={...wanderer,node_greeting:wanderer.wanderer_opening};
   D.people.npc_nymiriano={name:'Nymirian',hello:'Escuto a Fonte, agora que a Vida voltou. O que você ouviu nas profundezas?',bye:'Que a memória acompanhe seus passos.',shop:''};
   const chapterItems={
     mq_act2_01_records_of_silver:{item_material_silver_ore:1},mq_act2_03_song_below:{item_material_arcane_crystal:6},
@@ -94,6 +95,10 @@
   }
   const inSeason=(s,seed,i,day=s.day)=>greenhouse(s.village,i)||crops[seed].seasons.includes(Math.floor((day-1)/28)%4);
   const regrowthDays=(c,p)=>c.regrow-(p.trellis&&!p.trellisUsed?1:0);
+  function dormant(s,i){
+    const p=s.village.plots[i],c=crops[p?.seed];
+    return !!c&&!p.giantId&&p.age<c.days&&!inSeason(s,p.seed,i);
+  }
   const seasonText=c=>c.seasons.map(i=>seasons[i]).join(' e ');
   const wildFruit='item_fruit_wild_grape';
   D.recipes.recipe_processed_wood.ingredients={[wood]:5};
@@ -684,7 +689,7 @@
       area==='mine'?f?.nodes:terrain&&['ascent','descent'].includes(area)?[terrain.patamar(area)]:[];
     return points?.some(p=>Math.hypot((p.x-s.x)*globalThis.PisoCaverna.width,(p.y-s.y)*globalThis.PisoCaverna.height)<95&&(!f?.terrain?.mine||globalThis.Aventura?.sight(s,s,p)));
   }
-  const npcName=id=>D.people[id==='npc_nymirian'?'npc_nymiriano':id]?.name||id;
+  const npcName=id=>id==='npc_vaelrion'?'Vaelrion':D.people[id==='npc_nymirian'?'npc_nymiriano':id]?.name||id;
   function storyObjectives(s,q,st){
     const a=s.adv||{},wins=a.kills||{},parts=a.fragments||[],total=type=>wins[type]||0;
     const required={mq_act1_04_guardiao_da_agua:[total('enemy_cave_mite_queen'),'Vença a Rainha dos Ácaros no andar 10.'],
@@ -704,14 +709,18 @@
       mq_act3_01_blackstone_ledger:['proof','Examine o depoimento da cripta.'],
       mq_act3_04_warden_of_silence:['rescue','Reconheça a resposta de Dário.'],
       mq_act3_02_thrall_mercy:['mother','Ouça a fita completa.'],
-      mq_act3_03_the_quiet_priest:['custody','Entregue o livro à Câmara.'],
+      mq_act3_03_the_quiet_priest:['custody',s.village.continuity?.recess?'Abra o diário e leve o livro à Câmara.':'Entregue o livro à Câmara.'],
       mq_act4_04_broken_remembrance:['hope','Responda ao chamado.']
     }[q.id];
     if(requiredScene&&!st.done)rows.push(objective(requiredScene[1],!!s.village.continuity?.[requiredScene[0]]));
     const stage=pace.stages.findIndex(row=>row[4]===q.id);
     if(stage>=0&&!st.done&&pace.wait(s,stage))
       rows.push(objective(pace.wait(s,stage),s.day-pace.due(s,stage)+28,28));
-    if(q.talk)rows.push(objective('Converse com '+npcName(q.talk),st.spoken));
+    if(q.talk){
+      const stairs=['npc_vaelrion','npc_nymirian'].includes(q.talk)&&q.depth;
+      const where=stairs?questText(' · escada de saída do andar ',' · exit stairs on floor ')+q.depth:'';
+      rows.push(objective('Converse com '+npcName(q.talk)+where,st.spoken));
+    }
     for(const [item,n] of Object.entries(q.cost||{}))rows.push(objective(label(item),count(s.bag,item),n,item));
     if(q.depth)rows.push(objective('Alcance o andar '+q.depth,storyDepth(s),q.depth));
     if(required)rows.push(objective(required[1],required[0],required[2]));
@@ -741,7 +750,9 @@
       const foe=floor?.enemies.filter(e=>e.type.endsWith('_thrall')&&e.hp>0&&!e.freed&&
         Math.hypot((e.x-s.x)*globalThis.PisoCaverna.width,(e.y-s.y)*globalThis.PisoCaverna.height)<110&&globalThis.Aventura?.sight(s,s,e)).sort((a,b)=>a.hp/a.maxHp-b.hp/b.maxHp)[0];
       if(foe)opt(area+':mercy','Libertar o servo','Enfraqueça-o até a metade dos PV.',foe.hp>foe.maxHp*.5?'O servo ainda resiste.':'',()=>{foe.hp=0;foe.freed=true;foe.pending=null;sector.freed=(sector.freed||0)+1;remarks.thrall(s,true);
-        return ['Reconheço você. A maca prendia na curva à esquerda.','Você voltou por mim. O sino tocou fora do turno.','Lembro da sua mão. A voz vinha de trás do lacre.'][sector.freed-1]||'Eu também vou segurar o cabo.';});
+        return ['Reconheço você. A maca prendia na curva à esquerda.','Você voltou por mim. O sino tocou fora do turno.','Lembro da sua mão. A voz vinha de trás do lacre.'][sector.freed-1]|| (sector.freed===5?
+          questText('Cinco mãos firmam o cabo. A corda parou de ceder.','Five hands steady the rope. It stops slipping.'):
+          questText('Pessoas libertadas · ','People freed · ')+sector.freed);});
     }
   }
   function recordTalk(v,who){
@@ -850,7 +861,13 @@
     if(clue)return clue[1];
     const v=s.village;
     if(!v.daily['vida_'+id]||(!talking&&v.node==='vida_echo')){
-      const line=meetings?.life?.line(s,id);
+      // Uma atualização de Savra por etapa. O diário conserva as instruções.
+      const rescue=v.rescue;
+      const report=id==='npc_savra'&&!rescue?.resolved?
+        'care'+Number(!!rescue?.wheel)+Number(!!rescue?.tide):null;
+      const heard=report&&v.smallTalk?.[id]?.seen?.[report];
+      const line=(!heard||heard===s.day)&&meetings?.life?.line(s,id);
+      if(line&&report&&talking)dailyTalk.remember(s,id,report);
       if(line){
         if(talking){v.daily['vida_'+id]=true;v.node='vida_echo';}
         return line;
@@ -938,7 +955,12 @@
   }))),[{npc:'npc_tibbet',id:'trust_npc_tibbet_3',step:3,kind:'Talk',target:'npc_tibbet_sacristy',qty:1,friend:2,level:16,gold:45,xp:60}]);
   // Cenas com escolha nos pedidos pessoais (ENREDO). Conversa genérica não conclui um pedido com cena.
   const cenas=globalThis.CenasMoradores||(typeof require==='function'?require('./cenas-moradores.js'):null);
-  const sceneFor=id=>cenas?.get(id)||null;
+  const recordsWorld=globalThis.RegistrosVaalara||(typeof require==='function'?require('./registros-vaalara'):null);
+  const returns=globalThis.RetornosCidade||(typeof require==='function'?require('./retornos-cidade'):null);
+  const sceneFor=(id,v)=>{
+    const base=cenas?.get(id)||null;
+    return v&&returns?returns.project(v,id,base):base;
+  };
   const dialogueOnly=(q,scene)=>q.kind==='Talk'&&scene&&!scene.requiresObjective;
   function sceneWait(s,q,scene,n){
     if(dialogueOnly(q,scene))return scene.when?.(s)||'';
@@ -947,7 +969,7 @@
   const relacoes=globalThis.RelacoesMoradores||(typeof require==='function'?require('./relacoes-moradores.js'):null);
   // Cena pronta para o morador: o balão mostra o texto e os botões mostram só as escolhas.
   function sceneReady(s,id){
-    const v=s.village,q=personal.find(q=>q.npc===id&&!v.chainLog[q.id]?.done),st=q&&v.chainLog[q.id],scene=q&&sceneFor(q.id);
+    const v=s.village,q=personal.find(q=>q.npc===id&&!v.chainLog[q.id]?.done),st=q&&v.chainLog[q.id],scene=q&&sceneFor(q.id,v);
     if(!st||!scene)return null;
     return sceneWait(s,q,scene,chainProgress(s,q,st))?null:scene;
   }
@@ -1110,6 +1132,35 @@
     const multiplier=1+.08*q.level;
     return {gold:Math.floor(q.gold*multiplier),xp:Math.floor(q.xp*multiplier),friend:8,item:q.item,service:q.service?questText(...questServices[q.service]):null};
   }
+  // Manter o objetivo visível junto da última pista efetivamente ouvida.
+  function storyNote(s,q,st){
+    if(!st||st.done)return q.desc;
+    const c=s.village.continuity||{};
+    if(q.id==='mq_act4_03_vel_karaum'&&st.spoken&&count(s.bag,'item_material_stabilized_blackstone')<2)
+      return questText('Nymirian aponta para a armadura do Cavaleiro Veilkin do Vazio. “Procure nas placas. A pedra ali já está estável.”',
+        'Nymirian points to the Veilkin Void-Knight’s armour. “Look in the plates. The stone there is already stable.”')+' '+q.desc;
+    if(q.id==='mq_act1_02_registros_perdidos'&&count(s.bag,stone)<5)
+      return q.desc+' '+questText('Se faltar pedra, o Arquivo de Thalindra vende por unidade.','Thalindra’s Archive sells individual stones if you’re short.');
+    if(!st.spoken&&['npc_vaelrion','npc_nymirian'].includes(q.talk)&&s.adv.deepestXpFloor>q.depth)
+      return questText('Volte ao andar ','Return to floor ')+q.depth+questText(' e examine a escada de saída. ',' and inspect the exit stairs. ')+q.desc;
+    if(q.id==='mq_act2_05_fragment_of_memory'&&c.lina&&!c.door){
+      const clue=c.beans?
+        questText('O sobrevivente desafinou na última nota. Quero ouvir quem cantava atrás da porta.','The survivor missed the last note. I want to hear who sang behind the door.'):
+        questText('Lina, segundo turno. Por que a água disse o nome dela com a voz de Dário?','Lina, second shift. Why did the water say her name in Dário’s voice?');
+      return clue+' '+q.desc;
+    }
+    if(q.id===plotline.mercy&&!c.mother&&(c.tape||c.wheel))
+      return (c.wheel?questText('Três sulcos na curva. A roda deixou um caminho.','Three grooves at the bend. The wheel left a trail.'):
+        questText('Três batidas na fita. Preciso achar esse som na galeria.','Three knocks on the tape. I need to find that sound in the gallery.'))+' '+q.desc;
+    if(q.id==='mq_act4_02_the_jailer'&&c.litany&&s.adv.deepestXpFloor>=80){
+      const clue=s.adv.deepestXpFloor<85?
+        questText('No ensaio, perdi a minha vez. Outra casa respondeu por mim.','I missed my turn in rehearsal. Another household answered for me.'):
+        c.book==='sealed'?questText('Tovin levou os versos de porta em porta. Cada casa sabe quando entrar.','Tovin took the verses door to door. Each household knows when to join in.'):
+        questText('Na praça, deixamos duas pausas para quem preferiu cantar de casa.','In the square we left two pauses for those who chose to sing from home.');
+      return clue+' '+q.desc;
+    }
+    return q.desc;
+  }
   function journal(s,onlyId){
     const v=s.village,entries=[];
     function addEntry(q,st,group,npc,description,objectives,reward,locked=false){
@@ -1121,7 +1172,7 @@
     const current=D.story.find(q=>!v.quests[q.id]?.done);
     for(const q of D.story){
       const st=v.quests[q.id];if(!matches(q.id)||(!st&&q!==current))continue;
-      addEntry(q,st,'story',q.talk,q.desc,storyObjectives(s,q,st||{}),{gold:q.gold});
+      addEntry(q,st,'story',q.talk,storyNote(s,q,st),storyObjectives(s,q,st||{}),{gold:q.gold});
     }
     quests.forEach((q,i)=>{
       if(!matches(q.id))return;
@@ -1388,6 +1439,7 @@
     const v=init(s),out=[];
     if(Object.hasOwn(rural().modules,area))return rural().actions(s,area);
     function opt(id,title,detail,blocked,run,documento,offer,giftItem){out.push({id:'v:'+id,label:title,detail:detail||'',disabled:blocked||'',run,...(documento&&{documento}),...(offer&&{offer}),...(giftItem&&{giftItem})});}
+    recordsWorld?.offer(s,area,opt);
     if(area==='shrine'&&v.epilogue)globalThis.Epilogo.shrine(s,(id,...args)=>opt('shrine:'+id,...args),add);
     function work(id,title,detail,energy,blocked,run){
       if(id.startsWith('plots:')&&energy>0&&lunar.event(s.day)==='alihana'){
@@ -1423,8 +1475,8 @@
       if(p.seed!==orchid&&!p.fert&&!p.mulched&&!p.mulch&&p.seed&&c&&p.age<c.days)for(const [action,id,grade,name] of [['plots:fert',compost,true,'prata'],['plots:fert-improved','fertilizer_improved','improved','ouro']]){
         opt(action,'Adubar · '+name,'+1 unidade · qualidade '+name,need({[id]:1}),()=>{add(s.bag,id,-1);p.fert=grade;return 'Adubo incorporado ao solo.';});
       }
-      if(c&&(p.age>0||p.progress)&&!inSeason(s,p.seed,v.index)&&!p.giantId&&p.age<c.days){
-        opt('plots:clear','Remover planta dormente','Libera o solo e encerra o cultivo.','',()=>{
+      if(dormant(s,v.index)){
+        opt('plots:clear','Remover planta dormente',questText('Perde esta planta e libera o canteiro para outra cultura.','Discard this plant to make room for a new crop.'),'',()=>{
           if(v.homesBuilt.includes('compostBin'))v.waste=Math.min(24,v.waste+1);
           if(v.nyx?.watch)rural().get('nyx').retire(v,v.index);
           Object.assign(p,plot(),{tilled:true});delete p.progress;delete p.mulch;delete p.mulched;delete p.trellisUsed;delete p.mutation;return 'Solo liberado.';
@@ -1599,6 +1651,18 @@
         occasions?.offer(s,area,eventoNaPraca(s).hosts[0],opt);
         opt(area+':festival','Receber o prato e o presente',event.name,v.daily.festival?'Já recebeu o prato e o presente.':'',()=>{v.daily.festival=true;add(s.bag,event.dish,1);add(s.bag,event.gift,1);return 'Você recebeu o prato e o presente de '+event.name+'.';});
         if(area==='festival'&&event.id==='festival_veus')offerVeil('');
+        // A barraca entrega o mesmo par uma única vez. O baú limita tipos distintos.
+        const pacote=[event.dish,event.gift];
+        const vagas=chestPlan.capacity(s)-Object.keys(v.chest).length;
+        const precisa=pacote.filter(item=>!count(v.chest,item)).length;
+        const en=globalThis.Idioma?.atual()==='en';
+        opt(area+':festival-chest',en?'Send both to the farm chest':'Enviar prato e presente ao baú',
+          label(event.dish)+' · '+label(event.gift),v.daily.festival?'Já recebeu o prato e o presente.':
+            precisa>vagas?(en?'Not enough room in the chest.':'Falta espaço no baú.'):'',()=>{
+          for(const item of pacote)add(v.chest,item,1);
+          v.daily.festival=true;
+          return en?'Dish and gift sent to the farm chest.':'Prato e presente enviados ao baú da fazenda.';
+        });
         const [id,title,goal,gold,xp]=festivalMissions[event.id],key=id+'_y'+calendar(s).year,st=v.events[key];
         if(!st)opt(area+':enroll','Participar · '+event.name,title,'',()=>{
           v.events[key]={kills:kills(s),done:false};if(id==='fq_plantio')add(s.bag,'item_seed_thandra_wheat',5);return 'Inscrição feita. '+title;
@@ -1876,6 +1940,7 @@
         });
       }
       if(awakeHere&&!inScene&&!remarks.current(s,chosen)){
+        returns?.offer(s,area,chosen,opt);
         if(!social.followUp(s,area,chosen,plan,opt))hints.offer(s,area,chosen,plan,opt);
       }
       if(!resume&&(v.node==='turn_'+chosen||v.node==='mission_'+chosen||v.node==='arrival_'+chosen||v.node?.startsWith?.('heard_'+chosen+'_')||hints.reply(s,chosen))&&tree.node_hub){
@@ -1918,7 +1983,7 @@
           const n=chainProgress(s,q,st);
           const progress=desc+' · '+n+'/'+q.qty;
           const pending=q.kind==='Collect'||q.kind==='Deliver'?progress:'Objetivo pendente.';
-          const scene=sceneFor(q.id);
+          const scene=sceneFor(q.id,v);
           if(scene){
             // A conversa acontece na cena; os outros pedidos chegam à cena ao cumprir o objetivo.
             const wait=blocked||sceneWait(s,q,scene,n);
@@ -1926,16 +1991,18 @@
               const reward=finishChain(s,q,st,chosen,p);
               st.choice=c.id;social.choice(s,chosen,c);
               if(q.id==='sq_pip_1')v.node='pip_receipt';
-              for(const [npc,delta] of Object.entries(c.friend||{}))v.friend[npc]=Math.max(0,count(v.friend,npc)+delta);
+              const present=values=>Object.fromEntries(Object.entries(values||{}).filter(([npc])=>!social.absent(v,npc)));
+              const direct=present(c.friend);
+              for(const [npc,delta] of Object.entries(direct))v.friend[npc]=Math.max(0,count(v.friend,npc)+delta);
               // A escolha reverbera pelos laços entre moradores e pelos valores de quem já conhece o jogador.
-              const echo=relacoes&&!social.privateChoice(c)?relacoes.propagar(c.friend||{},c.tags||[],npc=>count(v.friend,npc)>0):{};
+              const echo=relacoes&&!social.privateChoice(c)?present(relacoes.propagar(direct,c.tags||[],npc=>count(v.friend,npc)>0,v)):{};
               for(const [npc,delta] of Object.entries(echo))v.friend[npc]=Math.max(0,count(v.friend,npc)+delta);
               const named=sign=>Object.entries(echo).filter(([,d])=>Math.sign(d)===sign).map(([npc])=>npcName(npc));
               const liked=named(1),disliked=named(-1);
               const reactions=(liked.length?' '+liked.join(', ')+(liked.length>1?' aprovaram.':' aprovou.'):'')+(disliked.length?' '+disliked.join(', ')+(disliked.length>1?' não gostaram.':' não gostou.'):'');
               for(const flag of c.flags||[])v.flags[flag]=true;
               remarks.choice(s,c.flags||[]);
-              for(const [npc,mood] of Object.entries(c.attitude||{}))(v.attitude??={})[npc]=mood;
+              for(const [npc,mood] of Object.entries(present(c.attitude)))(v.attitude??={})[npc]=mood;
               if(c.hours)advanceHours(s,c.hours);
               return cenas.pt(c.result)+reactions+' '+reward;
             });
@@ -2027,6 +2094,14 @@
         const st=v.quests[q.id];
         if(!st)opt('quests:story:'+q.id,'Campanha · '+q.name,q.desc,'',()=>{v.quests[q.id]={done:false,spoken:false,kills:kills(s)};return 'Capítulo iniciado · '+q.name;});
         else{
+          if(q.id===plotline.trial&&v.continuity?.recess&&v.continuity.bargain&&!v.continuity.book){
+            const en=globalThis.Idioma?.atual()==='en';
+            opt('quests:council',en?'Bring the book to the council':'Levar o livro à Câmara',
+              en?'You decide what to publish.':'Você decide o que será publicado.','',()=>{
+                delete v.continuity.recess;
+                return en?'The council is listening.':'A Câmara está ouvindo.';
+              });
+          }
           const needs=storyNeeds(s,q,st);
           const rescue=q.id===meetings?.life?.crisis&&meetings.life.active(s);
           if(rescue&&!needs.length)meetings.life.review(s,opt);
@@ -2108,6 +2183,8 @@
     const plotLine='Canteiro '+(v.index+1)+' de '+v.plots.length+' · '+(crop?label(crop.output+(lunar.suffix[p.mutation]||''))+' · '+(p.seed===orchid&&p.age>=6&&!p.bloom?'botão · pico D'+rural().get('lunar').nextBloom(s.day,p.age,p.zone==='greenhouse')+' às 18h':p.age>=crop.days?'maduro':(p.age+(p.progress||0)/100).toFixed(2).replace(/\.00$/,'').replace('.',',')+'/'+crop.days+' dias-base')+' · '+(p.watered?'regado':'seco'):(p.tilled?'terra preparada':'terra firme'));
     switch(area){
       case 'shrine':{
+        const reading=recordsWorld?.info(s,area)||[];
+        if(reading.length)return reading;
         if(v.epilogue)return globalThis.Epilogo.status(s);
         const records=v.quests.mq_act1_02_registros_perdidos;
         return s.scene==='farm'&&(records?.spoken||records?.done)&&!v.quests.mq_act1_03_eco_da_agua?.done
@@ -2123,6 +2200,9 @@
       case 'plots':{
         const wait=Math.ceil((s.adv?.surfaceVigorReady||0)-(s.adv?.clock||0));
         const line=plotLine+(greenhouse(v,v.index)?' · estufa':crop&&!inSeason(s,p.seed,v.index)&&p.age<crop.days?' · dormência até '+seasonText(crop):'')+(p.fert?' · adubado':'');
+        if(dormant(s,v.index))return [line,questText(
+          'A rega não faz crescer agora. Guarde a planta até a estação voltar ou remova para replantar.',
+          'Watering won’t grow this crop now. Keep it for next season or remove it to replant.')];
         return wait>0?[line,'Recuperação de vigor em '+wait+' s de atividade fora do menu.']:[line];
       }
       case 'forest':return ['Bosque e afloramentos · '+(10-v.resourceUses)+' coletas disponíveis hoje.'];
@@ -2145,13 +2225,13 @@
       case 'workshop':return [stationNames[v.station]+' · Oficina nível '+v.tier];
       case 'market':return [(publicStalls.get(v.shop)||D.shops[v.shop]?.name||'Mercado')+' · '+(shopOpen(s,v.shop)&&shopLocal(s,v.shop)?'Aberto':'Fechado')+' · '+shopHours(v.shop)];
       case 'doors':return [districts[v.district][0]];
-      case 'interior':return [homeName(s.house),v.room?roomName(v.room):'Entrada',home?.residents.map(id=>D.people[id]?.name).join(' · ')||'Edifício público'];
+      case 'interior':return [homeName(s.house),v.room?roomName(v.room):'Entrada',...(recordsWorld?.info(s,area)||[]),home?.residents.filter(id=>!social.absent(v,id)).map(id=>D.people[id]?.name).join(' · ')||'Edifício público'];
       case 'residents':case 'visitors':{
         let id=area==='visitors'?visitante(s):v.chosen;
         if(area==='residents'&&s.scene==='interior'){const here=routines.peopleAt(s,s.house);if(!here.includes(id))id=here[0];}
         if(social.absent(v,id))return ['Ninguém por aqui neste horário.'];
         const person=D.people[id],relationship=v.romance[id],intent=routines.plan(s,id)?.intent;
-        return person?[person.name+' · Amizade nível '+friendLevel(v,id)+' ('+count(v.friend,id)+' pontos)'+(yearDay(s)===D.birthdays[id]?' · Aniversário hoje':''),arrivalReply(s,id)||(sceneReady(s,id)&&cenas.pt(sceneReady(s,id).text))||meetings?.life?.reply(s,id)||(v.node==='vida_echo'&&meetings?.life?.line(s,id))||meetings?.memories.reply(s,id)||orders?.reply(s,id)||globalThis.FamiliaVaalara?.partnerReply?.(s,id)||stories.reply(s,id)||hints.reply(s,id)||social.reply(s,id)||(!v.node||v.node==='node_greeting'?greeting(s,id):null)||D.dialogues[id]?.[v.node]?.text||person.hello,...(intent?[intent]:[]),...(routines.profiles[id]?[inviteHint(v,id)]:[]),...(relationship?[(stories.married(v,id)?'Casamento':stages[relationship.stage])+(id!=='npc_liora'&&relationship.stage<3?' · '+relationship.talk+'/3 interações · '+relationship.gift+'/1 presente':'')]:[])]:['Ninguém por aqui neste horário.'];
+        return person?[person.name+' · Amizade nível '+friendLevel(v,id)+' ('+count(v.friend,id)+' pontos)'+(yearDay(s)===D.birthdays[id]?' · Aniversário hoje':''),returns?.reply(v,id)||arrivalReply(s,id)||(sceneReady(s,id)&&cenas.pt(sceneReady(s,id).text))||meetings?.life?.reply(s,id)||(v.node==='vida_echo'&&meetings?.life?.line(s,id))||meetings?.memories.reply(s,id)||orders?.reply(s,id)||globalThis.FamiliaVaalara?.partnerReply?.(s,id)||stories.reply(s,id)||hints.reply(s,id)||social.reply(s,id)||(!v.node||v.node==='node_greeting'?greeting(s,id):null)||D.dialogues[id]?.[v.node]?.text||person.hello,...(intent?[intent]:[]),...(routines.profiles[id]?[inviteHint(v,id)]:[]),...(relationship?[(stories.married(v,id)?'Casamento':stages[relationship.stage])+(id!=='npc_liora'&&relationship.stage<3?' · '+relationship.talk+'/3 interações · '+relationship.gift+'/1 presente':'')]:[])]:['Ninguém por aqui neste horário.'];
       }
       case 'services':return s.scene==='town'?['Consulte os endereços e caminhe até o atendimento.']:['Serviços de '+homeName(s.house)+'.'];
       case 'quests':return [...D.story,...quests].filter(q=>v.quests[q.id]).map(q=>q.name+' · '+(v.quests[q.id].done?'Concluída':q.requirements||q.desc)).concat(personal.filter(q=>v.chainLog[q.id]&&!v.chainLog[q.id].done).map(q=>D.people[q.npc].name+' · '+describeChain(q)));
@@ -2318,7 +2398,7 @@
       finally{v.index=old;}
     },
     blueprint,projectReturn,advanceHours,earlyBed,calendar,eventoNaPraca,visitante,shopLocal,bancaNyx,
-    canRegrow:(s,i)=>{const id=s.village.plots[i]?.seed;return !!crops[id]?.regrow&&inSeason(s,id,i);},
+    dormant,canRegrow:(s,i)=>{const id=s.village.plots[i]?.seed;return !!crops[id]?.regrow&&inSeason(s,id,i);},
     cropDays:id=>crops[id]?.days,unlock:(s,id)=>{init(s).unlocks[id]=true;},label,homeName,roomName};
   // Inclui os itens concedidos por encontros e pedidos que não têm ficha de loja.
   const encounterItems=new Set(['item_accessory_wyrmling_charm','item_accessory_scrounger_ring','item_accessory_warchief_crest','item_agua_viva','item_veil_that_does_not_exist','item_material_iron','item_material_iron_bar','item_material_wheat',...D.chains.map(targetItem)]);

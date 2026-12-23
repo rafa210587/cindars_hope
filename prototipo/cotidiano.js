@@ -71,6 +71,42 @@
     }
     return pair[globalThis.Idioma?.atual()==='en'?1:0];
   }
+  // Pequenas histórias para quem volta com frequência. A continuação só entra
+  // em outro dia e depois de o jogador ter ouvido a primeira parte.
+  const visits={
+    npc_eiran:[
+      ['A cabrita aprendeu a levantar o trinco. Passei a manhã toda fingindo que não vi, pra aprender também.','The kid learned to lift the latch. I spent all morning pretending not to look so I could learn too.'],
+      ['Virei o trinco pra dentro. Agora a cabrita chama a irmã do outro lado.','I turned the latch inwards. Now the kid calls her sister on the other side.'],
+      ['Tô fazendo uma escada baixa. O pato velho ainda quer dormir perto das galinhas.','I’m building low steps. The old duck still wants to roost by the hens.'],
+      ['O pato subiu sozinho. Fiquei ali embaixo com os braços abertos feito um bobo.','The duck climbed up on his own. I stood there with my arms out like a fool.'],
+      ['Guardei o primeiro tufo da tosquia. Cabe certinho no buraco da minha luva.','I kept the first tuft from shearing. Fits the hole in my glove just right.'],
+      ['A luva encolheu. Agora tenho um bolso de lã pra um ovo só.','The glove shrank. Now I have a wool pocket for one egg.'],
+      ['A novilha só deixa ordenhar se eu assobiar. Tenta aí, quero ver se é a música ou se sou eu.','The heifer only lets me milk her if I whistle. Give it a try. Is it the tune or me?'],
+      ['Descobri o segredo da novilha. É o balde amarelo. Posso descansar a boca.','I figured her out. It’s the yellow bucket. I can rest my lips.']
+    ],
+    npc_sael:[
+      ['Um peixe anda roubando minha isca pelo lado de trás do anzol. Amanhã levo só pão.','A fish keeps stealing bait off the back of my hook. Tomorrow I’ll just take bread.'],
+      ['Jogou o pão de volta. Nunca fui tão mal recebido no meu próprio barco.','It tossed the bread back. Never felt so unwelcome in my own boat.'],
+      ['A boia vermelha mudou de lugar. Vou esperar a água baixar antes de culpar a corrente.','The red float moved. I’ll wait for low water before blaming the current.'],
+      ['Achei a boia. Uma lontra adotou. Vai ser difícil explicar pra ela que é emprestada.','Found the float. An otter adopted it. Hard to explain it’s on loan.'],
+      ['Deixei um prato de barro no cais pra medir a chuva. De manhã tinha uma escama dentro.','Left a clay plate on the pier to measure rain. Found a scale in it this morning.'],
+      ['A garça voltou pro prato. Agora me olha como quem espera acompanhamento.','The heron came back to the plate. Looks at me like it’s expecting a side dish.'],
+      ['Meu remo curto range num tom que espanta peixe. Vou lixar o cabo.','My short oar squeaks at a pitch that scares fish. I’ll sand the handle.'],
+      ['O remo ficou quieto. Agora dá pra ouvir meu estômago daqui até a ponte.','The oar went quiet. Now you can hear my stomach all the way to the bridge.']
+    ],
+    npc_gruta:[
+      ['Senta aqui. Tô testando qual cadeira geme quando o freguês pede a conta.','Sit here. I’m checking which chair groans when a customer asks for the bill.'],
+      ['Era o assoalho. Mudei a mesa dois palmos e ganhei uma cadeira boa.','It was the floor. Moved the table two handspans and gained a good chair.'],
+      ['Fiz uma torta pequena pra quem vem sozinho. Quer provar a beirada?','Made a little pie for people eating alone. Want to try the crust?'],
+      ['Sabe a tortinha? Pediram duas colheres. Vou deixar um par em cada mesa.','Remember that little pie? They asked for two spoons. I’ll leave a pair on each table.']
+    ],
+    npc_hund:[
+      ['Põe a mão nessa tábua. Sente onde ela empenou? De olho eu também errei.','Run your hand along this board. Feel the warp? My eyes missed it too.'],
+      ['A tábua torta deu um encosto bom. Minhas costas têm a mesma curva.','That warped board made a fine backrest. My spine has the same curve.'],
+      ['Perdi o lápis atrás da orelha. Já olhei nas duas, antes que pergunte.','Lost the pencil behind my ear. Checked both, before you ask.'],
+      ['O lápis veio serrado no meio da lenha. Agora tenho um pra cada orelha.','Found the pencil sawn in half with the firewood. One for each ear now.']
+    ]
+  };
   function pick(s,id,talking,D,festival,social){
     const v=s.village,r=rows[id];
     if(!r)return null;
@@ -124,6 +160,10 @@
       if(prior&&s.day-prior>=2&&!social.strained(v,id))add('follow'+i,line,1,true);
     });
     r.base.forEach((line,i)=>add('base'+i,line));
+    visits[id]?.forEach((line,i)=>{
+      const start=seen['visit'+(i-1)];
+      if(i%2===0||start&&start<s.day)add('visit'+i,line,i%2,true);
+    });
     const today=h?.day===s.day&&pool.find(x=>x.key===h.key);
     const fresh=pool.find(x=>!x.last&&x.priority>=5);
     const best=today&&(!fresh||today.priority>=fresh.priority)?today:
@@ -137,7 +177,7 @@
       h.seen&&!Array.isArray(h.seen)&&h.seen[h.key]===h.day&&Object.keys(h.seen).length<=64&&
       Object.entries(h.seen).every(([key,d])=>/^[a-z][a-z0-9_:]{0,63}$/.test(key)&&Number.isSafeInteger(d)&&d>0&&d<=h.day));
   }
-  const api={pick,valid,rows,lunarLine,milestone};
+  const api={pick,remember,valid,rows,lunarLine,milestone};
   globalThis.Cotidiano=api;
   if(typeof module!=='undefined')module.exports=api;
 })();

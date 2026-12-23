@@ -1,0 +1,970 @@
+{
+  "node": "v24.21.0",
+  "rotas": [
+    {
+      "mundo": 192,
+      "nome": "altruista",
+      "inicio": "2026-12-22T21:32:59.607Z",
+      "termino": "2026-12-22T21:37:49.635Z",
+      "dia": 386,
+      "ouro": 3473,
+      "missoes": 21,
+      "cultivo": [
+        60,
+        16,
+        25
+      ],
+      "combates": 719,
+      "recuos": 112,
+      "derrotas": 0,
+      "finalPrincipal": "protect",
+      "escolhas": {
+        "margin": "hand",
+        "gate": "palm",
+        "receipt": "private",
+        "knot": "ask",
+        "bargain": "index",
+        "book": "sealed",
+        "escort": "town",
+        "deposition": "hear",
+        "rest": "call"
+      },
+      "retorno": [
+        {
+          "dia": 70,
+          "hora": 18,
+          "id": "retorno:npc_savra"
+        }
+      ],
+      "agua": {
+        "start": 90,
+        "answer": "local",
+        "day": 111
+      },
+      "resgate": {
+        "wheel": true,
+        "tide": true,
+        "plan": "ready",
+        "resolved": 362,
+        "pip": true
+      },
+      "registros": [
+        {
+          "dia": 9,
+          "origem": "interior",
+          "id": "map"
+        },
+        {
+          "dia": 72,
+          "origem": "interior",
+          "id": "basin"
+        },
+        {
+          "dia": 77,
+          "origem": "shrine",
+          "id": "nyx"
+        },
+        {
+          "dia": 84,
+          "origem": "shrine",
+          "id": "alihana"
+        },
+        {
+          "dia": 98,
+          "origem": "shrine",
+          "id": "senya"
+        },
+        {
+          "dia": 111,
+          "origem": "interior",
+          "id": "gate"
+        },
+        {
+          "dia": 165,
+          "origem": "interior",
+          "id": "stone"
+        },
+        {
+          "dia": 185,
+          "origem": "interior",
+          "id": "test"
+        },
+        {
+          "dia": 253,
+          "origem": "interior",
+          "id": "minutes"
+        },
+        {
+          "dia": 254,
+          "origem": "interior",
+          "id": "names"
+        },
+        {
+          "dia": 381,
+          "origem": "interior",
+          "id": "arc"
+        }
+      ],
+      "aceitos": 81,
+      "recusados": 0,
+      "visitas": 81,
+      "respostasDistintas": 28,
+      "anfitrioes": [
+        "npc_pip",
+        "npc_maelor",
+        "npc_thalindra",
+        "npc_dagna",
+        "npc_sylveth",
+        "npc_corvus",
+        "npc_sael",
+        "npc_yael",
+        "npc_liora",
+        "npc_eiran",
+        "npc_zrix",
+        "npc_renko",
+        "npc_mella",
+        "npc_gruta",
+        "npc_alaric",
+        "npc_nimble",
+        "npc_mara",
+        "npc_tibbet",
+        "npc_orlan",
+        "npc_savra",
+        "npc_velorin",
+        "npc_mirela",
+        "npc_brumdar",
+        "npc_gurd",
+        "npc_ozzra",
+        "npc_hess",
+        "npc_hund",
+        "npc_tovin"
+      ],
+      "momentos": 183,
+      "momentosDistintos": 50,
+      "aniversarios": 92,
+      "festivais": 24,
+      "inscricoes": 27,
+      "tarefas": [
+        "fq_veus_y1",
+        "fq_vigilia_y1",
+        "fq_veus_y2",
+        "fq_vigilia_y2",
+        "fq_veus_y3",
+        "fq_vigilia_y3"
+      ],
+      "concluidos": 6,
+      "afinidade": 28,
+      "finais": [
+        {
+          "fim": "protect",
+          "dia": 388,
+          "tentativas": 0,
+          "retentativa": true
+        },
+        {
+          "fim": "seal",
+          "dia": 388,
+          "tentativas": 1
+        },
+        {
+          "fim": "use",
+          "dia": 389,
+          "tentativas": 2,
+          "retentativa": true
+        }
+      ]
+    },
+    {
+      "mundo": 192,
+      "nome": "oportunista",
+      "inicio": "2026-12-22T21:32:59.676Z",
+      "termino": "2026-12-22T21:37:54.467Z",
+      "dia": 417,
+      "ouro": 3190,
+      "missoes": 21,
+      "cultivo": [
+        60,
+        16,
+        19,
+        27
+      ],
+      "combates": 741,
+      "recuos": 123,
+      "derrotas": 1,
+      "finalPrincipal": "use",
+      "escolhas": {
+        "margin": "knock",
+        "gate": "palm",
+        "receipt": "mara",
+        "knot": "listen",
+        "bargain": "refuse",
+        "book": "open",
+        "escort": "guard",
+        "deposition": "mara",
+        "rest": "pause"
+      },
+      "retorno": [
+        {
+          "dia": 70,
+          "hora": 11,
+          "id": "retorno:npc_savra"
+        },
+        {
+          "dia": 394,
+          "hora": 8,
+          "id": "retorno:npc_maelor"
+        }
+      ],
+      "agua": {
+        "start": 90,
+        "answer": "trade",
+        "day": 110
+      },
+      "resgate": {
+        "plan": "rush",
+        "resolved": 384,
+        "pip": false
+      },
+      "registros": [
+        {
+          "dia": 5,
+          "origem": "interior",
+          "id": "map"
+        },
+        {
+          "dia": 77,
+          "origem": "shrine",
+          "id": "nyx"
+        },
+        {
+          "dia": 80,
+          "origem": "interior",
+          "id": "basin"
+        },
+        {
+          "dia": 98,
+          "origem": "shrine",
+          "id": "senya"
+        },
+        {
+          "dia": 115,
+          "origem": "interior",
+          "id": "gate"
+        },
+        {
+          "dia": 165,
+          "origem": "interior",
+          "id": "stone"
+        },
+        {
+          "dia": 185,
+          "origem": "interior",
+          "id": "test"
+        },
+        {
+          "dia": 195,
+          "origem": "interior",
+          "id": "alihana"
+        },
+        {
+          "dia": 255,
+          "origem": "interior",
+          "id": "minutes"
+        },
+        {
+          "dia": 260,
+          "origem": "interior",
+          "id": "names"
+        },
+        {
+          "dia": 415,
+          "origem": "interior",
+          "id": "arc"
+        }
+      ],
+      "aceitos": 0,
+      "recusados": 65,
+      "visitas": 0,
+      "respostasDistintas": 0,
+      "anfitrioes": [],
+      "momentos": 25,
+      "momentosDistintos": 7,
+      "aniversarios": 0,
+      "festivais": 25,
+      "inscricoes": 29,
+      "tarefas": [
+        "fq_veus_y1",
+        "fq_vigilia_y1",
+        "fq_veus_y2",
+        "fq_vigilia_y2",
+        "fq_veus_y3",
+        "fq_vigilia_y3",
+        "fq_veus_y4"
+      ],
+      "concluidos": 7,
+      "afinidade": 13,
+      "finais": [
+        {
+          "fim": "protect",
+          "dia": 419,
+          "tentativas": 0,
+          "retentativa": true
+        },
+        {
+          "fim": "seal",
+          "dia": 419,
+          "tentativas": 1
+        },
+        {
+          "fim": "use",
+          "dia": 427,
+          "tentativas": 9,
+          "retentativa": true
+        }
+      ]
+    },
+    {
+      "mundo": 192,
+      "nome": "misto",
+      "inicio": "2026-12-22T21:32:59.795Z",
+      "termino": "2026-12-22T21:37:48.151Z",
+      "dia": 386,
+      "ouro": 3473,
+      "missoes": 21,
+      "cultivo": [
+        60,
+        16,
+        25
+      ],
+      "combates": 719,
+      "recuos": 112,
+      "derrotas": 0,
+      "finalPrincipal": "seal",
+      "escolhas": {
+        "margin": "knock",
+        "gate": "wait",
+        "receipt": "private",
+        "knot": "listen",
+        "bargain": "index",
+        "book": "open",
+        "escort": "town",
+        "deposition": "hear",
+        "rest": "call"
+      },
+      "retorno": [
+        {
+          "dia": 70,
+          "hora": 18,
+          "id": "retorno:npc_savra"
+        }
+      ],
+      "agua": {
+        "start": 90,
+        "answer": "local",
+        "day": 111
+      },
+      "resgate": {
+        "wheel": true,
+        "tide": true,
+        "plan": "ready",
+        "resolved": 362,
+        "pip": true
+      },
+      "registros": [
+        {
+          "dia": 9,
+          "origem": "interior",
+          "id": "map"
+        },
+        {
+          "dia": 72,
+          "origem": "interior",
+          "id": "basin"
+        },
+        {
+          "dia": 77,
+          "origem": "shrine",
+          "id": "nyx"
+        },
+        {
+          "dia": 84,
+          "origem": "shrine",
+          "id": "alihana"
+        },
+        {
+          "dia": 98,
+          "origem": "shrine",
+          "id": "senya"
+        },
+        {
+          "dia": 111,
+          "origem": "interior",
+          "id": "gate"
+        },
+        {
+          "dia": 167,
+          "origem": "interior",
+          "id": "stone"
+        },
+        {
+          "dia": 185,
+          "origem": "interior",
+          "id": "test"
+        },
+        {
+          "dia": 253,
+          "origem": "interior",
+          "id": "minutes"
+        },
+        {
+          "dia": 254,
+          "origem": "interior",
+          "id": "names"
+        },
+        {
+          "dia": 381,
+          "origem": "interior",
+          "id": "arc"
+        }
+      ],
+      "aceitos": 41,
+      "recusados": 40,
+      "visitas": 41,
+      "respostasDistintas": 23,
+      "anfitrioes": [
+        "npc_pip",
+        "npc_maelor",
+        "npc_thalindra",
+        "npc_sylveth",
+        "npc_dagna",
+        "npc_yael",
+        "npc_corvus",
+        "npc_eiran",
+        "npc_sael",
+        "npc_mella",
+        "npc_liora",
+        "npc_mara",
+        "npc_tibbet",
+        "npc_zrix",
+        "npc_velorin",
+        "npc_renko",
+        "npc_brumdar",
+        "npc_alaric",
+        "npc_nimble",
+        "npc_ozzra",
+        "npc_hund",
+        "npc_mirela",
+        "npc_gruta"
+      ],
+      "momentos": 183,
+      "momentosDistintos": 50,
+      "aniversarios": 92,
+      "festivais": 24,
+      "inscricoes": 27,
+      "tarefas": [
+        "fq_veus_y1",
+        "fq_vigilia_y1",
+        "fq_veus_y2",
+        "fq_vigilia_y2",
+        "fq_veus_y3",
+        "fq_vigilia_y3"
+      ],
+      "concluidos": 6,
+      "afinidade": 28,
+      "finais": [
+        {
+          "fim": "protect",
+          "dia": 388,
+          "tentativas": 0,
+          "retentativa": true
+        },
+        {
+          "fim": "seal",
+          "dia": 388,
+          "tentativas": 1
+        },
+        {
+          "fim": "use",
+          "dia": 389,
+          "tentativas": 2,
+          "retentativa": true
+        }
+      ]
+    },
+    {
+      "mundo": 441,
+      "nome": "altruista",
+      "inicio": "2026-12-22T21:32:59.851Z",
+      "termino": "2026-12-22T21:37:37.773Z",
+      "dia": 392,
+      "ouro": 1772,
+      "missoes": 21,
+      "cultivo": [
+        60,
+        20,
+        24
+      ],
+      "combates": 721,
+      "recuos": 109,
+      "derrotas": 0,
+      "finalPrincipal": "protect",
+      "escolhas": {
+        "margin": "hand",
+        "gate": "palm",
+        "receipt": "private",
+        "knot": "ask",
+        "bargain": "index",
+        "book": "sealed",
+        "escort": "town",
+        "deposition": "hear",
+        "rest": "call"
+      },
+      "retorno": [
+        {
+          "dia": 70,
+          "hora": 18,
+          "id": "retorno:npc_savra"
+        }
+      ],
+      "agua": {
+        "start": 89,
+        "answer": "local",
+        "day": 103
+      },
+      "resgate": {
+        "wheel": true,
+        "tide": true,
+        "plan": "ready",
+        "resolved": 339,
+        "pip": true
+      },
+      "registros": [
+        {
+          "dia": 9,
+          "origem": "interior",
+          "id": "map"
+        },
+        {
+          "dia": 72,
+          "origem": "interior",
+          "id": "basin"
+        },
+        {
+          "dia": 77,
+          "origem": "shrine",
+          "id": "nyx"
+        },
+        {
+          "dia": 84,
+          "origem": "shrine",
+          "id": "alihana"
+        },
+        {
+          "dia": 98,
+          "origem": "shrine",
+          "id": "senya"
+        },
+        {
+          "dia": 111,
+          "origem": "interior",
+          "id": "gate"
+        },
+        {
+          "dia": 153,
+          "origem": "interior",
+          "id": "stone"
+        },
+        {
+          "dia": 183,
+          "origem": "interior",
+          "id": "test"
+        },
+        {
+          "dia": 230,
+          "origem": "interior",
+          "id": "names"
+        },
+        {
+          "dia": 233,
+          "origem": "interior",
+          "id": "minutes"
+        },
+        {
+          "dia": 365,
+          "origem": "interior",
+          "id": "arc"
+        }
+      ],
+      "aceitos": 83,
+      "recusados": 0,
+      "visitas": 81,
+      "respostasDistintas": 28,
+      "anfitrioes": [
+        "npc_pip",
+        "npc_maelor",
+        "npc_thalindra",
+        "npc_dagna",
+        "npc_sylveth",
+        "npc_corvus",
+        "npc_sael",
+        "npc_liora",
+        "npc_yael",
+        "npc_eiran",
+        "npc_zrix",
+        "npc_renko",
+        "npc_mella",
+        "npc_gruta",
+        "npc_alaric",
+        "npc_nimble",
+        "npc_mara",
+        "npc_tibbet",
+        "npc_orlan",
+        "npc_savra",
+        "npc_velorin",
+        "npc_mirela",
+        "npc_brumdar",
+        "npc_gurd",
+        "npc_ozzra",
+        "npc_hess",
+        "npc_hund",
+        "npc_tovin"
+      ],
+      "momentos": 185,
+      "momentosDistintos": 50,
+      "aniversarios": 93,
+      "festivais": 25,
+      "inscricoes": 28,
+      "tarefas": [
+        "fq_veus_y1",
+        "fq_vigilia_y1",
+        "fq_veus_y2",
+        "fq_vigilia_y2",
+        "fq_veus_y3",
+        "fq_vigilia_y3"
+      ],
+      "concluidos": 6,
+      "afinidade": 28,
+      "finais": [
+        {
+          "fim": "protect",
+          "dia": 394,
+          "tentativas": 0
+        },
+        {
+          "fim": "seal",
+          "dia": 394,
+          "tentativas": 1
+        },
+        {
+          "fim": "use",
+          "dia": 402,
+          "tentativas": 9
+        }
+      ]
+    },
+    {
+      "mundo": 441,
+      "nome": "oportunista",
+      "inicio": "2026-12-22T21:32:59.832Z",
+      "termino": "2026-12-22T21:37:57.046Z",
+      "dia": 363,
+      "ouro": 2598,
+      "missoes": 21,
+      "cultivo": [
+        60,
+        22
+      ],
+      "combates": 725,
+      "recuos": 116,
+      "derrotas": 0,
+      "finalPrincipal": "use",
+      "escolhas": {
+        "margin": "knock",
+        "gate": "palm",
+        "receipt": "mara",
+        "knot": "listen",
+        "bargain": "refuse",
+        "book": "open",
+        "escort": "guard",
+        "deposition": "mara",
+        "rest": "pause"
+      },
+      "retorno": [
+        {
+          "dia": 70,
+          "hora": 11,
+          "id": "retorno:npc_savra"
+        }
+      ],
+      "agua": {
+        "start": 88,
+        "answer": "trade",
+        "day": 102
+      },
+      "resgate": {
+        "plan": "rush",
+        "resolved": 337,
+        "pip": false
+      },
+      "registros": [
+        {
+          "dia": 5,
+          "origem": "interior",
+          "id": "map"
+        },
+        {
+          "dia": 77,
+          "origem": "shrine",
+          "id": "nyx"
+        },
+        {
+          "dia": 80,
+          "origem": "interior",
+          "id": "basin"
+        },
+        {
+          "dia": 98,
+          "origem": "shrine",
+          "id": "senya"
+        },
+        {
+          "dia": 115,
+          "origem": "interior",
+          "id": "gate"
+        },
+        {
+          "dia": 155,
+          "origem": "interior",
+          "id": "stone"
+        },
+        {
+          "dia": 165,
+          "origem": "interior",
+          "id": "alihana"
+        },
+        {
+          "dia": 185,
+          "origem": "interior",
+          "id": "test"
+        },
+        {
+          "dia": 230,
+          "origem": "interior",
+          "id": "names"
+        },
+        {
+          "dia": 235,
+          "origem": "interior",
+          "id": "minutes"
+        }
+      ],
+      "aceitos": 0,
+      "recusados": 54,
+      "visitas": 0,
+      "respostasDistintas": 0,
+      "anfitrioes": [],
+      "momentos": 23,
+      "momentosDistintos": 7,
+      "aniversarios": 0,
+      "festivais": 23,
+      "inscricoes": 26,
+      "tarefas": [
+        "fq_veus_y1",
+        "fq_vigilia_y1",
+        "fq_veus_y2",
+        "fq_vigilia_y2",
+        "fq_veus_y3",
+        "fq_vigilia_y3"
+      ],
+      "concluidos": 6,
+      "afinidade": 13,
+      "finais": [
+        {
+          "fim": "protect",
+          "dia": 365,
+          "tentativas": 0,
+          "retentativaSementes": true,
+          "arcoTardio": 366
+        },
+        {
+          "fim": "seal",
+          "dia": 365,
+          "tentativas": 1,
+          "arcoTardio": 366
+        },
+        {
+          "fim": "use",
+          "dia": 373,
+          "tentativas": 9,
+          "arcoTardio": 374
+        }
+      ]
+    },
+    {
+      "mundo": 441,
+      "nome": "misto",
+      "inicio": "2026-12-22T21:33:00.018Z",
+      "termino": "2026-12-22T21:37:26.735Z",
+      "dia": 392,
+      "ouro": 1772,
+      "missoes": 21,
+      "cultivo": [
+        60,
+        20,
+        24
+      ],
+      "combates": 721,
+      "recuos": 109,
+      "derrotas": 0,
+      "finalPrincipal": "seal",
+      "escolhas": {
+        "margin": "knock",
+        "gate": "wait",
+        "receipt": "private",
+        "knot": "listen",
+        "bargain": "index",
+        "book": "open",
+        "escort": "town",
+        "deposition": "hear",
+        "rest": "call"
+      },
+      "retorno": [
+        {
+          "dia": 70,
+          "hora": 18,
+          "id": "retorno:npc_savra"
+        }
+      ],
+      "agua": {
+        "start": 89,
+        "answer": "local",
+        "day": 103
+      },
+      "resgate": {
+        "wheel": true,
+        "tide": true,
+        "plan": "ready",
+        "resolved": 339,
+        "pip": true
+      },
+      "registros": [
+        {
+          "dia": 9,
+          "origem": "interior",
+          "id": "map"
+        },
+        {
+          "dia": 72,
+          "origem": "interior",
+          "id": "basin"
+        },
+        {
+          "dia": 77,
+          "origem": "shrine",
+          "id": "nyx"
+        },
+        {
+          "dia": 84,
+          "origem": "shrine",
+          "id": "alihana"
+        },
+        {
+          "dia": 98,
+          "origem": "shrine",
+          "id": "senya"
+        },
+        {
+          "dia": 111,
+          "origem": "interior",
+          "id": "gate"
+        },
+        {
+          "dia": 153,
+          "origem": "interior",
+          "id": "stone"
+        },
+        {
+          "dia": 181,
+          "origem": "interior",
+          "id": "test"
+        },
+        {
+          "dia": 230,
+          "origem": "interior",
+          "id": "names"
+        },
+        {
+          "dia": 233,
+          "origem": "interior",
+          "id": "minutes"
+        },
+        {
+          "dia": 365,
+          "origem": "interior",
+          "id": "arc"
+        }
+      ],
+      "aceitos": 42,
+      "recusados": 41,
+      "visitas": 40,
+      "respostasDistintas": 23,
+      "anfitrioes": [
+        "npc_pip",
+        "npc_maelor",
+        "npc_thalindra",
+        "npc_sylveth",
+        "npc_dagna",
+        "npc_yael",
+        "npc_corvus",
+        "npc_eiran",
+        "npc_sael",
+        "npc_mella",
+        "npc_liora",
+        "npc_mara",
+        "npc_tibbet",
+        "npc_zrix",
+        "npc_velorin",
+        "npc_renko",
+        "npc_brumdar",
+        "npc_alaric",
+        "npc_nimble",
+        "npc_ozzra",
+        "npc_hund",
+        "npc_mirela",
+        "npc_gruta"
+      ],
+      "momentos": 185,
+      "momentosDistintos": 50,
+      "aniversarios": 93,
+      "festivais": 25,
+      "inscricoes": 28,
+      "tarefas": [
+        "fq_veus_y1",
+        "fq_vigilia_y1",
+        "fq_veus_y2",
+        "fq_vigilia_y2",
+        "fq_veus_y3",
+        "fq_vigilia_y3"
+      ],
+      "concluidos": 6,
+      "afinidade": 28,
+      "finais": [
+        {
+          "fim": "protect",
+          "dia": 394,
+          "tentativas": 0
+        },
+        {
+          "fim": "seal",
+          "dia": 394,
+          "tentativas": 1
+        },
+        {
+          "fim": "use",
+          "dia": 402,
+          "tentativas": 9
+        }
+      ]
+    }
+  ]
+}

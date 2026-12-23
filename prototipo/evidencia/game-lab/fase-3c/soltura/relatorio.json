@@ -1,0 +1,3359 @@
+{
+  "campanhas": [
+    {
+      "perfil": "equilibrado",
+      "classe": "arqueiro",
+      "mundo": 192,
+      "final": "protect",
+      "derrotas": 0,
+      "recuos": 141,
+      "marcos": [
+        {
+          "andar": 5,
+          "dia": 70,
+          "nivel": 4,
+          "ouro": 2239,
+          "proxima": "mq_act1_04_guardiao_da_agua",
+          "segundosCombate": 116.4,
+          "recuos": 0,
+          "arma": "weapon_bow_steel"
+        },
+        {
+          "andar": 10,
+          "dia": 73,
+          "nivel": 7,
+          "ouro": 2199,
+          "proxima": "mq_act1_05_fragmento_da_agua",
+          "segundosCombate": 219.4,
+          "recuos": 0,
+          "arma": "weapon_bow_steel"
+        },
+        {
+          "andar": 15,
+          "dia": 78,
+          "nivel": 10,
+          "ouro": 2045,
+          "proxima": "mq_act1_05_fragmento_da_agua",
+          "segundosCombate": 397.1,
+          "recuos": 1,
+          "arma": "weapon_bow_steel"
+        },
+        {
+          "andar": 19,
+          "dia": 90,
+          "nivel": 13,
+          "ouro": 1537,
+          "proxima": "mq_act1_05_fragmento_da_agua",
+          "segundosCombate": 525,
+          "recuos": 4,
+          "arma": "weapon_bow_steel"
+        },
+        {
+          "andar": 20,
+          "dia": 91,
+          "nivel": 14,
+          "ouro": 1582,
+          "proxima": "mq_act2_01_records_of_silver",
+          "segundosCombate": 637.9,
+          "recuos": 4,
+          "arma": "weapon_bow_steel"
+        },
+        {
+          "andar": 25,
+          "dia": 100,
+          "nivel": 18,
+          "ouro": 996,
+          "proxima": "mq_act2_01_records_of_silver",
+          "segundosCombate": 797.2,
+          "recuos": 8,
+          "arma": "weapon_bow_steel"
+        },
+        {
+          "andar": 30,
+          "dia": 109,
+          "nivel": 22,
+          "ouro": 415,
+          "proxima": "mq_act2_03_song_below",
+          "segundosCombate": 1058.2,
+          "recuos": 10,
+          "arma": "weapon_bow_steel"
+        },
+        {
+          "andar": 35,
+          "dia": 135,
+          "nivel": 25,
+          "ouro": 979,
+          "proxima": "mq_act2_05_fragment_of_memory",
+          "segundosCombate": 1193,
+          "recuos": 15,
+          "arma": "weapon_bow_steel"
+        },
+        {
+          "andar": 40,
+          "dia": 147,
+          "nivel": 29,
+          "ouro": 1363,
+          "proxima": "mq_act2_05_fragment_of_memory",
+          "segundosCombate": 1456,
+          "recuos": 20,
+          "arma": "weapon_bow_steel"
+        },
+        {
+          "andar": 45,
+          "dia": 155,
+          "nivel": 33,
+          "ouro": 702,
+          "proxima": "mq_act2_05_fragment_of_memory",
+          "segundosCombate": 1634.1,
+          "recuos": 23,
+          "arma": "weapon_bow_steel"
+        },
+        {
+          "andar": 49,
+          "dia": 189,
+          "nivel": 36,
+          "ouro": 1850,
+          "proxima": "mq_act2_05_fragment_of_memory",
+          "segundosCombate": 1748.9,
+          "recuos": 28,
+          "arma": "weapon_bow_steel"
+        },
+        {
+          "andar": 50,
+          "dia": 195,
+          "nivel": 37,
+          "ouro": 835,
+          "proxima": "mq_act3_02_thrall_mercy",
+          "segundosCombate": 1922.4,
+          "recuos": 33,
+          "arma": "weapon_bow_steel"
+        },
+        {
+          "andar": 55,
+          "dia": 203,
+          "nivel": 40,
+          "ouro": 339,
+          "proxima": "mq_act3_02_thrall_mercy",
+          "segundosCombate": 2167.4,
+          "recuos": 40,
+          "arma": "weapon_bow_steel"
+        },
+        {
+          "andar": 60,
+          "dia": 249,
+          "nivel": 44,
+          "ouro": 858,
+          "proxima": "mq_act3_02_thrall_mercy",
+          "segundosCombate": 2567.7,
+          "recuos": 46,
+          "arma": "weapon_bow_steel"
+        },
+        {
+          "andar": 65,
+          "dia": 278,
+          "nivel": 48,
+          "ouro": 600,
+          "proxima": "mq_act3_02_thrall_mercy",
+          "segundosCombate": 2848.4,
+          "recuos": 50,
+          "arma": "weapon_bow_steel"
+        },
+        {
+          "andar": 70,
+          "dia": 369,
+          "nivel": 52,
+          "ouro": 1094,
+          "proxima": "mq_act3_02_thrall_mercy",
+          "segundosCombate": 3342.8,
+          "recuos": 64,
+          "arma": "weapon_bow_steel"
+        },
+        {
+          "andar": 74,
+          "dia": 379,
+          "nivel": 55,
+          "ouro": 1620,
+          "proxima": "mq_act3_05_fragment_of_life",
+          "segundosCombate": 3581.1,
+          "recuos": 68,
+          "arma": "weapon_bow_steel"
+        },
+        {
+          "andar": 75,
+          "dia": 380,
+          "nivel": 55,
+          "ouro": 1836,
+          "proxima": "mq_act4_01_litany_complete",
+          "segundosCombate": 3626,
+          "recuos": 69,
+          "arma": "weapon_bow_steel"
+        },
+        {
+          "andar": 79,
+          "dia": 393,
+          "nivel": 58,
+          "ouro": 1596,
+          "proxima": "mq_act4_02_the_jailer",
+          "segundosCombate": 3853,
+          "recuos": 77,
+          "arma": "weapon_bow_steel"
+        },
+        {
+          "andar": 80,
+          "dia": 398,
+          "nivel": 59,
+          "ouro": 1804,
+          "proxima": "mq_act4_02_the_jailer",
+          "segundosCombate": 4009.3,
+          "recuos": 80,
+          "arma": "weapon_bow_steel"
+        },
+        {
+          "andar": 85,
+          "dia": 413,
+          "nivel": 63,
+          "ouro": 1546,
+          "proxima": "mq_act4_02_the_jailer",
+          "segundosCombate": 4321.9,
+          "recuos": 90,
+          "arma": "weapon_bow_steel"
+        },
+        {
+          "andar": 90,
+          "dia": 429,
+          "nivel": 67,
+          "ouro": 3082,
+          "proxima": "mq_act4_03_vel_karaum",
+          "segundosCombate": 4733.7,
+          "recuos": 104,
+          "arma": "weapon_bow_steel"
+        },
+        {
+          "andar": 94,
+          "dia": 447,
+          "nivel": 70,
+          "ouro": 1755,
+          "proxima": "mq_act4_03_vel_karaum",
+          "segundosCombate": 5096.4,
+          "recuos": 121,
+          "arma": "weapon_bow_steel"
+        },
+        {
+          "andar": 95,
+          "dia": 447,
+          "nivel": 70,
+          "ouro": 1935,
+          "proxima": "mq_act4_04_broken_remembrance",
+          "segundosCombate": 5096.4,
+          "recuos": 121,
+          "arma": "weapon_bow_steel"
+        },
+        {
+          "andar": 100,
+          "dia": 460,
+          "nivel": 74,
+          "ouro": 4176,
+          "proxima": "mq_act4_04_broken_remembrance",
+          "segundosCombate": 5436.8,
+          "recuos": 139,
+          "arma": "weapon_bow_steel"
+        },
+        {
+          "andar": 101,
+          "dia": 464,
+          "nivel": 76,
+          "ouro": 4823,
+          "segundosCombate": 5613.2,
+          "recuos": 141,
+          "arma": "weapon_bow_steel"
+        }
+      ],
+      "vitoria": true,
+      "segundosCombate": 5613.2,
+      "flechas": 2616,
+      "pocoes": 423,
+      "habilidades": {
+        "D01": 296,
+        "D03": 29,
+        "D06": 68,
+        "D10": 225,
+        "D05": 20,
+        "D20": 188,
+        "D24": 116
+      },
+      "encontros": 585,
+      "municao": {
+        "variante": "soltura",
+        "lote": 20,
+        "compradas": 2710,
+        "ouroGasto": 5420,
+        "disparadas": 2616,
+        "nativas": 0,
+        "recolhidas": 0
+      },
+      "diagnostico": {
+        "guardas": 7879,
+        "passosGuarda": 8401,
+        "esquivas": 624,
+        "passosSemVigor": 28745,
+        "d03ComAbertura": 5,
+        "motivos": {
+          "tempo": 6,
+          "vida": 135
+        },
+        "zerado": {
+          "vida": 97,
+          "tempo": 1
+        },
+        "tempoComEspera": 5,
+        "canceladosPorDefesa": 1256
+      },
+      "persistencia": {
+        "andares": 101,
+        "guardioes": [
+          "boss_vel_karaum",
+          "boss_cindrathel",
+          "boss_archivist_of_silence"
+        ],
+        "servos": 3,
+        "veredito": "prison",
+        "entregas": [
+          {
+            "nome": "Cartas de Cindar’s Hope",
+            "dia": 62
+          },
+          {
+            "nome": "A Fonte Adormecida",
+            "dia": 62
+          },
+          {
+            "nome": "Registros Perdidos",
+            "dia": 62
+          },
+          {
+            "nome": "O Eco da Água",
+            "dia": 70
+          },
+          {
+            "nome": "O Guardião da Água",
+            "dia": 73
+          },
+          {
+            "nome": "O Fragmento da Água",
+            "dia": 91
+          },
+          {
+            "nome": "Registros de Prata",
+            "dia": 109
+          },
+          {
+            "nome": "O Visitante Velado",
+            "dia": 109
+          },
+          {
+            "nome": "A Canção Embaixo",
+            "dia": 135
+          },
+          {
+            "nome": "O Portao de Gelo",
+            "dia": 135
+          },
+          {
+            "nome": "O Fragmento da Memória",
+            "dia": 195
+          },
+          {
+            "nome": "O Livro-Razao da Pedra Negra",
+            "dia": 195
+          },
+          {
+            "nome": "A Misericordia do Servo",
+            "dia": 379
+          },
+          {
+            "nome": "O Sacerdote Silencioso",
+            "dia": 379
+          },
+          {
+            "nome": "O Guardião do Silêncio",
+            "dia": 379
+          },
+          {
+            "nome": "O Fragmento da Vida",
+            "dia": 380
+          },
+          {
+            "nome": "A Litania Completa",
+            "dia": 393
+          },
+          {
+            "nome": "O Carcereiro",
+            "dia": 429
+          },
+          {
+            "nome": "Vel-Karaum",
+            "dia": 447
+          },
+          {
+            "nome": "Lembranca Quebrada",
+            "dia": 464
+          },
+          {
+            "nome": "A Última Pergunta da Fonte",
+            "dia": 464
+          }
+        ]
+      },
+      "fim": "Fonte · protect",
+      "andar": 101,
+      "dia": 464,
+      "ouro": 4823,
+      "nivel": 76,
+      "arma": "weapon_bow_steel",
+      "abates": 641,
+      "fragmentos": [
+        "water",
+        "memory",
+        "life",
+        "hope"
+      ],
+      "missoes": 21,
+      "amizades": {
+        "npc_dagna": 10,
+        "npc_corvus": 7,
+        "npc_thalindra": 3,
+        "npc_maelor": 1,
+        "npc_liora": 1,
+        "npc_yael": 1,
+        "npc_tibbet": 1,
+        "npc_savra": 1
+      },
+      "jornada": {
+        "trechos": [
+          {
+            "de": 1,
+            "ate": 5,
+            "dias": 69,
+            "recuos": 0,
+            "segundos": 116.4,
+            "pendente": "mq_act1_04_guardiao_da_agua"
+          },
+          {
+            "de": 5,
+            "ate": 10,
+            "dias": 3,
+            "recuos": 0,
+            "segundos": 103,
+            "pendente": "mq_act1_05_fragmento_da_agua"
+          },
+          {
+            "de": 10,
+            "ate": 15,
+            "dias": 5,
+            "recuos": 1,
+            "segundos": 177.7,
+            "pendente": "mq_act1_05_fragmento_da_agua"
+          },
+          {
+            "de": 15,
+            "ate": 19,
+            "dias": 12,
+            "recuos": 3,
+            "segundos": 127.9,
+            "pendente": "mq_act1_05_fragmento_da_agua"
+          },
+          {
+            "de": 19,
+            "ate": 20,
+            "dias": 1,
+            "recuos": 0,
+            "segundos": 112.9,
+            "pendente": "mq_act2_01_records_of_silver"
+          },
+          {
+            "de": 20,
+            "ate": 25,
+            "dias": 9,
+            "recuos": 4,
+            "segundos": 159.3,
+            "pendente": "mq_act2_01_records_of_silver"
+          },
+          {
+            "de": 25,
+            "ate": 30,
+            "dias": 9,
+            "recuos": 2,
+            "segundos": 261,
+            "pendente": "mq_act2_03_song_below"
+          },
+          {
+            "de": 30,
+            "ate": 35,
+            "dias": 26,
+            "recuos": 5,
+            "segundos": 134.8,
+            "pendente": "mq_act2_05_fragment_of_memory"
+          },
+          {
+            "de": 35,
+            "ate": 40,
+            "dias": 12,
+            "recuos": 5,
+            "segundos": 263,
+            "pendente": "mq_act2_05_fragment_of_memory"
+          },
+          {
+            "de": 40,
+            "ate": 45,
+            "dias": 8,
+            "recuos": 3,
+            "segundos": 178.1,
+            "pendente": "mq_act2_05_fragment_of_memory"
+          },
+          {
+            "de": 45,
+            "ate": 49,
+            "dias": 34,
+            "recuos": 5,
+            "segundos": 114.8,
+            "pendente": "mq_act2_05_fragment_of_memory"
+          },
+          {
+            "de": 49,
+            "ate": 50,
+            "dias": 6,
+            "recuos": 5,
+            "segundos": 173.5,
+            "pendente": "mq_act3_02_thrall_mercy"
+          },
+          {
+            "de": 50,
+            "ate": 55,
+            "dias": 8,
+            "recuos": 7,
+            "segundos": 245,
+            "pendente": "mq_act3_02_thrall_mercy"
+          },
+          {
+            "de": 55,
+            "ate": 60,
+            "dias": 46,
+            "recuos": 6,
+            "segundos": 400.3,
+            "pendente": "mq_act3_02_thrall_mercy"
+          },
+          {
+            "de": 60,
+            "ate": 65,
+            "dias": 29,
+            "recuos": 4,
+            "segundos": 280.7,
+            "pendente": "mq_act3_02_thrall_mercy"
+          },
+          {
+            "de": 65,
+            "ate": 70,
+            "dias": 91,
+            "recuos": 14,
+            "segundos": 494.4,
+            "pendente": "mq_act3_02_thrall_mercy"
+          },
+          {
+            "de": 70,
+            "ate": 74,
+            "dias": 10,
+            "recuos": 4,
+            "segundos": 238.3,
+            "pendente": "mq_act3_05_fragment_of_life"
+          },
+          {
+            "de": 74,
+            "ate": 75,
+            "dias": 1,
+            "recuos": 1,
+            "segundos": 44.9,
+            "pendente": "mq_act4_01_litany_complete"
+          },
+          {
+            "de": 75,
+            "ate": 79,
+            "dias": 13,
+            "recuos": 8,
+            "segundos": 227,
+            "pendente": "mq_act4_02_the_jailer"
+          },
+          {
+            "de": 79,
+            "ate": 80,
+            "dias": 5,
+            "recuos": 3,
+            "segundos": 156.3,
+            "pendente": "mq_act4_02_the_jailer"
+          },
+          {
+            "de": 80,
+            "ate": 85,
+            "dias": 15,
+            "recuos": 10,
+            "segundos": 312.6,
+            "pendente": "mq_act4_02_the_jailer"
+          },
+          {
+            "de": 85,
+            "ate": 90,
+            "dias": 16,
+            "recuos": 14,
+            "segundos": 411.8,
+            "pendente": "mq_act4_03_vel_karaum"
+          },
+          {
+            "de": 90,
+            "ate": 94,
+            "dias": 18,
+            "recuos": 17,
+            "segundos": 362.7,
+            "pendente": "mq_act4_03_vel_karaum"
+          },
+          {
+            "de": 94,
+            "ate": 95,
+            "dias": 0,
+            "recuos": 0,
+            "segundos": 0,
+            "pendente": "mq_act4_04_broken_remembrance"
+          },
+          {
+            "de": 95,
+            "ate": 100,
+            "dias": 13,
+            "recuos": 18,
+            "segundos": 340.4,
+            "pendente": "mq_act4_04_broken_remembrance"
+          },
+          {
+            "de": 100,
+            "ate": 101,
+            "dias": 4,
+            "recuos": 2,
+            "segundos": 176.4
+          }
+        ],
+        "maisDemorado": {
+          "de": 65,
+          "ate": 70,
+          "dias": 91,
+          "recuos": 14,
+          "segundos": 494.4,
+          "pendente": "mq_act3_02_thrall_mercy"
+        },
+        "maisRecuos": {
+          "de": 95,
+          "ate": 100,
+          "dias": 13,
+          "recuos": 18,
+          "segundos": 340.4,
+          "pendente": "mq_act4_04_broken_remembrance"
+        },
+        "maisCombate": {
+          "de": 65,
+          "ate": 70,
+          "dias": 91,
+          "recuos": 14,
+          "segundos": 494.4,
+          "pendente": "mq_act3_02_thrall_mercy"
+        },
+        "maiorIntervalo": {
+          "missao": "A Misericordia do Servo",
+          "dias": 184
+        },
+        "bloqueio": null
+      },
+      "diasCultivo": 230,
+      "ciclosCultivo": 7
+    },
+    {
+      "perfil": "equilibrado",
+      "classe": "arqueiro",
+      "mundo": 441,
+      "final": "protect",
+      "derrotas": 0,
+      "recuos": 145,
+      "marcos": [
+        {
+          "andar": 5,
+          "dia": 68,
+          "nivel": 4,
+          "ouro": 2470,
+          "proxima": "mq_act1_04_guardiao_da_agua",
+          "segundosCombate": 87.6,
+          "recuos": 0,
+          "arma": "weapon_bow_steel"
+        },
+        {
+          "andar": 10,
+          "dia": 71,
+          "nivel": 7,
+          "ouro": 2373,
+          "proxima": "mq_act1_05_fragmento_da_agua",
+          "segundosCombate": 152.8,
+          "recuos": 0,
+          "arma": "weapon_bow_steel"
+        },
+        {
+          "andar": 15,
+          "dia": 77,
+          "nivel": 10,
+          "ouro": 2125,
+          "proxima": "mq_act1_05_fragmento_da_agua",
+          "segundosCombate": 262.9,
+          "recuos": 2,
+          "arma": "weapon_bow_steel"
+        },
+        {
+          "andar": 19,
+          "dia": 90,
+          "nivel": 13,
+          "ouro": 1979,
+          "proxima": "mq_act1_05_fragmento_da_agua",
+          "segundosCombate": 298.2,
+          "recuos": 2,
+          "arma": "weapon_bow_steel"
+        },
+        {
+          "andar": 20,
+          "dia": 92,
+          "nivel": 14,
+          "ouro": 2259,
+          "proxima": "mq_act2_01_records_of_silver",
+          "segundosCombate": 375.8,
+          "recuos": 2,
+          "arma": "weapon_bow_steel"
+        },
+        {
+          "andar": 25,
+          "dia": 101,
+          "nivel": 18,
+          "ouro": 1623,
+          "proxima": "mq_act2_01_records_of_silver",
+          "segundosCombate": 530.5,
+          "recuos": 5,
+          "arma": "weapon_bow_steel"
+        },
+        {
+          "andar": 30,
+          "dia": 112,
+          "nivel": 22,
+          "ouro": 1820,
+          "proxima": "mq_act2_05_fragment_of_memory",
+          "segundosCombate": 876,
+          "recuos": 11,
+          "arma": "weapon_bow_steel"
+        },
+        {
+          "andar": 35,
+          "dia": 116,
+          "nivel": 25,
+          "ouro": 1217,
+          "proxima": "mq_act2_05_fragment_of_memory",
+          "segundosCombate": 967.8,
+          "recuos": 11,
+          "arma": "weapon_bow_steel"
+        },
+        {
+          "andar": 40,
+          "dia": 157,
+          "nivel": 29,
+          "ouro": 1543,
+          "proxima": "mq_act2_05_fragment_of_memory",
+          "segundosCombate": 1402.8,
+          "recuos": 17,
+          "arma": "weapon_bow_steel"
+        },
+        {
+          "andar": 45,
+          "dia": 166,
+          "nivel": 33,
+          "ouro": 1167,
+          "proxima": "mq_act2_05_fragment_of_memory",
+          "segundosCombate": 1559.3,
+          "recuos": 21,
+          "arma": "weapon_bow_steel"
+        },
+        {
+          "andar": 49,
+          "dia": 235,
+          "nivel": 36,
+          "ouro": 1818,
+          "proxima": "mq_act2_05_fragment_of_memory",
+          "segundosCombate": 1777.9,
+          "recuos": 28,
+          "arma": "weapon_bow_steel"
+        },
+        {
+          "andar": 50,
+          "dia": 238,
+          "nivel": 37,
+          "ouro": 1526,
+          "proxima": "mq_act3_02_thrall_mercy",
+          "segundosCombate": 1937.9,
+          "recuos": 30,
+          "arma": "weapon_bow_steel"
+        },
+        {
+          "andar": 55,
+          "dia": 244,
+          "nivel": 40,
+          "ouro": 959,
+          "proxima": "mq_act3_02_thrall_mercy",
+          "segundosCombate": 2111.1,
+          "recuos": 33,
+          "arma": "weapon_bow_steel"
+        },
+        {
+          "andar": 60,
+          "dia": 277,
+          "nivel": 44,
+          "ouro": 841,
+          "proxima": "mq_act3_02_thrall_mercy",
+          "segundosCombate": 2557.2,
+          "recuos": 45,
+          "arma": "weapon_bow_steel"
+        },
+        {
+          "andar": 65,
+          "dia": 369,
+          "nivel": 48,
+          "ouro": 1501,
+          "proxima": "mq_act3_02_thrall_mercy",
+          "segundosCombate": 2937.4,
+          "recuos": 54,
+          "arma": "weapon_bow_steel"
+        },
+        {
+          "andar": 70,
+          "dia": 405,
+          "nivel": 52,
+          "ouro": 1296,
+          "proxima": "mq_act3_02_thrall_mercy",
+          "segundosCombate": 3344.8,
+          "recuos": 66,
+          "arma": "weapon_bow_steel"
+        },
+        {
+          "andar": 74,
+          "dia": 419,
+          "nivel": 55,
+          "ouro": 2209,
+          "proxima": "mq_act3_05_fragment_of_life",
+          "segundosCombate": 3675.2,
+          "recuos": 75,
+          "arma": "weapon_bow_steel"
+        },
+        {
+          "andar": 75,
+          "dia": 420,
+          "nivel": 55,
+          "ouro": 2414,
+          "proxima": "mq_act4_01_litany_complete",
+          "segundosCombate": 3742.9,
+          "recuos": 76,
+          "arma": "weapon_bow_steel"
+        },
+        {
+          "andar": 79,
+          "dia": 430,
+          "nivel": 58,
+          "ouro": 2927,
+          "proxima": "mq_act4_02_the_jailer",
+          "segundosCombate": 3929.5,
+          "recuos": 82,
+          "arma": "weapon_bow_steel"
+        },
+        {
+          "andar": 80,
+          "dia": 433,
+          "nivel": 59,
+          "ouro": 2992,
+          "proxima": "mq_act4_02_the_jailer",
+          "segundosCombate": 4165.1,
+          "recuos": 84,
+          "arma": "weapon_bow_steel"
+        },
+        {
+          "andar": 85,
+          "dia": 450,
+          "nivel": 63,
+          "ouro": 4099,
+          "proxima": "mq_act4_02_the_jailer",
+          "segundosCombate": 4534.5,
+          "recuos": 96,
+          "arma": "weapon_bow_steel"
+        },
+        {
+          "andar": 90,
+          "dia": 467,
+          "nivel": 67,
+          "ouro": 5864,
+          "proxima": "mq_act4_03_vel_karaum",
+          "segundosCombate": 4823.4,
+          "recuos": 108,
+          "arma": "weapon_bow_steel"
+        },
+        {
+          "andar": 94,
+          "dia": 481,
+          "nivel": 70,
+          "ouro": 5408,
+          "proxima": "mq_act4_03_vel_karaum",
+          "segundosCombate": 5118.5,
+          "recuos": 119,
+          "arma": "weapon_bow_steel"
+        },
+        {
+          "andar": 95,
+          "dia": 481,
+          "nivel": 70,
+          "ouro": 5588,
+          "proxima": "mq_act4_04_broken_remembrance",
+          "segundosCombate": 5118.5,
+          "recuos": 119,
+          "arma": "weapon_bow_steel"
+        },
+        {
+          "andar": 100,
+          "dia": 497,
+          "nivel": 74,
+          "ouro": 7377,
+          "proxima": "mq_act4_04_broken_remembrance",
+          "segundosCombate": 5493.8,
+          "recuos": 142,
+          "arma": "weapon_bow_steel"
+        },
+        {
+          "andar": 101,
+          "dia": 502,
+          "nivel": 76,
+          "ouro": 8101,
+          "segundosCombate": 5784.1,
+          "recuos": 145,
+          "arma": "weapon_bow_steel"
+        }
+      ],
+      "vitoria": true,
+      "segundosCombate": 5784.1,
+      "flechas": 2683,
+      "pocoes": 456,
+      "habilidades": {
+        "D01": 313,
+        "D03": 32,
+        "D06": 65,
+        "D10": 222,
+        "D05": 21,
+        "D20": 186,
+        "D24": 117
+      },
+      "encontros": 578,
+      "municao": {
+        "variante": "soltura",
+        "lote": 20,
+        "compradas": 2780,
+        "ouroGasto": 5560,
+        "disparadas": 2683,
+        "nativas": 0,
+        "recolhidas": 0
+      },
+      "diagnostico": {
+        "guardas": 8022,
+        "passosGuarda": 8552,
+        "esquivas": 657,
+        "passosSemVigor": 30617,
+        "d03ComAbertura": 3,
+        "motivos": {
+          "vida": 136,
+          "tempo": 8,
+          "arma": 1
+        },
+        "zerado": {
+          "vida": 83
+        },
+        "tempoComEspera": 7,
+        "canceladosPorDefesa": 1333
+      },
+      "persistencia": {
+        "andares": 101,
+        "guardioes": [
+          "boss_vel_karaum",
+          "boss_cindrathel",
+          "boss_archivist_of_silence"
+        ],
+        "servos": 3,
+        "veredito": "prison",
+        "entregas": [
+          {
+            "nome": "Cartas de Cindar’s Hope",
+            "dia": 62
+          },
+          {
+            "nome": "A Fonte Adormecida",
+            "dia": 62
+          },
+          {
+            "nome": "Registros Perdidos",
+            "dia": 62
+          },
+          {
+            "nome": "O Eco da Água",
+            "dia": 68
+          },
+          {
+            "nome": "O Guardião da Água",
+            "dia": 71
+          },
+          {
+            "nome": "O Fragmento da Água",
+            "dia": 92
+          },
+          {
+            "nome": "Registros de Prata",
+            "dia": 112
+          },
+          {
+            "nome": "O Visitante Velado",
+            "dia": 112
+          },
+          {
+            "nome": "A Canção Embaixo",
+            "dia": 112
+          },
+          {
+            "nome": "O Portao de Gelo",
+            "dia": 112
+          },
+          {
+            "nome": "O Fragmento da Memória",
+            "dia": 238
+          },
+          {
+            "nome": "O Livro-Razao da Pedra Negra",
+            "dia": 238
+          },
+          {
+            "nome": "A Misericordia do Servo",
+            "dia": 419
+          },
+          {
+            "nome": "O Sacerdote Silencioso",
+            "dia": 419
+          },
+          {
+            "nome": "O Guardião do Silêncio",
+            "dia": 419
+          },
+          {
+            "nome": "O Fragmento da Vida",
+            "dia": 420
+          },
+          {
+            "nome": "A Litania Completa",
+            "dia": 430
+          },
+          {
+            "nome": "O Carcereiro",
+            "dia": 467
+          },
+          {
+            "nome": "Vel-Karaum",
+            "dia": 481
+          },
+          {
+            "nome": "Lembranca Quebrada",
+            "dia": 502
+          },
+          {
+            "nome": "A Última Pergunta da Fonte",
+            "dia": 502
+          }
+        ]
+      },
+      "fim": "Fonte · protect",
+      "andar": 101,
+      "dia": 502,
+      "ouro": 8101,
+      "nivel": 76,
+      "arma": "weapon_bow_steel",
+      "abates": 647,
+      "fragmentos": [
+        "water",
+        "memory",
+        "life",
+        "hope"
+      ],
+      "missoes": 21,
+      "amizades": {
+        "npc_dagna": 10,
+        "npc_corvus": 7,
+        "npc_thalindra": 3,
+        "npc_maelor": 1,
+        "npc_liora": 1,
+        "npc_yael": 1,
+        "npc_tibbet": 1,
+        "npc_savra": 1
+      },
+      "jornada": {
+        "trechos": [
+          {
+            "de": 1,
+            "ate": 5,
+            "dias": 67,
+            "recuos": 0,
+            "segundos": 87.6,
+            "pendente": "mq_act1_04_guardiao_da_agua"
+          },
+          {
+            "de": 5,
+            "ate": 10,
+            "dias": 3,
+            "recuos": 0,
+            "segundos": 65.2,
+            "pendente": "mq_act1_05_fragmento_da_agua"
+          },
+          {
+            "de": 10,
+            "ate": 15,
+            "dias": 6,
+            "recuos": 2,
+            "segundos": 110.1,
+            "pendente": "mq_act1_05_fragmento_da_agua"
+          },
+          {
+            "de": 15,
+            "ate": 19,
+            "dias": 13,
+            "recuos": 0,
+            "segundos": 35.3,
+            "pendente": "mq_act1_05_fragmento_da_agua"
+          },
+          {
+            "de": 19,
+            "ate": 20,
+            "dias": 2,
+            "recuos": 0,
+            "segundos": 77.6,
+            "pendente": "mq_act2_01_records_of_silver"
+          },
+          {
+            "de": 20,
+            "ate": 25,
+            "dias": 9,
+            "recuos": 3,
+            "segundos": 154.7,
+            "pendente": "mq_act2_01_records_of_silver"
+          },
+          {
+            "de": 25,
+            "ate": 30,
+            "dias": 11,
+            "recuos": 6,
+            "segundos": 345.5,
+            "pendente": "mq_act2_05_fragment_of_memory"
+          },
+          {
+            "de": 30,
+            "ate": 35,
+            "dias": 4,
+            "recuos": 0,
+            "segundos": 91.8,
+            "pendente": "mq_act2_05_fragment_of_memory"
+          },
+          {
+            "de": 35,
+            "ate": 40,
+            "dias": 41,
+            "recuos": 6,
+            "segundos": 435,
+            "pendente": "mq_act2_05_fragment_of_memory"
+          },
+          {
+            "de": 40,
+            "ate": 45,
+            "dias": 9,
+            "recuos": 4,
+            "segundos": 156.5,
+            "pendente": "mq_act2_05_fragment_of_memory"
+          },
+          {
+            "de": 45,
+            "ate": 49,
+            "dias": 69,
+            "recuos": 7,
+            "segundos": 218.6,
+            "pendente": "mq_act2_05_fragment_of_memory"
+          },
+          {
+            "de": 49,
+            "ate": 50,
+            "dias": 3,
+            "recuos": 2,
+            "segundos": 160,
+            "pendente": "mq_act3_02_thrall_mercy"
+          },
+          {
+            "de": 50,
+            "ate": 55,
+            "dias": 6,
+            "recuos": 3,
+            "segundos": 173.2,
+            "pendente": "mq_act3_02_thrall_mercy"
+          },
+          {
+            "de": 55,
+            "ate": 60,
+            "dias": 33,
+            "recuos": 12,
+            "segundos": 446.1,
+            "pendente": "mq_act3_02_thrall_mercy"
+          },
+          {
+            "de": 60,
+            "ate": 65,
+            "dias": 92,
+            "recuos": 9,
+            "segundos": 380.2,
+            "pendente": "mq_act3_02_thrall_mercy"
+          },
+          {
+            "de": 65,
+            "ate": 70,
+            "dias": 36,
+            "recuos": 12,
+            "segundos": 407.4,
+            "pendente": "mq_act3_02_thrall_mercy"
+          },
+          {
+            "de": 70,
+            "ate": 74,
+            "dias": 14,
+            "recuos": 9,
+            "segundos": 330.4,
+            "pendente": "mq_act3_05_fragment_of_life"
+          },
+          {
+            "de": 74,
+            "ate": 75,
+            "dias": 1,
+            "recuos": 1,
+            "segundos": 67.7,
+            "pendente": "mq_act4_01_litany_complete"
+          },
+          {
+            "de": 75,
+            "ate": 79,
+            "dias": 10,
+            "recuos": 6,
+            "segundos": 186.6,
+            "pendente": "mq_act4_02_the_jailer"
+          },
+          {
+            "de": 79,
+            "ate": 80,
+            "dias": 3,
+            "recuos": 2,
+            "segundos": 235.6,
+            "pendente": "mq_act4_02_the_jailer"
+          },
+          {
+            "de": 80,
+            "ate": 85,
+            "dias": 17,
+            "recuos": 12,
+            "segundos": 369.4,
+            "pendente": "mq_act4_02_the_jailer"
+          },
+          {
+            "de": 85,
+            "ate": 90,
+            "dias": 17,
+            "recuos": 12,
+            "segundos": 288.9,
+            "pendente": "mq_act4_03_vel_karaum"
+          },
+          {
+            "de": 90,
+            "ate": 94,
+            "dias": 14,
+            "recuos": 11,
+            "segundos": 295.1,
+            "pendente": "mq_act4_03_vel_karaum"
+          },
+          {
+            "de": 94,
+            "ate": 95,
+            "dias": 0,
+            "recuos": 0,
+            "segundos": 0,
+            "pendente": "mq_act4_04_broken_remembrance"
+          },
+          {
+            "de": 95,
+            "ate": 100,
+            "dias": 16,
+            "recuos": 23,
+            "segundos": 375.3,
+            "pendente": "mq_act4_04_broken_remembrance"
+          },
+          {
+            "de": 100,
+            "ate": 101,
+            "dias": 5,
+            "recuos": 3,
+            "segundos": 290.3
+          }
+        ],
+        "maisDemorado": {
+          "de": 60,
+          "ate": 65,
+          "dias": 92,
+          "recuos": 9,
+          "segundos": 380.2,
+          "pendente": "mq_act3_02_thrall_mercy"
+        },
+        "maisRecuos": {
+          "de": 95,
+          "ate": 100,
+          "dias": 16,
+          "recuos": 23,
+          "segundos": 375.3,
+          "pendente": "mq_act4_04_broken_remembrance"
+        },
+        "maisCombate": {
+          "de": 55,
+          "ate": 60,
+          "dias": 33,
+          "recuos": 12,
+          "segundos": 446.1,
+          "pendente": "mq_act3_02_thrall_mercy"
+        },
+        "maiorIntervalo": {
+          "missao": "A Misericordia do Servo",
+          "dias": 181
+        },
+        "bloqueio": null
+      },
+      "diasCultivo": 265,
+      "ciclosCultivo": 7
+    },
+    {
+      "perfil": "equilibrado",
+      "classe": "arqueiro",
+      "mundo": 713,
+      "final": "protect",
+      "derrotas": 0,
+      "recuos": 150,
+      "marcos": [
+        {
+          "andar": 5,
+          "dia": 69,
+          "nivel": 4,
+          "ouro": 2432,
+          "proxima": "mq_act1_04_guardiao_da_agua",
+          "segundosCombate": 121.6,
+          "recuos": 0,
+          "arma": "weapon_bow_steel"
+        },
+        {
+          "andar": 10,
+          "dia": 73,
+          "nivel": 7,
+          "ouro": 2409,
+          "proxima": "mq_act1_05_fragmento_da_agua",
+          "segundosCombate": 164.4,
+          "recuos": 0,
+          "arma": "weapon_bow_steel"
+        },
+        {
+          "andar": 15,
+          "dia": 79,
+          "nivel": 10,
+          "ouro": 2130,
+          "proxima": "mq_act1_05_fragmento_da_agua",
+          "segundosCombate": 304.2,
+          "recuos": 2,
+          "arma": "weapon_bow_steel"
+        },
+        {
+          "andar": 19,
+          "dia": 90,
+          "nivel": 13,
+          "ouro": 1784,
+          "proxima": "mq_act1_05_fragmento_da_agua",
+          "segundosCombate": 412.6,
+          "recuos": 3,
+          "arma": "weapon_bow_steel"
+        },
+        {
+          "andar": 20,
+          "dia": 92,
+          "nivel": 14,
+          "ouro": 1680,
+          "proxima": "mq_act2_01_records_of_silver",
+          "segundosCombate": 558.3,
+          "recuos": 3,
+          "arma": "weapon_bow_steel"
+        },
+        {
+          "andar": 25,
+          "dia": 100,
+          "nivel": 18,
+          "ouro": 1208,
+          "proxima": "mq_act2_01_records_of_silver",
+          "segundosCombate": 726.3,
+          "recuos": 7,
+          "arma": "weapon_bow_steel"
+        },
+        {
+          "andar": 30,
+          "dia": 107,
+          "nivel": 22,
+          "ouro": 1634,
+          "proxima": "mq_act2_03_song_below",
+          "segundosCombate": 1036.4,
+          "recuos": 10,
+          "arma": "weapon_bow_steel"
+        },
+        {
+          "andar": 35,
+          "dia": 116,
+          "nivel": 25,
+          "ouro": 1461,
+          "proxima": "mq_act2_05_fragment_of_memory",
+          "segundosCombate": 1151.4,
+          "recuos": 14,
+          "arma": "weapon_bow_steel"
+        },
+        {
+          "andar": 40,
+          "dia": 129,
+          "nivel": 29,
+          "ouro": 1607,
+          "proxima": "mq_act2_05_fragment_of_memory",
+          "segundosCombate": 1553.3,
+          "recuos": 22,
+          "arma": "weapon_bow_steel"
+        },
+        {
+          "andar": 45,
+          "dia": 139,
+          "nivel": 33,
+          "ouro": 890,
+          "proxima": "mq_act2_05_fragment_of_memory",
+          "segundosCombate": 1813.1,
+          "recuos": 30,
+          "arma": "weapon_bow_steel"
+        },
+        {
+          "andar": 49,
+          "dia": 167,
+          "nivel": 36,
+          "ouro": 940,
+          "proxima": "mq_act2_05_fragment_of_memory",
+          "segundosCombate": 2024.7,
+          "recuos": 36,
+          "arma": "weapon_bow_steel"
+        },
+        {
+          "andar": 50,
+          "dia": 186,
+          "nivel": 37,
+          "ouro": 1435,
+          "proxima": "mq_act3_02_thrall_mercy",
+          "segundosCombate": 2162.4,
+          "recuos": 39,
+          "arma": "weapon_bow_steel"
+        },
+        {
+          "andar": 55,
+          "dia": 192,
+          "nivel": 40,
+          "ouro": 1379,
+          "proxima": "mq_act3_02_thrall_mercy",
+          "segundosCombate": 2294.5,
+          "recuos": 41,
+          "arma": "weapon_bow_steel"
+        },
+        {
+          "andar": 60,
+          "dia": 208,
+          "nivel": 44,
+          "ouro": 608,
+          "proxima": "mq_act3_02_thrall_mercy",
+          "segundosCombate": 2831,
+          "recuos": 51,
+          "arma": "weapon_bow_steel"
+        },
+        {
+          "andar": 65,
+          "dia": 263,
+          "nivel": 48,
+          "ouro": 684,
+          "proxima": "mq_act3_02_thrall_mercy",
+          "segundosCombate": 3091.4,
+          "recuos": 57,
+          "arma": "weapon_bow_steel"
+        },
+        {
+          "andar": 70,
+          "dia": 350,
+          "nivel": 52,
+          "ouro": 673,
+          "proxima": "mq_act3_02_thrall_mercy",
+          "segundosCombate": 3720.5,
+          "recuos": 71,
+          "arma": "weapon_bow_steel"
+        },
+        {
+          "andar": 74,
+          "dia": 360,
+          "nivel": 55,
+          "ouro": 2188,
+          "proxima": "mq_act3_05_fragment_of_life",
+          "segundosCombate": 3944.8,
+          "recuos": 75,
+          "arma": "weapon_bow_steel"
+        },
+        {
+          "andar": 75,
+          "dia": 360,
+          "nivel": 55,
+          "ouro": 2257,
+          "proxima": "mq_act4_01_litany_complete",
+          "segundosCombate": 3972.1,
+          "recuos": 75,
+          "arma": "weapon_bow_steel"
+        },
+        {
+          "andar": 79,
+          "dia": 370,
+          "nivel": 58,
+          "ouro": 2892,
+          "proxima": "mq_act4_02_the_jailer",
+          "segundosCombate": 4187.7,
+          "recuos": 81,
+          "arma": "weapon_bow_steel"
+        },
+        {
+          "andar": 80,
+          "dia": 376,
+          "nivel": 59,
+          "ouro": 2768,
+          "proxima": "mq_act4_02_the_jailer",
+          "segundosCombate": 4367.1,
+          "recuos": 86,
+          "arma": "weapon_bow_steel"
+        },
+        {
+          "andar": 85,
+          "dia": 390,
+          "nivel": 63,
+          "ouro": 2588,
+          "proxima": "mq_act4_02_the_jailer",
+          "segundosCombate": 4732.3,
+          "recuos": 95,
+          "arma": "weapon_bow_steel"
+        },
+        {
+          "andar": 90,
+          "dia": 406,
+          "nivel": 67,
+          "ouro": 3843,
+          "proxima": "mq_act4_03_vel_karaum",
+          "segundosCombate": 5058.3,
+          "recuos": 107,
+          "arma": "weapon_bow_steel"
+        },
+        {
+          "andar": 94,
+          "dia": 420,
+          "nivel": 70,
+          "ouro": 3500,
+          "proxima": "mq_act4_03_vel_karaum",
+          "segundosCombate": 5326.3,
+          "recuos": 120,
+          "arma": "weapon_bow_steel"
+        },
+        {
+          "andar": 95,
+          "dia": 420,
+          "nivel": 70,
+          "ouro": 3680,
+          "proxima": "mq_act4_04_broken_remembrance",
+          "segundosCombate": 5326.3,
+          "recuos": 120,
+          "arma": "weapon_bow_steel"
+        },
+        {
+          "andar": 100,
+          "dia": 437,
+          "nivel": 74,
+          "ouro": 6013,
+          "proxima": "mq_act4_04_broken_remembrance",
+          "segundosCombate": 5679.3,
+          "recuos": 141,
+          "arma": "weapon_bow_steel"
+        },
+        {
+          "andar": 101,
+          "dia": 446,
+          "nivel": 76,
+          "ouro": 5141,
+          "segundosCombate": 5961.4,
+          "recuos": 150,
+          "arma": "weapon_bow_steel"
+        }
+      ],
+      "vitoria": true,
+      "segundosCombate": 5961.4,
+      "flechas": 2712,
+      "pocoes": 496,
+      "habilidades": {
+        "D01": 310,
+        "D03": 34,
+        "D06": 65,
+        "D10": 222,
+        "D05": 20,
+        "D20": 194,
+        "D24": 124
+      },
+      "encontros": 610,
+      "municao": {
+        "variante": "soltura",
+        "lote": 20,
+        "compradas": 2810,
+        "ouroGasto": 5620,
+        "disparadas": 2712,
+        "nativas": 0,
+        "recolhidas": 0
+      },
+      "diagnostico": {
+        "guardas": 8385,
+        "passosGuarda": 8931,
+        "esquivas": 672,
+        "passosSemVigor": 31538,
+        "d03ComAbertura": 3,
+        "motivos": {
+          "vida": 143,
+          "tempo": 7
+        },
+        "zerado": {
+          "vida": 97,
+          "tempo": 1
+        },
+        "tempoComEspera": 7,
+        "canceladosPorDefesa": 1379
+      },
+      "persistencia": {
+        "andares": 101,
+        "guardioes": [
+          "boss_vel_karaum",
+          "boss_cindrathel",
+          "boss_archivist_of_silence"
+        ],
+        "servos": 3,
+        "veredito": "prison",
+        "entregas": [
+          {
+            "nome": "Cartas de Cindar’s Hope",
+            "dia": 62
+          },
+          {
+            "nome": "A Fonte Adormecida",
+            "dia": 62
+          },
+          {
+            "nome": "Registros Perdidos",
+            "dia": 62
+          },
+          {
+            "nome": "O Eco da Água",
+            "dia": 69
+          },
+          {
+            "nome": "O Guardião da Água",
+            "dia": 73
+          },
+          {
+            "nome": "O Fragmento da Água",
+            "dia": 92
+          },
+          {
+            "nome": "Registros de Prata",
+            "dia": 107
+          },
+          {
+            "nome": "O Visitante Velado",
+            "dia": 107
+          },
+          {
+            "nome": "A Canção Embaixo",
+            "dia": 116
+          },
+          {
+            "nome": "O Portao de Gelo",
+            "dia": 116
+          },
+          {
+            "nome": "O Fragmento da Memória",
+            "dia": 186
+          },
+          {
+            "nome": "O Livro-Razao da Pedra Negra",
+            "dia": 186
+          },
+          {
+            "nome": "A Misericordia do Servo",
+            "dia": 360
+          },
+          {
+            "nome": "O Sacerdote Silencioso",
+            "dia": 360
+          },
+          {
+            "nome": "O Guardião do Silêncio",
+            "dia": 360
+          },
+          {
+            "nome": "O Fragmento da Vida",
+            "dia": 360
+          },
+          {
+            "nome": "A Litania Completa",
+            "dia": 370
+          },
+          {
+            "nome": "O Carcereiro",
+            "dia": 406
+          },
+          {
+            "nome": "Vel-Karaum",
+            "dia": 420
+          },
+          {
+            "nome": "Lembranca Quebrada",
+            "dia": 446
+          },
+          {
+            "nome": "A Última Pergunta da Fonte",
+            "dia": 446
+          }
+        ]
+      },
+      "fim": "Fonte · protect",
+      "andar": 101,
+      "dia": 446,
+      "ouro": 5141,
+      "nivel": 76,
+      "arma": "weapon_bow_steel",
+      "abates": 637,
+      "fragmentos": [
+        "water",
+        "memory",
+        "life",
+        "hope"
+      ],
+      "missoes": 21,
+      "amizades": {
+        "npc_dagna": 10,
+        "npc_corvus": 6,
+        "npc_thalindra": 3,
+        "npc_maelor": 1,
+        "npc_liora": 1,
+        "npc_yael": 1,
+        "npc_tibbet": 1,
+        "npc_savra": 1
+      },
+      "jornada": {
+        "trechos": [
+          {
+            "de": 1,
+            "ate": 5,
+            "dias": 68,
+            "recuos": 0,
+            "segundos": 121.6,
+            "pendente": "mq_act1_04_guardiao_da_agua"
+          },
+          {
+            "de": 5,
+            "ate": 10,
+            "dias": 4,
+            "recuos": 0,
+            "segundos": 42.8,
+            "pendente": "mq_act1_05_fragmento_da_agua"
+          },
+          {
+            "de": 10,
+            "ate": 15,
+            "dias": 6,
+            "recuos": 2,
+            "segundos": 139.8,
+            "pendente": "mq_act1_05_fragmento_da_agua"
+          },
+          {
+            "de": 15,
+            "ate": 19,
+            "dias": 11,
+            "recuos": 1,
+            "segundos": 108.4,
+            "pendente": "mq_act1_05_fragmento_da_agua"
+          },
+          {
+            "de": 19,
+            "ate": 20,
+            "dias": 2,
+            "recuos": 0,
+            "segundos": 145.7,
+            "pendente": "mq_act2_01_records_of_silver"
+          },
+          {
+            "de": 20,
+            "ate": 25,
+            "dias": 8,
+            "recuos": 4,
+            "segundos": 168,
+            "pendente": "mq_act2_01_records_of_silver"
+          },
+          {
+            "de": 25,
+            "ate": 30,
+            "dias": 7,
+            "recuos": 3,
+            "segundos": 310.1,
+            "pendente": "mq_act2_03_song_below"
+          },
+          {
+            "de": 30,
+            "ate": 35,
+            "dias": 9,
+            "recuos": 4,
+            "segundos": 115,
+            "pendente": "mq_act2_05_fragment_of_memory"
+          },
+          {
+            "de": 35,
+            "ate": 40,
+            "dias": 13,
+            "recuos": 8,
+            "segundos": 401.9,
+            "pendente": "mq_act2_05_fragment_of_memory"
+          },
+          {
+            "de": 40,
+            "ate": 45,
+            "dias": 10,
+            "recuos": 8,
+            "segundos": 259.8,
+            "pendente": "mq_act2_05_fragment_of_memory"
+          },
+          {
+            "de": 45,
+            "ate": 49,
+            "dias": 28,
+            "recuos": 6,
+            "segundos": 211.6,
+            "pendente": "mq_act2_05_fragment_of_memory"
+          },
+          {
+            "de": 49,
+            "ate": 50,
+            "dias": 19,
+            "recuos": 3,
+            "segundos": 137.7,
+            "pendente": "mq_act3_02_thrall_mercy"
+          },
+          {
+            "de": 50,
+            "ate": 55,
+            "dias": 6,
+            "recuos": 2,
+            "segundos": 132.1,
+            "pendente": "mq_act3_02_thrall_mercy"
+          },
+          {
+            "de": 55,
+            "ate": 60,
+            "dias": 16,
+            "recuos": 10,
+            "segundos": 536.5,
+            "pendente": "mq_act3_02_thrall_mercy"
+          },
+          {
+            "de": 60,
+            "ate": 65,
+            "dias": 55,
+            "recuos": 6,
+            "segundos": 260.4,
+            "pendente": "mq_act3_02_thrall_mercy"
+          },
+          {
+            "de": 65,
+            "ate": 70,
+            "dias": 87,
+            "recuos": 14,
+            "segundos": 629.1,
+            "pendente": "mq_act3_02_thrall_mercy"
+          },
+          {
+            "de": 70,
+            "ate": 74,
+            "dias": 10,
+            "recuos": 4,
+            "segundos": 224.3,
+            "pendente": "mq_act3_05_fragment_of_life"
+          },
+          {
+            "de": 74,
+            "ate": 75,
+            "dias": 0,
+            "recuos": 0,
+            "segundos": 27.3,
+            "pendente": "mq_act4_01_litany_complete"
+          },
+          {
+            "de": 75,
+            "ate": 79,
+            "dias": 10,
+            "recuos": 6,
+            "segundos": 215.6,
+            "pendente": "mq_act4_02_the_jailer"
+          },
+          {
+            "de": 79,
+            "ate": 80,
+            "dias": 6,
+            "recuos": 5,
+            "segundos": 179.4,
+            "pendente": "mq_act4_02_the_jailer"
+          },
+          {
+            "de": 80,
+            "ate": 85,
+            "dias": 14,
+            "recuos": 9,
+            "segundos": 365.2,
+            "pendente": "mq_act4_02_the_jailer"
+          },
+          {
+            "de": 85,
+            "ate": 90,
+            "dias": 16,
+            "recuos": 12,
+            "segundos": 326,
+            "pendente": "mq_act4_03_vel_karaum"
+          },
+          {
+            "de": 90,
+            "ate": 94,
+            "dias": 14,
+            "recuos": 13,
+            "segundos": 268,
+            "pendente": "mq_act4_03_vel_karaum"
+          },
+          {
+            "de": 94,
+            "ate": 95,
+            "dias": 0,
+            "recuos": 0,
+            "segundos": 0,
+            "pendente": "mq_act4_04_broken_remembrance"
+          },
+          {
+            "de": 95,
+            "ate": 100,
+            "dias": 17,
+            "recuos": 21,
+            "segundos": 353,
+            "pendente": "mq_act4_04_broken_remembrance"
+          },
+          {
+            "de": 100,
+            "ate": 101,
+            "dias": 9,
+            "recuos": 9,
+            "segundos": 282.1
+          }
+        ],
+        "maisDemorado": {
+          "de": 65,
+          "ate": 70,
+          "dias": 87,
+          "recuos": 14,
+          "segundos": 629.1,
+          "pendente": "mq_act3_02_thrall_mercy"
+        },
+        "maisRecuos": {
+          "de": 95,
+          "ate": 100,
+          "dias": 17,
+          "recuos": 21,
+          "segundos": 353,
+          "pendente": "mq_act4_04_broken_remembrance"
+        },
+        "maisCombate": {
+          "de": 65,
+          "ate": 70,
+          "dias": 87,
+          "recuos": 14,
+          "segundos": 629.1,
+          "pendente": "mq_act3_02_thrall_mercy"
+        },
+        "maiorIntervalo": {
+          "missao": "A Misericordia do Servo",
+          "dias": 174
+        },
+        "bloqueio": null
+      },
+      "diasCultivo": 207,
+      "ciclosCultivo": 7
+    },
+    {
+      "perfil": "equilibrado",
+      "classe": "arqueiro",
+      "mundo": 987,
+      "final": "protect",
+      "derrotas": 0,
+      "recuos": 137,
+      "marcos": [
+        {
+          "andar": 5,
+          "dia": 69,
+          "nivel": 4,
+          "ouro": 2270,
+          "proxima": "mq_act1_04_guardiao_da_agua",
+          "segundosCombate": 171.6,
+          "recuos": 1,
+          "arma": "weapon_bow_steel"
+        },
+        {
+          "andar": 10,
+          "dia": 73,
+          "nivel": 7,
+          "ouro": 2149,
+          "proxima": "mq_act1_05_fragmento_da_agua",
+          "segundosCombate": 285.1,
+          "recuos": 1,
+          "arma": "weapon_bow_steel"
+        },
+        {
+          "andar": 15,
+          "dia": 79,
+          "nivel": 10,
+          "ouro": 1723,
+          "proxima": "mq_act1_05_fragmento_da_agua",
+          "segundosCombate": 436,
+          "recuos": 3,
+          "arma": "weapon_bow_steel"
+        },
+        {
+          "andar": 19,
+          "dia": 90,
+          "nivel": 13,
+          "ouro": 1422,
+          "proxima": "mq_act1_05_fragmento_da_agua",
+          "segundosCombate": 529.2,
+          "recuos": 5,
+          "arma": "weapon_bow_steel"
+        },
+        {
+          "andar": 20,
+          "dia": 92,
+          "nivel": 14,
+          "ouro": 1009,
+          "proxima": "mq_act2_01_records_of_silver",
+          "segundosCombate": 640.7,
+          "recuos": 6,
+          "arma": "weapon_bow_steel"
+        },
+        {
+          "andar": 25,
+          "dia": 100,
+          "nivel": 18,
+          "ouro": 597,
+          "proxima": "mq_act2_01_records_of_silver",
+          "segundosCombate": 733.1,
+          "recuos": 8,
+          "arma": "weapon_bow_steel"
+        },
+        {
+          "andar": 30,
+          "dia": 113,
+          "nivel": 22,
+          "ouro": 374,
+          "proxima": "mq_act2_03_song_below",
+          "segundosCombate": 1031.8,
+          "recuos": 17,
+          "arma": "weapon_bow_steel"
+        },
+        {
+          "andar": 35,
+          "dia": 119,
+          "nivel": 25,
+          "ouro": 469,
+          "proxima": "mq_act2_05_fragment_of_memory",
+          "segundosCombate": 1105,
+          "recuos": 18,
+          "arma": "weapon_bow_steel"
+        },
+        {
+          "andar": 40,
+          "dia": 160,
+          "nivel": 29,
+          "ouro": 1810,
+          "proxima": "mq_act2_05_fragment_of_memory",
+          "segundosCombate": 1329.1,
+          "recuos": 22,
+          "arma": "weapon_bow_steel"
+        },
+        {
+          "andar": 45,
+          "dia": 167,
+          "nivel": 33,
+          "ouro": 1566,
+          "proxima": "mq_act2_05_fragment_of_memory",
+          "segundosCombate": 1500.2,
+          "recuos": 24,
+          "arma": "weapon_bow_steel"
+        },
+        {
+          "andar": 49,
+          "dia": 178,
+          "nivel": 36,
+          "ouro": 764,
+          "proxima": "mq_act2_05_fragment_of_memory",
+          "segundosCombate": 1716.9,
+          "recuos": 31,
+          "arma": "weapon_bow_steel"
+        },
+        {
+          "andar": 50,
+          "dia": 235,
+          "nivel": 37,
+          "ouro": 392,
+          "proxima": "mq_act3_02_thrall_mercy",
+          "segundosCombate": 1956.8,
+          "recuos": 36,
+          "arma": "weapon_bow_steel"
+        },
+        {
+          "andar": 55,
+          "dia": 261,
+          "nivel": 40,
+          "ouro": 495,
+          "proxima": "mq_act3_02_thrall_mercy",
+          "segundosCombate": 2184.3,
+          "recuos": 43,
+          "arma": "weapon_bow_steel"
+        },
+        {
+          "andar": 60,
+          "dia": 295,
+          "nivel": 44,
+          "ouro": 1504,
+          "proxima": "mq_act3_02_thrall_mercy",
+          "segundosCombate": 2512.9,
+          "recuos": 44,
+          "arma": "weapon_bow_steel"
+        },
+        {
+          "andar": 65,
+          "dia": 362,
+          "nivel": 48,
+          "ouro": 1911,
+          "proxima": "mq_act3_02_thrall_mercy",
+          "segundosCombate": 2791.7,
+          "recuos": 48,
+          "arma": "weapon_bow_steel"
+        },
+        {
+          "andar": 70,
+          "dia": 402,
+          "nivel": 52,
+          "ouro": 769,
+          "proxima": "mq_act3_02_thrall_mercy",
+          "segundosCombate": 3294.7,
+          "recuos": 62,
+          "arma": "weapon_bow_steel"
+        },
+        {
+          "andar": 74,
+          "dia": 413,
+          "nivel": 55,
+          "ouro": 1963,
+          "proxima": "mq_act3_05_fragment_of_life",
+          "segundosCombate": 3498.8,
+          "recuos": 66,
+          "arma": "weapon_bow_steel"
+        },
+        {
+          "andar": 75,
+          "dia": 416,
+          "nivel": 55,
+          "ouro": 1502,
+          "proxima": "mq_act4_01_litany_complete",
+          "segundosCombate": 3660.9,
+          "recuos": 69,
+          "arma": "weapon_bow_steel"
+        },
+        {
+          "andar": 79,
+          "dia": 425,
+          "nivel": 58,
+          "ouro": 1671,
+          "proxima": "mq_act4_02_the_jailer",
+          "segundosCombate": 3904.1,
+          "recuos": 75,
+          "arma": "weapon_bow_steel"
+        },
+        {
+          "andar": 80,
+          "dia": 432,
+          "nivel": 59,
+          "ouro": 1149,
+          "proxima": "mq_act4_02_the_jailer",
+          "segundosCombate": 4081.4,
+          "recuos": 81,
+          "arma": "weapon_bow_steel"
+        },
+        {
+          "andar": 85,
+          "dia": 446,
+          "nivel": 63,
+          "ouro": 1927,
+          "proxima": "mq_act4_02_the_jailer",
+          "segundosCombate": 4395.8,
+          "recuos": 86,
+          "arma": "weapon_bow_steel"
+        },
+        {
+          "andar": 90,
+          "dia": 471,
+          "nivel": 67,
+          "ouro": 2693,
+          "proxima": "mq_act4_03_vel_karaum",
+          "segundosCombate": 4806.3,
+          "recuos": 106,
+          "arma": "weapon_bow_steel"
+        },
+        {
+          "andar": 94,
+          "dia": 484,
+          "nivel": 70,
+          "ouro": 2760,
+          "proxima": "mq_act4_03_vel_karaum",
+          "segundosCombate": 5112.5,
+          "recuos": 115,
+          "arma": "weapon_bow_steel"
+        },
+        {
+          "andar": 95,
+          "dia": 484,
+          "nivel": 70,
+          "ouro": 2940,
+          "proxima": "mq_act4_04_broken_remembrance",
+          "segundosCombate": 5112.5,
+          "recuos": 115,
+          "arma": "weapon_bow_steel"
+        },
+        {
+          "andar": 100,
+          "dia": 499,
+          "nivel": 74,
+          "ouro": 5748,
+          "proxima": "mq_act4_04_broken_remembrance",
+          "segundosCombate": 5444.2,
+          "recuos": 133,
+          "arma": "weapon_bow_steel"
+        },
+        {
+          "andar": 101,
+          "dia": 504,
+          "nivel": 76,
+          "ouro": 5678,
+          "segundosCombate": 5663.5,
+          "recuos": 137,
+          "arma": "weapon_bow_steel"
+        }
+      ],
+      "vitoria": true,
+      "segundosCombate": 5663.5,
+      "flechas": 2609,
+      "pocoes": 501,
+      "habilidades": {
+        "D01": 317,
+        "D03": 32,
+        "D06": 70,
+        "D10": 240,
+        "D05": 18,
+        "D20": 196,
+        "D24": 121
+      },
+      "encontros": 599,
+      "municao": {
+        "variante": "soltura",
+        "lote": 20,
+        "compradas": 2700,
+        "ouroGasto": 5400,
+        "disparadas": 2609,
+        "nativas": 0,
+        "recolhidas": 0
+      },
+      "diagnostico": {
+        "guardas": 8008,
+        "passosGuarda": 8581,
+        "esquivas": 662,
+        "passosSemVigor": 28434,
+        "d03ComAbertura": 5,
+        "motivos": {
+          "tempo": 8,
+          "vida": 129
+        },
+        "zerado": {
+          "vida": 87
+        },
+        "tempoComEspera": 6,
+        "canceladosPorDefesa": 1340
+      },
+      "persistencia": {
+        "andares": 101,
+        "guardioes": [
+          "boss_vel_karaum",
+          "boss_cindrathel",
+          "boss_archivist_of_silence"
+        ],
+        "servos": 3,
+        "veredito": "prison",
+        "entregas": [
+          {
+            "nome": "Cartas de Cindar’s Hope",
+            "dia": 62
+          },
+          {
+            "nome": "A Fonte Adormecida",
+            "dia": 62
+          },
+          {
+            "nome": "Registros Perdidos",
+            "dia": 62
+          },
+          {
+            "nome": "O Eco da Água",
+            "dia": 69
+          },
+          {
+            "nome": "O Guardião da Água",
+            "dia": 73
+          },
+          {
+            "nome": "O Fragmento da Água",
+            "dia": 92
+          },
+          {
+            "nome": "Registros de Prata",
+            "dia": 113
+          },
+          {
+            "nome": "O Visitante Velado",
+            "dia": 113
+          },
+          {
+            "nome": "A Canção Embaixo",
+            "dia": 119
+          },
+          {
+            "nome": "O Portao de Gelo",
+            "dia": 119
+          },
+          {
+            "nome": "O Fragmento da Memória",
+            "dia": 235
+          },
+          {
+            "nome": "O Livro-Razao da Pedra Negra",
+            "dia": 235
+          },
+          {
+            "nome": "A Misericordia do Servo",
+            "dia": 413
+          },
+          {
+            "nome": "O Sacerdote Silencioso",
+            "dia": 413
+          },
+          {
+            "nome": "O Guardião do Silêncio",
+            "dia": 413
+          },
+          {
+            "nome": "O Fragmento da Vida",
+            "dia": 416
+          },
+          {
+            "nome": "A Litania Completa",
+            "dia": 425
+          },
+          {
+            "nome": "O Carcereiro",
+            "dia": 471
+          },
+          {
+            "nome": "Vel-Karaum",
+            "dia": 484
+          },
+          {
+            "nome": "Lembranca Quebrada",
+            "dia": 504
+          },
+          {
+            "nome": "A Última Pergunta da Fonte",
+            "dia": 504
+          }
+        ]
+      },
+      "fim": "Fonte · protect",
+      "andar": 101,
+      "dia": 504,
+      "ouro": 5678,
+      "nivel": 76,
+      "arma": "weapon_bow_steel",
+      "abates": 663,
+      "fragmentos": [
+        "water",
+        "memory",
+        "life",
+        "hope"
+      ],
+      "missoes": 21,
+      "amizades": {
+        "npc_dagna": 10,
+        "npc_corvus": 7,
+        "npc_thalindra": 3,
+        "npc_maelor": 1,
+        "npc_liora": 1,
+        "npc_yael": 1,
+        "npc_tibbet": 1,
+        "npc_savra": 1
+      },
+      "jornada": {
+        "trechos": [
+          {
+            "de": 1,
+            "ate": 5,
+            "dias": 68,
+            "recuos": 1,
+            "segundos": 171.6,
+            "pendente": "mq_act1_04_guardiao_da_agua"
+          },
+          {
+            "de": 5,
+            "ate": 10,
+            "dias": 4,
+            "recuos": 0,
+            "segundos": 113.5,
+            "pendente": "mq_act1_05_fragmento_da_agua"
+          },
+          {
+            "de": 10,
+            "ate": 15,
+            "dias": 6,
+            "recuos": 2,
+            "segundos": 150.9,
+            "pendente": "mq_act1_05_fragmento_da_agua"
+          },
+          {
+            "de": 15,
+            "ate": 19,
+            "dias": 11,
+            "recuos": 2,
+            "segundos": 93.2,
+            "pendente": "mq_act1_05_fragmento_da_agua"
+          },
+          {
+            "de": 19,
+            "ate": 20,
+            "dias": 2,
+            "recuos": 1,
+            "segundos": 111.5,
+            "pendente": "mq_act2_01_records_of_silver"
+          },
+          {
+            "de": 20,
+            "ate": 25,
+            "dias": 8,
+            "recuos": 2,
+            "segundos": 92.4,
+            "pendente": "mq_act2_01_records_of_silver"
+          },
+          {
+            "de": 25,
+            "ate": 30,
+            "dias": 13,
+            "recuos": 9,
+            "segundos": 298.7,
+            "pendente": "mq_act2_03_song_below"
+          },
+          {
+            "de": 30,
+            "ate": 35,
+            "dias": 6,
+            "recuos": 1,
+            "segundos": 73.2,
+            "pendente": "mq_act2_05_fragment_of_memory"
+          },
+          {
+            "de": 35,
+            "ate": 40,
+            "dias": 41,
+            "recuos": 4,
+            "segundos": 224.1,
+            "pendente": "mq_act2_05_fragment_of_memory"
+          },
+          {
+            "de": 40,
+            "ate": 45,
+            "dias": 7,
+            "recuos": 2,
+            "segundos": 171.1,
+            "pendente": "mq_act2_05_fragment_of_memory"
+          },
+          {
+            "de": 45,
+            "ate": 49,
+            "dias": 11,
+            "recuos": 7,
+            "segundos": 216.7,
+            "pendente": "mq_act2_05_fragment_of_memory"
+          },
+          {
+            "de": 49,
+            "ate": 50,
+            "dias": 57,
+            "recuos": 5,
+            "segundos": 239.9,
+            "pendente": "mq_act3_02_thrall_mercy"
+          },
+          {
+            "de": 50,
+            "ate": 55,
+            "dias": 26,
+            "recuos": 7,
+            "segundos": 227.5,
+            "pendente": "mq_act3_02_thrall_mercy"
+          },
+          {
+            "de": 55,
+            "ate": 60,
+            "dias": 34,
+            "recuos": 1,
+            "segundos": 328.6,
+            "pendente": "mq_act3_02_thrall_mercy"
+          },
+          {
+            "de": 60,
+            "ate": 65,
+            "dias": 67,
+            "recuos": 4,
+            "segundos": 278.8,
+            "pendente": "mq_act3_02_thrall_mercy"
+          },
+          {
+            "de": 65,
+            "ate": 70,
+            "dias": 40,
+            "recuos": 14,
+            "segundos": 503,
+            "pendente": "mq_act3_02_thrall_mercy"
+          },
+          {
+            "de": 70,
+            "ate": 74,
+            "dias": 11,
+            "recuos": 4,
+            "segundos": 204.1,
+            "pendente": "mq_act3_05_fragment_of_life"
+          },
+          {
+            "de": 74,
+            "ate": 75,
+            "dias": 3,
+            "recuos": 3,
+            "segundos": 162.1,
+            "pendente": "mq_act4_01_litany_complete"
+          },
+          {
+            "de": 75,
+            "ate": 79,
+            "dias": 9,
+            "recuos": 6,
+            "segundos": 243.2,
+            "pendente": "mq_act4_02_the_jailer"
+          },
+          {
+            "de": 79,
+            "ate": 80,
+            "dias": 7,
+            "recuos": 6,
+            "segundos": 177.3,
+            "pendente": "mq_act4_02_the_jailer"
+          },
+          {
+            "de": 80,
+            "ate": 85,
+            "dias": 14,
+            "recuos": 5,
+            "segundos": 314.4,
+            "pendente": "mq_act4_02_the_jailer"
+          },
+          {
+            "de": 85,
+            "ate": 90,
+            "dias": 25,
+            "recuos": 20,
+            "segundos": 410.5,
+            "pendente": "mq_act4_03_vel_karaum"
+          },
+          {
+            "de": 90,
+            "ate": 94,
+            "dias": 13,
+            "recuos": 9,
+            "segundos": 306.2,
+            "pendente": "mq_act4_03_vel_karaum"
+          },
+          {
+            "de": 94,
+            "ate": 95,
+            "dias": 0,
+            "recuos": 0,
+            "segundos": 0,
+            "pendente": "mq_act4_04_broken_remembrance"
+          },
+          {
+            "de": 95,
+            "ate": 100,
+            "dias": 15,
+            "recuos": 18,
+            "segundos": 331.7,
+            "pendente": "mq_act4_04_broken_remembrance"
+          },
+          {
+            "de": 100,
+            "ate": 101,
+            "dias": 5,
+            "recuos": 4,
+            "segundos": 219.3
+          }
+        ],
+        "maisDemorado": {
+          "de": 1,
+          "ate": 5,
+          "dias": 68,
+          "recuos": 1,
+          "segundos": 171.6,
+          "pendente": "mq_act1_04_guardiao_da_agua"
+        },
+        "maisRecuos": {
+          "de": 85,
+          "ate": 90,
+          "dias": 25,
+          "recuos": 20,
+          "segundos": 410.5,
+          "pendente": "mq_act4_03_vel_karaum"
+        },
+        "maisCombate": {
+          "de": 65,
+          "ate": 70,
+          "dias": 40,
+          "recuos": 14,
+          "segundos": 503,
+          "pendente": "mq_act3_02_thrall_mercy"
+        },
+        "maiorIntervalo": {
+          "missao": "A Misericordia do Servo",
+          "dias": 178
+        },
+        "bloqueio": null
+      },
+      "diasCultivo": 260,
+      "ciclosCultivo": 7
+    },
+    {
+      "perfil": "equilibrado",
+      "classe": "arqueiro",
+      "mundo": 1321,
+      "final": "protect",
+      "derrotas": 0,
+      "recuos": 116,
+      "marcos": [
+        {
+          "andar": 5,
+          "dia": 68,
+          "nivel": 4,
+          "ouro": 2344,
+          "proxima": "mq_act1_04_guardiao_da_agua",
+          "segundosCombate": 82.8,
+          "recuos": 0,
+          "arma": "weapon_bow_steel"
+        },
+        {
+          "andar": 10,
+          "dia": 71,
+          "nivel": 7,
+          "ouro": 1985,
+          "proxima": "mq_act1_05_fragmento_da_agua",
+          "segundosCombate": 208.4,
+          "recuos": 0,
+          "arma": "weapon_bow_steel"
+        },
+        {
+          "andar": 15,
+          "dia": 77,
+          "nivel": 10,
+          "ouro": 1634,
+          "proxima": "mq_act1_05_fragmento_da_agua",
+          "segundosCombate": 325.4,
+          "recuos": 2,
+          "arma": "weapon_bow_steel"
+        },
+        {
+          "andar": 19,
+          "dia": 90,
+          "nivel": 13,
+          "ouro": 1374,
+          "proxima": "mq_act1_05_fragmento_da_agua",
+          "segundosCombate": 408.9,
+          "recuos": 2,
+          "arma": "weapon_bow_steel"
+        },
+        {
+          "andar": 20,
+          "dia": 92,
+          "nivel": 14,
+          "ouro": 1213,
+          "proxima": "mq_act2_01_records_of_silver",
+          "segundosCombate": 523.2,
+          "recuos": 2,
+          "arma": "weapon_bow_steel"
+        },
+        {
+          "andar": 25,
+          "dia": 100,
+          "nivel": 18,
+          "ouro": 664,
+          "proxima": "mq_act2_01_records_of_silver",
+          "segundosCombate": 672.4,
+          "recuos": 6,
+          "arma": "weapon_bow_steel"
+        },
+        {
+          "andar": 30,
+          "dia": 138,
+          "nivel": 22,
+          "ouro": 1406,
+          "proxima": "mq_act2_03_song_below",
+          "segundosCombate": 989.6,
+          "recuos": 8,
+          "arma": "weapon_bow_steel"
+        },
+        {
+          "andar": 35,
+          "dia": 142,
+          "nivel": 25,
+          "ouro": 1127,
+          "proxima": "mq_act2_03_song_below",
+          "segundosCombate": 1081.1,
+          "recuos": 9,
+          "arma": "weapon_bow_steel"
+        },
+        {
+          "andar": 40,
+          "dia": 154,
+          "nivel": 29,
+          "ouro": 1552,
+          "proxima": "mq_act2_05_fragment_of_memory",
+          "segundosCombate": 1387.4,
+          "recuos": 16,
+          "arma": "weapon_bow_steel"
+        },
+        {
+          "andar": 45,
+          "dia": 163,
+          "nivel": 33,
+          "ouro": 691,
+          "proxima": "mq_act2_05_fragment_of_memory",
+          "segundosCombate": 1591.6,
+          "recuos": 21,
+          "arma": "weapon_bow_steel"
+        },
+        {
+          "andar": 49,
+          "dia": 232,
+          "nivel": 36,
+          "ouro": 1639,
+          "proxima": "mq_act2_05_fragment_of_memory",
+          "segundosCombate": 1737.9,
+          "recuos": 23,
+          "arma": "weapon_bow_steel"
+        },
+        {
+          "andar": 50,
+          "dia": 238,
+          "nivel": 37,
+          "ouro": 894,
+          "proxima": "mq_act3_02_thrall_mercy",
+          "segundosCombate": 1879.2,
+          "recuos": 27,
+          "arma": "weapon_bow_steel"
+        },
+        {
+          "andar": 55,
+          "dia": 272,
+          "nivel": 40,
+          "ouro": 1578,
+          "proxima": "mq_act3_02_thrall_mercy",
+          "segundosCombate": 2097.7,
+          "recuos": 34,
+          "arma": "weapon_bow_steel"
+        },
+        {
+          "andar": 60,
+          "dia": 344,
+          "nivel": 44,
+          "ouro": 1907,
+          "proxima": "mq_act3_02_thrall_mercy",
+          "segundosCombate": 2633.8,
+          "recuos": 45,
+          "arma": "weapon_bow_steel"
+        },
+        {
+          "andar": 65,
+          "dia": 354,
+          "nivel": 48,
+          "ouro": 551,
+          "proxima": "mq_act3_02_thrall_mercy",
+          "segundosCombate": 2944.8,
+          "recuos": 49,
+          "arma": "weapon_bow_steel"
+        },
+        {
+          "andar": 70,
+          "dia": 390,
+          "nivel": 52,
+          "ouro": 699,
+          "proxima": "mq_act3_02_thrall_mercy",
+          "segundosCombate": 3445.5,
+          "recuos": 56,
+          "arma": "weapon_bow_steel"
+        },
+        {
+          "andar": 74,
+          "dia": 401,
+          "nivel": 55,
+          "ouro": 2491,
+          "proxima": "mq_act3_05_fragment_of_life",
+          "segundosCombate": 3733.7,
+          "recuos": 60,
+          "arma": "weapon_bow_steel"
+        },
+        {
+          "andar": 75,
+          "dia": 403,
+          "nivel": 55,
+          "ouro": 2161,
+          "proxima": "mq_act4_01_litany_complete",
+          "segundosCombate": 3864.4,
+          "recuos": 62,
+          "arma": "weapon_bow_steel"
+        },
+        {
+          "andar": 79,
+          "dia": 413,
+          "nivel": 58,
+          "ouro": 1424,
+          "proxima": "mq_act4_02_the_jailer",
+          "segundosCombate": 4130.9,
+          "recuos": 68,
+          "arma": "weapon_bow_steel"
+        },
+        {
+          "andar": 80,
+          "dia": 474,
+          "nivel": 59,
+          "ouro": 2145,
+          "proxima": "mq_act4_02_the_jailer",
+          "segundosCombate": 4434.3,
+          "recuos": 70,
+          "arma": "weapon_bow_steel"
+        },
+        {
+          "andar": 85,
+          "dia": 484,
+          "nivel": 63,
+          "ouro": 2578,
+          "proxima": "mq_act4_02_the_jailer",
+          "segundosCombate": 4680.2,
+          "recuos": 75,
+          "arma": "weapon_bow_steel"
+        },
+        {
+          "andar": 90,
+          "dia": 505,
+          "nivel": 67,
+          "ouro": 3374,
+          "proxima": "mq_act4_03_vel_karaum",
+          "segundosCombate": 5038.4,
+          "recuos": 88,
+          "arma": "weapon_bow_steel"
+        },
+        {
+          "andar": 94,
+          "dia": 519,
+          "nivel": 70,
+          "ouro": 4313,
+          "proxima": "mq_act4_03_vel_karaum",
+          "segundosCombate": 5353.3,
+          "recuos": 94,
+          "arma": "weapon_bow_steel"
+        },
+        {
+          "andar": 95,
+          "dia": 519,
+          "nivel": 70,
+          "ouro": 4493,
+          "proxima": "mq_act4_04_broken_remembrance",
+          "segundosCombate": 5353.3,
+          "recuos": 94,
+          "arma": "weapon_bow_steel"
+        },
+        {
+          "andar": 100,
+          "dia": 533,
+          "nivel": 74,
+          "ouro": 7116,
+          "proxima": "mq_act4_04_broken_remembrance",
+          "segundosCombate": 5771.7,
+          "recuos": 111,
+          "arma": "weapon_bow_steel"
+        },
+        {
+          "andar": 101,
+          "dia": 540,
+          "nivel": 76,
+          "ouro": 7501,
+          "segundosCombate": 5938.3,
+          "recuos": 116,
+          "arma": "weapon_bow_steel"
+        }
+      ],
+      "vitoria": true,
+      "segundosCombate": 5938.3,
+      "flechas": 2848,
+      "pocoes": 417,
+      "habilidades": {
+        "D01": 326,
+        "D03": 29,
+        "D06": 58,
+        "D10": 225,
+        "D05": 21,
+        "D20": 188,
+        "D24": 124
+      },
+      "encontros": 572,
+      "municao": {
+        "variante": "soltura",
+        "lote": 20,
+        "compradas": 2940,
+        "ouroGasto": 5880,
+        "disparadas": 2848,
+        "nativas": 0,
+        "recolhidas": 0
+      },
+      "diagnostico": {
+        "guardas": 8072,
+        "passosGuarda": 8552,
+        "esquivas": 640,
+        "passosSemVigor": 31162,
+        "d03ComAbertura": 6,
+        "motivos": {
+          "vida": 107,
+          "tempo": 8,
+          "arma": 1
+        },
+        "zerado": {
+          "vida": 71
+        },
+        "tempoComEspera": 8,
+        "canceladosPorDefesa": 1429
+      },
+      "persistencia": {
+        "andares": 101,
+        "guardioes": [
+          "boss_vel_karaum",
+          "boss_cindrathel",
+          "boss_archivist_of_silence"
+        ],
+        "servos": 3,
+        "veredito": "prison",
+        "entregas": [
+          {
+            "nome": "Cartas de Cindar’s Hope",
+            "dia": 62
+          },
+          {
+            "nome": "A Fonte Adormecida",
+            "dia": 62
+          },
+          {
+            "nome": "Registros Perdidos",
+            "dia": 62
+          },
+          {
+            "nome": "O Eco da Água",
+            "dia": 68
+          },
+          {
+            "nome": "O Guardião da Água",
+            "dia": 71
+          },
+          {
+            "nome": "O Fragmento da Água",
+            "dia": 92
+          },
+          {
+            "nome": "Registros de Prata",
+            "dia": 107
+          },
+          {
+            "nome": "O Visitante Velado",
+            "dia": 107
+          },
+          {
+            "nome": "A Canção Embaixo",
+            "dia": 154
+          },
+          {
+            "nome": "O Portao de Gelo",
+            "dia": 154
+          },
+          {
+            "nome": "O Fragmento da Memória",
+            "dia": 238
+          },
+          {
+            "nome": "O Livro-Razao da Pedra Negra",
+            "dia": 238
+          },
+          {
+            "nome": "A Misericordia do Servo",
+            "dia": 401
+          },
+          {
+            "nome": "O Sacerdote Silencioso",
+            "dia": 401
+          },
+          {
+            "nome": "O Guardião do Silêncio",
+            "dia": 401
+          },
+          {
+            "nome": "O Fragmento da Vida",
+            "dia": 403
+          },
+          {
+            "nome": "A Litania Completa",
+            "dia": 413
+          },
+          {
+            "nome": "O Carcereiro",
+            "dia": 505
+          },
+          {
+            "nome": "Vel-Karaum",
+            "dia": 519
+          },
+          {
+            "nome": "Lembranca Quebrada",
+            "dia": 540
+          },
+          {
+            "nome": "A Última Pergunta da Fonte",
+            "dia": 540
+          }
+        ]
+      },
+      "fim": "Fonte · protect",
+      "andar": 101,
+      "dia": 540,
+      "ouro": 7501,
+      "nivel": 76,
+      "arma": "weapon_bow_steel",
+      "abates": 642,
+      "fragmentos": [
+        "water",
+        "memory",
+        "life",
+        "hope"
+      ],
+      "missoes": 21,
+      "amizades": {
+        "npc_dagna": 10,
+        "npc_corvus": 7,
+        "npc_thalindra": 3,
+        "npc_maelor": 1,
+        "npc_liora": 1,
+        "npc_yael": 0,
+        "npc_tibbet": 0,
+        "npc_savra": 1
+      },
+      "jornada": {
+        "trechos": [
+          {
+            "de": 1,
+            "ate": 5,
+            "dias": 67,
+            "recuos": 0,
+            "segundos": 82.8,
+            "pendente": "mq_act1_04_guardiao_da_agua"
+          },
+          {
+            "de": 5,
+            "ate": 10,
+            "dias": 3,
+            "recuos": 0,
+            "segundos": 125.6,
+            "pendente": "mq_act1_05_fragmento_da_agua"
+          },
+          {
+            "de": 10,
+            "ate": 15,
+            "dias": 6,
+            "recuos": 2,
+            "segundos": 117,
+            "pendente": "mq_act1_05_fragmento_da_agua"
+          },
+          {
+            "de": 15,
+            "ate": 19,
+            "dias": 13,
+            "recuos": 0,
+            "segundos": 83.5,
+            "pendente": "mq_act1_05_fragmento_da_agua"
+          },
+          {
+            "de": 19,
+            "ate": 20,
+            "dias": 2,
+            "recuos": 0,
+            "segundos": 114.3,
+            "pendente": "mq_act2_01_records_of_silver"
+          },
+          {
+            "de": 20,
+            "ate": 25,
+            "dias": 8,
+            "recuos": 4,
+            "segundos": 149.2,
+            "pendente": "mq_act2_01_records_of_silver"
+          },
+          {
+            "de": 25,
+            "ate": 30,
+            "dias": 38,
+            "recuos": 2,
+            "segundos": 317.2,
+            "pendente": "mq_act2_03_song_below"
+          },
+          {
+            "de": 30,
+            "ate": 35,
+            "dias": 4,
+            "recuos": 1,
+            "segundos": 91.5,
+            "pendente": "mq_act2_03_song_below"
+          },
+          {
+            "de": 35,
+            "ate": 40,
+            "dias": 12,
+            "recuos": 7,
+            "segundos": 306.3,
+            "pendente": "mq_act2_05_fragment_of_memory"
+          },
+          {
+            "de": 40,
+            "ate": 45,
+            "dias": 9,
+            "recuos": 5,
+            "segundos": 204.2,
+            "pendente": "mq_act2_05_fragment_of_memory"
+          },
+          {
+            "de": 45,
+            "ate": 49,
+            "dias": 69,
+            "recuos": 2,
+            "segundos": 146.3,
+            "pendente": "mq_act2_05_fragment_of_memory"
+          },
+          {
+            "de": 49,
+            "ate": 50,
+            "dias": 6,
+            "recuos": 4,
+            "segundos": 141.3,
+            "pendente": "mq_act3_02_thrall_mercy"
+          },
+          {
+            "de": 50,
+            "ate": 55,
+            "dias": 34,
+            "recuos": 7,
+            "segundos": 218.5,
+            "pendente": "mq_act3_02_thrall_mercy"
+          },
+          {
+            "de": 55,
+            "ate": 60,
+            "dias": 72,
+            "recuos": 11,
+            "segundos": 536.1,
+            "pendente": "mq_act3_02_thrall_mercy"
+          },
+          {
+            "de": 60,
+            "ate": 65,
+            "dias": 10,
+            "recuos": 4,
+            "segundos": 311,
+            "pendente": "mq_act3_02_thrall_mercy"
+          },
+          {
+            "de": 65,
+            "ate": 70,
+            "dias": 36,
+            "recuos": 7,
+            "segundos": 500.7,
+            "pendente": "mq_act3_02_thrall_mercy"
+          },
+          {
+            "de": 70,
+            "ate": 74,
+            "dias": 11,
+            "recuos": 4,
+            "segundos": 288.2,
+            "pendente": "mq_act3_05_fragment_of_life"
+          },
+          {
+            "de": 74,
+            "ate": 75,
+            "dias": 2,
+            "recuos": 2,
+            "segundos": 130.7,
+            "pendente": "mq_act4_01_litany_complete"
+          },
+          {
+            "de": 75,
+            "ate": 79,
+            "dias": 10,
+            "recuos": 6,
+            "segundos": 266.5,
+            "pendente": "mq_act4_02_the_jailer"
+          },
+          {
+            "de": 79,
+            "ate": 80,
+            "dias": 61,
+            "recuos": 2,
+            "segundos": 303.4,
+            "pendente": "mq_act4_02_the_jailer"
+          },
+          {
+            "de": 80,
+            "ate": 85,
+            "dias": 10,
+            "recuos": 5,
+            "segundos": 245.9,
+            "pendente": "mq_act4_02_the_jailer"
+          },
+          {
+            "de": 85,
+            "ate": 90,
+            "dias": 21,
+            "recuos": 13,
+            "segundos": 358.2,
+            "pendente": "mq_act4_03_vel_karaum"
+          },
+          {
+            "de": 90,
+            "ate": 94,
+            "dias": 14,
+            "recuos": 6,
+            "segundos": 314.9,
+            "pendente": "mq_act4_03_vel_karaum"
+          },
+          {
+            "de": 94,
+            "ate": 95,
+            "dias": 0,
+            "recuos": 0,
+            "segundos": 0,
+            "pendente": "mq_act4_04_broken_remembrance"
+          },
+          {
+            "de": 95,
+            "ate": 100,
+            "dias": 14,
+            "recuos": 17,
+            "segundos": 418.4,
+            "pendente": "mq_act4_04_broken_remembrance"
+          },
+          {
+            "de": 100,
+            "ate": 101,
+            "dias": 7,
+            "recuos": 5,
+            "segundos": 166.6
+          }
+        ],
+        "maisDemorado": {
+          "de": 55,
+          "ate": 60,
+          "dias": 72,
+          "recuos": 11,
+          "segundos": 536.1,
+          "pendente": "mq_act3_02_thrall_mercy"
+        },
+        "maisRecuos": {
+          "de": 95,
+          "ate": 100,
+          "dias": 14,
+          "recuos": 17,
+          "segundos": 418.4,
+          "pendente": "mq_act4_04_broken_remembrance"
+        },
+        "maisCombate": {
+          "de": 55,
+          "ate": 60,
+          "dias": 72,
+          "recuos": 11,
+          "segundos": 536.1,
+          "pendente": "mq_act3_02_thrall_mercy"
+        },
+        "maiorIntervalo": {
+          "missao": "A Misericordia do Servo",
+          "dias": 163
+        },
+        "bloqueio": null
+      },
+      "diasCultivo": 307,
+      "ciclosCultivo": 7
+    }
+  ],
+  "alertas": []
+}

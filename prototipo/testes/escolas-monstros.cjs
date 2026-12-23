@@ -23,7 +23,7 @@ for(const type of Object.keys(schools.profiles)){
  if(data.enemies[type].boss)continue;
  const codes=schools.kit({type}).map(t=>t.code);
  const used=new Set();
- for(const condition of ['normal','bleed','chill'])for(const px of [32,65,108])for(const n of [3,1,2,4])for(const turn of codes.keys()){
+ for(const condition of ['normal','bleed','chill'])for(const px of [24,32,65,108])for(const n of [3,1,2,4])for(const turn of codes.keys()){
   if(used.has(codes[turn]))continue;
   const {s,p,e}=enemy(type,px,n);e.schoolTurn=turn;
   if(condition==='bleed')p.dot={status:'status_bleed',next:10,end:12,damage:1};

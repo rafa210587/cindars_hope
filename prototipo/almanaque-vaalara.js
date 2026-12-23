@@ -122,7 +122,9 @@
             if(seen.has(other)||!C.profiles[other]||!S.together(v,id,other))continue;
             seen.add(other);
             const link=button('',()=>show(other),'av-known');
-            link.append(portrait(other),element('span','',name(other)),element('small','',t('Vistos juntos','Seen together')));
+            const change=RelacoesMoradores.movimento(v,id,other);
+            const caption=change>0?t('Mais próximos','Closer'):change<0?t('Há tensão','Tension'):t('Vistos juntos','Seen together');
+            link.append(portrait(other),element('span','',name(other)),element('small','',caption));
             page.append(link);
           }
           if(!seen.size)hint(t('Observe os encontros na cidade.','Watch residents meet in town.'));

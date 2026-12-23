@@ -9,6 +9,38 @@ module.exports=async({c,load,viewport,evaluate:e,click,until,sleep,assert,errors
     }});`});
   await load();await click('#start');await until('!!window.partida && !!partida()');
   await sleep(500);await press('Escape','Escape');await until('shade.hidden');
+  if(process.argv.includes('--rotina')){
+    await viewport(412,780);
+    await e(`(()=>{
+      const s=partida(),v=s.village;
+      Object.assign(s,{intro:-1,tutorial:false,day:30,hour:11,scene:'farm'});
+      v.lastDay=s.day;v.index=0;
+      Object.assign(v.plots[0],{tilled:true,seed:'item_seed_crystal_berry',age:2,watered:false});
+      testOpen('plots');
+    })()`);
+    await until('shade.innerText.includes("remova para replantar")');
+    assert.ok(await e('!shade.innerText.includes("Solo seco")'));
+    assert.ok(await e('shade.innerText.includes("Remover planta dormente")'));
+    await press('Escape','Escape');await until('shade.hidden');
+    await e(`(()=>{
+      const s=partida(),v=s.village;
+      s.day=v.lastDay=28;s.adv.floor=19;
+      v.continuity={deed:'next',day:1,passage:'alive',margin:'hand',echo:'next',gate:'wait',verse:'next'};
+      const id=RitmoCampanha.stages[0][4];
+      for(const q of AldeiaDados.story){
+        if(q.id===id){v.quests[q.id]={};break;}
+        v.quests[q.id]={done:true,finishedDay:1};
+      }
+      v.trackedQuest=id;testOpen('quests');
+    })()`);
+    await until('shade.innerText.includes("Prepare a picareta")');
+    assert.ok(await e('document.querySelector("#panelBody").scrollWidth<=document.querySelector("#panelBody").clientWidth+1'));
+    await e('Array.from(document.querySelectorAll("#quest-detail button")).find(b=>b.textContent==="Calendário").click()');
+    await until('document.querySelector("#panelTitle").textContent.includes("Calendário")');
+    assert.deepEqual(errors,[]);
+    console.log('Dormência, orientação do andar 20 e calendário OK');
+    return;
+  }
   if(presence){
     await viewport(730,510);
     await e(`(()=>{
@@ -100,6 +132,15 @@ module.exports=async({c,load,viewport,evaluate:e,click,until,sleep,assert,errors
       testOpen('quests');
     })()`);
     const choose=async word=>assert.ok(await e(`(()=>{const b=[...shade.querySelectorAll('button')].find(b=>b.textContent.includes('${word}')&&!b.disabled);if(!b)return false;b.click();return true})()`),word+' '+await e('shade.innerText.slice(-280)'));
+    await until('shade.innerText.includes("carimbos de Nela")');
+    await e('partida().village.rescue={wheel:true,tide:true}');
+    await choose('Parar de acompanhar');
+    await until('shade.innerText.includes("válvula pronta para isolar o ramal")');
+    await choose('Isolar o ramal de Pip');
+    assert.ok(await e('partida().village.rescue.plan==="ready" && !partida().village.rescue.resolved'));
+    await choose('Voltar ao preparo');
+    await e('partida().village.rescue={partner:"npc_liora"}');
+    await choose('Acompanhar');
     await choose('Rever os riscos');
     await until('shade.innerText.includes("Pip e Liora")');
     await e('shade.querySelector("strong.quest-description").scrollIntoView({block:"center"})');

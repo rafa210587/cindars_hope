@@ -41,9 +41,9 @@ const elements={M01:'fire',M05:'fire',M03:'ice',M08:'ice',M10:'lightning',M11:'p
 // Recarga em segundos por técnica. Impedir que proteção, controle ou cura
 // longa sejam renovados a cada golpe. Os ritos têm tempos próprios no catálogo.
 const recovery={
- C01:3,C03:7,C05:4,C06:4,C08:6,C10:6,C11:6,C13:7,C15:7,C16:7,C18:7,C20:10,C21:10,C23:12,C24:24,
- D01:6,D03:3,D05:4,D06:5,D08:4,D10:7,D11:6,D13:6,D15:7,D16:7,D18:8,D20:10,D21:10,D23:10,D24:24,
- M01:2,M03:5,M05:4,M06:6,M08:6,M10:6,M11:8,M13:7,M15:9,M16:7,M18:9,M20:10,M21:8,M23:10,M24:24,
+ C01:2.5,C03:7,C05:4,C06:4,C08:6,C10:6,C11:6,C13:7,C15:7,C16:7,C18:7,C20:10,C21:10,C23:12,C24:24,
+ D01:6,D03:3,D05:4,D06:5,D08:4,D10:7,D11:4.5,D13:6,D15:7,D16:7,D18:8,D20:10,D21:10,D23:10,D24:24,
+ M01:2,M03:5,M05:4,M06:6,M08:6,M10:6,M11:8,M13:7,M15:9,M16:6,M18:9,M20:10,M21:8,M23:10,M24:24,
  S01:25,S03:6,S05:9,S06:10,S08:6,S10:42,S11:10,S13:12,S15:25,S16:12,S18:30,S20:10,S21:15,S23:10,S24:24,
  O01:12,O03:4,O05:6,O06:10,O08:6,O10:14,O11:7,O13:8,O15:75,O16:9,O18:8,O20:10,O21:10,O23:10,O24:24
 };
@@ -388,7 +388,7 @@ function profile(s,d,r,api,ally=null,choices=null,baseOnly=false){
  const repair=Math.round((heal-Math.round(vitality*(1+.075*d.tier)*ward))*(id==='O01'?1.5:1)*(1+.1*rank(a,'O09')));
  const cost=d.energy-(k===4?rank(a,'O07'):0)-(k===3&&s.village?.party?.length?rank(a,'S22'):0);
  const energy=Math.max(0,Math.round(cost*(k<2?(api.staminaCost?.(a)??1):1)));
- const p={weights,secondaryAttribute,gripReason:gripBlock(a,d,api.usable),resonanceBonus,rank:r,power,mastery:k<=2?mastery:1,heal,repair,vow,seconds,...area,count,duration,attribute,weapon,bonus,energy,mana,cd:id==='M16'?[0,7,5,4][r]:d.cd};
+ const p={weights,secondaryAttribute,gripReason:gripBlock(a,d,api.usable),resonanceBonus,rank:r,power,mastery:k<=2?mastery:1,heal,repair,vow,seconds,...area,count,duration,attribute,weapon,bonus,energy,mana,cd:id==='M16'?[0,d.cd,5,4][r]:d.cd};
  if(!baseOnly){
    paths.adjust(s,d,p,specialty(a,d.school,!!choices),api);
    evo.apply(s,d,p);
@@ -422,7 +422,7 @@ function block(s,d,api){
 // Mira transitória da confirmação de um atalho. A prévia nunca entra no save.
 const aiming=new WeakMap();
 const aimRange=d=>d.k===0?85:218;
-const steps={C01:38,C11:54,C13:62,C16:47,D11:-36,S11:56,M16:91};
+const steps={C01:46,C11:54,C13:62,C16:47,D11:-46,S11:56,M16:91};
 const forward={P1:'line',L2:'fan',E1:'fan',D05:'fan',D08:'line',D20:'fan',D21:'line',M08:'fan'};
 const forwardRange=238;
 const halfWidth=(id,distance,p)=>id==='P1'?(p?.rank===3&&distance>42?distance*.43:13):

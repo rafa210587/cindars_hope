@@ -1,0 +1,153 @@
+[
+  {
+    "mundo": 192,
+    "anterior": {
+      "dia": 593,
+      "recuos": 20,
+      "flechas": 411,
+      "segundos": 545.2
+    },
+    "atual": {
+      "dia": 595,
+      "recuos": 22,
+      "flechas": 480,
+      "segundos": 634.4
+    },
+    "diagnostico": {
+      "guardas": 915,
+      "passosGuarda": 955,
+      "esquivas": 71,
+      "passosSemVigor": 3451,
+      "d03ComAbertura": 0,
+      "motivos": {
+        "vida": 22
+      },
+      "zerado": {
+        "vida": 17
+      },
+      "tempoComEspera": 0,
+      "canceladosPorDefesa": 141
+    }
+  },
+  {
+    "mundo": 441,
+    "anterior": {
+      "dia": 600,
+      "recuos": 25,
+      "flechas": 468,
+      "segundos": 630.5
+    },
+    "atual": {
+      "dia": 601,
+      "recuos": 26,
+      "flechas": 459,
+      "segundos": 612.4
+    },
+    "diagnostico": {
+      "guardas": 977,
+      "passosGuarda": 1050,
+      "esquivas": 82,
+      "passosSemVigor": 3144,
+      "d03ComAbertura": 0,
+      "motivos": {
+        "vida": 26
+      },
+      "zerado": {
+        "vida": 22
+      },
+      "tempoComEspera": 0,
+      "canceladosPorDefesa": 153
+    }
+  },
+  {
+    "mundo": 713,
+    "anterior": {
+      "dia": 491,
+      "recuos": 32,
+      "flechas": 454,
+      "segundos": 650.5
+    },
+    "atual": {
+      "dia": 480,
+      "recuos": 23,
+      "flechas": 391,
+      "segundos": 454.8
+    },
+    "diagnostico": {
+      "guardas": 784,
+      "passosGuarda": 834,
+      "esquivas": 76,
+      "passosSemVigor": 2133,
+      "d03ComAbertura": 0,
+      "motivos": {
+        "vida": 23
+      },
+      "zerado": {
+        "vida": 19
+      },
+      "tempoComEspera": 0,
+      "canceladosPorDefesa": 135
+    }
+  },
+  {
+    "mundo": 987,
+    "anterior": {
+      "dia": 596,
+      "recuos": 27,
+      "flechas": 426,
+      "segundos": 578.7
+    },
+    "atual": {
+      "dia": 596,
+      "recuos": 24,
+      "flechas": 422,
+      "segundos": 567.7
+    },
+    "diagnostico": {
+      "guardas": 931,
+      "passosGuarda": 1000,
+      "esquivas": 92,
+      "passosSemVigor": 2980,
+      "d03ComAbertura": 0,
+      "motivos": {
+        "vida": 24
+      },
+      "zerado": {
+        "vida": 21
+      },
+      "tempoComEspera": 0,
+      "canceladosPorDefesa": 144
+    }
+  },
+  {
+    "mundo": 1321,
+    "anterior": {
+      "dia": 634,
+      "recuos": 23,
+      "flechas": 485,
+      "segundos": 672.2
+    },
+    "atual": {
+      "dia": 628,
+      "recuos": 19,
+      "flechas": 528,
+      "segundos": 709.2
+    },
+    "diagnostico": {
+      "guardas": 942,
+      "passosGuarda": 1012,
+      "esquivas": 69,
+      "passosSemVigor": 4143,
+      "d03ComAbertura": 0,
+      "motivos": {
+        "tempo": 1,
+        "vida": 18
+      },
+      "zerado": {
+        "vida": 16
+      },
+      "tempoComEspera": 1,
+      "canceladosPorDefesa": 126
+    }
+  }
+]

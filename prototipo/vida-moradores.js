@@ -23,7 +23,7 @@
     if(v.quests[crisis]?.done)return outcome(v);
     const msg=[];
     if(!r.wheel)msg.push(tr(['Hund · mapa e roda','Hund · map and wheel']));
-    if(!r.tide)msg.push(tr(['Sael · cartas e marés','Sael · letters and tides']));
+    if(!r.tide)msg.push(tr(['Sael · carimbos de Nela e marés','Sael · Nela’s postmarks and tides']));
     if(r.partner){
       if(!r.records)msg.push((librarian(r)==='npc_mara'?'Mara':'Thalindra')+tr([' · originais',' · originals']));
       if(!r.voice)msg.push(names[volunteers[r.partner][3]]+tr([' · reconhecer a voz',' · identify the voice']));
@@ -32,7 +32,7 @@
       const willing=Object.keys(volunteers).filter(id=>v.romance[id]?.stage>=2);
       if(willing.length)msg.push(tr(['Ajuda voluntária · ','Voluntary help · '])+willing.map(id=>volunteers[id][0]).join(', '));
     }
-    const status=tr(['Pip · ','Pip · '])+(wheel(r)?tr(['válvula pronta','valve ready']):tr(['ramal em risco','branch at risk']));
+    const status=tr(['Pip · ','Pip · '])+(wheel(r)?tr(['válvula pronta para isolar o ramal','valve ready to isolate the branch']):tr(['ramal em risco','branch at risk']));
     const partner=r.partner?'\n'+who(r)+(archive(r)?tr([' · voz identificada',' · voice identified']):tr([' · voz em risco',' · voice at risk'])):'';
     return [status+partner,...msg].join('\n');
   }
@@ -200,7 +200,9 @@
     if(id==='npc_pip'&&wheel(r))return tr(['O Hund marcou a volta em azul. Se eu me perder, é só seguir o cano.','Hund marked the way back in blue. If I get lost I just follow the pipe.']);
     if(id==='npc_savra'&&wheel(r))return tr(['Sael me deu a hora. Até lá, a gente se reveza aqui na cabeceira.','Sael gave me the time. Until then we take turns by the bed.']);
     if(id==='npc_pip')return tr(['Você é o fazendeiro novo? Espera. Eu já perguntei isso. Nesse mapa, qual dessas duas casas é a minha?','Are you the new farmer? Wait. I already asked that. On this map, which of these houses is mine?']);
-    if(id==='npc_savra')return tr(['A febre do Pip baixa e volta. Hund conhece os canos. Sael sabe a hora da maré. Preciso dos dois.','Pip’s fever keeps coming back. Hund knows the pipes. Sael knows the tide. I need both.']);
+    if(id==='npc_savra'&&r.wheel)return tr(['Hund já está na roda. Me traz a hora da maré? Pede ao Sael pra conferir os carimbos de Nela.','Hund’s at the wheel. Can you get me the tide time? Ask Sael to check Nela’s postmarks.']);
+    if(id==='npc_savra'&&r.tide)return tr(['Anotei a hora que o Sael passou. Leva o mapa pro Hund antes que a maré vire.','I wrote down the time Sael gave me. Take the map to Hund before the tide turns.']);
+    if(id==='npc_savra')return tr(['A febre do Pip baixa e volta. Hund conhece os canos. Sael lê a maré pelos carimbos de Nela. Preciso dos dois.','Pip’s fever keeps coming back. Hund knows the pipes. Sael reads the tide from Nela’s postmarks. I need both.']);
     if(id==='npc_liora'&&!v.stories?.fever)return tr(['Gruta, me dá a entrada? É só o começo que eu perdi. Ah… achei que fosse ela.','Gruta, give me my cue? I only lost the start. Oh… I thought you were her.']);
     if(id==='npc_yael'&&v.encounters?.vida_letra&&v.encounters.vida_letra<s.day){
       return v.flags.pedra_ilessa_yael?tr([

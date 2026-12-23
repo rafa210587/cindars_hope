@@ -1,0 +1,1555 @@
+{
+  "node": "v24.21.0",
+  "rotinas": [
+    {
+      "controle": {
+        "semente": 192,
+        "perfil": "misto",
+        "modo": "normal",
+        "ouro": 891,
+        "nivel": 13,
+        "missoes": 3,
+        "pedidos": 3,
+        "diasDeMina": 18,
+        "diasDeRega": 31,
+        "conversas": 110,
+        "reparos": 2,
+        "custoReparos": 60,
+        "creditoNoturno": 1108,
+        "recuos": 6,
+        "derrotas": 0,
+        "pico": 19,
+        "agua": null,
+        "chegou19": 27,
+        "ultimaMissao": 3,
+        "avisos": {
+          "Conclua “O Eco da Água” · Andar 20 · dia 29 · 2 dias restantes": 1,
+          "Conclua “O Eco da Água”": 5
+        },
+        "avisosCalendario": 1,
+        "cenas": []
+      },
+      "comCenas": {
+        "semente": 192,
+        "perfil": "misto",
+        "modo": "normal",
+        "ouro": 1156,
+        "nivel": 15,
+        "missoes": 6,
+        "pedidos": 3,
+        "diasDeMina": 18,
+        "diasDeRega": 31,
+        "conversas": 140,
+        "reparos": 3,
+        "custoReparos": 88,
+        "creditoNoturno": 1108,
+        "recuos": 7,
+        "derrotas": 0,
+        "pico": 25,
+        "agua": 32,
+        "chegou19": 27,
+        "ultimaMissao": 32,
+        "avisos": {
+          "Andar 20 · dia 29 · 2 dias restantes": 1
+        },
+        "avisosCalendario": 1,
+        "cenas": [
+          "Cena · deed",
+          "Cena · margin",
+          "Cena · echo",
+          "Cena · gate",
+          "Cena · verse"
+        ]
+      }
+    },
+    {
+      "controle": {
+        "semente": 192,
+        "perfil": "misto",
+        "modo": "minerar",
+        "ouro": 731,
+        "nivel": 12,
+        "missoes": 3,
+        "pedidos": 3,
+        "diasDeMina": 18,
+        "diasDeRega": 31,
+        "conversas": 110,
+        "reparos": 2,
+        "custoReparos": 57,
+        "creditoNoturno": 1108,
+        "recuos": 9,
+        "derrotas": 0,
+        "pico": 19,
+        "agua": null,
+        "chegou19": 27,
+        "ultimaMissao": 3,
+        "avisos": {
+          "Conclua “O Eco da Água” · Andar 20 · dia 29 · 2 dias restantes": 1,
+          "Conclua “O Eco da Água”": 4
+        },
+        "avisosCalendario": 1,
+        "cenas": []
+      },
+      "comCenas": {
+        "semente": 192,
+        "perfil": "misto",
+        "modo": "minerar",
+        "ouro": 1089,
+        "nivel": 16,
+        "missoes": 7,
+        "pedidos": 3,
+        "diasDeMina": 18,
+        "diasDeRega": 31,
+        "conversas": 139,
+        "reparos": 3,
+        "custoReparos": 87,
+        "creditoNoturno": 1108,
+        "recuos": 9,
+        "derrotas": 0,
+        "pico": 29,
+        "agua": 30,
+        "chegou19": 27,
+        "ultimaMissao": 41,
+        "avisos": {
+          "Andar 20 · dia 29 · 2 dias restantes": 1
+        },
+        "avisosCalendario": 1,
+        "cenas": [
+          "Cena · deed",
+          "Cena · margin",
+          "Cena · echo",
+          "Cena · gate",
+          "Cena · verse"
+        ]
+      }
+    },
+    {
+      "controle": {
+        "semente": 192,
+        "perfil": "explorador",
+        "modo": "normal",
+        "ouro": 370,
+        "nivel": 15,
+        "missoes": 3,
+        "pedidos": 0,
+        "diasDeMina": 42,
+        "diasDeRega": 31,
+        "conversas": 23,
+        "reparos": 4,
+        "custoReparos": 114,
+        "creditoNoturno": 616,
+        "recuos": 6,
+        "derrotas": 0,
+        "pico": 19,
+        "agua": null,
+        "chegou19": 11,
+        "ultimaMissao": 3,
+        "avisos": {
+          "Conclua “O Eco da Água” · Andar 20 · dia 29 · 18 dias restantes": 1,
+          "Conclua “O Eco da Água” · Andar 20 · dia 29 · 17 dias restantes": 1,
+          "Conclua “O Eco da Água” · Andar 20 · dia 29 · 16 dias restantes": 1,
+          "Conclua “O Eco da Água” · Andar 20 · dia 29 · 15 dias restantes": 1,
+          "Conclua “O Eco da Água” · Andar 20 · dia 29 · 14 dias restantes": 1,
+          "Conclua “O Eco da Água” · Andar 20 · dia 29 · 13 dias restantes": 1,
+          "Conclua “O Eco da Água” · Andar 20 · dia 29 · 11 dias restantes": 1,
+          "Conclua “O Eco da Água” · Andar 20 · dia 29 · 10 dias restantes": 1,
+          "Conclua “O Eco da Água” · Andar 20 · dia 29 · 9 dias restantes": 1,
+          "Conclua “O Eco da Água” · Andar 20 · dia 29 · 8 dias restantes": 1,
+          "Conclua “O Eco da Água” · Andar 20 · dia 29 · 7 dias restantes": 1,
+          "Conclua “O Eco da Água” · Andar 20 · dia 29 · 6 dias restantes": 1,
+          "Conclua “O Eco da Água” · Andar 20 · dia 29 · 5 dias restantes": 1,
+          "Conclua “O Eco da Água” · Andar 20 · dia 29 · 4 dias restantes": 1,
+          "Conclua “O Eco da Água” · Andar 20 · dia 29 · 3 dias restantes": 1,
+          "Conclua “O Eco da Água” · Andar 20 · dia 29 · 2 dias restantes": 1,
+          "Conclua “O Eco da Água” · Andar 20 · dia 29 · 1 dia restante": 1,
+          "Conclua “O Eco da Água”": 14
+        },
+        "avisosCalendario": 16,
+        "cenas": []
+      },
+      "comCenas": {
+        "semente": 192,
+        "perfil": "explorador",
+        "modo": "normal",
+        "ouro": 654,
+        "nivel": 16,
+        "missoes": 6,
+        "pedidos": 0,
+        "diasDeMina": 42,
+        "diasDeRega": 31,
+        "conversas": 60,
+        "reparos": 4,
+        "custoReparos": 116,
+        "creditoNoturno": 616,
+        "recuos": 9,
+        "derrotas": 0,
+        "pico": 25,
+        "agua": 30,
+        "chegou19": 11,
+        "ultimaMissao": 30,
+        "avisos": {
+          "Andar 20 · dia 29 · 18 dias restantes": 1,
+          "Andar 20 · dia 29 · 17 dias restantes": 1,
+          "Andar 20 · dia 29 · 16 dias restantes": 1,
+          "Andar 20 · dia 29 · 15 dias restantes": 1,
+          "Andar 20 · dia 29 · 14 dias restantes": 1,
+          "Andar 20 · dia 29 · 13 dias restantes": 1,
+          "Andar 20 · dia 29 · 11 dias restantes": 1,
+          "Andar 20 · dia 29 · 10 dias restantes": 1,
+          "Andar 20 · dia 29 · 9 dias restantes": 1,
+          "Andar 20 · dia 29 · 8 dias restantes": 1,
+          "Andar 20 · dia 29 · 7 dias restantes": 1,
+          "Andar 20 · dia 29 · 6 dias restantes": 1,
+          "Andar 20 · dia 29 · 5 dias restantes": 1,
+          "Andar 20 · dia 29 · 4 dias restantes": 1,
+          "Andar 20 · dia 29 · 3 dias restantes": 1,
+          "Andar 20 · dia 29 · 2 dias restantes": 1
+        },
+        "avisosCalendario": 16,
+        "cenas": [
+          "Cena · deed",
+          "Cena · margin",
+          "Cena · echo",
+          "Cena · fila",
+          "Cena · gate",
+          "Cena · verse"
+        ]
+      }
+    },
+    {
+      "controle": {
+        "semente": 192,
+        "perfil": "altruista",
+        "modo": "normal",
+        "ouro": 1023,
+        "nivel": 3,
+        "missoes": 3,
+        "pedidos": 5,
+        "diasDeMina": 1,
+        "diasDeRega": 31,
+        "conversas": 283,
+        "reparos": 0,
+        "custoReparos": 0,
+        "creditoNoturno": 1108,
+        "recuos": 0,
+        "derrotas": 0,
+        "pico": 1,
+        "agua": null,
+        "chegou19": null,
+        "ultimaMissao": 7,
+        "avisos": {},
+        "avisosCalendario": 0,
+        "cenas": []
+      },
+      "comCenas": {
+        "semente": 192,
+        "perfil": "altruista",
+        "modo": "normal",
+        "ouro": 1023,
+        "nivel": 3,
+        "missoes": 3,
+        "pedidos": 5,
+        "diasDeMina": 1,
+        "diasDeRega": 31,
+        "conversas": 283,
+        "reparos": 0,
+        "custoReparos": 0,
+        "creditoNoturno": 1108,
+        "recuos": 0,
+        "derrotas": 0,
+        "pico": 1,
+        "agua": null,
+        "chegou19": null,
+        "ultimaMissao": 7,
+        "avisos": {},
+        "avisosCalendario": 0,
+        "cenas": [
+          "Cena · deed"
+        ]
+      }
+    },
+    {
+      "controle": {
+        "semente": 192,
+        "perfil": "oportunista",
+        "modo": "normal",
+        "ouro": 2119,
+        "nivel": 2,
+        "missoes": 3,
+        "pedidos": 1,
+        "diasDeMina": 1,
+        "diasDeRega": 31,
+        "conversas": 75,
+        "reparos": 0,
+        "custoReparos": 0,
+        "creditoNoturno": 2601,
+        "recuos": 0,
+        "derrotas": 0,
+        "pico": 1,
+        "agua": null,
+        "chegou19": null,
+        "ultimaMissao": 3,
+        "avisos": {},
+        "avisosCalendario": 0,
+        "cenas": []
+      },
+      "comCenas": {
+        "semente": 192,
+        "perfil": "oportunista",
+        "modo": "normal",
+        "ouro": 2119,
+        "nivel": 2,
+        "missoes": 3,
+        "pedidos": 1,
+        "diasDeMina": 1,
+        "diasDeRega": 31,
+        "conversas": 75,
+        "reparos": 0,
+        "custoReparos": 0,
+        "creditoNoturno": 2601,
+        "recuos": 0,
+        "derrotas": 0,
+        "pico": 1,
+        "agua": null,
+        "chegou19": null,
+        "ultimaMissao": 3,
+        "avisos": {},
+        "avisosCalendario": 0,
+        "cenas": [
+          "Cena · deed"
+        ]
+      }
+    },
+    {
+      "controle": {
+        "semente": 441,
+        "perfil": "misto",
+        "modo": "normal",
+        "ouro": 917,
+        "nivel": 13,
+        "missoes": 3,
+        "pedidos": 3,
+        "diasDeMina": 18,
+        "diasDeRega": 31,
+        "conversas": 106,
+        "reparos": 2,
+        "custoReparos": 57,
+        "creditoNoturno": 1108,
+        "recuos": 5,
+        "derrotas": 0,
+        "pico": 19,
+        "agua": null,
+        "chegou19": 23,
+        "ultimaMissao": 3,
+        "avisos": {
+          "Conclua “O Eco da Água” · Andar 20 · dia 29 · 4 dias restantes": 1,
+          "Conclua “O Eco da Água” · Andar 20 · dia 29 · 2 dias restantes": 1,
+          "Conclua “O Eco da Água”": 6
+        },
+        "avisosCalendario": 2,
+        "cenas": []
+      },
+      "comCenas": {
+        "semente": 441,
+        "perfil": "misto",
+        "modo": "normal",
+        "ouro": 1178,
+        "nivel": 15,
+        "missoes": 6,
+        "pedidos": 3,
+        "diasDeMina": 18,
+        "diasDeRega": 31,
+        "conversas": 138,
+        "reparos": 3,
+        "custoReparos": 86,
+        "creditoNoturno": 1108,
+        "recuos": 9,
+        "derrotas": 0,
+        "pico": 24,
+        "agua": 32,
+        "chegou19": 23,
+        "ultimaMissao": 32,
+        "avisos": {
+          "Andar 20 · dia 29 · 4 dias restantes": 1,
+          "Andar 20 · dia 29 · 2 dias restantes": 1
+        },
+        "avisosCalendario": 2,
+        "cenas": [
+          "Cena · deed",
+          "Cena · margin",
+          "Cena · echo",
+          "Cena · gate",
+          "Cena · verse"
+        ]
+      }
+    },
+    {
+      "controle": {
+        "semente": 441,
+        "perfil": "misto",
+        "modo": "minerar",
+        "ouro": 755,
+        "nivel": 13,
+        "missoes": 3,
+        "pedidos": 3,
+        "diasDeMina": 18,
+        "diasDeRega": 31,
+        "conversas": 106,
+        "reparos": 2,
+        "custoReparos": 60,
+        "creditoNoturno": 1108,
+        "recuos": 7,
+        "derrotas": 0,
+        "pico": 19,
+        "agua": null,
+        "chegou19": 25,
+        "ultimaMissao": 3,
+        "avisos": {
+          "Conclua “O Eco da Água” · Andar 20 · dia 29 · 2 dias restantes": 1,
+          "Conclua “O Eco da Água”": 5
+        },
+        "avisosCalendario": 1,
+        "cenas": []
+      },
+      "comCenas": {
+        "semente": 441,
+        "perfil": "misto",
+        "modo": "minerar",
+        "ouro": 1015,
+        "nivel": 14,
+        "missoes": 6,
+        "pedidos": 3,
+        "diasDeMina": 18,
+        "diasDeRega": 31,
+        "conversas": 138,
+        "reparos": 3,
+        "custoReparos": 90,
+        "creditoNoturno": 1108,
+        "recuos": 11,
+        "derrotas": 0,
+        "pico": 24,
+        "agua": 32,
+        "chegou19": 25,
+        "ultimaMissao": 32,
+        "avisos": {
+          "Andar 20 · dia 29 · 2 dias restantes": 1
+        },
+        "avisosCalendario": 1,
+        "cenas": [
+          "Cena · deed",
+          "Cena · margin",
+          "Cena · echo",
+          "Cena · gate",
+          "Cena · verse"
+        ]
+      }
+    },
+    {
+      "controle": {
+        "semente": 441,
+        "perfil": "explorador",
+        "modo": "normal",
+        "ouro": 395,
+        "nivel": 15,
+        "missoes": 3,
+        "pedidos": 0,
+        "diasDeMina": 42,
+        "diasDeRega": 31,
+        "conversas": 20,
+        "reparos": 4,
+        "custoReparos": 112,
+        "creditoNoturno": 616,
+        "recuos": 4,
+        "derrotas": 0,
+        "pico": 19,
+        "agua": null,
+        "chegou19": 10,
+        "ultimaMissao": 3,
+        "avisos": {
+          "Conclua “O Eco da Água” · Andar 20 · dia 29 · 18 dias restantes": 1,
+          "Conclua “O Eco da Água” · Andar 20 · dia 29 · 17 dias restantes": 1,
+          "Conclua “O Eco da Água” · Andar 20 · dia 29 · 16 dias restantes": 1,
+          "Conclua “O Eco da Água” · Andar 20 · dia 29 · 15 dias restantes": 1,
+          "Conclua “O Eco da Água” · Andar 20 · dia 29 · 14 dias restantes": 1,
+          "Conclua “O Eco da Água” · Andar 20 · dia 29 · 13 dias restantes": 1,
+          "Conclua “O Eco da Água” · Andar 20 · dia 29 · 12 dias restantes": 1,
+          "Conclua “O Eco da Água” · Andar 20 · dia 29 · 11 dias restantes": 1,
+          "Conclua “O Eco da Água” · Andar 20 · dia 29 · 10 dias restantes": 1,
+          "Conclua “O Eco da Água” · Andar 20 · dia 29 · 9 dias restantes": 1,
+          "Conclua “O Eco da Água” · Andar 20 · dia 29 · 8 dias restantes": 1,
+          "Conclua “O Eco da Água” · Andar 20 · dia 29 · 7 dias restantes": 1,
+          "Conclua “O Eco da Água” · Andar 20 · dia 29 · 6 dias restantes": 1,
+          "Conclua “O Eco da Água” · Andar 20 · dia 29 · 5 dias restantes": 1,
+          "Conclua “O Eco da Água” · Andar 20 · dia 29 · 4 dias restantes": 1,
+          "Conclua “O Eco da Água” · Andar 20 · dia 29 · 3 dias restantes": 1,
+          "Conclua “O Eco da Água” · Andar 20 · dia 29 · 2 dias restantes": 1,
+          "Conclua “O Eco da Água” · Andar 20 · dia 29 · 1 dia restante": 1,
+          "Conclua “O Eco da Água”": 14
+        },
+        "avisosCalendario": 17,
+        "cenas": []
+      },
+      "comCenas": {
+        "semente": 441,
+        "perfil": "explorador",
+        "modo": "normal",
+        "ouro": 650,
+        "nivel": 17,
+        "missoes": 6,
+        "pedidos": 0,
+        "diasDeMina": 42,
+        "diasDeRega": 31,
+        "conversas": 58,
+        "reparos": 5,
+        "custoReparos": 142,
+        "creditoNoturno": 616,
+        "recuos": 9,
+        "derrotas": 0,
+        "pico": 25,
+        "agua": 31,
+        "chegou19": 10,
+        "ultimaMissao": 31,
+        "avisos": {
+          "Andar 20 · dia 29 · 18 dias restantes": 1,
+          "Andar 20 · dia 29 · 17 dias restantes": 1,
+          "Andar 20 · dia 29 · 16 dias restantes": 1,
+          "Andar 20 · dia 29 · 15 dias restantes": 1,
+          "Andar 20 · dia 29 · 14 dias restantes": 1,
+          "Andar 20 · dia 29 · 13 dias restantes": 1,
+          "Andar 20 · dia 29 · 12 dias restantes": 1,
+          "Andar 20 · dia 29 · 11 dias restantes": 1,
+          "Andar 20 · dia 29 · 10 dias restantes": 1,
+          "Andar 20 · dia 29 · 9 dias restantes": 1,
+          "Andar 20 · dia 29 · 8 dias restantes": 1,
+          "Andar 20 · dia 29 · 7 dias restantes": 1,
+          "Andar 20 · dia 29 · 6 dias restantes": 1,
+          "Andar 20 · dia 29 · 5 dias restantes": 1,
+          "Andar 20 · dia 29 · 4 dias restantes": 1,
+          "Andar 20 · dia 29 · 3 dias restantes": 1,
+          "Andar 20 · dia 29 · 2 dias restantes": 1
+        },
+        "avisosCalendario": 17,
+        "cenas": [
+          "Cena · deed",
+          "Cena · margin",
+          "Cena · echo",
+          "Cena · fila",
+          "Cena · gate",
+          "Cena · verse"
+        ]
+      }
+    },
+    {
+      "controle": {
+        "semente": 441,
+        "perfil": "altruista",
+        "modo": "normal",
+        "ouro": 1053,
+        "nivel": 3,
+        "missoes": 3,
+        "pedidos": 5,
+        "diasDeMina": 1,
+        "diasDeRega": 31,
+        "conversas": 279,
+        "reparos": 0,
+        "custoReparos": 0,
+        "creditoNoturno": 1108,
+        "recuos": 0,
+        "derrotas": 0,
+        "pico": 1,
+        "agua": null,
+        "chegou19": null,
+        "ultimaMissao": 7,
+        "avisos": {},
+        "avisosCalendario": 0,
+        "cenas": []
+      },
+      "comCenas": {
+        "semente": 441,
+        "perfil": "altruista",
+        "modo": "normal",
+        "ouro": 1053,
+        "nivel": 3,
+        "missoes": 3,
+        "pedidos": 5,
+        "diasDeMina": 1,
+        "diasDeRega": 31,
+        "conversas": 279,
+        "reparos": 0,
+        "custoReparos": 0,
+        "creditoNoturno": 1108,
+        "recuos": 0,
+        "derrotas": 0,
+        "pico": 1,
+        "agua": null,
+        "chegou19": null,
+        "ultimaMissao": 7,
+        "avisos": {},
+        "avisosCalendario": 0,
+        "cenas": [
+          "Cena · deed"
+        ]
+      }
+    },
+    {
+      "controle": {
+        "semente": 441,
+        "perfil": "oportunista",
+        "modo": "normal",
+        "ouro": 2149,
+        "nivel": 2,
+        "missoes": 3,
+        "pedidos": 1,
+        "diasDeMina": 1,
+        "diasDeRega": 31,
+        "conversas": 71,
+        "reparos": 0,
+        "custoReparos": 0,
+        "creditoNoturno": 2601,
+        "recuos": 0,
+        "derrotas": 0,
+        "pico": 1,
+        "agua": null,
+        "chegou19": null,
+        "ultimaMissao": 3,
+        "avisos": {},
+        "avisosCalendario": 0,
+        "cenas": []
+      },
+      "comCenas": {
+        "semente": 441,
+        "perfil": "oportunista",
+        "modo": "normal",
+        "ouro": 2149,
+        "nivel": 2,
+        "missoes": 3,
+        "pedidos": 1,
+        "diasDeMina": 1,
+        "diasDeRega": 31,
+        "conversas": 71,
+        "reparos": 0,
+        "custoReparos": 0,
+        "creditoNoturno": 2601,
+        "recuos": 0,
+        "derrotas": 0,
+        "pico": 1,
+        "agua": null,
+        "chegou19": null,
+        "ultimaMissao": 3,
+        "avisos": {},
+        "avisosCalendario": 0,
+        "cenas": [
+          "Cena · deed"
+        ]
+      }
+    }
+  ],
+  "campanhas": [
+    {
+      "semente": 192,
+      "classe": "guerreiro",
+      "perfil": "equilibrado",
+      "dia": 370,
+      "final": "Usar a Fonte",
+      "missoes": 21,
+      "lutas": 760,
+      "recuos": 82,
+      "motivos": {
+        "vida": 77,
+        "tempo": 3,
+        "arma": 2
+      },
+      "derrotas": 0,
+      "nivel": 76,
+      "ouro": 4889,
+      "cultivo": [
+        {
+          "tipo": "cultivo",
+          "dia": 2,
+          "andar": 1,
+          "ouro": 125,
+          "dias": 60,
+          "saldo": 3494
+        }
+      ],
+      "marcos": [
+        {
+          "andar": 5,
+          "dia": 71,
+          "nivel": 4,
+          "ouro": 2553,
+          "arma": "weapon_sword_steel"
+        },
+        {
+          "andar": 10,
+          "dia": 75,
+          "nivel": 7,
+          "ouro": 2721,
+          "arma": "weapon_sword_steel"
+        },
+        {
+          "andar": 15,
+          "dia": 80,
+          "nivel": 10,
+          "ouro": 2978,
+          "arma": "weapon_sword_steel"
+        },
+        {
+          "andar": 20,
+          "dia": 89,
+          "nivel": 14,
+          "ouro": 3324,
+          "arma": "weapon_sword_steel"
+        },
+        {
+          "andar": 25,
+          "dia": 99,
+          "nivel": 18,
+          "ouro": 3571,
+          "arma": "weapon_sword_steel"
+        },
+        {
+          "andar": 30,
+          "dia": 112,
+          "nivel": 22,
+          "ouro": 3821,
+          "arma": "weapon_sword_steel"
+        },
+        {
+          "andar": 35,
+          "dia": 121,
+          "nivel": 25,
+          "ouro": 4362,
+          "arma": "weapon_sword_steel"
+        },
+        {
+          "andar": 40,
+          "dia": 134,
+          "nivel": 29,
+          "ouro": 5131,
+          "arma": "weapon_sword_steel"
+        },
+        {
+          "andar": 45,
+          "dia": 146,
+          "nivel": 33,
+          "ouro": 5770,
+          "arma": "weapon_sword_steel"
+        },
+        {
+          "andar": 50,
+          "dia": 163,
+          "nivel": 37,
+          "ouro": 5387,
+          "arma": "weapon_sword_steel"
+        },
+        {
+          "andar": 55,
+          "dia": 171,
+          "nivel": 40,
+          "ouro": 5637,
+          "arma": "weapon_sword_steel"
+        },
+        {
+          "andar": 60,
+          "dia": 187,
+          "nivel": 44,
+          "ouro": 6083,
+          "arma": "weapon_sword_steel"
+        },
+        {
+          "andar": 65,
+          "dia": 201,
+          "nivel": 48,
+          "ouro": 5064,
+          "arma": "weapon_sword_steel"
+        },
+        {
+          "andar": 70,
+          "dia": 225,
+          "nivel": 52,
+          "ouro": 2818,
+          "arma": "weapon_sword_steel"
+        },
+        {
+          "andar": 75,
+          "dia": 258,
+          "nivel": 53,
+          "ouro": 1246,
+          "arma": "weapon_sword_steel"
+        },
+        {
+          "andar": 80,
+          "dia": 288,
+          "nivel": 59,
+          "ouro": 1323,
+          "arma": "weapon_sword_steel"
+        },
+        {
+          "andar": 85,
+          "dia": 306,
+          "nivel": 63,
+          "ouro": 930,
+          "arma": "weapon_sword_steel"
+        },
+        {
+          "andar": 90,
+          "dia": 331,
+          "nivel": 67,
+          "ouro": 1943,
+          "arma": "weapon_sword_steel"
+        },
+        {
+          "andar": 95,
+          "dia": 348,
+          "nivel": 70,
+          "ouro": 1409,
+          "arma": "weapon_sword_steel"
+        },
+        {
+          "andar": 100,
+          "dia": 366,
+          "nivel": 74,
+          "ouro": 3356,
+          "arma": "weapon_sword_steel"
+        },
+        {
+          "andar": 101,
+          "dia": 370,
+          "nivel": 76,
+          "ouro": 4889,
+          "arma": "weapon_sword_steel"
+        }
+      ],
+      "trechos": [
+        {
+          "de": 1,
+          "ate": 19,
+          "lutas": 100,
+          "recuos": 0,
+          "motivos": {},
+          "abaixoDeDois": 0,
+          "chefes": 0,
+          "alvos": {},
+          "pocoes": 0,
+          "segundos": 190,
+          "preparos": 28,
+          "saldoPreparo": -665
+        },
+        {
+          "de": 20,
+          "ate": 49,
+          "lutas": 187,
+          "recuos": 1,
+          "motivos": {
+            "vida": 1
+          },
+          "abaixoDeDois": 0,
+          "chefes": 0,
+          "alvos": {
+            "enemy_icebound_sentinel": 1
+          },
+          "pocoes": 26,
+          "segundos": 745,
+          "preparos": 74,
+          "saldoPreparo": 2268
+        },
+        {
+          "de": 50,
+          "ate": 69,
+          "lutas": 137,
+          "recuos": 13,
+          "motivos": {
+            "vida": 11,
+            "tempo": 2
+          },
+          "abaixoDeDois": 12,
+          "chefes": 3,
+          "alvos": {
+            "enemy_cindershard_wyrm": 2,
+            "enemy_forge_tyrant_vask": 1,
+            "enemy_cinder_spitter": 1,
+            "enemy_furnace_warden": 1,
+            "enemy_gravedelver_artificer_lord": 1,
+            "enemy_gnome_gem_madcap": 2,
+            "enemy_gnomorin_rune_tinker": 4,
+            "enemy_rune_shard": 1
+          },
+          "pocoes": 67,
+          "segundos": 1205,
+          "preparos": 62,
+          "saldoPreparo": -1668
+        },
+        {
+          "de": 70,
+          "ate": 83,
+          "lutas": 172,
+          "recuos": 28,
+          "motivos": {
+            "vida": 28
+          },
+          "abaixoDeDois": 25,
+          "chefes": 8,
+          "alvos": {
+            "enemy_undead_lich_acolyte": 1,
+            "enemy_puzzle_golem": 1,
+            "enemy_draconic_guardian": 4,
+            "enemy_mindbound_thrall": 1,
+            "enemy_blackstone_thrall": 2,
+            "enemy_meteor_ooze_king": 3,
+            "enemy_drow_shadow_warden": 5,
+            "enemy_drow_arcane_adept": 4,
+            "enemy_ninrorin_phasewalker": 2,
+            "enemy_drow_shadowblade": 3,
+            "enemy_void_spitter": 1,
+            "enemy_abyssal_gatekeeper": 1
+          },
+          "pocoes": 127,
+          "segundos": 1412,
+          "preparos": 81,
+          "saldoPreparo": -4125
+        },
+        {
+          "de": 84,
+          "ate": 86,
+          "lutas": 34,
+          "recuos": 9,
+          "motivos": {
+            "vida": 9
+          },
+          "abaixoDeDois": 9,
+          "chefes": 0,
+          "alvos": {
+            "enemy_abyssal_void_reaver": 1,
+            "enemy_abyssal_riftstalker": 1,
+            "enemy_shadow_sentinel": 1,
+            "enemy_void_spitter": 1,
+            "enemy_drow_shadow_warden": 2,
+            "enemy_drow_shadowblade": 2,
+            "enemy_drow_arcane_adept": 1
+          },
+          "pocoes": 37,
+          "segundos": 351,
+          "preparos": 15,
+          "saldoPreparo": -119
+        },
+        {
+          "de": 87,
+          "ate": 90,
+          "lutas": 42,
+          "recuos": 10,
+          "motivos": {
+            "vida": 9,
+            "tempo": 1
+          },
+          "abaixoDeDois": 6,
+          "chefes": 1,
+          "alvos": {
+            "enemy_corrupted_draconic_spawn": 2,
+            "enemy_void_husk": 3,
+            "enemy_corrupted_bone_knight": 2,
+            "enemy_ninrorin_void_knight": 1,
+            "enemy_ninrorin_void_sentinel": 1,
+            "enemy_void_herald": 1
+          },
+          "pocoes": 45,
+          "segundos": 463,
+          "preparos": 21,
+          "saldoPreparo": 136
+        },
+        {
+          "de": 91,
+          "ate": 99,
+          "lutas": 61,
+          "recuos": 15,
+          "motivos": {
+            "vida": 15
+          },
+          "abaixoDeDois": 14,
+          "chefes": 0,
+          "alvos": {
+            "enemy_veilkin_blademaster": 4,
+            "enemy_heralds_hand": 1,
+            "enemy_corrupted_draconic_spawn": 1,
+            "enemy_corrupted_bone_knight": 4,
+            "enemy_draconic_ashspitter": 1,
+            "enemy_ninrorin_void_sentinel": 1,
+            "enemy_corrupted_lich_shard": 1,
+            "enemy_gravelborn_twins": 2
+          },
+          "pocoes": 54,
+          "segundos": 643,
+          "preparos": 33,
+          "saldoPreparo": -304
+        },
+        {
+          "de": 100,
+          "ate": 101,
+          "lutas": 27,
+          "recuos": 6,
+          "motivos": {
+            "vida": 4,
+            "arma": 2
+          },
+          "abaixoDeDois": 3,
+          "chefes": 5,
+          "alvos": {
+            "enemy_corrupted_draconic_spawn": 1,
+            "enemy_draconic_elder": 3,
+            "boss_vel_karaum": 1,
+            "boss_archivist_of_silence": 1
+          },
+          "pocoes": 3,
+          "segundos": 368,
+          "preparos": 8,
+          "saldoPreparo": 1612
+        }
+      ],
+      "pos": 372,
+      "registros": 11,
+      "pip": true
+    },
+    {
+      "semente": 441,
+      "classe": "guerreiro",
+      "perfil": "equilibrado",
+      "dia": 353,
+      "final": "Proteger a Fonte",
+      "missoes": 21,
+      "lutas": 734,
+      "recuos": 77,
+      "motivos": {
+        "vida": 68,
+        "tempo": 4,
+        "arma": 5
+      },
+      "derrotas": 0,
+      "nivel": 76,
+      "ouro": 12842,
+      "cultivo": [
+        {
+          "tipo": "cultivo",
+          "dia": 2,
+          "andar": 1,
+          "ouro": 125,
+          "dias": 60,
+          "saldo": 3494
+        }
+      ],
+      "marcos": [
+        {
+          "andar": 5,
+          "dia": 71,
+          "nivel": 4,
+          "ouro": 2769,
+          "arma": "weapon_sword_steel"
+        },
+        {
+          "andar": 10,
+          "dia": 73,
+          "nivel": 7,
+          "ouro": 2837,
+          "arma": "weapon_sword_steel"
+        },
+        {
+          "andar": 15,
+          "dia": 79,
+          "nivel": 10,
+          "ouro": 3196,
+          "arma": "weapon_sword_steel"
+        },
+        {
+          "andar": 20,
+          "dia": 89,
+          "nivel": 14,
+          "ouro": 3443,
+          "arma": "weapon_sword_steel"
+        },
+        {
+          "andar": 25,
+          "dia": 98,
+          "nivel": 18,
+          "ouro": 3875,
+          "arma": "weapon_sword_steel"
+        },
+        {
+          "andar": 30,
+          "dia": 110,
+          "nivel": 22,
+          "ouro": 4708,
+          "arma": "weapon_sword_steel"
+        },
+        {
+          "andar": 35,
+          "dia": 117,
+          "nivel": 25,
+          "ouro": 5154,
+          "arma": "weapon_sword_steel"
+        },
+        {
+          "andar": 40,
+          "dia": 131,
+          "nivel": 29,
+          "ouro": 6293,
+          "arma": "weapon_sword_steel"
+        },
+        {
+          "andar": 45,
+          "dia": 143,
+          "nivel": 33,
+          "ouro": 6714,
+          "arma": "weapon_sword_steel"
+        },
+        {
+          "andar": 50,
+          "dia": 157,
+          "nivel": 37,
+          "ouro": 6705,
+          "arma": "weapon_sword_steel"
+        },
+        {
+          "andar": 55,
+          "dia": 168,
+          "nivel": 40,
+          "ouro": 6984,
+          "arma": "weapon_sword_steel"
+        },
+        {
+          "andar": 60,
+          "dia": 184,
+          "nivel": 44,
+          "ouro": 7100,
+          "arma": "weapon_sword_steel"
+        },
+        {
+          "andar": 65,
+          "dia": 200,
+          "nivel": 48,
+          "ouro": 5173,
+          "arma": "weapon_sword_steel"
+        },
+        {
+          "andar": 70,
+          "dia": 222,
+          "nivel": 52,
+          "ouro": 4070,
+          "arma": "weapon_sword_steel"
+        },
+        {
+          "andar": 75,
+          "dia": 247,
+          "nivel": 54,
+          "ouro": 4224,
+          "arma": "weapon_sword_steel"
+        },
+        {
+          "andar": 80,
+          "dia": 272,
+          "nivel": 59,
+          "ouro": 6314,
+          "arma": "weapon_sword_steel"
+        },
+        {
+          "andar": 85,
+          "dia": 290,
+          "nivel": 63,
+          "ouro": 7374,
+          "arma": "weapon_sword_steel"
+        },
+        {
+          "andar": 90,
+          "dia": 315,
+          "nivel": 67,
+          "ouro": 8858,
+          "arma": "weapon_sword_steel"
+        },
+        {
+          "andar": 95,
+          "dia": 332,
+          "nivel": 70,
+          "ouro": 8840,
+          "arma": "weapon_sword_steel"
+        },
+        {
+          "andar": 100,
+          "dia": 349,
+          "nivel": 74,
+          "ouro": 11459,
+          "arma": "weapon_sword_steel"
+        },
+        {
+          "andar": 101,
+          "dia": 353,
+          "nivel": 76,
+          "ouro": 12842,
+          "arma": "weapon_sword_steel"
+        }
+      ],
+      "trechos": [
+        {
+          "de": 1,
+          "ate": 19,
+          "lutas": 100,
+          "recuos": 0,
+          "motivos": {},
+          "abaixoDeDois": 0,
+          "chefes": 0,
+          "alvos": {},
+          "pocoes": 0,
+          "segundos": 195,
+          "preparos": 27,
+          "saldoPreparo": -489
+        },
+        {
+          "de": 20,
+          "ate": 49,
+          "lutas": 175,
+          "recuos": 1,
+          "motivos": {
+            "vida": 1
+          },
+          "abaixoDeDois": 1,
+          "chefes": 1,
+          "alvos": {
+            "enemy_glacier_maw": 1
+          },
+          "pocoes": 16,
+          "segundos": 598,
+          "preparos": 71,
+          "saldoPreparo": 3118
+        },
+        {
+          "de": 50,
+          "ate": 69,
+          "lutas": 143,
+          "recuos": 16,
+          "motivos": {
+            "tempo": 4,
+            "arma": 1,
+            "vida": 11
+          },
+          "abaixoDeDois": 11,
+          "chefes": 1,
+          "alvos": {
+            "enemy_gnome_gem_madcap": 3,
+            "enemy_gnomorin_rune_tinker": 7,
+            "enemy_gravedelver_artificer_lord": 1,
+            "enemy_rune_shard": 1,
+            "enemy_gnome_wargolem": 1,
+            "enemy_undead_lich_acolyte": 1,
+            "enemy_puzzle_golem": 1,
+            "enemy_clockwork_guard": 1
+          },
+          "pocoes": 68,
+          "segundos": 1297,
+          "preparos": 65,
+          "saldoPreparo": -2596
+        },
+        {
+          "de": 70,
+          "ate": 83,
+          "lutas": 143,
+          "recuos": 16,
+          "motivos": {
+            "vida": 15,
+            "arma": 1
+          },
+          "abaixoDeDois": 14,
+          "chefes": 1,
+          "alvos": {
+            "enemy_gnome_gem_madcap": 1,
+            "enemy_draconic_guardian": 1,
+            "enemy_blackstone_thrall": 2,
+            "enemy_mindbound_thrall": 1,
+            "enemy_shadow_sentinel": 3,
+            "enemy_drow_shadow_warden": 4,
+            "enemy_void_spitter": 1,
+            "enemy_drow_arcane_adept": 1,
+            "enemy_ninrorin_phasewalker": 1,
+            "enemy_abyssal_riftstalker": 1
+          },
+          "pocoes": 76,
+          "segundos": 1075,
+          "preparos": 64,
+          "saldoPreparo": 1735
+        },
+        {
+          "de": 84,
+          "ate": 86,
+          "lutas": 41,
+          "recuos": 13,
+          "motivos": {
+            "vida": 13
+          },
+          "abaixoDeDois": 13,
+          "chefes": 0,
+          "alvos": {
+            "enemy_orc_warlord": 2,
+            "enemy_shadow_sentinel": 2,
+            "enemy_void_spitter": 2,
+            "enemy_drow_shadow_warden": 2,
+            "enemy_ninrorin_void_knight": 2,
+            "enemy_ninrorin_void_acolyte": 1,
+            "enemy_corrupted_draconic_spawn": 1,
+            "enemy_corrupted_lich_shard": 1
+          },
+          "pocoes": 38,
+          "segundos": 389,
+          "preparos": 20,
+          "saldoPreparo": 375
+        },
+        {
+          "de": 87,
+          "ate": 90,
+          "lutas": 38,
+          "recuos": 8,
+          "motivos": {
+            "vida": 8
+          },
+          "abaixoDeDois": 7,
+          "chefes": 2,
+          "alvos": {
+            "enemy_corrupted_draconic_spawn": 5,
+            "enemy_draconic_elder_kin": 1,
+            "enemy_void_herald": 2
+          },
+          "pocoes": 44,
+          "segundos": 457,
+          "preparos": 19,
+          "saldoPreparo": 630
+        },
+        {
+          "de": 91,
+          "ate": 99,
+          "lutas": 63,
+          "recuos": 12,
+          "motivos": {
+            "vida": 12
+          },
+          "abaixoDeDois": 10,
+          "chefes": 0,
+          "alvos": {
+            "enemy_void_husk": 2,
+            "enemy_veilkin_blademaster": 1,
+            "enemy_draconic_ashspitter": 1,
+            "enemy_corrupted_draconic_spawn": 3,
+            "enemy_gravelborn_twins": 2,
+            "enemy_heralds_hand": 1,
+            "enemy_ninrorin_void_knight": 1,
+            "enemy_ninrorin_void_acolyte": 1
+          },
+          "pocoes": 43,
+          "segundos": 556,
+          "preparos": 33,
+          "saldoPreparo": 1122
+        },
+        {
+          "de": 100,
+          "ate": 101,
+          "lutas": 31,
+          "recuos": 11,
+          "motivos": {
+            "vida": 8,
+            "arma": 3
+          },
+          "abaixoDeDois": 8,
+          "chefes": 7,
+          "alvos": {
+            "enemy_corrupted_lich_shard": 1,
+            "enemy_ninrorin_void_knight": 1,
+            "enemy_corrupted_bone_knight": 1,
+            "enemy_ninrorin_void_sentinel": 1,
+            "enemy_draconic_elder": 5,
+            "boss_vel_karaum": 1,
+            "boss_archivist_of_silence": 1
+          },
+          "pocoes": 5,
+          "segundos": 387,
+          "preparos": 7,
+          "saldoPreparo": 1253
+        }
+      ],
+      "pos": 355,
+      "registros": 11,
+      "pip": true
+    }
+  ],
+  "rural": [
+    {
+      "perfil": "caotico",
+      "mundo": 192,
+      "dias": 112,
+      "ouro": 10229,
+      "obras": [
+        "coop"
+      ],
+      "animais": 2,
+      "custos": 2287,
+      "remessa": 12416,
+      "porEstacao": [
+        1763,
+        5304,
+        9497,
+        10229
+      ]
+    },
+    {
+      "perfil": "caotico",
+      "mundo": 441,
+      "dias": 112,
+      "ouro": 10229,
+      "obras": [
+        "coop"
+      ],
+      "animais": 2,
+      "custos": 2287,
+      "remessa": 12416,
+      "porEstacao": [
+        1763,
+        5304,
+        9497,
+        10229
+      ]
+    },
+    {
+      "perfil": "comerciante",
+      "mundo": 192,
+      "dias": 112,
+      "ouro": 3205,
+      "obras": [],
+      "animais": 0,
+      "custos": 180,
+      "remessa": 3285,
+      "porEstacao": [
+        2936,
+        3205,
+        3205,
+        3205
+      ]
+    },
+    {
+      "perfil": "comerciante",
+      "mundo": 441,
+      "dias": 112,
+      "ouro": 3205,
+      "obras": [],
+      "animais": 0,
+      "custos": 180,
+      "remessa": 3285,
+      "porEstacao": [
+        2936,
+        3205,
+        3205,
+        3205
+      ]
+    },
+    {
+      "perfil": "fazendeiro",
+      "mundo": 192,
+      "dias": 112,
+      "ouro": 19644,
+      "obras": [
+        "coop",
+        "expansion",
+        "barn",
+        "kitchen",
+        "cheese",
+        "wine",
+        "greenhouse",
+        "pantry"
+      ],
+      "animais": 4,
+      "custos": 13981,
+      "remessa": 33525,
+      "porEstacao": [
+        380,
+        3473,
+        9979,
+        19644
+      ]
+    },
+    {
+      "perfil": "fazendeiro",
+      "mundo": 441,
+      "dias": 112,
+      "ouro": 19644,
+      "obras": [
+        "coop",
+        "expansion",
+        "barn",
+        "kitchen",
+        "cheese",
+        "wine",
+        "greenhouse",
+        "pantry"
+      ],
+      "animais": 4,
+      "custos": 13981,
+      "remessa": 33525,
+      "porEstacao": [
+        380,
+        3473,
+        9979,
+        19644
+      ]
+    }
+  ],
+  "rotacao": [
+    {
+      "mundo": 192,
+      "removidas": 10,
+      "antes": 3205,
+      "porEstacao": [
+        2936,
+        5989,
+        9425,
+        9425
+      ],
+      "ouro": 9425
+    },
+    {
+      "mundo": 441,
+      "removidas": 10,
+      "antes": 3205,
+      "porEstacao": [
+        2936,
+        5989,
+        9425,
+        9425
+      ],
+      "ouro": 9425
+    }
+  ],
+  "extensaoPrata": {
+    "semente": 441,
+    "perfil": "misto",
+    "modo": "minerar",
+    "ouro": 1241,
+    "nivel": 16,
+    "missoes": 7,
+    "pedidos": 3,
+    "diasDeMina": 24,
+    "diasDeRega": 42,
+    "conversas": 182,
+    "reparos": 3,
+    "custoReparos": 90,
+    "creditoNoturno": 1468,
+    "recuos": 14,
+    "derrotas": 0,
+    "pico": 28,
+    "agua": 32,
+    "chegou19": 25,
+    "ultimaMissao": 48,
+    "avisos": {
+      "Andar 20 · dia 29 · 2 dias restantes": 1
+    },
+    "avisosCalendario": 1,
+    "cenas": [
+      "Cena · deed",
+      "Cena · margin",
+      "Cena · echo",
+      "Cena · gate",
+      "Cena · verse"
+    ]
+  }
+}

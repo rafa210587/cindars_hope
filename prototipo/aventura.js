@@ -76,11 +76,14 @@
   const swordLeech=id=>id?.startsWith('weapon_sword_')&&!D.weapons[id]?.two;
   function depthDefense(s,e,directMagic=false,aimed=false){
     if(!e.level||s.adv.festivalMatch||s.scene!=='cave')return 1;
-    const depth=num((e.level-10)/90,0,1);
+    // Depois da Vida, os comuns ainda ganham PV e ataque. Evitar somar
+    // a isso o crescimento da armadura dos últimos guardiões.
+    const level=e.boss||D.enemies[e.type]?.mini?e.level:Math.min(e.level,build.commonArmorCapFloor);
+    const depth=num((level-10)/90,0,1);
     const pierce=aimed?build.archery.pierce:directMagic&&magicFocus(s.adv)?build.focusPierce:0;
     const armor=(depth*(e.boss?1.55:.95)+depth*depth*(e.boss?.55:.45))*(1-pierce);
     const open=guardOpen(s.adv,e);
-    const scales=e.elderPhase&&!open?(e.elderPhase===2&&e.pending?.id==='pounce'?5.6:2.8):0;
+    const scales=e.elderPhase&&!open?(e.elderPhase===2&&e.pending?.id==='pounce'?5.6:D.elderBalance.scales):0;
     const opening=pierce&&open&&e.boss?depth*(aimed?build.archery.opening:build.focusOpening):0;
     return (1+opening)/(1+armor*(open?.48:1)+scales);
   }
@@ -390,7 +393,15 @@
     const cap=maxEnergy(s.adv),base=vigorRegen(s);
     const {threshold,extraPerSecond}=D.lowStamina,limit=cap*threshold;
     if(seconds>0&&s.energy<limit&&!s.adv.festivalMatch){
-      const k=extraPerSecond*regeneration(s)*(1+.30*training(s.adv,'breath'))/limit,rate=base+k*(limit-s.energy);
+      // A reserva só ajuda abaixo de meio vigor e cresce gradualmente até o Ancião.
+      const {deepBonus,fromFloor,reliefFloors,reliefRate}=D.lowStamina;
+      let bonus=0;
+      if(s.scene==='cave'){
+        const floor=s.adv.floor;
+        bonus=deepBonus*num((floor-fromFloor)/(100-fromFloor),0,1);
+        if(reliefFloors.includes(floor))bonus+=reliefRate;
+      }
+      const k=(extraPerSecond+bonus)*regeneration(s)*(1+.30*training(s.adv,'breath'))/limit,rate=base+k*(limit-s.energy);
       const accelerated=Math.min(seconds,Math.log(rate/base)/k);
       s.energy+=rate*(-Math.expm1(-k*accelerated))/k;
       seconds-=accelerated;
@@ -430,7 +441,10 @@
     let scale=(blessed(s,'Merithus')?1.2:1)*(1-modifier(s,'MoveSpeedReductionPercent'))*weightFactor(s,'move')*(1+curve(invested(a,'dexterity'),3));
     if(globalThis.Mochila?.pendingUse?.(s))scale*=.45;
     if(s.scene!=='cave')scale*=build.surfaceSpeed*(1+.10*cloak(a,4));
-    if(s.scene==='cave'&&a.attackStepUntil>a.clock)scale*=.55;
+    if(s.scene==='cave'&&a.attackStepUntil>a.clock){
+      const type=D.weapons[a.right]?.type,m=D.mobilityStamina;
+      scale*=type===4?m.bowStep:type===5?m.staffStep:m.meleeStep;
+    }
     if(s.scene==='cave'&&guardActive(s))scale*=.45;
     if(a.staggerUntil>a.clock)scale*=.4;
     if(a.kiteUntil>a.clock&&movingAway(s))scale*=1+.04*(a.ranks.ranged_kiting_steps||0);
@@ -692,7 +706,7 @@
     f.hazards=f.hazards.filter(hazard=>hazard.end>=a.clock);
     if(!f.hazards.length)delete f.hazards;
   }
-  const guardianHpShare={boss_vel_karaum:.15,boss_cindrathel:.20,boss_archivist_of_silence:.11,boss_ithryndor:.11};
+  const guardianHpShare={boss_vel_karaum:.15,boss_cindrathel:.20,boss_archivist_of_silence:.11,boss_ithryndor:.085};
   // O orçamento dos minichefes independe da vida dos chefes de marco.
   const miniBudget=level=>49+(level-10)*(830-49)/90;
   const milestoneHealth=level=>build.bossHp.first+(level-10)*(build.bossHp.elder-build.bossHp.first)/90;
@@ -1380,7 +1394,10 @@
   function rewardDodge(s,at){
     const a=s.adv,r=dodgeWindows.get(a);
     if(!r||r.until||at<r.start||at>r.start+D.rollTiming.perfect+1e-8||r.key!==lunarEncounterKey(s))return;
-    r.until=a.clock+.8;
+    r.until=a.clock+D.mobilityStamina.followUp;
+    // Um desvio preciso encerra a recuperação de movimento, sem cancelar a recarga da arma.
+    a.attackStepUntil=a.clock;
+    a.rollVigorReady=a.clock;
     if(grim.specialty(a,'abjuration')==='monk')grim.rites.state(a).moonstep=a.clock+5;
     s.energy=Math.min(maxEnergy(a),s.energy+Math.min(D.mobilityStamina.perfectRefund,r.cost/2));
     visual(s,'block',s,s,{perfectDodge:true});
@@ -4513,8 +4530,12 @@
     const fee=s.village?.flags?.service_unlock_zrix_rescue_discount?30:50;
     if(a.corpse&&!a.dead)rows.push(A('recoverPaid','Pedir recuperação a Anya',fee+' moedas, descontáveis dos pertences recuperados',s.gold+(a.corpse.gold||0)<fee?'Ouro insuficiente':''));
     if(!a.ending){
-      for(const [id,[label,desc]] of entries(endings))rows.push(A('ending:'+id,label+' a Fonte',desc,!a.fragments.includes('hope')||!a.gate?'Requer Esperança integrada e acesso ao nível 101':''));
-      if(a.confirm?.startsWith('ending:'))rows.unshift(A('confirmEnding','Confirmar · '+endings[a.confirm.slice(7)][0],'A escolha persiste nesta campanha'));
+      const memory=s.village?.quests?.mq_act4_04_broken_remembrance;
+      const pending=memory&&!memory.done;
+      const block=!a.fragments.includes('hope')||!a.gate?'Requer Esperança integrada e acesso ao nível 101':
+        pending?'Conclua Lembrança quebrada no diário.':'';
+      for(const [id,[label,desc]] of entries(endings))rows.push(A('ending:'+id,label+' a Fonte',desc,block));
+      if(!block&&a.confirm?.startsWith('ending:'))rows.unshift(A('confirmEnding','Confirmar · '+endings[a.confirm.slice(7)][0],'A escolha persiste nesta campanha'));
     } else {
       if(!a.branchDone)rows.unshift(A('ithryndor','Encontrar Ithryndor',endings[a.ending][1]));
       const aftermath={protect:['Zelar pela nascente','Recuperar mana e colher água viva.'],seal:['Reforçar o selo','A barreira sela armadilhas e prepara a próxima expedição.'],use:['Explorar o filão bromeciano','Extrair liga tecnológica aumenta a exposição à corrupção.']};
@@ -4570,7 +4591,9 @@
       case 'ascent':case 'descent':{
         if(s.scene!=='cave')return [];
         const f=floorState(s),boss=f.enemies.find(e=>e.boss&&e.hp>0);
-        if(area==='descent')return [A('down','Descer ao andar '+Math.min(101,a.floor+1),`Nível recomendado: ${recommendedLevel(a.floor+1)} · Seu nível: ${s.level}`,a.floor>=101?'Último andar':boss?'Derrote o guardião':pace.block(s,a.floor+1)|| (a.floor===100&&(!a.gate||!a.fragments.includes('life'))?'Requer o Fragmento da Vida e o guardião derrotado':a.floor===100&&s.level<fonteLevel&&!a.visited[a.run+'-101']?'A Fonte exige nível '+fonteLevel+'. Enfrente criaturas nos andares 90 a 100.':''))];
+        if(area==='descent')return [A('down','Descer ao andar '+Math.min(101,a.floor+1),`Nível recomendado: ${recommendedLevel(a.floor+1)} · Seu nível: ${s.level}`+
+          (a.floor===99?trainText(' · Recupere vida e vigor antes de descer. A névoa bloqueia poções de vida e autocura.',
+            ' · Restore health and stamina first. The mist blocks health potions and self-healing.'):''),a.floor>=101?'Último andar':boss?'Derrote o guardião':pace.block(s,a.floor+1)|| (a.floor===100&&(!a.gate||!a.fragments.includes('life'))?'Requer o Fragmento da Vida e o guardião derrotado':a.floor===100&&s.level<fonteLevel&&!a.visited[a.run+'-101']?'A Fonte exige nível '+fonteLevel+'. Enfrente criaturas nos andares 90 a 100.':''))];
         const landing=caveFloor.patamar('ascent'),atExit=Math.hypot((s.x-landing.x)*caveWidth,(s.y-landing.y)*caveHeight)<=64&&sight(s,s,landing);
         const exitReason=atExit?'':'Aproxime-se da escada de saída.';
         rows.push(A('up',a.floor===1?'Sair para a fazenda':'Subir ao andar '+(a.floor-1),'O estado do andar fica salvo',a.floor===1?exitReason:''));
@@ -5426,7 +5449,9 @@
         go(s,101);const f=floorState(s);
         let e=f.enemies.find(e=>e.type==='boss_ithryndor');
         if(!e){
-          const anchor=caveFloor.arenaPoint(f,{x:.55,y:.57});
+          // O duelo acontece na clareira já conquistada, longe de grupos ainda intactos.
+          const arena=f.enemies.find(o=>o.type==='boss_archivist_of_silence'&&o.hp<=0);
+          const anchor=caveFloor.arenaPoint(f,arena||{x:.55,y:.57});
           if(!anchor)return 'A arena de Ithryndor está inacessível.';
           e=makeEnemy('boss_ithryndor','ending-ithryndor',anchor.x,anchor.y,a.floor,true);
           e.arenaPlaced=true;if(a.ending==='seal')e.maxHp=e.hp=32;f.enemies.unshift(e);

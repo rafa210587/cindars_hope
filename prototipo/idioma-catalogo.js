@@ -1,6 +1,15 @@
 // Player-facing source text and its presentation in each language.
 globalThis.VaalaraLocales = {
  "en": {
+  "A Fonte voltou a fluir, mas a água trouxe um eco de prata: nomes que ninguém lembra de ter escrito. Leve uma amostra de minério de prata a Thalindra no Arquivo.": "Silver echoes in the Fountain carry names no one remembers writing. Take a sample of silver ore to Thalindra at the Archive.",
+  "A Canção das Fendas": "The Song in the Fissures",
+  "Liora reconhece a voz de Anya nas fendas. Ela quer comparar seis cristais arcanos. Será que todos repetem a mesma nota?": "Liora recognises Anya’s voice in the fissures. She wants to compare six arcane crystals. Do they all echo the same note?",
+  "O Portão de Gelo": "The Ice Gate",
+  "Siga os ruídos da fita até o 75. Do 71 ao 80, evite os servos, lute ou liberte-os com metade da vida ou menos. A primeira entrada no 100 encerra o socorro.": "Follow the sounds on the tape to floor 75. From 71 to 80, bypass the thralls, fight or free them at half health or less. Rescue ends when you first enter floor 100.",
+  "Ouça Corvus no templo. Quando quiser decidir o destino das provas, abra esta página e leve o livro à Câmara.": "Hear Corvus out at the temple. When you are ready, open this page and bring the book to the council.",
+  "O Arauto do Vazio guarda a passagem para a vigia. Vença-o no andar 90.": "The Void Herald guards the passage to the lookout. Defeat it on floor 90.",
+  "Leve duas pedras negras estabilizadas a Nymirian na escada de saída do 95. Confira a roda e a maré antes de autorizar a descarga.": "Take two stabilised blackstones to Nymirian at the stairs up on floor 95. Check the wheel and tide before authorising the release.",
+  "Abra o diário e leve o livro à Câmara.": "Open the journal and bring the book to the council.",
   "Trouxe a carta? A água dorme sob sua fazenda. Esqueci um verso da Litania do Primeiro Retorno… Procure Thalindra no Arquivo.": "Did you bring the letter? Water sleeps beneath your farm. I’ve forgotten a verse of the Litany of the First Return… Ask Thalindra at the archive.",
   "Não encoste! São os diários da fundação. Preciso de cinco pedras pra escorar a estante. E pergunte ao Maelor pelo canto da água.": "Don’t touch! Those are the founding journals. I need five stones to brace the shelf. And ask Maelor about the song of the water.",
   "No quinto andar da caverna, encosta o ouvido na pedra. É a água da sua fazenda. Depois conta as luas no céu e na Fonte.": "On the fifth floor of the cave, put your ear to the stone. That’s the water on your farm. Then count the moons in the sky and in the Fountain.",

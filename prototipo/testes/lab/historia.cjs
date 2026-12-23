@@ -6,14 +6,9 @@ const Estado = require('../../estado');
 
 // O diário já inicia o próximo capítulo ao receber a recompensa.
 // As audiências subterrâneas ficam a cargo do explorador.
-module.exports = function historia(s, log, viradas) {
+module.exports = function historia(s, log, viradas, rota) {
   const {x,y} = s;
-  function cenas(){
-    for(let page; (page=Continuidade.current(s));){
-      log('Cena · '+page.id);
-      if(!Continuidade.answer(s,page.id,page.options[0][0]))throw Error(page.id);
-    }
-  }
+  const cenas=()=>module.exports.cenas(s,log,rota);
   function ir(scene) {
     s.scene=scene;
     s.house=null;
@@ -77,7 +72,8 @@ module.exports = function historia(s, log, viradas) {
           if(!atual.found?.[casa] && visitar(casa)) tentar('interior:page');
       }
       if(id==='mq_act4_03_vel_karaum'){
-        for(const [npc,key] of [['npc_hund','wheel'],['npc_sael','tide']]){
+        if(rota?.rapido)tentar('quests:vida:rush');
+        if(!rota?.rapido&&!s.village.rescue?.plan)for(const [npc,key] of [['npc_hund','wheel'],['npc_sael','tide']]){
           if(s.village.rescue?.[key])continue;
           conversar(npc,{spoken:true});
           if(s.village.chosen===npc)tentar('residents:say:vida_'+key);
@@ -86,6 +82,7 @@ module.exports = function historia(s, log, viradas) {
         if(r?.wheel&&r.tide&&!r.plan&&!r.partner)tentar('quests:vida:ready');
       }
       cenas();
+      if(tentar('quests:council'))cenas();
       const fim='quests:finish:'+id;
       const opcao=Aldeia.actions(s,'quests').find(a=>a.id==='v:'+fim);
       if(!opcao || opcao.disabled) return {id,pendencia:opcao?.detail||'Entrega indisponível'};
@@ -96,4 +93,11 @@ module.exports = function historia(s, log, viradas) {
   } finally {
     ir('farm');
   }
+};
+
+module.exports.cenas=function(s,log,rota){
+    for(let page; (page=Continuidade.current(s));){
+      log('Cena · '+page.id);
+      if(!Continuidade.answer(s,page.id,rota?.escolha(page)??page.options[0][0]))throw Error(page.id);
+    }
 };

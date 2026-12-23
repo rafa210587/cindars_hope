@@ -51,7 +51,7 @@ function decidir(s,meta) {
     }
     const alvo=v.plots.map((p,i)=>{
       if (p.seed && p.age>=Aldeia.cropDays(p.seed)) return [100,'plots:harvest',i];
-      if (p.seed && !p.watered) return [80,v.water?'plots:water':'water:fill',i];
+      if (p.seed && !p.watered && !Aldeia.dormant(s,i)) return [80,v.water?'plots:water':'water:fill',i];
       if (!p.seed && estoque && s.energy>=(p.tilled?4:7))
         return [60,p.tilled?'plots:seed:'+estoque:'plots:till',i];
       return [0,null,i];

@@ -9,8 +9,11 @@ const prata='item_material_silver_ore', cristal='item_material_arcane_crystal';
 module.exports = function minerais(s,log,build) {
   const perfil=build?.comportamento;
   const a=s.adv, estoque=id=>s.bag[id]||0;
-  const precisaPrata=!s.village.quests.mq_act2_01_records_of_silver?.done;
-  const cristais=s.village.quests.mq_act2_03_song_below?.done?0:6;
+  // Na descoberta, guarde uma pequena reserva de cada material e leia o pedido atual.
+  const itens=build?.descoberta?.materiais();
+  const meta=id=>Math.max(8,itens.find(x=>x.item===id)?.goal||0);
+  const precisaPrata=itens?estoque(prata)<meta(prata):!s.village.quests.mq_act2_01_records_of_silver?.done;
+  const cristais=itens?meta(cristal):s.village.quests.mq_act2_03_song_below?.done?0:6;
   const faltaCristal=()=>estoque(cristal)<cristais;
   const objetivo=precisaPrata||faltaCristal();
   if (!objetivo && (!perfil||s.scene!=='cave')) return;
@@ -45,7 +48,7 @@ module.exports = function minerais(s,log,build) {
   }
   const metas={
     [cobre]:a.pick<2?2:0,[ferro]:a.pick<3?3:0,
-    [prata]:Number(precisaPrata)+(a.pick<4&&faltaCristal()?3:0),[cristal]:cristais
+    [prata]:(itens?meta(prata):Number(precisaPrata))+(a.pick<4&&faltaCristal()?3:0),[cristal]:cristais
   };
   if (perfil?.desviar(a.floor,'colecionador')) {
     for (const n of f.nodes) {
@@ -77,7 +80,7 @@ module.exports = function minerais(s,log,build) {
     }
   }
   // A rolagem quebra objetos do cenário e pode render cristais antes do grau 4.
-  if (faltaCristal() && [2,6].includes(f.biomeBand)) {
+  if (faltaCristal() && (itens||[2,6].includes(f.biomeBand))) {
     const p=f.sites.find(p=>p.kind==='breakable'&&p.hp>0);
     if (p) {
       s.x=p.x;s.y=p.y;

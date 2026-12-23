@@ -1,0 +1,2332 @@
+{
+  "node": "v24.21.0",
+  "rotas": [
+    {
+      "mundo": 192,
+      "nome": "altruista",
+      "inicio": "2026-12-23T01:06:44.688Z",
+      "termino": "2026-12-23T01:10:41.754Z",
+      "dia": 372,
+      "ouro": 5415,
+      "missoes": 21,
+      "inscricao": {
+        "dia": 367,
+        "andar": 100,
+        "acao": "copy"
+      },
+      "ritmo": {
+        "pocoesAteDecisao": 362,
+        "diasMarcos": [
+          251,
+          331,
+          351,
+          367
+        ],
+        "diaFonte": 372,
+        "diasApos75": 121,
+        "segundosApos75": 2332,
+        "recuosApos75": 60,
+        "derrotas": 0,
+        "cultivoApos75": 19,
+        "faixas": [
+          {
+            "de": 76,
+            "ate": 89,
+            "recuos": 29,
+            "anciao": 0,
+            "vigorZero": 17,
+            "cultivo": 19
+          },
+          {
+            "de": 90,
+            "ate": 94,
+            "recuos": 12,
+            "anciao": 0,
+            "vigorZero": 9,
+            "cultivo": 0
+          },
+          {
+            "de": 95,
+            "ate": 99,
+            "recuos": 11,
+            "anciao": 0,
+            "vigorZero": 9,
+            "cultivo": 0
+          },
+          {
+            "de": 100,
+            "ate": 100,
+            "recuos": 6,
+            "anciao": 3,
+            "vigorZero": 3,
+            "cultivo": 0
+          },
+          {
+            "de": 101,
+            "ate": 101,
+            "recuos": 2,
+            "anciao": 0,
+            "vigorZero": 0,
+            "cultivo": 0
+          }
+        ],
+        "cenas": [
+          "367 · 100 · Cena · lock",
+          "367 · 100 · Vitória enemy_draconic_elder",
+          "367 · 100 · Cena · inscription",
+          "371 · 101 · Vitória boss_vel_karaum",
+          "371 · 101 · Vitória boss_cindrathel",
+          "371 · 101 · Cena · pardon",
+          "371 · 101 · Cena · order",
+          "371 · 101 · Cena · release",
+          "371 · 101 · Cena · deposition",
+          "372 · 101 · Vitória boss_archivist_of_silence",
+          "372 · 101 · Cena · bells",
+          "372 · 101 · Cena · tide",
+          "372 · 101 · Cena · rest",
+          "372 · 101 · Cena · voices",
+          "372 · 101 · Cena · hope"
+        ]
+      },
+      "cultivo": [
+        60,
+        16,
+        19
+      ],
+      "combates": 696,
+      "recuos": 91,
+      "derrotas": 0,
+      "finalPrincipal": "protect",
+      "escolhas": {
+        "margin": "hand",
+        "gate": "palm",
+        "receipt": "private",
+        "knot": "ask",
+        "bargain": "index",
+        "book": "sealed",
+        "escort": "town",
+        "inscription": "copy",
+        "deposition": "hear",
+        "rest": "call"
+      },
+      "retorno": [
+        {
+          "dia": 70,
+          "hora": 18,
+          "id": "retorno:npc_savra"
+        }
+      ],
+      "agua": {
+        "start": 90,
+        "answer": "local",
+        "day": 111
+      },
+      "resgate": {
+        "wheel": true,
+        "tide": true,
+        "plan": "ready",
+        "resolved": 351,
+        "pip": true
+      },
+      "registros": [
+        {
+          "dia": 9,
+          "origem": "interior",
+          "id": "map"
+        },
+        {
+          "dia": 72,
+          "origem": "interior",
+          "id": "basin"
+        },
+        {
+          "dia": 77,
+          "origem": "shrine",
+          "id": "nyx"
+        },
+        {
+          "dia": 84,
+          "origem": "shrine",
+          "id": "alihana"
+        },
+        {
+          "dia": 98,
+          "origem": "shrine",
+          "id": "senya"
+        },
+        {
+          "dia": 111,
+          "origem": "interior",
+          "id": "gate"
+        },
+        {
+          "dia": 165,
+          "origem": "interior",
+          "id": "stone"
+        },
+        {
+          "dia": 185,
+          "origem": "interior",
+          "id": "test"
+        },
+        {
+          "dia": 253,
+          "origem": "interior",
+          "id": "minutes"
+        },
+        {
+          "dia": 254,
+          "origem": "interior",
+          "id": "names"
+        },
+        {
+          "dia": 367,
+          "origem": "tranca",
+          "id": "arc"
+        }
+      ],
+      "aceitos": 78,
+      "recusados": 0,
+      "envios": 25,
+      "tiposNoBau": 16,
+      "premios": {
+        "item_dish_planting_pie": 4,
+        "item_gift_seed_pouch": 4,
+        "item_dish_caravan_stew": 4,
+        "item_gift_trinket": 4,
+        "item_dish_moon_cake": 3,
+        "item_gift_moon_charm": 3,
+        "item_dish_champion_roast": 2,
+        "item_gift_wooden_medal": 2,
+        "item_dish_harvest_feast": 3,
+        "item_gift_corn_doll": 3,
+        "item_dish_veil_bread": 3,
+        "item_gift_veil_mask": 3,
+        "item_dish_vigil_soup": 3,
+        "item_gift_candle": 3,
+        "item_dish_newyear_cake": 3,
+        "item_gift_lucky_coin": 3
+      },
+      "visitas": 78,
+      "respostasDistintas": 78,
+      "anfitrioes": [
+        "npc_pip",
+        "npc_maelor",
+        "npc_thalindra",
+        "npc_dagna",
+        "npc_sylveth",
+        "npc_corvus",
+        "npc_sael",
+        "npc_yael",
+        "npc_liora",
+        "npc_eiran",
+        "npc_zrix",
+        "npc_renko",
+        "npc_mella",
+        "npc_gruta",
+        "npc_alaric",
+        "npc_nimble",
+        "npc_mara",
+        "npc_tibbet",
+        "npc_orlan",
+        "npc_savra",
+        "npc_velorin",
+        "npc_mirela",
+        "npc_brumdar",
+        "npc_gurd",
+        "npc_ozzra",
+        "npc_hess",
+        "npc_hund",
+        "npc_tovin"
+      ],
+      "momentos": 174,
+      "momentosDistintos": 50,
+      "aniversarios": 88,
+      "festivais": 22,
+      "inscricoes": 25,
+      "tarefas": [
+        "fq_veus_y1",
+        "fq_vigilia_y1",
+        "fq_veus_y2",
+        "fq_vigilia_y2",
+        "fq_veus_y3",
+        "fq_vigilia_y3"
+      ],
+      "concluidos": 6,
+      "afinidade": 28,
+      "finais": [
+        {
+          "fim": "protect",
+          "dia": 374,
+          "combates": [],
+          "tentativas": 0
+        },
+        {
+          "fim": "seal",
+          "dia": 374,
+          "combates": [
+            {
+              "pv": 32,
+              "faseFinal": 1,
+              "restante": 0,
+              "vida": 280,
+              "vidaFinal": 280,
+              "vigor": 124,
+              "vigorFinal": 110,
+              "outros": 160,
+              "pocoes": 0,
+              "segundos": 0
+            }
+          ],
+          "tentativas": 1
+        },
+        {
+          "fim": "use",
+          "dia": 376,
+          "combates": [
+            {
+              "pv": 2604,
+              "faseFinal": 3,
+              "restante": 866,
+              "vida": 280,
+              "vidaFinal": 280,
+              "vigor": 124,
+              "vigorFinal": 8,
+              "outros": 160,
+              "pocoes": 3,
+              "segundos": 58
+            },
+            {
+              "pv": 866,
+              "faseFinal": 4,
+              "restante": 64,
+              "vida": 280,
+              "vidaFinal": 84,
+              "vigor": 124,
+              "vigorFinal": 0,
+              "outros": 159,
+              "pocoes": 6,
+              "segundos": 43
+            },
+            {
+              "pv": 64,
+              "faseFinal": 4,
+              "restante": 0,
+              "vida": 280,
+              "vidaFinal": 280,
+              "vigor": 124,
+              "vigorFinal": 81,
+              "outros": 160,
+              "pocoes": 0,
+              "segundos": 1
+            }
+          ],
+          "tentativas": 3
+        }
+      ],
+      "referencia": {
+        "pocoesAteDecisao": 376,
+        "diasMarcos": [
+          251,
+          339,
+          360,
+          376
+        ],
+        "diaFonte": 381,
+        "diasApos75": 130,
+        "segundosApos75": 2228,
+        "recuosApos75": 67,
+        "derrotas": 0,
+        "cultivoApos75": 27,
+        "faixas": [
+          {
+            "de": 76,
+            "ate": 89,
+            "recuos": 30,
+            "anciao": 0,
+            "vigorZero": 21,
+            "cultivo": 27
+          },
+          {
+            "de": 90,
+            "ate": 94,
+            "recuos": 15,
+            "anciao": 0,
+            "vigorZero": 8,
+            "cultivo": 0
+          },
+          {
+            "de": 95,
+            "ate": 99,
+            "recuos": 11,
+            "anciao": 0,
+            "vigorZero": 9,
+            "cultivo": 0
+          },
+          {
+            "de": 100,
+            "ate": 100,
+            "recuos": 9,
+            "anciao": 5,
+            "vigorZero": 5,
+            "cultivo": 0
+          },
+          {
+            "de": 101,
+            "ate": 101,
+            "recuos": 2,
+            "anciao": 0,
+            "vigorZero": 0,
+            "cultivo": 0
+          }
+        ],
+        "cenas": [
+          "376 · 100 · Cena · lock",
+          "376 · 100 · Vitória enemy_draconic_elder",
+          "376 · 100 · Cena · inscription",
+          "379 · 101 · Vitória boss_vel_karaum",
+          "380 · 101 · Vitória boss_cindrathel",
+          "380 · 101 · Cena · pardon",
+          "380 · 101 · Cena · order",
+          "380 · 101 · Cena · release",
+          "380 · 101 · Cena · deposition",
+          "381 · 101 · Vitória boss_archivist_of_silence",
+          "381 · 101 · Cena · bells",
+          "381 · 101 · Cena · tide",
+          "381 · 101 · Cena · rest",
+          "381 · 101 · Cena · voices",
+          "381 · 101 · Cena · hope"
+        ],
+        "tentativas": {
+          "protect": 0,
+          "seal": 1,
+          "use": 2
+        }
+      }
+    },
+    {
+      "mundo": 192,
+      "nome": "oportunista",
+      "inicio": "2026-12-23T01:06:44.691Z",
+      "termino": "2026-12-23T01:10:30.780Z",
+      "dia": 369,
+      "ouro": 5823,
+      "missoes": 21,
+      "inscricao": {
+        "dia": 364,
+        "andar": 100,
+        "acao": "next"
+      },
+      "ritmo": {
+        "pocoesAteDecisao": 356,
+        "diasMarcos": [
+          251,
+          332,
+          349,
+          364
+        ],
+        "diaFonte": 369,
+        "diasApos75": 118,
+        "segundosApos75": 2427,
+        "recuosApos75": 56,
+        "derrotas": 0,
+        "cultivoApos75": 19,
+        "faixas": [
+          {
+            "de": 76,
+            "ate": 89,
+            "recuos": 26,
+            "anciao": 0,
+            "vigorZero": 12,
+            "cultivo": 19
+          },
+          {
+            "de": 90,
+            "ate": 94,
+            "recuos": 12,
+            "anciao": 0,
+            "vigorZero": 5,
+            "cultivo": 0
+          },
+          {
+            "de": 95,
+            "ate": 99,
+            "recuos": 8,
+            "anciao": 0,
+            "vigorZero": 7,
+            "cultivo": 0
+          },
+          {
+            "de": 100,
+            "ate": 100,
+            "recuos": 9,
+            "anciao": 6,
+            "vigorZero": 8,
+            "cultivo": 0
+          },
+          {
+            "de": 101,
+            "ate": 101,
+            "recuos": 1,
+            "anciao": 0,
+            "vigorZero": 0,
+            "cultivo": 0
+          }
+        ],
+        "cenas": [
+          "364 · 100 · Cena · lock",
+          "364 · 100 · Vitória enemy_draconic_elder",
+          "364 · 100 · Cena · inscription",
+          "367 · 101 · Vitória boss_vel_karaum",
+          "368 · 101 · Vitória boss_cindrathel",
+          "368 · 101 · Cena · pardon",
+          "368 · 101 · Cena · order",
+          "368 · 101 · Cena · release",
+          "368 · 101 · Cena · deposition",
+          "369 · 101 · Vitória boss_archivist_of_silence",
+          "369 · 101 · Cena · bells",
+          "369 · 101 · Cena · tide",
+          "369 · 101 · Cena · rest",
+          "369 · 101 · Cena · repeat",
+          "369 · 101 · Cena · voices",
+          "369 · 101 · Cena · hope"
+        ]
+      },
+      "cultivo": [
+        60,
+        16,
+        19
+      ],
+      "combates": 692,
+      "recuos": 87,
+      "derrotas": 0,
+      "finalPrincipal": "use",
+      "escolhas": {
+        "margin": "knock",
+        "gate": "palm",
+        "receipt": "mara",
+        "knot": "listen",
+        "bargain": "refuse",
+        "book": "open",
+        "escort": "guard",
+        "inscription": "next",
+        "deposition": "mara",
+        "rest": "pause"
+      },
+      "retorno": [
+        {
+          "dia": 70,
+          "hora": 11,
+          "id": "retorno:npc_savra"
+        }
+      ],
+      "agua": {
+        "start": 90,
+        "answer": "trade",
+        "day": 110
+      },
+      "resgate": {
+        "plan": "rush",
+        "resolved": 349,
+        "pip": false
+      },
+      "registros": [
+        {
+          "dia": 5,
+          "origem": "interior",
+          "id": "map"
+        },
+        {
+          "dia": 77,
+          "origem": "shrine",
+          "id": "nyx"
+        },
+        {
+          "dia": 80,
+          "origem": "interior",
+          "id": "basin"
+        },
+        {
+          "dia": 98,
+          "origem": "shrine",
+          "id": "senya"
+        },
+        {
+          "dia": 115,
+          "origem": "interior",
+          "id": "gate"
+        },
+        {
+          "dia": 165,
+          "origem": "interior",
+          "id": "stone"
+        },
+        {
+          "dia": 185,
+          "origem": "interior",
+          "id": "test"
+        },
+        {
+          "dia": 195,
+          "origem": "interior",
+          "id": "alihana"
+        },
+        {
+          "dia": 255,
+          "origem": "interior",
+          "id": "minutes"
+        },
+        {
+          "dia": 260,
+          "origem": "interior",
+          "id": "names"
+        },
+        {
+          "dia": 365,
+          "origem": "interior",
+          "id": "arc"
+        }
+      ],
+      "aceitos": 0,
+      "recusados": 53,
+      "envios": 25,
+      "tiposNoBau": 16,
+      "premios": {
+        "item_dish_planting_pie": 4,
+        "item_gift_seed_pouch": 4,
+        "item_dish_caravan_stew": 4,
+        "item_gift_trinket": 4,
+        "item_dish_moon_cake": 3,
+        "item_gift_moon_charm": 3,
+        "item_dish_champion_roast": 2,
+        "item_gift_wooden_medal": 2,
+        "item_dish_harvest_feast": 3,
+        "item_gift_corn_doll": 3,
+        "item_dish_veil_bread": 3,
+        "item_gift_veil_mask": 3,
+        "item_dish_vigil_soup": 3,
+        "item_gift_candle": 3,
+        "item_dish_newyear_cake": 3,
+        "item_gift_lucky_coin": 3
+      },
+      "visitas": 0,
+      "respostasDistintas": 0,
+      "anfitrioes": [],
+      "momentos": 22,
+      "momentosDistintos": 7,
+      "aniversarios": 0,
+      "festivais": 22,
+      "inscricoes": 25,
+      "tarefas": [
+        "fq_veus_y1",
+        "fq_vigilia_y1",
+        "fq_veus_y2",
+        "fq_vigilia_y2",
+        "fq_veus_y3",
+        "fq_vigilia_y3"
+      ],
+      "concluidos": 6,
+      "afinidade": 13,
+      "finais": [
+        {
+          "fim": "protect",
+          "dia": 371,
+          "combates": [],
+          "tentativas": 0
+        },
+        {
+          "fim": "seal",
+          "dia": 371,
+          "combates": [
+            {
+              "pv": 32,
+              "faseFinal": 1,
+              "restante": 0,
+              "vida": 280,
+              "vidaFinal": 280,
+              "vigor": 124,
+              "vigorFinal": 110,
+              "outros": 161,
+              "pocoes": 0,
+              "segundos": 1
+            }
+          ],
+          "tentativas": 1
+        },
+        {
+          "fim": "use",
+          "dia": 372,
+          "combates": [
+            {
+              "pv": 2604,
+              "faseFinal": 4,
+              "restante": 550,
+              "vida": 280,
+              "vidaFinal": 242,
+              "vigor": 124,
+              "vigorFinal": 7,
+              "outros": 161,
+              "pocoes": 5,
+              "segundos": 71
+            },
+            {
+              "pv": 550,
+              "faseFinal": 4,
+              "restante": 0,
+              "vida": 280,
+              "vidaFinal": 280,
+              "vigor": 124,
+              "vigorFinal": 34,
+              "outros": 161,
+              "pocoes": 0,
+              "segundos": 4
+            }
+          ],
+          "tentativas": 2
+        }
+      ],
+      "referencia": {
+        "pocoesAteDecisao": 376,
+        "diasMarcos": [
+          251,
+          339,
+          360,
+          376
+        ],
+        "diaFonte": 381,
+        "diasApos75": 130,
+        "segundosApos75": 2228,
+        "recuosApos75": 67,
+        "derrotas": 0,
+        "cultivoApos75": 28,
+        "faixas": [
+          {
+            "de": 76,
+            "ate": 89,
+            "recuos": 30,
+            "anciao": 0,
+            "vigorZero": 21,
+            "cultivo": 28
+          },
+          {
+            "de": 90,
+            "ate": 94,
+            "recuos": 15,
+            "anciao": 0,
+            "vigorZero": 8,
+            "cultivo": 0
+          },
+          {
+            "de": 95,
+            "ate": 99,
+            "recuos": 11,
+            "anciao": 0,
+            "vigorZero": 9,
+            "cultivo": 0
+          },
+          {
+            "de": 100,
+            "ate": 100,
+            "recuos": 9,
+            "anciao": 5,
+            "vigorZero": 5,
+            "cultivo": 0
+          },
+          {
+            "de": 101,
+            "ate": 101,
+            "recuos": 2,
+            "anciao": 0,
+            "vigorZero": 0,
+            "cultivo": 0
+          }
+        ],
+        "cenas": [
+          "376 · 100 · Cena · lock",
+          "376 · 100 · Vitória enemy_draconic_elder",
+          "376 · 100 · Cena · inscription",
+          "379 · 101 · Vitória boss_vel_karaum",
+          "380 · 101 · Vitória boss_cindrathel",
+          "380 · 101 · Cena · pardon",
+          "380 · 101 · Cena · order",
+          "380 · 101 · Cena · release",
+          "380 · 101 · Cena · deposition",
+          "381 · 101 · Vitória boss_archivist_of_silence",
+          "381 · 101 · Cena · bells",
+          "381 · 101 · Cena · tide",
+          "381 · 101 · Cena · rest",
+          "381 · 101 · Cena · repeat",
+          "381 · 101 · Cena · voices",
+          "381 · 101 · Cena · hope"
+        ],
+        "tentativas": {
+          "protect": 0,
+          "seal": 1,
+          "use": 2
+        }
+      }
+    },
+    {
+      "mundo": 192,
+      "nome": "misto",
+      "inicio": "2026-12-23T01:06:44.782Z",
+      "termino": "2026-12-23T01:10:41.616Z",
+      "dia": 372,
+      "ouro": 5415,
+      "missoes": 21,
+      "inscricao": {
+        "dia": 367,
+        "andar": 100,
+        "acao": "copy"
+      },
+      "ritmo": {
+        "pocoesAteDecisao": 362,
+        "diasMarcos": [
+          251,
+          331,
+          351,
+          367
+        ],
+        "diaFonte": 372,
+        "diasApos75": 121,
+        "segundosApos75": 2332,
+        "recuosApos75": 60,
+        "derrotas": 0,
+        "cultivoApos75": 19,
+        "faixas": [
+          {
+            "de": 76,
+            "ate": 89,
+            "recuos": 29,
+            "anciao": 0,
+            "vigorZero": 17,
+            "cultivo": 19
+          },
+          {
+            "de": 90,
+            "ate": 94,
+            "recuos": 12,
+            "anciao": 0,
+            "vigorZero": 9,
+            "cultivo": 0
+          },
+          {
+            "de": 95,
+            "ate": 99,
+            "recuos": 11,
+            "anciao": 0,
+            "vigorZero": 9,
+            "cultivo": 0
+          },
+          {
+            "de": 100,
+            "ate": 100,
+            "recuos": 6,
+            "anciao": 3,
+            "vigorZero": 3,
+            "cultivo": 0
+          },
+          {
+            "de": 101,
+            "ate": 101,
+            "recuos": 2,
+            "anciao": 0,
+            "vigorZero": 0,
+            "cultivo": 0
+          }
+        ],
+        "cenas": [
+          "367 · 100 · Cena · lock",
+          "367 · 100 · Vitória enemy_draconic_elder",
+          "367 · 100 · Cena · inscription",
+          "371 · 101 · Vitória boss_vel_karaum",
+          "371 · 101 · Vitória boss_cindrathel",
+          "371 · 101 · Cena · pardon",
+          "371 · 101 · Cena · order",
+          "371 · 101 · Cena · release",
+          "371 · 101 · Cena · deposition",
+          "372 · 101 · Vitória boss_archivist_of_silence",
+          "372 · 101 · Cena · bells",
+          "372 · 101 · Cena · tide",
+          "372 · 101 · Cena · rest",
+          "372 · 101 · Cena · voices",
+          "372 · 101 · Cena · hope"
+        ]
+      },
+      "cultivo": [
+        60,
+        16,
+        19
+      ],
+      "combates": 696,
+      "recuos": 91,
+      "derrotas": 0,
+      "finalPrincipal": "seal",
+      "escolhas": {
+        "margin": "knock",
+        "gate": "wait",
+        "receipt": "private",
+        "knot": "listen",
+        "bargain": "index",
+        "book": "open",
+        "escort": "town",
+        "inscription": "copy",
+        "deposition": "hear",
+        "rest": "call"
+      },
+      "retorno": [
+        {
+          "dia": 70,
+          "hora": 18,
+          "id": "retorno:npc_savra"
+        }
+      ],
+      "agua": {
+        "start": 90,
+        "answer": "local",
+        "day": 111
+      },
+      "resgate": {
+        "wheel": true,
+        "tide": true,
+        "plan": "ready",
+        "resolved": 351,
+        "pip": true
+      },
+      "registros": [
+        {
+          "dia": 9,
+          "origem": "interior",
+          "id": "map"
+        },
+        {
+          "dia": 72,
+          "origem": "interior",
+          "id": "basin"
+        },
+        {
+          "dia": 77,
+          "origem": "shrine",
+          "id": "nyx"
+        },
+        {
+          "dia": 84,
+          "origem": "shrine",
+          "id": "alihana"
+        },
+        {
+          "dia": 98,
+          "origem": "shrine",
+          "id": "senya"
+        },
+        {
+          "dia": 111,
+          "origem": "interior",
+          "id": "gate"
+        },
+        {
+          "dia": 167,
+          "origem": "interior",
+          "id": "stone"
+        },
+        {
+          "dia": 185,
+          "origem": "interior",
+          "id": "test"
+        },
+        {
+          "dia": 253,
+          "origem": "interior",
+          "id": "minutes"
+        },
+        {
+          "dia": 254,
+          "origem": "interior",
+          "id": "names"
+        },
+        {
+          "dia": 367,
+          "origem": "tranca",
+          "id": "arc"
+        }
+      ],
+      "aceitos": 39,
+      "recusados": 39,
+      "envios": 25,
+      "tiposNoBau": 16,
+      "premios": {
+        "item_dish_planting_pie": 4,
+        "item_gift_seed_pouch": 4,
+        "item_dish_caravan_stew": 4,
+        "item_gift_trinket": 4,
+        "item_dish_moon_cake": 3,
+        "item_gift_moon_charm": 3,
+        "item_dish_champion_roast": 2,
+        "item_gift_wooden_medal": 2,
+        "item_dish_harvest_feast": 3,
+        "item_gift_corn_doll": 3,
+        "item_dish_veil_bread": 3,
+        "item_gift_veil_mask": 3,
+        "item_dish_vigil_soup": 3,
+        "item_gift_candle": 3,
+        "item_dish_newyear_cake": 3,
+        "item_gift_lucky_coin": 3
+      },
+      "visitas": 39,
+      "respostasDistintas": 39,
+      "anfitrioes": [
+        "npc_pip",
+        "npc_maelor",
+        "npc_thalindra",
+        "npc_sylveth",
+        "npc_dagna",
+        "npc_yael",
+        "npc_corvus",
+        "npc_eiran",
+        "npc_sael",
+        "npc_mella",
+        "npc_liora",
+        "npc_mara",
+        "npc_tibbet",
+        "npc_zrix",
+        "npc_velorin",
+        "npc_renko",
+        "npc_brumdar",
+        "npc_alaric",
+        "npc_nimble",
+        "npc_ozzra",
+        "npc_hund",
+        "npc_mirela",
+        "npc_gruta"
+      ],
+      "momentos": 174,
+      "momentosDistintos": 50,
+      "aniversarios": 88,
+      "festivais": 22,
+      "inscricoes": 25,
+      "tarefas": [
+        "fq_veus_y1",
+        "fq_vigilia_y1",
+        "fq_veus_y2",
+        "fq_vigilia_y2",
+        "fq_veus_y3",
+        "fq_vigilia_y3"
+      ],
+      "concluidos": 6,
+      "afinidade": 28,
+      "finais": [
+        {
+          "fim": "protect",
+          "dia": 374,
+          "combates": [],
+          "tentativas": 0
+        },
+        {
+          "fim": "seal",
+          "dia": 374,
+          "combates": [
+            {
+              "pv": 32,
+              "faseFinal": 1,
+              "restante": 0,
+              "vida": 280,
+              "vidaFinal": 280,
+              "vigor": 124,
+              "vigorFinal": 110,
+              "outros": 160,
+              "pocoes": 0,
+              "segundos": 0
+            }
+          ],
+          "tentativas": 1
+        },
+        {
+          "fim": "use",
+          "dia": 376,
+          "combates": [
+            {
+              "pv": 2604,
+              "faseFinal": 3,
+              "restante": 866,
+              "vida": 280,
+              "vidaFinal": 280,
+              "vigor": 124,
+              "vigorFinal": 8,
+              "outros": 160,
+              "pocoes": 3,
+              "segundos": 58
+            },
+            {
+              "pv": 866,
+              "faseFinal": 4,
+              "restante": 64,
+              "vida": 280,
+              "vidaFinal": 84,
+              "vigor": 124,
+              "vigorFinal": 0,
+              "outros": 159,
+              "pocoes": 6,
+              "segundos": 43
+            },
+            {
+              "pv": 64,
+              "faseFinal": 4,
+              "restante": 0,
+              "vida": 280,
+              "vidaFinal": 280,
+              "vigor": 124,
+              "vigorFinal": 81,
+              "outros": 160,
+              "pocoes": 0,
+              "segundos": 1
+            }
+          ],
+          "tentativas": 3
+        }
+      ],
+      "referencia": {
+        "pocoesAteDecisao": 376,
+        "diasMarcos": [
+          251,
+          339,
+          360,
+          376
+        ],
+        "diaFonte": 381,
+        "diasApos75": 130,
+        "segundosApos75": 2228,
+        "recuosApos75": 67,
+        "derrotas": 0,
+        "cultivoApos75": 27,
+        "faixas": [
+          {
+            "de": 76,
+            "ate": 89,
+            "recuos": 30,
+            "anciao": 0,
+            "vigorZero": 21,
+            "cultivo": 27
+          },
+          {
+            "de": 90,
+            "ate": 94,
+            "recuos": 15,
+            "anciao": 0,
+            "vigorZero": 8,
+            "cultivo": 0
+          },
+          {
+            "de": 95,
+            "ate": 99,
+            "recuos": 11,
+            "anciao": 0,
+            "vigorZero": 9,
+            "cultivo": 0
+          },
+          {
+            "de": 100,
+            "ate": 100,
+            "recuos": 9,
+            "anciao": 5,
+            "vigorZero": 5,
+            "cultivo": 0
+          },
+          {
+            "de": 101,
+            "ate": 101,
+            "recuos": 2,
+            "anciao": 0,
+            "vigorZero": 0,
+            "cultivo": 0
+          }
+        ],
+        "cenas": [
+          "376 · 100 · Cena · lock",
+          "376 · 100 · Vitória enemy_draconic_elder",
+          "376 · 100 · Cena · inscription",
+          "379 · 101 · Vitória boss_vel_karaum",
+          "380 · 101 · Vitória boss_cindrathel",
+          "380 · 101 · Cena · pardon",
+          "380 · 101 · Cena · order",
+          "380 · 101 · Cena · release",
+          "380 · 101 · Cena · deposition",
+          "381 · 101 · Vitória boss_archivist_of_silence",
+          "381 · 101 · Cena · bells",
+          "381 · 101 · Cena · tide",
+          "381 · 101 · Cena · rest",
+          "381 · 101 · Cena · voices",
+          "381 · 101 · Cena · hope"
+        ],
+        "tentativas": {
+          "protect": 0,
+          "seal": 1,
+          "use": 2
+        }
+      }
+    },
+    {
+      "mundo": 441,
+      "nome": "altruista",
+      "inicio": "2026-12-23T01:06:44.847Z",
+      "termino": "2026-12-23T01:10:01.925Z",
+      "dia": 328,
+      "ouro": 11246,
+      "missoes": 21,
+      "inscricao": {
+        "dia": 324,
+        "andar": 100,
+        "acao": "copy"
+      },
+      "ritmo": {
+        "pocoesAteDecisao": 297,
+        "diasMarcos": [
+          229,
+          291,
+          307,
+          324
+        ],
+        "diaFonte": 328,
+        "diasApos75": 99,
+        "segundosApos75": 2196,
+        "recuosApos75": 53,
+        "derrotas": 0,
+        "cultivoApos75": 0,
+        "faixas": [
+          {
+            "de": 76,
+            "ate": 89,
+            "recuos": 26,
+            "anciao": 0,
+            "vigorZero": 16,
+            "cultivo": 0
+          },
+          {
+            "de": 90,
+            "ate": 94,
+            "recuos": 8,
+            "anciao": 0,
+            "vigorZero": 5,
+            "cultivo": 0
+          },
+          {
+            "de": 95,
+            "ate": 99,
+            "recuos": 9,
+            "anciao": 0,
+            "vigorZero": 5,
+            "cultivo": 0
+          },
+          {
+            "de": 100,
+            "ate": 100,
+            "recuos": 8,
+            "anciao": 5,
+            "vigorZero": 7,
+            "cultivo": 0
+          },
+          {
+            "de": 101,
+            "ate": 101,
+            "recuos": 2,
+            "anciao": 0,
+            "vigorZero": 0,
+            "cultivo": 0
+          }
+        ],
+        "cenas": [
+          "324 · 100 · Cena · lock",
+          "324 · 100 · Vitória enemy_draconic_elder",
+          "324 · 100 · Cena · inscription",
+          "327 · 101 · Vitória boss_vel_karaum",
+          "327 · 101 · Vitória boss_cindrathel",
+          "327 · 101 · Cena · pardon",
+          "327 · 101 · Cena · order",
+          "327 · 101 · Cena · release",
+          "327 · 101 · Cena · deposition",
+          "328 · 101 · Vitória boss_archivist_of_silence",
+          "328 · 101 · Cena · bells",
+          "328 · 101 · Cena · tide",
+          "328 · 101 · Cena · rest",
+          "328 · 101 · Cena · voices",
+          "328 · 101 · Cena · hope"
+        ]
+      },
+      "cultivo": [
+        60
+      ],
+      "combates": 692,
+      "recuos": 79,
+      "derrotas": 0,
+      "finalPrincipal": "protect",
+      "escolhas": {
+        "margin": "hand",
+        "gate": "palm",
+        "receipt": "private",
+        "knot": "ask",
+        "bargain": "index",
+        "book": "sealed",
+        "escort": "town",
+        "inscription": "copy",
+        "deposition": "hear",
+        "rest": "call"
+      },
+      "retorno": [
+        {
+          "dia": 70,
+          "hora": 18,
+          "id": "retorno:npc_savra"
+        }
+      ],
+      "agua": {
+        "start": 89,
+        "answer": "local",
+        "day": 103
+      },
+      "resgate": {
+        "wheel": true,
+        "tide": true,
+        "plan": "ready",
+        "resolved": 307,
+        "pip": true
+      },
+      "registros": [
+        {
+          "dia": 9,
+          "origem": "interior",
+          "id": "map"
+        },
+        {
+          "dia": 72,
+          "origem": "interior",
+          "id": "basin"
+        },
+        {
+          "dia": 77,
+          "origem": "shrine",
+          "id": "nyx"
+        },
+        {
+          "dia": 84,
+          "origem": "shrine",
+          "id": "alihana"
+        },
+        {
+          "dia": 98,
+          "origem": "shrine",
+          "id": "senya"
+        },
+        {
+          "dia": 111,
+          "origem": "interior",
+          "id": "gate"
+        },
+        {
+          "dia": 153,
+          "origem": "interior",
+          "id": "stone"
+        },
+        {
+          "dia": 183,
+          "origem": "interior",
+          "id": "test"
+        },
+        {
+          "dia": 230,
+          "origem": "interior",
+          "id": "names"
+        },
+        {
+          "dia": 233,
+          "origem": "interior",
+          "id": "minutes"
+        },
+        {
+          "dia": 324,
+          "origem": "tranca",
+          "id": "arc"
+        }
+      ],
+      "aceitos": 68,
+      "recusados": 0,
+      "envios": 23,
+      "tiposNoBau": 16,
+      "premios": {
+        "item_dish_planting_pie": 3,
+        "item_gift_seed_pouch": 3,
+        "item_dish_caravan_stew": 3,
+        "item_gift_trinket": 3,
+        "item_dish_moon_cake": 3,
+        "item_gift_moon_charm": 3,
+        "item_dish_champion_roast": 3,
+        "item_gift_wooden_medal": 3,
+        "item_dish_harvest_feast": 3,
+        "item_gift_corn_doll": 3,
+        "item_dish_veil_bread": 3,
+        "item_gift_veil_mask": 3,
+        "item_dish_vigil_soup": 3,
+        "item_gift_candle": 3,
+        "item_dish_newyear_cake": 2,
+        "item_gift_lucky_coin": 2
+      },
+      "visitas": 67,
+      "respostasDistintas": 67,
+      "anfitrioes": [
+        "npc_pip",
+        "npc_maelor",
+        "npc_thalindra",
+        "npc_dagna",
+        "npc_sylveth",
+        "npc_corvus",
+        "npc_sael",
+        "npc_liora",
+        "npc_yael",
+        "npc_eiran",
+        "npc_zrix",
+        "npc_renko",
+        "npc_mella",
+        "npc_gruta",
+        "npc_alaric",
+        "npc_nimble",
+        "npc_mara",
+        "npc_tibbet",
+        "npc_orlan",
+        "npc_savra",
+        "npc_velorin",
+        "npc_mirela",
+        "npc_brumdar",
+        "npc_gurd",
+        "npc_ozzra",
+        "npc_hess",
+        "npc_hund"
+      ],
+      "momentos": 155,
+      "momentosDistintos": 50,
+      "aniversarios": 78,
+      "festivais": 20,
+      "inscricoes": 23,
+      "tarefas": [
+        "fq_veus_y1",
+        "fq_vigilia_y1",
+        "fq_veus_y2",
+        "fq_vigilia_y2",
+        "fq_veus_y3",
+        "fq_vigilia_y3"
+      ],
+      "concluidos": 6,
+      "afinidade": 28,
+      "finais": [
+        {
+          "fim": "protect",
+          "dia": 330,
+          "combates": [],
+          "tentativas": 0
+        },
+        {
+          "fim": "seal",
+          "dia": 330,
+          "combates": [
+            {
+              "pv": 32,
+              "faseFinal": 1,
+              "restante": 0,
+              "vida": 280,
+              "vidaFinal": 280,
+              "vigor": 124,
+              "vigorFinal": 100,
+              "outros": 162,
+              "pocoes": 0,
+              "segundos": 1
+            }
+          ],
+          "tentativas": 1
+        },
+        {
+          "fim": "use",
+          "dia": 332,
+          "combates": [
+            {
+              "pv": 2604,
+              "faseFinal": 2,
+              "restante": 1922,
+              "vida": 280,
+              "vidaFinal": 98,
+              "vigor": 124,
+              "vigorFinal": 0,
+              "outros": 162,
+              "pocoes": 6,
+              "segundos": 62
+            },
+            {
+              "pv": 1922,
+              "faseFinal": 3,
+              "restante": 785,
+              "vida": 280,
+              "vidaFinal": 100,
+              "vigor": 124,
+              "vigorFinal": 0,
+              "outros": 162,
+              "pocoes": 6,
+              "segundos": 73
+            },
+            {
+              "pv": 785,
+              "faseFinal": 4,
+              "restante": 0,
+              "vida": 280,
+              "vidaFinal": 252,
+              "vigor": 124,
+              "vigorFinal": 15,
+              "outros": 162,
+              "pocoes": 0,
+              "segundos": 5
+            }
+          ],
+          "tentativas": 3
+        }
+      ],
+      "referencia": {
+        "pocoesAteDecisao": 315,
+        "diasMarcos": [
+          229,
+          294,
+          316,
+          335
+        ],
+        "diaFonte": 340,
+        "diasApos75": 111,
+        "segundosApos75": 2091,
+        "recuosApos75": 73,
+        "derrotas": 0,
+        "cultivoApos75": 0,
+        "faixas": [
+          {
+            "de": 76,
+            "ate": 89,
+            "recuos": 31,
+            "anciao": 0,
+            "vigorZero": 21,
+            "cultivo": 0
+          },
+          {
+            "de": 90,
+            "ate": 94,
+            "recuos": 18,
+            "anciao": 0,
+            "vigorZero": 17,
+            "cultivo": 0
+          },
+          {
+            "de": 95,
+            "ate": 99,
+            "recuos": 9,
+            "anciao": 0,
+            "vigorZero": 9,
+            "cultivo": 0
+          },
+          {
+            "de": 100,
+            "ate": 100,
+            "recuos": 12,
+            "anciao": 5,
+            "vigorZero": 6,
+            "cultivo": 0
+          },
+          {
+            "de": 101,
+            "ate": 101,
+            "recuos": 3,
+            "anciao": 0,
+            "vigorZero": 2,
+            "cultivo": 0
+          }
+        ],
+        "cenas": [
+          "335 · 100 · Cena · lock",
+          "335 · 100 · Vitória enemy_draconic_elder",
+          "335 · 100 · Cena · inscription",
+          "339 · 101 · Vitória boss_vel_karaum",
+          "339 · 101 · Vitória boss_cindrathel",
+          "339 · 101 · Cena · pardon",
+          "339 · 101 · Cena · order",
+          "339 · 101 · Cena · release",
+          "339 · 101 · Cena · deposition",
+          "340 · 101 · Vitória boss_archivist_of_silence",
+          "340 · 101 · Cena · bells",
+          "340 · 101 · Cena · tide",
+          "340 · 101 · Cena · rest",
+          "340 · 101 · Cena · voices",
+          "340 · 101 · Cena · hope"
+        ],
+        "tentativas": {
+          "protect": 0,
+          "seal": 1,
+          "use": 11
+        }
+      }
+    },
+    {
+      "mundo": 441,
+      "nome": "oportunista",
+      "inicio": "2026-12-23T01:06:44.826Z",
+      "termino": "2026-12-23T01:09:58.072Z",
+      "dia": 329,
+      "ouro": 9289,
+      "missoes": 21,
+      "inscricao": {
+        "dia": 326,
+        "andar": 100,
+        "acao": "next"
+      },
+      "ritmo": {
+        "pocoesAteDecisao": 327,
+        "diasMarcos": [
+          228,
+          293,
+          308,
+          326
+        ],
+        "diaFonte": 329,
+        "diasApos75": 101,
+        "segundosApos75": 2204,
+        "recuosApos75": 53,
+        "derrotas": 0,
+        "cultivoApos75": 0,
+        "faixas": [
+          {
+            "de": 76,
+            "ate": 89,
+            "recuos": 21,
+            "anciao": 0,
+            "vigorZero": 14,
+            "cultivo": 0
+          },
+          {
+            "de": 90,
+            "ate": 94,
+            "recuos": 12,
+            "anciao": 0,
+            "vigorZero": 8,
+            "cultivo": 0
+          },
+          {
+            "de": 95,
+            "ate": 99,
+            "recuos": 8,
+            "anciao": 0,
+            "vigorZero": 7,
+            "cultivo": 0
+          },
+          {
+            "de": 100,
+            "ate": 100,
+            "recuos": 11,
+            "anciao": 6,
+            "vigorZero": 6,
+            "cultivo": 0
+          },
+          {
+            "de": 101,
+            "ate": 101,
+            "recuos": 1,
+            "anciao": 0,
+            "vigorZero": 0,
+            "cultivo": 0
+          }
+        ],
+        "cenas": [
+          "326 · 100 · Cena · lock",
+          "326 · 100 · Vitória enemy_draconic_elder",
+          "326 · 100 · Cena · inscription",
+          "329 · 101 · Vitória boss_vel_karaum",
+          "329 · 101 · Vitória boss_cindrathel",
+          "329 · 101 · Cena · pardon",
+          "329 · 101 · Cena · order",
+          "329 · 101 · Cena · release",
+          "329 · 101 · Cena · deposition",
+          "329 · 101 · Vitória boss_archivist_of_silence",
+          "329 · 101 · Cena · bells",
+          "329 · 101 · Cena · tide",
+          "329 · 101 · Cena · rest",
+          "329 · 101 · Cena · repeat",
+          "329 · 101 · Cena · voices",
+          "329 · 101 · Cena · hope"
+        ]
+      },
+      "cultivo": [
+        60
+      ],
+      "combates": 692,
+      "recuos": 84,
+      "derrotas": 0,
+      "finalPrincipal": "use",
+      "escolhas": {
+        "margin": "knock",
+        "gate": "palm",
+        "receipt": "mara",
+        "knot": "listen",
+        "bargain": "refuse",
+        "book": "open",
+        "escort": "guard",
+        "inscription": "next",
+        "deposition": "mara",
+        "rest": "pause"
+      },
+      "retorno": [
+        {
+          "dia": 70,
+          "hora": 11,
+          "id": "retorno:npc_savra"
+        }
+      ],
+      "agua": {
+        "start": 88,
+        "answer": "trade",
+        "day": 102
+      },
+      "resgate": {
+        "plan": "rush",
+        "resolved": 308,
+        "pip": false
+      },
+      "registros": [
+        {
+          "dia": 5,
+          "origem": "interior",
+          "id": "map"
+        },
+        {
+          "dia": 77,
+          "origem": "shrine",
+          "id": "nyx"
+        },
+        {
+          "dia": 80,
+          "origem": "interior",
+          "id": "basin"
+        },
+        {
+          "dia": 98,
+          "origem": "shrine",
+          "id": "senya"
+        },
+        {
+          "dia": 115,
+          "origem": "interior",
+          "id": "gate"
+        },
+        {
+          "dia": 155,
+          "origem": "interior",
+          "id": "stone"
+        },
+        {
+          "dia": 165,
+          "origem": "interior",
+          "id": "alihana"
+        },
+        {
+          "dia": 185,
+          "origem": "interior",
+          "id": "test"
+        },
+        {
+          "dia": 230,
+          "origem": "interior",
+          "id": "names"
+        },
+        {
+          "dia": 235,
+          "origem": "interior",
+          "id": "minutes"
+        }
+      ],
+      "aceitos": 0,
+      "recusados": 46,
+      "envios": 23,
+      "tiposNoBau": 16,
+      "premios": {
+        "item_dish_planting_pie": 3,
+        "item_gift_seed_pouch": 3,
+        "item_dish_caravan_stew": 3,
+        "item_gift_trinket": 3,
+        "item_dish_moon_cake": 3,
+        "item_gift_moon_charm": 3,
+        "item_dish_champion_roast": 3,
+        "item_gift_wooden_medal": 3,
+        "item_dish_harvest_feast": 3,
+        "item_gift_corn_doll": 3,
+        "item_dish_veil_bread": 3,
+        "item_gift_veil_mask": 3,
+        "item_dish_vigil_soup": 3,
+        "item_gift_candle": 3,
+        "item_dish_newyear_cake": 2,
+        "item_gift_lucky_coin": 2
+      },
+      "visitas": 0,
+      "respostasDistintas": 0,
+      "anfitrioes": [],
+      "momentos": 20,
+      "momentosDistintos": 7,
+      "aniversarios": 0,
+      "festivais": 20,
+      "inscricoes": 23,
+      "tarefas": [
+        "fq_veus_y1",
+        "fq_vigilia_y1",
+        "fq_veus_y2",
+        "fq_vigilia_y2",
+        "fq_veus_y3",
+        "fq_vigilia_y3"
+      ],
+      "concluidos": 6,
+      "afinidade": 13,
+      "finais": [
+        {
+          "fim": "protect",
+          "dia": 331,
+          "combates": [],
+          "tentativas": 0,
+          "arcoTardio": 332
+        },
+        {
+          "fim": "seal",
+          "dia": 331,
+          "combates": [
+            {
+              "pv": 32,
+              "faseFinal": 1,
+              "restante": 0,
+              "vida": 280,
+              "vidaFinal": 280,
+              "vigor": 124,
+              "vigorFinal": 107,
+              "outros": 160,
+              "pocoes": 0,
+              "segundos": 0
+            }
+          ],
+          "tentativas": 1,
+          "arcoTardio": 332
+        },
+        {
+          "fim": "use",
+          "dia": 333,
+          "combates": [
+            {
+              "pv": 2604,
+              "faseFinal": 2,
+              "restante": 1738,
+              "vida": 280,
+              "vidaFinal": 91,
+              "vigor": 124,
+              "vigorFinal": 1,
+              "outros": 160,
+              "pocoes": 6,
+              "segundos": 43
+            },
+            {
+              "pv": 1738,
+              "faseFinal": 4,
+              "restante": 387,
+              "vida": 280,
+              "vidaFinal": 234,
+              "vigor": 124,
+              "vigorFinal": 10,
+              "outros": 160,
+              "pocoes": 6,
+              "segundos": 63
+            },
+            {
+              "pv": 387,
+              "faseFinal": 4,
+              "restante": 0,
+              "vida": 280,
+              "vidaFinal": 256,
+              "vigor": 124,
+              "vigorFinal": 19,
+              "outros": 160,
+              "pocoes": 0,
+              "segundos": 15
+            }
+          ],
+          "tentativas": 3,
+          "arcoTardio": 334
+        }
+      ],
+      "referencia": {
+        "pocoesAteDecisao": 335,
+        "diasMarcos": [
+          228,
+          293,
+          310,
+          329
+        ],
+        "diaFonte": 335,
+        "diasApos75": 107,
+        "segundosApos75": 2156,
+        "recuosApos75": 58,
+        "derrotas": 0,
+        "cultivoApos75": 0,
+        "faixas": [
+          {
+            "de": 76,
+            "ate": 89,
+            "recuos": 24,
+            "anciao": 0,
+            "vigorZero": 16,
+            "cultivo": 0
+          },
+          {
+            "de": 90,
+            "ate": 94,
+            "recuos": 13,
+            "anciao": 0,
+            "vigorZero": 8,
+            "cultivo": 0
+          },
+          {
+            "de": 95,
+            "ate": 99,
+            "recuos": 8,
+            "anciao": 0,
+            "vigorZero": 7,
+            "cultivo": 0
+          },
+          {
+            "de": 100,
+            "ate": 100,
+            "recuos": 9,
+            "anciao": 5,
+            "vigorZero": 6,
+            "cultivo": 0
+          },
+          {
+            "de": 101,
+            "ate": 101,
+            "recuos": 4,
+            "anciao": 0,
+            "vigorZero": 2,
+            "cultivo": 0
+          }
+        ],
+        "cenas": [
+          "329 · 100 · Cena · lock",
+          "329 · 100 · Vitória enemy_draconic_elder",
+          "329 · 100 · Cena · inscription",
+          "334 · 101 · Vitória boss_vel_karaum",
+          "334 · 101 · Vitória boss_cindrathel",
+          "334 · 101 · Cena · pardon",
+          "334 · 101 · Cena · order",
+          "334 · 101 · Cena · release",
+          "334 · 101 · Cena · deposition",
+          "335 · 101 · Vitória boss_archivist_of_silence",
+          "335 · 101 · Cena · bells",
+          "335 · 101 · Cena · tide",
+          "335 · 101 · Cena · rest",
+          "335 · 101 · Cena · repeat",
+          "335 · 101 · Cena · voices",
+          "335 · 101 · Cena · hope"
+        ],
+        "tentativas": {
+          "protect": 0,
+          "seal": 1,
+          "use": 8
+        }
+      }
+    },
+    {
+      "mundo": 441,
+      "nome": "misto",
+      "inicio": "2026-12-23T01:06:44.814Z",
+      "termino": "2026-12-23T01:10:02.158Z",
+      "dia": 328,
+      "ouro": 11246,
+      "missoes": 21,
+      "inscricao": {
+        "dia": 324,
+        "andar": 100,
+        "acao": "copy"
+      },
+      "ritmo": {
+        "pocoesAteDecisao": 297,
+        "diasMarcos": [
+          229,
+          291,
+          307,
+          324
+        ],
+        "diaFonte": 328,
+        "diasApos75": 99,
+        "segundosApos75": 2196,
+        "recuosApos75": 53,
+        "derrotas": 0,
+        "cultivoApos75": 0,
+        "faixas": [
+          {
+            "de": 76,
+            "ate": 89,
+            "recuos": 26,
+            "anciao": 0,
+            "vigorZero": 16,
+            "cultivo": 0
+          },
+          {
+            "de": 90,
+            "ate": 94,
+            "recuos": 8,
+            "anciao": 0,
+            "vigorZero": 5,
+            "cultivo": 0
+          },
+          {
+            "de": 95,
+            "ate": 99,
+            "recuos": 9,
+            "anciao": 0,
+            "vigorZero": 5,
+            "cultivo": 0
+          },
+          {
+            "de": 100,
+            "ate": 100,
+            "recuos": 8,
+            "anciao": 5,
+            "vigorZero": 7,
+            "cultivo": 0
+          },
+          {
+            "de": 101,
+            "ate": 101,
+            "recuos": 2,
+            "anciao": 0,
+            "vigorZero": 0,
+            "cultivo": 0
+          }
+        ],
+        "cenas": [
+          "324 · 100 · Cena · lock",
+          "324 · 100 · Vitória enemy_draconic_elder",
+          "324 · 100 · Cena · inscription",
+          "327 · 101 · Vitória boss_vel_karaum",
+          "327 · 101 · Vitória boss_cindrathel",
+          "327 · 101 · Cena · pardon",
+          "327 · 101 · Cena · order",
+          "327 · 101 · Cena · release",
+          "327 · 101 · Cena · deposition",
+          "328 · 101 · Vitória boss_archivist_of_silence",
+          "328 · 101 · Cena · bells",
+          "328 · 101 · Cena · tide",
+          "328 · 101 · Cena · rest",
+          "328 · 101 · Cena · voices",
+          "328 · 101 · Cena · hope"
+        ]
+      },
+      "cultivo": [
+        60
+      ],
+      "combates": 692,
+      "recuos": 79,
+      "derrotas": 0,
+      "finalPrincipal": "seal",
+      "escolhas": {
+        "margin": "knock",
+        "gate": "wait",
+        "receipt": "private",
+        "knot": "listen",
+        "bargain": "index",
+        "book": "open",
+        "escort": "town",
+        "inscription": "copy",
+        "deposition": "hear",
+        "rest": "call"
+      },
+      "retorno": [
+        {
+          "dia": 70,
+          "hora": 18,
+          "id": "retorno:npc_savra"
+        }
+      ],
+      "agua": {
+        "start": 89,
+        "answer": "local",
+        "day": 103
+      },
+      "resgate": {
+        "wheel": true,
+        "tide": true,
+        "plan": "ready",
+        "resolved": 307,
+        "pip": true
+      },
+      "registros": [
+        {
+          "dia": 9,
+          "origem": "interior",
+          "id": "map"
+        },
+        {
+          "dia": 72,
+          "origem": "interior",
+          "id": "basin"
+        },
+        {
+          "dia": 77,
+          "origem": "shrine",
+          "id": "nyx"
+        },
+        {
+          "dia": 84,
+          "origem": "shrine",
+          "id": "alihana"
+        },
+        {
+          "dia": 98,
+          "origem": "shrine",
+          "id": "senya"
+        },
+        {
+          "dia": 111,
+          "origem": "interior",
+          "id": "gate"
+        },
+        {
+          "dia": 153,
+          "origem": "interior",
+          "id": "stone"
+        },
+        {
+          "dia": 181,
+          "origem": "interior",
+          "id": "test"
+        },
+        {
+          "dia": 230,
+          "origem": "interior",
+          "id": "names"
+        },
+        {
+          "dia": 233,
+          "origem": "interior",
+          "id": "minutes"
+        },
+        {
+          "dia": 324,
+          "origem": "tranca",
+          "id": "arc"
+        }
+      ],
+      "aceitos": 34,
+      "recusados": 34,
+      "envios": 23,
+      "tiposNoBau": 16,
+      "premios": {
+        "item_dish_planting_pie": 3,
+        "item_gift_seed_pouch": 3,
+        "item_dish_caravan_stew": 3,
+        "item_gift_trinket": 3,
+        "item_dish_moon_cake": 3,
+        "item_gift_moon_charm": 3,
+        "item_dish_champion_roast": 3,
+        "item_gift_wooden_medal": 3,
+        "item_dish_harvest_feast": 3,
+        "item_gift_corn_doll": 3,
+        "item_dish_veil_bread": 3,
+        "item_gift_veil_mask": 3,
+        "item_dish_vigil_soup": 3,
+        "item_gift_candle": 3,
+        "item_dish_newyear_cake": 2,
+        "item_gift_lucky_coin": 2
+      },
+      "visitas": 34,
+      "respostasDistintas": 34,
+      "anfitrioes": [
+        "npc_pip",
+        "npc_maelor",
+        "npc_thalindra",
+        "npc_sylveth",
+        "npc_dagna",
+        "npc_yael",
+        "npc_corvus",
+        "npc_eiran",
+        "npc_sael",
+        "npc_mella",
+        "npc_liora",
+        "npc_mara",
+        "npc_tibbet",
+        "npc_zrix",
+        "npc_velorin",
+        "npc_renko",
+        "npc_brumdar",
+        "npc_alaric",
+        "npc_nimble",
+        "npc_ozzra",
+        "npc_hund"
+      ],
+      "momentos": 155,
+      "momentosDistintos": 50,
+      "aniversarios": 78,
+      "festivais": 20,
+      "inscricoes": 23,
+      "tarefas": [
+        "fq_veus_y1",
+        "fq_vigilia_y1",
+        "fq_veus_y2",
+        "fq_vigilia_y2",
+        "fq_veus_y3",
+        "fq_vigilia_y3"
+      ],
+      "concluidos": 6,
+      "afinidade": 28,
+      "finais": [
+        {
+          "fim": "protect",
+          "dia": 330,
+          "combates": [],
+          "tentativas": 0
+        },
+        {
+          "fim": "seal",
+          "dia": 330,
+          "combates": [
+            {
+              "pv": 32,
+              "faseFinal": 1,
+              "restante": 0,
+              "vida": 280,
+              "vidaFinal": 280,
+              "vigor": 124,
+              "vigorFinal": 100,
+              "outros": 162,
+              "pocoes": 0,
+              "segundos": 1
+            }
+          ],
+          "tentativas": 1
+        },
+        {
+          "fim": "use",
+          "dia": 332,
+          "combates": [
+            {
+              "pv": 2604,
+              "faseFinal": 2,
+              "restante": 1922,
+              "vida": 280,
+              "vidaFinal": 98,
+              "vigor": 124,
+              "vigorFinal": 0,
+              "outros": 162,
+              "pocoes": 6,
+              "segundos": 62
+            },
+            {
+              "pv": 1922,
+              "faseFinal": 3,
+              "restante": 785,
+              "vida": 280,
+              "vidaFinal": 100,
+              "vigor": 124,
+              "vigorFinal": 0,
+              "outros": 162,
+              "pocoes": 6,
+              "segundos": 73
+            },
+            {
+              "pv": 785,
+              "faseFinal": 4,
+              "restante": 0,
+              "vida": 280,
+              "vidaFinal": 252,
+              "vigor": 124,
+              "vigorFinal": 15,
+              "outros": 162,
+              "pocoes": 0,
+              "segundos": 5
+            }
+          ],
+          "tentativas": 3
+        }
+      ],
+      "referencia": {
+        "pocoesAteDecisao": 315,
+        "diasMarcos": [
+          229,
+          294,
+          316,
+          335
+        ],
+        "diaFonte": 340,
+        "diasApos75": 111,
+        "segundosApos75": 2091,
+        "recuosApos75": 73,
+        "derrotas": 0,
+        "cultivoApos75": 0,
+        "faixas": [
+          {
+            "de": 76,
+            "ate": 89,
+            "recuos": 31,
+            "anciao": 0,
+            "vigorZero": 21,
+            "cultivo": 0
+          },
+          {
+            "de": 90,
+            "ate": 94,
+            "recuos": 18,
+            "anciao": 0,
+            "vigorZero": 17,
+            "cultivo": 0
+          },
+          {
+            "de": 95,
+            "ate": 99,
+            "recuos": 9,
+            "anciao": 0,
+            "vigorZero": 9,
+            "cultivo": 0
+          },
+          {
+            "de": 100,
+            "ate": 100,
+            "recuos": 12,
+            "anciao": 5,
+            "vigorZero": 6,
+            "cultivo": 0
+          },
+          {
+            "de": 101,
+            "ate": 101,
+            "recuos": 3,
+            "anciao": 0,
+            "vigorZero": 2,
+            "cultivo": 0
+          }
+        ],
+        "cenas": [
+          "335 · 100 · Cena · lock",
+          "335 · 100 · Vitória enemy_draconic_elder",
+          "335 · 100 · Cena · inscription",
+          "339 · 101 · Vitória boss_vel_karaum",
+          "339 · 101 · Vitória boss_cindrathel",
+          "339 · 101 · Cena · pardon",
+          "339 · 101 · Cena · order",
+          "339 · 101 · Cena · release",
+          "339 · 101 · Cena · deposition",
+          "340 · 101 · Vitória boss_archivist_of_silence",
+          "340 · 101 · Cena · bells",
+          "340 · 101 · Cena · tide",
+          "340 · 101 · Cena · rest",
+          "340 · 101 · Cena · voices",
+          "340 · 101 · Cena · hope"
+        ],
+        "tentativas": {
+          "protect": 0,
+          "seal": 1,
+          "use": 11
+        }
+      }
+    }
+  ]
+}
