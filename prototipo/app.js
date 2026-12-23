@@ -3128,7 +3128,8 @@
     body.dataset.legacyOpen=String(area==='skills'&&body.dataset.area==='skills'&&!!body.querySelector('#treinos-anteriores[open]'));
     body.dataset.area=area;body.replaceChildren();$('panelTitle').textContent=area==='well'&&s.village?.inGreenhouse?'Reservatório da estufa':labels[area]||(area.startsWith('door:')?Aldeia.homeName(area.slice(5)):area);
     $('shade').dataset.panel=area;
-    $('shade').classList.toggle('near-talk',!!conversation());
+    if(area==='fountainVisit'&&s.scene==='farm'&&!s.village.fountainHelpers)RetornoFonte.gather(s);
+    $('shade').classList.toggle('near-talk',!!conversation()||rescueTalk());
     $('shade').dataset.patron=area==='marks'&&s.scene==='cave'?Marcas.currentCaveMark(s)?.god||'':'';
     $('shade').querySelector('.dialog').toggleAttribute('data-vale',!['intro','character','skills','inventory'].includes(area));
     if(area==='continuity'){
@@ -3157,7 +3158,7 @@
       $('panelTag').textContent=s.scene==='cave'?bagText('Eco do ramal','Branch echo'):bagText('De volta à fazenda','Back on the farm');
       talkStage(body,[AldeiaDados.people[visit.id].name+' · Amizade',visit.reply||visit.line]);
       const buttons=node('div',null,'action-list talk-options');
-      if(visit.reply)buttons.append(button(s.scene==='cave'?bagText('Retomar a descida','Resume descent'):bagText('Voltar à fazenda','Return to the farm'),()=>close()));
+      if(visit.reply)buttons.append(button(s.scene==='cave'?bagText('Retomar a descida','Resume descent'):bagText('Aceitar ajuda e levantar','Take a hand and stand up'),()=>close()));
       else visit.choices.forEach((text,i)=>buttons.append(button(text,()=>{
         RetornoFonte.answer(s,i);persist();refresh();body.querySelector('.talk-options button')?.focus();
       })));
@@ -3636,6 +3637,11 @@
   $('start').onclick=()=>play(latestCampaign(),'campanha');$('secondary').onclick=$('jump').onclick=()=>open('jump');
   $('new-title').onclick=()=>open('reset');
   $('brand').onclick=title;$('settings').onclick=()=>open('menu');$('close').onclick=back;$('journal').onclick=showNotes;
+  function rescueTalk(){
+    if(s?.scene!=='farm'||!s.village?.fountainHelpers)return '';
+    const step=area==='continuity'?Continuidade.current(s)?.id:area;
+    return ['fountainVisit','deed','margin','echo'].includes(step)?step:'';
+  }
   function conversation(){
     if(area===physicalStation?.area&&['visitors','residents'].includes(area)&&physicalStation.id?.startsWith('npc:'))
       return physicalStation.id.slice(4);
@@ -3664,7 +3670,7 @@
     $('tools').append(b);
   }
   world=globalThis.Mundo.mount($('world'),{bagIcon,state:()=>s,blocked:()=>!playing||!!area||!!controls?.blocked(),
-    conversation,endConversation:()=>close(),
+    conversation,rescueTalk,endConversation:()=>close(),
     open:id=>open(id),travel,save:()=>{persist();updateHud();},atStation:enterStation,notice:toast,overhear,near:t=>{nearLabel=t||'';$('near').textContent=nearLabel||'Interagir';},action:run});
   const stick=$('moveStick'),touchDevice=matchMedia('(any-pointer: coarse)');
   let stickPointer=null;

@@ -1397,6 +1397,17 @@
       }
       const journeys=globalThis.PercursoNoturno?.session(s,globalThis.Mundo);
       if(journeys)proposed=journeys.update(s,t,dt,proposed);
+      if(s.scene==='farm'&&s.village?.fountainHelpers&&!abrigo&&!farmVisual.room(s)){
+        const helpers=s.village.fountainHelpers.filter(id=>RetornoFonte.available(s.village,id));
+        proposed=proposed.filter(a=>!helpers.includes(a.key));
+        const places=[[s.village.fountainVisit?-13:-21,-2],[20,-2],[-16,22]];
+        helpers.forEach((key,i)=>{
+          const [dx,dy]=places[i];
+          const pose={x:.17*W+dx,y:.46*H+dy,dx:-dx,dy:-dy,moving:false};
+          const actor=HabitantesAnimados.body(key,'npc',pose,HabitantesAnimados.porte(key,'farm'),t);
+          proposed.push({...actor,helper:true,activity:'listen',intent:RotinasCidade.plan(s,key).intent});
+        });
+      }
       if(salao.ativa(s))proposed.push(...frequentadores(s).emPe.map(p=>({...p})));
       const listening=api.conversation?.();
       if(listening){
@@ -1456,7 +1467,7 @@
       let found=places[s.scene]||[];
       if(s.scene==='farm'){
         found=destinosFazenda(s).map(p=>farmVisitor(p,s,residents));
-        for(const a of residents)if(a.family){
+        for(const a of residents)if(a.family||a.helper&&!found.some(p=>p.npc===a.key)){
           if(a.activity==='sleep'){
             found.push({...point('familyRest',AldeiaDados.people[a.key].name,a.x/W,a.y/H),aviso:a.bedside||a.intent,cabana:true});
           }else if(a.child){
@@ -2412,6 +2423,10 @@
       const atraso=s.scene==='cave'&&fx?atrasoVisual((now-fx.at)/1000):0;
       const cx=atraso?s.x+(fx.x-s.x)*atraso:s.x,cy=atraso?s.y+(fx.y-s.y)*atraso:s.y;
       let x=clamp(cx*W-width/2,0,W-width),y=clamp(cy*H-height*.54,0,H-height);
+      if(api.rescueTalk?.()){
+        if(window.innerWidth>=1024&&window.innerHeight>=560)x=clamp(cx*W-width*.31,0,W-width);
+        else y=clamp(cy*H-height*.33,0,H-height);
+      }
       if(farmRoom==='greenhouse'){
         const center=H/2-25;
         x=width>=526?(W-width)/2:clamp(x,W/2-263,W/2+263-width);
@@ -2548,6 +2563,28 @@
       else globalThis.CombateAnimado?.portrait(ctx,e,atlas,drawSprite);
       ctx.restore();
       ctx.restore();
+    }
+    let waterSilhouette;
+    function marginEcho(t){
+      // A memória ainda não revela rosto, nome ou insígnia.
+      if(!waterSilhouette){
+        const pose=globalThis.AparicoesVaalara?.portrait('Nyx',.38);
+        if(!pose)return;
+        waterSilhouette=document.createElement('canvas');
+        waterSilhouette.width=pose.width;waterSilhouette.height=pose.height;
+        const g=waterSilhouette.getContext('2d');
+        // Só a cabeça e o manto passam pelo reflexo. As asas ficam fora da margem.
+        g.beginPath();g.moveTo(45,6);g.lineTo(67,6);g.lineTo(66,23);
+        g.lineTo(62,29);g.lineTo(75,35);g.lineTo(81,69);g.lineTo(30,69);
+        g.lineTo(37,35);g.lineTo(50,29);g.lineTo(46,24);
+        g.closePath();g.clip();g.drawImage(pose,0,0);g.globalCompositeOperation='source-atop';
+        const mist=g.createLinearGradient(0,0,0,pose.height);
+        mist.addColorStop(0,'#192338');mist.addColorStop(.34,'#233347');
+        mist.addColorStop(.55,'#83bfd87a');mist.addColorStop(1,'#abedff00');
+        g.fillStyle=mist;g.fillRect(0,0,pose.width,pose.height);
+      }
+      ctx.save();ctx.globalAlpha*=.78+.08*Math.sin(t*2);
+      ctx.drawImage(waterSilhouette,.17*W-35,.46*H-86+Math.sin(t*2),70,52);ctx.restore();
     }
     function renderActors(s,v,t,residents,near,visible=camera){
       let heldTarget;
@@ -2733,7 +2770,8 @@
       }
       const assento=sentarVisual(s,t),posto=cadeira||(assento?.sentado&&assento.lugar);
       const sono=globalThis.PlantaCabana?.sono(s,t*1000);
-      const facing=sono?(sono.f===2?'up':'down'):posto?(['down','left','up','right'][posto.facing]??(posto.lado<0?'right':'left')):globalThis.MiraControle?.lockHeading?.(s,v)||(drawTarget?player.heading((drawTarget.x-s.x)*W,(drawTarget.y-s.y)*H,dir):
+      const assisted=s.scene==='farm'&&!!s.village?.fountainVisit;
+      const facing=assisted?'left':sono?(sono.f===2?'up':'down'):posto?(['down','left','up','right'][posto.facing]??(posto.lado<0?'right':'left')):globalThis.MiraControle?.lockHeading?.(s,v)||(drawTarget?player.heading((drawTarget.x-s.x)*W,(drawTarget.y-s.y)*H,dir):
         (rawAge<fx?.castDuration||arrowAction&&elapsed<.58*(fx.action==='heavy'||fx.action==='released'?1.7:1)?fx.aimDir:dir));
       const braced=s.scene==='cave'&&globalThis.Aventura?.guardActive(s);
       const showGuard=braced&&(fx?.action==='guard'||elapsed>1||!fx?.action);
@@ -2879,7 +2917,7 @@
             const saddle=south.riding(s);
             if(saddle){south.horse(ctx,x,y,t,walk,facing);ctx.save();ctx.translate(0,-11);}
             const pintarHeroi=ctx=>composeSprite(ctx,()=>{
-              const shown=globalThis.HeroiEquipado?.draw(ctx,base,x,y,h,s.adv,{sentado:!!assento?.sentado,
+              const shown=globalThis.HeroiEquipado?.draw(ctx,base,x,y,h,s.adv,{sentado:!!assento?.sentado||assisted,
                 world:true,rural:s.scene==='farm'||s.scene==='town'||s.scene==='interior',tool:fx?.tool,toolTier:s.village?.tools?.[fx?.tool||action]||0,onTip:tools?.tip,outcrop:fx?.id?.startsWith('v:outcrop:'),dir:facing,time:t,age:poseAge,walking:walk,moveDir:dir,distance:stride,action,
                 aim:fx?.aimDir,before:fx?.before,freeDash:fx?.freeDash,guard:showGuard,recovery:fx?.recovery,jumpPhase,
                 comboStep:fx?.swing?.comboStep,finisher:fx?.swing?.finisher,contactPhase:fx?.swing?.phase,
@@ -3125,6 +3163,7 @@
       else ground(ctx,s.scene,s,{...visible,band:v?.band,floor:v?.layout??v?.floor??1,terrain:v?.terrain,trap:v?.trap});
       if(s.scene==='farm'&&!anexo)globalThis.GestosRurais?.network?.(ctx,s,now);
       renderActors(s,v,now/1000,residents,near,visible);
+      if(api.rescueTalk?.()==='margin')marginEcho(now/1000);
       if(s.scene==='farm'&&!anexo&&!south.active(s)&&!inGlass)globalThis.GestosRurais?.wellSurface(ctx,now,!!filling);
       if(!anexo&&!inGlass)atmosphere(s,now/1000);
       if(!camera.projecao&&s.scene==='interior'&&s.house==='House_Fishery')urban.shopFront(ctx,interiorGeo(s),s.y*H,drawSprite,camera);

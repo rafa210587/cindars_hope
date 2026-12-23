@@ -148,6 +148,8 @@
   function plan(s,id){
     const p=basePlan(s,id);
     if(!p||!s.village)return p;
+    if(s.scene==='farm'&&s.village.fountainHelpers?.includes(id)&&!absent(s.village,id)&&s.village.rescue?.lost!==id)
+      return {...p,place:'farm',activity:'listen',intent:'Ficou ao seu lado na Fonte de Anya.',reserved:true,anchor:undefined};
     const q=globalThis.EncontrosMoradores?.active(s);
     if(!q?.present.includes(id)){
       const base=!q&&meetings?.square?meetings.square.approach(s,id,p,api,meetings):p;

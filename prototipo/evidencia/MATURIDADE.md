@@ -1,5 +1,13 @@
 # Cindar’s Hope · painel de maturidade do protótipo
 
+## Retorno à Fonte de Anya · presença na fazenda
+
+- [x] **Reproduzido.** No retorno após a queda, Pip ainda tinha a cidade como destino durante o diálogo na fazenda.
+- [x] **Corrigido.** A testemunha fica ao lado do herói sentado. Mara e Pip acompanham o socorro quando a escritura e a entrega ainda fazem parte da sequência. A mesma pessoa só ocupa um lugar. A mulher na água aparece como uma silhueta durante a lembrança. Ao sair da fazenda, o grupo se desfaz.
+- [x] **Simulador.** `node prototipo/testes/lab/continuidade.cjs` completou 40 percursos preparados e 120 decisões finais. Inclui recarga, quatro possíveis testemunhas, repetição da queda, ausência de Pip e saída para a cidade.
+- [x] **Navegador.** `node prototipo/testes/navegador.cjs --ritmo-fonte` passou com queda no andar 4, Savra como testemunha, recarga durante a resposta, participantes após a conversa e ida e volta pelo mapa. [Socorro em 1160 × 800](fonte-socorro.webp) · [Mara](fonte-mara.webp) · [Margem](fonte-margem.webp) · [Pip em 390 × 844](fonte-pip.webp).
+- [ ] **Auditoria do restante da história.** Em cada conversa presencial, conferir se o interlocutor aparece no cenário e permanece acessível até a despedida. Diferenciar lembranças, cartas e ecos dos encontros físicos. Esta rodada cobre o socorro na fazenda.
+
 ## Rodada 25 · Mobilidade e economia
 
 **Etapa 2B no protótipo web.** Na simulação, as três classes começam a combater no dia 2 em vez do dia 62. O requisito de uma estação por ato segue em vigor. A campanha usou as regras do jogo e dois estilos de decisão de combate. Diversão e conforto dos controles ainda exigem avaliação humana.

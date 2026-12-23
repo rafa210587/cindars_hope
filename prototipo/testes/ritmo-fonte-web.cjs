@@ -1,19 +1,37 @@
 'use strict';
-module.exports=async({press,load,viewport,evaluate:e,click,label,until,sleep,assert,errors})=>{
+module.exports=async({press,load,viewport,evaluate:e,click,label,until,sleep,assert,errors,capture})=>{
+  async function observe(){
+    await e(`(()=>{
+      const draw=HabitantesAnimados.draw;
+      window.socorro={};
+      HabitantesAnimados.draw=function(ctx,actor,...rest){
+        const ok=draw.call(this,ctx,actor,...rest);
+        if(actor.helper&&ok)window.socorro[actor.key]=[actor.x,actor.y];
+        return ok;
+      };
+    })()`);
+  }
   await viewport(1160,800);await load();
   assert.ok(await e(`(()=>{const s=Estado.novo();s.intro=-1;s.tutorial=false;
     Aventura.preset(s,'av-death');s.adv.floor=4;s.village.continuity={};delete s.village.fountainVisit;delete s.village.lastWitness;return Estado.salvar(s)})()`));
-  await load();await click('#start');await sleep(550);
+  await load();await observe();await click('#start');await sleep(550);
+  await e(`(()=>{const start=RetornoFonte.start;RetornoFonte.start=s=>{
+    const rand=Math.random;try{Math.random=()=>.3;start(s)}finally{Math.random=rand}
+  }})()`);
   await label('Despertar na Fonte');
   const panel='[data-area="fountainVisit"]';
   await until('document.querySelectorAll(\''+panel+' .talk-options button\').length===2');
   const first=await e('Estado.carregar().village.fountainVisit');
+  assert.equal(first.id,'npc_savra');
+  const painted='["npc_savra","npc_mara","npc_pip"].every(id=>!!window.socorro[id])';
+  await sleep(650);await capture('fonte-socorro');
+  await until(painted);
   assert.equal(await e("Estado.carregar().village.continuity.passage"),'fall');
   assert.ok(await e("document.querySelector('.talk-line').textContent===RetornoFonte.read(Estado.carregar()).line"));
   assert.ok(await e("document.querySelector('.talk-line').textContent.includes('três riscos')"));
   await click('.talk-options button');
   await until('Estado.carregar().village.fountainVisit?.answer===0');
-  await load();await click('#start');
+  await load();await observe();await click('#start');
   await until('!!document.querySelector(".talk-line")');
   assert.equal(await e('Estado.carregar().village.fountainVisit.id'),first.id);
   await e("Idioma.selecionar('en')");
@@ -22,17 +40,32 @@ module.exports=async({press,load,viewport,evaluate:e,click,label,until,sleep,ass
   assert.ok(await e("document.querySelector('#panelBody').scrollWidth<=document.querySelector('#panelBody').clientWidth+1"));
   await click('.talk-options button');await until('!Estado.carregar().village.fountainVisit');
   await until('document.querySelector("#panelBody").dataset.area==="continuity"');
+  await until(painted);
+  await capture('fonte-mara');
   await click('.talk-options button');
   await until('document.querySelectorAll(".talk-options button").length===2');
+  await capture('fonte-margem');
   assert.ok(await e("document.querySelector('#panelBody').scrollWidth<=document.querySelector('#panelBody').clientWidth+1"));
   await click('.talk-options button:last-child');
   await until('Estado.carregar().village.continuity.margin==="hand"');
+  await capture('fonte-pip');
   await click('.talk-options button');
   await until('Estado.carregar().village.continuity.echo==="next"');
+  assert.deepEqual(await e('Estado.carregar().village.fountainHelpers'),['npc_savra','npc_mara','npc_pip']);
   await viewport(1160,800);await click('[data-panel=quests]');
   await until('!!document.querySelector("#quest-detail")');
   assert.ok(await e('!document.querySelector(".campaign-pace") && !document.querySelector("#quest-detail").innerText.includes("day 29")'));
   await e("Idioma.selecionar('pt-BR')");
+  await press('Escape','Escape');
+  await until('document.querySelector("#shade").hidden');
+  await e('window.socorro={}');await until(painted);
+  await press('m','KeyM');await click('.atlas-routes button');
+  await until('Estado.carregar().scene==="town"');
+  assert.ok(await e('!Estado.carregar().village.fountainHelpers'));
+  await press('m','KeyM');await click('.atlas-routes button');
+  await until('Estado.carregar().scene==="farm"');
+  await e('window.socorro={}');await sleep(400);
+  assert.deepEqual(await e('Object.keys(window.socorro)'),[]);
   async function checkpoint(final,preparo=false){
     assert.ok(await e(`(()=>{
       const s=Estado.novo(),v=s.village,a=s.adv;

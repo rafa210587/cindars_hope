@@ -79,7 +79,32 @@ function run(fall,n,book,escort,pip){
     Object.assign(s,PisoCaverna.patamar('ascent'));pista([],'ascent');assert.ok(s.village.quests[story[i].id].spoken);
   }
   s.intro=-1;
-  if(fall){enter(4);s.adv.dead=true;s.hp=0;A.act(s,'av:respawn');}
+  if(fall){
+    enter(4);s.adv.dead=true;s.hp=0;A.act(s,'av:respawn');
+    const routines=require('../../rotinas-cidade.js'),id=s.village.fountainVisit.id;
+    const group=[...new Set([id,'npc_mara','npc_pip'])];
+    for(const actor of group)assert.equal(routines.plan(s,actor).place,'farm','Socorro na Fonte · '+actor);
+    reload();
+    assert.deepEqual(s.village.fountainHelpers,group);
+    const exit=structuredClone(s);
+    delete exit.village.fountainVisit;
+    A.land(exit,'town');assert.ok(!exit.village.fountainHelpers);
+    A.land(exit,'farm');assert.ok(!exit.village.fountainHelpers);
+    const fountain=require('../../retorno-fonte.js');
+    for(const witness of ['npc_savra','npc_pip','npc_maelor','npc_hund']){
+      const test=structuredClone(s),v=test.village;
+      v.fountainVisit.id=witness;fountain.gather(test);
+      assert.deepEqual(v.fountainHelpers,[...new Set([witness,'npc_mara','npc_pip'])]);
+      v.continuity.deed='next';v.continuity.echo='next';fountain.gather(test);
+      assert.deepEqual(v.fountainHelpers,[witness]);
+    }
+    const lost=structuredClone(s);
+    lost.village.flags.pip_morto=true;
+    lost.village.fountainVisit.id='npc_hund';fountain.gather(lost);
+    assert.deepEqual(lost.village.fountainHelpers,['npc_hund','npc_mara']);
+    assert.ok(!fountain.validHelpers(['npc_pip','npc_pip']));
+    assert.ok(!fountain.validHelpers(['npc_desconhecido']));
+  }
   const run=s.adv.run,gold=s.gold;
   enter(5);assert.equal(s.adv.run,run);assert.equal(s.gold,gold);
   assert.equal(s.village.continuity.passage,fall?'fall':'alive');

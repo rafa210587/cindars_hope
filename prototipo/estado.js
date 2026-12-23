@@ -124,6 +124,7 @@
     if(v.epilogue!=null&&!(globalThis.Epilogo||require('./epilogo')).valid(v.epilogue,s))return false;
     if(v.continuity!=null&&!(globalThis.Continuidade||require('./continuidade')).valid(v.continuity,s.day))return false;
     if(v.fountainVisit!=null&&!(globalThis.RetornoFonte||require('./retorno-fonte.js')).valid(v.fountainVisit))return false;
+    if(v.fountainHelpers!=null&&!(globalThis.RetornoFonte||require('./retorno-fonte.js')).validHelpers(v.fountainHelpers))return false;
     if(v.legacyDepth!=null&&(!Number.isInteger(v.legacyDepth)||v.legacyDepth<0||v.legacyDepth>101))return false;
     if(Object.values(v.quests||{}).some(q=>q?.finishedDay!=null&&(!Number.isSafeInteger(q.finishedDay)||q.finishedDay<1||q.finishedDay>s.day)))return false;
     if(v.witnessed!=null&&(!(globalThis.EncontrosMoradores||require('./encontros-moradores.js')).valid(v.witnessed,s.day)||

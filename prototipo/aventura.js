@@ -5407,8 +5407,9 @@
         a.run++;a.visited={};a.floor=1;a.target=null;a.dead=false;a.grace=a.clock+3;s.hp=maxHP(a);s.energy=maxEnergy(a);s.mana=maxMana(a);
         (globalThis.Continuidade||require('./continuidade')).passage(s,'fall');
         globalThis.ReacoesMoradores?.returned(s);
+        land(s,'anya');
         if(s.village)(globalThis.RetornoFonte||require('./retorno-fonte.js')).start(s);
-        land(s,'anya');return 'Você despertou na Fonte de Anya. Seus marcos sobreviveram.';
+        return 'Você despertou na Fonte de Anya. Seus marcos sobreviveram.';
       }
       case 'integrate':{
         a.carried=a.carried.filter(x=>x!==arg);a.fragments.push(arg);a.points++;a.chapter=Math.min(5,a.fragments.length+1);
@@ -5663,6 +5664,7 @@
       if(s.adv.grimWard)delete s.adv.grimWard.duo;
     }
     const [scene,x,y,facing]=arrivals[destination];
+    if(s.village&&scene!=='farm')delete s.village.fountainHelpers;
     if(scene==='cave'&&s.scene!=='cave'&&s.adv)s.adv.expedition=(s.adv.expedition||0)+1;
     Object.assign(s,{scene,x,y,house:null});
     const v=s.village;

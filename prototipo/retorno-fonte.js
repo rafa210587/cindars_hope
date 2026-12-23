@@ -3,12 +3,29 @@
   'use strict';
   const lines=globalThis.FalasFonte||require('./fonte-falas.js');
   const pace=globalThis.RitmoCampanha||require('./ritmo-campanha.js');
+  const allowed=new Set([...Object.keys(lines),'npc_mara']);
+  const available=(v,id)=>allowed.has(id)&&v.rescue?.lost!==id&&!(id==='npc_pip'&&v.flags?.pip_morto)&&
+    !globalThis.EncontrosMoradores?.absent(v,id);
+  function validHelpers(ids){
+    return Array.isArray(ids)&&ids.length>0&&ids.length<=3&&new Set(ids).size===ids.length&&ids.every(id=>allowed.has(id));
+  }
+  function gather(s){
+    const v=s.village,c=v.continuity;
+    if(s.scene!=='farm'||!read(s))return;
+    // A escritura e a entrega só acontecem no primeiro retorno. Uma testemunha
+    // que também traz as sementes ocupa um único lugar na roda.
+    const ids=[v.fountainVisit.id];
+    if(c?.passage&&!c.deed)ids.push('npc_mara');
+    if(c?.passage&&!c.echo)ids.push('npc_pip');
+    v.fountainHelpers=[...new Set(ids)].filter(id=>available(v,id));
+  }
   function start(s){
     const v=s.village;
-    const pool=Object.keys(lines).filter(id=>id!==v.lastWitness&&!(id==='npc_pip'&&v.flags.pip_morto)&&v.rescue?.lost!==id);
+    const pool=Object.keys(lines).filter(id=>id!==v.lastWitness&&available(v,id));
     const id=pool[Math.floor(Math.random()*pool.length)];
     v.lastWitness=id;
     v.fountainVisit={id,phase:Math.min(3,pace.phase(s)),answer:-1};
+    gather(s);
   }
   function valid(scene){
     return !!scene&&Object.hasOwn(lines,scene.id)&&Number.isInteger(scene.phase)&&
@@ -25,7 +42,7 @@
     const scene=s.village.fountainVisit;
     if(read(s)&&scene.answer===-1&&[0,1].includes(i))scene.answer=i;
   }
-  const api={start,valid,read,answer};
+  const api={start,valid,read,answer,gather,validHelpers,available};
   globalThis.RetornoFonte=api;
   if(typeof module!=='undefined')module.exports=api;
 })();

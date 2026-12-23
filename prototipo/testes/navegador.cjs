@@ -573,7 +573,7 @@ async function main(){
   if(process.argv.includes('--pedidos-agua'))return require('./bairros-brasa-web.cjs')({c,load,viewport,evaluate,click,until,sleep,assert,errors,press,orders:true});
   if(process.argv.includes('--bairros-brasa'))return require('./bairros-brasa-web.cjs')({c,load,viewport,evaluate,click,until,sleep,assert,errors,press});
   if(process.argv.includes('--praca-brasa'))return require('./praca-brasa-web.cjs')({c,load,viewport,evaluate,click,until,sleep,assert,errors,press});
-  if(process.argv.includes('--ritmo-fonte'))return require('./ritmo-fonte-web.cjs')({press,load,viewport,evaluate,click,label,until,sleep,assert,errors});
+  if(process.argv.includes('--ritmo-fonte'))return require('./ritmo-fonte-web.cjs')({press,load,viewport,evaluate,click,label,until,sleep,assert,errors,capture});
   if(process.argv.includes('--calendario-vinculos'))return require('./calendario-vinculos-web.cjs')({load,viewport,evaluate,until,assert,errors,c,press,click,sleep});
   if(process.env.PROTO_ABERTURA)return require('./abertura-web.cjs')({c,load,viewport,evaluate,press,sleep,until,assert,errors,click});
   if(process.env.PROTO_ENCOSTA)return require('./encosta-web.cjs')({c,load,viewport,evaluate,press,sleep,until,assert,errors,click});
