@@ -43,6 +43,9 @@ async function battleUrl(){
     try{file=path.resolve(base,'.'+decodeURIComponent(new URL(req.url,'http://localhost').pathname));}catch{}
     if(!file||!file.startsWith(base+path.sep)||req.method!=='GET')return res.writeHead(403).end();
     const mime={'.js':'text/javascript','.css':'text/css','.html':'text/html','.png':'image/png','.webp':'image/webp','.svg':'image/svg+xml','.json':'application/json'};
+    // Avaliação de arte candidata. Só as folhas presentes na pasta indicada são trocadas.
+    const sheet=process.env.TRIO_CANDIDATO&&path.dirname(file)===path.join(base,'arte','trio-cels')&&path.join(path.resolve(process.env.TRIO_CANDIDATO),path.basename(file));
+    if(sheet&&fs.existsSync(sheet)){file=sheet;console.log('Folha candidata',path.basename(file));}
     fs.readFile(file,(err,data)=>err?res.writeHead(404).end():res.writeHead(200,{'Content-Type':mime[path.extname(file)]||'application/octet-stream'}).end(data));
   });
   await new Promise((ok,fail)=>server.once('error',fail).listen(0,'127.0.0.1',ok));

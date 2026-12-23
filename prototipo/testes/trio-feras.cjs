@@ -1,6 +1,6 @@
 // Repetição controlada de poses no mundo. Nenhuma alteração no save ou na IA.
 const fs=require('node:fs');
-async function arena(ids){
+async function arena(ids,fixedClock){
  const s=Estado.novo();s.scene='cave';s.intro=-1;Aventura.init(s);
  const a=s.adv;a.world=713;a.heading='right';a.left=null;Aventura.view(s);
  const f=a.visited['1-1'],e=f.enemies[0];
@@ -14,7 +14,7 @@ async function arena(ids){
  if(!spot)throw Error('Sem área livre');
  Object.assign(s,spot);Object.assign(e,spot);
  const canvas=document.createElement('canvas');canvas.style.cssText='width:960px;height:560px;position:absolute;left:-2000px;top:0';document.body.append(canvas);
- let next,t=performance.now(),events=[],foot,trace;
+ let next,t=fixedClock||performance.now(),events=[],foot,trace;
  const raf=window.requestAnimationFrame;
  function manual(fn){window.requestAnimationFrame=f=>{next=f;return 1};try{return fn()}finally{window.requestAnimationFrame=raf}}
  const world=manual(()=>Mundo.mount(canvas,{state:()=>s,blocked:()=>false,near(){},save(){}}));
@@ -199,7 +199,9 @@ module.exports=async evaluate=>{
    })()`);
    fs.writeFileSync('Library/trio-fontes.png',Buffer.from(panel,'base64'));return;
  }
- const mode=process.argv.includes('--cels')?'cels':process.argv.includes('--passo8')?'passo8':process.argv.includes('--passo7')?'passo7':process.argv.includes('--v6')?'v6':process.argv.includes('--v7')?'v7':process.argv.includes('--articulado')?'articulado':process.argv.includes('--fluido')?'fluido':process.argv.includes('--antes')?'antes':process.argv.includes('--pixel')?'pixel':process.argv.includes('--arte2d')?'arte2d':'depois',short=process.argv.includes('--amostra');
+ const only=process.argv.find(v=>v.startsWith('--direcoes='))?.slice(11).split(',').map(Number);
+ const candidate=process.env.TRIO_CANDIDATO,mode=process.argv.includes('--candidato')?'candidato':process.argv.includes('--controle')?'controle':process.argv.includes('--cels')?'cels':process.argv.includes('--passo8')?'passo8':process.argv.includes('--passo7')?'passo7':process.argv.includes('--v6')?'v6':process.argv.includes('--v7')?'v7':process.argv.includes('--articulado')?'articulado':process.argv.includes('--fluido')?'fluido':process.argv.includes('--antes')?'antes':process.argv.includes('--pixel')?'pixel':process.argv.includes('--arte2d')?'arte2d':'depois',short=process.argv.includes('--amostra');
+ if((mode==='candidato')!==!!candidate)throw Error('Use --candidato junto de TRIO_CANDIDATO.');
  if(['v6','v7','passo7','passo8'].includes(mode))throw Error('Use a referência preservada.');
  if(mode==="antes")await evaluate("IsoCriaturas.usarArquivoAnterior=true");
  if(mode==="fluido"||mode==="depois"||mode==="pixel"||mode==="arte2d")await evaluate(`(async()=>{
@@ -220,13 +222,13 @@ module.exports=async evaluate=>{
      return cv;
    };
  })()`);
- console.log(await evaluate('('+arena.toString()+')('+JSON.stringify(ids)+')'));
+ console.log(await evaluate('('+arena.toString()+')('+JSON.stringify(ids)+(['controle','candidato'].includes(mode)?',60000':'')+')'));
  for(const [i,id] of ids.entries()){
    if(process.argv.includes('--campeao')&&i!==0)continue;
    if(process.argv.includes('--serpe')&&i!==1)continue;
    if(process.argv.includes('--terrestres')&&i===1)continue;
-   for(const d of short?[1]:[0,1,2,3,4,5,6,7]){
-     const dir='Library/TrioFeras/'+(short?'teste-':'')+mode+'/'+i+'/'+d;
+   for(const d of only||(short?[1]:[0,1,2,3,4,5,6,7])){
+     const dir=(mode==='candidato'?require('node:path').resolve(candidate)+'/captura/':'Library/TrioFeras/'+(short?'teste-':'')+mode+'/')+i+'/'+d;
      fs.mkdirSync(dir,{recursive:true});
      const {frames,keys}=await evaluate('film('+JSON.stringify(id)+','+d+','+short+')');
      for(const [n,img] of frames.entries())fs.writeFileSync(dir+'/'+n+'.png',Buffer.from(img,'base64'));
